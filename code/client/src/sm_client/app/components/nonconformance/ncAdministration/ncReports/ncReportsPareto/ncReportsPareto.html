@@ -533,69 +533,69 @@
 <tip-download-file [vari]="vari"></tip-download-file>
 
 <!-- Find Form -->
-<tip-location-find-form *ngIf="findFormLoaded.locationCode" [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form *ngIf="locationFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 
-<tip-part-number-find-form *ngIf="findFormLoaded.partNumber" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 <tip-process-find-form 
-    [lang]="vari[0]" *ngIf="findFormLoaded.process" (onOkClicked)="processCodeFindFormGridClickOK($event)"> 
+    [lang]="vari[0]" *ngIf="processFindFormComponent.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"> 
 </tip-process-find-form>
 
-<tip-work-order-find-form *ngIf="findFormLoaded.workOrder"
+<tip-work-order-find-form *ngIf="workOrderFindForm.componentLoaded"
     [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)">
 </tip-work-order-find-form>
 
-<tip-program-find-form *ngIf="findFormLoaded['program']"
+<tip-program-find-form *ngIf="programFindFormComponent.componentLoaded"
     [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)">
 </tip-program-find-form>
 
-<tip-factory-find-form *ngIf="findFormLoaded['factoryCode']"
+<tip-factory-find-form *ngIf="factoryFindFormComponent.componentLoaded"
     [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)">
 </tip-factory-find-form>
 
-<tip-project-find-form *ngIf="findFormLoaded['project']"
+<tip-project-find-form *ngIf="projectFindFormComponent.componentLoaded"
     [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)">
 </tip-project-find-form>
 
-<tip-contract-find-form *ngIf="findFormLoaded['contract']"
+<tip-contract-find-form *ngIf="contractFindFormComponent.componentLoaded"
     [lang]="vari[0]" (onOkClicked)="contractFindFormGridClickOK($event)">
 </tip-contract-find-form>
 
-<tip-commodity-find-form *ngIf="findFormLoaded['commodity']"
+<tip-commodity-find-form *ngIf="commodityFindFormComponent.componentLoaded"
     [lang]="vari[0]" (onOkClicked)="commodityFindFormGridClickOK($event)">
 </tip-commodity-find-form>
 
-<tip-receiver-find-form *ngIf="findFormLoaded['receiver']" [lang]="vari[0]" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
+<tip-receiver-find-form *ngIf="receiverFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
 
-<tip-department-find-form *ngIf="findFormLoaded['department']"
+<tip-department-find-form *ngIf="departmentFindFormComponent.componentLoaded"
     [lang]="vari[0]" (onOkClicked)="departmentFindFormGridClickOK($event)">
 </tip-department-find-form>
 
-<tip-supplier-find-form *ngIf="findFormLoaded['supplier']"
+<tip-supplier-find-form *ngIf="supplierFindFormComponent.componentLoaded"
     [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)">
 </tip-supplier-find-form>
 
-<tip-po-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.poNumber" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+<tip-po-number-find-form [lang]="vari[0]" *ngIf="poNumberFindFormComponent.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
 
-<tip-operation-find-form [lookupParams]="operationParams" *ngIf="findFormLoaded['operation']"
+<tip-operation-find-form [lookupParams]="operationParams" *ngIf="operationFindFormComponent.componentLoaded"
     [lang]="vari[0]" (onOkClicked)="operationFindFormGridClickOK($event)">
 </tip-operation-find-form>
 
-<tip-work-center-find-form *ngIf="findFormLoaded['workCenter']"
+<tip-work-center-find-form *ngIf="workCenterFindFormComponent.componentLoaded"
     [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"> 
 </tip-work-center-find-form>
 
-<tip-defect-code-find-form *ngIf="findFormLoaded['defectCode']" [lang]="vari[0]" (onOkClicked)="defectCodeFindFormGridClickOK($event)"></tip-defect-code-find-form>
+<tip-defect-code-find-form *ngIf="defectCodeFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="defectCodeFindFormGridClickOK($event)"></tip-defect-code-find-form>
 
-<tip-defect-location-find-form *ngIf="findFormLoaded['defectLocation']" [lang]="vari[0]" (onOkClicked)="defectLocationFindFormGridClickOK($event)"></tip-defect-location-find-form>
+<tip-defect-location-find-form *ngIf="defectLocationFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="defectLocationFindFormGridClickOK($event)"></tip-defect-location-find-form>
 
-<tip-disposition-code-find-form  [lang]="vari[0]" *ngIf="findFormLoaded['dispositionCode']" (onOkClicked)="dispositionCodeFindFormGridClickOK($event)"></tip-disposition-code-find-form>
+<tip-disposition-code-find-form  [lang]="vari[0]" *ngIf="dispositionCodeFindFormComponent.componentLoaded" (onOkClicked)="dispositionCodeFindFormGridClickOK($event)"></tip-disposition-code-find-form>
 
-<tip-cause-code-find-form [lang]="vari[0]" *ngIf="findFormLoaded['causeCode']" (onOkClicked)="causeCodeFindFormGridClickOK($event)"></tip-cause-code-find-form>
+<tip-cause-code-find-form [lang]="vari[0]" *ngIf="causeCodeFindFormComponent.componentLoaded" (onOkClicked)="causeCodeFindFormGridClickOK($event)"></tip-cause-code-find-form>
 
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="findFormLoaded['loginId']" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 
 
-<tip-complaint-code-find-form [lang]="vari[0]" *ngIf="findFormLoaded['complaintCode']" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-complaint-code-find-form>
+<tip-complaint-code-find-form [lang]="vari[0]" *ngIf="complaintCodeFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-complaint-code-find-form>
 
-<tip-customer-find-form [lang]="vari[0]" *ngIf="findFormLoaded.customer" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindFormComponent.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>

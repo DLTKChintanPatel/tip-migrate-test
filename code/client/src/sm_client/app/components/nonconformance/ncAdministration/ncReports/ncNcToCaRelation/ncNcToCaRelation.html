@@ -54,8 +54,8 @@
 <!-- <tip-download-file [vari]="vari"></tip-download-file> -->
 
 <!-- Find Form -->
-<tip-location-find-form *ngIf="findFormLoaded.locationCode" [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-part-number-find-form *ngIf="findFormLoaded.partNumber" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-location-find-form *ngIf="locationFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-process-find-form 
-    [lang]="vari[0]" *ngIf="findFormLoaded.processCode" (onOkClicked)="processCodeFindFormGridClickOK($event)"> 
+    [lang]="vari[0]" *ngIf="processFindFormComponent.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"> 
 </tip-process-find-form>

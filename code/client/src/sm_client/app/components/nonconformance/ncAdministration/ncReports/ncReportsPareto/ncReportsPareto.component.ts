@@ -37,6 +37,7 @@ import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/f
 import lodash from 'lodash';
 import { NcParetoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncParetoRequestDTO.model';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 
 @Component({
@@ -66,206 +67,117 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     toggleBtn: string;
     ncTypes: (NcTypeExtDTO) [];
 
-    findFormLoaded : {
-        locationCode?: boolean,
-        partNumber?: boolean,
-        program?: boolean,
-        factoryCode?: boolean,
-        project?: boolean,
-        contract?: boolean,
-        commodity?: boolean,
-        receiver?: boolean,
-        department?: boolean,
-        supplier?: boolean,
-        poNumber?: boolean,
-        customer?: boolean,
-        operation?: boolean,
-        workOrder?: boolean,
-        workCenter?: boolean,
-        defectCode?: boolean,
-        defectLocation?: boolean,
-        dispositionCode?: boolean,
-        causeCode?: boolean,
-        loginId?: boolean,
-        complaintCode?: boolean,
-        process?: boolean,
-    } = {};
-
-    locationFindFormComponent: LocationFindFormComponent;
     operationParams: { appliesTo: string; };
+
+    locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        if(element && this.findFormLoaded.locationCode) {
-            this.locationFindFormComponent = element;
-            this.openLocationFindForm();
-        }
+        this.locationFindFormComponent.componentSetter(element);
     }
 
-    partNumberFindFormComponent: PartNumberFindFormComponent;
+    partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        if(element && this.findFormLoaded.partNumber) {
-            this.partNumberFindFormComponent = element;
-            this.openPartFind();
-        }
+        this.partNumberFindFormComponent.componentSetter(element);
     }
 
-    programFindFormComponent: ProgramFindFormComponent;
+    programFindFormComponent = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
-        if(element && this.findFormLoaded.program) {
-            this.programFindFormComponent = element;
-            this.openProgramFindForm();
-        }
+        this.programFindFormComponent.componentSetter(element);
     }
 
-    factoryFindFormComponent: FactoryFindFormComponent;
+    factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
-        if(element && this.findFormLoaded.workOrder) {
-            this.factoryFindFormComponent = element;
-            this.openFactoryFindForm();
-        }
+        this.factoryFindFormComponent.componentSetter(element);
     }
 
-    projectFindFormComponent: ProjectFindFormComponent;
+    projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        if(element && this.findFormLoaded.project) {
-            this.projectFindFormComponent = element;
-            this.openProjectFindForm();
-        }
+        this.projectFindFormComponent.componentSetter(element);
     }
 
-    commodityFindFormComponent: CommodityFindFormComponent;
+    commodityFindFormComponent = new LazyLoadedChildHelper<CommodityFindFormComponent>();
     @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(element: CommodityFindFormComponent) {
-        if(element && this.findFormLoaded.commodity) {
-            this.commodityFindFormComponent = element;
-            this.openCommodityFindForm();
-        }
+        this.commodityFindFormComponent.componentSetter(element);
     }
 
-    contractFindFormComponent: ContractFindFormComponent;
+    contractFindFormComponent = new LazyLoadedChildHelper<ContractFindFormComponent>();
     @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        if(element && this.findFormLoaded.contract) {
-            this.contractFindFormComponent = element;
-            this.openContractFindForm();
-        }
+        this.contractFindFormComponent.componentSetter(element);
     }
 
-    receiverFindFormComponent: ReceiverFindFormComponent;
+    receiverFindFormComponent = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
     @ViewChild(ReceiverFindFormComponent) set receiverFindFormInit(element: ReceiverFindFormComponent) {
-        if(element && this.findFormLoaded.receiver) {
-            this.receiverFindFormComponent = element;
-            this.openReceiverFindForm();
-        }
+        this.receiverFindFormComponent.componentSetter(element);
     }
 
-    departmentFindFormComponent: DepartmentFindFormComponent;
+    departmentFindFormComponent = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
     @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
-        if(element && this.findFormLoaded.department) {
-            this.departmentFindFormComponent = element;
-            this.openDepartmentFindForm();
-        }
+        this.departmentFindFormComponent.componentSetter(element);
     }
 
-    workOrderFindForm: WorkOrderFindFormComponent;
+    workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        if(element && this.findFormLoaded.workOrder) {
-            this.workOrderFindForm = element;
-            this.openWorkOrderFindForm();
-        }
+        this.workOrderFindForm.componentSetter(element);
     }
 
-    poNumberFindFormComponent: PoNumberFindFormComponent;
+    poNumberFindFormComponent = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
-        if(element && this.findFormLoaded.poNumber) {
-            this.poNumberFindFormComponent = element;
-            this.openPoNumberFindForm();
-        }
+        this.poNumberFindFormComponent.componentSetter(element);
     }
 
-    supplierFindFormComponent: SupplierFindFormComponent;
+    supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        if(element && this.findFormLoaded.supplier) {
-            this.supplierFindFormComponent = element;
-            this.openSupplierFindForm();
-        }
+        this.supplierFindFormComponent.componentSetter(element);
     }
 
-    customerFindFormComponent: CustomerFindFormComponent;
+    customerFindFormComponent = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        if(element && this.findFormLoaded.customer) {
-            this.customerFindFormComponent = element;
-            this.openCustomerFindForm();
-        }
+        this.customerFindFormComponent.componentSetter(element);
     }
 
-    operationFindFormComponent: OperationFindFormComponent;
+    operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
     @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        if(element && this.findFormLoaded.operation) {
-            this.operationFindFormComponent = element;
-            this.openOperationFindForm();
-        }
+        this.operationFindFormComponent.componentSetter(element);
     }
 
-    workCenterFindFormComponent: WorkCenterFindFormComponent;
+    workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
-        if(element && this.findFormLoaded.workCenter) {
-            this.workCenterFindFormComponent = element;
-            this.openWorkCenterFindForm();
-        }
+        this.workCenterFindFormComponent.componentSetter(element);
     }
 
-    defectCodeFindFormComponent: DefectCodeFindFormComponent;
+    defectCodeFindFormComponent = new LazyLoadedChildHelper<DefectCodeFindFormComponent>();
     @ViewChild(DefectCodeFindFormComponent) set defectCodeFindFormInit(element: DefectCodeFindFormComponent) {
-        if(element && this.findFormLoaded.defectCode) {
-            this.defectCodeFindFormComponent = element;
-            this.openDefectCodeFindForm();
-        }
+        this.defectCodeFindFormComponent.componentSetter(element);
     }
 
-    defectLocationFindFormComponent: DefectLocationFindFormComponent;
+    defectLocationFindFormComponent = new LazyLoadedChildHelper<DefectLocationFindFormComponent>();
     @ViewChild(DefectLocationFindFormComponent) set defectLocationFindFormInit(element: DefectLocationFindFormComponent) {
-        if(element && this.findFormLoaded.defectLocation) {
-            this.defectLocationFindFormComponent = element;
-            this.openDefectLocationFindForm();
-        }
+        this.defectLocationFindFormComponent.componentSetter(element);
     }
 
-    dispositionCodeFindFormComponent: DispositionCodeFindFormComponent;
+    dispositionCodeFindFormComponent = new LazyLoadedChildHelper<DispositionCodeFindFormComponent>();
     @ViewChild(DispositionCodeFindFormComponent) set dispositionCodeFindFormInit(element: DispositionCodeFindFormComponent) {
-        if(element && this.findFormLoaded.dispositionCode) {
-            this.dispositionCodeFindFormComponent = element;
-            this.openDispositionCodeFindForm();
-        }
+        this.dispositionCodeFindFormComponent.componentSetter(element);
     }
 
-    causeCodeFindFormComponent: CauseCodeFindFormComponent;
+    causeCodeFindFormComponent = new LazyLoadedChildHelper<CauseCodeFindFormComponent>();
     @ViewChild(CauseCodeFindFormComponent) set causeCodeFindFormInit(element: CauseCodeFindFormComponent) {
-        if(element && this.findFormLoaded.causeCode) {
-            this.causeCodeFindFormComponent = element;
-            this.openCauseCodeFindForm();
-        }
+        this.causeCodeFindFormComponent.componentSetter(element);
     }
 
-    loginIdFindFormComponent: LoginIdFindFormComponent;
+    loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        if(element && this.findFormLoaded.loginId) {
-            this.loginIdFindFormComponent = element;
-            this.openLoginIdForm();
-        }
+        this.loginIdFindFormComponent.componentSetter(element);
     }
 
-    complaintCodeFindFormComponent: ComplaintCodeFindFormComponent;
+    complaintCodeFindFormComponent = new LazyLoadedChildHelper<ComplaintCodeFindFormComponent>();
     @ViewChild(ComplaintCodeFindFormComponent) set complaintCodeFindFormInit(element: ComplaintCodeFindFormComponent) {
-        if(element && this.findFormLoaded.complaintCode) {
-            this.complaintCodeFindFormComponent = element;
-            this.openComplaintCodeForm();
-        }
+        this.complaintCodeFindFormComponent.componentSetter(element);
     }
 
-    processFindFormComponent: ProcessFindFormComponent;
+    processFindFormComponent = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
-        if(element && this.findFormLoaded.process) {
-            this.processFindFormComponent = element;
-            this.openProcessCodeFindForm();
-        }
+        this.processFindFormComponent.componentSetter(element);
     }
 
     constructor(ncReportsParetoService: NcReportsParetoService, dataService: DataService,
@@ -501,13 +413,12 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openLocationFindForm() {
-        if (this.findFormLoaded.locationCode) {
-            let findFormParams : any = {};
-            findFormParams.moduleType = "NC";
-            this.locationFindFormComponent.showFindForm(findFormParams);
-        } else {
-            this.findFormLoaded.locationCode = true;
-        }
+        let findFormParams : any = {};
+        findFormParams.moduleType = "NC";
+        this.locationFindFormComponent.loadComponent()
+        .then( component => {
+            component.showFindForm(findFormParams)
+        })
     }
 
     locationFindFormGridClickOK(data) {
@@ -515,11 +426,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openPartFind () {
-        if (this.findFormLoaded.partNumber) {
-            this.partNumberFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.partNumber = true;
-        }
+        this.partNumberFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
@@ -529,11 +439,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openProgramFindForm () {
-        if (this.findFormLoaded.program) {
-            this.programFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.program = true;
-        }
+        this.programFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     programFindFormGridClickOK ( selectedRow ) {
@@ -541,11 +450,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openFactoryFindForm () {
-        if (this.findFormLoaded.factoryCode) {
-            this.factoryFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.factoryCode = true;
-        }
+        this.factoryFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     factoryFindFormGridClickOK ( selectedRow ) {
@@ -553,11 +461,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openProjectFindForm () {
-        if (this.findFormLoaded.project) {
-            this.projectFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.project = true;
-        }
+        this.projectFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     projectFindFormGridClickOK ( selectedRow ) {
@@ -567,11 +474,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openContractFindForm () {
-        if (this.findFormLoaded.contract) {
-            this.contractFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.contract = true;
-        }
+        this.contractFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     contractFindFormGridClickOK ( selectedRow ) {
@@ -579,11 +485,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openCommodityFindForm () {
-        if (this.findFormLoaded.commodity) {
-            this.commodityFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.commodity = true;
-        }
+        this.commodityFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     commodityFindFormGridClickOK ( selectedRow ) {
@@ -591,11 +496,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openReceiverFindForm () {
-        if (this.findFormLoaded.receiver) {
-            this.receiverFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.receiver = true;
-        }
+        this.receiverFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     receiverFindFormGridClickOK ( selectedRow ) {
@@ -603,11 +507,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openDepartmentFindForm () {
-        if (this.findFormLoaded.department) {
-            this.departmentFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.department = true;
-        }
+        this.departmentFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     departmentFindFormGridClickOK ( selectedRow ) {
@@ -615,11 +518,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openPoNumberFindForm () {
-        if (this.findFormLoaded.poNumber) {
-            this.poNumberFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.poNumber = true;
-        }
+        this.poNumberFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     poNumberFindFormGridClickOK ( selectedRow ) {
@@ -627,11 +529,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openSupplierFindForm () {
-        if (this.findFormLoaded.supplier) {
-            this.supplierFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.supplier = true;
-        }
+        this.supplierFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     supplierFindFormGridClickOK ( selectedRow ) {
@@ -639,11 +540,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openCustomerFindForm () {
-        if (this.findFormLoaded.customer) {
-            this.customerFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.customer = true;
-        }
+        this.customerFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     customerFindFormGridClickOK ( selectedRow ) {
@@ -651,26 +551,22 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openOperationFindForm () {
-        if (this.findFormLoaded.operation) {
-            this.operationParams = {
-                "appliesTo": "NC"
-            };
-            this.operationFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.operation = true;
-        }
-    }
+      
+        this.operationParams = {
+            "appliesTo": "NC"
+        };
+        this.operationFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
 
-    operationFindFormGridClickOK ( selectedRow ) {
-        this.record.operationCode = selectedRow[0].operationCode;
     }
 
     openWorkOrderFindForm () {
-        if (this.findFormLoaded.workOrder) {
-            this.workOrderFindForm.showFindForm();
-        } else {
-            this.findFormLoaded.workOrder = true;
-        }
+        this.workOrderFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     selectWorkOrderFind ( selectedRow ) {
@@ -678,11 +574,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openWorkCenterFindForm () {
-        if (this.findFormLoaded.workCenter) {
-            this.workCenterFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.workCenter = true;
-        }
+        this.workCenterFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     workCenterFindFormGridClickOK ( selectedRow ) {
@@ -690,11 +585,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openProcessCodeFindForm () {
-        if (this.findFormLoaded.process) {
-            this.processFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.process = true;
-        }
+        this.processFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     processCodeFindFormGridClickOK ( selectedRow ) {
@@ -702,11 +596,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openDefectCodeFindForm () {
-        if (this.findFormLoaded.defectCode) {
-            this.defectCodeFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.defectCode = true;
-        }
+        this.defectCodeFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     defectCodeFindFormGridClickOK ( selectedRow ) {
@@ -714,11 +607,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openDefectLocationFindForm () {
-        if (this.findFormLoaded.defectLocation) {
-            this.defectLocationFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.defectLocation = true;
-        }
+        this.defectLocationFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     defectLocationFindFormGridClickOK ( selectedRow ) {
@@ -726,11 +618,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openDispositionCodeFindForm () {
-        if (this.findFormLoaded.dispositionCode) {
-            this.dispositionCodeFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.dispositionCode = true;
-        }
+        this.dispositionCodeFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     dispositionCodeFindFormGridClickOK ( selectedRow ) {
@@ -738,11 +629,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openCauseCodeFindForm () {
-        if (this.findFormLoaded.causeCode) {
-            this.causeCodeFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.causeCode = true;
-        }
+        this.causeCodeFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     causeCodeFindFormGridClickOK ( selectedRow ) {
@@ -750,11 +640,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openLoginIdForm() {
-        if (this.findFormLoaded.loginId) {
-            this.loginIdFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.loginId = true;
-        }
+        this.loginIdFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     loginIdFindFormGridClickOK(selectedRowsData) {
@@ -764,11 +653,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     openComplaintCodeForm() {
-        if (this.findFormLoaded.complaintCode) {
-            this.complaintCodeFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.complaintCode = true;
-        }
+        this.complaintCodeFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     complaintFindFormGridClickOK(selectedRow) {

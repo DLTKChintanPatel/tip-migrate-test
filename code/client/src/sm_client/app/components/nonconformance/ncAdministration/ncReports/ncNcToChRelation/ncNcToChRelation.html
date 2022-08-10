@@ -43,4 +43,4 @@
 <!-- <tip-download-file [vari]="vari"></tip-download-file> -->
 
 <!-- Find Form -->
-<tip-location-find-form *ngIf="findFormLoaded.locateCode" [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form *ngIf="locationFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>

@@ -19,6 +19,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { NcReportsDomain } from '../ncReports.domain';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NCToCHRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nCToCHRelationRequestDTO.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'nc-nc-to-ch-relation',
@@ -36,13 +37,12 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
     uiRouter: UIRouter;
     // @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    locationFindFormComponent: LocationFindFormComponent;
+    locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        if(element && this.findFormLoaded.locateCode) {
-            this.locationFindFormComponent = element;
-            this.openLocationFindForm();
-        }
+        this.locationFindFormComponent.componentSetter(element);
     }
+
     record: NCToCHRelationRequestDTO;
     ncNumberMRUValues: string[];
     constructor(ncNcToChRelationService: NcNcToChRelationService, dataService: DataService,
@@ -109,13 +109,12 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
 
     //Find Form Start
     openLocationFindForm() {
-        if (this.findFormLoaded.locateCode) {
-            let findFormParams : any = {};
-            findFormParams.moduleType = "NC";
-            this.locationFindFormComponent.showFindForm(findFormParams);
-        } else {
-            this.findFormLoaded.locateCode = true;
-        }
+        let findFormParams : any = {};
+        findFormParams.moduleType = "NC";
+        this.locationFindFormComponent.loadComponent()
+        .then( component => {
+            component.showFindForm(findFormParams)
+        })
     }
 
     locationFindFormGridClickOK(data: LocationFindFormEvent) {

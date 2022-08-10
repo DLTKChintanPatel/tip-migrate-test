@@ -14,6 +14,7 @@ import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { WorkOrderSpecificRouterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderSpecificRouterRequestDTO.model';
 import { NcReportsDomain } from '../ncReports.domain';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'nc-work-order-specific-router',
@@ -31,12 +32,9 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
 
    // @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    workOrderFindForm: WorkOrderFindFormComponent;
+    workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        if(element && this.findFormLoaded.workOrder) {
-            this.workOrderFindForm = element;
-            this.openWorkOrderFindForm();
-        }
+        this.workOrderFindForm.componentSetter(element);
     }
     workOrderMRUValues: string[];
     record: WorkOrderSpecificRouterRequestDTO;
@@ -107,12 +105,11 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
 
     //Find Form Start
 
-    openWorkOrderFindForm() {
-        if (this.findFormLoaded.workOrder) {
-            this.workOrderFindForm.showFindForm();
-        } else {
-            this.findFormLoaded.workOrder = true;
-        }
+    openWorkOrderFindForm () {
+        this.workOrderFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     selectWorkOrderFind(selectedRow: WorkOrderFindFormEvent) {

@@ -16,6 +16,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { NcToCaReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncToCaReportRequestDTO.model';
 import { openPartNumberFindForm } from 'src/sm_client/app/components/common/partNumberFindForm/partNumberFindForm.controller';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'nc-nc-to-ca-relation',
@@ -30,26 +31,20 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    locationFindFormComponent: LocationFindFormComponent;
+    locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        if(element && this.findFormLoaded.locationCode) {
-            this.locationFindFormComponent = element;
-            this.openLocationFindForm();
-        }
+        this.locationFindFormComponent.componentSetter(element);
     }
-    partNumberFindFormComponent: PartNumberFindFormComponent;
+
+    partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        if(element && this.findFormLoaded.partNumber) {
-            this.partNumberFindFormComponent = element;
-            this.openPartFind();
-        }
+        this.partNumberFindFormComponent.componentSetter(element);
     }
-    processCodeFindForm: ProcessFindFormComponent;
-    @ViewChild(ProcessFindFormComponent) set processCodeFindFormInit(element: ProcessFindFormComponent) {
-        if(element && this.findFormLoaded.processCode) {
-            this.processCodeFindForm = element;
-            this.openProcessCodeFindForm();
-        }
+
+    processFindFormComponent = new LazyLoadedChildHelper<ProcessFindFormComponent>();
+    @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
+        this.processFindFormComponent.componentSetter(element);
     }
 
     record: NcToCaReportRequestDTO;
@@ -135,13 +130,12 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
 
     //Find Form Start
     openLocationFindForm() {
-        if (this.findFormLoaded.locationCode) {
-            let findFormParams : any = {};
-            findFormParams.moduleType = "NC";
-            this.locationFindFormComponent.showFindForm(findFormParams);
-        } else {
-            this.findFormLoaded.locationCode = true;
-        }
+        let findFormParams : any = {};
+        findFormParams.moduleType = "NC";
+        this.locationFindFormComponent.loadComponent()
+        .then( component => {
+            component.showFindForm(findFormParams)
+        })
     }
 
     locationFindFormGridClickOK(data: LocationFindFormEvent) {
@@ -149,11 +143,10 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
     }
 
     openPartFind () {
-        if (this.findFormLoaded.partNumber) {
-            this.partNumberFindFormComponent.showFindForm();
-        } else {
-            this.findFormLoaded.partNumber = true;
-        }
+        this.partNumberFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     partNumberFindFormGridClickOK ( rowData: PartNumberFindFormEvent ) {
@@ -163,11 +156,10 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
     }
 
     openProcessCodeFindForm () {
-        if (this.findFormLoaded.processCode) {
-            this.processCodeFindForm.showFindForm();
-        } else {
-            this.findFormLoaded.processCode = true;
-        }
+        this.processFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
     }
 
     processCodeFindFormGridClickOK ( selectedRow: ProcessFindFormEvent ) {
