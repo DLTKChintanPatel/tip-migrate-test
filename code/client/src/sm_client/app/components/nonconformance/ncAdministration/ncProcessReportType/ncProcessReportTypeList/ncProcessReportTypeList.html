@@ -1,12 +1,15 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class='col-xs-12'>
-            <tipgrid 
-            gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig" 
-            results="vm.processListGridData"
-            lang= "vm.vari[0]"
-            pagescope= "vm"></tipgrid>     
+            <tip-grid-angular
+                    [gridContainer]="gridListContainer"
+                    [gridConfig]="gridListConfig"
+                    [results]="domain.originalGridData"
+                    [stateGenericName]="gridListGenericName"
+                    [gridHelper]="ncProcessReportTypeGridHelper"
+                    [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
