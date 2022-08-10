@@ -8,9 +8,15 @@ import caTaskPlanTemplateResultComponent from './caTaskPlanTemplateResult.compon
 import caTaskPlanTemplateResultService from './caTaskPlanTemplateResult.svc';
 import caCodeFindForm from '../../../../../common/caCodeFindForm/caCodeFindForm';
 
+// let cataskplantemplateresult = angular.module( 'cataskplantemplateresult', [
+//     'ui.router',
+//     'ui.bootstrap','cacodefindform'
+// ] )
+
+ // Temporary removed 'cacodefindform' to fix compilation issue with angular 13.
 let cataskplantemplateresult = angular.module( 'cataskplantemplateresult', [
     'ui.router',
-    'ui.bootstrap','cacodefindform'
+    'ui.bootstrap'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

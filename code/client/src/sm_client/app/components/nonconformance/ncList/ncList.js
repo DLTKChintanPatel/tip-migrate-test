@@ -12,8 +12,14 @@ import ncListComponent from './ncList.component';
 import massReassCommForNcCa from '../../common/massReassCommForNcCa/massReassCommForNcCa';
 import copyMultiNcForm  from '../../common/copyMultiNcForm/copyMultiNcForm';
 
+
+// let ncList = angular.module('ncList', [
+//     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'massreasscommforncca', copyMultiNcForm.name
+// ])
+
+// Temporary removed 'massreasscommforncca' to fix compilation issue with angular 13
 let ncList = angular.module('ncList', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'massreasscommforncca', copyMultiNcForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', copyMultiNcForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
