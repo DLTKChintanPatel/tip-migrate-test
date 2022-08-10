@@ -5,7 +5,6 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { apqTypeUiConfigState } from './uiConfig.state';
 import { ApqTypeUiConfig } from './uiConfig.component';
-import { DataSegmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { ApqTypeUiConfigApqIdentificationModule } from './uiConfigApqIdentification/uiConfigApqIdentification.module';
 import { ApqTypeUiConfigApqProcessingModule } from './uiConfigApqProcessing/uiConfigApqProcessing.module';
@@ -15,7 +14,6 @@ import { ApqTypeUiConfigApqClosureModule } from './uiConfigApqClosure/uiConfigAp
   imports: [
     CommonModule,
     FormsModule,
-    DataSegmentFindFormModule,
     LanguageOptionsModule,
     UIRouterModule.forChild({
       states: [
