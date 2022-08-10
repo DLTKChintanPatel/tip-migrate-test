@@ -5,13 +5,13 @@
         </div>
     </div>
     <div class="row pull-right">
-        <button class="btn" title="{{vari[0].CLEAR}}" (click)="setupReport()">{{vari[0].CLEAR}}</button>
-        <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
+        <button class="btn" attr.title={{vari[0].DOWNLOAD} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
-                <label class="wrap-lablel" attr.title="{{vari[0].CH_NUMBER}}">{{vari[0].CH_NUMBER}}</label>
+                <label class="wrap-lablel" attr.title={{vari[0].CH_NUMBER}}>{{vari[0].CH_NUMBER}}</label>
             </div>
             <div class="col-md-12">
                 <input id="chNumber" type="text" class="form-control" capitalize="true" list="chNumberMRUValues" [(ngModel)]="domain.chNumber" (focus)="helpModalListener(vari[0].CH_NUMBER, 'CH_Number')" capitalize="true" name="none" autocomplete="off">
@@ -22,7 +22,7 @@
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
-                <label class="wrap-lablel" attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
+                <label class="wrap-lablel" attr.title={{vari[0].LOCATION_CODE}}>{{vari[0].LOCATION_CODE}}</label>
             </div>
             <div class="col-md-12">
                 <input type="text" class="form-control" [(ngModel)]="location" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code')" autocomplete="off" name="none" maxlength="60">
@@ -34,12 +34,12 @@
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
                 <input type="checkbox" [(ngModel)]="showSql" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query')"  [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'">
-                <label class="wrap-lablel" attr.title="{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}">{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                <label class="wrap-lablel" attr.title={{vari[0].SHOW_SQL_QUERY_ON_REPORT}}>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
             </div>
         </div>
     </div>
 </div>
 
 
-<tip-location-find-form [lang]="vari[0]" [moduleType]="'CH'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="findFormLoaded.location" [moduleType]="'CH'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-download-file [vari]="vari"></tip-download-file>

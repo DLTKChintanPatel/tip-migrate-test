@@ -9,7 +9,7 @@ export interface GTaskPlanTemplateLowerDetailsDTO {
      taskPlanMtsn?: number;
      attachGrpTaskPlan?: number;
      whoModified?: string;
-     dateModified?: Date;
+     dateModified?: string;
      taskSequence?: number;
      assignTo?: string;
      taskCompletion?: string;

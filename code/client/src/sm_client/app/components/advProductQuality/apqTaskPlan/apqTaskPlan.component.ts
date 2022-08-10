@@ -41,6 +41,7 @@ import { ApqTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqT
 import { ApqTypeTaskPlanTempRelDTO } from "src/sm_client/app/common/dataservice/dto/apqTypeTaskPlanTempRelDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -95,10 +96,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
     @ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
     apqTaskTemplateText: string;
-    findFormLoaded: {
-        infoDrillDown?: boolean;
-        loginId?: boolean
-    } = {};
     loginIdFindFormClickIndex: any;
     occurrence: any;
     effectiveness: any;
@@ -111,24 +108,15 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     taskDescText: string;
     taskResultsText: string;
     rowIndexForTaskCodeFindForm: any;
-    reassignFindForm: ReassigneeFindFormComponent;
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-        if(element && this.findFormLoaded.loginId) {
-            this.reassignFindForm = element;
-            this.openPersonApprovalGroupModal(this.loginIdFindFormClickIndex);
-        }
+        this.reassignFindForm.componentSetter(element);
     }
 
     @ViewChild(DmTaskCodeFindFormComponent) dmTaskCodeFindForm: DmTaskCodeFindFormComponent;
-    infoDrillDownComponent: TipInfoDrilldownComponent;
-    infoDrillDownOpenFn: Function;
-    @ViewChild(TipInfoDrilldownComponent) set inforDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        if(element && this.findFormLoaded.infoDrillDown) {
-            this.infoDrillDownComponent = element;
-            if(this.infoDrillDownOpenFn) {
-                this.infoDrillDownOpenFn();
-            }
-        }
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild('taskDescriptionAttachmentComponent') taskDescriptionAttachmentComponent: TipAttachmentBarComponent;
@@ -193,6 +181,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     initializeScreen(loadGridData: boolean) {
+        if (this.apqTaskPlanGrid) {
+            this.apqTaskPlanGrid.getGridInstance().clearSelection();
+        }
         this.apqRecord = this.domain.getApqRecord();
         this.apqTaskCodeList = [];
         this.taskPlanTemplateUpper = [];
@@ -1224,11 +1215,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     openPersonApprovalGroupModal(index) {
         this.loginIdFindFormClickIndex = index;
-        if(this.findFormLoaded.loginId) {
-            this.reassignFindForm.showPersonApprovalFindForm(false);
-        } else {
-            this.findFormLoaded.loginId = true;
-        }
+        this.reassignFindForm.loadComponent()
+            .then(element => {
+                element.showPersonApprovalFindForm(false);
+            })
     }
 
     approvalGroupFindFormGridClickOK(rows: AssigneeRecordDataDTO[]) {
@@ -1405,11 +1395,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         return true;
     }
 
-    openPresentationModal() {
-        // TODO:
-        // openApqStatusPresentationModal(this.apqTaskPlanGridData, this.apqRecord);
-    }
-
     prepareApqTaskPlanGridData() {
         this.apqTaskPlanGridData = lodash.sortBy(this.apqTaskPlanGridData, 'taskSequence');
         this.apqTaskPlanGridData.forEach(row => {
@@ -1535,23 +1520,21 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     drilldownAssignedTo(value) {
-        this.infoDrillDownOpenFn = () => this.drilldownAssignedTo(value);
         this.showInfoDrilldownFrom(value, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            if(this.findFormLoaded.infoDrillDown) {
-                let params: InfoDrilldownRequestDTO = {
-                    "drilldownValue":  fieldData,
-                    "drilldownValue2": fieldData2,
-                    "businessUnit":    this.userData.businessUnit,
-                    "drilldownType":   type
-                };
-                this.infoDrillDownComponent.showInfoDrilldown(caption, params);
-            } else {
-                this.findFormLoaded.infoDrillDown = true;
-            }
+            this.infoDrillDownComponent.loadComponent()
+                .then(element => {
+                    let params: InfoDrilldownRequestDTO = {
+                        "drilldownValue":  fieldData,
+                        "drilldownValue2": fieldData2,
+                        "businessUnit":    this.userData.businessUnit,
+                        "drilldownType":   type
+                    };
+                    element.showInfoDrilldown(caption, params);
+                })
         }
     }
 }

@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="APQProcessingParentId" class="white-bk">
         <div class="row">
@@ -52,6 +53,6 @@
 </div>
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="findFormLoaded.dataSegment" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="findFormLoaded.infoDrillDown"></tip-info-drill-down>
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="findFormLoaded.owner" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>

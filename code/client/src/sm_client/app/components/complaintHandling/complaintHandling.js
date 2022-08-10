@@ -1,4 +1,4 @@
-// LINT_TAG CA5DC9AEA6DA56ED92B04E4607A032537F9B85C1AADBCD46D2CB730959B337F6
+// LINT_TAG 63BCDE305CCDDBCCF0746CA2F9ACE3F2EF707BA804C9E183141F1292C17FCB26
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,7 +15,7 @@ import chEvaluation from './chEvaluation/chEvaluation';
 // import ncDisposition from './ncDisposition/ncDisposition';
 // import ncTypeList from './ncTypeList/ncTypeList';
 import chActionHistory from './chActionHistory/chActionHistory';
-import chPersonOrApprovalGroup from './chPersonOrApprovalGroup/chPersonOrApprovalGroup';
+// import chPersonOrApprovalGroup from './chPersonOrApprovalGroup/chPersonOrApprovalGroup';
 import complaintHandlingDomain from './complaintHandling.domain';
 import complaintHandlingService from './complaintHandling.svc';
 import 'angular-ui-sortable';
@@ -54,7 +54,7 @@ let complaintHandling = angular.module( 'app.complainthandling', [
     // ncDisposition.name,
     chClosure.name,
     chActionHistory.name,
-    chPersonOrApprovalGroup.name,
+    // chPersonOrApprovalGroup.name,
     'reassigneefindform',
     'infodrilldownform',
     'loginidfindform',

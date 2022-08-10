@@ -30,7 +30,6 @@ import { firstValueFrom } from "../../utils/observableUtils";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { ApqCustomData } from "../../common/dataservice/domain/apqCustomData.model";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
-import { ApqRecord } from "../../common/dataservice/domain/apqRecord.model";
 import { ApqTypeHist } from "../../common/dataservice/domain/apqTypeHist.model";
 
 type ApqValidationError = {

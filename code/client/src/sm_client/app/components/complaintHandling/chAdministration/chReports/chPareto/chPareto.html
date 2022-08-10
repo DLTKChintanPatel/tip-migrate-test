@@ -5,28 +5,28 @@
         </div>
     </div>
     <div class="row pull-right">
-        <button class="btn" title="{{vari[0].CLEAR}}" (click)="setupReport()">{{vari[0].CLEAR}}</button>
-        <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
+        <button class="btn" attr.title={{vari[0].DOWNLOAD}} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
-                <label class="wrap-lablel" attr.title="{{vari[0].CH_TYPE}}">{{vari[0].CH_TYPE}}</label><span class="required">*</span>
+                <label class="wrap-lablel" attr.title={{vari[0].CH_TYPE}}>{{vari[0].CH_TYPE}}</label><span class="required">*</span>
                 <select [(ngModel)]="chType" multiple size="8" class="form-control">
                     <option *ngFor="let temp of chTypes" [ngValue]="temp.chType">{{temp.chType}}</option>
                 </select>
             </div>
             <div class="col-md-12">
                 <input [(ngModel)]="includeInactive" (focus)="helpModalListener(vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')" type="checkbox" name="group-type" (ngModelChange)="inactiveChange()">
-                <label class="wrap-lablel" attr.title="{{vari[0].INCLUDE_INACTIVE_TYPES}}">{{vari[0].INCLUDE_INACTIVE_TYPES}}</label>
+                <label class="wrap-lablel" attr.title={{vari[0].INCLUDE_INACTIVE_TYPES}}>{{vari[0].INCLUDE_INACTIVE_TYPES}}</label>
             </div>
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
-                <label class="wrap-lablel" attr.title="{{vari[0].DATE_CREATED}}">{{vari[0].DATE_CREATED}}</label>
+                <label class="wrap-lablel" attr.title={{vari[0].DATE_CREATED}}>{{vari[0].DATE_CREATED}}</label>
             </div>
             <div class="col-md-6">
-                <label class="wrap-lablel" attr.title="{{vari[0].DATE_FROM}}">{{vari[0].DATE_FROM}}</label> 
+                <label class="wrap-lablel" attr.title={{vari[0].DATE_FROM}}>{{vari[0].DATE_FROM}}</label> 
                 <tip-date-field type="date" className="form-control" 
                     [(value)]="fromDate"
                     min="1900-01-01"
@@ -35,7 +35,7 @@
                 ></tip-date-field>
             </div>
             <div class="col-md-6">
-                <label class="wrap-lablel" attr.title="{{vari[0].DATE_TO}}">{{vari[0].DATE_TO}}</label> 
+                <label class="wrap-lablel" attr.title={{vari[0].DATE_TO}}>{{vari[0].DATE_TO}}</label> 
                 <tip-date-field type="date" className="form-control" 
                     [(value)]="toDate"
                     min="1900-01-01"
@@ -46,58 +46,58 @@
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" attr.title="{{vari[0].REPORT_OPTION}}">{{vari[0].REPORT_OPTION}}</legend>
+                <legend class="scheduler-border" attr.title={{vari[0].REPORT_OPTION}}>{{vari[0].REPORT_OPTION}}</legend>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="reportOption" value="report" type="radio" name="report-type"  (focus)="helpModalListener(vari[0].VIEW_REPORT, 'View_Report')">
-                    <label class="wrap-lablel" attr.title="{{vari[0].VIEW_REPORT}}">{{vari[0].VIEW_REPORT}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].VIEW_REPORT}}>{{vari[0].VIEW_REPORT}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="reportOption" value="chart" type="radio" name="report-type"  (focus)="helpModalListener(vari[0].VIEW_CHART, 'View_Chart')">
-                    <label class="wrap-lablel" attr.title="{{vari[0].VIEW_CHART}}">{{vari[0].VIEW_CHART}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].VIEW_CHART}}>{{vari[0].VIEW_CHART}}</label>
                 </div>
                 
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
+                <legend class="scheduler-border" attr.title={{vari[0].GROUP_BY}}>{{vari[0].GROUP_BY}}</legend>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" value="partNumber" type="radio" name="group-type">
-                    <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].PART_NUMBER}}>{{vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].CAUSE_CODE, 'Cause_Code')" value="causeCode" type="radio" name="group-type">
-                    <label class="wrap-lablel" attr.title="{{vari[0].CAUSE_CODE}}">{{vari[0].CAUSE_CODE}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].CAUSE_CODE}}>{{vari[0].CAUSE_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].PROJECT, 'Project')" value="project" type="radio" name="group-type">
-                    <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].PROJECT}}>{{vari[0].PROJECT}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].CONTRACT, 'Contract')" value="contract" type="radio" name="group-type">
-                    <label class="wrap-lablel" attr.title="{{vari[0].CONTRACT}}">{{vari[0].CONTRACT}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].CONTRACT}}>{{vari[0].CONTRACT}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group')" value="productGroup" type="radio" name="group-type">
-                    <label class="wrap-lablel" attr.title="{{vari[0].PRODUCT_GROUP}}">{{vari[0].PRODUCT_GROUP}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].PRODUCT_GROUP}}>{{vari[0].PRODUCT_GROUP}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].PRODUCT_SUB_GROUP, 'Product_Sub_Group')" value="productSubgroup" type="radio" name="group-type">
-                    <label class="wrap-lablel" attr.title="{{vari[0].PRODUCT_SUB_GROUP}}">{{vari[0].PRODUCT_SUB_GROUP}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].PRODUCT_SUB_GROUP}}>{{vari[0].PRODUCT_SUB_GROUP}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].COMPLAINT_CODE, 'Complaint_Code')" value="complaintCode" type="radio" name="group-type">
-                    <label class="wrap-lablel" attr.title="{{vari[0].COMPLAINT_CODE}}">{{vari[0].COMPLAINT_CODE}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].COMPLAINT_CODE}}>{{vari[0].COMPLAINT_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" value="conclusionCode" type="radio" name="group-type"  (focus)="helpModalListener(vari[0].CONCLUSION_CODE, 'Conclusion_Code')"> 
-                    <label class="wrap-lablel" attr.title="{{vari[0].CONCLUSION_CODE}}">{{vari[0].CONCLUSION_CODE}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].CONCLUSION_CODE}}>{{vari[0].CONCLUSION_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" value="resultCode" type="radio" name="group-type"  (focus)="helpModalListener(vari[0].RESULT_CODE, 'Result_Code')">
-                    <label class="wrap-lablel" attr.title="{{vari[0].RESULT_CODE}}">{{vari[0].RESULT_CODE}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].RESULT_CODE}}>{{vari[0].RESULT_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer')" value="customer" type="radio" name="group-type">
-                    <label class="wrap-lablel" attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].CUSTOMER}}>{{vari[0].CUSTOMER}}</label>
                 </div>
             </fieldset>
         </div>
@@ -106,7 +106,7 @@
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             
                 <div class="col-md-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].CH_NUMBER}}">{{vari[0].CH_NUMBER}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].CH_NUMBER}}>{{vari[0].CH_NUMBER}}</label>
                 </div>
                 <div class="col-md-12">
                     <input id="chNumber" type="text" class="form-control" capitalize="true" list="chNumberMRUValues" [(ngModel)]="domain.chNumber" (focus)="helpModalListener(vari[0].CH_NUMBER, 'CH_Number')" capitalize="true" name="none" autocomplete="off">
@@ -119,7 +119,7 @@
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             
                 <div class="col-md-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].PART_NUMBER}}>{{vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-12">
                     <input id="partNumber" type="text" class="form-control" capitalize="true" list="partNumberMRUValues" [(ngModel)]="partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" capitalize="true" name="none" autocomplete="off">
@@ -133,7 +133,7 @@
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             
                 <div class="col-md-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].CUSTOMER}}>{{vari[0].CUSTOMER}}</label>
                 </div>
                 <div class="col-md-12">
                     <input id="customer" type="text" class="form-control" list="customerMRUValues" [(ngModel)]="customer" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer')" capitalize="true" name="none" autocomplete="off">
@@ -147,7 +147,7 @@
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             
                 <div class="col-md-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].ASSIGNED_TO}}">{{vari[0].ASSIGNED_TO}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].ASSIGNED_TO}}>{{vari[0].ASSIGNED_TO}}</label>
                 </div>
                 <div class="col-md-12">
                     <input type="text" class="form-control" [(ngModel)]="assignedTo" (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To')" autocomplete="off" name="none" maxlength="8">
@@ -158,7 +158,7 @@
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             
                 <div class="col-md-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].ASSIGNEE_DEPARTMENT}}">{{vari[0].ASSIGNEE_DEPARTMENT}}</label>
+                    <label class="wrap-lablel" attr.title={{vari[0].ASSIGNEE_DEPARTMENT}}>{{vari[0].ASSIGNEE_DEPARTMENT}}</label>
                 </div>
                 <div class="col-md-12">
                     <input type="text" class="form-control" [(ngModel)]="department" (focus)="helpModalListener(vari[0].ASSIGNEE_DEPARTMENT, 'Assignee_Department')" autocomplete="off" name="none" maxlength="20">
@@ -170,29 +170,29 @@
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
-                <label class="wrap-lablel" attr.title="{{vari[0].CH_STATUS}}">{{vari[0].CH_STATUS}}</label>
+                <label class="wrap-lablel" attr.title={{vari[0].CH_STATUS}}>{{vari[0].CH_STATUS}}</label>
                 <select [(ngModel)]="status" multiple size="8" class="form-control">
                     <option *ngFor="let temp of statusList" [ngValue]="temp.id">{{temp.display}}</option>
                 </select>
             </div>
             <div class="col-md-12">
-                <button type="button" class="btn btn-primary" (click)="selectOpenStati()" attr.title="{{vari[0].ALL_OPEN}}" ><div class="fixed-length" style="width: 80px;">{{vari[0].ALL_OPEN}}</div></button>
-                <button type="button" class="btn btn-primary" (click)="clearStati()" attr.title="{{vari[0].CLEAR}}" ><div class="fixed-length" style="width: 80px;">{{vari[0].CLEAR}}</div></button>
+                <button type="button" class="btn btn-primary" (click)="selectOpenStati()" attr.title={{vari[0].ALL_OPEN}} ><div class="fixed-length" style="width: 80px;">{{vari[0].ALL_OPEN}}</div></button>
+                <button type="button" class="btn btn-primary" (click)="clearStati()" attr.title={{vari[0].CLEAR}} ><div class="fixed-length" style="width: 80px;">{{vari[0].CLEAR}}</div></button>
             </div>
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12 pull-right">
                 <input [(ngModel)]="showSql" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query')" type="checkbox" name="group-type" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'">
-                <label class="wrap-lablel" attr.title="{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}">{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                <label class="wrap-lablel" attr.title={{vari[0].SHOW_SQL_QUERY_ON_REPORT}}>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
             </div>
         </div>
     </div>
 </div>
 
 
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-part-number-find-form [lang]="vari[0]"  (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-customer-find-form [lang]="vari[0]" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-department-find-form [lang]="vari[0]" (onOkClicked)="departmentFindFormGridClickOK($event)" ></tip-department-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="findFormLoaded.loginId" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.partNumber"  (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-customer-find-form [lang]="vari[0]" *ngIf="findFormLoaded.customer" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-department-find-form [lang]="vari[0]" *ngIf="findFormLoaded.department" (onOkClicked)="departmentFindFormGridClickOK($event)" ></tip-department-find-form>
 
 <tip-download-file [vari]="vari"></tip-download-file>
