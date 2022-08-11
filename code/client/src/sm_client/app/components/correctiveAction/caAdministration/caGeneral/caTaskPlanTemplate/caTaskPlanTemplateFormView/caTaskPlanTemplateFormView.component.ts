@@ -170,7 +170,6 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     setMemoAndAttachment() : void {
-        // this.getMemo();
         this.caCodeAttachmentSettings.isViewOnly = this.readOnly || this.domain.isRecordEdited();
         this.caCodeAttachmentSettings.businessUnit = lodash.get(this.selectedRelation, 'businessUnit', '');
         this.caCodeAttachmentSettings.attachmentGrp = lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0);

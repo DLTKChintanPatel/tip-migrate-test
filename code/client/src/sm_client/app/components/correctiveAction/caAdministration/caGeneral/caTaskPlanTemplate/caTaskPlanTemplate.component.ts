@@ -38,21 +38,6 @@ export class CaTaskPlanTemplate extends BaseComponentController implements OnIni
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-    // reactivateSelectedRecord() {
-    //     let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-    //     warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_PLAN_TEMPLATE);
-    //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-    //         .then(response => {
-    //             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-    //                 this.deleteOrReactivateSelectedRecord(true);
-    //             }
-    //         });
-    // }
-
-    // deleteSelectedRecord() {
-    //     this.deleteOrReactivateSelectedRecord(false);
-    // }
     
     deleteSelectedRecord() {
         let params: CaTaskPlanTemplateNameDeleteRequestDTO = {
@@ -62,13 +47,8 @@ export class CaTaskPlanTemplate extends BaseComponentController implements OnIni
             "queryLbu":                this.domain.queryData.usingChildren,
         };
         this.caTaskPlanTemplateService.deleteCaTaskPlanUpperData(params)
-            .subscribe(data => {
-                // if (data.message) {
-                //     let warningMessage = this.getVariMessage(data.message);
-                //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                // } else {
-                    this.headerButtonRowComponent.removeFromGrid();
-                // }
+            .subscribe(() => {
+                this.headerButtonRowComponent.removeFromGrid();
             });
     }
 }
