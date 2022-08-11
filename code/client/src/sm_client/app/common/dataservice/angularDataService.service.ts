@@ -947,7 +947,14 @@ import { SupplierSiteCodesRequestDTO } from './dto/supplierSiteCodesRequestDTO.m
 import { SupplierSiteCodesResponseDTO } from './dto/supplierSiteCodesResponseDTO.model';
 import { GetCalRecordRequestDTO } from './dto/getCalRecordRequestDTO.model';
 import { GetCalRecordResponseDTO } from './dto/getCalRecordResponseDTO.model';
-
+import { CaTaskPlanCaCodeTemplateDeleteRequestDTO } from './dto/caTaskPlanCaCodeTemplateDeleteRequestDTO.model';
+import { CaTaskPlanCaCodeTemplateSaveRequestDTO } from './dto/caTaskPlanCaCodeTemplateSaveRequestDTO.model';
+import { CaTaskPlanTemplateNameDeleteRequestDTO } from './dto/caTaskPlanTemplateNameDeleteRequestDTO.model';
+import { CaTaskPlanTemplateNameRequestDTO } from './dto/caTaskPlanTemplateNameRequestDTO.model';
+import { CaTaskPlanTemplateNameResponseDTO } from './dto/caTaskPlanTemplateNameResponseDTO.model';
+import { CaTemplateNameListRequestDTO } from './dto/caTemplateNameListRequestDTO.model';
+import { CaTemplateNameListResponseDTO } from './dto/caTemplateNameListResponseDTO.model';
+import { SaveCaTaskPlanTemplateUpperDTO } from './dto/saveCaTaskPlanTemplateUpperDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3858,6 +3865,30 @@ export class AngularDataService {
 
     getCalRecord(params: GetCalRecordRequestDTO) {
         return this.doPut<GetCalRecordResponseDTO>("gt/getCalRecord", params);
+    }
+
+    deleteCaTaskPlanUpperData(params: CaTaskPlanTemplateNameDeleteRequestDTO) {
+        return this.doPut<void>('caGeneral/deleteTaskPlanUpperData', params);
+    }
+
+    getCaTemplateNameList(params: CaTemplateNameListRequestDTO) {
+        return this.doPut<CaTemplateNameListResponseDTO>('caGeneral/getTemplateNameList', params);
+    }
+
+    saveCaTaskPlanUpperData(params: SaveCaTaskPlanTemplateUpperDTO) {
+        return this.doPut<CaTemplateNameListResponseDTO>('caGeneral/saveTaskPlanUpperData', params);
+    }
+
+    getCaTaskPlanTemplateNameData(params: CaTaskPlanTemplateNameRequestDTO, hideLoadPanel?: any) {
+        return this.doPut<CaTaskPlanTemplateNameResponseDTO>('caGeneral/getCaTaskPlanTemplateNameData', params, hideLoadPanel);
+    }
+
+    deleteCaCodeTemplateData(params: CaTaskPlanCaCodeTemplateDeleteRequestDTO) {
+        return this.doPut<CaTaskPlanTemplateNameResponseDTO>('caGeneral/deleteCaCodeTemplateData', params);
+    }
+
+    saveCaTaskPlanCaCodeTemplate(params: CaTaskPlanCaCodeTemplateSaveRequestDTO) {
+        return this.doPut<CaTaskPlanTemplateNameResponseDTO>('caGeneral/saveCaTaskPlanCaCodeTemplate', params);
     }
 }
 
