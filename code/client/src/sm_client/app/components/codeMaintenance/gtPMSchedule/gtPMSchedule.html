@@ -204,85 +204,79 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <form>
-                                <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" attr.title="{{vari[0].REPORT_SELECTION}}">{{vari[0].REPORT_SELECTION}}</legend>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" [(ngModel)]="record.reportSelection" value="D" [ngModelOptions]="{standalone: true}"
-                                            (focus)="helpModalListener(vari[0].DATE_SCHEDULED, 'Report_Selection', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:21')" />
-                                            <label>{{vari[0].DATE_SCHEDULED}}</label>
-                                        </div>
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" attr.title="{{vari[0].REPORT_SELECTION}}">{{vari[0].REPORT_SELECTION}}</legend>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" [(ngModel)]="record.reportSelection" value="D" name="dateScheduled"
+                                        (focus)="helpModalListener(vari[0].DATE_SCHEDULED, 'Report_Selection', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:21')" />
+                                        <label>{{vari[0].DATE_SCHEDULED}}</label>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" [(ngModel)]="record.reportSelection" value="P" [ngModelOptions]="{standalone: true}"
-                                            (focus)="helpModalListener(vari[0].PM_SCHEDULE_OVERDUE, 'Report_Selection', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:22')" />
-                                            <label>{{vari[0].PM_SCHEDULE_OVERDUE}}</label>
-                                        </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" [(ngModel)]="record.reportSelection" value="P" name="scheduleOverdue"
+                                        (focus)="helpModalListener(vari[0].PM_SCHEDULE_OVERDUE, 'Report_Selection', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:22')" />
+                                        <label>{{vari[0].PM_SCHEDULE_OVERDUE}}</label>
                                     </div>
-                                </fieldset>
-                            </form>
+                                </div>
+                            </fieldset>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <form>
-                                <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" attr.title="{{vari[0].REPORT_OPTION}}">{{vari[0].REPORT_OPTION}}</legend>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" [(ngModel)]="record.reportOption" value="P" [ngModelOptions]="{standalone: true}"
-                                            (focus)="helpModalListener(vari[0].ALL_GAGES_ASSETS, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:23')" />
-                                            <label>{{vari[0].ALL_GAGES_ASSETS}}</label>
-                                        </div>
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" attr.title="{{vari[0].REPORT_OPTION}}">{{vari[0].REPORT_OPTION}}</legend>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" [(ngModel)]="record.reportOption" value="P" name="allGagesAssets"
+                                        (focus)="helpModalListener(vari[0].ALL_GAGES_ASSETS, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:23')" />
+                                        <label>{{vari[0].ALL_GAGES_ASSETS}}</label>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" [(ngModel)]="record.reportOption" value="E" [ngModelOptions]="{standalone: true}"
-                                            (focus)="helpModalListener(vari[0].GT_CALIBRATED_EXT, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:24')" />
-                                            <label>{{vari[0].GT_CALIBRATED_EXT}}</label>
-                                        </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" [(ngModel)]="record.reportOption" value="E" name="gtCalibratedExternally"
+                                        (focus)="helpModalListener(vari[0].GT_CALIBRATED_EXT, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:24')" />
+                                        <label>{{vari[0].GT_CALIBRATED_EXT}}</label>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" [(ngModel)]="record.reportOption" value="I" [ngModelOptions]="{standalone: true}"
-                                            (focus)="helpModalListener(vari[0].GT_CALIBRATED_INT, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:25')" />
-                                            <label>{{vari[0].GT_CALIBRATED_INT}}</label>
-                                        </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" [(ngModel)]="record.reportOption" value="I" name="gtCalibratedInternally"
+                                        (focus)="helpModalListener(vari[0].GT_CALIBRATED_INT, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:25')" />
+                                        <label>{{vari[0].GT_CALIBRATED_INT}}</label>
                                     </div>
-                                </fieldset>
-                            </form>
+                                </div>
+                            </fieldset>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <form>
-                                <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" attr.title="{{vari[0].ORDER_BY}}">{{vari[0].ORDER_BY}}</legend>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" [(ngModel)]="record.orderBy" value="D" [ngModelOptions]="{standalone: true}"
-                                            (focus)="helpModalListener(vari[0].DATE_CALIBRATION_DUE, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:26')" />
-                                            <label>{{vari[0].DATE_CALIBRATION_DUE}}</label>
-                                        </div>
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" attr.title="{{vari[0].ORDER_BY}}">{{vari[0].ORDER_BY}}</legend>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" [(ngModel)]="record.orderBy" value="D" name="dateCalibrationDue"
+                                        (focus)="helpModalListener(vari[0].DATE_CALIBRATION_DUE, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:26')" />
+                                        <label>{{vari[0].DATE_CALIBRATION_DUE}}</label>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" [(ngModel)]="record.orderBy" value="A" [ngModelOptions]="{standalone: true}"
-                                            (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:27')" />
-                                            <label>{{vari[0].ASSET_NUMBER}}</label>
-                                        </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" [(ngModel)]="record.orderBy" value="A" name="assetNumber"
+                                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:27')" />
+                                        <label>{{vari[0].ASSET_NUMBER}}</label>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" [(ngModel)]="record.orderBy" value="G" [ngModelOptions]="{standalone: true}"
-                                            (focus)="helpModalListener(vari[0].GT_LOGIN_ID, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:28')" />
-                                            <label>{{vari[0].GT_LOGIN_ID}}</label>
-                                        </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" [(ngModel)]="record.orderBy" value="G" name="gtLoginId"
+                                        (focus)="helpModalListener(vari[0].GT_LOGIN_ID, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:28')" />
+                                        <label>{{vari[0].GT_LOGIN_ID}}</label>
                                     </div>
-                                </fieldset>
-                            </form>
+                                </div>
+                            </fieldset>
                         </div>
                     </div>
                 </div>

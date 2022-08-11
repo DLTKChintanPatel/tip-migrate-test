@@ -21,6 +21,7 @@ import { AssetStatusFindFormComponent, AssetStatusFindFormEvent } from '../../co
 import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
 import { AssetCategoryFindFormComponent, AssetCategoryFindFormEvent } from '../../common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component';
 import { GtPmScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/gtPmScheduleDTO.model';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
 	selector: 'gt-pm-schedule',
@@ -149,8 +150,8 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
             this.gtPMScheduleService.addMRUEntry('workCenterMRU', this.record.workCenter);
         }
         let params: GtPmScheduleDTO = {
-            "dateCreatedFrom":  this.record.dateCreatedFrom,
-            "dateCreatedTo":    this.record.dateCreatedTo,
+            "dateCreatedFrom":  dateToFrmtDate(this.record.dateCreatedFrom),
+            "dateCreatedTo":    dateToFrmtDate(this.record.dateCreatedTo),
             "toolNum":          this.record.toolNum ? this.record.toolNum : "",
             "toolNumDesc":      this.record.toolNumDesc ? this.record.toolNumDesc : "",
             "category":         this.record.category ? this.record.category : "",
@@ -194,7 +195,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
 
     openAssetTypeFindForm() {
         this.toolTypeFindForm.loadComponent().then(component => {
-            component.showFindForm(undefined, true);
+            component.showFindForm(undefined);
         });
     }
 
@@ -206,7 +207,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
 
     openStockRoomForm() {
         this.stockRoomFindForm.loadComponent().then(component => {
-            component.showFindForm(undefined, true);
+            component.showFindForm(undefined);
         });
     }
 
@@ -306,8 +307,8 @@ interface QueryValues{
     filterUses?: boolean;
     filterInterval?: boolean;
     filterQuarterly?: boolean;
-    dateCreatedFrom?: any;
-    dateCreatedTo?: any;
+    dateCreatedFrom?: Date;
+    dateCreatedTo?: Date;
     workCenter?: string;
     toolNum?: string;
     toolNumDesc?: string;
