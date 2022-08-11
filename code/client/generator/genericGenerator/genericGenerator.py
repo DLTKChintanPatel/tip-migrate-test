@@ -46,14 +46,20 @@ def makeAndUpdateFiles(frmDir, toDir):
 
 
 frmPath = "./generator/genericGenerator/" + emptyGeneric
+
+if not os.path.isdir(basePath):
+    os.mkdir(basePath)
+    print("Generating path for modules...")
+
+basePath = basePath + parentModuleName + "/"
 toPath = basePath + moduleName
 
-
-if os.path.isdir(basePath + moduleName):
-    print("Directory for " + moduleName + " already exists...")
+if not os.path.isdir(basePath):
+    print("Please generate parent module first...")
 else:
-    os.mkdir(toPath)
-
-    makeAndUpdateFiles(frmPath, toPath)
-
-    print(moduleName + " generation complete...")
+    if os.path.isdir(basePath + moduleName):
+        print("Directory for " + moduleName + " already exists...")
+    else:
+        os.mkdir(toPath)
+        makeAndUpdateFiles(frmPath, toPath)
+        print(moduleName + " generation complete...")
