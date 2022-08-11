@@ -1,4 +1,4 @@
-// LINT_TAG 74F15FA283901810C1B8877A61CA3034180334314463F0D7E26569657567A949
+// LINT_TAG 65C18FFDA2A060FA38F6D102AB6E9EF473569A35F2383839241FCFCD399118AD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -519,6 +519,8 @@ public class NonconformanceGeneralService extends BaseDAO {
                 if (request.getOldRecordKey() != 0) {
                     nonconformanceGeneralDAO.deleteTaskCodeTemplateData(request.getOldRecordKey());
                 }
+                request.getTaskPlanTemplateLowerData().get(i).setDateModified(dateUtils.getCurrentUTCDate());
+                request.getTaskPlanTemplateLowerData().get(i).setWhoModified(userInfo.getLoginId());
                 NcTaskPlanTemplateLower ncTaskPlanTemplateLower = new NcTaskPlanTemplateLower();
                 PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), ncTaskPlanTemplateLower);
 //                if(memo Text updateRelation){
@@ -569,6 +571,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             obj.setTemplateUlsn(ncTaskPlanTemplateUpperNext.getNextId());
         }
         obj.setDateModified(dateUtils.getCurrentUTCDate());
+        obj.setWhoModified(userInfo.getLoginId());
         nonconformanceGeneralDAO.saveTaskPlanUpperData(obj);
         TemplateNameListRequestDTO res = new TemplateNameListRequestDTO();
         res.setTemplateName(request.getLastQueriedTemplateName());
