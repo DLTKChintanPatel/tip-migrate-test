@@ -28,7 +28,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-9 col-md-9 text-right">
                             <label class="wrap-lablel" style="width:170px;" [attr.title]="vari[0].SET_THE_INITIAL_DM_REVISION_TO">{{vari[0].SET_THE_INITIAL_DM_REVISION_TO}}</label>
-                            <input type="checkbox" [disabled]="!canEdit" TipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="sessionVar.enableRev"
+                            <input type="checkbox" [disabled]="!canEdit"  [(ngModel)]="sessionVar.enableRev"
                             (focus)="helpModalListener(vari[0].SET_THE_INITIAL_DM_REVISION_TO, 'Set_Initial_DM_Revision', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:2')" >
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">

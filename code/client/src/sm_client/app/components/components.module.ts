@@ -63,7 +63,7 @@ import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/d
 import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType.module";
 import { NcProcessReportTypeModule } from "./nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType.module";
 import { CaTaskPlanTemplateModule } from "./correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.module";
-NotificationTemplateModule } from "./serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.module";
+import { SnNotificationTemplateModule } from "./serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.module";
 import { TemperatureControllerMaterialModule } from "./temperatureControlledMaterial/temperatureControllerMaterial.module";
 import { DocumentManagementModule } from "./documentManagement/documentManagement.module";
 import { ErrorModule } from "./error/error.module";
