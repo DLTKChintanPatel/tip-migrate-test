@@ -919,6 +919,9 @@ import { ChPersonListRequestDTO } from './dto/chPersonListRequestDTO.model';
 import { ChPersonListResp } from './dto/chPersonListResp.model';
 import { ChApprovalGroupListRequestDTO } from './dto/chApprovalGroupListRequestDTO.model';
 import { ChApprovalGroupListResp } from './dto/chApprovalGroupListResp.model';
+import { dmPwAdminResponseDTO } from './dto/dmPwAdminResponseDTO.model';
+import { DmTypeRequestDTO } from './dto/dmTypeRequestDTO.model';
+import { DMTypeResponseDTO } from './dto/dMTypeResponseDTO.model';
 
 
 
@@ -3752,6 +3755,13 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<SaveNotificationTemplateDTO>("notificationTemplate/deleteNotificationTemplate", params);
     }
 
+    getDmPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<dmPwAdminResponseDTO>('dm/pwAdmin', params);
+    }
+
+    getDmType(params: DmTypeRequestDTO) {
+        return this.doPut<DMTypeResponseDTO>('dm/dmType', params);
+    }
 
 }
 

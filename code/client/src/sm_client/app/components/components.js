@@ -1,4 +1,4 @@
-// LINT_TAG 577D9313ABD0B5985DE1BDF86AE9EDA2BB0459D4D08AE9DD16F3797EF4FF6D21
+// LINT_TAG C564BF739007EC46CCC783B2185A75282AC1748C503411423A1E37D67F44374A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -119,10 +119,10 @@ import './codeMaintenance/gtType/gtType';
 //import './codeMaintenance/assetStatus/assetStatus';
 //import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
 //import DataService from '../common/dataservice/dataService';
-import error from './error/error';
+// import error from './error1/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
-import './documentManagement/documentManagement';
+// import './documentManagement/documentManagement';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -241,7 +241,7 @@ export default angular.module('app.components', [
     'app.itemmaster',
     'app.ncprocessreporttype',
     'app.ncreports',
-    error.name,
+    // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
     'app.receivinginspection',
@@ -296,7 +296,7 @@ export default angular.module('app.components', [
     'app.gtassethistory',
     'app.defaultcalibration',
     'app.gttype',
-    'app.documentmanagement',
+    // 'app.documentmanagement',
     'app.gtmaster',
     'app.assetrepair',
     'app.assetinventory',

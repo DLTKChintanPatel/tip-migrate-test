@@ -61,6 +61,8 @@ import { DmNotificationTemplateModule } from "./documentManagement/dmNotificatio
 import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
 import { SnNotificationTemplateModule } from "./serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.module";
 import { TemperatureControllerMaterialModule } from "./temperatureControlledMaterial/temperatureControllerMaterial.module";
+import { DocumentManagementModule } from "./documentManagement/documentManagement.module";
+import { ErrorModule } from "./error/error.module";
 
 @NgModule({
   imports: [
@@ -125,6 +127,8 @@ import { TemperatureControllerMaterialModule } from "./temperatureControlledMate
     NcNotificationTemplateModule,
     SnNotificationTemplateModule,
     TemperatureControllerMaterialModule,
+    DocumentManagementModule,
+    ErrorModule,
   ],
   entryComponents: []
 })

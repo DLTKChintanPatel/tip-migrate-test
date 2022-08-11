@@ -5,102 +5,58 @@
                 <fieldset class="scheduler-border">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12 col-md-12" style="padding-left: 0;">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.canEdit" ng-model="vm.sessionVar.enable"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_SESSION_VARIABLES, 'Enable_Session_Variables', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:0')" >
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].ENABLE_SESSION_VARIABLES}}</label>
+                            <input type="checkbox" TipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!canEdit" [(ngModel)]="sessionVar.enable"
+                            (focus)="helpModalListener(vari[0].ENABLE_SESSION_VARIABLES, 'Enable_Session_Variables', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:0')" >
+                            <label class="wrap-lablel" style="width:170px;" [attr.title]="vari[0].SET_THE_INITIAL_DM_REVISION_TO">{{vari[0].ENABLE_SESSION_VARIABLES}}</label>
                         </div>
                     </div>
                 </fieldset><br>
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WHEN_CRATING_A_DOCUMENT}}">{{vm.vari[0].WHEN_CRATING_A_DOCUMENT}}</legend>
+                    <legend class="scheduler-border" [attr.title]="vari[0].WHEN_CRATING_A_DOCUMENT">{{vari[0].WHEN_CRATING_A_DOCUMENT}}</legend>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-9 col-md-9 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_TYPE_SELECT }}">{{vm.vari[0].DM_TYPE_SELECT}}</label>
+                            <label class="wrap-lablel" style="width:170px;" [attr.title]="vari[0].DM_TYPE_SELECT">{{vari[0].DM_TYPE_SELECT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" ng-disabled="!vm.canEdit" class="form-control" ng-model="vm.sessionVar.dmType" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DM_TYPE_SELECT, 'DM_Type', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:1')">
-                            <span ng-click="vm.openDmTypeFindForm()" ng-if="vm.canEdit" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <input type="text" [disabled]="!canEdit" class="form-control" [(ngModel)]="sessionVar.dmType" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DM_TYPE_SELECT, 'DM_Type', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:1')">
+                            <span (click)="openDmTypeFindForm()" *ngIf="canEdit" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                     </div>
-                    <!-- <div class="row margin-btn-rows">
-                        <div class="col-sm-9 col-md-9 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACQUIRE_A_DOCUMENT_USING_A_TWAIN_COMPLAINT_DEVICE}}">
-                                {{vm.vari[0].ACQUIRE_A_DOCUMENT_USING_A_TWAIN_COMPLAINT_DEVICE}}
-                            </label>
-                        </div>
-                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="" name="none" autocomplete="off">
-                        </div>
-                    </div> -->
                     <div class="row margin-btn-rows">
                         <div class="col-sm-9 col-md-9 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO}}</label>
-                            <input type="checkbox" ng-disabled="!vm.canEdit" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.sessionVar.enableRev"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO, 'Set_Initial_DM_Revision', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:2')" >
+                            <label class="wrap-lablel" style="width:170px;" [attr.title]="vari[0].SET_THE_INITIAL_DM_REVISION_TO">{{vari[0].SET_THE_INITIAL_DM_REVISION_TO}}</label>
+                            <input type="checkbox" [disabled]="!canEdit" TipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="sessionVar.enableRev"
+                            (focus)="helpModalListener(vari[0].SET_THE_INITIAL_DM_REVISION_TO, 'Set_Initial_DM_Revision', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:2')" >
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" maxlength="5" class="form-control" ng-disabled="vm.sessionVar.enableRev == 'F' || !vm.canEdit" ng-model="vm.sessionVar.initalRev" maxlength="5" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE, 'Set_Initial_DM_Revision', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:3')" >
+                            <input type="text" maxlength="5" class="form-control" [disabled]="sessionVar.enableRev == false || !canEdit" [(ngModel)]="sessionVar.initalRev" maxlength="5" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].ACCEPTABLE_ENTRY_EXAMPLE, 'Set_Initial_DM_Revision', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:3')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12 col-md-12 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}">{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE}}</label>
-                        </div>
-                        <!-- <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            {{vm.vari[0].LABEL_FOR_SESSION}}
-                        </div> -->
-                    </div>
-                    <!-- <div class="row margin-btn-rows">
-                        <div class="col-sm-9 col-md-9 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].USE_AUTO_FENERATED_TWAIN_DOCUMENT_NAME}}">{{vm.vari[0].USE_AUTO_FENERATED_TWAIN_DOCUMENT_NAME}}</label>
-                        </div>
-                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="">
-                        </div>
+                            <label class="wrap-lablel" style="width:170px;" [attr.title]="vari[0].ACCEPTABLE_ENTRY_EXAMPLE">{{vari[0].ACCEPTABLE_ENTRY_EXAMPLE}}</label>
+                        </div>            
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-9 col-md-9 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TWAIN_DEFAULT_FILE_EXTENSION }}">{{vm.vari[0].TWAIN_DEFAULT_FILE_EXTENSION}}</label>*
+                            <label class="wrap-lablel" [attr.title]="vari[0].TIME_UPDATED">{{vari[0].TIME_UPDATED}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <select class="form-control" ng-options="" ng-model="" style="width:80px; display:inline"></select>
-                        </div>
-                    </div> -->
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-9 col-md-9 text-right">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TIME_UPDATED }}">{{vm.vari[0].TIME_UPDATED}}</label>
-                        </div>
-                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.sessionVar.time" readonly name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TIME_UPDATED, 'TIME_UPDATED', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:4')" >
+                            <input type="text" class="form-control" [(ngModel)]="sessionVar.time" readonly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].TIME_UPDATED, 'TIME_UPDATED', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:4')" >
                         </div>
                     </div>
                 </fieldset>
             </div>
-            <button class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.canEdit" type="button" name="button"  ng-click="vm.updateSessionVars()">{{vm.vari[0].UPDATE_SESSION_VARS}}</button>
+            <button class="btn btn-sm btn-primary pull-right" [disabled]="!canEdit" type="button" name="button"  (click)="updateSessionVars()">{{vari[0].UPDATE_SESSION_VARS}}</button>
         </div>
     </div>
 </div>
 
-<!-- Warning Modal -->
-<div class="modal" id="sessionVariable" tabindex="-1" role="dialog" data-backdrop="static"
-    aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
 
-<tipdmtypefindform lang="vm.vari[0]" pagescope="vm"></tipdmtypefindform>
+
+<tip-dm-type-find-form  [lang]="vari[0]" *ngIf="dmTypeFindForm.componentLoaded" (onOkClicked)="dmTypeFindFormGridClickOK($event)" ></tip-dm-type-find-form>
