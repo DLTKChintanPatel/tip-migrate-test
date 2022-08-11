@@ -955,6 +955,9 @@ import { CaTaskPlanTemplateNameResponseDTO } from './dto/caTaskPlanTemplateNameR
 import { CaTemplateNameListRequestDTO } from './dto/caTemplateNameListRequestDTO.model';
 import { CaTemplateNameListResponseDTO } from './dto/caTemplateNameListResponseDTO.model';
 import { SaveCaTaskPlanTemplateUpperDTO } from './dto/saveCaTaskPlanTemplateUpperDTO.model';
+import { dmPwAdminResponseDTO } from './dto/dmPwAdminResponseDTO.model';
+import { DmTypeRequestDTO } from './dto/dmTypeRequestDTO.model';
+import { DMTypeResponseDTO } from './dto/dMTypeResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3804,7 +3807,7 @@ export class AngularDataService {
         return this.doPut<SaveNotificationTemplateDTO>("notificationTemplate/deleteNotificationTemplate", params);
     }
 
-    saveOrUpdateGTaskPlanTemplateUpper(params: GTaskPlanTemplateUpperResponseDTO) {
+ saveOrUpdateGTaskPlanTemplateUpper(params: GTaskPlanTemplateUpperResponseDTO) {
         return this.doPut<GTaskPlanTemplateUpperResponseDTO>('g/saveOrUpdateGTaskPlanTemplateUpper', params);
     }
 
@@ -3890,6 +3893,15 @@ export class AngularDataService {
     saveCaTaskPlanCaCodeTemplate(params: CaTaskPlanCaCodeTemplateSaveRequestDTO) {
         return this.doPut<CaTaskPlanTemplateNameResponseDTO>('caGeneral/saveCaTaskPlanCaCodeTemplate', params);
     }
+   getDmPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<dmPwAdminResponseDTO>('dm/pwAdmin', params);
+    }
+
+    getDmType(params: DmTypeRequestDTO) {
+        return this.doPut<DMTypeResponseDTO>('dm/dmType', params);
+    }
+
+
 }
 
  

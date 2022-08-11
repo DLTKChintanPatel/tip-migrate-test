@@ -1,4 +1,4 @@
-// LINT_TAG B67E85C6772F07B5A67AACC5C329DB45D843265D6ADD1026D03C518B5AC0A5B9
+// LINT_TAG C7D8A9F20DDA4C4EE159036B0A571F813CCD5738F86E005E9F42F0C9595B28B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -19,7 +19,7 @@ import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssig
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
-import './serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate';
+// import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
@@ -116,10 +116,10 @@ import './codeMaintenance/gtType/gtType';
 //import './codeMaintenance/assetStatus/assetStatus';
 //import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
 //import DataService from '../common/dataservice/dataService';
-import error from './error/error';
+// import error from './error1/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
-import './documentManagement/documentManagement';
+// import './documentManagement/documentManagement';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -149,7 +149,7 @@ import lotCertificationLetter from './receivingInspection/riReports/riLotCertifi
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 // import caNotificationTemplate fro./correctiveAction/caAdministration/caNotificationTemplate1/caNotificationTemplateate";
 // import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate1/ncNotificationTemplate";
-import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
+// import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
 // import chNotificationTemplate fro./complaintHandling/chNotificationTemplate1/chNotificationTemplateate";
 // import dmNotificationTemplate fro./documentManagement/dmNotificationTemplate1/dmNotificationTemplateate';
 // import amNotificationTemplate from './auditAdministration/amNotificationTemplate1/amNotificationTemplate';
@@ -236,7 +236,7 @@ export default angular.module('app.components', [
     'app.workinstruction',
     'app.itemmaster',
     'app.ncreports',
-    error.name,
+    // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
     'app.receivinginspection',
@@ -290,7 +290,7 @@ export default angular.module('app.components', [
     // 'app.gtassethistory',
     'app.defaultcalibration',
     'app.gttype',
-    'app.documentmanagement',
+    // 'app.documentmanagement',
     'app.gtmaster',
     'app.assetrepair',
     'app.assetinventory',
@@ -318,7 +318,7 @@ export default angular.module('app.components', [
     tcSessionVariables.name,
     'app.viewdpmresults',
     'app.snparams',
-    'app.snnotificationtemplate',
+    // 'app.snnotificationtemplate',
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
     recordToolUsage.name,
@@ -331,7 +331,7 @@ export default angular.module('app.components', [
     // riSkipLotGeneral.name,
     // "app.fracas",
     // ncNotificationTemplate.name,
-    gtNotificationTemplate.name,
+    // gtNotificationTemplate.name,
     // chNotificationTemplate.name,
     // dmNotificationTemplate.name,
     // caNotificationTemplate.name,
