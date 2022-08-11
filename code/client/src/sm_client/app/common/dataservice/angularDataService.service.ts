@@ -955,6 +955,10 @@ import { CaTaskPlanTemplateNameResponseDTO } from './dto/caTaskPlanTemplateNameR
 import { CaTemplateNameListRequestDTO } from './dto/caTemplateNameListRequestDTO.model';
 import { CaTemplateNameListResponseDTO } from './dto/caTemplateNameListResponseDTO.model';
 import { SaveCaTaskPlanTemplateUpperDTO } from './dto/saveCaTaskPlanTemplateUpperDTO.model';
+import { CaLetterUpdateSaveRequestDTO } from './dto/caLetterUpdateSaveRequestDTO.model';
+import { CaLetterRequestDTO } from './dto/caLetterRequestDTO.model';
+import { CaLetterListResponseDTO } from './dto/caLetterListResponseDTO.model';
+import { CaLetterUpdateSaveResponseDTO } from './dto/caLetterUpdateSaveResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3889,6 +3893,14 @@ export class AngularDataService {
 
     saveCaTaskPlanCaCodeTemplate(params: CaTaskPlanCaCodeTemplateSaveRequestDTO) {
         return this.doPut<CaTaskPlanTemplateNameResponseDTO>('caGeneral/saveCaTaskPlanCaCodeTemplate', params);
+    }
+
+    getCaLetterList(params: CaLetterRequestDTO) {
+        return this.doPut<CaLetterListResponseDTO>('ca/getCaLetterList', params);
+    }
+
+    updateSaveCaLetterRecord(params: CaLetterUpdateSaveRequestDTO) {
+        return this.doPut<CaLetterUpdateSaveResponseDTO>('ca/updateSaveCaLetterRecord', params);
     }
 }
 
