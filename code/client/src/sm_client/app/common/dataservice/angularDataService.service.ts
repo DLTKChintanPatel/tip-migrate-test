@@ -947,7 +947,118 @@ import { SupplierSiteCodesRequestDTO } from './dto/supplierSiteCodesRequestDTO.m
 import { SupplierSiteCodesResponseDTO } from './dto/supplierSiteCodesResponseDTO.model';
 import { GetCalRecordRequestDTO } from './dto/getCalRecordRequestDTO.model';
 import { GetCalRecordResponseDTO } from './dto/getCalRecordResponseDTO.model';
-
+import { CaTaskPlanCaCodeTemplateDeleteRequestDTO } from './dto/caTaskPlanCaCodeTemplateDeleteRequestDTO.model';
+import { CaTaskPlanCaCodeTemplateSaveRequestDTO } from './dto/caTaskPlanCaCodeTemplateSaveRequestDTO.model';
+import { CaTaskPlanTemplateNameDeleteRequestDTO } from './dto/caTaskPlanTemplateNameDeleteRequestDTO.model';
+import { CaTaskPlanTemplateNameRequestDTO } from './dto/caTaskPlanTemplateNameRequestDTO.model';
+import { CaTaskPlanTemplateNameResponseDTO } from './dto/caTaskPlanTemplateNameResponseDTO.model';
+import { CaTemplateNameListRequestDTO } from './dto/caTemplateNameListRequestDTO.model';
+import { CaTemplateNameListResponseDTO } from './dto/caTemplateNameListResponseDTO.model';
+import { SaveCaTaskPlanTemplateUpperDTO } from './dto/saveCaTaskPlanTemplateUpperDTO.model';
+import { NcReverseResponseDTO } from './dto/ncReverseResponseDTO.model';
+import { NcReverseRequestDTO } from './dto/ncReverseRequestDTO.model';
+import { NcSubscriptionListResponseDTO } from './dto/ncSubscriptionListResponseDTO.model';
+import { NcSubscriptionListRequestDTO } from './dto/ncSubscriptionListRequestDTO.model';
+import { NcSubscriptionUpdateRequestDTO } from './dto/ncSubscriptionUpdateRequestDTO.model';
+import { NcSubscriptionSaveRequestDTO } from './dto/ncSubscriptionSaveRequestDTO.model';
+import { NcSubscriptionDeleteRequestDTO } from './dto/ncSubscriptionDeleteRequestDTO.model';
+import { NonconformanceDTO } from './dto/nonconformanceDTO.model';
+import { NonconformanceGetRequestDTO } from './dto/nonconformanceGetRequestDTO.model';
+import { NcKeyDataGetResponseDTO } from './dto/ncKeyDataGetResponseDTO.model';
+import { NcKeyDataGetRequestDTO } from './dto/ncKeyDataGetRequestDTO.model';
+import { NcKeyDataUpdateListRequestDTO } from './dto/ncKeyDataUpdateListRequestDTO.model';
+import { CaCreateOrUpdateResponseDTO } from './dto/caCreateOrUpdateResponseDTO.model';
+import { CaCreateOrUpdateRequestDTO } from './dto/caCreateOrUpdateRequestDTO.model';
+import { CalineDListDTO } from './dto/calineDListDTO.model';
+import { NclineDListDTO } from './dto/nclineDListDTO.model';
+import { SaveLabelDataResponseDTO } from './dto/saveLabelDataResponseDTO.model';
+import { SaveLabelDataRequestDTO } from './dto/saveLabelDataRequestDTO.model';
+import { VendorContactDTO } from './dto/vendorContactDTO.model';
+import { VendorContactInfoRequestDTO } from './dto/vendorContactInfoRequestDTO.model';
+import { NcTaskPlanListDTO } from './dto/ncTaskPlanListDTO.model';
+import { NcTaskPlanUpdateDTO } from './dto/ncTaskPlanUpdateDTO.model';
+import { NonconformanceTaskLoadResponseDTO } from './dto/nonconformanceTaskLoadResponseDTO.model';
+import { NonconformanceTaskLoadRequestDTO } from './dto/nonconformanceTaskLoadRequestDTO.model';
+import { NcTaskPlanTemplatesDTO } from './dto/ncTaskPlanTemplatesDTO.model';
+import { NcSQMListResponseDTO } from './dto/ncSQMListResponseDTO.model';
+import { NcCreateAndUpdateRequestDTO } from './dto/ncCreateAndUpdateRequestDTO.model';
+import { NcHoldOrReleaseRequestDTO } from './dto/ncHoldOrReleaseRequestDTO.model';
+import { ReassignNcRequestDTO } from './dto/reassignNcRequestDTO.model';
+import { ReassignNcResponseDTO } from './dto/reassignNcResponseDTO.model';
+import { PartNumberRequestDTO } from './dto/partNumberRequestDTO.model';
+import { PartNumberResponseDTO } from './dto/partNumberResponseDTO.model';
+import { PartNumberValidationResponseDTO } from './dto/partNumberValidationResponseDTO.model';
+import { ValidatePartRequestDTO } from './dto/validatePartRequestDTO.model';
+import { WorkOrderResponseDTO } from './dto/workOrderResponseDTO.model';
+import { WorkOrderRequestDTO } from './dto/workOrderRequestDTO.model';
+import { WoSerialNumbersRequestDTO } from './dto/woSerialNumbersRequestDTO.model';
+import { WoSerialNumbersResponseDTO } from './dto/woSerialNumbersResponseDTO.model';
+import { GSerialAssignRecordsForWosResponse } from './dto/gSerialAssignRecordsForWosResponse.model';
+import { GSerialAssignRecordsForWosRequest } from './dto/gSerialAssignRecordsForWosRequest.model';
+import { SrCategoryListResponseDTO } from './dto/srCategoryListResponseDTO.model';
+import { SrCategoryListRequestDTO } from './dto/srCategoryListRequestDTO.model';
+import { GetNcMultipleReceiverResponseDTO } from './dto/getNcMultipleReceiverResponseDTO.model';
+import { SaveMultipleReceiverForNcRequestDTO } from './dto/saveMultipleReceiverForNcRequestDTO.model';
+import { GetReceiverTracebilityResponseDTO } from './dto/getReceiverTracebilityResponseDTO.model';
+import { GetReceiverTracebilityRequestDTO } from './dto/getReceiverTracebilityRequestDTO.model';
+import { SaveReceiverTracebilityForNcRequestDTO } from './dto/saveReceiverTracebilityForNcRequestDTO.model';
+import { NcAssocWorkOrdersListResponseDTO } from './dto/ncAssocWorkOrdersListResponseDTO.model';
+import { NcAssocWorkOrdersListRequestDTO } from './dto/ncAssocWorkOrdersListRequestDTO.model';
+import { NcCustomDataGetRequestDTO } from './dto/ncCustomDataGetRequestDTO.model';
+import { NcCustomDataGetResponseDTO } from './dto/ncCustomDataGetResponseDTO.model';
+import { NcCustomDataSaveRequestDTO } from './dto/ncCustomDataSaveRequestDTO.model';
+import { NcSerialMasterListResponseDTO } from './dto/ncSerialMasterListResponseDTO.model';
+import { NcSerialCreateDTO } from './dto/ncSerialCreateDTO.model';
+import { UpdateTraceSplitRequestDTO } from './dto/updateTraceSplitRequestDTO.model';
+import { NcSerialDispListDTO } from './dto/ncSerialDispListDTO.model';
+import { NCTypeTaskPLanTemplateRequestDTO } from './dto/nCTypeTaskPLanTemplateRequestDTO.model';
+import { NCTypeTaskPLanTemplateResponseDTO } from './dto/nCTypeTaskPLanTemplateResponseDTO.model';
+import { NcProcessToNextStatusRequestDTO } from './dto/ncProcessToNextStatusRequestDTO.model';
+import { NcProcessToNextStatusResponseDTO } from './dto/ncProcessToNextStatusResponseDTO.model';
+import { ApprovalGroupResponseDTO } from './dto/approvalGroupResponseDTO.model';
+import { ApprovalGroupRequestDTO } from './dto/approvalGroupRequestDTO.model';
+import { CheckModifyDTO } from './dto/checkModifyDTO.model';
+import { NcLetterRequestDTO } from './dto/ncLetterRequestDTO.model';
+import { NcClsLetterRequestDTO } from './dto/ncClsLetterRequestDTO.model';
+import { NcClsLetterResponseDTO } from './dto/ncClsLetterResponseDTO.model';
+import { CaStdLinesRequestDTO } from './dto/caStdLinesRequestDTO.model';
+import { CaStdLinesResponseDTO } from './dto/caStdLinesResponseDTO.model';
+import { SimpleCodeRequestDTO } from './dto/simpleCodeRequestDTO.model';
+import { DefectCodeResponseDTO } from './dto/defectCodeResponseDTO.model';
+import { DispositionCodeResponseDTO } from './dto/dispositionCodeResponseDTO.model';
+import { NonconformanceDispositionManagerDTO } from './dto/nonconformanceDispositionManagerDTO.model';
+import { NcDispositionManagerSaveRequestDTO } from './dto/ncDispositionManagerSaveRequestDTO.model';
+import { DispositionManagerRequestDTO } from './dto/dispositionManagerRequestDTO.model';
+import { DispositionManagerResponseDTO } from './dto/dispositionManagerResponseDTO.model';
+import { CorrectiveActionVerifyResponseDTO } from './dto/correctiveActionVerifyResponseDTO.model';
+import { CorrectiveActionVerifyRequestDTO } from './dto/correctiveActionVerifyRequestDTO.model';
+import { CaLinkedDocumentInsertRequestDTO } from './dto/caLinkedDocumentInsertRequestDTO.model';
+import { GDefectCodeFromProcessCodeAndDefLocRequestDTO } from './dto/gDefectCodeFromProcessCodeAndDefLocRequestDTO.model';
+import { GDefectCodesListDTO } from './dto/gDefectCodesListDTO.model';
+import { NcSerialCreateListDTO } from './dto/ncSerialCreateListDTO.model';
+import { NcSerialClsListDTO } from './dto/ncSerialClsListDTO.model';
+import { ValidatePartNumberRequestDTO } from './dto/validatePartNumberRequestDTO.model';
+import { ValidatePartNumberResponseDTO } from './dto/validatePartNumberResponseDTO.model';
+import { ValidateSerialAllotmentResponseDTO } from './dto/validateSerialAllotmentResponseDTO.model';
+import { NcCaCoLetterResponseDTO } from './dto/ncCaCoLetterResponseDTO.model';
+import { NcCaCoLetterRequestDTO } from './dto/ncCaCoLetterRequestDTO.model';
+import { NcPopup75ResponseDTO } from './dto/ncPopup75ResponseDTO.model';
+import { NcPopup75DetailDataSaveResponseDTO } from './dto/ncPopup75DetailDataSaveResponseDTO.model';
+import { NcPopup75DetailDataSaveRequestDTO } from './dto/ncPopup75DetailDataSaveRequestDTO.model';
+import { NclineClsListDTO } from './dto/nclineClsListDTO.model';
+import { StandardClosureRequestDTO } from './dto/standardClosureRequestDTO.model';
+import { StandardClosureResponseDTO } from './dto/standardClosureResponseDTO.model';
+import { NclineCListDTO } from './dto/nclineCListDTO.model';
+import { NcApprovalsListRequestDTO } from './dto/ncApprovalsListRequestDTO.model';
+import { NcApprovalsListResponseDTO } from './dto/ncApprovalsListResponseDTO.model';
+import { NCApprovalCommentsResponseDTO } from './dto/nCApprovalCommentsResponseDTO.model';
+import { NCApprovalCommentsRequestDTO } from './dto/nCApprovalCommentsRequestDTO.model';
+import { NcSortApprovalRequestDTO } from './dto/ncSortApprovalRequestDTO.model';
+import { NcActionHistoryResponseDTO } from './dto/ncActionHistoryResponseDTO.model';
+import { NcActionHistoryRequestDTO } from './dto/ncActionHistoryRequestDTO.model';
+import { dmPwAdminResponseDTO } from './dto/dmPwAdminResponseDTO.model';
+import { DmTypeRequestDTO } from './dto/dmTypeRequestDTO.model';
+import { DMTypeResponseDTO } from './dto/dMTypeResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1047,7 +1158,7 @@ export class AngularDataService {
         );
     }
     //Make the put a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-    doSyncPut(api, queryData, hideLoadPanel) {
+    doSyncPut(api, queryData, hideLoadPanel?) {
         const url = this.getBaseApiUrl() + api;
         const queryJson = JSON.stringify(queryData);
         $log.info('DataService::doSyncPut Url and parameters: ', [ url, queryData ]);
@@ -3322,7 +3433,8 @@ export class AngularDataService {
     getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?) {
         return this.doPut<ItemMasterResponseDTO>('itemMaster/getItemMaster', params, hideLoadPanel);
     }
- getDefectList(params: DefectListRequestDTO) {
+
+    getDefectList(params: DefectListRequestDTO) {
         return this.doPut<DefectListResponseDTO>('ncGeneral/getDefectList', params);
     }
 
@@ -3797,7 +3909,7 @@ export class AngularDataService {
         return this.doPut<SaveNotificationTemplateDTO>("notificationTemplate/deleteNotificationTemplate", params);
     }
 
-    saveOrUpdateGTaskPlanTemplateUpper(params: GTaskPlanTemplateUpperResponseDTO) {
+ saveOrUpdateGTaskPlanTemplateUpper(params: GTaskPlanTemplateUpperResponseDTO) {
         return this.doPut<GTaskPlanTemplateUpperResponseDTO>('g/saveOrUpdateGTaskPlanTemplateUpper', params);
     }
 
@@ -3858,6 +3970,415 @@ export class AngularDataService {
 
     getCalRecord(params: GetCalRecordRequestDTO) {
         return this.doPut<GetCalRecordResponseDTO>("gt/getCalRecord", params);
+    }
+
+    deleteCaTaskPlanUpperData(params: CaTaskPlanTemplateNameDeleteRequestDTO) {
+        return this.doPut<void>('caGeneral/deleteTaskPlanUpperData', params);
+    }
+
+    getCaTemplateNameList(params: CaTemplateNameListRequestDTO) {
+        return this.doPut<CaTemplateNameListResponseDTO>('caGeneral/getTemplateNameList', params);
+    }
+
+    saveCaTaskPlanUpperData(params: SaveCaTaskPlanTemplateUpperDTO) {
+        return this.doPut<CaTemplateNameListResponseDTO>('caGeneral/saveTaskPlanUpperData', params);
+    }
+
+    getCaTaskPlanTemplateNameData(params: CaTaskPlanTemplateNameRequestDTO, hideLoadPanel?: any) {
+        return this.doPut<CaTaskPlanTemplateNameResponseDTO>('caGeneral/getCaTaskPlanTemplateNameData', params, hideLoadPanel);
+    }
+
+    deleteCaCodeTemplateData(params: CaTaskPlanCaCodeTemplateDeleteRequestDTO) {
+        return this.doPut<CaTaskPlanTemplateNameResponseDTO>('caGeneral/deleteCaCodeTemplateData', params);
+    }
+
+    saveCaTaskPlanCaCodeTemplate(params: CaTaskPlanCaCodeTemplateSaveRequestDTO) {
+        return this.doPut<CaTaskPlanTemplateNameResponseDTO>('caGeneral/saveCaTaskPlanCaCodeTemplate', params);
+    }
+
+    getNcTypeList(params: NcTypeRequestDTO) {
+        return this.doPut<NcTypeListResponseDTO>('nc/getNcTypes', params);
+    }
+
+    reverseNc(params: NcReverseRequestDTO) {
+        return this.doPut<NcReverseResponseDTO>('nc/reverse', params);
+    }
+
+    getNcSubscriptionList(params: NcSubscriptionListRequestDTO) {
+        return this.doPut<NcSubscriptionListResponseDTO>('subscription/getNcSubscriptionList', params);
+    }
+
+    updateNcSubscriptionRelation(params: NcSubscriptionUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/updateNcSubscriptionRelation', params);
+    }
+
+    saveNcSubscriptionRelation(params: NcSubscriptionSaveRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/saveNcSubscriptionRelation', params);
+    }
+
+    deleteNcSubscriptionRelation(params: NcSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/deleteNcSubscriptionRelation', params);
+    }
+
+    getNcRecord(params: NonconformanceGetRequestDTO) {
+        return this.doPut<NonconformanceDTO>('nc/get', params);
+    }
+
+    getNcKeyData(params: NcKeyDataGetRequestDTO) {
+        return this.doPut<NcKeyDataGetResponseDTO>('nc/getKeyData', params);
+    }
+
+    updateNcKeyData(params: NcKeyDataUpdateListRequestDTO) {
+        return this.doPut<BaseDTO>('nc/updateKeyData', params);
+    }
+
+    getCaTypesListForSpc(params: BaseRequestDTO) {
+        return this.doPut<CaTypesResponseDTO>('ca/getCATypesToGenerateCAFromSPC', params);
+    }
+
+    saveCaIdentification(params: CaCreateOrUpdateRequestDTO) {
+        return this.doPut<CaCreateOrUpdateResponseDTO>('ca/createOrUpdate', params);
+    }
+
+    saveCaDiscrepancy(params: CalineDListDTO) {
+        return this.doPut<CalineDListDTO>('ca/saveDiscrepancy', params);
+    }
+
+    saveNcDiscrepancy(params: NclineDListDTO) {
+        return this.doPut<NclineDListDTO>('nc/saveDiscrepancy', params);
+    }
+
+    saveLabelData(params: SaveLabelDataRequestDTO) {
+        return this.doPut<SaveLabelDataResponseDTO>('saveLabelData', params);
+    }
+
+    getVendorContactInfo(params: VendorContactInfoRequestDTO) {
+        return this.doPut<VendorContactDTO>('sm/getVendorContactInfo', params);
+    }
+
+    saveNcTaskPlans(params: NcTaskPlanUpdateDTO, hideLoadPanel?: boolean, sync?: boolean) {
+        if (sync) {
+            return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+        } else {
+            return this.doPut<NcTaskPlanListDTO>('nc/saveNcTaskPlans', params, hideLoadPanel);
+        }
+    }
+
+    nonconformanceTaskLoad(nonconformanceTaskLoadRequestDto: NonconformanceTaskLoadRequestDTO) {
+        return this.doPut<NonconformanceTaskLoadResponseDTO>('loadNonconformanceTask', nonconformanceTaskLoadRequestDto);
+    }
+
+    getNcTaskPlanTemplate(params: NcBaseDTO) {
+        return this.doPut<NcTaskPlanTemplatesDTO>('nc/getNcTaskPlanTemplate', params);
+    }
+
+    saveNcIdentification(params: NcCreateAndUpdateRequestDTO) {
+        return this.doPut<NcCreateAndUpdateRequestDTO>('nc/createOrUpdate', params);
+    }
+
+    holdOrRelNc(params: NcHoldOrReleaseRequestDTO) {
+        return this.doPut<NcHoldOrReleaseRequestDTO>('nc/holdOrRelease', params);
+    }
+
+    reassignNc(params: ReassignNcRequestDTO) {
+        return this.doPut<ReassignNcResponseDTO>('nc/reassigNonconformance', params);
+    }
+
+    validatePO(params: PartNumberRequestDTO) {
+        return this.doPut<PartNumberResponseDTO>('ca/validateAndGetPart', params);
+    }
+
+    getPartDetail(params: ValidatePartRequestDTO) {
+        return this.doPut<PartNumberValidationResponseDTO>('getPartDetail', params);
+    }
+
+    getWorkOrder(params: WorkOrderRequestDTO) {
+        return this.doPut<WorkOrderResponseDTO>('getWorkOrder', params);
+    }
+
+    getWoSerialNumbers(params: WoSerialNumbersRequestDTO) {
+        return this.doPut<WoSerialNumbersResponseDTO>('wo/getWoSerialNumbers', params);
+    }
+
+    getGSerialAssignRecordsForWos(params: GSerialAssignRecordsForWosRequest) {
+        return this.doPut<GSerialAssignRecordsForWosResponse>('wo/getGSerialAssignRecordsForWos', params);
+    }
+
+    saveNcDisposition(params: NclineDListDTO) {
+        return this.doPut<NclineDListDTO>('nc/saveDisposition', params);
+    }
+
+    getSupplierList(params: SrCategoryListRequestDTO) {
+        return this.doPut<SrCategoryListResponseDTO>('configuration/suppliercategory/list', params);
+    }
+
+    getNcMutipleReceivers(params: SaveMultipleReceiverForNcRequestDTO) {
+        return this.doPut<GetNcMultipleReceiverResponseDTO>('nc/getNcMutipleReceivers', params);
+    }
+
+    saveNcMutipleReceivers(params: SaveMultipleReceiverForNcRequestDTO) {
+        return this.doPut<GetNcMultipleReceiverResponseDTO>('nc/saveNcMutipleReceivers', params);
+    }
+
+    getReceiverTracebility(params: GetReceiverTracebilityRequestDTO) {
+        return this.doPut<GetReceiverTracebilityResponseDTO>('getReceiverTracebility', params);
+    }
+
+    autoAllocateReceiverTracebility(params) {
+        return this.doPut('nc/autoAllocateReceiverTracebility', params);
+    }
+
+    saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params: SaveReceiverTracebilityForNcRequestDTO) {
+        return this.doPut<GetNcMultipleReceiverResponseDTO>('nc/saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate', params);
+    }
+
+    getAssociatedWorkOrders(params: NcBaseDTO) {
+        return this.doPut<NcAssocWorkOrdersListResponseDTO>('nc/getAssociatedWorkOrders', params);
+    }
+
+    updateAssociatedWorkOrders(params: NcAssocWorkOrdersListRequestDTO) {
+        return this.doPut<NcAssocWorkOrdersListResponseDTO>('nc/updateAssociatedWorkOrders', params);
+    }
+
+    getSavedCustomElementDataForNc(params: NcCustomDataGetRequestDTO) {
+        return this.doPut<NcCustomDataGetResponseDTO>('nc/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForNc(params: NcCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('nc/dataCapture/saveData', params);
+    }
+
+    getAllocatedBasedOnLetter(params: NcSerialCreateDTO) {
+        return this.doPut<NcSerialMasterListResponseDTO>('nc/getNcSerialMasterFromNcSerialCreate', params);
+    }
+
+    getAllocatedBasedOnLetterForDisp(params: NcSerialCreateDTO) {
+        return this.doPut<NcSerialMasterListResponseDTO>('nc/getNcSerialMasterFromNcSerialDisp', params);
+    }
+
+    getAllocatedBasedOnLetterForCls(params: NcSerialCreateDTO) {
+        return this.doPut<NcSerialMasterListResponseDTO>('nc/getNcSerialMasterFromNcSerialCls', params);
+    }
+
+    performSplitTraceability(params: UpdateTraceSplitRequestDTO) {
+        return this.doPut<BaseDTO>("nc/performSplitTraceability", params);
+    }
+
+    saveNcSerialDispPerLetterPerTracebility(params: NcSerialDispListDTO) {
+        return this.doPut<BaseDTO>('nc/saveNcSerialDisp', params);
+    }
+
+    deleteNcSerialDisp(params: NcSerialDispListDTO) {
+        return this.doPut<BaseDTO>('nc/deleteNcSerialDisp', params);
+    }
+
+    getNcTypeTaskPlanTemplates(params: NCTypeTaskPLanTemplateRequestDTO) {
+        return this.doPut<NCTypeTaskPLanTemplateResponseDTO>('nc/getNcTypeTaskPlanTemplateList', params);
+    }
+
+    processToNextNcStatus(params: NcProcessToNextStatusRequestDTO) {
+        return this.doPut<NcProcessToNextStatusResponseDTO>('nc/processToNextNcState', params);
+    }
+
+    getNcValidateDispositionCodes(params: NonconformanceGetRequestDTO) {
+        return this.doPut<BaseDTO>("nc/getNcValidateDispositionCodes", params);
+    }
+
+    getApprovalData(params: ApprovalGroupRequestDTO) {
+        return this.doPut<ApprovalGroupResponseDTO>('nc/getLoginidListForApprovalGroup', params);
+    }
+
+    getNextStatusAssignTo(params: NcProcessToNextStatusRequestDTO) {
+        return this.doPut<ApprovalGroupResponseDTO>('nc/getNextStatusAssignTo', params);
+    }
+
+    checkModifyNcline(params: NcLetterRequestDTO) {
+        return this.doPut<CheckModifyDTO>('nc/checkModifyNcline', params);
+    }
+
+    checkModifyNclineC(params: NcLetterRequestDTO) {
+        return this.doPut<CheckModifyDTO>('nc/checkModifyNclineC', params);
+    }
+
+    checkModifyNclineD(params: NcLetterRequestDTO) {
+        return this.doPut<CheckModifyDTO>('nc/NcLetterAndLineRequestDTO', params);
+    }
+
+    getNcClsLetter(params: NcClsLetterRequestDTO) {
+        return this.doPut<NcClsLetterResponseDTO>('nc/getClsLetter', params);
+    }
+
+    getStandardText(params: CaStdLinesRequestDTO) {
+        return this.doPut<CaStdLinesResponseDTO>('ca/standardText', params);
+    }
+
+    nonconformanceDefectCodes(request: SimpleCodeRequestDTO) {
+        return this.doPut<DefectCodeResponseDTO[]>('Nonconformances/DefectCodes', request);
+    }
+
+    nonconformanceDispositionCodes(request: SimpleCodeRequestDTO) {
+        return this.doPut<DispositionCodeResponseDTO[]>('Nonconformances/DispositionCodes', request);
+    }
+
+    getDispositionManagerData(nonconformanceGetRequestDTO: NonconformanceGetRequestDTO) {
+        if (nonconformanceGetRequestDTO.businessUnit
+            && nonconformanceGetRequestDTO.loginId
+            && nonconformanceGetRequestDTO.ncsn) {
+            return this.doPut<NonconformanceDispositionManagerDTO[]>('getDispositionManagerData', nonconformanceGetRequestDTO);
+        } else {
+            $log.error('missing parameter in getDispositionManagerData', nonconformanceGetRequestDTO);
+            throw 'missing parameter in getDispositionManagerData';
+        }
+    }
+
+    getDispositionManagerAuditData(nonconformanceGetRequestDTO: NonconformanceGetRequestDTO) {
+        if (nonconformanceGetRequestDTO.businessUnit
+            && nonconformanceGetRequestDTO.loginId
+            && nonconformanceGetRequestDTO.ncsn) {
+            return this.doPut<NonconformanceDispositionManagerDTO[]>('getDispositionManagerAuditData', nonconformanceGetRequestDTO);
+        } else {
+            $log.error('missing parameter in getDispositionManagerAuditData', nonconformanceGetRequestDTO);
+            throw 'missing parameter in getDispositionManagerAuditData';
+        }
+    }
+
+    insertDispositionManagerData(ncDispositionManagerSaveRequestDTO: NcDispositionManagerSaveRequestDTO) {
+        return this.doPut<NonconformanceDispositionManagerDTO[]>('insertDispositionManagerData', ncDispositionManagerSaveRequestDTO);
+    }
+
+    saveDispositionManagerData(ncDispositionManagerSaveRequestDTO: DispositionManagerRequestDTO, cleanup: boolean) {
+        if (cleanup) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('saveDispositionManagerData/cleanup', ncDispositionManagerSaveRequestDTO); //cleanup performs closureSave, unlock and logout.
+        } else {
+            return this.doPut<DispositionManagerResponseDTO>('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);
+        }
+    }
+
+    nonconformanceUpdate(request: NonconformanceDTO, cleanup: boolean) {
+        if (cleanup) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('Nonconformances/cleanup', request); //cleanup performs save (update), unlock and logout.
+        } else {
+            return this.doPut<NonconformanceDTO>('Nonconformances/Update', request);
+        }
+    }
+
+    insertDisposition(ncDispositionManagerSaveRequestDTO: NcDispositionManagerSaveRequestDTO) {
+        return this.doPut<Boolean>('insertDisposition', ncDispositionManagerSaveRequestDTO);
+    }
+
+    updateDispositionLine(ncDispositionManagerSaveRequestDTO: NcDispositionManagerSaveRequestDTO) {
+        return this.doPut<NonconformanceDispositionManagerDTO[]>('updateDispositionLine', ncDispositionManagerSaveRequestDTO);
+    }
+
+    verifyCorrectiveAction(params: CorrectiveActionVerifyRequestDTO) {
+        return this.doPut<CorrectiveActionVerifyResponseDTO>('ca/verify', params);
+    }
+
+    insertCaLinkedDocument(params: CaLinkedDocumentInsertRequestDTO) {
+        return this.doPut<BaseDTO>('ca/insertLinkedDocument', params);
+    }
+
+    getNcSerialMaster(params: NcBaseDTO) {
+        return this.doPut<NcSerialMasterListResponseDTO>('nc/getNcSerialMasterList', params);
+    }
+
+    getDefectCodesBasedOnProcCodeForNc(params: GDefectCodeFromProcessCodeAndDefLocRequestDTO) {
+        return this.doPut<GDefectCodesListDTO>('nc/getDefectCodesFromProcessCode', params);
+    }
+
+    getDefectCodeBasedOnDefLocationForNc(params: GDefectCodeFromProcessCodeAndDefLocRequestDTO) {
+        return this.doPut<GDefectCodesListDTO>('nc/getDefectCodeBasedOnDefLocationForNc', params);
+    }
+
+    getDefectCodeBasedOnFactoryForNc(params: GDefectCodeFromProcessCodeAndDefLocRequestDTO) {
+        return this.doPut<GDefectCodesListDTO>('nc/getDefectCodeBasedOnFactoryForNc', params);
+    }
+
+    saveNcSerialCreatePerLetterPerTracebility(params: NcSerialCreateListDTO) {
+        return this.doPut<BaseDTO>('nc/saveNcSerialCreate', params);
+    }
+
+    deleteNcSerialCreate(params: NcSerialCreateListDTO) {
+        return this.doPut<BaseDTO>('nc/deleteNcSerialCreate', params);
+    }
+
+    deleteNcSerialCls(params: NcSerialClsListDTO) {
+        return this.doPut<BaseDTO>('nc/deleteNcSerialCls', params);
+    }
+
+    validatePartNum(params: ValidatePartNumberRequestDTO) {
+        return this.doPut<ValidatePartNumberResponseDTO>('validatePn', params);
+    }
+
+    validateSerialAllotment(params: NcBaseDTO) {
+        return this.doPut<ValidateSerialAllotmentResponseDTO>('nc/validateSerialAllotment', params);
+    }
+
+    getNcCaCoLetter(params: NcCaCoLetterRequestDTO) {
+        return this.doPut<NcCaCoLetterResponseDTO>('nc/getCaCoLetter', params);
+    }
+
+    getNcPopup75Data(params: NcBaseDTO) {
+        return this.doPut<NcPopup75ResponseDTO>('nc/getNcPopup75Data', params);
+    }
+
+    saveUpdateNcPopup75DetailData(params: NcPopup75DetailDataSaveRequestDTO) {
+        return this.doPut<NcPopup75DetailDataSaveResponseDTO>('nc/saveUpdateNcPopup75DetailData', params);
+    }
+
+    getInactiveDefectCode(params: DefectCodeFindFormRequestDTO) {
+        return this.doPut<DefectCodeUpdateResponseDTO>('cm/getInactiveDefectCode', params);
+    }
+
+    saveNcClosure(params: NclineClsListDTO) {
+        return this.doPut<NclineClsListDTO>('nc/saveClosure', params);
+    }
+
+    saveNcSerialClsPerLetterPerTracebility(params: NcSerialClsListDTO) {
+        return this.doPut<BaseDTO>('nc/saveNcSerialCls', params);
+    }
+
+    getStandardClosureData() {
+        let params: StandardClosureRequestDTO = {
+            "businessUnit": this.dataService.getUser().getUserData().businessUnit,
+        };
+        return this.doPut<StandardClosureResponseDTO>('getStandardClosure', params, true);
+    }
+
+    saveCaCoForNc(params: NclineCListDTO) {
+        return this.doPut<NclineCListDTO>('nc/saveCaCoForNc', params);
+    }
+
+    getNCApprovals(params: NcApprovalsListRequestDTO) {
+        return this.doPut<NcApprovalsListResponseDTO>('nc/ApprovalsList', params);
+    }
+
+    updateNCApprovalComment(params: NCApprovalCommentsRequestDTO) {
+        return this.doPut<NCApprovalCommentsResponseDTO>('nc/saveUpdateApprovalComments', params);
+    }
+
+    sortNcApprovals(params: NcSortApprovalRequestDTO) {
+        return this.doPut<BaseDTO>('nc/sortApprovals', params);
+    }
+
+    createOrUpdateNcApproval(params: NcProcessToNextStatusRequestDTO) {
+        return this.doPut<NcProcessToNextStatusResponseDTO>('nc/createOrUpdateApproval', params);
+    }
+
+    getNcActionHistoryList(params: NcBaseDTO) {
+        return this.doPut<NcActionHistoryResponseDTO>('nc/actionHistory', params);
+    }
+
+    updateActionHistory(params: NcActionHistoryRequestDTO) {
+        return this.doPut<NcActionHistoryResponseDTO>('nc/updateActionHistory', params);
+    }
+
+   getDmPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<dmPwAdminResponseDTO>('dm/pwAdmin', params);
+    }
+
+    getDmType(params: DmTypeRequestDTO) {
+        return this.doPut<DMTypeResponseDTO>('dm/dmType', params);
     }
 }
 
