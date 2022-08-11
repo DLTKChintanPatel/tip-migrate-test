@@ -29,7 +29,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>
-                                <input type="radio" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.chRptIntExt" value="I"
+                                <input type="radio" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.chRptIntExt" value="I"
                                        id="I" (focus)="helpModalListener(vari[0].INTERNAL, 'Report_for_Internal_or_External_Use', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:2')" />
                                 {{vari[0].INTERNAL}}
                             </label>
@@ -38,7 +38,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>
-                                <input type="radio" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.chRptIntExt" value="N"
+                                <input type="radio" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.chRptIntExt" value="N"
                                        id="N" (focus)="helpModalListener(vari[0].EXTERNAL, 'Report_for_Internal_or_External_Use', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:3')" />
                                 {{vari[0].EXTERNAL}}
                             </label>

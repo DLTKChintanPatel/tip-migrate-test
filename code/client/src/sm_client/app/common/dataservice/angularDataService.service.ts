@@ -902,6 +902,7 @@ import { CaReverseRequestDTO } from './dto/caReverseRequestDTO.model';
 import { CaProcessRequestDTO } from './dto/caProcessRequestDTO.model';
 import { CaProcessResponseDTO } from './dto/caProcessResponseDTO.model';
 import { caPwAdminResponseDTO } from './dto/caPwAdminResponseDTO.model';
+import { CaTypesResponseDTO } from './dto/caTypesResponseDTO.model';
 import { pwAdminRequestDTO } from './dto/pwAdminRequestDTO.model';
 
 import { ApqApprovalCommentsAttachRequestDTO } from './dto/apqApprovalCommentsAttachRequestDTO.model';
@@ -919,11 +920,44 @@ import { ChPersonListRequestDTO } from './dto/chPersonListRequestDTO.model';
 import { ChPersonListResp } from './dto/chPersonListResp.model';
 import { ChApprovalGroupListRequestDTO } from './dto/chApprovalGroupListRequestDTO.model';
 import { ChApprovalGroupListResp } from './dto/chApprovalGroupListResp.model';
+import { GTaskPlanTemplateListResponseDTO } from './dto/gTaskPlanTemplateListResponseDTO.model';
+import { GTaskPlanTemplateLowerListResponseDTO } from './dto/gTaskPlanTemplateLowerListResponseDTO.model';
+import { GTaskPlanTemplateUpperRequestDTO } from './dto/gTaskPlanTemplateUpperRequestDTO.model';
+import { GTaskPlanTemplateUpperResponseDTO } from './dto/gTaskPlanTemplateUpperResponseDTO.model';
+import { GtMasterRequestDTO } from './dto/gtMasterRequestDTO.model';
+import { GtMasterResponseDTO } from './dto/gtMasterResponseDTO.model';
+import { StandardTextUpdateRequestDTO } from './dto/standardTextUpdateRequestDTO.model';
+import { StandardTextUpdateResponseDTO } from './dto/standardTextUpdateResponseDTO.model';
+import { SaveOrUpdateChLetterTypeRequestDTO } from './dto/saveOrUpdateChLetterTypeRequestDTO.model';
+import { SaveOrUpdateChLetterTypeResponseDTO } from './dto/saveOrUpdateChLetterTypeResponseDTO.model';
+import { GetLanguagePreferanceRequestDTO } from './dto/getLanguagePreferanceRequestDTO.model';
+import { LanguageResponseDTO } from './dto/languageResponseDTO.model';
+import { getLanguageRequestDTO } from './dto/getLanguageRequestDTO.model';
+import { UpdateLanguagePropertiesRequestDTO } from './dto/updateLanguagePropertiesRequestDTO.model';
+import { CaProcessReportListResponseDTO } from "./dto/caProcessReportListResponseDTO.model";
+import { CaProcessReportUpdateSaveResponseDTO } from "./dto/caProcessReportUpdateSaveResponseDTO.model";
+import { CaProcessReportUpdateSaveRequestDTO } from "./dto/caProcessReportUpdateSaveRequestDTO.model";
+import { CaProcessReportRequestDTO } from "./dto/caProcessReportRequestDTO.model";
+import { CaReportTypeRelRequestDTO } from "./dto/caReportTypeRelRequestDTO.model";
+import { CaReportTypeRelResponseDTO } from "./dto/caReportTypeRelResponseDTO.model";
+import { NcProcessReportTypeListResponseDTO } from "./dto/ncProcessReportTypeListResponseDTO.model";
+import { NcProcessReportTypeRequestDTO } from "./dto/ncProcessReportTypeRequestDTO.model";
+import { NcProcessReportTypeResponseDTO } from "./dto/ncProcessReportTypeResponseDTO.model";
+import { SupplierSiteCodesRequestDTO } from './dto/supplierSiteCodesRequestDTO.model';
+import { SupplierSiteCodesResponseDTO } from './dto/supplierSiteCodesResponseDTO.model';
+import { GetCalRecordRequestDTO } from './dto/getCalRecordRequestDTO.model';
+import { GetCalRecordResponseDTO } from './dto/getCalRecordResponseDTO.model';
+import { CaTaskPlanCaCodeTemplateDeleteRequestDTO } from './dto/caTaskPlanCaCodeTemplateDeleteRequestDTO.model';
+import { CaTaskPlanCaCodeTemplateSaveRequestDTO } from './dto/caTaskPlanCaCodeTemplateSaveRequestDTO.model';
+import { CaTaskPlanTemplateNameDeleteRequestDTO } from './dto/caTaskPlanTemplateNameDeleteRequestDTO.model';
+import { CaTaskPlanTemplateNameRequestDTO } from './dto/caTaskPlanTemplateNameRequestDTO.model';
+import { CaTaskPlanTemplateNameResponseDTO } from './dto/caTaskPlanTemplateNameResponseDTO.model';
+import { CaTemplateNameListRequestDTO } from './dto/caTemplateNameListRequestDTO.model';
+import { CaTemplateNameListResponseDTO } from './dto/caTemplateNameListResponseDTO.model';
+import { SaveCaTaskPlanTemplateUpperDTO } from './dto/saveCaTaskPlanTemplateUpperDTO.model';
 import { dmPwAdminResponseDTO } from './dto/dmPwAdminResponseDTO.model';
 import { DmTypeRequestDTO } from './dto/dmTypeRequestDTO.model';
 import { DMTypeResponseDTO } from './dto/dMTypeResponseDTO.model';
-
-
 
 @Injectable({
     providedIn: 'root',
@@ -2450,17 +2484,27 @@ export class AngularDataService {
     saveUpdateAssetLimitation(params: AssetLimitationRequestDTO) {
         return this.doPut<AssetLimitationResponseDTO>("cm/saveOrUpdateAssetLimitation", params);
     }
+
     listFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
         return this.doPut<GtFedSupplyClassResponseListDTO>("cm/getFederalSupplyClassification", params);
     }
+    
     saveUpdateFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
         return this.doPut<GtFedSupplyClassResponseDTO>("cm/saveOrUpdateFederalSupplyClassification", params);
     }
 
-findRecordLockList(params: RecordLockFindFormRequestDTO) {
+    findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<RecordLockFindFormResponseDTO>('find/recordLock', params).pipe(
             map(response => response.body)
         );
+    }
+
+    updateSaveStandardText(params: StandardTextUpdateRequestDTO) {
+        return this.doPut<StandardTextUpdateResponseDTO>('cm/updateSaveStandardText', params);
+    }
+
+    getStandardTextList(params: StandardTextListRequestDTO) {
+        return this.doPut<StandardTextListResponseDTO>('cm/getStandardTextList', params);
     }
 
     saveUpdateTmSkillClassification(params: SkillClassificationUpdateRequestDTO) {
@@ -3615,6 +3659,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<CommCodeClauseCodeRelationListResponseDTO>('cm/listCommodityCodeClauseCodeRelations', params);
     }
 
+    updateSaveChLetterType(params: SaveOrUpdateChLetterTypeRequestDTO) {
+        return this.doPut<SaveOrUpdateChLetterTypeResponseDTO>('ch/updateSaveChLetterType', params);
+    }
+
     getChLetterTypeList(params: BaseRequestDTO) {
         return this.doPut<GetChLetterTypeListResponseDTO>('ch/getChLetterTypeList', params);
     }
@@ -3719,6 +3767,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<caPwAdminResponseDTO>('ca/pwAdmin', params);
     }
 
+    getCaTypeList(params: BaseRequestDTO) {
+         return this.doPut<CaTypesResponseDTO>('ca/getCaTypes', params);
+    }
+
     validateApprovedGrp(params: ValidateApprovedGrpRequestDTO) {
         return this.doPut<ValidateApprovedGrpResponseDTO>('ca/validateApprovedGrp', params);
     }
@@ -3755,13 +3807,100 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<SaveNotificationTemplateDTO>("notificationTemplate/deleteNotificationTemplate", params);
     }
 
-    getDmPwAdmin(params: pwAdminRequestDTO) {
+ saveOrUpdateGTaskPlanTemplateUpper(params: GTaskPlanTemplateUpperResponseDTO) {
+        return this.doPut<GTaskPlanTemplateUpperResponseDTO>('g/saveOrUpdateGTaskPlanTemplateUpper', params);
+    }
+
+    getGTaskPlanTemplateLowerList(params: GTaskPlanTemplateUpperRequestDTO) {
+        return this.doPut<GTaskPlanTemplateLowerListResponseDTO>('g/getGTaskPlanTemplateLowerList', params);
+    }
+
+    saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params: GTaskPlanTemplateLowerListResponseDTO) {
+        return this.doPut<GTaskPlanTemplateLowerListResponseDTO>('g/saveOrUpdateOrDeleteGTaskPlanTemplateLowerList', params);
+    }
+
+    getGTaskPlanTemplateUpperList(params: GTaskPlanTemplateUpperRequestDTO) {
+        return this.doPut<GTaskPlanTemplateListResponseDTO>('g/getGTaskPlanTemplateUpperList', params);
+    }
+
+    getGTMasterRecord(params: GtMasterRequestDTO) {
+        return this.doPut<GtMasterResponseDTO>("gt/getGtMasterRecord", params);
+    }
+
+    getLanguagePreferanceFromDB(loginIdObj: GetLanguagePreferanceRequestDTO) {
+        return this.doPut<LanguageResponseDTO>('getLanguagePreferance', loginIdObj, true);
+    }
+
+    getLanguagePropertiesOnly(params: getLanguageRequestDTO) {
+        return this.doPut<Object>('getLanguagePropertiesOnly', params);
+    }
+
+    saveCustomLanguageProperties(params: UpdateLanguagePropertiesRequestDTO) {
+        return this.doPut<BaseDTO>('saveCustomLanguageProperties', params);
+    }
+
+    getCaProcessReportList(params :  CaProcessReportRequestDTO ) {
+        return this.doPut<CaProcessReportListResponseDTO>('ca/getCaProcessReportList', params);
+    }
+
+    getCaTypeReportTypeRelList(params :  CaReportTypeRelRequestDTO ) {
+        return this.doPut<CaReportTypeRelResponseDTO>('ca/getCaTypeReportTypeRelList', params);
+    }
+
+    deleteCaProcessReportRecord(params : CaProcessReportRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaProcessReportRecord', params);
+    }
+
+    updateSaveCaProcessReportRecord(params : CaProcessReportUpdateSaveRequestDTO ) {
+        return this.doPut<CaProcessReportUpdateSaveResponseDTO>('ca/updateSaveCaProcessReportRecord', params);
+    }
+
+    getNcProcessReportTypeList(params : BaseRequestDTO ) {
+        return this.doPut<NcProcessReportTypeListResponseDTO>('nc/getNcProcessReportTypeList', params);
+    }
+
+    saveUpdateNcProcessReportType(params : NcProcessReportTypeRequestDTO ) {
+        return this.doPut<NcProcessReportTypeResponseDTO>('nc/saveUpdateNcProcessReportType', params);
+    }
+    getSupplierSiteCodes(params: SupplierSiteCodesRequestDTO) {
+        return this.doPut<SupplierSiteCodesResponseDTO>('testInspect/getSupplierSiteCodes', params, false);
+    }
+
+    getCalRecord(params: GetCalRecordRequestDTO) {
+        return this.doPut<GetCalRecordResponseDTO>("gt/getCalRecord", params);
+    }
+
+    deleteCaTaskPlanUpperData(params: CaTaskPlanTemplateNameDeleteRequestDTO) {
+        return this.doPut<void>('caGeneral/deleteTaskPlanUpperData', params);
+    }
+
+    getCaTemplateNameList(params: CaTemplateNameListRequestDTO) {
+        return this.doPut<CaTemplateNameListResponseDTO>('caGeneral/getTemplateNameList', params);
+    }
+
+    saveCaTaskPlanUpperData(params: SaveCaTaskPlanTemplateUpperDTO) {
+        return this.doPut<CaTemplateNameListResponseDTO>('caGeneral/saveTaskPlanUpperData', params);
+    }
+
+    getCaTaskPlanTemplateNameData(params: CaTaskPlanTemplateNameRequestDTO, hideLoadPanel?: any) {
+        return this.doPut<CaTaskPlanTemplateNameResponseDTO>('caGeneral/getCaTaskPlanTemplateNameData', params, hideLoadPanel);
+    }
+
+    deleteCaCodeTemplateData(params: CaTaskPlanCaCodeTemplateDeleteRequestDTO) {
+        return this.doPut<CaTaskPlanTemplateNameResponseDTO>('caGeneral/deleteCaCodeTemplateData', params);
+    }
+
+    saveCaTaskPlanCaCodeTemplate(params: CaTaskPlanCaCodeTemplateSaveRequestDTO) {
+        return this.doPut<CaTaskPlanTemplateNameResponseDTO>('caGeneral/saveCaTaskPlanCaCodeTemplate', params);
+    }
+   getDmPwAdmin(params: pwAdminRequestDTO) {
         return this.doPut<dmPwAdminResponseDTO>('dm/pwAdmin', params);
     }
 
     getDmType(params: DmTypeRequestDTO) {
         return this.doPut<DMTypeResponseDTO>('dm/dmType', params);
     }
+
 
 }
 

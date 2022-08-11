@@ -1,0 +1,239 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { StandardTextFormViewService } from './standardTextFormView.service';
+import { StandardTextDomain } from '../standardText.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { StandardTextUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextUpdateRequestDTO.model';
+import { StandardTextCommonController } from '../standardTextCommon.controller';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import lodash from 'lodash';
+
+@Component({
+    selector: 'standard-text-form-view',
+    templateUrl: './standardTextFormView.html'
+})
+export class StandardTextFormView extends StandardTextCommonController implements OnInit, OnDestroy, AfterViewInit {
+    standardTextFormViewService: StandardTextFormViewService;
+    dataService: DataService;
+    domain: StandardTextDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newStandardTextRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+    memoLoading: boolean = false;
+
+    attachmentBarSettings: TipAttachmentSettings; 
+
+    standardTextComments: string;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild("attachmentBar") attachmentBar: TipAttachmentBarComponent;
+    @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;
+
+    constructor(standardTextFormViewService: StandardTextFormViewService, dataService: DataService,
+        standardTextDomain: StandardTextDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("standardTextFormView", dataService, uiRouter, standardTextDomain, tipSharedService);
+
+        this.standardTextFormViewService = standardTextFormViewService;
+        this.domain = standardTextDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+
+        this.setMemoAndAttachment();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.attachmentBar])
+            .then(() => {
+                this.setMemoAndAttachment();
+            })
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+            TipAttachmentBarComponent.saveAttachmentBars([this.attachmentBar])
+            .then(() => {
+                
+            })
+        })
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit() : void {
+        this.setEditorConfig();
+    }
+
+    setMemoAndAttachment() {
+        this.loadStandardTextComments();
+        this.getAttachmentSettings();
+    }
+
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    if(!this.memoLoading) {
+                        this.commentsUpdated();
+                    }
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.htmlEditor, editorConfig);
+    }
+
+    commentsUpdated() {
+        this.domain.standardTextUpdated = true;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    getAttachmentSettings() {
+        this.attachmentBarSettings = {
+            isViewOnly:          this.domain.viewOnly,
+            moduleType:          "G",
+            canInsertAttachment: true,
+            maxAttachmentSize:   0,
+            allowProprietary:    false,
+            canShowProprietary:  false,
+            businessUnit:        "",
+            attachmentGrp:       this.record.attachmentGrp,
+            viewingDoc:          false
+        };
+        this.setupAttachBars(this.attachmentBarSettings);
+    }
+
+    valueChanged(data) {
+        if(data.event) {
+            this.codeMaintenanceFormViewComponent.valueChanged();
+        }
+    }
+
+    loadStandardTextComments() {
+        let standardTextCommentsRequestDto : MemoRequestDTO = {
+            "moduleType":   "G",
+            "rStatus":      "A",
+            "mtsn":         this.record.standardTextMtsn,
+            "businessUnit": this.record.businessUnit
+        };
+        if (standardTextCommentsRequestDto.mtsn != null && standardTextCommentsRequestDto.mtsn != 0) {
+            this.standardTextFormViewService.getMemoText( standardTextCommentsRequestDto ).subscribe( data => {
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if(data?.memoHtml !== null && data?.memoHtml !== "") {
+                        this.setCommentsElement(data.memoHtml);
+                    } else {
+                        this.setCommentsElement("");
+                    }
+                }
+            });
+        } else {
+            this.setCommentsElement("");
+        }
+    }
+
+    setCommentsElement(memoHtml: string) {
+        this.memoLoading = true;
+        this.standardTextComments = memoHtml;
+        setTimeout(() => {
+            this.memoLoading = false;
+        }, 300);
+    }
+
+    saveAttachmentBar(attachmentGrp) {
+        this.record.attachmentGrp = attachmentGrp;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    validationCheck() {
+        if (!this.record.shortDesc) {
+            let warningMessage = this.vari[0].DESCRIPTION_CAN_NOT_BE_NULL ? this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'DESCRIPTION_CAN_NOT_BE_NULL';
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            return false
+        }
+        return true;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            this.convertDataForServer(this.record);
+            let params : StandardTextUpdateRequestDTO = {
+                standardText: {
+                    ...this.record,
+                },
+                businessUnit: this.userData.businessUnit,
+                isNew:        this.domain.newRecord,
+                textUpdated:  this.domain.standardTextUpdated,
+                memoText:     this.standardTextComments
+            };
+
+            this.standardTextFormViewService.updateSaveStandardText(params).subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.standardText) {
+                    this.record = lodash.cloneDeep(data.standardText);
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                    this.convertDataForUI(this.record);
+                    this.setMemoAndAttachment();
+                    this.domain.clearFlags();
+                }
+            });
+        }
+    }
+
+    filterBy(record, item) {
+        return record.gstandardTextPk == item.gstandardTextPk;
+    }
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.userData.businessUnit != record.businessUnit || this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.setMemoAndAttachment();
+    }
+}

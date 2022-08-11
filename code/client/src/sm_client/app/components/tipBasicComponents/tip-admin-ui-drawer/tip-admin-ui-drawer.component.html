@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="reorder-panel close-panel white-bg show-on-top" [ngClass]="{'close-panel': showPanel == true}">
     <div class="admin-drawer-container" style="height:100%">
         <a class="reorder-handle" (click)="onClickAnchor()" id="openCloseAdminPaneAnchor">
@@ -5,7 +6,7 @@
             <i class="open-ico glyphicon glyphicon-chevron-left"></i>
         </a>
         <tip-ui-sortable
-            className="tipitem"
+            className="tipitem admin-drawer-container-spacing"
             [connectWith]="connectWith"
             [(list)]="elementsArray"
             (listChange)="elementsArrayChange.emit($event)"

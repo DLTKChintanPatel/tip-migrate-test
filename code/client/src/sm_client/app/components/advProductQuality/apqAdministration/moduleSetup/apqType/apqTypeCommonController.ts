@@ -30,7 +30,6 @@ class ApqTypeCommonController extends BaseComponentController {
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.stateInfoService = tipSharedService.stateInfoService;
-        // this.activate();
     }
 
     prepareDataForUi(record) {
@@ -162,42 +161,8 @@ class ApqTypeCommonController extends BaseComponentController {
     }
 
     isLanguageEdited() {
-        return this.domain.localizationService.edited;
+        return this.domain.localizationService?.edited;
     }
-
-    // activate() {
-    //     super.activate();
-    //     if (!this.$state || !this.$state.current.name.includes('app.apqtype.apqtypeuiconfig')) {
-    //         this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
-    //         this.domain.localizationService.initialize(true);
-    //     }
-    // }
-
-    // createLocalizationService(dataService, timeout) {
-    //     this.domain.localizationService = new LocalizationService(dataService, timeout, {
-    //         "labelEditEnabled":     this.isUiLabelEditEnabled(),
-    //         "exceptionOccurred":    (message) => this.showWarningMessage(message),
-    //         "selectingNewLanguage": () => {
-    //             return this.isSelectingNewLanguageAllowed();
-    //         },
-    //         "onNewLangSelected": () => {
-    //             this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
-    //         }
-    //     });
-    //     return this.domain.localizationService;
-    // }
-
-    // isSelectingNewLanguageAllowed() {
-    //     if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
-    //         this.showWarningMessage("SAVE_DATA_WARNING");
-    //         return false;
-    //     }
-    //     return true;
-    // }
-
-    // isUiLabelEditEnabled() {
-    //     return this.userData.isWebAdmin;
-    // }
 }
 
 export default ApqTypeCommonController;

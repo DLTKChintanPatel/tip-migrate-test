@@ -1,4 +1,4 @@
-// LINT_TAG 731EE7D703FB264D4321C6AD44C0E1A01609C26D27F352243580F8612BF9B9A6
+// LINT_TAG 28D16215285FEF19CBD248587338C82BAA2BDB9EE7195B3CA4FE283FB608EB91
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -38,7 +38,7 @@ import exportLicense from './exportLicense/exportLicense';
 // import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
 
-import standardText from './standardText/standardText';
+// import standardText from './standardText/standardText';
 //import sampleAdjust from './sampleAdjust/sampleAdjust';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 
@@ -73,7 +73,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // stockRoom.name,
     // stockRoomLocation.name,
     // partCriticalityCode.name,
-    standardText.name,
+    // standardText.name,
     //sampleAdjust.name,
     sampleMethodToSampleSize.name,
     // environment.name,

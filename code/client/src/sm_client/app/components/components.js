@@ -1,4 +1,4 @@
-// LINT_TAG C564BF739007EC46CCC783B2185A75282AC1748C503411423A1E37D67F44374A
+// LINT_TAG C7D8A9F20DDA4C4EE159036B0A571F813CCD5738F86E005E9F42F0C9595B28B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -12,7 +12,6 @@ import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
-import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 import testInspection  from './serializedTestInspection/TestInspect/testInspect';
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
@@ -22,7 +21,6 @@ import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCu
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
-import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
 import './transfer/transfer';
@@ -36,7 +34,7 @@ import './codeMaintenance/specificCriteria/specificCriteria';
 import './codeMaintenance/ipCommonCriteria/ipCommonCriteria';
 import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
-import './correctiveAction/correctiveAction';
+// import './correctiveAction/correctiveAction';
 import './sourceInspection/sourceInspection';
 import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
@@ -74,7 +72,6 @@ import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
-import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
@@ -104,15 +101,15 @@ import './codeMaintenance/procedureToCommonRelation/procedureToCommonRelation';
 import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
-import './codeMaintenance/gtPMSchedule/gtPMSchedule';
-import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
-import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
-import './codeMaintenance/gtInactiveTools/gtInactiveTools';
-import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
-import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
-import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
-import './codeMaintenance/gtPmHistory/gtPmHistory';
-import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
+//import './codeMaintenance/gtPMSchedule/gtPMSchedule';
+//import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
+// import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
+// import './codeMaintenance/gtInactiveTools/gtInactiveTools';
+// import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
+// import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
+//import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
+// import './codeMaintenance/gtPmHistory/gtPmHistory';
+//import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
 //import './codeMaintenance/assetFamily/assetFamily';
 //import './codeMaintenance/sessionVariables/sessionVariables';
 import './codeMaintenance/gtType/gtType';
@@ -132,7 +129,7 @@ import checkInTransaction from './gageAndTool/process/transactions/checkInTransa
 import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
-import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
+// import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 // import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
@@ -156,7 +153,7 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 // import chNotificationTemplate fro./complaintHandling/chNotificationTemplate1/chNotificationTemplateate";
 // import dmNotificationTemplate fro./documentManagement/dmNotificationTemplate1/dmNotificationTemplateate';
 // import amNotificationTemplate from './auditAdministration/amNotificationTemplate1/amNotificationTemplate';
-import './codeMaintenance/gtAssetHistory/gtAssetHistory';
+// import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 // import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate1/apqNotificationTemplate';
@@ -181,7 +178,7 @@ import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
-import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
+//import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 import snReports from './snReports/snReports';
 
 import './dataSegmentExport/dataSegmentExport';
@@ -201,7 +198,6 @@ export default angular.module('app.components', [
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
     // 'dayofweek',
-    'app.cataskplantemplate',
     'app.traceableelementtransactions',
     'app.auditprocess',
     // 'app.auditscheduling',
@@ -211,7 +207,7 @@ export default angular.module('app.components', [
     "app.suppliercategory",
     'app.codemaintenance',
     'app.auditadministration',
-    'app.correctiveaction',
+    // 'app.correctiveaction',
     'app.sourceinspection',
     'app.processmonthlyresults',
     'app.suppliermaster',
@@ -239,7 +235,6 @@ export default angular.module('app.components', [
     'app.approvalgroup',
     'app.workinstruction',
     'app.itemmaster',
-    'app.ncprocessreporttype',
     'app.ncreports',
     // error.name,
     'angularjs-dropdown-multiselect',
@@ -263,7 +258,6 @@ export default angular.module('app.components', [
     //riPriorityByPartNumber.name,
     // riPriorityByPoLineNumber.name,
     //riPriorityByProject.name,
-    'app.dmtaskplantemplate',
     // 'app.dmescalation',
     'app.approvalgroup',
     'app.ipglobalparams',
@@ -284,16 +278,16 @@ export default angular.module('app.components', [
     //'app.dmtypeescalation'
     'app.assetinventory',
     'app.assetrepair',
-    'app.gtpmschedule',
-    'app.gtcertificationletter',
-    'app.gtcalibrationschedule',
-    'app.gtinactivetools',
-    'app.gtoverdueassets',
-    'app.gtcalibrationhistory',
-    'app.gtreprintreceipts',
-    'app.gtpmhistory',
-    'app.gtassetscurrentlyinuse',
-    'app.gtassethistory',
+    //'app.gtpmschedule',
+    //'app.gtcertificationletter',
+    // 'app.gtcalibrationschedule',
+    // 'app.gtinactivetools',
+    // 'app.gtoverdueassets',
+    // 'app.gtcalibrationhistory',
+    //'app.gtreprintreceipts',
+    // 'app.gtpmhistory',
+    //'app.gtassetscurrentlyinuse',
+    // 'app.gtassethistory',
     'app.defaultcalibration',
     'app.gttype',
     // 'app.documentmanagement',
@@ -309,7 +303,7 @@ export default angular.module('app.components', [
     'app.rimasterrelation',
     'app.ipmasterrelation',
     'app.rimaintenance',
-    'app.chlettertype',
+    // 'app.chlettertype',
     // 'app.chreports',
     'app.tmclassscheduling',
     'app.tmpersonnelmaster',
@@ -375,7 +369,7 @@ export default angular.module('app.components', [
     logEvents.name,
     cmReports.name,
     consumableTransaction.name,
-    reorderPoint.name,
+    //reorderPoint.name,
     snReports.name
 ])
     .controller('ComponentController', ComponentController);

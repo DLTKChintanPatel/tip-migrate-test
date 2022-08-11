@@ -19,7 +19,7 @@ import { GtStockRoomResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 export class StockRoomFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() currentBusinessUnitOnly: boolean;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<StockRoomFindFormEvent[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -126,3 +126,5 @@ type FindFormDataType = {
     supervisor?: string;
     stockRoomDesc?: string;
 }
+
+export type StockRoomFindFormEvent = GtStockRoomResponseDTO[];

@@ -6,7 +6,7 @@ import { UIRouter } from "@uirouter/core";
 import lodash from 'lodash';
 import $log from 'hlog';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
 import { ApqCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
@@ -26,6 +26,7 @@ import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-b
 import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 
 interface ApqClosureApqRecord extends ExtendedApqRecord {
@@ -37,10 +38,6 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
 	templateUrl: './apqClosure.html'
   })
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    findFormLoaded: {
-        dataSegment?: any;
-        infoDrillDown?: any;
-    } = {};
     apqRecord: ApqClosureApqRecord;
     generalView: TipQaUiElement[] = [];
     receiving: boolean;
@@ -53,34 +50,24 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     
-    dataSegmentFindForm: DataSegmentFindFormComponent;
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        if(element && this.findFormLoaded.dataSegment) {
-            this.dataSegmentFindForm = element;
-            this.addDataSegment();
-        }
+        this.dataSegmentFindForm.componentSetter(element)
     }
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
             element.handleAdminUIPaneOpenClose('APQClosureParentId', false);
         }
     }
-    infoDrillDownComponent: TipInfoDrilldownComponent;
-    infoDrillDownOpenFn: Function;
-    @ViewChild(TipInfoDrilldownComponent) set inforDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        if(element && this.findFormLoaded.infoDrillDown) {
-            this.infoDrillDownComponent = element;
-            if(this.infoDrillDownOpenFn) {
-                this.infoDrillDownOpenFn();
-            }
-        }
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
     }
     constructor(public dataService: DataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
         super( 'apqClosure', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
-        this.findFormLoaded = {};
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }
@@ -123,6 +110,11 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
         this.subscribeToEventQueueService(this.apqTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
+        });
+
+        this.subscribeToEventQueueService(this.apqTypeDomain, "APQ_SHOW_HISTORY_CHANGED", () => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
         });
 
         this.domain.currentTab = this.name;
@@ -366,31 +358,27 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     addDataSegment(): void {
-        if(this.findFormLoaded.dataSegment) {
-            super.addDataSegment(this.dataSegmentFindForm);
-        } else {
-            this.findFormLoaded.dataSegment = true;
-        }
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => super.addDataSegment(element))
     }
-    
+
     drilldownRevisedBy() {
-        this.infoDrillDownOpenFn = this.drilldownRevisedBy.bind(this);
         this.showInfoDrilldownFrom(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            if(this.findFormLoaded.infoDrillDown) {
-                let params: InfoDrilldownRequestDTO = {
-                    "drilldownValue":  fieldData,
-                    "drilldownValue2": fieldData2,
-                    "businessUnit":    this.userData.businessUnit,
-                    "drilldownType":   type
-                };
-                this.infoDrillDownComponent.showInfoDrilldown(caption, params);
-            } else {
-                this.findFormLoaded.infoDrillDown = true;
-            }
+            this.infoDrillDownComponent
+                .loadComponent()
+                .then(element => {
+                    let params: InfoDrilldownRequestDTO = {
+                        "drilldownValue":  fieldData,
+                        "drilldownValue2": fieldData2,
+                        "businessUnit":    this.userData.businessUnit,
+                        "drilldownType":   type
+                    };
+                    element.showInfoDrilldown(caption, params);
+                })
         }
     }
 

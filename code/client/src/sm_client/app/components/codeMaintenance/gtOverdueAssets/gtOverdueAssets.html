@@ -1,38 +1,39 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].OVERDUE_ASSETS}}</h4>
+            <h4>{{ vari[0].OVERDUE_ASSETS}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="Download" ng-disabled = "vm.screenIsViewOnly" ng-click="vm.triggerReport()"><i
+                <button class="btn" title="Download" [disabled] = "screenIsViewOnly" (click)="triggerReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
-    <div class="row" ng-keyup="$event.keyCode == 13 && vm.triggerReport()">
+    <div class="row" (keyup)="$event.keyCode == 13 && triggerReport()">
         <div class="col-md-8 col-sm-12">
             <fieldset class="scheduler-border">
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                        <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.stockRoomlocation" name="none"
-                            capitalize="true" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:0')" >
-                        <span ng-click="vm.openStockRoomLocationFindForm()"
-                            ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                            attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                        <input type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.stockRoomlocation" name="none"
+                            capitalize="true" autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:0')" >
+                        <span (click)="openStockRoomLocationFindForm()"
+                            [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].EMPLOYEE}}">{{vm.vari[0].EMPLOYEE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.employee" name="none"
+                            attr.title="{{vari[0].EMPLOYEE}}">{{vari[0].EMPLOYEE}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.employee" name="none"
                             style="text-transform: lowercase" autocomplete="off" 
-                            ng-disabled="vm.record.transactionBy=='S' || vm.screenIsViewOnly"
-                            ng-focus="vm.helpModalListener(vm.vari[0].EMPLOYEE, 'EMPLOYEE', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:1')" >
-                        <span ng-click="vm.openEmployeeFindForm()" ng-hide="vm.record.transactionBy=='S' || vm.screenIsViewOnly"
+                            [disabled]="record.transactionBy=='S' || screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].EMPLOYEE, 'EMPLOYEE', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:1')" >
+                        <span (click)="openEmployeeFindForm()" [hidden]="record.transactionBy=='S' || screenIsViewOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -40,45 +41,61 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control" list="supplierMRUList" ng-model="vm.record.supplier" name="none" capitalize="true"
-                            autocomplete="off" ng-disabled="vm.record.transactionBy=='E' || vm.screenIsViewOnly"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:2')" >
+                            attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
+                        <input type="text" class="form-control" list="supplierMRUList" [(ngModel)]="record.supplier" name="none" capitalize="true"
+                            autocomplete="off" [disabled]="record.transactionBy=='E' || screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:2')" >
                         <datalist id="supplierMRUList">
-                            <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                            <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
                         </datalist>
-                        <span ng-click="vm.openSupplierFindForm()" ng-hide="vm.record.transactionBy=='E' || vm.screenIsViewOnly"
+                        <span (click)="openSupplierFindForm()" [hidden]="record.transactionBy=='E' || screenIsViewOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_DUE}}">
-                    {{vm.vari[0].DATE_DUE}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].DATE_DUE}}">
+                    {{vari[0].DATE_DUE}}</legend>
                 <div class="row">
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.dateCreatedFrom"
-                        ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Due', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:3')" >
+                        <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                        <tip-date-field 
+                            type="date"
+                            max='9999-12-31'
+                            min='1900-01-01'
+                            [(value)]="record.dateCreatedFrom"
+                            className="form-control" 
+                            [readOnly] = "screenIsViewOnly"
+                            (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Due', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:3')"
+                            showMessageInModal="true">
+                        </tip-date-field>
                     </div>
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.dateCreatedTo"
-                        ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Due', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:4')">
+                        <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                        <tip-date-field 
+                            type="date"
+                            max='9999-12-31'
+                            min='1900-01-01'
+                            [(value)]="record.dateCreatedTo"
+                            className="form-control" 
+                            [readOnly] = "screenIsViewOnly"
+                            (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Due', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:4')"
+                            showMessageInModal="true">
+                        </tip-date-field>
                     </div>
                 </div>
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ISSUED_TO}}">
-                    {{vm.vari[0].ISSUED_TO}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].ISSUED_TO}}">
+                    {{vari[0].ISSUED_TO}}</legend>
                     <div class="row">
                         <div class="col-md-6 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION}}">{{vm.vari[0].LOCATION}}</label>
-                            <input type="text" class="form-control" ng-disabled="vm.record.transactionBy=='S' || vm.screenIsViewOnly" capitalize="true"
-                                ng-model="vm.record.locationCode" name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].LOCATION, 'Location_Code', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:5')">
-                            <span ng-click="vm.openLocationCodeFindForm()" ng-hide="vm.record.transactionBy=='S' || vm.screenIsViewOnly"
+                            <label class="wrap-lablel" attr.title="{{vari[0].LOCATION}}">{{vari[0].LOCATION}}</label>
+                            <input type="text" class="form-control" [disabled]="record.transactionBy=='S' || screenIsViewOnly" capitalize="true"
+                                [(ngModel)]="record.locationCode" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].LOCATION, 'Location_Code', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:5')">
+                            <span (click)="openLocationCodeFindForm()" [hidden]="record.transactionBy=='S' || screenIsViewOnly"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -86,9 +103,9 @@
             </fieldset>
             <div class="row">
                 <div class="col-md-6 col-md-12">
-                    <input ng-disabled = "vm.screenIsViewOnly || vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" type="checkbox" ng-model="vm.record.showSqlQuery"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:6')"/>
-                    <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                    <input [disabled] = "screenIsViewOnly || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" type="checkbox" [(ngModel)]="record.showSqlQuery"
+                    (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:6')"/>
+                    <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                 </div>
             </div>
         </div>
@@ -98,19 +115,19 @@
                     <fieldset class="scheduler-border">
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel"
-                                ng-attr-title="{{vm.vari[0].ASSET_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
-                            <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.gtype" name="none"
-                                capitalize="true" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'ASSET_TYPE', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:7')" >
-                            <span ng-click="vm.openAssetTypeFindForm()"
+                                attr.title="{{vari[0].ASSET_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
+                            <input type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.gtype" name="none"
+                                capitalize="true" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:7')" >
+                            <span (click)="openAssetTypeFindForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel"
-                                ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
-                            <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.stockRoom" name="none"
-                                capitalize="true" maxlength="2" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:8')" >
-                            <span ng-click="vm.openStockRoomForm()"
+                                attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
+                            <input type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.stockRoom" name="none"
+                                capitalize="true" maxlength="2" autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:8')" >
+                            <span (click)="openStockRoomForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -118,20 +135,20 @@
                 </div>
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRANSACTION}}">
-                            {{vm.vari[0].TRANSACTION}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].TRANSACTION}}">
+                            {{vari[0].TRANSACTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input ng-disabled = "vm.screenIsViewOnly" type="radio" ng-model="vm.record.transactionBy" value="E"
-                                ng-focus="vm.helpModalListener(vm.vari[0].EMPLOYEE, 'Transaction_Type', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:9')"/>
-                                <label>{{vm.vari[0].EMPLOYEE}}</label>
+                                <input [disabled] = "screenIsViewOnly" type="radio" [(ngModel)]="record.transactionBy" value="E"
+                                (focus)="helpModalListener(vari[0].EMPLOYEE, 'Transaction_Type', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:9')"/>
+                                <label>{{vari[0].EMPLOYEE}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input ng-disabled = "vm.screenIsViewOnly" type="radio" ng-model="vm.record.transactionBy" value="S"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Transaction_Type', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:10')"/>
-                                <label>{{vm.vari[0].SUPPLIER}}</label>
+                                <input [disabled] = "screenIsViewOnly" type="radio" [(ngModel)]="record.transactionBy" value="S"
+                                (focus)="helpModalListener(vari[0].SUPPLIER, 'Transaction_Type', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:10')"/>
+                                <label>{{vari[0].SUPPLIER}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -141,10 +158,10 @@
     </div>
 </div>
 
-<!-- Find Form -->
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tiptooltypefindform pagescope="vm" lang="vm.vari[0]"></tiptooltypefindform>
-<tipstockroomfindform pagescope="vm" lang="vm.vari[0]"></tipstockroomfindform>
-<tipstockroomlocfindform pagescope="vm" lang="vm.vari[0]"></tipstockroomlocfindform>
+<tip-stock-room-loc-find-form [lang]="vari[0]" *ngIf="stockRoomLocFindForm.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-tool-type-find-form [lang]="vari[0]" *ngIf="assetTypeFindForm.componentLoaded" (onOkClicked)="assetTypeFindFormGridClickOK($event)"></tip-tool-type-find-form>
+<tip-stock-room-find-form [lang]="vari[0]" *ngIf="stockRoomFindForm.componentLoaded" (onOkClicked)="stockRoomFindFormGridClickOK($event)"></tip-stock-room-find-form>
+<tip-download-file [vari]="vari[0]"></tip-download-file>

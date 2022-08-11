@@ -1,4 +1,4 @@
-// LINT_TAG B257ADEECF2E23CD4F55AFA281297D9882FB02D96B7BF477F7E017525AE93789
+// LINT_TAG 12E6871FBD1D9F117D6F9EAF7134B687DC40AADAD1CDD8FB71E4313C83BA8DF5
 
 'use strict';
 import angular from 'angular';
@@ -10,10 +10,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import auditAdministrationComponent from './auditAdministration.component';
 import auditAdministrationDomain from './auditAdministration.domain';
-import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
+// import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 // import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
 // import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
-import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
+// import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
 // import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
 import amType from './amType/amType';
 // import amEscalation from './amEscalation/amEscalation';
@@ -23,10 +23,10 @@ import 'angular-ui-sortable';
 let auditadministration = angular.module('app.auditadministration', [
     'ui.router',
     'ui.bootstrap',
-    amToCaRelationReport.name,
+    // amToCaRelationReport.name,
     // auditCompletionReport.name,
     // auditScheduleReport.name,
-    auditScheduleCalendarReport.name,
+    // auditScheduleCalendarReport.name,
     amType.name,
     // auditObjectiveComments.name,
     // amEscalation.name,

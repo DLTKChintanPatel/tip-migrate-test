@@ -1,55 +1,93 @@
 <div class=" white-bk" style="padding:20px">
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border">{{vm.vari[0].TITLE_AND_ATTENTION}}</legend>
+        <legend class="scheduler-border">{{vari[0].TITLE_AND_ATTENTION}}</legend>
         <div class="row">
             <div class="col-md-12">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].SHOW_ADDRESS}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showAddress" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ADDRESS, 'Show_Address_Lines', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:0')" class="dx-check-box-font-fix" ></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showAddress"
+                    (focus)="helpModalListener(vari[0].SHOW_ADDRESS, 'Show_Address_Lines', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:0')" 
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].SHOW_ADDRESS}}>
+                </dx-check-box>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].SHOW_REPORTED_BY}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showReportedBy" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_REPORTED_BY, 'Show_Reported_By', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:1')" class="dx-check-box-font-fix" ></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showReportedBy"
+                    (focus)="helpModalListener(vari[0].SHOW_REPORTED_BY, 'Show_Reported_By', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:1')" 
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].SHOW_REPORTED_BY}}>
+                </dx-check-box>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].SHOW_CUSTOMER_NAME}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showCustomerName" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CUSTOMER_NAME, 'Show_Customer_Name', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:2')" class="dx-check-box-font-fix" ></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showCustomerName"
+                    (focus)="helpModalListener(vari[0].SHOW_CUSTOMER_NAME, 'Show_Customer_Name', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:2')" 
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].SHOW_CUSTOMER_NAME}}>
+                </dx-check-box>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].CH_SHOW_SALUTATION}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showSalutation" ng-focus="vm.helpModalListener(vm.vari[0].CH_SHOW_SALUTATION, 'Show_Salutation', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:3')" class="dx-check-box-font-fix" ></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showSalutation"
+                    (focus)="helpModalListener(vari[0].CH_SHOW_SALUTATION, 'Show_Salutation', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:3')" 
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].CH_SHOW_SALUTATION}}>
+                </dx-check-box>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].SALUTATION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.salutation" ng-disabled='vm.isFieldReadOnly()'
-                        ng-change="vm.valueChanged()" maxlength='30'  name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SALUTATION, 'Salutation', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:4')" />
+                    <label>{{vari[0].SALUTATION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.modifiedRecord.salutation" [disabled]='isFieldReadOnly()'
+                        (change)="valueChanged()" maxlength='30'  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SALUTATION, 'Salutation', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:4')" />
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].SHOW_INCIDENT}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showIncident" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_INCIDENT, 'Show_Incident', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:5')" class="dx-check-box-font-fix" ></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showIncident"
+                    (focus)="helpModalListener(vari[0].SHOW_INCIDENT, 'Show_Incident', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:5')" 
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].SHOW_INCIDENT}}>
+                </dx-check-box>
             </div>
         </div>
     </fieldset>
 
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border">{{vm.vari[0].INTRODUCTION}}</legend>
+        <legend class="scheduler-border">{{vari[0].INTRODUCTION}}</legend>
         <div class="row">
             <div class="col-md-2">
-                <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].CH_SHOW_INTRODUCTION}'
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showIntroduction" ng-focus="vm.helpModalListener(vm.vari[0].CH_SHOW_INTRODUCTION, 'Show_Intro', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:6')" class="dx-check-box-font-fix" ></div>
+                <dx-check-box 
+                    [(value)]="domain.modifiedRecord.showIntroduction"
+                    (focus)="helpModalListener(vari[0].CH_SHOW_INTRODUCTION, 'Show_Intro', '44621547842a9f8cb3b773f837918701483ba45ef6b402e775fb68ab3f0d3e58:6')" 
+                    class="dx-check-box-font-fix"
+                    (onValueChanged)="buttonValueChanged($event)"
+                    [disabled]="isFieldReadOnly()"
+                    text={{vari[0].CH_SHOW_INTRODUCTION}}>
+                </dx-check-box>
             </div>
             <div class="col-md-10">
-                <div id="chIntroductionMtsnContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                <dx-html-editor #htmlEditor
+                    [(value)]="domain.modifiedIntroductionText">
+                </dx-html-editor>
             </div>
         </div>
     </fieldset>

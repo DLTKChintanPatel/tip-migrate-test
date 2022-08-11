@@ -5213,3 +5213,9 @@ a.title, a > span.title {
 [hidden] {
   display: none !important;
 }
+
+.admin-drawer-container-spacing {
+  padding-left: 5px;
+  padding-right: 5px;
+  min-height: calc(100% - 50px);
+}

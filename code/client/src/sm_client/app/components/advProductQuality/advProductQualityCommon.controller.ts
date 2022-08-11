@@ -30,8 +30,8 @@ import { firstValueFrom } from "../../utils/observableUtils";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { ApqCustomData } from "../../common/dataservice/domain/apqCustomData.model";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
-import { ApqRecord } from "../../common/dataservice/domain/apqRecord.model";
 import { ApqTypeHist } from "../../common/dataservice/domain/apqTypeHist.model";
+import { ApqTypeDomain } from "./apqAdministration/moduleSetup/apqType/apqType.domain";
 
 type ApqValidationError = {
     [key: string]: string
@@ -702,7 +702,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         for (let element of this.lookUpUIElementById.keys()) {
             if (this.lookUpUIElementById.get(element).isCustomElement) {
                 let spec: ElementSpecificDataDTO = {};
-                // spec.elementId = this.lookUpUIElementById.get(element).elementId; // no usage
+                spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
                 spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
                 elementSpecData.push(spec);
             }
@@ -1055,6 +1055,15 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                         doLogout = false;
                         this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                         return false;
+                    }
+                    let self = this;
+                    if (this.isFromUIConfig && "apqTypeDomain" in self) {
+                        const apqTypeDomain: ApqTypeDomain = self["apqTypeDomain"];
+                        if (apqTypeDomain.recordEdited) {
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => {});
+                            return false;
+                        }
                     }
                 }
                 super.cleanup(eventType, transitionInfo);

@@ -1,0 +1,28 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { caProcessReportTypeIntroductionState } from './caProcessReportTypeIntroduction.state';
+import { CaProcessReportTypeIntroduction } from './caProcessReportTypeIntroduction.component';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import {TipAttributeDirectivesModule} from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {TipZoomMemoFormModule} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import {DxHtmlEditorModule} from "devextreme-angular";
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        UIRouterModule.forChild({
+            states: [
+                caProcessReportTypeIntroductionState
+            ]
+        }),
+        TipZoomMemoFormModule,
+        DxHtmlEditorModule,
+    ],
+  declarations: [CaProcessReportTypeIntroduction]
+})
+class CaProcessReportTypeIntroductionModule { }
+
+export { CaProcessReportTypeIntroductionModule };

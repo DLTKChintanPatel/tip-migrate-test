@@ -59,10 +59,15 @@ import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministra
 import { CaNotificationTemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
 import { DmNotificationTemplateModule } from "./documentManagement/dmNotificationTemplate/dmNotificationTemplate.module";
 import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
-import { SnNotificationTemplateModule } from "./serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.module";
+import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
+import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType.module";
+import { NcProcessReportTypeModule } from "./nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType.module";
+import { CaTaskPlanTemplateModule } from "./correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.module";
+NotificationTemplateModule } from "./serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.module";
 import { TemperatureControllerMaterialModule } from "./temperatureControlledMaterial/temperatureControllerMaterial.module";
 import { DocumentManagementModule } from "./documentManagement/documentManagement.module";
 import { ErrorModule } from "./error/error.module";
+
 
 @NgModule({
   imports: [
@@ -73,6 +78,7 @@ import { ErrorModule } from "./error/error.module";
     MasterDataModule,
     AccessControlModule,
     NonconformanceModule,
+    ChLetterTypeModule,
     AuditAdministrationModule,
     GtConsumablesModule,
     NcVoidModule,
@@ -125,7 +131,10 @@ import { ErrorModule } from "./error/error.module";
     CaNotificationTemplateModule,
     DmNotificationTemplateModule,
     NcNotificationTemplateModule,
-    SnNotificationTemplateModule,
+    DmTaskPlanTemplateModule,
+    NcProcessReportTypeModule,
+    CaTaskPlanTemplateModule,
+  SnNotificationTemplateModule,
     TemperatureControllerMaterialModule,
     DocumentManagementModule,
     ErrorModule,
