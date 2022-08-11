@@ -1115,7 +1115,7 @@ class BaseComponentController {
      *
      * @deprecated Should create a angular service and use that instead; after creating the attachment service please update this comment with the new service and its usage
      */
-    async copyAttachmentFromSourceModuleToDestModule(srcModule: AttachmentModuleName, srcBusinessUnit: string, srcAttachmentGroup: number, destModule: AttachmentModuleName, destBusinessUnit: string) {
+    async copyAttachmentFromSourceModuleToDestModule(srcModule?: AttachmentModuleName, srcBusinessUnit?: string, srcAttachmentGroup?: number, destModule?: AttachmentModuleName, destBusinessUnit?: string) {
         if ( srcModule && destModule && srcAttachmentGroup && srcBusinessUnit && destBusinessUnit ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {} as any,

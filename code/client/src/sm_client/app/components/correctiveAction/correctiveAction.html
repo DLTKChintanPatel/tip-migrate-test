@@ -1,11 +1,12 @@
+<!-- --ignore-html-conversion -->
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.correctiveaction.caidentification">{{vm.vari[0].CORRECTIVE_ACTION}}</a>
+            <a uiSref="app.correctiveaction.caidentification">{{vari[0].CORRECTIVE_ACTION}}</a>
         </li>
     </ul>
 </div>
@@ -16,225 +17,213 @@
                 <img src="images/icons/black_icons/corrective_action_black.png" title="Corrective Action">
             </span>
         </div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.canumber}}">{{vm.canumber}}</div>
+        <div class="hidden-xs" style="display: inline-block;" title="{{vari[0].CA_NUMBER}}">{{vari[0].CA_NUMBER}} :
+            &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" title="{{canumber}}">{{domain.headerInfo.canumber}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.caStatus]}}">{{vm.caStatus}}</div>
+        <div class="hidden-xs" style="display: inline-block;" title="{{vari[0].STATUS}}">{{vari[0].STATUS}} : &nbsp;
+        </div>
+        <div class="blue-text" style="max-width: 4em; display: inline-block;" title="{{vari[0][caStatus]}}">{{domain.headerInfo.caStatus}}
+        </div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.caWhoResp}}">{{vm.caWhoResp}}</div>
+        <div class="hidden-xs" style="display: inline-block;" title="{{vari[0].ASSIGNED_TO}}">{{vari[0].ASSIGNED_TO}} :
+            &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" title="{{caWhoResp}}">{{domain.headerInfo.caWhoResp}}</div>
         <div class="hidden-xs" style="display: inline-block;">
-            <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+            <a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
         </div>
         <div class="hidden-xs" style="display: inline-block;">
-            <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
+            <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i
+                    class="glyphicon glyphicon-th-list"></i></a>
         </div>
 
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}">
-            <button ng-disabled="!vm.allowCopyToClipboard()" class="btn btn-link" ng-click="vm.copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
-            <!-- <a class="Copy" ng-click="vm.copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></a> -->
+        <div class="hidden-xs" style="display: inline-block;" title="{{vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}">
+            <button [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i
+                    class="glyphicon glyphicon-copy"></i></button>
+            <!-- <a class="Copy" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></a> -->
         </div>
 
-        
+
         <div class="pull-right">
-            <button class="btn btn-primary" ng-disabled="vm.isEditingRecord()" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="!vm.canCreateCorrectiveAction()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.createCorrectiveAction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"  ng-hide="vm.domain.getQuery().rStatus == 'I' || vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.showAuditTrail('CA', vm.casn)"><i class="fa fa-history"></i></button>
-            <!-- <button class="btn" title="Download" ng-click="vm.downloadReport()" ng-disabled="vm.domain.getCaPwadmin().alwProcessRptPrint != 'T'"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
-            <button class="btn" title="Download" ng-click="vm.toggleReport()" ng-disabled="vm.domain.getCaPwadmin().alwProcessRptPrint != 'T' "><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button class="btn btn-primary" [disabled]="isEditingRecord()" title="{{domain.recordLockStatusMessage}}"
+                 [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i
+                    class="fa fa-lock fa-lg"></i></button>
+            <button class="btn" title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
+                [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
+            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+                    class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+                    class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+                    class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
+                    class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New" [disabled]="!canCreateCorrectiveAction()"
+                 (click)="createCorrectiveAction()"><i
+                    class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" [disabled]="!canDeleteCA()" 
+                ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" [disabled]="!saveOrCancelData()"
+                 (click)="saveChanges()"><i
+                    class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" [disabled]="!saveOrCancelData()"
+                 (mousedown)="cancelChanges()"><i
+                    class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="{{vari[0].AUDIT_TRAIL}}"
+                [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
+                (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
+            <button class="btn" title="Download" (click)="toggleReport()"
+                [disabled]="domain.getCaPwadmin()?.alwProcessRptPrint != 'T' "><i
+                    class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.returnToModule()" ng-if="vm.domain.allowPreviousModule">{{vm.vari[0].DONE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignCaPrompt()" ng-disabled="!vm.canReassign() || !vm.domain.relatedCaTypeAllowsEdit" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse() || !vm.domain.relatedCaTypeAllowsEdit" ng-click="vm.reverseCa()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.caSubscriptionCasn || vm.caStatus == 'VD'" ng-click="vm.showCaSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled() || !vm.domain.relatedCaTypeAllowsEdit" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.returnToParent()" ng-if="vm.domain.getCaReturnState()">{{vm.vari[0].DONE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="returnToModule()"
+                *ngIf="domain.allowPreviousModule">{{vari[0].DONE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignCaPrompt()"
+                [disabled]="!canReassign() || !domain.relatedCaTypeAllowsEdit"
+                *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}"
+                [disabled]="!allowReverse() || !domain.relatedCaTypeAllowsEdit" (click)="reverseCa()"
+                *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
+            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}"
+                [disabled]="!caSubscriptionCasn || caStatus == 'VD'"
+                (click)="showCaSubscription()">{{vari[0].SUBSCRIPTION}}</button> -->
+            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="process()"
+                [disabled]="!isProcessEnabled() || !domain.relatedCaTypeAllowsEdit"
+                *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="returnToParent()"
+                *ngIf="domain.getCaReturnState()">{{vari[0].DONE}}</button>
         </div>
     </div>
 
     <div style="clear:both;">
         <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-            <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.casn}}</span></p>
-            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span></p>
-            <p>{{vm.vari[0].REVISION_LETTER}}: <span class="blue-text">{{vm.caRev}}</span></p>
-            <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.caStatus}}</span></p>
-            <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy()"></i></p>
-            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span></p>
-            <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.caWhoResp}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></p>
-            <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.caSupplier}}</span></p>
-            <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span></p>
-            <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span></p>
-            <p>{{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span></p>
+            <p>{{vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{domain.headerInfo.casn}}</span></p>
+            <p>{{vari[0].REVISION}}: <span class="blue-text">{{domain.headerInfo.revision}}</span></p>
+            <p>{{vari[0].REVISION_LETTER}}: <span class="blue-text">{{domain.headerInfo.caRev}}</span></p>
+            <p>{{vari[0].STATUS}}: <span class="blue-text">{{domain.headerInfo.caStatus}}</span></p>
+            <p>{{vari[0].REVISED_BY}}: <span class="blue-text">{{domain.headerInfo.whoModified}}</span><i
+                    class="glyphicon glyphicon-info-sign" (click)="drilldownRevisedBy()"></i></p>
+            <p>{{vari[0].DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo.dateModified}}</span></p>
+            <p>{{vari[0].ASSIGNED_TO}}: <span class="blue-text">{{domain.headerInfo.caWhoResp}}</span><i
+                    class="glyphicon glyphicon-info-sign" (click)="drilldownAssignedTo()"></i></p>
+            <p>{{vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{domain.headerInfo.caSupplier}}</span></p>
+            <p>{{vari[0].SITE_CODE}}: <span class="blue-text">{{domain.headerInfo.siteCode}}</span></p>
+            <p>{{vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{domain.headerInfo.businessUnit}}</span></p>
+            <p>{{vari[0].GENERATED_FROM}}: <span class="blue-text">{{domain.headerInfo.modLinkFrom}}</span></p>
         </div>
     </div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <!-- UI Config was moved to Type Screen -->
-            <!-- <li id="caTypeList" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active">
-                <a id="tab_8" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.correctiveaction.catypelist"
+            <!-- <li id="caTypeList" role="presentation" *ngIf="userData.isWebAdmin" uiSrefActive="active">
+                <a id="tab_8" title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" uiSref="app.correctiveaction.catypelist"
                     aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].UI_CONFIG}}
+                        {{vari[0].UI_CONFIG}}
                     </a>
             </li> -->
-            <li id="caList" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.correctiveaction.calist" aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].LIST}}
-                    </a>
+            <li id="caList" role="presentation" uiSrefActive="active" style="max-width:7em">
+                <a id="tab_7" title="{{vari[0].LIST}}" class="inner_tab wrap-lablel"
+                    uiSref="app.correctiveaction.calist" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].LIST}}
+                </a>
             </li>
-            <li id="caIdentification" role="presentation" ui-sref-active="active"  style="max-width:12em">
-                <a id="tab_1" ng-attr-title="{{vm.vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.correctiveaction.caidentification"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].IDENTIFICATION}}
-                    </a>
+            <li id="caIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="tab_1" title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel"
+                    uiSref="app.correctiveaction.caidentification" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].IDENTIFICATION}}
+                </a>
             </li>
-            <li id="caDiscrepancy" role="presentation" ui-sref-active="active"  style="max-width:11em" ng-if="vm.userData.menuAccessMap.CAtsDiscrepancy336 && vm.userData.menuAccessMap.CAtsDiscrepancy336 != 'N'">
-                <a id="tab_2" ng-attr-title="{{vm.vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel" ui-sref="app.correctiveaction.cadiscrepancy"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].DISCREPANCY}}
-                    </a>
+            <li id="caDiscrepancy" role="presentation" uiSrefActive="active" style="max-width:11em"
+                *ngIf="userData.menuAccessMap.CAtsDiscrepancy336 && userData.menuAccessMap.CAtsDiscrepancy336 != 'N'">
+                <a id="tab_2" title="{{vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel"
+                    uiSref="app.correctiveaction.cadiscrepancy" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].DISCREPANCY}}
+                </a>
             </li>
-            <li id="caCauseCorrectiveAction" role="presentation" ui-sref-active="active"  style="max-width:19em" ng-if="vm.userData.menuAccessMap.CAtsCauseCorrect336 && vm.userData.menuAccessMap.CAtsCauseCorrect336 != 'N'">
-                <a id="tab_3" ng-attr-title="{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" ui-sref="app.correctiveaction.cacausecorrectiveaction"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}
-                    </a>
+            <li id="caCauseCorrectiveAction" role="presentation" uiSrefActive="active" style="max-width:19em"
+                *ngIf="userData.menuAccessMap.CAtsCauseCorrect336 && userData.menuAccessMap.CAtsCauseCorrect336 != 'N'">
+                <a id="tab_3" title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel"
+                    uiSref="app.correctiveaction.cacausecorrectiveaction" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].CAUSE_CORRECTIVE_ACTION}}
+                </a>
             </li>
-            <li id="caApprovals" role="presentation" ui-sref-active="active"  style="max-width:19em" ng-if="vm.userData.menuAccessMap.CAtsApprovals336 && vm.userData.menuAccessMap.CAtsApprovals336 != 'N'">
-                <a id="tab_4" ng-attr-title="{{vm.vari[0].CA_APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.correctiveaction.caapprovals"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].CA_APPROVALS}}
-                    </a>
+            <li id="caApprovals" role="presentation" uiSrefActive="active" style="max-width:19em"
+                *ngIf="userData.menuAccessMap.CAtsApprovals336 && userData.menuAccessMap.CAtsApprovals336 != 'N'">
+                <a id="tab_4" title="{{vari[0].CA_APPROVALS}}" class="inner_tab wrap-lablel"
+                    uiSref="app.correctiveaction.caapprovals" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].CA_APPROVALS}}
+                </a>
             </li>
-            <li id="caFollowUp" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.userData.menuAccessMap.CAtsFollowup336 && vm.userData.menuAccessMap.CAtsFollowup336 != 'N'">
-                <a id="tab_5" ng-attr-title="{{vm.vari[0].FOLLOW_UP}}" class="inner_tab wrap-lablel" ui-sref="app.correctiveaction.cafollowup"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].FOLLOW_UP}}
-                    </a>
+            <li id="caFollowUp" role="presentation" uiSrefActive="active" style="max-width:12em"
+                *ngIf="userData.menuAccessMap.CAtsFollowup336 && userData.menuAccessMap.CAtsFollowup336 != 'N'">
+                <a id="tab_5" title="{{vari[0].FOLLOW_UP}}" class="inner_tab wrap-lablel"
+                    uiSref="app.correctiveaction.cafollowup" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].FOLLOW_UP}}
+                </a>
             </li>
-            <li id="caClosure" role="presentation" ui-sref-active="active" style="max-width:8em" ng-if="vm.userData.menuAccessMap.CAtsClosure336 && vm.userData.menuAccessMap.CAtsClosure336 != 'N'">
-                <a id="tab_6" ng-attr-title="{{vm.vari[0].CLOSURE}}" class="inner_tab wrap-lablel" ui-sref="app.correctiveaction.caclosure"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].CLOSURE}}
-                    </a>
+            <li id="caClosure" role="presentation" uiSrefActive="active" style="max-width:8em"
+                *ngIf="userData.menuAccessMap.CAtsClosure336 && userData.menuAccessMap.CAtsClosure336 != 'N'">
+                <a id="tab_6" title="{{vari[0].CLOSURE}}" class="inner_tab wrap-lablel"
+                    uiSref="app.correctiveaction.caclosure" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].CLOSURE}}
+                </a>
             </li>
-            <li id="caActionHistory" role="presentation" ui-sref-active="active" style="max-width:14em">
-                <a id="tab_6" ng-attr-title="{{vm.vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.correctiveaction.caactionhistory"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].ACTION_HISTORY}}
-                    </a>
+            <li id="caActionHistory" role="presentation" uiSrefActive="active" style="max-width:14em">
+                <a id="tab_6" title="{{vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel"
+                    uiSref="app.correctiveaction.caactionhistory" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].ACTION_HISTORY}}
+                </a>
             </li>
         </ul>
         <ui-view></ui-view>
     </div>
-<!-- typeSelect -->
-<div class="modal" id="CaTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_CA_TYPE}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <tipgrid
-                                gridcontainer="vm.caTypeListGridContainer"
-                                gridconfig="vm.caTypeListGridConfig"
-                                results="vm.caTypeListGridData"
-                                gridcanedit= "vm.caListgridCanEdit",
-                                stategenericname= "vm.caTypeListConfigGenericName",
-                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caTypeListGridContainer]"
-                                lang= "vm.vari[0]",
-                                securitygroups= "vm.securityGroups"
-                                savestate= "vm.saveGridConfigOkClick"
-                                deletestate= "vm.onGridConfigDeleteClick"
-                                pagescope= "vm"></tipgrid>
-                            </div>
-                        </div>
-                    </div>
+    <!-- typeSelect -->
+    <div class="modal" id="CaTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vari[0].SELECT_CA_TYPE}}</h5>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.caTypeSelectOKClick()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-    </div>
-</div>
-<!-- Audit trail grid model -->
-<div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>
-            </div>
-            <div class="modal-body">
-                {{vm.auditTrailWarningMessage}}
-                <div class="row">
-                    <div class="col-md-12" ng-repeat="item in vm.allAuditTrails">
-                        <div class="panel panel-default panel-border" id="panel1{{$index}}">
-                            <div class="panel-heading">
-                                <h4 class="panel-title">
-                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vm.vari[0][vm.auditTrailGridHeaders[$index]]}}</a>
-                                </h4>
-                            </div>
-                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
-                                <div class="panel-body">
-                                    <tipgrid
-                                        gridcontainer= "vm.auditTrailGridContainers[$index]"
-                                        gridconfig= "vm.auditTrailGridConfigs[$index]"
-                                        results= "vm.auditTrailGridData[$index]"
-                                        gridcanedit= "false">
-                                    </tipgrid>
-                                    <!--implement Memo & Attachment history -->
-                                    <div class="col-md-12" ng-repeat="memo in vm.auditTrailMemoAttach[$index]">
-                                        <div class="slimAttachmentBar">
-                                            <div class="row">
-                                                <div class="col-sm-12">
-                                                    <label>{{vm.vari[0][memo.caption]}}</label>
-                                                    <!-- <span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span> -->
-                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
-                                                    <attachmentbar class="dropup" settings="memo.attachmentSettings"></attachmentbar>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <tip-grid-angular #caTypeGrid [gridContainer]="caTypeListGridContainer"
+                                        [stateGenericName]="caTypeListConfigGenericName"
+                                        [gridConfig]="caTypeListGridConfig" [gridHelper]="caTypeListGridHelper"
+                                        [lang]="vari[0]" [results]="caTypeListGridData"></tip-grid-angular>
+
                                 </div>
                             </div>
                         </div>
                     </div>
-                    </br>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                        (click)="caTypeSelectOKClick()">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Audit Trail modal -->
+<tip-audit-trail [vari]="vari"></tip-audit-trail>
 
 <!-- General warning model -->
 <div class="modal2" id="warningMessCa" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" title="{{vari[0].OK }}" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -244,100 +233,100 @@
 <div class="modal" id="documentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-header">
-            <h5 class="modal-title text-center">{{vm.vari[0].DOCUMENT_REVERSALS}}</h5>
+            <h5 class="modal-title text-center">{{vari[0].DOCUMENT_REVERSALS}}</h5>
         </div>
         <div class="modal-content">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row">{{vm.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vm.vari[0].CORRECTIVE_ACTION).replace('%2%', vm.documentReversalCaStatus)}}</div>
-                <div class="row" ng-show="vm.documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vari[0].CORRECTIVE_ACTION).replace('%2%', documentReversalCaStatus)}}</div>
+                <div class="row"[hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
-                    <div class="row">{{vm.vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
+                    <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <div id="documentReversalCommentsContainer" dx-html-editor="vm.getEditorConfigDocRev()"></div>
+                        <div id="documentReversalCommentsContainer" dx-html-editor="getEditorConfigDocRev()"></div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.documentReversalClickRestore()" ng-show="vm.documentReversalAskComments">{{vm.vari[0].CLEAR}}</button>
-                <button type="button" class="btn btn-default" ng-click="vm.documentReversalClickOk()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.documentReversalClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].CLEAR}}</button>
+                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="documentReversalClickCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal" id="caSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal" id="caSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width:80%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].CA_SUBSCRIPTIONS}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].CA_SUBSCRIPTIONS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="col-md-1">
-                        <label for="caSubscriptionCasn" ng-attr-title="{{vm.vari[0].CASN}}">{{vm.vari[0].CASN}}</label>
+                        <label for="caSubscriptionCasn" title="{{vari[0].CASN}}">{{vari[0].CASN}}</label>
                     </div>
                     <div class="col-md-2">
-                        <input type="text" id="caSubscriptionCasn" class="form-control input-sm" ng-model="vm.caSubscriptionCasn" readonly name="caSubscriptionCasn" name="caSubscriptionCasn" autocomplete="off"/>
+                        <input type="text" id="caSubscriptionCasn" class="form-control input-sm" [(ngModel)]="caSubscriptionCasn" readonly name="caSubscriptionCasn" name="caSubscriptionCasn" autocomplete="off"/>
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">
-                            <button class="btn" title="Beginning" ng-disabled="!vm.allowCaSubscriptionFirst()" ng-click="vm.firstCaSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn" title="Back" ng-disabled="!vm.allowCaSubscriptionPrev()" ng-click="vm.prevCaSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button class="btn" title="Forward" ng-disabled="!vm.allowCaSubscriptionNext()" ng-click="vm.nextCaSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button class="btn" title="End" ng-disabled="!vm.allowCaSubscriptionLast()" ng-click="vm.lastCaSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-disabled="!vm.canCreateCaSubscription()" ng-click="vm.createCaSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCaSubscription()" ng-click="vm.deleteCaSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                            <button class="btn" title="Save" ng-disabled="!vm.canSaveCaSubscription()" ng-click="vm.saveCaSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" ng-disabled="!vm.canCancelCaSubscription()" ng-mousedown="vm.cancelCaSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            <button class="btn" title="Beginning" [disabled]="!allowCaSubscriptionFirst()" (click)="firstCaSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn" title="Back" [disabled]="!allowCaSubscriptionPrev()" (click)="prevCaSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button class="btn" title="Forward" [disabled]="!allowCaSubscriptionNext()" (click)="nextCaSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button class="btn" title="End" [disabled]="!allowCaSubscriptionLast()" (click)="lastCaSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button class="btn" title="New" [disabled]="!canCreateCaSubscription()" (click)="createCaSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Delete" [disabled]="!canDeleteCaSubscription()" (click)="deleteCaSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button class="btn" title="Save" [disabled]="!canSaveCaSubscription()" (click)="saveCaSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn" title="Cancel" [disabled]="!canCancelCaSubscription()" (mousedown)="cancelCaSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <tipgrid
-                        gridcontainer="vm.caSubscriptionGridContainer"
-                        gridconfig="vm.caSubscriptionGridConfig"
-                        stategenericname= "vm.caSubscriptionGridGenericName",
-                        results="vm.caSubscriptionGridData"
+                        gridcontainer="caSubscriptionGridContainer"
+                        gridconfig="caSubscriptionGridConfig"
+                        stategenericname= "caSubscriptionGridGenericName",
+                        results="caSubscriptionGridData"
                         gridcanedit="true",
-                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caSubscriptionGridContainer]"
-                        lang= "vm.vari[0]",
-                        securitygroups= "vm.securityGroups"
-                        savestate= "vm.saveGridConfigOkClick"
-                        deletestate= "vm.onGridConfigDeleteClick"
+                        selectedgridlayoutconfig= "selectedGridLayoutConfig[caSubscriptionGridContainer]"
+                        lang= "vari[0]",
+                        securitygroups= "securityGroups"
+                        savestate= "saveGridConfigOkClick"
+                        deletestate= "onGridConfigDeleteClick"
                         pagescope= "vm">
                     </tipgrid>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.caSubscriptionClickOk()">{{vm.vari[0].OK}}</button>
-                <button id="caSubscriptionCloseButton" type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.caSubscriptionClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-default" (click)="caSubscriptionClickOk()">{{vari[0].OK}}</button>
+                <button id="caSubscriptionCloseButton" type="button" class="btn btn-primary" data-dismiss="modal" (click)="caSubscriptionClickCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- loginIdModal model -->
-<div class="modal" id="forceLoginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal" id="forceLoginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_LOGINID}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.loginIdContainer" gridconfig="vm.loginIdGridConfig" results="vm.loginIdGridData"></tipgrid>
+                        <tipgrid gridcontainer="loginIdContainer" gridconfig="loginIdGridConfig" results="loginIdGridData"></tipgrid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" ng-click="vm.forceLoginIdModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary"  title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- CA Process Print -->
 <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
@@ -345,44 +334,44 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h5 class="modal-title text-center">{{vm.vari[0].CA_PROCESS}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].CA_PROCESS}}</h5>
                 <div class="modal-title text-right">    
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" style="margin-left: 10px;" class="btn btn-default" ng-click="vm.emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
-                    <button type="button" class="btn-sm btn-primary" ng-click="vm.downloadProcessReport()" ng-disabled="vm.processReport.useEmail"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <!-- <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button> -->
+                    <button type="button" class="btn-sm btn-primary" (click)="downloadProcessReport()" [disabled]="processReport.useEmail"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
+                            <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="selectedCurCa"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:0')" />
-                                    <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION}}</label>
+                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCurCa"
+                                    (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:0')" />
+                                    <label>{{vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="listOfAllCa"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
-                                    <label>{{vm.vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
+                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="listOfAllCa"
+                                    (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
+                                    <label>{{vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="allCaInCq"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
-                                    <label>{{vm.vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
+                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="allCaInCq"
+                                    (focus)="helpModalListener(vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
+                                    <label>{{vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="selectedCa"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
-                                    <label>{{vm.vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS}}</label>
+                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCa"
+                                    (focus)="helpModalListener(vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
+                                    <label>{{vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS}}</label>
                                 </div>
                             </div>
                         </fieldset>
@@ -391,46 +380,48 @@
                         <fieldset class="scheduler-border">
                             <div class="row">
                                 <div class="col-sm-5" style="text-align: right;margin-top: 9px;">
-                                    <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
+                                    <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <select ng-disabled="vm.reportTypeDisable || vm.processReport.reportOption == 'listOfAllCa'" class="form-control" ng-model="vm.processReport.reportTypeObj" ng-options="x as (x.caRptType + ' - '+ x.businessUnit) for x in vm.reportTypeList"
-                                    ng-change="vm.caProcessReportTypeChanged()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:4')" ></select>
+                                    <select [disabled]="reportTypeDisable || processReport.reportOption == 'listOfAllCa'" class="form-control" [(ngModel)]="processReport.reportTypeObj" ng-options="x as (x.caRptType + ' - '+ x.businessUnit) for x in reportTypeList"
+                                    (change)="caProcessReportTypeChanged()"
+                                    (focus)="helpModalListener(vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:4')" >
+                                    <option *ngFor="let type of reportTypeList" [ngValue]="type"> {{type.caRptType + ' - ' + type.businessUnit}} </option>
+                                </select>
                                 </div>
                             </div>
                             <!-- <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
-                                        <input ng-disabled="vm.includePopUpInfoDisable" type="checkbox" ng-model="vm.processReport.includePopUpInformation"/>
+                                        <label>{{vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
+                                        <input [disabled]="includePopUpInfoDisable" type="checkbox" [(ngModel)]="processReport.includePopUpInformation"/>
                                     </div>
                                 </div>
                             </div> -->
                             <div class="row"> 
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input ng-disabled="vm.printRelAttachDisable()" type="checkbox" ng-model="vm.processReport.printRelatedAttachments"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:5')" />
+                                        <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                                        <input [disabled]="printRelAttachDisable()" type="checkbox" [(ngModel)]="processReport.printRelatedAttachments"
+                                        (focus)="helpModalListener(vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:5')" />
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
-                                        <input ng-disabled="vm.useSupEmailDisable()" type="checkbox" ng-model="vm.processReport.useEmail"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].USE_SUPPLIER_EMAIL_DESTINATION, 'Show_SQL_Query', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:6')" />
+                                        <label>{{vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
+                                        <input [disabled]="useSupEmailDisable()" type="checkbox" [(ngModel)]="processReport.useEmail"
+                                        (focus)="helpModalListener(vari[0].USE_SUPPLIER_EMAIL_DESTINATION, 'Show_SQL_Query', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:6')" />
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input type="checkbox" ng-model="vm.processReport.headerImage"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:7')" />
+                                        <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                        <input type="checkbox" [(ngModel)]="processReport.headerImage"
+                                        (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:7')" />
                                     </div>
                                 </div>
                             </div>
@@ -442,10 +433,13 @@
     </div>
 </div>
 
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipreassigneefindform>
-
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
-
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.loginId"></tiploginidfindform>
-
-<tipemailreport lang='vm.vari[0]' pagescope='vm'></tipemailreport>
+<tip-info-drill-down *ngIf="findFormLoaded.infoDrillDown" [lang]="vari[0]"></tip-info-drill-down>
+<tip-download-file [vari]="vari"></tip-download-file>
+<!-- <tip-reassignee-find-form *ngIf="reassignFindFormLoaded" [lang]="vari[0]"
+    [fromModuleScreen]="reassignFindFormSettings.fromModule"
+    [approvalOnly]="reassignFindFormSettings.approvalOnly"
+    [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
+    [parentType]="reassignFindFormSettings.parentType"
+    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
+    (onReassign)="reassignApq($event)"
+    [parentScope]="thisContext"></tip-reassignee-find-form> -->

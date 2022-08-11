@@ -902,6 +902,7 @@ import { CaReverseRequestDTO } from './dto/caReverseRequestDTO.model';
 import { CaProcessRequestDTO } from './dto/caProcessRequestDTO.model';
 import { CaProcessResponseDTO } from './dto/caProcessResponseDTO.model';
 import { caPwAdminResponseDTO } from './dto/caPwAdminResponseDTO.model';
+import { CaTypesResponseDTO } from './dto/caTypesResponseDTO.model';
 import { pwAdminRequestDTO } from './dto/pwAdminRequestDTO.model';
 
 import { ApqApprovalCommentsAttachRequestDTO } from './dto/apqApprovalCommentsAttachRequestDTO.model';
@@ -927,6 +928,8 @@ import { GtMasterRequestDTO } from './dto/gtMasterRequestDTO.model';
 import { GtMasterResponseDTO } from './dto/gtMasterResponseDTO.model';
 import { StandardTextUpdateRequestDTO } from './dto/standardTextUpdateRequestDTO.model';
 import { StandardTextUpdateResponseDTO } from './dto/standardTextUpdateResponseDTO.model';
+import { SaveOrUpdateChLetterTypeRequestDTO } from './dto/saveOrUpdateChLetterTypeRequestDTO.model';
+import { SaveOrUpdateChLetterTypeResponseDTO } from './dto/saveOrUpdateChLetterTypeResponseDTO.model';
 import { GetLanguagePreferanceRequestDTO } from './dto/getLanguagePreferanceRequestDTO.model';
 import { LanguageResponseDTO } from './dto/languageResponseDTO.model';
 import { getLanguageRequestDTO } from './dto/getLanguageRequestDTO.model';
@@ -935,6 +938,8 @@ import { CaProcessReportListResponseDTO } from "./dto/caProcessReportListRespons
 import { CaProcessReportUpdateSaveResponseDTO } from "./dto/caProcessReportUpdateSaveResponseDTO.model";
 import { CaProcessReportUpdateSaveRequestDTO } from "./dto/caProcessReportUpdateSaveRequestDTO.model";
 import { CaProcessReportRequestDTO } from "./dto/caProcessReportRequestDTO.model";
+import { CaReportTypeRelRequestDTO } from "./dto/caReportTypeRelRequestDTO.model";
+import { CaReportTypeRelResponseDTO } from "./dto/caReportTypeRelResponseDTO.model";
 import { NcProcessReportTypeListResponseDTO } from "./dto/ncProcessReportTypeListResponseDTO.model";
 import { NcProcessReportTypeRequestDTO } from "./dto/ncProcessReportTypeRequestDTO.model";
 import { NcProcessReportTypeResponseDTO } from "./dto/ncProcessReportTypeResponseDTO.model";
@@ -3644,6 +3649,10 @@ export class AngularDataService {
         return this.doPut<CommCodeClauseCodeRelationListResponseDTO>('cm/listCommodityCodeClauseCodeRelations', params);
     }
 
+    updateSaveChLetterType(params: SaveOrUpdateChLetterTypeRequestDTO) {
+        return this.doPut<SaveOrUpdateChLetterTypeResponseDTO>('ch/updateSaveChLetterType', params);
+    }
+
     getChLetterTypeList(params: BaseRequestDTO) {
         return this.doPut<GetChLetterTypeListResponseDTO>('ch/getChLetterTypeList', params);
     }
@@ -3748,6 +3757,10 @@ export class AngularDataService {
         return this.doPut<caPwAdminResponseDTO>('ca/pwAdmin', params);
     }
 
+    getCaTypeList(params: BaseRequestDTO) {
+         return this.doPut<CaTypesResponseDTO>('ca/getCaTypes', params);
+    }
+
     validateApprovedGrp(params: ValidateApprovedGrpRequestDTO) {
         return this.doPut<ValidateApprovedGrpResponseDTO>('ca/validateApprovedGrp', params);
     }
@@ -3818,6 +3831,10 @@ export class AngularDataService {
 
     getCaProcessReportList(params :  CaProcessReportRequestDTO ) {
         return this.doPut<CaProcessReportListResponseDTO>('ca/getCaProcessReportList', params);
+    }
+
+    getCaTypeReportTypeRelList(params :  CaReportTypeRelRequestDTO ) {
+        return this.doPut<CaReportTypeRelResponseDTO>('ca/getCaTypeReportTypeRelList', params);
     }
 
     deleteCaProcessReportRecord(params : CaProcessReportRequestDTO) {

@@ -1,16 +1,41 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
+import { FormsModule } from "@angular/forms";
 import { CaAdministrationModule } from "./caAdministration/caAdministration.module";
 import { CaProcessReportTypeModule } from "./caAdministration/caModuleSetup/caProcessReportType/caProcessReportType.module";
+import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { UIRouterModule } from "@uirouter/angular";
+import { correctiveActionState } from "./correctiveAction.state";
+import { CorrectiveActionComponent } from "./correctiveAction.component";
+import { CaListModule } from "./caList/caList.module";
 
 
 @NgModule({
     imports: [
         CommonModule,
+        FormsModule,
+        TipInfoDrilldownModule,
+        GridModule,
+        TipAuditTrailModule,
+        TipDownloadFileModule,
+        DxHtmlEditorModule,
+        // ReassigneeFindFormModule,
         CaAdministrationModule,
         CaProcessReportTypeModule,
-    ],
-    declarations: [],
+        CaListModule,
+        UIRouterModule.forChild({
+            states: [
+                correctiveActionState
+            ]
+          }),
+    ], 
+    declarations: [ CorrectiveActionComponent ],
+    entryComponents: []
 })
 
 export class CorrectiveActionModule {};
