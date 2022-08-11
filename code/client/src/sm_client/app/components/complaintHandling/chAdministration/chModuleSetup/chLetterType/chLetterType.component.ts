@@ -36,6 +36,11 @@ export class ChLetterType extends ChLetterTypeCommonController implements OnInit
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
+        this.domain.screenReadOnly = true;
+        if (this.userData.menuAccessMap["CHfrmChStandardLetter506"].accessType == 'E') {
+            this.domain.screenReadOnly = false;
+        }
+
     }
 
     ngOnInit(): void {
