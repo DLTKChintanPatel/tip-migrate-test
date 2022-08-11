@@ -1,55 +1,18 @@
-<div class="white-bk">
-    <div class="row">
-        <div class="col-md-8 col-sm-12">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}">{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.templateName"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', 'fcdc1dfea3db1f1bde4aede15031fb74295bda478f2ce7d1ca1617ceb5724da4:0')" >
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.templateDesc" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'fcdc1dfea3db1f1bde4aede15031fb74295bda478f2ce7d1ca1617ceb5724da4:1')" >
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-click="vm.clearTemplateName()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryTemplateName()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
 
-<!-- General TemplateName Warning -->
-<div class="modal" id="generalTemplateNameWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false" (onQuery)="getQueryData()">
+    </tip-code-maintenance-query-button-row>
 
-<!-- General routing yes model -->
-<div class="modal" id="yesNoTaskCodeWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
-            </div>
+    <div queryFields class="row">
+        <div class="col-md-6">
+            <label class="wrap-lablel">{{vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
+            <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.templateName" name="none" autocomplete="off" maxlength="30"
+            (focus)="helpModalListener(vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', 'fcdc1dfea3db1f1bde4aede15031fb74295bda478f2ce7d1ca1617ceb5724da4:0')" >
+            <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+            <input type="text" class="form-control" [(ngModel)]="domain.queryData.templateDesc" name="none" autocomplete="off" maxlength="80"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'fcdc1dfea3db1f1bde4aede15031fb74295bda478f2ce7d1ca1617ceb5724da4:1')" >
         </div>
     </div>
-</div>
+    
+</tip-code-maintenance-query>
