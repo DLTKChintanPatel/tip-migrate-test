@@ -1,4 +1,4 @@
-// LINT_TAG 44BCC74CC65FC90FEF2AEF3140C65F9EA93227F2770C2DD2FBE064E7C3AC74D
+// LINT_TAG D2A479D874720242CF8AF0D8E550A2ED14F9DF9EAFABD9A67216C26B0CA86895
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3506,6 +3506,8 @@ public class CorrectiveActionService extends BaseDAO {
 //                if (request.getOldRecordKey() != 0) {
 //                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());
 //                }
+                request.getTaskPlanTemplateLowerData().get(i).setWhoModified(userInfo.getLoginId());
+                request.getTaskPlanTemplateLowerData().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                 CaTaskPlanTemplateLower caTaskPlanTemplateLower = new CaTaskPlanTemplateLower();
                 copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
 //                if(memo Text updateRelation){
@@ -3557,6 +3559,8 @@ public class CorrectiveActionService extends BaseDAO {
                 return response;
             }
         }
+        request.setDateModified(dateUtils.getCurrentUTCDate());
+        request.setWhoModified(userInfo.getLoginId());
         copyProperties(request, obj);
         if (obj.getTemplateUlsn() == 0) {
             caTaskPlanTemplateUpperNext = getNext("CA_TASK_PLAN_TEMPLATE_UPPER", obj.getBusinessUnit(), "TEMPLATE_ULSN");
