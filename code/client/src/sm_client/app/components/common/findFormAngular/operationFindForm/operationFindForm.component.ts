@@ -23,7 +23,7 @@ import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperati
 
 export class OperationFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Input() lookupParams: any = {  "appliesTo": "NC" };
+    @Input() lookupParams: any = {};
     @Output() onOkClicked= new EventEmitter<OperationFindFormEvent>();
     multiSelect: boolean = false;
     findForm: FindFormDataType;
@@ -58,8 +58,8 @@ export class OperationFindFormComponent implements OnInit {
 
     ngOnInit(): void {
         this.prepareGridInfo();
-        this.setup();
     }
+
 
     prepareGridInfo() {
 		let gridContainer = 'operationFindFormGridContainer';
@@ -387,6 +387,7 @@ export class OperationFindFormComponent implements OnInit {
     showFindForm(multiSelect?: boolean) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
+        this.setup();
     }
 
     isOkDisable() {

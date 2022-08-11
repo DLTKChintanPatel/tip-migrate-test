@@ -5,9 +5,9 @@
                 <fieldset class="scheduler-border">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12 col-md-12" style="padding-left: 0;">
-                            <input type="checkbox" TipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!canEdit" [(ngModel)]="sessionVar.enable"
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!canEdit" [(ngModel)]="sessionVar.enable"
                             (focus)="helpModalListener(vari[0].ENABLE_SESSION_VARIABLES, 'Enable_Session_Variables', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:0')" >
-                            <label class="wrap-lablel" style="width:170px;" [attr.title]="vari[0].SET_THE_INITIAL_DM_REVISION_TO">{{vari[0].ENABLE_SESSION_VARIABLES}}</label>
+                            <label class="wrap-lablel" style="width:170px;" [attr.title]="vari[0].ENABLE_SESSION_VARIABLES">{{vari[0].ENABLE_SESSION_VARIABLES}}</label>
                         </div>
                     </div>
                 </fieldset><br>
@@ -28,11 +28,11 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-9 col-md-9 text-right">
                             <label class="wrap-lablel" style="width:170px;" [attr.title]="vari[0].SET_THE_INITIAL_DM_REVISION_TO">{{vari[0].SET_THE_INITIAL_DM_REVISION_TO}}</label>
-                            <input type="checkbox" [disabled]="!canEdit"  [(ngModel)]="sessionVar.enableRev"
+                            <input type="checkbox" [disabled]="!canEdit" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="sessionVar.enableRev"
                             (focus)="helpModalListener(vari[0].SET_THE_INITIAL_DM_REVISION_TO, 'Set_Initial_DM_Revision', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:2')" >
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" maxlength="5" class="form-control" [disabled]="sessionVar.enableRev == false || !canEdit" [(ngModel)]="sessionVar.initalRev" maxlength="5" name="none" autocomplete="off"
+                            <input type="text" maxlength="5" class="form-control" [disabled]="sessionVar.enableRev == 'F' || !canEdit" [(ngModel)]="sessionVar.initalRev" maxlength="5" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].ACCEPTABLE_ENTRY_EXAMPLE, 'Set_Initial_DM_Revision', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:3')" >
                         </div>
                     </div>
