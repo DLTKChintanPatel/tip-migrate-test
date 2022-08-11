@@ -7,11 +7,13 @@ import { NcNcToCaRelationModule } from "./ncNcToCaRelation/ncNcToCaRelation.modu
 import { NcNcToChRelationModule } from "./ncNcToChRelation/ncNcToChRelation.module";
 import { NcReports }  from './ncReports.component';
 import { ncReportsState } from './ncReports.state';
+import { NcReportsListingModule } from "./ncReportsListing/ncReportsListing.module";
 import { NcReportsParetoModule } from "./ncReportsPareto/ncReportsPareto.module";
 import { NcWorkOrderSpecificRouterModule } from "./ncWorkOrderSpecificRouter/ncWorkOrderSpecificRouter.module";
 
 @NgModule({
   imports: [
+    NcReportsListingModule,
     TipDownloadFileModule,
     NcWorkOrderSpecificRouterModule,
     NcNcToCaRelationModule,

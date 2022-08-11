@@ -51,8 +51,6 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 	
     record: NcParetoRequestDTO;
     partNumberMRUValues: string[];
@@ -251,7 +249,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     downloadReport () {
-        this.tipDownloadFileComponent
+        this.domain.tipDownloadFileComponent
         .downloadFileFromServer(this.domain.downloadParams);
     }
 

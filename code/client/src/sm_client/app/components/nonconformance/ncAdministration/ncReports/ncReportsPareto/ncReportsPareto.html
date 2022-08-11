@@ -49,7 +49,7 @@
                                 max="9999-12-31"
                                 [showMessageInModal]="true"
                                 [(value)]="record.dateCreatedTo"
-                                [elementTitle]="vari[0].FROM"
+                                [elementTitle]="vari[0].TO"
                                 (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Created', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:2')">
                             </tip-date-field>
                             </div>
@@ -529,8 +529,6 @@
         </div>
     </div>
 </div>
-
-<tip-download-file [vari]="vari"></tip-download-file>
 
 <!-- Find Form -->
 <tip-location-find-form *ngIf="locationFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>

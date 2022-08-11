@@ -32,7 +32,6 @@ import { ncReportsParetoState } from "./ncReportsPareto.state";
   imports: [
     TipDateFieldModule,
     FormsModule,
-    TipDownloadFileModule,
     LocationFindFormModule,
     PartNumberFindFormModule,
     ProgramFindFormModule,

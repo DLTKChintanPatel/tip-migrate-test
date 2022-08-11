@@ -19,11 +19,8 @@ import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 export class NcReportsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     ncReportsService: any;
-    supplierRestrictionObj: any;
-    supplierRestricted: boolean;
-    activeNcTypes: string[];
-    allNcTypes: string[];
     domain: NcReportsDomain;
+    supplierRestricted: any;
 
     constructor(name: string,ncReportsService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, ncReportsDomain: NcReportsDomain, tipSharedService: TipSharedService) {
         super(name, dataService, uiRouter, null, tipSharedService);
@@ -50,8 +47,8 @@ export class NcReportsCommonController extends BaseComponentController {
 
     getNcTypes() {
         return new Promise((resolve,reject)=> {
-            this.activeNcTypes  = [];
-            this.allNcTypes = [];
+            this.domain.activeNcTypes  = [];
+            this.domain.allNcTypes = [];
             var params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
@@ -62,12 +59,18 @@ export class NcReportsCommonController extends BaseComponentController {
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     reject('');
                 } else {
-                    this.activeNcTypes = data.activeNcTypes;
-                    this.allNcTypes = data.allNcTypes;
+                    this.domain.activeNcTypes = data.activeNcTypes;
+                    this.domain.allNcTypes = data.allNcTypes;
                     resolve('');
                 }
             });
         });
+    }
+
+    downloadReport() {
+        hideModal('#downloadCommentsModel');
+        this.domain.tipDownloadFileComponent
+            .downloadFileFromServer(this.domain.downloadParams);
     }
 }
 

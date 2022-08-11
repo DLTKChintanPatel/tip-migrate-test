@@ -44,13 +44,11 @@ export class NcReports extends NcReportsCommonController implements OnInit, OnDe
         super.onDestroy();
     }
 
+    ngAfterViewInit(): void {
+        this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent;
+    }
+
     trackTabBy(item : any) {
 		return item.value;
 	}
-
-    downloadReport() {
-        hideModal('#downloadCommentsModel');
-        this.tipDownloadFileComponent
-        .downloadFileFromServer(this.domain.downloadParams);
-    }
 }
