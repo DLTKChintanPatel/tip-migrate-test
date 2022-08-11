@@ -26,7 +26,7 @@ BEGIN
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	UPDATE SN_TRANS_SPEC_INST_REL SET ORG_BUSINESS_UNIT = (SELECT SN.BUSINESS_UNIT FROM SN_TRANS_SPEC_INST_REL SN WHERE SN.SN_TRANS_SPEC_INST_REL_PK = SN_TRANS_SPEC_INST_REL.SN_TRANS_SPEC_INST_REL_PK)
+	UPDATE SN_TRANS_SPEC_INST_REL SET ORG_BUSINESS_UNIT = BUSINESS_UNIT;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
