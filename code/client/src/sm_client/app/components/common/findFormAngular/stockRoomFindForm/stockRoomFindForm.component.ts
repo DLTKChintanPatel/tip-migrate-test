@@ -111,9 +111,10 @@ export class StockRoomFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(multiSelect?: boolean) {
+    showFindForm(multiSelect?: boolean, currentBusinessUnitOnly?: boolean) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
+        this.currentBusinessUnitOnly = currentBusinessUnitOnly ? currentBusinessUnitOnly : false;
     }
 
     isOkDisable() {
