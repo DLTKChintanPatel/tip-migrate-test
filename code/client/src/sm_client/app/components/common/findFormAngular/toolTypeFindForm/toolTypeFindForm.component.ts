@@ -108,10 +108,9 @@ export class ToolTypeFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(multiSelect?: boolean, currentBusinessUnitOnly?: boolean) {
+    showFindForm(multiSelect?: boolean) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
-        this.currentBusinessUnitOnly = currentBusinessUnitOnly ? currentBusinessUnitOnly : false;
     }
 
     isOkDisable() {
