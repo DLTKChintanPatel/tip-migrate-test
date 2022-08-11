@@ -138,14 +138,6 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
         return params;
     }
 
-    // changeReportOption(value) {
-    //     if (value == true) {
-    //         this.record.supplier = "";
-    //         this.record.siteCode = "";
-    //         this.siteCodeList = [];
-    //     }
-    // }
-
     openStockRoomLocationFindForm() {
         this.stockRoomLocFindForm.loadComponent().then(component => {
             component.showFindForm();
