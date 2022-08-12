@@ -12,7 +12,7 @@ export type TipQaUiElement = {
     guiElementsPk?: number;
     elementType?: string;
     isVisible?: boolean;
-    isRequired?: boolean;
+    isRequired?: boolean | string;
     displayLabelID?: string;
     label?: string;
     drawRedBorder?: boolean;
@@ -33,10 +33,10 @@ export type TipQaUiElement = {
     canDelete?: boolean;
     isDownload?: boolean;
     showSearch?: boolean;
-    isLocked?: boolean;
+    isLocked?: boolean | string;
     isValidationIconDisabled?: boolean;
     forceRequired?: boolean;
-    canFlowOver?: boolean;
+    canFlowOver?: boolean | string;
     isFlowOverIconDisabled?: boolean;
     appliesToSi?: boolean; 
     isAppliesToSiIconVisible?: boolean; 
@@ -55,7 +55,7 @@ export type TipQaUiElement = {
     updateElement?: boolean; 
     isRequiredCheckboxDisabled?: boolean; 
     isImportant?: boolean; 
-    mruCapable?: boolean; 
+    mruCapable?: boolean | string; 
     moduleName?: string; 
     moduleFk?: number; 
     moduleRev?: number; 
@@ -170,6 +170,12 @@ export type TipQaUiElement = {
     stopDateFieldChangeEvent?: TipQaUiDateChangeEvent;
     isCustomElement?: boolean;
     memoTextOriginal?: any; // for custom element
+    carryForwardData?: boolean | string;
+    orignalIsLocked?: boolean;
+    orignalCanFlowOver?: boolean;
+    startStampClickEventName?: string;
+    minLimitTc?: any;
+    maxLimitTc?: any;
 }
 
 export type TipQaDropDownSelectOptions = {

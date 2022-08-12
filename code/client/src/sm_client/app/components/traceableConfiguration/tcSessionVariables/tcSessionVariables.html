@@ -5,10 +5,10 @@
                 <fieldset class="scheduler-border">
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-6">
-                            <input type="checkbox" ng-model="vm.sessionVarObj.tcEnableSessionVar" ng-change="vm.sessionVarObj.tcEnableSessionVar == 'F' ? vm.sessionVarObj.tcConfirmSessionVarUse = 'F' : null" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_SESSION_VARIABLES, 'Enable_Session_Variables', '9a1e1a67e98f63a92e599851f02c0ad84861d472baa077a571e238beea00688a:0')"> <label >{{ vm.vari[0].ENABLE_SESSION_VARIABLES }}</label>
+                            <input type="checkbox" [(ngModel)]="sessionVarObj.tcEnableSessionVar" (ngModelChange)="onSessionVarChanged()" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isScreenViewOnly()" (focus)="helpModalListener(vari[0].ENABLE_SESSION_VARIABLES, 'Enable_Session_Variables', '9a1e1a67e98f63a92e599851f02c0ad84861d472baa077a571e238beea00688a:0')"> <label >{{ vari[0].ENABLE_SESSION_VARIABLES }}</label>
                         </div>
-                        <div class="col-md-3 col-sm-6" ng-if="vm.sessionVarObj.tcEnableSessionVar == 'T'">
-                            <input type="checkbox" ng-model="vm.sessionVarObj.tcConfirmSessionVarUse" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].CONFIRM_SESSION_VARIABLES_USE, 'Confirm_Session_Variables_Use')"> <label>{{ vm.vari[0].CONFIRM_SESSION_VARIABLES_USE }}</label>
+                        <div class="col-md-3 col-sm-6" *ngIf="sessionVarObj.tcEnableSessionVar == 'T'">
+                            <input type="checkbox" [(ngModel)]="sessionVarObj.tcConfirmSessionVarUse" tipTrueFalseValue trueValue="T" falseValue="F"  [disabled]="isScreenViewOnly()" (focus)="helpModalListener(vari[0].CONFIRM_SESSION_VARIABLES_USE, 'Confirm_Session_Variables_Use')"> <label>{{ vari[0].CONFIRM_SESSION_VARIABLES_USE }}</label>
                         </div>
                     </div>
             </fieldset>
@@ -17,37 +17,26 @@
         <div class="row margin-btn-rows">
             <div class="col-md-6 col-sm-12">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WHEN_PROCESSING_AN_SN_RECORD_INSTEAD_OF_PROMPTING_USE_THE_FOLLOWING}}">{{vm.vari[0].WHEN_PROCESSING_AN_SN_RECORD_INSTEAD_OF_PROMPTING_USE_THE_FOLLOWING}}</legend>
+                    <legend class="scheduler-border" [attr.title]="vari[0].WHEN_PROCESSING_AN_SN_RECORD_INSTEAD_OF_PROMPTING_USE_THE_FOLLOWING">{{vari[0].WHEN_PROCESSING_AN_SN_RECORD_INSTEAD_OF_PROMPTING_USE_THE_FOLLOWING}}</legend>
                     <div class="row margin-btn-rows">
                         <div class="col-md-8 col-sm-8">
-                            <label >{{ vm.vari[0].DEFAULT_OPERATION_CODE_FOR_A_NEW_TRACEABLE_CONFIGURATION }}</label> 
+                            <label >{{ vari[0].DEFAULT_OPERATION_CODE_FOR_A_NEW_TRACEABLE_CONFIGURATION }}</label> 
                         </div>
                         <div class="col-md-4 col-sm-4 has-feedback">
-                            <input type="text" class="form-control" ng-model="vm.sessionVarObj.dfltOpCodeForTc" ng-disabled="vm.isScreenViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_OPERATION_CODE_FOR_A_NEW_TRACEABLE_CONFIGURATION, 'Default_Operation_Code', '9a1e1a67e98f63a92e599851f02c0ad84861d472baa077a571e238beea00688a:1')"> <span ng-click="!vm.isScreenViewOnly() && vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control" [(ngModel)]="sessionVarObj.dfltOpCodeForTc" [disabled]="isScreenViewOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DEFAULT_OPERATION_CODE_FOR_A_NEW_TRACEABLE_CONFIGURATION, 'Default_Operation_Code', '9a1e1a67e98f63a92e599851f02c0ad84861d472baa077a571e238beea00688a:1')"> <span (click)="!isScreenViewOnly() && openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                 </fieldset>
             </div>
         </div>
         <div class="row margin-btn-rows">
-            <button class="btn btn-primary" ng-click="vm.updateSessionVars()" ng-disabled="vm.isScreenViewOnly()">{{ vm.vari[0].UPDATE_SESSION_VARIABLES }}</button>
+            <button class="btn btn-primary" (click)="updateSessionVars()" [disabled]="isScreenViewOnly()">{{ vari[0].UPDATE_SESSION_VARIABLES }}</button>
         </div>
     </div>
 </div>
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+
+<tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" [lookupParams]="paramsAppliesTo"  (onOkClicked)="operationFindFormGridClickOk($event)"></tip-operation-find-form>
 
 
-<!-- General warning model -->
-<div class="modal" id="warningMessageTcSessionVariables" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+

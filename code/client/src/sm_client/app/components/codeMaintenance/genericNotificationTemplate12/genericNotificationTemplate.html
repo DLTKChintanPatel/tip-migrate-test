@@ -1,0 +1,118 @@
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vm.vari[0].NOTIFICATION_TEMPLATE}}</h4>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <button class="btn btn-default" ng-disabled="vm.readOnly" ng-click="vm.createNewTemplate()">
+                {{vm.vari[0].ADD_TEMPLATE}}
+            </button>
+        </div>
+    </div>
+    <div class="row" style="margin-top: 50px">
+        <div class="col-md-8">
+            <div class="list-group">
+                <a  class="list-group-item {{vm.currentSelectedTemplate.description == template.description ? 'active': ''}}"
+                    style="padding-top:5px; padding-bottom:5px;line-height: 30px;"
+                    class="form-group"
+                    ng-click="vm.clickOnTemplate(template)"
+                    ng-repeat="template in vm.templateList track by template.description">
+                    <div class="row">
+                            <div class="col-xs-12 col-md-12">
+                                {{template.description}}
+                                <button style="margin-left: 5px" ng-disabled="vm.readOnly" class="btn btn-sm btn-default pull-right"
+                                    ng-click="vm.triggerDeleteTemplate(template)"
+                                    ng-attr-title="{{vm.vari[0].DELETE_TEMPLATE}}">
+                                    <i class="fa fa-remove"></i>
+                                </button>
+                                <button style="margin-left: 5px" class="btn btn-sm btn-default pull-right"
+                                    ng-click="vm.editTemplate(template)" ng-attr-title="{{vm.vari[0].EDIT_TEMPLATE}}">
+                                    <i class="fa fa-gears"></i>
+                                </button>
+                            </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="editTemplateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 100px !important; margin-bottom: 5px; width:1100px;">
+        <form name="notificationTemplate">
+            <div class="modal-content">
+                <div class="modal-header">
+                    {{vm.newRecord ? vm.vari[0].ADD_TEMPLATE : vm.vari[0].EDIT_TEMPLATE}}
+                </div>
+                <div class="modal-body" style="height: 560px;">
+                    <div class="row">
+                        <div class="col-md-3 text-right" style="line-height: 34px">
+                            <label>{{vm.vari[0].NOTIFICATION_DESCRIPTION}}</label>
+                        </div>
+                        <div class="col-md-5" style="padding-left: 0px">
+                            <input type="text" maxlength="100" class="form-control"
+                            ng-model="vm.currentSelectedTemplate.description"
+                            ng-change="vm.valueChanged()" ng-disabled="vm.readOnly || !vm.newRecord"/>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top: 30px">
+                        <div class="col-md-2 text-right" style="line-height: 34px">
+                            <label>{{vm.vari[0].FROM_EMAIL}}</label>
+                        </div>
+                        <div class="col-md-4" style="padding-left: 0px">
+                            <input type="text" class="form-control"
+                            ng-model="vm.currentSelectedTemplate.fromEmail"
+                            ng-change="vm.valueChanged()" ng-disabled="vm.readOnly" name="email" maxlength="100" ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/"/>
+                            <span style="color:Red" ng-show="notificationTemplate.email.$dirty&&notificationTemplate.email.$error.pattern">Please Enter Valid Email</span>
+                            <span style="color:Red" ng-show="notificationTemplate.email.$error.required">Email Required</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 text-right" style="line-height: 34px">
+                            <label>{{vm.vari[0].SUBJECT}}</label>
+                        </div>
+                        <div class="col-md-10" style="padding-left: 0px">
+                            <input id="notificationTemplateSubject" maxlength="255" type="text" class="form-control" ng-focus="vm.subjectFocused()"
+                                ng-model="vm.currentSelectedTemplate.subject"
+                                ng-change="vm.valueChanged()"
+                                ng-disabled="vm.readOnly" />
+                        </div>
+                    </div>
+                    <div id="templateEditorContainer" class="margin-btn-rows" dx-html-editor="vm.editorOptions"></div>
+                </div>
+                <div class="modal-footer text-center">
+                    <button type="button" class="btn btn-default pull-left" ng-disabled="vm.readOnly || vm.newRecord"
+                        ng-click="vm.copyTemplate()">{{vm.vari[0].COPY}}</button>
+                    <button type="button" class="btn btn-default pull-right" ng-disabled="vm.readOnly || !vm.recordEdited" ng-click="vm.saveEditTemplate()" >{{vm.vari[0].SAVE}}</button>
+                    <button type="button" class="btn btn-default pull-right" ng-mousedown="vm.cancelEditTemplate()"
+                        >{{vm.vari[0].CANCEL}}</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="insertFieldModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-sm" role="document" style="margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vm.vari[0].SELECT_FIELD}}
+            </div>
+            <div class="modal-body" >
+                <div class="row">
+                    <div class="col-md-12">
+                        <select size="15" class="form-control" ng-model="vm.selectedField"
+                            ng-options="field.displayKey as field.displayValue for field in vm.insertFieldList" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer text-right">
+                <button type="button" class="btn btn-default" ng-disabled="vm.readOnly"
+                    data-dismiss="modal" ng-click="vm.insertFieldIntoText()">{{vm.vari[0].INSERT}}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,137 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()" [subscribeEvents]="false">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
+        <div class="row">
+            <div class="col-sm-6 col-md-2 col-lg-2">
+                <label>{{vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
+            </div>
+            <div class="col-sm-6 col-md-3 col-lg-3">
+                <input id="templateName" type="text" class="form-control" [(ngModel)]="record.templateName" [disabled]="!domain.isNewRecord() || relationDataEdited" capitalize="true" name="none" autocomplete="off"
+                maxlength="30" (focus)="helpModalListener(vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:0')" />
+            </div>
+            <div class="col-sm-6 col-md-1 col-lg-1">
+                <label>{{vari[0].REVISED_BY}}</label>
+            </div>
+            <div class="col-sm-6 col-md-2 col-lg-2">
+                <input type="text" class="form-control" [ngModel]="record.whoModified" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:1')" >
+            </div>
+            <div class="col-sm-6 col-md-1 col-lg-1">
+                <label>{{vari[0].DATE_REVISED}}</label>
+            </div>
+            <div class="col-sm-6 col-md-2 col-lg-2">
+                <input type="text" class="form-control" [ngModel]="record.dateModified" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:2')" >
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3 col-md-2 col-lg-2">
+                <label>{{vari[0].DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9 col-md-6 col-lg-6">
+                <input type="text" class="form-control" [disabled]="readOnly || relationDataEdited" [(ngModel)]="record.templateDesc" name="none" autocomplete="off"
+                (ngModelChange)="descriptionChanged()" maxlength="80" 
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:3')" />
+            </div>
+        </div>
+        <hr />
+        <div class="row ">
+            <div class="col-md-8 col-xs-12">
+                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="readOnly || relationDataEdited || domain.isRecordEdited()" (click)="openNcTaskCodeFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            </div>
+            <div class="col-md-4">
+                <div class="pull-right">
+                    <button class="btn" title="New" [disabled]="disabledCreateRelation()" (click)="addRelation()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()" (click)="deleteRelationConfirm()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" [disabled]="disableSaveRelation()" (click)="saveRelation()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" [disabled]="disableSaveRelation()" (click)="rowCancelChanges()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid-angular 
+                    [gridContainer]="ncTaskPlanTemplateLowerGridContainer"
+                    [gridConfig]="ncTaskPlanTemplateLowerGridConfig"
+                    [results]="ncTaskPlanTemplateRelationGridData"
+                    [stateGenericName]="ncTaskPlanTemplateLowerGridGenericName"
+                    [gridHelper]="ncTaskPlanTemplateLowerGridHelper"
+                    [templates]="[
+                        {templateName: 'ncTaskCodeViewTemplate', template: ncTaskCodeViewTemplate},
+                        {templateName: 'ncTaskCodeEditTemplate', template: ncTaskCodeEditTemplate},
+                        {templateName: 'assignToViewTemplate', template: assignToViewTemplate},
+                        {templateName: 'assignToEditTemplate', template: assignToEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
+            </div>
+        </div>
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border">{{vari[0].CORRECTIVE_ACTION_PREVENTATIVE_ACTION_DESCRIPTION}}</legend>
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
+                    <dx-html-editor #ncTaskCodeHtmlEditor [(value)]="memoText" [readOnly]="readOnly || record.businessUnit != userData.businessUnit || this.domain.isRecordEdited()"></dx-html-editor>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <tip-attachment-bar 
+                        #ncTaskCodeAttachment
+                        [vari]="vari"
+                        [(settings)]="ncTaskCodeAttachmentSettings"
+                        (saveAttachmentGrp)="ncTaskCodeAttachmentSaveEvent($event)"
+                    ></tip-attachment-bar>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</tip-code-maintenance-form-view>
+
+<ng-template #ncTaskCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openNcTaskCodeFindForm(options.rowIndex, $event)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #ncTaskCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation?.correctCode" [maxLength]="8" (onValueChanged)="onNcTaskCodeValueChanged($event)" >
+        </dx-text-box>
+        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openNcTaskCodeFindForm(options.rowIndex, $event)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #assignToViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openAssignToFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #assignToEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.assignTo" [maxLength]="8" (onValueChanged)="onAssignToValueChanged($event)" >
+        </dx-text-box>
+        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()"
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openAssignToFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="vari[0]" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="this"></tip-reassignee-find-form>
+<tip-nc-task-code-find-form *ngIf="ncTaskCodeFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="ncTaskCodeGridClickOK($event)"></tip-nc-task-code-find-form>

@@ -1,4 +1,4 @@
-// LINT_TAG E49D7032F92FA3DB101812FB887975BB693A67CF299C1B3FA731263E8D1AD441
+// LINT_TAG 3BF0D0E3ED0B470395CFE85464904A1294C3D684984B77ACFCC6F74B44917060
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,8 +12,13 @@ import ncListComponent from './ncList.component';
 import massReassCommForNcCa from '../../common/massReassCommForNcCa/massReassCommForNcCa';
 import copyMultiNcForm  from '../../common/copyMultiNcForm/copyMultiNcForm';
 
+// let ncList = angular.module('ncList', [
+//     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'massreasscommforncca', copyMultiNcForm.name
+// ])
+
+// Temporary removed 'massreasscommforncca' to fix compilation issue with angular 13
 let ncList = angular.module('ncList', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'massreasscommforncca', copyMultiNcForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', copyMultiNcForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

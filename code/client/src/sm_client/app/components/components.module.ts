@@ -61,6 +61,17 @@ import { DmNotificationTemplateModule } from "./documentManagement/dmNotificatio
 import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
 import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
 import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType.module";
+import { NcProcessReportTypeModule } from "./nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType.module";
+import { CaTaskPlanTemplateModule } from "./correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.module";
+import { SnNotificationTemplateModule } from "./serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.module";
+import { TemperatureControllerMaterialModule } from "./temperatureControlledMaterial/temperatureControllerMaterial.module";
+import { DocumentManagementModule } from "./documentManagement/documentManagement.module";
+import { ErrorModule } from "./error/error.module";
+import { NcTaskPlanTemplateModule } from "./nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate.module";
+import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
+import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
+
+
 
 @NgModule({
   imports: [
@@ -125,6 +136,15 @@ import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModul
     DmNotificationTemplateModule,
     NcNotificationTemplateModule,
     DmTaskPlanTemplateModule,
+    NcProcessReportTypeModule,
+    CaTaskPlanTemplateModule,
+    SnNotificationTemplateModule,
+    TemperatureControllerMaterialModule,
+    DocumentManagementModule,
+    ErrorModule,
+    NcTaskPlanTemplateModule,
+    TcSessionVariablesModule,
+    FailureModeEffectsModule,
   ],
   entryComponents: []
 })

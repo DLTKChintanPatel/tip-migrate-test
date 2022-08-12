@@ -1,0 +1,140 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import { NcProcessReportTypeIntroductionService } from './ncProcessReportTypeIntroduction.service';
+import {NcProcessReportTypeDomain} from '../ncProcessReportType.domain';
+import DataService from "../../../../../common/dataservice/dataService";
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.controller";
+import {DxHtmlEditorComponent} from "devextreme-angular";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../utils/dxUtils/dxHtmlUtils";
+import {
+    TipZoomMemoFormComponent,
+    ZoomElementDataType
+} from "../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
+
+@Component({
+	selector: 'nc-process-report-type-introduction',
+	templateUrl: './ncProcessReportTypeIntroduction.html'
+  })
+export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
+    ncProcessReportTypeIntroductionService: NcProcessReportTypeIntroductionService;
+    dataService: DataService;
+    vari: any[];
+    domain: NcProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+
+    @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
+    @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
+    constructor(ncProcessReportTypeIntroductionService: NcProcessReportTypeIntroductionService, dataService: DataService,
+                ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("ncProcessReportTypeIntroduction", dataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        
+        this.ncProcessReportTypeIntroductionService = ncProcessReportTypeIntroductionService;
+        this.dataService = dataService;
+        this.domain = ncProcessReportTypeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.loadNcProcessReportIntroductionMemoText();
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+            this.loadNcProcessReportIntroductionMemoText();
+        });
+
+        if(isObjectNullOrEmpty(this.domain.currentSelectedRecord) && !this.domain.newRecord) {
+            this.setRecord(this.domain.currentSelectedRecord);
+        }
+    }
+
+    ngAfterViewInit(): void {
+        this.setEditorConfigForIntro();
+        this.setEditorConfigForHeader();
+
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    loadNcProcessReportIntroductionMemoText() {
+        if (this.domain.record && !this.domain.record.headerEdited) {
+            this.loadNcProcessReportTypeMemoText('headerText', this.domain.record.pageHeaderMtsn);
+        }
+        if (this.domain.record && !this.domain.record.introductionEdited) {
+            this.loadNcProcessReportTypeMemoText('introductionMemoText', this.domain.record.introMtsn);
+        }
+    }
+
+    setEditorConfigForIntro() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.introductionMemoTextEdit();
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.introHtmlEditorComponent, editorConfig);
+    }
+
+    setEditorConfigForHeader() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.pageHeaderTextEdit();
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.headerHtmlEditorComponent, editorConfig);
+    }
+
+    openZoomMemoPageHeader( ) {
+        let pageHeaderElement : ZoomElementDataType = {
+            "id":            "pageHeader",
+            "isReadOnly":    this.isFieldReadOnly(),
+            "dataSource":    this.domain.record,
+            "bindValue":     'reportMemoText',
+            "ngChangeEvent": this.pageHeaderTextEdit.bind(this),
+        };
+        this.headerZoomMemoFormComponent.openZoomMemoForm( pageHeaderElement );
+    }
+
+    openZoomMemoIntroduction( ) {
+        let pageIntroElement : ZoomElementDataType = {
+            "id":            "pageIntro",
+            "isReadOnly":    this.isFieldReadOnly(),
+            "dataSource":    this.domain.record,
+            "bindValue":     'introductionMemoText',
+            "ngChangeEvent": this.introductionMemoTextEdit.bind(this),
+        };
+        this.introZoomMemoFormComponent.openZoomMemoForm( pageIntroElement );
+    }
+
+    introductionMemoTextEdit() {
+        this.domain.record.introductionEdited = true;
+        this.domain.recordIsEdited();
+    }
+
+    pageHeaderTextEdit() {
+        this.domain.record.headerEdited = true;
+        this.domain.recordIsEdited();
+    }
+}

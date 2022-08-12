@@ -1,21 +1,24 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit">
+    <fieldset [disabled]="isFieldReadOnly()">
         <div class="row">
             <div class="col-md-12">
                 <div class="tipitem margin-betn-divs">
-                    <p>{{vm.vari[0].REPORT_HEADER}}</p>
+                    <p>{{vari[0].REPORT_HEADER}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.addPageHeader"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_HEADER, 'Show_Header', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:0')" />
-                            <label>{{vm.vari[0].SHOW_HEADER}}</label>
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageHeader"
+                                   (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:0')" />
+                            <label>{{vari[0].SHOW_HEADER}}</label>
                         </div>
                         <div class="col-md-9">
-                            <!-- pageHeaderMtsn -->
-                            <div id="reportHeaderMemoContainer" dx-html-editor="vm.getEditorConfigMemo()"></div>
+                            <dx-html-editor #headerHtmlEditor
+                                            [(value)]="domain.record.reportMemoText"
+                                            [readOnly]="isFieldReadOnly()"
+                            ></dx-html-editor>
                         </div>
                         <div class="col-md-1">
-                            <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            <label (click)="openZoomMemoPageHeader()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </div>
                     </div>
                 </div>
@@ -24,17 +27,18 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="tipitem margin-betn-divs">
-                    <p>{{vm.vari[0].TITLE}}</p>
+                    <p>{{vari[0].TITLE}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showReportTitle"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:1')" />
-                            <label>{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showReportTitle"
+                                   (focus)="helpModalListener(vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:1')" />
+                            <label>{{vari[0].SHOW_REPORT_TITLE_APP}}</label>
                         </div>
                         <div class="col-md-9">
-                            <label>{{vm.vari[0].TITLE}}</label>
-                            <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.currentSelectedRecord.reportTitle" ng-change="vm.domain.recordIsEdited()"
-                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:2')">
+                            <label>{{vari[0].TITLE}}</label>
+                            <input type="text" maxlength="60" class="form-control"  [(ngModel)]="domain.record.reportTitle"
+                                   (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].TITLE, 'Title', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:2')" >
                         </div>
                     </div>
                 </div>
@@ -43,17 +47,17 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="tipitem margin-betn-divs">
-                    <p>{{vm.vari[0].ATTENTION}}</p>
+                    <p>{{vari[0].ATTENTION}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showAttention"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:3')" />
-                            <label>{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAttention"
+                                   (focus)="helpModalListener(vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:3')" />
+                            <label>{{vari[0].SHOW_ATTENTION_LINE}}</label>
                         </div>
                         <div class="col-md-9">
-                            <label>{{vm.vari[0].ATTENTION_LINE}}</label>
-                            <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentSelectedRecord.attention" ng-change="vm.domain.recordIsEdited()" name="none"
-                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ATTENTION_LINE, 'Attention_Line', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:4')" >
+                            <label>{{vari[0].ATTENTION_LINE}}</label>
+                            <input type="text" maxlength="30" class="form-control" [(ngModel)]="domain.record.attention" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].ATTENTION_LINE, 'Attention_Line', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:4')" >
                         </div>
                     </div>
                 </div>
@@ -62,19 +66,21 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="tipitem margin-betn-divs">
-                    <p>{{vm.vari[0].INTRODUCTION}}</p>
+                    <p>{{vari[0].INTRODUCTION}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showIntroMtsn"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:5')" />
-                            <label>{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showIntroMtsn"
+                                   (focus)="helpModalListener(vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', '42e3e3fb414fa905c497793227e230f8a55c17ddac17e63cefe719df44e19830:5')" />
+                            <label>{{vari[0].SHOW_INTRODUCTION_APP}}</label>
                         </div>
-                        <div class="col-md-9">
-                                <!-- introMtsn -->
-                            <div id="introductionMemoContainer" dx-html-editor="vm.getEditorConfigIntro()"></div>
+                        <div class="col-sm-9">
+                            <dx-html-editor #introHtmlEditor
+                                            [(value)]="domain.record.introductionMemoText"
+                                            [readOnly]="isFieldReadOnly()"
+                            ></dx-html-editor>
                         </div>
-                        <div class="col-md-1">
-                            <label ng-click="vm.openZoomMemo1()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        <div class="col-sm-1">
+                            <label (click)="openZoomMemoIntroduction()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </div>
                     </div>
                 </div>
@@ -82,4 +88,4 @@
         </div>
     </fieldset>
 </div>
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
