@@ -1,35 +1,81 @@
 // LINT_TAG E199BF5218E83FCBE5C5296F3C687DD37C455B17711930006D6F5C5AAE0EAEE5
 'use strict';
 import $log from 'hlog';
+import { Injectable } from "@angular/core";
+import { EventQueueService } from "../../appEvent/event.queue.service";
 
-const NC = new WeakMap();
-class NonconformanceDomain {
+export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS";
+
+@Injectable({
+    providedIn: "root"
+})
+export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any> implements DomainInterface {
+    ncResults: any; 
+    ncData: any;
+    siState: any;
+    ncType: any; 
+    ncSerailMasterList: any; 
+    isNcNonTraceble: any;
+    isNcLotControlled: any;
+    isNcSerialized: any;
+    highestLetter: any; 
+    isStateFromNcUIConfig: any;
+    currentNcRecordIndex: any;
+    currentGridResults: any; 
+    selectedListRow: any;
+    pwAdmin: any;
+    processEnabled: any;
+    reassignEnabled: any;
+    lockedNcsn: any;
+    modLinkList: string[];
+    allSelectedListRows: any; 
+    currentSelectedLetter: any; 
+    currentSelectedLine: any; 
+    ncTypeObject: any;
+    hasCaNumber: any;
+    ncRecord: any;
+    failedLinkedRecMessage: any;
+    childNcNotSaved: any;
+    allAttachmentBarSettings: any;
+    updateTcModalRecord: any;
+    dispositionNeedsToBeSaved: boolean;
+    lockedByOther: boolean;
+    userData: any;
+    memoMap: Map<string, any>;
+    ncProcessTypeList: any;
+    ncTypeToNcProcessReportList: any;
+    caPwAdmin: any;
+    userHasEditAccess: boolean;
+    startMs: number;
+    previousState: string
+    isShopFloorNc: boolean;
+    externalCreateFlag: boolean;
+    isNcUpdating: boolean;
+    isNcCreating: boolean;
+    isCustomDataLoading: boolean;
+    userHasViewAccessNcType: boolean;
+    relatedNcTypeAllowsEdit: boolean;
+    supplierRestrictionObj: boolean;
+    recordLockStatusMessage: string;
+    displayLabelID: {
+        "supplier":     string;
+        "siteCode":     string;
+        "manufacturer": string;
+        "location":     string;
+        "factoryCode":  string;
+        "programCode":  string;
+        "wdsProject":   string;
+        "contract":     string;
+        "poNumber":     string;
+        "partFamily":   string;
+        "partRevision": string;
+        "lotResult":    string };
+
     constructor () {
-        NC.set( this, {} );
-        this.ncResults = [];
-        this.ncData = {};
-        this.siState = null;
-        this.ncType = {};
-        this.ncSerailMasterList = {};
-        this.isNcNonTraceble = false;
-        this.isNcLotControlled = false;
-        this.isNcSerialized = false;
-        this.highestLetter = '';
+        super();
         this.isStateFromNcUIConfig = false;
-        this.currentNcRecordIndex = 0;
-        this.currentGridResults = [];
-        this.selectedListRow = null;
-        this.pwAdmin = [];
-        this.processEnabled = false;
-        this.reassignEnabled = false;
-        this.lockedNcsn = 0;
         this.modLinkList = [ 'NC', 'CH', 'RI', 'IP' ];
-        this.allSelectedListRows = [];
-        this.currentSelectedLetter = "";
-        this.currentSelectedLine = "";
-        this.ncTypeObject = null;
-        this.hasCanumber = false;
-        this.displayLabelID = {
+        this.displayLabelID  = {
             "supplier":     'SUPPLIER',
             "siteCode":     'SITE_CODE',
             "manufacturer": 'MANUFACTURER',
@@ -43,25 +89,23 @@ class NonconformanceDomain {
             "partRevision": 'PART_REVISION',
             "lotResult":    'INSPECTORS_REMARKS'
         };
-        this.dispositionNeedsToBeSaved = false;
-        this.childNcNotSaved = false;
-        this.findFormLoaded = {};
-        this.updateTcModalRecord = {};
+        this.clear();
+    }
+    
+    onBusinessUnitUpdated(userData: any) {
+        this.setUserData(userData)
     }
 
-    dumpToLog () {
-        /*
-        angular.forEach(this.getTcData(), (value,key) => {
-            $log.info('ipDomain [',key,'] [',value,']');
-        });
-        */
-        $log.info( 'ncDomain ', NC.get( this ) );
+    setUserData(userData: any) {
+        this.userData = userData;
+    }   
+
+    shouldClear(userData: any): boolean {
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
     clear () {
-        NC.set( this, {} );
-        // this.setNcList({});
-        // this.setNcData({});
+        this.ncResults = [];
         this.ncType = {};
         this.ncData = {};
         this.siState = null;
@@ -75,22 +119,31 @@ class NonconformanceDomain {
         this.currentSelectedLine = "";
         this.ncTypeObject = null;
         this.failedLinkedRecMessage = "";
-        this.hasCanumber = false;
+        this.hasCaNumber = false;
         this.childNcNotSaved = false;
         this.allAttachmentBarSettings = [];
         this.clearMemoText();
         this.updateTcModalRecord = {};
+        this.currentNcRecordIndex = 0;
+        this.currentGridResults = [];
+        this.selectedListRow = null;
+        this.pwAdmin = [];
+        this.processEnabled = false;
+        this.reassignEnabled = false;
+        this.lockedNcsn = 0;
+        this.allSelectedListRows = [];
+        this.dispositionNeedsToBeSaved = false;
     }
 
-    setPwadmin ( pwadmin ) {
+    setPwAdmin (pwadmin) {
         this.pwAdmin = pwadmin;
     }
 
-    getPwadmin () {
+    getPwAdmin () {
         return this.pwAdmin;
     }
 
-    setCurrentGridResults ( results ) {
+    setCurrentGridResults (results) {
         this.currentGridResults = results;
     }
 
@@ -106,7 +159,7 @@ class NonconformanceDomain {
         this.selectedListRow = selectedListRow;
     }
 
-    setNcList ( ncList ) {
+    setNcList (ncList) {
         this.ncResults = ncList;
     }
 
@@ -114,7 +167,7 @@ class NonconformanceDomain {
         return this.ncResults;
     }
 
-    setNcData ( result ) {
+    setNcData (result) {
         this.ncData = result;
     }
 
@@ -122,7 +175,7 @@ class NonconformanceDomain {
         return this.ncData;
     }
 
-    setSiStateData ( result ) {
+    setSiStateData (result) {
         this.siState = result;
     }
 
@@ -130,7 +183,7 @@ class NonconformanceDomain {
         return this.siState;
     }
 
-    setNcType ( type ) {
+    setNcType (type) {
         this.ncType = type;
     }
 
@@ -138,7 +191,7 @@ class NonconformanceDomain {
         return this.ncType;
     }
 
-    setIsStateFromNcUIConfig ( value ) {
+    setIsStateFromNcUIConfig (value) {
         this.isStateFromNcUIConfig = value;
     }
 
@@ -150,11 +203,11 @@ class NonconformanceDomain {
         this.ncSerailMasterList;
     }
 
-    setNcSerialMasterList ( list ) {
+    setNcSerialMasterList (list) {
         this.ncSerailMasterList = list;
     }
 
-    setIsNcSerialized ( isNcSerialized ) {
+    setIsNcSerialized (isNcSerialized) {
         this.isNcSerialized = isNcSerialized;
     }
 
@@ -162,7 +215,7 @@ class NonconformanceDomain {
         return this.isNcSerialized;
     }
 
-    setIsNcLotControlled ( isNcLotControlled ) {
+    setIsNcLotControlled (isNcLotControlled) {
         this.isNcLotControlled = isNcLotControlled;
     }
 
@@ -170,7 +223,7 @@ class NonconformanceDomain {
         return this.isNcLotControlled;
     }
 
-    setIsNcNonTraceble ( isNcNonTraceble ) {
+    setIsNcNonTraceble (isNcNonTraceble) {
         this.isNcNonTraceble = isNcNonTraceble;
     }
 
@@ -178,7 +231,7 @@ class NonconformanceDomain {
         return this.isNcNonTraceble;
     }
 
-    setHighestLetter ( highestLetter ) {
+    setHighestLetter (highestLetter) {
         this.highestLetter = highestLetter;
     }
 
@@ -230,8 +283,8 @@ class NonconformanceDomain {
             this.getNcData() &&
             this.getNcData().ncRecord &&
             (this.getNcData().ncRecord.ncStatus != 'CLS' || (this.pwAdmin && this.pwAdmin.alwEditWoRevCls == 'T' && this.getNcData().ncRecord.ncStatus == 'CLS')) &&
-            this.caPwadmin &&
-            this.caPwadmin.allowDocumentCreation == 'T' &&
+            this.caPwAdmin &&
+            this.caPwAdmin.allowDocumentCreation == 'T' &&
             this.ncData && this.ncData.ncTypeObject && this.ncData.ncTypeObject.usingCaTrace == 'T' &&
             this.ncData.nclines && this.ncData.nclines.length > 0) ? true : false);
     }

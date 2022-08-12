@@ -1072,6 +1072,7 @@ import { CaLetterRequestDTO } from './dto/caLetterRequestDTO.model';
 import { CaLetterListResponseDTO } from './dto/caLetterListResponseDTO.model';
 import { CaLetterUpdateSaveResponseDTO } from './dto/caLetterUpdateSaveResponseDTO.model';
 import { FmeTypesForReportResponseDTO } from './dto/fmeTypesForReportResponseDTO.model';
+import { ncPwAdminResponseDTO } from './dto/ncPwAdminResponseDTO.model';
 
 
 @Injectable({
@@ -3863,7 +3864,7 @@ export class AngularDataService {
     }
 
     //Corrective Action Process
-    getCaRecord(params: CorrectiveActionRequestDTO, hideLoadPanel: boolean) {
+    getCaRecord(params: CorrectiveActionRequestDTO, hideLoadPanel?: boolean) {
         return this.doPut<CorrectiveActionResponseDTO>('ca/get', params, hideLoadPanel);
     }
 
@@ -4428,6 +4429,14 @@ export class AngularDataService {
     }
     getFmeTypesForReport(params: BaseRequestDTO) {
         return this.doPut<FmeTypesForReportResponseDTO>('fme/getFmeTypesForReport', params);
+    }
+
+    getNcPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<ncPwAdminResponseDTO>('nc/pwAdmin', params);
+    }
+
+    getSavedCustomElementAuditDataForNc(params: NcCustomDataGetRequestDTO) {
+        return this.doPut<NcCustomDataGetResponseDTO>('nc/dataCapture/getSavedAuditData', params);
     }
 }
 

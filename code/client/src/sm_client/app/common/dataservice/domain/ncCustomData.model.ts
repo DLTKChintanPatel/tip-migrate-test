@@ -20,4 +20,5 @@ export interface NcCustomData extends DomainBase {
     elementId?: number;
     businessUnit?: string;
     docRevision?: number;
+    [key: string]: any;
 }
