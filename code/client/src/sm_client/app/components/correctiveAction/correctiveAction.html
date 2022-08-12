@@ -87,9 +87,9 @@
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}"
                 [disabled]="!allowReverse() || !domain.relatedCaTypeAllowsEdit" (click)="reverseCa()"
                 *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
-            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}"
-                [disabled]="!caSubscriptionCasn || caStatus == 'VD'"
-                (click)="showCaSubscription()">{{vari[0].SUBSCRIPTION}}</button> -->
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}"
+                [disabled]="!domain.headerInfo?.caSubscriptionCasn || caStatus == 'VD'"
+                (click)="showCaSubscription()">{{vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" (click)="process()"
                 [disabled]="!isProcessEnabled() || !domain.relatedCaTypeAllowsEdit"
                 *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
@@ -255,7 +255,7 @@
     </div>
 </div>
 
-<!-- <div class="modal" id="caSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="caSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width:80%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -267,7 +267,7 @@
                         <label for="caSubscriptionCasn" title="{{vari[0].CASN}}">{{vari[0].CASN}}</label>
                     </div>
                     <div class="col-md-2">
-                        <input type="text" id="caSubscriptionCasn" class="form-control input-sm" [(ngModel)]="caSubscriptionCasn" readonly name="caSubscriptionCasn" name="caSubscriptionCasn" autocomplete="off"/>
+                        <input type="text" id="caSubscriptionCasn" class="form-control input-sm" [(ngModel)]="domain.headerInfo.caSubscriptionCasn" readonly name="caSubscriptionCasn" name="caSubscriptionCasn" autocomplete="off"/>
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">
@@ -283,19 +283,15 @@
                     </div>
                 </div>
                 <div class="row">
-                    <tipgrid
-                        gridcontainer="caSubscriptionGridContainer"
-                        gridconfig="caSubscriptionGridConfig"
-                        stategenericname= "caSubscriptionGridGenericName",
-                        results="caSubscriptionGridData"
-                        gridcanedit="true",
-                        selectedgridlayoutconfig= "selectedGridLayoutConfig[caSubscriptionGridContainer]"
-                        lang= "vari[0]",
-                        securitygroups= "securityGroups"
-                        savestate= "saveGridConfigOkClick"
-                        deletestate= "onGridConfigDeleteClick"
-                        pagescope= "vm">
-                    </tipgrid>
+                <tip-grid-angular #caSubscriptionGrid [gridContainer]="caSubscriptionGridContainer" [gridConfig]="caSubscriptionGridConfig"
+                    [results]="caSubscriptionGridData" [stateGenericName]="caSubscriptionGridGenericName" [gridHelper]="caSubscriptionListGridHelper"
+                    [templates]="[
+                            {templateName: 'loginViewTemplate', template: loginViewTemplate},
+                            {templateName: 'loginEditTemplate', template: loginEditTemplate},
+                        ]"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
+
                 </div>
             </div>
             <div class="modal-footer">
@@ -304,29 +300,22 @@
             </div>
         </div>
     </div>
-</div> -->
+</div>
 
-<!-- loginIdModal model -->
-<!-- <div class="modal" id="forceLoginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="loginIdContainer" gridconfig="loginIdGridConfig" results="loginIdGridData"></tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
-            </div>
-        </div>
+<ng-template #loginViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="domain.getCaPwadmin() && domain.getCaPwadmin().allowSubscribeAllLogin == 'T'" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
     </div>
-</div> -->
+</ng-template>
+
+<ng-template #loginEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onLoginCellValueChanged(options, $event)" [inputAttr]="{'style': 'text-transform: lowercase'}">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
 
 <!-- CA Process Print -->
 <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
@@ -433,13 +422,14 @@
     </div>
 </div>
 
+<tip-login-id-find-form *ngIf="loginFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-info-drill-down *ngIf="findFormLoaded.infoDrillDown" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari"></tip-download-file>
-<!-- <tip-reassignee-find-form *ngIf="reassignFindFormLoaded" [lang]="vari[0]"
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
     [parentType]="reassignFindFormSettings.parentType"
     [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
     (onReassign)="reassignApq($event)"
-    [parentScope]="thisContext"></tip-reassignee-find-form> -->
+    [parentScope]="thisContext"></tip-reassignee-find-form>

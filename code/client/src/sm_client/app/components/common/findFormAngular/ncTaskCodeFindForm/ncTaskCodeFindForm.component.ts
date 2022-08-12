@@ -12,6 +12,7 @@ import { GSubscriptionIdent } from '../../../../common/dataservice/domain/gSubsc
 import { FindFormTextAttachmentUtils } from '../FindForm/findFormTextAttachment/findFormTextAttachment.utils';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
+import { TaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanTemplateLowerDTO.model';
 
 @Component({
   selector: 'tip-nc-task-code-find-form',
@@ -19,7 +20,7 @@ import { Properties } from "devextreme/ui/html_editor";
 })
 export class NcTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GSubscriptionIdent[]>();
+    @Output() onOkClicked= new EventEmitter<NcTaskCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: NcTaskCodeFindFormType;
     userData: any;
@@ -147,3 +148,5 @@ type NcTaskCodeFindFormType = {
     taskDesc?: string;
     skillLevel?: string;
 }
+
+export type NcTaskCodeFindFormEvent = TaskPlanTemplateLowerDTO[];

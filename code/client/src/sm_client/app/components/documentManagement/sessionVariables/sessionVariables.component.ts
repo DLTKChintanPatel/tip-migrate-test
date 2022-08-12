@@ -47,7 +47,7 @@ export class SessionVariables extends DocumentManagementController implements On
 
 
     updateSessionVars() {
-        if (this.sessionVar.enableRev) {
+        if (this.sessionVar.enableRev == 'T') {
             if (this.validateRevision()) {
                 if (this.sessionVar.dmType) {
                     this.validateType();
@@ -107,7 +107,7 @@ export class SessionVariables extends DocumentManagementController implements On
         this.sessionVar = {
             "enable":    'F',
             "dmType":    null,
-            "enableRev": false,
+            "enableRev": 'F',
             "initalRev": null,
             "time":      null
         };
@@ -133,7 +133,7 @@ export class SessionVariables extends DocumentManagementController implements On
     enable?: string,
     dmType?: string,
     type?: DmType,
-    enableRev?: boolean,
+    enableRev?: any,
     initalRev?: any,
     time?: string
 }

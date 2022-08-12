@@ -4,7 +4,7 @@ type RecordLockInfo = { recordLockMessage?: string; lockedBy?: string; lockedByN
 function getVariMessage(vari, key) {
     return vari[0][key] ? vari[0][key]: key;
 }
-export function generateRecordLockInfoMessage<T extends RecordLockInfo>(vari: any, recordLockInfoObj: T) {
+export function generateRecordLockInfoMessage<T extends RecordLockInfo>(vari: any, recordLockInfoObj: T): string {
     let message = !isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? getVariMessage(vari, recordLockInfoObj.recordLockMessage) : vari[0].RECORD_LOCK_INFO_MESSAGE;
     message = message.replace('%1%', recordLockInfoObj.lockedBy);
     message = message.replace('%2%', recordLockInfoObj.lockedByName);

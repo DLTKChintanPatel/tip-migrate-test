@@ -662,6 +662,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CA_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "caTaskTemplateUpperListGenericName",
   CA_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "caTaskTemplateLowerListGridContainer",
   CA_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "caTaskTemplateLowerListGenericName",
+
+  // Task Plan Template
+  NC_TASK_TEMPLATE_UPPER_LIST_GRID_CONTAINER = "ncTaskTemplateUpperListGridContainer",
+  NC_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "ncTaskTemplateUpperListGenericName",
+  NC_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "ncTaskTemplateLowerListGridContainer",
+  NC_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "ncTaskTemplateLowerListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

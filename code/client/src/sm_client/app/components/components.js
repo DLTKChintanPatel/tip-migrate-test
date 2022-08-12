@@ -1,11 +1,10 @@
-// LINT_TAG C7D8A9F20DDA4C4EE159036B0A571F813CCD5738F86E005E9F42F0C9595B28B
+// LINT_TAG 22002F9548821F4E221A7D7628A306A403711D916054879FBEEF7BD7C63BA24E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
 import './nonconformance/nonconformance';
 //import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 //import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
-import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
 // import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 //import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
@@ -47,7 +46,7 @@ import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
 import './traceableConfiguration/traceableConfiguration';
-import tcSessionVariables from './traceableConfiguration/tcSessionVariables/tcSessionVariables';
+// import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
@@ -167,7 +166,7 @@ import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/r
 import rskReports from './riskManagement/rskReports/rskReports';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
-import fmeReports from './failureModeEffects/fmeReports/fmeReports';
+//import fmeReports from './failureModeEffects/fmeReports/fmeReports';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
 // import preventionControl from './codeMaintenance/preventionControl/preventionControl';
@@ -191,7 +190,6 @@ export default angular.module('app.components', [
     'app.nctypesetup',
     //'app.contracttoprogramrelation',
     //'app.defectlocationtodefectrelation',
-    'app.nctaskplantemplate',
     // 'app.processtodefectrelation',
     //'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',
@@ -315,7 +313,7 @@ export default angular.module('app.components', [
     'workordertraveller',
     // 'app.massdocreassignment',
     'app.configurationInterface',
-    tcSessionVariables.name,
+    // tcSessionVariables.name,
     'app.viewdpmresults',
     'app.snparams',
     // 'app.snnotificationtemplate',
@@ -356,7 +354,7 @@ export default angular.module('app.components', [
     'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,
-    fmeReports.name,
+    //fmeReports.name,
     // fmeVoid.name,
     // fmeEscalation.name,
     // detectionControl.name,

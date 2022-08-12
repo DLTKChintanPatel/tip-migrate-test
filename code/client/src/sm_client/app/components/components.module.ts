@@ -67,6 +67,10 @@ import { SnNotificationTemplateModule } from "./serializedTestInspection/snModul
 import { TemperatureControllerMaterialModule } from "./temperatureControlledMaterial/temperatureControllerMaterial.module";
 import { DocumentManagementModule } from "./documentManagement/documentManagement.module";
 import { ErrorModule } from "./error/error.module";
+import { NcTaskPlanTemplateModule } from "./nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate.module";
+import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
+import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
+
 
 
 @NgModule({
@@ -134,10 +138,13 @@ import { ErrorModule } from "./error/error.module";
     DmTaskPlanTemplateModule,
     NcProcessReportTypeModule,
     CaTaskPlanTemplateModule,
-  SnNotificationTemplateModule,
+    SnNotificationTemplateModule,
     TemperatureControllerMaterialModule,
     DocumentManagementModule,
     ErrorModule,
+    NcTaskPlanTemplateModule,
+    TcSessionVariablesModule,
+    FailureModeEffectsModule,
   ],
   entryComponents: []
 })

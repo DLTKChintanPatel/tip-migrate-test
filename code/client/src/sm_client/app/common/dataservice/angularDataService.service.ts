@@ -940,6 +940,11 @@ import { CaProcessReportUpdateSaveRequestDTO } from "./dto/caProcessReportUpdate
 import { CaProcessReportRequestDTO } from "./dto/caProcessReportRequestDTO.model";
 import { CaReportTypeRelRequestDTO } from "./dto/caReportTypeRelRequestDTO.model";
 import { CaReportTypeRelResponseDTO } from "./dto/caReportTypeRelResponseDTO.model";
+import { CaSubscriptionListRequestDTO } from "./dto/caSubscriptionListRequestDTO.model";
+import { CaSubscriptionListResponseDTO } from "./dto/caSubscriptionListResponseDTO.model";
+import { CaSubscriptionUpdateRequestDTO } from "./dto/caSubscriptionUpdateRequestDTO.model";
+import { CaSubscriptionDeleteRequestDTO } from "./dto/caSubscriptionDeleteRequestDTO.model";
+import { CaSubscriptionSaveRequestDTO } from "./dto/caSubscriptionSaveRequestDTO.model";
 import { NcProcessReportTypeListResponseDTO } from "./dto/ncProcessReportTypeListResponseDTO.model";
 import { NcProcessReportTypeRequestDTO } from "./dto/ncProcessReportTypeRequestDTO.model";
 import { NcProcessReportTypeResponseDTO } from "./dto/ncProcessReportTypeResponseDTO.model";
@@ -1063,6 +1068,21 @@ import { GetWarehouseListRequestDTO } from './dto/getWarehouseListRequestDTO.mod
 import { GetWarehouseListResponseDTO } from './dto/getWarehouseListResponseDTO.model';
 import { SaveWarehouseRecordRequestDTO } from './dto/saveWarehouseRecordRequestDTO.model';
 import { SaveWarehouseRecordResponseDTO } from './dto/saveWarehouseRecordResponseDTO.model';
+import { NcTaskPlanTaskCodeTemplatelDeleteRequestDTO } from './dto/ncTaskPlanTaskCodeTemplatelDeleteRequestDTO.model';
+import { NcTaskPlanTaskCodeTemplateSaveRequestDTO } from './dto/ncTaskPlanTaskCodeTemplateSaveRequestDTO.model';
+import { NcTaskPlanTemplateNameDeleteRequestDTO } from './dto/ncTaskPlanTemplateNameDeleteRequestDTO.model';
+import { NcTaskPlanTemplateNameRequestDTO } from './dto/ncTaskPlanTemplateNameRequestDTO.model';
+import { NcTaskPlanTemplateNameResponseDTO } from './dto/ncTaskPlanTemplateNameResponseDTO.model';
+import { SaveNcTaskPlanTemplateUpperDTO } from './dto/saveNcTaskPlanTemplateUpperDTO.model';
+import { TemplateNameListResponseDTO } from './dto/templateNameListResponseDTO.model';
+import { TemplateNameListRequestDTO } from './dto/templateNameListRequestDTO.model';
+import { CaLetterUpdateSaveRequestDTO } from './dto/caLetterUpdateSaveRequestDTO.model';
+import { CaLetterRequestDTO } from './dto/caLetterRequestDTO.model';
+import { CaLetterListResponseDTO } from './dto/caLetterListResponseDTO.model';
+import { CaLetterUpdateSaveResponseDTO } from './dto/caLetterUpdateSaveResponseDTO.model';
+import { FmeTypesForReportResponseDTO } from './dto/fmeTypesForReportResponseDTO.model';
+import { ncPwAdminResponseDTO } from './dto/ncPwAdminResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -3861,7 +3881,7 @@ export class AngularDataService {
     }
 
     //Corrective Action Process
-    getCaRecord(params: CorrectiveActionRequestDTO, hideLoadPanel: boolean) {
+    getCaRecord(params: CorrectiveActionRequestDTO, hideLoadPanel?: boolean) {
         return this.doPut<CorrectiveActionResponseDTO>('ca/get', params, hideLoadPanel);
     }
 
@@ -3959,6 +3979,22 @@ export class AngularDataService {
 
     getCaTypeReportTypeRelList(params :  CaReportTypeRelRequestDTO ) {
         return this.doPut<CaReportTypeRelResponseDTO>('ca/getCaTypeReportTypeRelList', params);
+    }
+
+    getCaSubscriptionList(params: CaSubscriptionListRequestDTO ) {
+        return this.doPut<CaSubscriptionListResponseDTO>('subscription/getCaSubscriptionList', params);
+    }
+
+    deleteCaSubscriptionRelation(params: CaSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/deleteCaSubscriptionRelation', params);
+    }
+    
+    saveCaSubscriptionRelation(params: CaSubscriptionSaveRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/saveCaSubscriptionRelation', params);
+    }
+
+    updateCaSubscriptionRelation(params: CaSubscriptionUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/updateCaSubscriptionRelation', params);
     }
 
     deleteCaProcessReportRecord(params : CaProcessReportRequestDTO) {
@@ -4391,6 +4427,49 @@ export class AngularDataService {
 
     getDmType(params: DmTypeRequestDTO) {
         return this.doPut<DMTypeResponseDTO>('dm/dmType', params);
+    }
+
+    getTemplateNameList(params: TemplateNameListRequestDTO) {
+        return this.doPut<TemplateNameListResponseDTO>('ncGeneral/getTemplateNameList', params);
+    }
+
+    getNcTaskPlanTemplateNameData(params: NcTaskPlanTemplateNameRequestDTO) {
+        return this.doPut<NcTaskPlanTemplateNameResponseDTO>('ncGeneral/getNcTaskPlanTemplateNameData', params);
+    }
+
+    saveTaskPlanUpperData(params: SaveNcTaskPlanTemplateUpperDTO) {
+        return this.doPut<TemplateNameListResponseDTO>('ncGeneral/saveTaskPlanUpperData', params);
+    }
+
+    deleteTaskPlanUpperData(params: NcTaskPlanTemplateNameDeleteRequestDTO) {
+        return this.doPut<void>('ncGeneral/deleteTaskPlanUpperData', params);
+    }
+
+    deleteTaskCodeTemplateData(params: NcTaskPlanTaskCodeTemplatelDeleteRequestDTO) {
+        return this.doPut<NcTaskPlanTemplateNameResponseDTO>('ncGeneral/deleteTaskCodeTemplateData', params);
+    }
+
+    saveNcTaskPlanTaskCodeTemplate(params: NcTaskPlanTaskCodeTemplateSaveRequestDTO) {
+        return this.doPut<NcTaskPlanTemplateNameResponseDTO>('ncGeneral/saveNcTaskPlanTaskCodeTemplate', params);
+    }
+
+    getCaLetterList(params: CaLetterRequestDTO) {
+        return this.doPut<CaLetterListResponseDTO>('ca/getCaLetterList', params);
+    }
+
+    updateSaveCaLetterRecord(params: CaLetterUpdateSaveRequestDTO) {
+        return this.doPut<CaLetterUpdateSaveResponseDTO>('ca/updateSaveCaLetterRecord', params);
+    }
+    getFmeTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<FmeTypesForReportResponseDTO>('fme/getFmeTypesForReport', params);
+    }
+
+    getNcPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<ncPwAdminResponseDTO>('nc/pwAdmin', params);
+    }
+
+    getSavedCustomElementAuditDataForNc(params: NcCustomDataGetRequestDTO) {
+        return this.doPut<NcCustomDataGetResponseDTO>('nc/dataCapture/getSavedAuditData', params);
     }
 }
 
