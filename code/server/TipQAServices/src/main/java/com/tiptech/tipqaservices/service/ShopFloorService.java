@@ -1,4 +1,4 @@
-// LINT_TAG CA441AD5493195A6C4E87B650B84DC7A1477AC0B45E13684E87FA33B558EF624
+// LINT_TAG B6B29324F6FCBEB7A879CB4F030FB762AF7509FDAEE49E2C89A1F5038F9CE83A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7962,6 +7962,7 @@ public class ShopFloorService {
                     if(relatedToStep) {
                         clockIn.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
                         clockIn.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+                        clockIn.setOperationCode(immediateOperationStepFromHost.getOperationCode());
                     }
                     sfeClockDAO.saveOrUpdate(clockIn);
                     current.add(clockIn.getExternalClockDataPk());
@@ -7987,6 +7988,7 @@ public class ShopFloorService {
             if(relatedToStep) {
                 clockOut.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
                 clockOut.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+                clockOut.setOperationCode(immediateOperationStepFromHost.getOperationCode());
             }
             sfeClockDAO.saveOrUpdate(clockOut);
             current.add(clockOut.getExternalClockDataPk());
@@ -8357,8 +8359,9 @@ public class ShopFloorService {
         extClock.setrStatus("A");
         extClock.setIsLocked("F");
         extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
-            extClock.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
-            extClock.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+        extClock.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
+        extClock.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+        extClock.setOperationCode(immediateOperationStepFromHost.getOperationCode());
         if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
             alreadyClockedIn.setClockedOut("T");
             sfeClockDAO.saveOrUpdate(alreadyClockedIn);
