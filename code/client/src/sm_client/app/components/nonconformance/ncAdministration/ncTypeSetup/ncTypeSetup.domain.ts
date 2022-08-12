@@ -1,10 +1,91 @@
 // LINT_TAG EACB3F9AEF0E3D5FB45DF372DD72403FB1A67C07F46327A2065BBB8E8BF788E1
 'use strict';
-import $log from 'hlog';
-import Enums from '../../../common/enums';
 
-class ncTypeSetupDomain {
+import lodash from 'lodash';
+import { Injectable } from '@angular/core';
+import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
+import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
+import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+
+export type NcTypeDomainEventTypes = 
+    'APQ_TYPE_RECORD_CHANGED' |
+    'CANCEL_APQ_TYPE_CHANGES' |
+    'APQ_SHOW_HISTORY_CHANGED' | 
+    'UI_CONFIG_LANGUAGE_CHANGED';
+
+@Injectable({
+    providedIn: 'root',
+  })
+export class ncTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
+    dataToConvert: string[];
+    
+    recordEdited: boolean;
+    newRecord: boolean;
+    relationDataEdited: boolean;
+    isScreenReadOnly: boolean;
+    savedIsScreenReadOnly: boolean;
+    isCommentsUpdated: boolean;
+    comments: string
+    currentRecordIndex: number;
+    // currentSelectedRecord: ApqType | ApqTypeHist;
+    // currentSelectedRecordOriginalData: ApqType | ApqTypeHist;
+    // apqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
+    // apqTypeGridData: ApqType[] | ApqTypeHist[];
+    // apqTypeGridResults: ApqType[] | ApqTypeHist[];
+    // savedCurrentRecordIndex: number;
+    // savedCurrentSelectedRecord: ApqType | ApqTypeHist;
+    // savedApqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
+    // savedApqTypeGridData: ApqType[] | ApqTypeHist[];
+    // savedApqTypeGridResults: ApqType[] | ApqTypeHist[];
+    showHistory: boolean;
+    mapSource: any;
+    timeOfDayWarn: boolean;
+    
+    businessUnit: string;
+    gridSettings: any;
+    dataGrid: any;
+    apqTypeGridDataSource: TipGridDataSource<any>;
+
+    screenIsViewOnly: boolean;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
+    saveDataDisable: boolean;
+    saveDataWarningModalActive: boolean;
+    localizationService: LocalizationService;
+    ncType: NcTypeExtDTO;
+    originalNcType: NcTypeExtDTO;
+    editedNcType = {};
+    ncTypeHist = {};
+    ncTypeNameList = [];
+    childNcTypeNameList = [];
+    edited: boolean;
+    dispositionCodeList = [];
+    processReportList = [];
+    causeCodeList = [];
+    defectCodeList = [];
+    disCodeList = [];
+    originalGridData = [];
+    ncTypeListGridData = [];
+    allAttachmentBarSettings: any[];
+    
+
+// class ncTypeSetupDomain {
     constructor() {
+        super();
+        this.clear();
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit
+    }
+
+    shouldClear(userData: any): boolean {
+        return false;
+    }
+
+    clear() {
         this.screenIsViewOnly = false;
         this.createNewDisable = false;
         this.deleteDisable = false;
@@ -25,10 +106,9 @@ class ncTypeSetupDomain {
         this.originalGridData = [];
         this.ncTypeListGridData = [];
         this.allAttachmentBarSettings = [];
-        this.localizationService = {};
         this.saveDataWarningModalActive = false;
     }
-
+ 
     /**Call on new NC Type creation */
     setDefaults(userData) {
         this.ncType = {
@@ -146,7 +226,7 @@ class ncTypeSetupDomain {
             "frcCmpltClsPop":             "F",
             "forceDefectQty":             "F",
             "frcCmpltNewPop":             "F",
-            "typeIdnPopup":               0,
+            "typeIdnPopup":               '0',
             "frcCmpltIdnPop":             "F",
             "frcDsplyIdnPop":             "F",
             "frcDsplyPrePop":             "F",
@@ -435,7 +515,7 @@ class ncTypeSetupDomain {
 
     setNcType( ncType ) {
         this.ncType = ncType;
-        this.originalNcType = angular.copy( ncType );
+        this.originalNcType = lodash.cloneDeep( ncType );
         this.editedNcType = {};
         this.edited = false;
         this.saveDataDisable = true;
@@ -443,7 +523,7 @@ class ncTypeSetupDomain {
 
     resetNcType(userData) {
         if (this.originalNcType.typeCode != null) {
-            this.ncType = angular.copy(this.originalNcType);
+            this.ncType = lodash.cloneDeep(this.originalNcType);
         } else {
             this.ncType = {
                 "autoAssignTaskplanWcl": 'F'
@@ -493,18 +573,18 @@ class ncTypeSetupDomain {
 
     getSaveNcTypeReqDto() {
         let ncTypeReq = {};
-        ncTypeReq.ncTypePk = this.ncType.ncTypePk ? this.ncType.ncTypePk : 0;
-        ncTypeReq.typeCode = this.ncType.typeCode;
-        ncTypeReq.typeRev = this.ncType.typeRev;
-        ncTypeReq.businessUnit = this.ncType.businessUnit;
-        for (var prop in this.ncType) {
+        ncTypeReq["ncTypePk"] = this.ncType.ncTypePk ? this.ncType.ncTypePk : 0;
+        ncTypeReq["typeCode"] = this.ncType.typeCode;
+        ncTypeReq["typeRev"] = this.ncType.typeRev;
+        ncTypeReq["businessUnit"] = this.ncType.businessUnit;
+        for (let prop in this.ncType) {
             // if (this.ncType[prop] != this.originalNcType[prop] ) {
             ncTypeReq[prop] = this.ncType[prop];
             // }
         }
         let params = {
             "ncType":    ncTypeReq,
-            "newNcType": ncTypeReq.ncTypePk ? false : true
+            "newNcType": ncTypeReq["ncTypePk"] ? false : true
         };
         return params;
     }
