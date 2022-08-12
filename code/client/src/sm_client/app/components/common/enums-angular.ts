@@ -22,6 +22,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   STANDARD_TEXT_GRID_CONTAINER = "standardTextGridContainer",
   STANDARD_TEXT_GRID_GENERIC_NAME = "standardTextGridGenericName",
 
+  // MD > Warehouse
+  WAREHOUSE_LIST_GRID_CONTAINER = "warehouseListGridContainer",
+  WAREHOUSE_LIST_GRID_GENERIC_NAME = "warehouseListGridGenericName",
+
   // CH > Letter Type
   CH_LETTER_TYPE_LIST_GRID_CONTAINER = "chLetterTypeGridContainer",
   CH_LETTER_TYPE_LIST_GRID_GENERIC_NAME = "chLetterTypeGridGenericName", 
