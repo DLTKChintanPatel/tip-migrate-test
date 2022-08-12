@@ -1,0 +1,31 @@
+import { BaseDTO } from '../dto/baseDTO.model';
+export interface NcDispositionManagerSaveRequestDTO extends BaseDTO {
+    ncsn?: number;
+    ncLetter?: string;
+    lineNumber?: number;
+    ncLine?: string;
+    businessUnit?: string;
+    disposition?: string;
+    taskCode?: string;
+    actionComplete?: string;
+    actionCompletedBy?: string;
+    inspectionComplete?: string;
+    inspectedBy?: string;
+    revision?: number;
+    attachmentGrpActionNeeded?: number;
+    attachmentGrpActionTaken?: number;
+    whoModified?: string;
+    ncDispManagerPk?: number;
+    actionNeededText?: string;
+    actionTakenText?: string;
+    updateDateActionCompleted?: boolean;
+    updateDateInspected?: boolean;
+    modifyDateActionCompleted?: boolean;
+    modifyDateInspected?: boolean;
+    ncTransactSn?: number;
+    ncLetterOrd?: number;
+    actionNeededMtsn?: number;
+    actionTakenMtsn?: number;
+    isActionNeededTextRevised?: string;
+    isActionTakenTextRevised?: string;
+}

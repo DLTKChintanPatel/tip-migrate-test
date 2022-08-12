@@ -41,7 +41,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     apqListGridConfig: TipGridConfig<ApqListResultDTO>;
     apqListGridHelper: GridHelper;
     lastRowCLickedId: number;
-    clickTimer: number;
+    clickTimer: any;
     @ViewChild(GridComponent) apqListGrid: GridComponent;
     constructor ( private apqListService: ApqListService, public dataService: DataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,

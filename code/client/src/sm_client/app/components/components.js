@@ -1,18 +1,16 @@
-// LINT_TAG 4809FA9C69AA45C48823D8D6467D987D91B0F5A928787DBC4B7FCF793BB02B4A
+// LINT_TAG 22002F9548821F4E221A7D7628A306A403711D916054879FBEEF7BD7C63BA24E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
 import './nonconformance/nonconformance';
 //import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 //import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
-import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
 // import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 //import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
-import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 import testInspection  from './serializedTestInspection/TestInspect/testInspect';
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
@@ -20,7 +18,7 @@ import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssig
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
-import './serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate';
+// import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
@@ -35,7 +33,7 @@ import './codeMaintenance/specificCriteria/specificCriteria';
 import './codeMaintenance/ipCommonCriteria/ipCommonCriteria';
 import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
-import './correctiveAction/correctiveAction';
+// import './correctiveAction/correctiveAction';
 import './sourceInspection/sourceInspection';
 import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
@@ -48,7 +46,7 @@ import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
 import './traceableConfiguration/traceableConfiguration';
-import tcSessionVariables from './traceableConfiguration/tcSessionVariables/tcSessionVariables';
+// import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
@@ -109,7 +107,7 @@ import './codeMaintenance/assetRepair/assetRepair';
 // import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
 // import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
 //import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
-import './codeMaintenance/gtPmHistory/gtPmHistory';
+// import './codeMaintenance/gtPmHistory/gtPmHistory';
 //import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
 //import './codeMaintenance/assetFamily/assetFamily';
 //import './codeMaintenance/sessionVariables/sessionVariables';
@@ -117,10 +115,10 @@ import './codeMaintenance/gtType/gtType';
 //import './codeMaintenance/assetStatus/assetStatus';
 //import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
 //import DataService from '../common/dataservice/dataService';
-import error from './error/error';
+// import error from './error1/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
-import './documentManagement/documentManagement';
+// import './documentManagement/documentManagement';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -150,7 +148,7 @@ import lotCertificationLetter from './receivingInspection/riReports/riLotCertifi
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 // import caNotificationTemplate fro./correctiveAction/caAdministration/caNotificationTemplate1/caNotificationTemplateate";
 // import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate1/ncNotificationTemplate";
-import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
+// import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
 // import chNotificationTemplate fro./complaintHandling/chNotificationTemplate1/chNotificationTemplateate";
 // import dmNotificationTemplate fro./documentManagement/dmNotificationTemplate1/dmNotificationTemplateate';
 // import amNotificationTemplate from './auditAdministration/amNotificationTemplate1/amNotificationTemplate';
@@ -192,14 +190,12 @@ export default angular.module('app.components', [
     'app.nctypesetup',
     //'app.contracttoprogramrelation',
     //'app.defectlocationtodefectrelation',
-    'app.nctaskplantemplate',
     // 'app.processtodefectrelation',
     //'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
     // 'dayofweek',
-    'app.cataskplantemplate',
     'app.traceableelementtransactions',
     'app.auditprocess',
     // 'app.auditscheduling',
@@ -209,7 +205,7 @@ export default angular.module('app.components', [
     "app.suppliercategory",
     'app.codemaintenance',
     'app.auditadministration',
-    'app.correctiveaction',
+    // 'app.correctiveaction',
     'app.sourceinspection',
     'app.processmonthlyresults',
     'app.suppliermaster',
@@ -238,7 +234,7 @@ export default angular.module('app.components', [
     'app.workinstruction',
     'app.itemmaster',
     'app.ncreports',
-    error.name,
+    // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
     'app.receivinginspection',
@@ -287,12 +283,12 @@ export default angular.module('app.components', [
     // 'app.gtoverdueassets',
     // 'app.gtcalibrationhistory',
     //'app.gtreprintreceipts',
-    'app.gtpmhistory',
+    // 'app.gtpmhistory',
     //'app.gtassetscurrentlyinuse',
     // 'app.gtassethistory',
     'app.defaultcalibration',
     'app.gttype',
-    'app.documentmanagement',
+    // 'app.documentmanagement',
     'app.gtmaster',
     'app.assetrepair',
     'app.assetinventory',
@@ -317,10 +313,10 @@ export default angular.module('app.components', [
     'workordertraveller',
     // 'app.massdocreassignment',
     'app.configurationInterface',
-    tcSessionVariables.name,
+    // tcSessionVariables.name,
     'app.viewdpmresults',
     'app.snparams',
-    'app.snnotificationtemplate',
+    // 'app.snnotificationtemplate',
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
     recordToolUsage.name,
@@ -333,7 +329,7 @@ export default angular.module('app.components', [
     // riSkipLotGeneral.name,
     // "app.fracas",
     // ncNotificationTemplate.name,
-    gtNotificationTemplate.name,
+    // gtNotificationTemplate.name,
     // chNotificationTemplate.name,
     // dmNotificationTemplate.name,
     // caNotificationTemplate.name,

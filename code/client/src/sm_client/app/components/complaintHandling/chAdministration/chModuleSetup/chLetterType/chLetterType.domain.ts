@@ -3,8 +3,9 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { ChStandardLetter } from "src/sm_client/app/common/dataservice/domain/chStandardLetter.model";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 
-export type ChLetterTypeDomainEventTypes = "RECORD_CHANGED" | "SAVE_CHANGES" | "CANCEL_CHANGES";
+export type ChLetterTypeDomainEventTypes = "RECORD_CHANGED" | "SAVE_CHANGES" | "CANCEL_CHANGES" | "RECORD_DELETE";
 
 const AP = new WeakMap();
 
@@ -14,24 +15,30 @@ const AP = new WeakMap();
 
 export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEventTypes, any> implements DomainInterface{
     businessUnit: string;
+    mapSource: any[];
     customTabSettings: CustomTabInfoListSettings;
     tabInfoList: TabInfo[];
     newRecord: boolean;
     screenReadOnly: boolean;
-    currentSelectedRecord: ChStandardLetter;
-    modifiedRecord: ChStandardLetter;
-    originalGridData: ChStandardLetter[];
-    currentChLetterTypeGridResults: ChStandardLetter[];
     recordEdited: boolean;
     loadGrid: boolean;
     loadIntroductionMemo: boolean;
+    saveDataDisable: boolean;
     loadClosingMemo: boolean;
-    dataGrid: any;
-    currentRecordIndex: number;
     originalIntroductionText: string;
     originalClosingText: string;
     modifiedIntroductionText: string;
     modifiedClosingText: string;
+    queryData: any;
+    active: boolean;
+
+    originalGridData: ChStandardLetter[];
+    gridSettings: any;
+    modifiedRecord: ChStandardLetter;
+    dataGrid: GridComponent;
+    gridDataResults: ChStandardLetter[];
+    currentRecordIndex: number;
+    currentSelectedRecord: ChStandardLetter;
     
     constructor() {
         super();
@@ -65,8 +72,36 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
         ]
     }
 
+    setOriginalGridData(gridData) {
+        this.originalGridData = gridData;
+    }
+
+    getOriginalGridData() {
+        return this.originalGridData;
+    }
+    
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
     getCurrentGridResults() {
-        return this.currentChLetterTypeGridResults;
+        return this.gridDataResults;
+    }
+    
+    getDataGrid() {
+        return this.dataGrid;
+    }
+    
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
+    }
+
+    setCurrentGridResults(gridResults) {
+        this.gridDataResults = gridResults;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 
     isRecordEdited() {
@@ -75,14 +110,6 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
 
     getTabInfoList() {
         return this.tabInfoList;
-    }
-
-    getDataGrid() {
-        return this.dataGrid;
-    }
-
-    getCurrentSelectedRecord() {
-        return this.currentSelectedRecord;
     }
 
     setCurrentSelectedRecord(record: ChStandardLetter) {
@@ -102,13 +129,32 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
     }
 
     shouldClear(userData: any): boolean {
-        return (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return false;
+        // return (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {  
-        this.currentSelectedRecord = {};
+        AP.set( this, {} );
+        this.mapSource = [];
+        this.active = true;
+        this.queryData = {};
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
         this.modifiedRecord = {};
+        this.loadIntroductionMemo = false;
+        this.loadClosingMemo = false;
+        this.modifiedIntroductionText = '';
+        this.modifiedClosingText = '';
+        this.originalIntroductionText = '';
+        this.originalClosingText = '';
         this.loadGrid = true;
+
+        this.originalGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = {};
     }
 
     clearFlags() {

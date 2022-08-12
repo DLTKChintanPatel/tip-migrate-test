@@ -7,7 +7,7 @@
                     [(value)]="domain.modifiedRecord.showComplimentaryClose"
                     (focus)="helpModalListener(vari[0].SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close')"
                     class="dx-check-box-font-fix"
-                    (onValueChanged)="valueChanged()"
+                    (onValueChanged)="buttonValueChanged($event)"
                     [disabled]="isFieldReadOnly()"
                     text={{vari[0].CH_SHOW_COMPLIMENTARY_CLOSE}}>
                 </dx-check-box>
@@ -32,7 +32,7 @@
                     [(value)]="domain.modifiedRecord.showAuthor"
                     (focus)="helpModalListener(vari[0].SHOW_AUTHOR, 'Show_Author', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:2')" 
                     class="dx-check-box-font-fix"
-                    (onValueChanged)="valueChanged()"
+                    (onValueChanged)="buttonValueChanged($event)"
                     [disabled]="isFieldReadOnly()"
                     text={{vari[0].CH_SHOW_AUTHOR}}>
                 </dx-check-box>
@@ -52,7 +52,7 @@
                     [(value)]="domain.modifiedRecord.showAuthorTitle"
                     (focus)="helpModalListener(vari[0].SHOW_AUTHORS_TITLE, 'Show_Aut_Title', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:4')" 
                     class="dx-check-box-font-fix"
-                    (onValueChanged)="valueChanged()"
+                    (onValueChanged)="buttonValueChanged($event)"
                     [disabled]="isFieldReadOnly()"
                     text={{vari[0].SHOW_AUTHORS_TITLE}}>
                 </dx-check-box>
@@ -72,7 +72,7 @@
                     [(value)]="domain.modifiedRecord.showSignature"
                     (focus)="helpModalListener(vari[0].SHOW_SIGNATURE, 'Show_Signature', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:6')"
                     class="dx-check-box-font-fix"
-                    (onValueChanged)="valueChanged()"
+                    (onValueChanged)="buttonValueChanged($event)"
                     [disabled]="isFieldReadOnly()"
                     text={{vari[0].SHOW_SIGNATURE}}>
                 </dx-check-box>
@@ -84,7 +84,7 @@
                     [(value)]="domain.modifiedRecord.showInvestigationSummary"
                     (focus)="helpModalListener(vari[0].SHOW_INVESTIGATION_SUMMARY, 'Show_Investigation_Summary', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:7')" 
                     class="dx-check-box-font-fix"
-                    (onValueChanged)="valueChanged()"
+                    (onValueChanged)="buttonValueChanged($event)"
                     [disabled]="isFieldReadOnly()"
                     text={{vari[0].SHOW_INVESTIGATION_SUMMARY}}>
                 </dx-check-box>
@@ -99,14 +99,14 @@
                     [(value)]="domain.modifiedRecord.showClosing"
                     (focus)="helpModalListener(vari[0].SHOW_CLOSING, 'Show_Closing', '6d175524588d12354072ed44262815a7320b5b15c0e45c1e4bcbcd46057fad43:8')" 
                     class="dx-check-box-font-fix"
-                    (onValueChanged)="valueChanged()"
+                    (onValueChanged)="buttonValueChanged($event)"
                     [disabled]="isFieldReadOnly()"
                     text={{vari[0].SHOW_CLOSING}}>
                 </dx-check-box>
             </div>
             <div class="col-md-10">
                 <dx-html-editor #htmlEditor
-                    [(value)]="memoText">
+                    [(value)]="domain.modifiedClosingText">
                 </dx-html-editor>
             </div>
         </div>

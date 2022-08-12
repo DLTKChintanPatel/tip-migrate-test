@@ -3,6 +3,6 @@ import { CAListResultDTO } from '../dto/cAListResultDTO.model';
 import { CaPwadmin } from '../domain/caPwadmin.model';
 
 export interface CaListResponseDTO extends BaseDTO {
-    correctiveActionResponseDTO?: CAListResultDTO[];
+    caresponseDTO?: CAListResultDTO[];
     caPwadmin?: CaPwadmin;
 }

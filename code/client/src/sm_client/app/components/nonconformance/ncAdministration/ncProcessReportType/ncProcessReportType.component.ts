@@ -9,7 +9,6 @@ import DataService from "../../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import $log from "hlog";
 import {NcProcessReportTypeCommonController} from "./ncProcessReportTypeCommon.controller";
-import {prepareCheckboxParams} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import {NcProcessReportTypeRequestDTO} from "../../../../common/dataservice/dto/ncProcessReportTypeRequestDTO.model";
 
 @Component({
@@ -23,8 +22,6 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-
-    booleanFields: string[]
 
     constructor(ncProcessReportTypeService: NcProcessReportTypeService, dataService: DataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -44,9 +41,6 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
         super.onInit();
         this.setAccess();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.booleanFields = ["showProcessing", "showApprovals", "showClosure", "showActionHist", "showAttention", "showReportTitle",
-            "showIntroMtsn", "showCloseMtsn", "showAuthor", "showAuthTitle", "showBlankApproval", "showBlankClosure",
-            "addPageHeader", "addPageFooter"];
     }
 
     ngOnDestroy(): void {
@@ -64,20 +58,9 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
         this.domain.record = this.domain.getNewRecord(this.userData);
     }
 
-    prepareAllCheckboxParams(checkboxNameList) {
-        let checkBoxParams = {};
-        checkboxNameList.forEach((item : string) => {
-            checkBoxParams[item] = prepareCheckboxParams(this.domain.record, item);
-        });
-        return checkBoxParams;
-    }
-
     saveData() {
         let params: NcProcessReportTypeRequestDTO = {
-            "processRecord":      {
-                ...this.domain.record,
-                ...this.prepareAllCheckboxParams(this.booleanFields)
-            },
+            "processRecord":      this.domain.record,
             "isNew":              this.domain.newRecord,
             "delete":             false,
             "headerMemo":         this.domain.record.reportMemoText,

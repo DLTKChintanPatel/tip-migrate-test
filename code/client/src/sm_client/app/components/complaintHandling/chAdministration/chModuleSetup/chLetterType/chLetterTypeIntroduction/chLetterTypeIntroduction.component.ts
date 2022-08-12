@@ -10,6 +10,7 @@ import { ChLetterTypeIntroductionService } from "./chLetterTypeIntroduction.serv
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
 @Component({
     selector: 'ch-letter-type-introduction',
@@ -37,10 +38,26 @@ export class ChLetterTypeIntroduction extends ChLetterTypeCommonController imple
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
+        
+        if (this.domain.loadIntroductionMemo) {
+            this.loadAllMemoText();
+        }
     }
 
     ngOnInit(): void {
         super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.loadAllMemoText();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_DELETE", () => {
+            this.loadAllMemoText();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_CHANGES", () => {
+            this.loadAllMemoText();
+        });
     }
 
     ngOnDestroy(): void {
@@ -68,16 +85,52 @@ export class ChLetterTypeIntroduction extends ChLetterTypeCommonController imple
         setHtmlConfigToComponent(this.htmlEditor, editorConfig);
     }
 
-    setCommentsElement(memoHtml: string) {
-        this.memoLoading = true;
-        this.memoText = memoHtml;
-        setTimeout(() => {
-            this.memoLoading = false;
-        }, 300);
-    }
-
     loadAllMemoText() {
-        
+        this.domain.loadIntroductionMemo = false;
+        this.loadMemoText(this.domain.modifiedRecord.introductionMtsn, 'modifiedIntroductionText', 'originalIntroductionText', this.domain.modifiedRecord.chLetterType);
     }
 
+    loadMemoText(mtsn, modifiedName, originalName, chLetterType) {
+        this.getMemoText(mtsn).then(res => {
+            if (this.domain.modifiedRecord.chLetterType == chLetterType) {
+                setTimeout(() => {
+                    this.domain[modifiedName] = res;
+                    this.domain[originalName] = res;
+                }, 0);
+            }
+        }).catch(err => {
+            this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+        });
+    }
+
+    getMemoText(mtsn) {
+        if (!mtsn) {
+            return new Promise((resolve) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.domain.currentSelectedRecord) {
+                let chMemoTextRequestDTO : MemoRequestDTO = {
+                    "moduleType":   "CH",
+                    "rStatus":      "A",
+                    "mtsn":         mtsn,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                };
+                if (chMemoTextRequestDTO.mtsn != null && chMemoTextRequestDTO.mtsn != 0) {
+                    this.chLetterTypeIntroductionService.getMemoText(chMemoTextRequestDTO).subscribe(data => {
+                        if (data.message) {
+                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                        } else {
+                            res(data.memoHtml);
+                        }
+                    });
+                } else {
+                    res('');
+                }
+            } else {
+                res('');
+            }
+        });
+    }
 }

@@ -23,7 +23,7 @@ import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperati
 
 export class OperationFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Input() lookupParams: any = {  "appliesTo": "NC" };
+    @Input() lookupParams: any = {};
     @Output() onOkClicked= new EventEmitter<OperationFindFormEvent>();
     multiSelect: boolean = false;
     findForm: FindFormDataType;
@@ -89,7 +89,6 @@ export class OperationFindFormComponent implements OnInit {
         this.findForm = {};
 
         if ( !this.setupDone ) {
-            this.prepareGridInfo();
 
             this.ocMRU = this.dataService.getMRUList( "operationMRU" );
             this.addOperationMethodOption("","");
