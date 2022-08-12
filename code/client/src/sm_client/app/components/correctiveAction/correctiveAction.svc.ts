@@ -10,6 +10,11 @@ import { CorrectiveActionRequestDTO } from "../../common/dataservice/dto/correct
 import { CaReverseRequestDTO } from "../../common/dataservice/dto/caReverseRequestDTO.model";
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
 import { CaReportTypeRelRequestDTO } from "../../common/dataservice/dto/caReportTypeRelRequestDTO.model";
+import { CaSubscriptionListRequestDTO } from "../../common/dataservice/dto/caSubscriptionListRequestDTO.model";
+import { CaSubscriptionDeleteRequestDTO } from "../../common/dataservice/dto/caSubscriptionDeleteRequestDTO.model";
+import { CaSubscriptionSaveRequestDTO } from "../../common/dataservice/dto/caSubscriptionSaveRequestDTO.model";
+import { CaSubscriptionUpdateRequestDTO } from "../../common/dataservice/dto/caSubscriptionUpdateRequestDTO.model";
+import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -48,6 +53,30 @@ export class CorrectiveActionService {
         return this.angularDataService.getCaTypeReportTypeRelList(params).pipe(map(result => result.body));
     }
 
+    getCaSubscriptionList ( params: CaSubscriptionListRequestDTO ) {
+        return this.angularDataService.getCaSubscriptionList(params).pipe(map(result => result.body));
+    }
+
+    deleteCaSubscriptionRelation ( params: CaSubscriptionDeleteRequestDTO ) {
+        return this.angularDataService.deleteCaSubscriptionRelation( params ).pipe(map(result => result.body));
+    }
+
+    updateCaSubscriptionRelation ( params: CaSubscriptionUpdateRequestDTO ) {
+        return this.angularDataService.updateCaSubscriptionRelation( params ).pipe(map(result => result.body));
+    }
+
+    saveCaSubscriptionRelation ( params: CaSubscriptionSaveRequestDTO ) {
+        return this.angularDataService.saveCaSubscriptionRelation( params ).pipe(map(result => result.body));
+    }
+
+    getSubscriptionIdentifierList(params) {
+        return this.angularDataService.getSubscriptionIdentsForCodeMaintenance(params).pipe(map(result => result.body));
+    }
+
+    getLoginIdList(params: FindFormLoginIdRequestDTO) {
+        return this.angularDataService.getLoginIdList(params).pipe(map(result => result.body));
+    }
+
     getCaTypeListGridColumns ( lang ) {
         let columns: TipGridColumn[] = [
             {
@@ -69,6 +98,101 @@ export class CorrectiveActionService {
                 "alignment": 'center',
                 "dataField": 'caTypeClass',
                 "caption":   lang.TYPE_CLASSIFICATION
+            }
+        ];
+        return columns;
+    }
+
+    getCaSubscriptionGridColumns ( lang: any, subscriptionIdentList = [] ) {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'loginId',
+                "caption":   lang.LOGIN_ID,
+                "cellTemplate": 'loginViewTemplate',
+                "editCellTemplate": 'loginEditTemplate'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subscriptionIdent',
+                "caption":   lang.SUBSCRIPTION_IDENTIFIER,
+                "lookup": {
+                    dataSource: subscriptionIdentList,
+                    valueExpr: 'subscriptionIdent',
+                    displayExpr: 'subscriptionIdent'
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'firstName',
+                "caption":      lang.FIRST_NAME,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lastName',
+                "caption":      lang.LAST_NAME,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'deptNum',
+                "caption":      lang.DEPARTMENT_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'deptName',
+                "caption":      lang.DEPARTMENT_NAME,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'phone',
+                "caption":      lang.PHONE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'phoneExtension',
+                "caption":      lang.PHONE_EXTENSION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'email',
+                "caption":      lang.EMAIL,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'personnelTitle',
+                "caption":      lang.TITLE_OCCUPATION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateModified',
+                "dataType":     'date',
+                "caption":      lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                // "customizeText": e => e.value ? this.dateToFrmtDate(e.value) : ''
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

@@ -938,6 +938,11 @@ import { CaProcessReportUpdateSaveRequestDTO } from "./dto/caProcessReportUpdate
 import { CaProcessReportRequestDTO } from "./dto/caProcessReportRequestDTO.model";
 import { CaReportTypeRelRequestDTO } from "./dto/caReportTypeRelRequestDTO.model";
 import { CaReportTypeRelResponseDTO } from "./dto/caReportTypeRelResponseDTO.model";
+import { CaSubscriptionListRequestDTO } from "./dto/caSubscriptionListRequestDTO.model";
+import { CaSubscriptionListResponseDTO } from "./dto/caSubscriptionListResponseDTO.model";
+import { CaSubscriptionUpdateRequestDTO } from "./dto/caSubscriptionUpdateRequestDTO.model";
+import { CaSubscriptionDeleteRequestDTO } from "./dto/caSubscriptionDeleteRequestDTO.model";
+import { CaSubscriptionSaveRequestDTO } from "./dto/caSubscriptionSaveRequestDTO.model";
 import { NcProcessReportTypeListResponseDTO } from "./dto/ncProcessReportTypeListResponseDTO.model";
 import { NcProcessReportTypeRequestDTO } from "./dto/ncProcessReportTypeRequestDTO.model";
 import { NcProcessReportTypeResponseDTO } from "./dto/ncProcessReportTypeResponseDTO.model";
@@ -3829,6 +3834,22 @@ export class AngularDataService {
 
     getCaTypeReportTypeRelList(params :  CaReportTypeRelRequestDTO ) {
         return this.doPut<CaReportTypeRelResponseDTO>('ca/getCaTypeReportTypeRelList', params);
+    }
+
+    getCaSubscriptionList(params: CaSubscriptionListRequestDTO ) {
+        return this.doPut<CaSubscriptionListResponseDTO>('subscription/getCaSubscriptionList', params);
+    }
+
+    deleteCaSubscriptionRelation(params: CaSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/deleteCaSubscriptionRelation', params);
+    }
+    
+    saveCaSubscriptionRelation(params: CaSubscriptionSaveRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/saveCaSubscriptionRelation', params);
+    }
+
+    updateCaSubscriptionRelation(params: CaSubscriptionUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/updateCaSubscriptionRelation', params);
     }
 
     deleteCaProcessReportRecord(params : CaProcessReportRequestDTO) {
