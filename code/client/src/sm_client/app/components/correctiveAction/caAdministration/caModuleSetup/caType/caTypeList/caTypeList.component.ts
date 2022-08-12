@@ -1,55 +1,88 @@
-// LINT_TAG EBE2F3A5219FE254F92E77C2D8C3A1BE3455329907EB246B4037F1945FC464BA
+// LINT_TAG F46804D09E66BDEC9BA4E794C1EB56F14CBD3110CAD8FFE6509B2BDC322E56DF
 'use strict';
-import $log from 'hlog';
-import CaTypeController from '../caType.controller';
-import GridController from './../../../../../grid/grid.controller';
-import {
-    getGridInstance,
-    getToolBarConfig,
-    initGridStateStoring,
-    gridDoubleClick
-} from './../../../../../grid/grid.controller';
 
-class CaTypeListController extends CaTypeController {
-    constructor(caTypeListService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, caTypeService, messageDialogBoxService) {
-        super("caTypeList", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
+import $log from 'hlog';
+import lodash from 'lodash';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import DataService from '../../../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component'
+
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
+import CaTypeCommonController from '../caTypeCommonController';
+import { CaTypeService } from '../caType.service';
+import { CaTypeListService } from './caTypeList.service';
+import { CaTypeDomain } from '../caType.domain';
+
+@Component({
+	selector: 'ca-type-list',
+	templateUrl: './caTypeList.html'
+  })
+export class CaTypeList extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
+    caTypeListService: CaTypeListService;
+    caTypeService: CaTypeService;
+    caTypeListGridContainer: string;
+    caTypeListGenericName: string;
+    caTypeGridData: any[];
+    caTypeGridDataSource: TipGridDataSource<any>;
+    domain: CaTypeDomain;
+    caTypeListCurrentGridConfig: TipGridConfig<any>;
+    caTypeGridHelper: GridHelper;
+    dataService: DataService;
+    uiRouter: UIRouter;
+    vari: any[];
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+
+    constructor(caTypeListService: CaTypeListService, 
+        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("caTypeList", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.caTypeListService = caTypeListService;
-        this.parentScope = $scope.$parent.$parent;
-        this.caTypeService = caTypeService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.userData = this.dataService.getUser().getUserData();
         this.caTypeListGridContainer = this.enums.CA_TYPE_LIST_GRID_CONTAINER;
         this.caTypeListGenericName = this.enums.CA_TYPE_LIST_GRID_GENERIC_NAME;
-        let self = this;
-
-        this.scope.$on('CA_TYPE_RECORD_CHANGED', function (event, arg) {
-            self.changeSelectedRow();
+        
+        this.subscribeToEventQueueService(this.domain, "CA_TYPE_RECORD_CHANGED", () => {
+            this.changeSelectedRow();
         });
 
-        this.scope.$on('CA_SHOW_HISTORY_CHANGED', (event, arg) => {
-            this.handleGridColumnOnCaShowHistoryChanged();
-            this.caTypeFilter();
-            $timeout(() => {
-                getGridInstance(this.caTypeListGridContainer).refresh();
-            }, 10);
+        this.subscribeToEventQueueService(this.domain, "CA_SHOW_HISTORY_CHANGED", () => {
+            this.domain.createMapSource();
+            this.domain.dataGrid.getGridInstance().refresh();
+            this.changeSelectedRow();
         });
-
-        this.domain.createMapSource();
+    }
+    
+    ngAfterViewInit() {
+        this.domain.dataGrid = this.dataGrid;
+        this.caTypeGridHelper = new GridHelper(this.dataService, this.caTypeListGridContainer, this.caTypeListGenericName, this.dataGrid.getGridInstance());
+        this.domain.caTypeGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentCaTypeGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentCaTypeGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        )
         this.loadData();
     }
 
-    handleGridColumnOnCaShowHistoryChanged () {
-        let gridInstance = getGridInstance(this.caTypeListGridContainer);
-        let state = gridInstance.state();
-        let columns = this.caTypeListService.getCaTypeListCurrentGridColumns(this.vari[0]);
-        if (this.domain.showHistory) {
-            let additionalColumns = this.caTypeListService.getAdditionalGridColumnsForHistory(this.vari[0]);
-            gridInstance.option("columns", [ ...columns, ...additionalColumns ]);
-        } else {
-            gridInstance.option("columns", columns);
-        }
-        gridInstance.state(state);
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     loadData() {
@@ -60,14 +93,14 @@ class CaTypeListController extends CaTypeController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.caTypeListService.getCaTypeCurrentList(params).then(data => {
-            if (data.message) {
+        this.caTypeListService.getCaTypeCurrentList(params).subscribe(data => {
+            if (data?.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.caTypeList) {
+                if (data?.caTypeList) {
                     let dateModifiedData = data.caTypeList.map(row => {
-                        this.domain.convertDataForUi(row);
+                        this.convertDataForUi(row);
 
                         return row;
                     });
@@ -81,14 +114,14 @@ class CaTypeListController extends CaTypeController {
         });
     }
 
-    getCaTypeListCurrentGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig();
+	getCaTypeListCurrentGridConfig(self) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.caTypeListGridContainer);
         gridConfig.columns = self.caTypeListService.getCaTypeListCurrentGridColumns(this.vari[0]);
         if (this.domain.showHistory) {
             let additionalColumns = this.caTypeListService.getAdditionalGridColumnsForHistory(this.vari[0]);
-            gridConfig.columns.push(...additionalColumns);
+            gridConfig.columns?.push(...additionalColumns);
         }
-        gridConfig.columnAutoWidth = true;
+        gridConfig.columnAutoWidth = true;``
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
             "enabled": true
@@ -97,14 +130,11 @@ class CaTypeListController extends CaTypeController {
             "mode": 'standard'
         };
         gridConfig.height = 500;
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.caTypeListGridContainer);
+            let dataGrid =this.domain.dataGrid.getGridInstance(this.caTypeListGridContainer);
 
             if (this.domain.caTypeGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -113,12 +143,12 @@ class CaTypeListController extends CaTypeController {
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                    e.component.selectRowsByIndexes(0);
-                    self.caTypeRowData = e.component.getSelectedRowsData(0)[0];
+                if (keys.length == 0 && (lastSelectedRow == null || lastSelectedRow == {})) {
+                    e.component.selectRowsByIndexes([0]);
+                    self.caTypeRowData = e.component.getSelectedRowsData()[0];
                     if (self.caTypeRowData) {
                         this.domain.currentSelectedRecord = self.caTypeRowData;
-                        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                        this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -158,49 +188,48 @@ class CaTypeListController extends CaTypeController {
                 }
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.caTypeListGridContainer, self.caTypeListGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.caTypeListGridContainer, self.caTypeListGenericName, self.caTypeListCurrentGridConfig, self.vari[0]);
-        };
+		gridConfig.stateStoring = this.caTypeGridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.toolbar = this.caTypeGridHelper.getToolBarConfig(gridConfig.columns);
+
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.$state.go('app.catype.activation');
+                    this.uiRouter.stateService.go('app.catype.activation');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.domain.currentRecordIndex = this.domain.caTypeGridResults.indexOf(e.data);
                     this.setScreenStatus();
                     this.changeSelectedRow();
                 }
             }
         };
-        let superOnRowScroll = gridConfig.onRowScroll;
+        // let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.caTypeGridResults.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.caTypeGridResults[self.domain.currentRecordIndex];
-            superOnRowScroll(e);
+            // superOnRowScroll(e);
         };
 
         return gridConfig;
     }
 
-    changeSelectedRow() {
-        let dataGrid = getGridInstance(this.caTypeListGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-    }
-
-    caTypeFilter() {
+	caTypeFilter() {
         let previousLength = this.domain.caTypeGridData.length;
-        this.domain.caTypeGridData = this.domain.caTypeGridOriginalData.filter(item => item.type.startsWith(this.domain.caTypeFilterValue));
+        this.domain.caTypeGridData = this.domain.caTypeGridOriginalData
+			.filter(item => item.type.startsWith(this.domain.caTypeFilterValue));
         if (previousLength != this.domain.caTypeGridData.length) {
-            let dataGrid = getGridInstance(this.caTypeListGridContainer);
+            let dataGrid = this.domain.dataGrid.getGridInstance(this.caTypeListGridContainer);
             dataGrid.clearSelection();
             this.domain.currentSelectedRecord = {};
         }
         this.domain.createMapSource();
     }
-}
 
-export default CaTypeListController;
+	changeSelectedRow() {
+        let dataGrid = this.domain.dataGrid.getGridInstance(this.caTypeListGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+}

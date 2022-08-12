@@ -1,17 +1,26 @@
-// LINT_TAG 10346CD9DD3E4B9AC4C4095A5C586D26E05441E95D0B8DE5540699C5F2376524
+// LINT_TAG FD4E992A19B797076C28ABCA4B0E45BF4AD91DAAA6F4A5F8C973AB58A79DA00
 'use strict';
+import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 
-class CaTypeListService {
-    constructor(dataService) {
-        this.dataService = dataService;
+@Injectable({
+  providedIn: 'root',
+})
+export class CaTypeListService {
+    angularDataService: AngularDataService
+
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
     getCaTypeCurrentList(params) {
-        return this.dataService.getCaTypeCurrentList(params).then(result => result.data);
+        return this.angularDataService.getCaTypeCurrentList(params).pipe(map(response => response.body));
     }
 
     getCaTypeListCurrentGridColumns(lang) {
-        let columns = [ {
+        let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'type',
             "caption":   lang.CA_TYPE
@@ -67,7 +76,7 @@ class CaTypeListService {
     }
 
     getAdditionalGridColumnsForHistory(lang) {
-        let columns = [
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'caTypeExt.discrepancyDesc',
@@ -81,11 +90,4 @@ class CaTypeListService {
         ];
         return columns;
     }
-
-    static factory(dataService) {
-        return new CaTypeListService(dataService);
-    }
 }
-
-CaTypeListService.factory.$inject = [ 'dataService' ];
-export default CaTypeListService;

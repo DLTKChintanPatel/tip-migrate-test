@@ -1078,6 +1078,9 @@ import { CaLetterListResponseDTO } from './dto/caLetterListResponseDTO.model';
 import { CaLetterUpdateSaveResponseDTO } from './dto/caLetterUpdateSaveResponseDTO.model';
 import { FmeTypesForReportResponseDTO } from './dto/fmeTypesForReportResponseDTO.model';
 import { ncPwAdminResponseDTO } from './dto/ncPwAdminResponseDTO.model';
+import {CaTypeHistListResponseDTO } from './dto/caTypeHistListResponseDTO.model';
+import {CaTypeUpdateSaveRequestDTO } from './dto/caTypeUpdateSaveRequestDTO.model';
+import {CaTypeUpdateSaveResponseDTO } from './dto/caTypeUpdateSaveResponseDTO.model';
 
 
 @Injectable({
@@ -4458,6 +4461,18 @@ export class AngularDataService {
 
     getSavedCustomElementAuditDataForNc(params: NcCustomDataGetRequestDTO) {
         return this.doPut<NcCustomDataGetResponseDTO>('nc/dataCapture/getSavedAuditData', params);
+    }
+
+    getCaTypeHistList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeHistListResponseDTO>('ca/getCaTypeHistList', params);
+    }
+
+    deleteCaTypeRecord(params: CaTypeRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeRecord', params);
+    }
+
+    updateSaveCaTypeRecord(params: CaTypeUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeUpdateSaveResponseDTO>('ca/updateSaveCaTypeRecord', params);
     }
 }
 

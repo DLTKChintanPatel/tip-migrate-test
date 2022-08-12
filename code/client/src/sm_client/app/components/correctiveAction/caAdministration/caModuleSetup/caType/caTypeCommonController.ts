@@ -1,133 +1,72 @@
-// LINT_TAG 9C16FA8E8C88184D9434F153482E12CFB2D9F8DA32603DAC430412B3419F8460
+// LINT_TAG B5E0E943829B9DBF3403CC4ED7BD433448F86F3D2B69C7F79277A073A79D22CC
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
+import { UIRouter } from '@uirouter/angular';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { dateToFrmtDateDetailed, frmtDateToDate } from '../../../../../utils/dateUtils';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
+import { saveAttachmentBars } from '../../../../attachmentBar/attachmentBar';
+import { CaTypeService } from './caType.service';
+import { CaTypeDomain } from './caType.domain';
 
-const AP = new WeakMap();
-class CaTypeDomain {
-    constructor () {
-        this.clear();
-        this.localizationService = {};
-        this.saveDataWarningModalActive = false;
+class CaTypeCommonController extends BaseComponentController {
+    apqTypeService: CaTypeService;
+    domain: CaTypeDomain;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    templateList: any[];
+    stateInfoService: StateInfoService;
+    hasSavedAttachmentBars: boolean;
+
+    constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, uiRouter, caTypeDomain, tipSharedService);
+        this.apqTypeService = caTypeService;
+        this.domain = caTypeDomain;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.stateInfoService = tipSharedService.stateInfoService;
     }
 
-    clear () {
-        AP.set(this, {});
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.relationDataEdited = false;
-        this.saveDataDisable = true;
-        this.isScreenReadOnly = false;
-        this.savedIsScreenReadOnly = false;
-        this.currentRecordIndex = 0;
-        this.allAttachmentBarSettings = [];
-        this.currentSelectedRecord = {
-            "caTypeExt": {
-                "notiTempltWarnUser":      'Default CA Escalation Template',
-                "notiTempltEscalation":    'Default CA Escalation Template',
-                "notiTempltAssigned":      'Default CA Escalation Template',
-                "notiTempltApproved":      'Default CA Escalation Template',
-                "notiTempltTaskCompleted": 'Default CA Escalation Template',
-                "notiTempltReassigned":    'Default CA Notification Template',
-                "useEmailForCa":           'T',
-                'reqTaskActionDueDate':    'F',
-                'statusForTaskEmail':      'P',
-                'sendTaskEmailAssigned':   'T',
-                'sendTaskEmailApproved':   'F',
-                'sendTaskEmailPrior':      'F',
-                'ownerValidate':           'O',
-                "editOwnerWoReverseValue": false,
-                "discrepancyDesc":         null,
-                "discrepancyDescTable":    null,
-                "followUpDesc":            null,
-                "followUpDescTable":       null
-            }
-        };
-        this.caTypeGridOriginalData = [];
-        this.caTypeGridData = [];
-        this.caTypeGridResults = [];
-        this.caTypeFilterValue = "";
-        this.savedCurrentRecordIndex = 0;
-        this.savedCurrentSelectedRecord = {};
-        this.savedCaTypeGridOriginalData = [];
-        this.savedCaTypeGridData = [];
-        this.savedCaTypeGridResults = [];
-        this.savedCaTypeFilterValue = "";
-        this.showHistory = false;
-        this.mapSource = {};
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.setScreenStatus();
+        this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.domain.dispatchEvent('CA_TYPE_RECORD_CHANGED');
+        this.domain.dispatchEvent('CA_TYPE_RECORD_CHANGED_CHILD');
     }
 
-    updateCaTypeGridData() {
-        if (this.currentSelectedRecordOriginalData.typeRev > 1) {
-            if (this.caTypeGridOriginalData && this.caTypeGridOriginalData.length > 0) {
-                let rowIndex = this.caTypeGridOriginalData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if (rowIndex != -1) {
-                    this.caTypeGridOriginalData[rowIndex] = this.currentSelectedRecordOriginalData;
-                }
+    setScreenStatus() {
+        if (this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            if (!this.domain.showHistory) {
+                this.domain.isScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
             }
-            if (this.caTypeGridData && this.caTypeGridData.length > 0) {
-                let rowIndex = this.caTypeGridData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if (rowIndex != -1) {
-                    this.caTypeGridData[rowIndex] = this.currentSelectedRecordOriginalData;
-                    this.createMapSource();
-                }
-            }
-            if (this.caTypeGridResults && this.caTypeGridResults.length > 0) {
-                let rowIndex = this.caTypeGridResults.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if (rowIndex != -1) {
-                    this.caTypeGridResults[rowIndex] = this.currentSelectedRecordOriginalData;
-                }
-            }
+            this.domain.savedIsScreenReadOnly = false;
         } else {
-            this.caTypeGridOriginalData.push(this.currentSelectedRecordOriginalData);
-            this.caTypeGridData.push(this.currentSelectedRecordOriginalData);
-            this.caTypeGridResults.push(this.currentSelectedRecordOriginalData);
-            this.createMapSource();
+            this.domain.isScreenReadOnly = true;
+            this.domain.savedIsScreenReadOnly = true;
         }
     }
 
-    createMapSource() {
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.caTypeGridData.slice(),
-            "paginate": false
-        });
+    dataModified() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
     }
 
-    clearFlags() {
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
-    }
-
-    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
-    dateToFrmtDateDetailed(dateObj) {
-        if (dateObj) {
-            let date = new Date(dateObj);
-            let str = "" + (date.getMonth() + 1);
-            let pad = "00";
-            let month = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getDate();
-            let day = pad.substring(0, pad.length - str.length) + str;
-            pad = "0000";
-            str = "" + date.getFullYear();
-            let year = pad.substring(0, pad.length - str.length) + str;
-            pad = "00";
-            str = "" + date.getHours();
-            let hours = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getMinutes();
-            let minutes = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getSeconds();
-            let seconds = pad.substring(0, pad.length - str.length) + str;
-            let amOrPm = date.getHours() >= 12 ? ' pm' : ' am';
-
-            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
-            return frmtDate;
-        } else {
-            return null;
+    doFocus(focusId) {
+        if (focusId) {
+            document.getElementById(focusId).focus();
         }
     }
 
     convertDataForUi(item) {
-        item.revDateText = this.dateToFrmtDateDetailed(item.revDate);
+        item.revDate = dateToFrmtDateDetailed(item.revDate);
         item.autoAssignAuthorWaValue = item.autoAssignAuthorWa == 'T' ? true : false;
         item.autoAssignAuthorWflValue = item.autoAssignAuthorWfl == 'T' ? true : false;
         item.autoAssignAuthorWclValue = item.autoAssignAuthorWcl == 'T' ? true : false;
@@ -340,13 +279,101 @@ class CaTypeDomain {
         item.caTypeExt.ownerValidate = item.ownerValidate;
     }
 
-    dumpToLog () {
-        $log.info( 'caTypeDomain ', AP.get( this ) );
+    validateNotificationTemplate(field) {
+        if (!(this.domain.currentSelectedRecord.caTypeExt && this.domain.currentSelectedRecord.caTypeExt[field])) {
+            return;
+        }
+        if (this.templateList && this.templateList.length > 0) {
+            this.checkTemplateExist(field);
+        } else {
+            let params = {
+                "moduleType":   'CA',
+                "businessUnit": this.userData.businessUnit
+            };
+            this.angularDataService.getNotificationTemplates(params).subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
+                    this.checkTemplateExist(field);
+                }
+            });
+        }
     }
 
-    static factory () {
-        return new CaTypeDomain();
+    checkTemplateExist(field) {
+        for (let item of this.templateList) {
+            if (this.domain.currentSelectedRecord.caTypeExt[field] == item.description) {
+                return;
+            }
+        }
+
+        this.domain.currentSelectedRecord.caTypeExt[field] =  "";
+        this.dataModified();
+        this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(() => {
+                setTimeout(() => {
+                    this.doFocus(field);
+                }, 0);
+            });
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
+                if (shouldPreventStateChange) {
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
+                    return false; 
+                } else if (this.stateInfoService.getCurrentState().includes('catypecomments')) {
+                    if (!this.hasSavedAttachmentBars) {
+                        let goingToState = transitionInfo.goingToState;
+                        let goingToStateParams = transitionInfo.goingToStateParams;
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                        });
+                        return false; 
+                    }
+                }
+                if (!transitionInfo.goingToState.includes("app.apqtype")) {
+                    this.domain.caTypeGridData = [];
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    checkShouldPreventStateChange(transitionInfo) {
+        let shouldPreventStateChange = false;
+        let goingToState = transitionInfo.goingToState;
+        let relationTabList = [ 'caTypeRelApprovalGroup', 'caTypeRelCategoryCode', 'caTypeRelCauseCode', 'caTypeRelCorrectiveAction', 'caTypeRelDefectLocation', 'caTypeRelFactoryCode', 'caTypeRelProcessCode', 'caTypeRelTaskPlanTemplate', 'caTypeRelStandardText' ];
+        let caTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'caTypeComments', 'codeUsage', 'caPopup', 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
+        let allowedState = [ 'app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.capopup', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments' ];
+        if (relationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.relationDataEdited;
+        } else if (caTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.catype.catypeuiconfig') && !allowedState.includes(goingToState))) {
+            shouldPreventStateChange = true;
+        }
+        return shouldPreventStateChange;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService?.edited;
     }
 }
 
-export default CaTypeDomain;
+export default CaTypeCommonController;
