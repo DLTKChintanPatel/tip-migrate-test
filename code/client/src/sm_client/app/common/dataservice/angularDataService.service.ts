@@ -1067,6 +1067,10 @@ import { NcTaskPlanTemplateNameResponseDTO } from './dto/ncTaskPlanTemplateNameR
 import { SaveNcTaskPlanTemplateUpperDTO } from './dto/saveNcTaskPlanTemplateUpperDTO.model';
 import { TemplateNameListResponseDTO } from './dto/templateNameListResponseDTO.model';
 import { TemplateNameListRequestDTO } from './dto/templateNameListRequestDTO.model';
+import { CaLetterUpdateSaveRequestDTO } from './dto/caLetterUpdateSaveRequestDTO.model';
+import { CaLetterRequestDTO } from './dto/caLetterRequestDTO.model';
+import { CaLetterListResponseDTO } from './dto/caLetterListResponseDTO.model';
+import { CaLetterUpdateSaveResponseDTO } from './dto/caLetterUpdateSaveResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4411,6 +4415,14 @@ export class AngularDataService {
 
     saveNcTaskPlanTaskCodeTemplate(params: NcTaskPlanTaskCodeTemplateSaveRequestDTO) {
         return this.doPut<NcTaskPlanTemplateNameResponseDTO>('ncGeneral/saveNcTaskPlanTaskCodeTemplate', params);
+    }
+
+    getCaLetterList(params: CaLetterRequestDTO) {
+        return this.doPut<CaLetterListResponseDTO>('ca/getCaLetterList', params);
+    }
+
+    updateSaveCaLetterRecord(params: CaLetterUpdateSaveRequestDTO) {
+        return this.doPut<CaLetterUpdateSaveResponseDTO>('ca/updateSaveCaLetterRecord', params);
     }
 }
 
