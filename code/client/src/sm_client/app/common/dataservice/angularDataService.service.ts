@@ -1064,6 +1064,10 @@ import { NcActionHistoryRequestDTO } from './dto/ncActionHistoryRequestDTO.model
 import { dmPwAdminResponseDTO } from './dto/dmPwAdminResponseDTO.model';
 import { DmTypeRequestDTO } from './dto/dmTypeRequestDTO.model';
 import { DMTypeResponseDTO } from './dto/dMTypeResponseDTO.model';
+import { GetWarehouseListRequestDTO } from './dto/getWarehouseListRequestDTO.model';
+import { GetWarehouseListResponseDTO } from './dto/getWarehouseListResponseDTO.model';
+import { SaveWarehouseRecordRequestDTO } from './dto/saveWarehouseRecordRequestDTO.model';
+import { SaveWarehouseRecordResponseDTO } from './dto/saveWarehouseRecordResponseDTO.model';
 import { NcTaskPlanTaskCodeTemplatelDeleteRequestDTO } from './dto/ncTaskPlanTaskCodeTemplatelDeleteRequestDTO.model';
 import { NcTaskPlanTaskCodeTemplateSaveRequestDTO } from './dto/ncTaskPlanTaskCodeTemplateSaveRequestDTO.model';
 import { NcTaskPlanTemplateNameDeleteRequestDTO } from './dto/ncTaskPlanTemplateNameDeleteRequestDTO.model';
@@ -3646,6 +3650,14 @@ export class AngularDataService {
 
     saveAuditTypeToCommonCritData(params: AuditTypeCommCritSaveRequestDTO) {
         return this.doPut<AuditTypeCommonCritResponseDTO>('audit/amAuditTypeToCommonCritSaveOrUpdate', params);
+    }
+
+    getWarehouseQueryResult(params: GetWarehouseListRequestDTO) {
+        return this.doPut<GetWarehouseListResponseDTO>("cm/getWarehouseQueryResult", params);
+    }
+
+    saveOrUpdateWarehouse(params: SaveWarehouseRecordRequestDTO) {
+        return this.doPut<SaveWarehouseRecordResponseDTO>("cm/saveOrUpdateWarehouse", params);
     }
 
     deleteOrReactivateDmCategory(params: DmCategoryDeleteOrReactivateRequestDTO) {
