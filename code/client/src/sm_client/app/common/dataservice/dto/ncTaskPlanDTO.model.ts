@@ -1,0 +1,45 @@
+
+export interface NcTaskPlanDTO {
+    index?: number;
+    isExistInDb?: boolean;
+    resultsText?: string;
+    taskPlanText?: string;
+    taskPlanType?: string;
+    ncTaskPlanPk?: number;
+    tpsn?: number;
+    parentTpsn?: number;
+    ncsn?: number;
+    ncLetter?: string;
+    lineNumber?: number;
+    businessUnit?: string;
+    taskCode?: string;
+    taskDesc?: string;
+    taskPlanMtsn?: number;
+    attachGrpTaskPlan?: number;
+    isTaskPlanTextRevised?: string;
+    taskComplete?: string;
+    dateCompleted?: string;
+    completedBy?: string;
+    inspectComplete?: string;
+    dateInspected?: string;
+    inspectedBy?: string;
+    revision?: number;
+    whoModified?: string;
+    dateModified?: string;
+    taskId?: number;
+    predecessorId?: number;
+    ncLetterOrd?: number;
+    assignTo?: string;
+    dateActionDue?: string;
+    dateExtended?: string;
+    extendedBy?: string;
+    nextEscDate?: string;
+    lastEscLoginid?: string;
+    taskSequence?: number;
+    resultMtsn?: number;
+    attachGrpResult?: number;
+    isResultTextRevised?: string;
+    skillLevel?: string;
+    escsn?: number;
+    preventPriorTaskEditSeq?: string;
+}
