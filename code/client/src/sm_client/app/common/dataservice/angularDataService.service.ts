@@ -942,6 +942,7 @@ import { SupplierSiteCodesRequestDTO } from './dto/supplierSiteCodesRequestDTO.m
 import { SupplierSiteCodesResponseDTO } from './dto/supplierSiteCodesResponseDTO.model';
 import { GetCalRecordRequestDTO } from './dto/getCalRecordRequestDTO.model';
 import { GetCalRecordResponseDTO } from './dto/getCalRecordResponseDTO.model';
+import { FmeTypesForReportResponseDTO } from './dto/fmeTypesForReportResponseDTO.model';
 
 
 @Injectable({
@@ -3842,6 +3843,11 @@ export class AngularDataService {
     getCalRecord(params: GetCalRecordRequestDTO) {
         return this.doPut<GetCalRecordResponseDTO>("gt/getCalRecord", params);
     }
+
+    getFmeTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<FmeTypesForReportResponseDTO>('fme/getFmeTypesForReport', params);
+    }
+
 }
 
  
