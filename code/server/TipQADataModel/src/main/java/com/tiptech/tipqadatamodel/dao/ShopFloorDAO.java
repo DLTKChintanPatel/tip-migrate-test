@@ -1,4 +1,4 @@
-// LINT_TAG 1FC50EADC661CF35EE29167886D3417A10F15AE90EA1107490A2F1482E94EC1B
+// LINT_TAG AAFB45C902BF10F264EAFCC08C1F79930B7F535597988ABA49C9561AC1BBEB7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1454,7 +1454,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" LEFT JOIN SN_SPEC_INSTRUCTIONS SI \n");
         sql.append(" ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN \n");
         sql.append(" AND SI.SPEC_INST_REV = SREL.SPEC_INST_REV \n");
-        sql.append(" AND SI.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n");
+        sql.append(" AND SI.BUSINESS_UNIT = SREL.ORG_BUSINESS_UNIT) \n");
         sql.append(" LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT SIEXT \n");
         sql.append(" ON (    SIEXT.SPEC_INST_SN = SREL.SPEC_INST_SN \n");
         sql.append(" AND SIEXT.SPEC_INST_REV = SREL.SPEC_INST_REV \n");

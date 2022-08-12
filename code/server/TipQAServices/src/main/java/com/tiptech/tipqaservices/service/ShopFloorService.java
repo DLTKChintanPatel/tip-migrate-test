@@ -1,4 +1,4 @@
-// LINT_TAG 250C5AB776FF6A47DA999AFFDC7607B4449A096EFCB5AE111B2E06280A1AA05
+// LINT_TAG B6B29324F6FCBEB7A879CB4F030FB762AF7509FDAEE49E2C89A1F5038F9CE83A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4707,6 +4707,7 @@ public class ShopFloorService {
                 snTransSpecInstRel.setBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
                 snTransSpecInstRel.setSpecInstSn(instructions.get(i).getSpecInstSn());
                 snTransSpecInstRel.setSpecInstRev(instructions.get(i).getSpecInstRev());
+                snTransSpecInstRel.setOrgGusinessUnit(instructions.get(i).getBusinessUnit());
                 if(session != null) {
                     shopFloorDAO.saveSnTransSpecInst(session, snTransSpecInstRel);
                 } else {
@@ -7961,6 +7962,7 @@ public class ShopFloorService {
                     if(relatedToStep) {
                         clockIn.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
                         clockIn.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+                        clockIn.setOperationCode(immediateOperationStepFromHost.getOperationCode());
                     }
                     sfeClockDAO.saveOrUpdate(clockIn);
                     current.add(clockIn.getExternalClockDataPk());
@@ -7986,6 +7988,7 @@ public class ShopFloorService {
             if(relatedToStep) {
                 clockOut.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
                 clockOut.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+                clockOut.setOperationCode(immediateOperationStepFromHost.getOperationCode());
             }
             sfeClockDAO.saveOrUpdate(clockOut);
             current.add(clockOut.getExternalClockDataPk());
@@ -8356,8 +8359,9 @@ public class ShopFloorService {
         extClock.setrStatus("A");
         extClock.setIsLocked("F");
         extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
-            extClock.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
-            extClock.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+        extClock.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
+        extClock.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+        extClock.setOperationCode(immediateOperationStepFromHost.getOperationCode());
         if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
             alreadyClockedIn.setClockedOut("T");
             sfeClockDAO.saveOrUpdate(alreadyClockedIn);

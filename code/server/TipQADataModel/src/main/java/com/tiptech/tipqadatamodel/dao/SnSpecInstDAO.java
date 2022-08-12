@@ -1,4 +1,4 @@
-// LINT_TAG BFBFBAA5EF77FFF0A10631B3B8D12A36BB5814746BD59E4535C30CE6EEA49245
+// LINT_TAG A10ABFFD8458B7E6F36A0243CCD225AB26F94A47059A12458C8AFA75A853E91
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -59,7 +59,7 @@ public class SnSpecInstDAO extends BaseDAO {
                 "  SELECT SI.*\n" + "    FROM SN_TRANS_SPEC_INST_REL SREL\n" + "         LEFT JOIN " +
                         "SN_SPEC_INSTRUCTIONS SI\n" + "             ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN\n" +
                         "                 AND SI.SPEC_INST_REV = SREL.SPEC_INST_REV\n" + "                 AND SI" +
-                        ".BUSINESS_UNIT = SREL.BUSINESS_UNIT)\n" + "   WHERE SREL.SNSN = :snsn AND SREL.REVISION = " +
+                        ".BUSINESS_UNIT = SREL.ORG_BUSINESS_UNIT)\n" + "   WHERE SREL.SNSN = :snsn AND SREL.REVISION = " +
                         ":revision AND SREL.BUSINESS_UNIT = :businessUnit \n" + "ORDER BY SI.SPEC_INST_ORDER ");
 
         Session session = sessionFactory.getCurrentSession();
