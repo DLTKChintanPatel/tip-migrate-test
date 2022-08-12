@@ -84,21 +84,21 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
 
     updateMemo(memoType, memoText) {
         switch (memoType) {
-            case "introText":
-                this.domain.record.introTextUpdated = false;
-                this.domain.record.introText = memoText;
+            case "introductionMemoText":
+                this.domain.record.introductionEdited = false;
+                this.domain.record.introductionMemoText = memoText;
                 break;
             case "headerText":
-                this.domain.record.pageHeaderTextUpdated = false;
-                this.domain.record.pageHeaderText = memoText;
+                this.domain.record.headerEdited = false;
+                this.domain.record.reportMemoText = memoText;
                 break;
-            case "closeText":
-                this.domain.record.closeTextUpdated = false;
-                this.domain.record.closeText = memoText;
+            case "closingMemoText":
+                this.domain.record.closingEdited = false;
+                this.domain.record.closingMemoText = memoText;
                 break;
             case "footerText":
-                this.domain.record.pageFooterTextUpdated = false;
-                this.domain.record.pageFooterText = memoText;
+                this.domain.record.footerEdited = false;
+                this.domain.record.reportFooterMemoText = memoText;
                 break;
             default:
                 break;

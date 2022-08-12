@@ -68,11 +68,11 @@ export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonCo
     }
 
     loadNcProcessReportIntroductionMemoText() {
-        if (this.domain.record && !this.domain.record.pageHeaderTextUpdated) {
+        if (this.domain.record && !this.domain.record.headerEdited) {
             this.loadNcProcessReportTypeMemoText('headerText', this.domain.record.pageHeaderMtsn);
         }
-        if (this.domain.record && !this.domain.record.introTextUpdated) {
-            this.loadNcProcessReportTypeMemoText('introText', this.domain.record.introMtsn);
+        if (this.domain.record && !this.domain.record.introductionEdited) {
+            this.loadNcProcessReportTypeMemoText('introductionMemoText', this.domain.record.introMtsn);
         }
     }
 
@@ -84,7 +84,7 @@ export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonCo
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    this.introTextEdit();
+                    this.introductionMemoTextEdit();
                 }
             });
         };
@@ -111,7 +111,7 @@ export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonCo
             "id":            "pageHeader",
             "isReadOnly":    this.isFieldReadOnly(),
             "dataSource":    this.domain.record,
-            "bindValue":     'pageHeaderText',
+            "bindValue":     'reportMemoText',
             "ngChangeEvent": this.pageHeaderTextEdit.bind(this),
         };
         this.headerZoomMemoFormComponent.openZoomMemoForm( pageHeaderElement );
@@ -122,19 +122,19 @@ export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonCo
             "id":            "pageIntro",
             "isReadOnly":    this.isFieldReadOnly(),
             "dataSource":    this.domain.record,
-            "bindValue":     'introText',
-            "ngChangeEvent": this.introTextEdit.bind(this),
+            "bindValue":     'introductionMemoText',
+            "ngChangeEvent": this.introductionMemoTextEdit.bind(this),
         };
         this.introZoomMemoFormComponent.openZoomMemoForm( pageIntroElement );
     }
 
-    introTextEdit() {
-        this.domain.record.introTextUpdated = true;
+    introductionMemoTextEdit() {
+        this.domain.record.introductionEdited = true;
         this.domain.recordIsEdited();
     }
 
     pageHeaderTextEdit() {
-        this.domain.record.pageHeaderTextUpdated = true;
+        this.domain.record.headerEdited = true;
         this.domain.recordIsEdited();
     }
 }

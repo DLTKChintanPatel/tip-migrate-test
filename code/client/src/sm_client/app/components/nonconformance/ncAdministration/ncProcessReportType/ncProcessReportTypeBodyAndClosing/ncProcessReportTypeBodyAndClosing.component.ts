@@ -64,10 +64,10 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
     }
 
     loadNcProcessReportIntroductionMemoText() {
-        if (this.domain.record && !this.domain.record.closeTextUpdated) {
-            this.loadNcProcessReportTypeMemoText('closeText', this.domain.record.closeMtsn);
+        if (this.domain.record && !this.domain.record.closingEdited) {
+            this.loadNcProcessReportTypeMemoText('closingMemoText', this.domain.record.closeMtsn);
         }
-        if (this.domain.record && !this.domain.record.pageFooterTextUpdated) {
+        if (this.domain.record && !this.domain.record.footerEdited) {
             this.loadNcProcessReportTypeMemoText('footerText', this.domain.record.pageFooterMtsn);
         }
     }
@@ -107,7 +107,7 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
             "id":            "pageHeader",
             "isReadOnly":    this.isFieldReadOnly(),
             "dataSource":    this.domain.record,
-            "bindValue":     'closeText',
+            "bindValue":     'closingMemoText',
             "ngChangeEvent": this.closeTextEdit.bind(this),
         };
 
@@ -119,7 +119,7 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
             "id":            "pageIntro",
             "isReadOnly":    this.isFieldReadOnly(),
             "dataSource":    this.domain.record,
-            "bindValue":     'pageFooterText',
+            "bindValue":     'reportFooterMemoText',
             "ngChangeEvent": this.pageFooterTextEdit.bind(this),
         };
 
@@ -127,12 +127,40 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
     }
 
     closeTextEdit() {
-        this.domain.record.closeTextUpdated = true;
+        this.domain.record.closingEdited = true;
         this.domain.recordIsEdited();
     }
 
     pageFooterTextEdit() {
-        this.domain.record.pageFooterTextUpdated = true;
+        this.domain.record.footerEdited = true;
+        this.domain.recordIsEdited();
+    }
+
+    changeShowCa() {
+        if (this.domain.record.showCauseCa == "T") {
+            this.domain.record.showBlankWca = "F";
+        }
+        this.domain.recordIsEdited();
+    }
+
+    showDisp() {
+        if (this.domain.record.showDisposition == "T") {
+            this.domain.record.showBlankWd = "F";
+        }
+        this.domain.recordIsEdited();
+    }
+
+    showApp() {
+        if (this.domain.record.showApprovals == "T") {
+            this.domain.record.showBlankWa = "F";
+        }
+        this.domain.recordIsEdited();
+    }
+
+    showClose() {
+        if (this.domain.record.showClosure == "T") {
+            this.domain.record.showBlankWcl = "F";
+        }
         this.domain.recordIsEdited();
     }
 }
