@@ -1,4 +1,4 @@
-// LINT_TAG 2AA8C09856864DC97C7CA6E15553610D3572366863638224950CFD69AEDAFB13
+// LINT_TAG 22BBC6397B36C1B11FEE4199C798DF4F3B757B102D71873433904535402C876D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2105,8 +2105,9 @@ class ncDiscrepancyController extends NonconformanceController {
                                 this.checkAddTaskTemplate().then( () => {
                                     resolve();
                                 });
+                            } else {
+                                resolve();
                             }
-                            resolve();
                         });
                     }
                 });
