@@ -5,6 +5,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { OperationFindFormComponent, OperationFindFormEvent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { TcSessionVariablesService } from "./tcSessionVariables.service";
 
 
 
@@ -16,7 +17,7 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
 
     localStorage: Storage;
     screenViewOnly: boolean;
-    sessionVarObj: any;
+    sessionVarObj: SessionVarObjType;
     paramsAppliesTo: any =  {
         "appliesTo": [ "APPLIES_TO_SN", "APPLIES_TO_TC" ]
     };
@@ -26,10 +27,10 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
          this.operationFindForm.componentSetter(e);
     }
 
-     constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+     constructor(dataService: DataService,private tcSessionVariablesService: TcSessionVariablesService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super('tcSessionVariables', dataService, uiRouter, null, tipSharedService);
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 
@@ -100,4 +101,10 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
     operationFindFormGridClickOk(selectedRows: OperationFindFormEvent) {
          this.sessionVarObj.dfltOpCodeForTc = selectedRows[0].operationCode;
     }
+}
+
+type SessionVarObjType = {
+    tcEnableSessionVar?: string,
+    tcConfirmSessionVarUse?: string,
+    dfltOpCodeForTc?: string
 }

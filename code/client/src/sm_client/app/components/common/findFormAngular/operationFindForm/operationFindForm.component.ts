@@ -58,8 +58,8 @@ export class OperationFindFormComponent implements OnInit {
 
     ngOnInit(): void {
         this.prepareGridInfo();
+        this.setup();
     }
-
 
     prepareGridInfo() {
 		let gridContainer = 'operationFindFormGridContainer';
@@ -89,7 +89,6 @@ export class OperationFindFormComponent implements OnInit {
         this.findForm = {};
 
         if ( !this.setupDone ) {
-            this.prepareGridInfo();
 
             this.ocMRU = this.dataService.getMRUList( "operationMRU" );
             this.addOperationMethodOption("","");
@@ -387,7 +386,6 @@ export class OperationFindFormComponent implements OnInit {
     showFindForm(multiSelect?: boolean) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
-        this.setup();
     }
 
     isOkDisable() {
