@@ -1,11 +1,10 @@
-// LINT_TAG C7D8A9F20DDA4C4EE159036B0A571F813CCD5738F86E005E9F42F0C9595B28B
+// LINT_TAG 68985463EA148EBA5A6F1465B1E31E725D4A48C4765B3163156B4D05D7BA3663
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
 import './nonconformance/nonconformance';
 //import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 //import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
-import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
 // import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 //import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
@@ -191,7 +190,6 @@ export default angular.module('app.components', [
     'app.nctypesetup',
     //'app.contracttoprogramrelation',
     //'app.defectlocationtodefectrelation',
-    'app.nctaskplantemplate',
     // 'app.processtodefectrelation',
     //'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',

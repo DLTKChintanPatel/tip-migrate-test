@@ -1059,6 +1059,14 @@ import { NcActionHistoryRequestDTO } from './dto/ncActionHistoryRequestDTO.model
 import { dmPwAdminResponseDTO } from './dto/dmPwAdminResponseDTO.model';
 import { DmTypeRequestDTO } from './dto/dmTypeRequestDTO.model';
 import { DMTypeResponseDTO } from './dto/dMTypeResponseDTO.model';
+import { NcTaskPlanTaskCodeTemplatelDeleteRequestDTO } from './dto/ncTaskPlanTaskCodeTemplatelDeleteRequestDTO.model';
+import { NcTaskPlanTaskCodeTemplateSaveRequestDTO } from './dto/ncTaskPlanTaskCodeTemplateSaveRequestDTO.model';
+import { NcTaskPlanTemplateNameDeleteRequestDTO } from './dto/ncTaskPlanTemplateNameDeleteRequestDTO.model';
+import { NcTaskPlanTemplateNameRequestDTO } from './dto/ncTaskPlanTemplateNameRequestDTO.model';
+import { NcTaskPlanTemplateNameResponseDTO } from './dto/ncTaskPlanTemplateNameResponseDTO.model';
+import { SaveNcTaskPlanTemplateUpperDTO } from './dto/saveNcTaskPlanTemplateUpperDTO.model';
+import { TemplateNameListResponseDTO } from './dto/templateNameListResponseDTO.model';
+import { TemplateNameListRequestDTO } from './dto/templateNameListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4379,6 +4387,30 @@ export class AngularDataService {
 
     getDmType(params: DmTypeRequestDTO) {
         return this.doPut<DMTypeResponseDTO>('dm/dmType', params);
+    }
+
+    getTemplateNameList(params: TemplateNameListRequestDTO) {
+        return this.doPut<TemplateNameListResponseDTO>('ncGeneral/getTemplateNameList', params);
+    }
+
+    getNcTaskPlanTemplateNameData(params: NcTaskPlanTemplateNameRequestDTO) {
+        return this.doPut<NcTaskPlanTemplateNameResponseDTO>('ncGeneral/getNcTaskPlanTemplateNameData', params);
+    }
+
+    saveTaskPlanUpperData(params: SaveNcTaskPlanTemplateUpperDTO) {
+        return this.doPut<TemplateNameListResponseDTO>('ncGeneral/saveTaskPlanUpperData', params);
+    }
+
+    deleteTaskPlanUpperData(params: NcTaskPlanTemplateNameDeleteRequestDTO) {
+        return this.doPut<void>('ncGeneral/deleteTaskPlanUpperData', params);
+    }
+
+    deleteTaskCodeTemplateData(params: NcTaskPlanTaskCodeTemplatelDeleteRequestDTO) {
+        return this.doPut<NcTaskPlanTemplateNameResponseDTO>('ncGeneral/deleteTaskCodeTemplateData', params);
+    }
+
+    saveNcTaskPlanTaskCodeTemplate(params: NcTaskPlanTaskCodeTemplateSaveRequestDTO) {
+        return this.doPut<NcTaskPlanTemplateNameResponseDTO>('ncGeneral/saveNcTaskPlanTaskCodeTemplate', params);
     }
 }
 
