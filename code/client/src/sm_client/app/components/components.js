@@ -166,7 +166,7 @@ import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/r
 import rskReports from './riskManagement/rskReports/rskReports';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
-import fmeReports from './failureModeEffects/fmeReports/fmeReports';
+//import fmeReports from './failureModeEffects/fmeReports/fmeReports';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
 // import preventionControl from './codeMaintenance/preventionControl/preventionControl';
@@ -354,7 +354,7 @@ export default angular.module('app.components', [
     'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,
-    fmeReports.name,
+    //fmeReports.name,
     // fmeVoid.name,
     // fmeEscalation.name,
     // detectionControl.name,

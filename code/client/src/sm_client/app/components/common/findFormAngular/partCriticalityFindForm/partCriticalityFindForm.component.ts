@@ -9,6 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormPartCriticalityRequestDTO } from '../../../../common/dataservice/dto/findFormPartCriticalityRequestDTO.model';
+import { FindFormPartCriticalityResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findFormPartCriticalityResponseDTO.model';
 
 @Component({
   selector: 'tip-part-criticality-find-form',
@@ -17,7 +18,7 @@ import { FindFormPartCriticalityRequestDTO } from '../../../../common/dataservic
 
 export class PartCriticalityFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<PartCriticalityFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: PartCriticalityFindFormDataType;
@@ -125,3 +126,5 @@ type PartCriticalityFindFormDataType = {
     partCriticalityCode?: string;
     description?: string;
 }
+
+export type PartCriticalityFindFormEvent = FindFormPartCriticalityResponseDTO[];

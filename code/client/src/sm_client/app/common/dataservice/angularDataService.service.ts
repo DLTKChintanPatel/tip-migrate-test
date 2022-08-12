@@ -1071,6 +1071,8 @@ import { CaLetterUpdateSaveRequestDTO } from './dto/caLetterUpdateSaveRequestDTO
 import { CaLetterRequestDTO } from './dto/caLetterRequestDTO.model';
 import { CaLetterListResponseDTO } from './dto/caLetterListResponseDTO.model';
 import { CaLetterUpdateSaveResponseDTO } from './dto/caLetterUpdateSaveResponseDTO.model';
+import { FmeTypesForReportResponseDTO } from './dto/fmeTypesForReportResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -4423,6 +4425,9 @@ export class AngularDataService {
 
     updateSaveCaLetterRecord(params: CaLetterUpdateSaveRequestDTO) {
         return this.doPut<CaLetterUpdateSaveResponseDTO>('ca/updateSaveCaLetterRecord', params);
+    }
+    getFmeTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<FmeTypesForReportResponseDTO>('fme/getFmeTypesForReport', params);
     }
 }
 

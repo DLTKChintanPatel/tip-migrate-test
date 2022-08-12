@@ -69,6 +69,8 @@ import { DocumentManagementModule } from "./documentManagement/documentManagemen
 import { ErrorModule } from "./error/error.module";
 import { NcTaskPlanTemplateModule } from "./nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate.module";
 import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
+import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
+
 
 
 @NgModule({
@@ -141,7 +143,8 @@ import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVari
     DocumentManagementModule,
     ErrorModule,
     NcTaskPlanTemplateModule,
-    TcSessionVariablesModule
+    TcSessionVariablesModule,
+    FailureModeEffectsModule,
   ],
   entryComponents: []
 })
