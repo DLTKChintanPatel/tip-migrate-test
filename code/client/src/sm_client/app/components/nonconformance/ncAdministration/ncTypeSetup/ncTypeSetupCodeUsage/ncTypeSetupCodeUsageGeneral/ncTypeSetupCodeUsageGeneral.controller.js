@@ -1,7 +1,7 @@
 // LINT_TAG A05169020DCCBA4EC6F7F75D6ADFB0805A39E7F686FF1E37019E789F697A1335
 'use strict';
 import $log from 'hlog';
-import ncTypeSetupController from '../../ncTypeSetup.controller';
+import ncTypeSetupController from '../../ncTypeSetup.component';
 import { openStandardDispositionFindForm } from '../../../../../common/standardDispositionFindForm/standardDispositionFindForm.controller';
 import { openDispositionCodeFindForm, showModalOfDispositionCodeFindForm } from '../../../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
 

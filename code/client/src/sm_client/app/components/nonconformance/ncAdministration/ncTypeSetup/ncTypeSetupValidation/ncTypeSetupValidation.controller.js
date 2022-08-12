@@ -1,7 +1,7 @@
 // LINT_TAG E6C0107ECB9006AC0F507D2F98E05EC6D2847A7EA1BD3D52F13F5A9FFD50EF12
 'use strict';
 import $log from 'hlog';
-import ncTypeSetupController from '../ncTypeSetup.controller';
+import ncTypeSetupController from '../ncTypeSetup.component';
 
 class ncTypeSetupValidationController extends ncTypeSetupController {
     constructor(ncTypeSetupValidationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {

@@ -2,53 +2,113 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import ComponentController from '../../../components.controller';
-import GridController from '../../../grid/grid.controller';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NcTypeSetupService } from './ncTypeSetup.service';
+import { NcTypeSetupDomain } from './ncTypeSetup.domain';
+import { NcTypeSetupCommonController } from './ncTypeSetupCommonController';
+import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
+import { NcTypeHistDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeHistDTO.model';
 
-class NcTypeSetupController extends ComponentController {
-    constructor ( name, dataService, nctypesetupdomain, nctypesetupservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super( name, dataService, $state, $q, $scope );
-        this.ncState = $state;
-        this.domain = nctypesetupdomain;
-        this.nctypesetupservice = nctypesetupservice;
-        this.dataService = dataService;
-        this.ncscope = $scope;
-        this.Scope = $scope.vm;
-        this.messageDialogBoxService = messageDialogBoxService;
+// import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../utils/dateUtils';
+// import { isObjectNullOrEmpty, isNullOrEmpty } from '../../../../../utils/objectUtils';
+import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
+
+@Component({
+	selector: 'nc-type-setup',
+    templateUrl: './ncTypeSetup.html'
+  })
+export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, OnDestroy {
+    ncTypeSetupDomain: NcTypeSetupDomain;
+    uiRouter: UIRouter;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    useHistory: boolean | null;
+    domain: NcTypeSetupDomain;
+    dataService: DataService;
+    typeHist: NcTypeHistDTO;
+
+    constructor(public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, 
+            uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("ncTypeSetup", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+        this.domain = ncTypeSetupDomain;
+        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        // this.activate();
+        // this.hasSavedAttachmentBars = false;
+        // this.setScreenReadOnly();
+        
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.useHistory = false;
         this.domain.allAttachmentBarSettings = [];
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
-
-        $scope.$on( 'tip:logout', () => {
-            $log.info( "ncCauseCorrective tip:logout" );
-            this.removeOrAddListeners( false );
-            var doLogout = this.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
-                doLogout = true;
-            }
-            if ( doLogout ) {
-                this.logout( true );
-            } else {
-                this.springlogout();
-            }
-        } );
+        // if ( !this.vari ) {
+        //     this.initLanguage( $timeout );
+        // }
 
         this.getNcProcessReportTypeList();
     }
 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+
+// class NcTypeSetupController extends ComponentController {
+//     constructor ( name, dataService, nctypesetupdomain, nctypesetupservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
+//         super( name, dataService, $state, $q, $scope );
+//         this.ncState = $state;
+//         this.domain = nctypesetupdomain;
+//         this.nctypesetupservice = nctypesetupservice;
+//         this.dataService = dataService;
+//         this.ncscope = $scope;
+//         this.Scope = $scope.vm;
+//         this.messageDialogBoxService = messageDialogBoxService;
+//         this.userData = this.dataService.getUser().getUserData();
+//         this.vari = this.dataService.returnLanguage();
+//         this.useHistory = false;
+//         this.domain.allAttachmentBarSettings = [];
+
+//         if ( !this.vari ) {
+//             this.initLanguage( $timeout );
+//         }
+
+//         $scope.$on( 'tip:logout', () => {
+//             $log.info( "ncCauseCorrective tip:logout" );
+//             this.removeOrAddListeners( false );
+//             var doLogout = this.cleanup( "tip:logout" );
+//             if ( angular.isUndefined( doLogout ) ) {
+//                 doLogout = true;
+//             }
+//             if ( doLogout ) {
+//                 this.logout( true );
+//             } else {
+//                 this.springlogout();
+//             }
+//         } );
+
+//         this.getNcProcessReportTypeList();
+//     }
+
     focusIntegrationModuleField(id) {
-        if (this.$state.current.name == 'app.nctypesetup.nctypesetupintegration.module') {
+        if (this.uiRouter.globals.current.name == 'app.nctypesetup.nctypesetupintegration.module') {
             setTimeout(() => {
-                $(`#${id}`).focus();
+                this.doFocus(id);
             }, 100);
         } else {
-            this.$state.go('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
+            this.uiRouter.stateService.go('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
         }
     }
 
@@ -64,19 +124,18 @@ class NcTypeSetupController extends ComponentController {
 
     // save data
     saveData() {
-        let ncTypeReq = {};
+        let ncTypeReq: NcTypeExtDTO;
         this.setCommentTextInReqObj(ncTypeReq);
         // this.ncscope.$broadcast('SAVE_DATA');
 
         if ( !this.domain.ncType.ncTypePk) {
             if (!this.domain.ncType.typeCode || this.domain.ncType.typeCode.length < 2) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_NC_TYPE;
-                angular.element("#parentWarningMess").modal("show");
-                this.preventWarningMessageClickOk = function() {
-                    setTimeout( function () {
-                        $("#ncTypeFld").focus();
+                let warningMessage = this.getVariMessage('PLEASE_ENTER_VALID_NC_TYPE');
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                    setTimeout(() => {
+                        this.doFocus("ncTypeFld");
                     }, 300 );
-                };
+                });
                 return;
             } else if (!this.validateDispositionForce()) {
                 return;
@@ -108,17 +167,18 @@ class NcTypeSetupController extends ComponentController {
         }
 
         if (ncTypeReq.invokeTraceControl != 'N' && ncTypeReq.promptForTraceability != 'T') {
-            this.warningMessage = this.getVariMessage('TRACEABILITY_PROMPT_REQUIRED_WHEN_ITEM_MASTER_TRACEABILITY_ENABLED');
-            angular.element('#parentWarningMess').modal('show');
-            this.preventWarningMessageClickOk = () => {
-                this.focusIntegrationModuleField('promptForTraceability');
-            };
+            let warningMessage = this.getVariMessage('TRACEABILITY_PROMPT_REQUIRED_WHEN_ITEM_MASTER_TRACEABILITY_ENABLED');
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                setTimeout(() => {
+                    this.focusIntegrationModuleField('promptForTraceability');
+                });
+            });
             return;
         }
 
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             // TWJ-3786
-            ncTypeReq.productSubGroupValidate = ncTypeReq.productSubgroupValidate || ncTypeReq.productSubGroupValidate;
+            // ncTypeReq.productSubGroupValidate = ncTypeReq.productSubGroupValidate;
 
             let params = {
                 "ncType":        ncTypeReq,
@@ -126,46 +186,48 @@ class NcTypeSetupController extends ComponentController {
                 "historyRecord": (ncTypeReq.ncTypePk == 0 && ncTypeReq.typeRev > 0) ? true : false,
                 "useHistory":    this.useHistory
             };
-            this.dataService.saveOrUpdateNcType(params).then(data =>{
-                if (data.data.message == "NC_TYPE_EXIST") {
-                    this.warningMessage = this.vari[0].NC_TYPE_EXIST;
-                    angular.element("#parentWarningMess").modal("show");
-                    this.preventWarningMessageClickOk = null;
-                } else if (data.data.message == "NC_TYPE_HIST_EXIST") {
-                    this.warningYesNoMessage = this.vari[0].NC_TYPE_HIST_EXIST;
-                    angular.element("#warningMessYesNo").modal("show");
-                    this.typeHist = data.data.ncTypeHist;
+            this.ncTypeSetupService.saveOrUpdateNcType(params).subscribe(data =>{
+                let warningMessage = "";
+                if (data.message == "NC_TYPE_EXIST") {
+                    warningMessage = this.vari[0].NC_TYPE_EXIST;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.message == "NC_TYPE_HIST_EXIST") {
+                    warningMessage = this.getVariMessage('NC_TYPE_HIST_EXIST');
+                    this.typeHist = data.ncTypeHist;
                     this.domain.ncType.typeRev = this.typeHist.typeRev;
-                    this.clickWarningYes = this.setHistoryToData;
-                    this.clickWarningNo = this.saveData;
-                } else if (data.data.message == "PLEASE_ENTER_VALID_DISPOSITION") {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
-                    angular.element("#parentWarningMess").modal("show");
-                    this.preventWarningMessageClickOk = function() {
-                        this.$state.go('app.nctypesetup.nctypesetupcodeusage.general');
-                    };
-                } else if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#parentWarningMess").modal("show");
-                    this.preventWarningMessageClickOk = null;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.setHistoryToData();
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.saveData();
+                        }
+                    });
+                } else if (data.message == "PLEASE_ENTER_VALID_DISPOSITION") {
+                    warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                        this.uiRouter.stateService.go('app.nctypesetup.nctypesetupcodeusage.general');
+                    });
+                } else if (data.message) {
+                    warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.data.ncType) {
+                    if (data.ncType) {
                         this.useHistory = false;
-                        this.domain.ncType = data.data.ncType;
+                        this.domain.ncType = data.ncType;
                         this.domain.ncType.isCommentRevised = "F";
                         this.domain.ncType.isAttachmentModified = "F";
                         this.domain.ncType.commentText = "";
-                        this.domain.originalNcType = angular.copy(this.domain.ncType);
+                        this.domain.originalNcType = lodash.cloneDeep(this.domain.ncType);
                         if ( !params.newNcType ) {
-                            this.domain.ncTypeListGridData[this.domain.currentRecordIndex] = data.data.ncType;
+                            this.domain.ncTypeListGridData[this.domain.currentRecordIndex] = data.ncType;
                         } else {
-                            this.domain.ncTypeListGridData.push( data.data.ncType );
+                            this.domain.ncTypeListGridData.push( data.ncType );
                             this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
                         }
                         this.domain.createNewDisable = false;
                         this.domain.deleteDisable = false;
                         this.domain.saveDataDisable = true;
-                        this.ncscope.$broadcast('SAVE_CONFIGURATION');
+                        this.domain.dispatchEvent('SAVE_CONFIGURATION');
                     }
                 }
             });
@@ -176,22 +238,24 @@ class NcTypeSetupController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.resetNcType(this.userData);
             this.domain.localizationService.cancelChanges();
-            this.ncscope.$broadcast('CANCEL_DATA');
+            this.domain.dispatchEvent('CANCEL_DATA');
         });
     }
 
     createNewNcType() {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.$state.go( 'app.nctypesetup.nctypesetupactivation.general', { "focus": "ncTypeFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
+        this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupactivation.general', { "focus": "ncTypeFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
     }
 
     deleteRecord() {
         if (this.domain.ncType && this.domain.ncType.ncTypePk > 0) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            angular.element( "#warningMessYesNo" ).modal( "show" );
-            this.clickWarningYes = this.deleteNcType;
-            this.clickWarningNo = null;
+            let warningMessage = this.getVariMessage('DELETE_RECORD_CONFIRM');
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteNcType();
+                }
+            });
         }
     }
 
@@ -201,19 +265,19 @@ class NcTypeSetupController extends ComponentController {
             "businessUnit": this.domain.ncType.businessUnit,
             "typeCode":     this.domain.ncType.typeCode,
         };
-        this.dataService.deleteNcType(params).then(data =>{
-            if (data.data.message) {
-                if (data.data.message == "NC_TYPE_NOT_FOUND") {
-                    this.warningMessage = this.vari[0][data.data.message];
-                } else if (data.data.message.includes("NC_TYPE:")) {
-                    this.warningMessage = this.vari[0].NC_TYPE_IS_CHILD_DOC_TYPE;
-                    this.warningMessage = this.warningMessage.replace( "%1%", data.data.message );
-                    this.warningMessage = this.warningMessage.replace( "NC_TYPE:", "" );
+        this.ncTypeSetupService.deleteNcType(params).subscribe(data =>{
+            if (data.message) {
+                let warningMessage = "";
+                if (data.message == "NC_TYPE_NOT_FOUND") {
+                    warningMessage = this.vari[0][data.message];
+                } else if (data.message.includes("NC_TYPE:")) {
+                    warningMessage = this.vari[0].NC_TYPE_IS_CHILD_DOC_TYPE;
+                    warningMessage = warningMessage.replace( "%1%", data.message );
+                    warningMessage = warningMessage.replace( "NC_TYPE:", "" );
                 } else {
-                    this.warningMessage = data.data.message;
+                    warningMessage = data.message;
                 }
-                angular.element("#parentWarningMess").modal("show");
-                this.preventWarningMessageClickOk = null;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if ( this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 ) {
                     let rowIndex = this.domain.ncTypeListGridData.indexOf( this.domain.ncType );
@@ -221,7 +285,7 @@ class NcTypeSetupController extends ComponentController {
                         this.domain.ncTypeListGridData.splice( rowIndex, 1 );
                     }
                     this.domain.ncType = null;
-                    this.$state.go( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
+                    this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
                 }
             }
         });
@@ -257,9 +321,8 @@ class NcTypeSetupController extends ComponentController {
 
     setRecord(record) {
         this.domain.ncType = record;
-        this.domain.ncTypeOriginal = angular.copy(this.domain.ncType);
-        this.domain.originalNcType = angular.copy(this.domain.ncType);
-        this.ncscope.$broadcast('RECORD_CHANGED');
+        this.domain.originalNcType = lodash.cloneDeep(this.domain.ncType);
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev () {
@@ -280,15 +343,14 @@ class NcTypeSetupController extends ComponentController {
                 "businessUnit": this.domain.ncType.businessUnit
             };
             if (this.showChildBUCheckBox()) {
-                params.queryLbu = true;
+                params["queryLbu"] = true;
             }
-            this.dataService.getNcProcessReportTypeRecordsList(params).then(data =>{
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#parentWarningMess" ).modal( "show" );
-                    this.preventWarningMessageClickOk = null;
+            this.ncTypeSetupService.getNcProcessReportTypeRecordsList(params).subscribe(data =>{
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.processReportList = data.data.processReportList ? data.data.processReportList :  [];
+                    this.domain.processReportList = data.processReportList ? data.processReportList :  [];
                 }
             });
         }
@@ -342,11 +404,14 @@ class NcTypeSetupController extends ComponentController {
         }
     }
 
-    checkGoingIsTotallyNewState () {
-        let goingToState = super.getGoingToState();
-        if ( !goingToState.includes("app.nctypesetup")) {
+    checkGoingIsTotallyNewState (event?) {
+        if (event?.goingToState?.include("app.nctypesetup")) {
             return true;
         }
+        // let goingToState = super.getGoingToState();
+        // if ( !goingToState.includes("app.nctypesetup")) {
+        //     return true;
+        // }
         return false;
     }
 
@@ -356,7 +421,7 @@ class NcTypeSetupController extends ComponentController {
             return true;
         }
         this.showWarningMessage('DISPOSITION_CODE_REQUIRED').then(() => {
-            this.$state.go( 'app.nctypesetup.nctypesetupcodeusage.force');
+            this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupcodeusage.force');
         });
         return false;
     }
@@ -369,5 +434,3 @@ class NcTypeSetupController extends ComponentController {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
-
-export default NcTypeSetupController;

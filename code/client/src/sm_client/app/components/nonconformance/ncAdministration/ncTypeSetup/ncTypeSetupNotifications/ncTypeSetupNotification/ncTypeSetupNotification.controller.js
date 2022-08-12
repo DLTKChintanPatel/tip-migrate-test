@@ -1,7 +1,7 @@
 // LINT_TAG 1CBAE062DCCA4EEF95EFA82CE06E7497D6A4364F627B25AD52AC3CFD73800E32
 'use strict';
 import $log from 'hlog';
-import ncTypeSetupController from '../../ncTypeSetup.controller';
+import ncTypeSetupController from '../../ncTypeSetup.component';
 import { openNotificationTemplateFindForm } from '../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class ncTypeSetupNotificationController extends ncTypeSetupController {

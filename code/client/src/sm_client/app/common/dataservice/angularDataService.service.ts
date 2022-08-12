@@ -1073,6 +1073,9 @@ import { CaLetterListResponseDTO } from './dto/caLetterListResponseDTO.model';
 import { CaLetterUpdateSaveResponseDTO } from './dto/caLetterUpdateSaveResponseDTO.model';
 import { FmeTypesForReportResponseDTO } from './dto/fmeTypesForReportResponseDTO.model';
 
+import { NcTypeSaveRequestDTO } from './dto/ncTypeSaveRequestDTO.model';
+import { NcTypeObjectResponseDTO } from './dto/ncTypeObjectResponseDTO.model';
+import { GetNcProcessReportListResponseDTO } from './dto/getNcProcessReportListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4428,6 +4431,18 @@ export class AngularDataService {
     }
     getFmeTypesForReport(params: BaseRequestDTO) {
         return this.doPut<FmeTypesForReportResponseDTO>('fme/getFmeTypesForReport', params);
+    }
+
+    saveOrUpdateNcType(params: NcTypeSaveRequestDTO) {
+        return this.doPut<NcTypeObjectResponseDTO>('nc/saveOrUpdateNcType', params);
+    }
+
+    deleteNcType(params: NcTypeRequestDTO) {
+        return this.doPut<BaseDTO>('nc/deleteNcTypeRecord', params);
+    }
+
+    getNcProcessReportTypeRecordsList(params: NcBaseDTO) {
+        return this.doPut<GetNcProcessReportListResponseDTO>('nc/getNcProcessReportTypeRecordsList', params);
     }
 }
 

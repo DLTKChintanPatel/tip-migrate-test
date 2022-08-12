@@ -1,0 +1,38 @@
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { FormsModule } from '@angular/forms';
+import { UIRouterModule } from "@uirouter/angular";
+
+import { NcTypeSetup }  from './ncTypeSetup.component';
+import { ncTypeSetupState } from './ncTypeSetup.state';
+// import { NcTypeSetupListModule } from './ncTypeSetupList/ncTypeSetupList.module';
+// import { NcTypeSetupActivationModule } from './ncTypeSetupActivation/ncTypeSetupActivation.module';
+// import { NcTypeSetupVoidRevisionReassignmentModule } from './ncTypeSetupVoidRevisionReassignment/ncTypeSetupVoidRevisionReassignment.module';
+// import { NcTypeSetupNotificationsModule } from './ncTypeSetupNotifications/ncTypeSetupNotifications.module';
+// import { NcTypeSetupCommentsModule } from './ncTypeSetupComments/ncTypeSetupComments.module';
+// import { NcTypeSetupRelationsModule } from './ncTypeSetupRelations/ncTypeSetupRelations.module';
+// import { NcTypeSetupUiConfigModule } from './uiConfig/uiConfig.module';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    UIRouterModule.forChild({
+      states: [
+        ncTypeSetupState
+      ]
+    }),
+    // NcTypeSetupListModule,
+    // NcTypeSetupActivationModule,
+    // NcTypeSetupVoidRevisionReassignmentModule,
+    // NcTypeSetupNotificationsModule,
+    // NcTypeSetupCommentsModule,
+    // NcTypeSetupRelationsModule,
+    // NcTypeSetupUiConfigModule,
+  ],
+  declarations: [ NcTypeSetup ],
+  entryComponents: []
+})
+class NcTypeSetupModule { }
+
+export { NcTypeSetupModule };

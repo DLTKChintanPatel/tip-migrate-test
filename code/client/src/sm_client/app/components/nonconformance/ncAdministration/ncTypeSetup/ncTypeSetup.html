@@ -1,176 +1,146 @@
 <div class="white-bk">
         <div class="row margin-btn-rows" style="padding-bottom:10px">
             <div>
-                <h4 class="col-xs-3">{{vm.vari[0].NC_TYPE_SETUP}}</h4>
+                <h4 class="col-xs-3">{{vari[0].NC_TYPE_SETUP}}</h4>
                 <div class="col-xs-9">
                     <div class="pull-right">
-                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev() || vm.isLanguageEdited()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" ng-disabled="!vm.allowPrev() || vm.isLanguageEdited()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" ng-disabled="!vm.allowNext() || vm.isLanguageEdited()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" ng-disabled="!vm.allowNext() || vm.isLanguageEdited()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || vm.isLanguageEdited() || vm.domain.screenIsViewOnly" ng-click="vm.createNewNcType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.isLanguageEdited() || vm.domain.ncTypeListGridData.length == 0 || vm.domain.screenIsViewOnly || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk >0)" ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" ng-disabled="(vm.domain.saveDataDisable && !vm.isLanguageEdited()) || vm.domain.screenIsViewOnly" ng-click="vm.saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" ng-disabled="(vm.domain.saveDataDisable && !vm.isLanguageEdited()) || vm.domain.screenIsViewOnly" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                        <button class="btn" title="Beginning" [disabled]="!allowPrev() || isLanguageEdited()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" [disabled]="!allowPrev() || isLanguageEdited()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" [disabled]="!allowNext() || isLanguageEdited()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" [disabled]="!allowNext() || isLanguageEdited()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="New" [disabled]="domain.createNewDisable || isLanguageEdited() || domain.screenIsViewOnly" (click)="createNewNcType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" [disabled]="domain.deleteDisable || isLanguageEdited() || domain.ncTypeListGridData.length == 0 || domain.screenIsViewOnly || !domain.ncType || !(domain.ncType.ncTypePk >0)" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
                     </div>
                 </div>
                 <div class="col-xs-12">
                     <div class="col-xs-2">
-                        <label>{{vm.vari[0].NC_TYPE}}</label>
+                        <label>{{vari[0].NC_TYPE}}</label>
                     </div>
                     <div class="col-xs-2">
-                        <input type="text" class="col-xs-3 form-control" ng-disabled="true" ng-model="vm.domain.ncType.typeCode" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:0')" />
+                        <input type="text" class="col-xs-3 form-control" [disabled]="true" [(ngModel)]="domain.ncType.typeCode" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:0')" />
                     </div>
                     <div class="col-xs-8">
-                        <input type="text" class="col-xs-6 form-control" ng-model="vm.domain.ncType.typeDesc" ng-disabled="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:1')" />
+                        <input type="text" class="col-xs-6 form-control" [(ngModel)]="domain.ncType.typeDesc" [disabled]="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:1')" />
                     </div>
                 </div>
             </div>
         </div>            
     <div class="Header-drawable-wrapper" style="padding-bottom:10px">
         <ul class="nav nav-tabs" role="tablist">            
-            <li id="nctypelist" role="presentation" ui-sref-active="active" >
-                <a id="tab_0" ng-attr-title="NC Type List" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupnctypelist"
+            <li id="nctypelist" role="presentation" uiSrefActive="active" >
+                <a id="tab_0" attr.title="NC Type List" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupnctypelist"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].NC_TYPE_LIST}}
+                    {{vari[0].NC_TYPE_LIST}}
                 </a>
             </li>
-            <li id="activation" role="presentation" ui-sref-active="{'active': 'app.nctypesetup.nctypesetupactivation.**'}">
-                <a id="tab_0" ng-attr-title="Activation" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupactivation.general"
+            <li id="activation" role="presentation" uiSrefActive="{'active': 'app.nctypesetup.nctypesetupactivation.**'}">
+                <a id="tab_0" attr.title="Activation" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupactivation.general"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].ACTIVATION}}
+                    {{vari[0].ACTIVATION}}
                 </a>
             </li>
-            <li id="integration" role="presentation" ui-sref-active="{'active': 'app.nctypesetup.nctypesetupintegration.**'}">
-                <a id="tab_0" ng-attr-title="Integration" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupintegration.module"
+            <li id="integration" role="presentation" uiSrefActive="{'active': 'app.nctypesetup.nctypesetupintegration.**'}">
+                <a id="tab_0" attr.title="Integration" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupintegration.module"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].INTEGRATION}}
+                    {{vari[0].INTEGRATION}}
                 </a>
             </li>
-            <li id="codeusage" role="presentation" ui-sref-active="{'active': 'app.nctypesetup.nctypesetupcodeusage.**'}">
-                <a id="tab_0" ng-attr-title="Code Usage" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupcodeusage.force"
+            <li id="codeusage" role="presentation" uiSrefActive="{'active': 'app.nctypesetup.nctypesetupcodeusage.**'}">
+                <a id="tab_0" attr.title="Code Usage" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupcodeusage.force"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].CODE_USAGE}}
+                    {{vari[0].CODE_USAGE}}
                 </a>
             </li>
-            <li id="popup" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="Pop Up" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetuppopup"
+            <li id="popup" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="Pop Up" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetuppopup"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].POP_UP}}
+                    {{vari[0].POP_UP}}
                 </a>
             </li>
-            <li id="validation" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].VALIDATION}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupvalidation"
+            <li id="validation" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupvalidation"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].VALIDATION}}
+                    {{vari[0].VALIDATION}}
                 </a>
             </li>
-            <li id="validation" role="presentation" ui-sref-active="{'active': 'app.nctypesetup.nctypesetupuiconfig.**'}">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupuiconfig.identification"
+            <li id="validation" role="presentation" uiSrefActive="{'active': 'app.nctypesetup.nctypesetupuiconfig.**'}">
+                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupuiconfig.identification"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].UI_CONFIG}}
+                    {{vari[0].UI_CONFIG}}
                 </a>
              </li>
-            <li id="voidrevision" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].VOID_REV_REASSIGN}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupvoidrevreassign"
+            <li id="voidrevision" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="{{vari[0].VOID_REV_REASSIGN}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupvoidrevreassign"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].VOID_REV_REASSIGN}}
+                    {{vari[0].VOID_REV_REASSIGN}}
                 </a>
             </li>
-            <li id="approvalgroup" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupapprovalgroup"
+            <li id="approvalgroup" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="{{vari[0].APPROVAL_GROUP}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupapprovalgroup"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].APPROVAL_GROUP}}
+                    {{vari[0].APPROVAL_GROUP}}
                 </a>
             </li>
-            <li id="taskplantemplate" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].TASK_PLAN_TEMPLATE}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetuptaskplantemplate"
+            <li id="taskplantemplate" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="{{vari[0].TASK_PLAN_TEMPLATE}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetuptaskplantemplate"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].TASK_PLAN_TEMPLATE}}
+                    {{vari[0].TASK_PLAN_TEMPLATE}}
                 </a>
             </li>
-            <li id="catyperelation" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].CA_TYPE_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupcatyperelation"
+            <li id="catyperelation" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="{{vari[0].CA_TYPE_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupcatyperelation"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].CA_TYPE_RELATION}}
+                    {{vari[0].CA_TYPE_RELATION}}
                 </a>
             </li>
-            <li id="processreportrelation" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].PROCESS_REPORT_TYPE_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupprocessreporttyperelation"
+            <li id="processreportrelation" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="{{vari[0].PROCESS_REPORT_TYPE_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupprocessreporttyperelation"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].PROCESS_REPORT_TYPE_RELATION}}
+                    {{vari[0].PROCESS_REPORT_TYPE_RELATION}}
                 </a>
             </li>
-            <li id="causeCodeRelation" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].CAUSE_CODE_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupcausecoderelation"
+            <li id="causeCodeRelation" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="{{vari[0].CAUSE_CODE_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupcausecoderelation"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].CAUSE_CODE_RELATION}}
+                    {{vari[0].CAUSE_CODE_RELATION}}
                 </a>
             </li>
-            <li id="defectCodeRelation" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupdefectcoderelation"
+            <li id="defectCodeRelation" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="{{vari[0].DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupdefectcoderelation"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].DEFECT_CODE_RELATION}}
+                    {{vari[0].DEFECT_CODE_RELATION}}
                 </a>
             </li>
-            <li id="dispCodeRelation" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].DISP_CODE_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupdispcoderelation"
+            <li id="dispCodeRelation" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="{{vari[0].DISP_CODE_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupdispcoderelation"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].DISP_CODE_RELATION}}
+                    {{vari[0].DISP_CODE_RELATION}}
                 </a>
             </li>
-            <li id="notifications" role="presentation" ui-sref-active="{'active': 'app.nctypesetup.nctypesetupnotifications.**'}">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].NOTIFICATIONS}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.nctypesetup.nctypesetupnotifications.notification"
+            <li id="notifications" role="presentation" uiSrefActive="{'active': 'app.nctypesetup.nctypesetupnotifications.**'}">
+                <a id="tab_0" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-lablel"
+                    uiSref="app.nctypesetup.nctypesetupnotifications.notification"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].NOTIFICATIONS}}
+                    {{vari[0].NOTIFICATIONS}}
                 </a>
             </li>
-            <li id="comments" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupcomments"
+            <li id="comments" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupcomments"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].COMMENTS}}
+                    {{vari[0].COMMENTS}}
                 </a>
             </li>
-            <li id="history" role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetuphistory"
+            <li id="history" role="presentation" uiSrefActive="active">
+                <a id="tab_0" attr.title="{{vari[0].HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetuphistory"
                     aria-controls="" role="tab">
-                    {{vm.vari[0].HISTORY}}
+                    {{vari[0].HISTORY}}
                 </a>
             </li>
         </ul>
         <ui-view></ui-view>
-    </div>
-</div>
-
-    
-<!-- Warning Modal -->
-<div class="modal" id="parentWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" >
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes/No Warning Model -->
-<div class="modal" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" >
-                {{vm.warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" data-dismiss="modal" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" data-dismiss="modal" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
-            </div>
-        </div>
     </div>
 </div>

@@ -10,15 +10,16 @@ import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relatio
 import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
 
 export type NcTypeDomainEventTypes = 
-    'APQ_TYPE_RECORD_CHANGED' |
-    'CANCEL_APQ_TYPE_CHANGES' |
-    'APQ_SHOW_HISTORY_CHANGED' | 
-    'UI_CONFIG_LANGUAGE_CHANGED';
+    'RECORD_CHANGED' |
+    'CANCEL_DATA' |
+    'NC_SHOW_HISTORY_CHANGED' | 
+    'UI_CONFIG_LANGUAGE_CHANGED' |
+    'SAVE_CONFIGURATION';
 
 @Injectable({
     providedIn: 'root',
   })
-export class ncTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
+export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
     dataToConvert: string[];
     
     recordEdited: boolean;
@@ -69,6 +70,7 @@ export class ncTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     originalGridData = [];
     ncTypeListGridData = [];
     allAttachmentBarSettings: any[];
+    accessType: string;
     
 
 // class ncTypeSetupDomain {
@@ -601,10 +603,4 @@ export class ncTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
         this.deleteDisable = false;
         this.saveDataDisable = true;
     }
-
-    static factory() {
-        return new ncTypeSetupDomain();
-    }
 }
-
-export default ncTypeSetupDomain;
