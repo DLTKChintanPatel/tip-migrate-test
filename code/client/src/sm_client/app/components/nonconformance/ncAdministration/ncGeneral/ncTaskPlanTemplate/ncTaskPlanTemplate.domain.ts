@@ -32,7 +32,7 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
     viewOnly: boolean;
     ncTaskPlanTemplateRelationList: TaskPlanTemplateLowerDTO[];
 
-    constructor (private uiRouter : UIRouter) {
+    constructor () {
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'NCfrmNcTaskPlanTemplates199';

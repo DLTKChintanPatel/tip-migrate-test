@@ -24,7 +24,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { NcTaskCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/ncTaskCodeFindForm/ncTaskCodeFindForm.component';
+import { NcTaskCodeFindFormComponent, NcTaskCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/ncTaskCodeFindForm/ncTaskCodeFindForm.component';
 import { NcTaskPlanTaskCodeTemplatelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTaskPlanTaskCodeTemplatelDeleteRequestDTO.model';
 import { NcTaskPlanTaskCodeTemplateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTaskPlanTaskCodeTemplateSaveRequestDTO.model';
 import { TaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanTemplateLowerDTO.model';
@@ -69,14 +69,13 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     };
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("ncTaskCodeAttachment") ncTaskCodeAttachment: TipAttachmentBarComponent;
-    @ViewChild("caTaskCodeHtmlEditor") ncTaskCodeHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("ncTaskCodeHtmlEditor") ncTaskCodeHtmlEditorComponent: DxHtmlEditorComponent;
     ncTaskCodeAttachmentSettings: TipAttachmentSettings;
     memoText: string;
     record: NcTaskPlanTemplateUpper;
     readOnly: boolean;
     gridDataSource: TipGridDataSource<TaskPlanTemplateLowerDTO>;
     multiSelectFormViewFindForm: boolean;
-    memoLoading: boolean;
 
     constructor(ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService, dataService: DataService,
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -157,9 +156,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    if (!this.memoLoading) {
-                        this.memoTextModified();
-                    }
+                    this.memoTextModified();
                 }
             });
         }
@@ -258,6 +255,10 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.setRelationRecord.bind(this)
             });
+            if (this.currentNcTaskPlanTemplateRelationGridData.length > 0) {
+                e.component.selectRows([this.selectedRelation], false);
+                this.dataGrid.getGridInstance().refresh();
+            }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -297,8 +298,8 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             e.editorOptions.onValueChanged = (args) => {
-                if (e.dataField == "correctCode") {
-                    e.row.data.correctCode = args.value;
+                if (e.dataField == "taskCode") {
+                    e.row.data.taskCode = args.value;
                 } else if (e.dataField == "taskSequence") {
                     e.row.data.taskSequence = args.value;
                 } else if (e.dataField == "assignTo") {
@@ -647,7 +648,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         }
     }
 
-    ncTaskCodeGridClickOK(rows: any) {
+    ncTaskCodeGridClickOK(rows: NcTaskCodeFindFormEvent) {
         if (this.multiSelectFormViewFindForm) {
             this.saveNcTaskPlanTemplateLower(rows);
         } else {
