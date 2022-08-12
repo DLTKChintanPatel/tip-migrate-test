@@ -1,4 +1,4 @@
-// LINT_TAG DFA2B232023F8B0D5D692508F89A83B81C113ABCDEDDB32214512B74A270BCC9
+// LINT_TAG F225B7800F9F1D709EC0812A588F40FFBD8E97369D37D07FE2F15F7567B01F6C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -379,6 +379,7 @@ public class NcTypeHistDTO {
     private String binLocationValidate;
     private String suppressMrpDispUpdates;
     private String validateOnSubassyAppliesTo;
+    private String editReportableOnDispTab;
     // from ext
     private String lockCommodity;
     private String lockPnRevFldGen;
@@ -3510,5 +3511,13 @@ public class NcTypeHistDTO {
 
     public void setAutoCloseBelowExtendedCost(BigDecimal autoCloseBelowExtendedCost) {
         this.autoCloseBelowExtendedCost = autoCloseBelowExtendedCost;
+    }
+
+    public String getEditReportableOnDispTab() {
+        return editReportableOnDispTab;
+    }
+
+    public void setEditReportableOnDispTab(String editReportableOnDispTab) {
+        this.editReportableOnDispTab = editReportableOnDispTab;
     }
 }
