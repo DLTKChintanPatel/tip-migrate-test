@@ -40,7 +40,6 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     record: NcListingReportRequestDTO;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -53,7 +52,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     ncTypes: string[];
     hasSetNcStatus: boolean;
     operationParams: { appliesTo: string; };
-    
+    locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindFormComponent.componentSetter(element);
     }
@@ -529,8 +528,4 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     trackTabBy(obj: any) {
 		return obj.value;
 	}
-
-    getNcStatus() {
-        return [{'value': 'NEW', 'text':this.vari[0].NEW_MULTI_SELECT},{'value': 'SPR', 'text':this.vari[0].SPR_STATUS_MULTI_SELECT},{'value': 'WCA', 'text':this.vari[0].WCA_MULTI_SELECT},{'value': 'WPD', 'text':this.vari[0].WPD_MULTI_SELECT},{'value': 'WD', 'text':this.vari[0].WD_MULTI_SELECT},{'value': 'WA', 'text':this.vari[0].WA_MULTI_SELECT},{'value': 'WCL', 'text':this.vari[0].WCL_MULTI_SELECT},{'value': 'CLS', 'text':this.vari[0].CLS_MULTI_SELECT},{'value': 'VD', 'text':this.vari[0].VD_MULTI_SELECT}];
-    }
 }

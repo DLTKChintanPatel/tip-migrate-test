@@ -1,0 +1,132 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vari[0].NC_DAILY_ACTIVITY_LOG}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn btn-md" (click)="resetFields()" attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                <button class="btn" title="Download" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 col-lg-1" style="height: -webkit-fill-available">
+            <label class="wrap-lablel" attr.title="{{vari[0].NC_TYPE}}">{{vari[0].NC_TYPE}}</label>
+            <select id="ncTypes" [(ngModel)]="record.ncType" style="height:inherit" multiple class="form-control"
+            (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:0')" >
+            <!-- <option ng-repeat="option in ncTypes" value="{{option.typeCode}}">{{option.typeCode}}</option> -->
+            <!-- ng-options="x.typeCode for x in ncTypes" -->
+            <option *ngFor="let x of ncTypes" [value]="x">{{x}}</option>
+        </select>
+        </div>
+        <div class="col-md-10 col-lg-11">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="tipitem margin-betn-divs">
+                        <p>{{vari[0].DATE_RANGE}}</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                <tip-date-field
+                                class-name="form-control"
+                                class="margin-btn-rows"
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [showMessageInModal]="true"
+                                [(value)]="record.dateFrom"
+                                [elementTitle]="vari[0].FROM"
+                                (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Range', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:1')">
+                            </tip-date-field>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                <tip-date-field
+                                class-name="form-control"
+                                class="margin-btn-rows"
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [showMessageInModal]="true"
+                                [(value)]="record.dateTo"
+                                [elementTitle]="vari[0].TO"
+                                (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Range', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:2')">
+                            </tip-date-field>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-8 has-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
+                    <input type="text" maxlength="60" class="form-control" [(ngModel)]="record.locationCode" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:3')" >
+                    <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-8 has-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                    <input type="text" list="partNumberMRUList" maxlength="50" class="form-control" [(ngModel)]="record.partNumber" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:4')">
+                    <datalist id="partNumberMRUList">
+                        <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                    </datalist>
+                    <span (click)="openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-5 has-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
+                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="record.programCode" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:5')" >
+                    <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-5 has-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].FACTORY_CODE}}">{{vari[0].FACTORY_CODE}}</label>
+                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.factoryCode" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:6')" >
+                    <span (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-8 has-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                    <input type="text" maxlength="50" class="form-control" [(ngModel)]="record.project" [disabled] = "supplierRestricted" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:7')" >
+                    <span (click)="!supplierRestricted && openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-8 has-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].CONTRACT}}">{{vari[0].CONTRACT}}</label>
+                    <input type="text" maxlength="130" class="form-control" [(ngModel)]="record.contract" [disabled] = "supplierRestricted" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:8')" >
+                    <span (click)="!supplierRestricted && openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-4 has-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].ASSIGNED_TO}}">{{vari[0].ASSIGNED_TO}}</label>
+                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.assignedTo" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:9')" >
+                    <span (click)="openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Find Form -->
+
+<tip-location-find-form *ngIf="locationFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+
+<tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+
+<tip-program-find-form *ngIf="programFindFormComponent.componentLoaded"
+    [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)">
+</tip-program-find-form>
+
+<tip-factory-find-form *ngIf="factoryFindFormComponent.componentLoaded"
+    [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)">
+</tip-factory-find-form>
+
+<tip-project-find-form *ngIf="projectFindFormComponent.componentLoaded"
+    [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)">
+</tip-project-find-form>
+
+<tip-contract-find-form *ngIf="contractFindFormComponent.componentLoaded"
+    [lang]="vari[0]" (onOkClicked)="contractFindFormGridClickOK($event)">
+</tip-contract-find-form>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
