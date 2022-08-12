@@ -176,14 +176,16 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         gridConfig.selection = {
             "mode": 'multiple'
         };
-        // gridConfig.export = {
-        //     "enabled": this.domain.getCaPwadmin().alwProcessGridExport == 'T',
-        //     "allowExportSelectedData": this.domain.getCaPwadmin().alwProcessGridExport == 'T'
-        // };
-        // gridConfig.selection = {
-        //     //mode: this.domain.getCaPwadmin().alwProcessRptPrint == 'T' ? 'multiple' : 'single'
-        //     mode : 'multiple'
-        // };
+        gridConfig.export = {
+            "enabled": this.domain.getCaPwadmin()?.alwProcessGridExport == 'T',
+            "allowExportSelectedData": this.domain.getCaPwadmin()?.alwProcessGridExport == 'T'
+        };
+        gridConfig.selection = {
+            //mode: this.domain.getCaPwadmin().alwProcessRptPrint == 'T' ? 'multiple' : 'single'
+            mode : 'multiple',
+            allowSelectAll: true,
+            showCheckBoxesMode: 'always'
+        };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns) => {
             superCustomizeColumns(columns);
