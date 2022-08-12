@@ -1,0 +1,71 @@
+'use strict';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import { CaTaskPlanTemplateQueryService } from './caTaskPlanTemplateQuery.service';
+import {CaTaskPlanTemplateDomain} from '../caTaskPlanTemplate.domain';
+import lodash from 'lodash';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { CaTemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTemplateNameListRequestDTO.model';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+
+@Component({
+	selector: 'ca-task-plan-template-query',
+	templateUrl: './caTaskPlanTemplateQuery.html'
+  })
+export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
+    caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: CaTaskPlanTemplateDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService, dataService: DataService, 
+        caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService ) {
+        super("caTaskPlanTemplateQuery", dataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
+        this.caTaskPlanTemplateQueryService = caTaskPlanTemplateQueryService;
+        this.dataService = dataService;
+        this.domain = caTaskPlanTemplateDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getQueryData() {
+        let params: CaTemplateNameListRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "templateName": this.domain.queryData.templateName,
+            "templateDesc": this.domain.queryData.templateDesc,
+            "queryLbu":     this.domain.queryData.usingChildren,
+        };
+        this.caTaskPlanTemplateQueryService.getCaTemplateNameList(params)
+            .subscribe(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    data.templateNameList.forEach(item => {
+                        item.dateModified = dateToFrmtDate(frmtDateToDate(item.dateModified));
+                    });
+                    this.domain.originalGridData = lodash.get(data, 'templateNameList', []);
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+}

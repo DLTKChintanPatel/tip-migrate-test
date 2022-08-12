@@ -5,5 +5,5 @@ export interface GetAmPartGroupToCommonCritListRequestDTO extends BaseRequestDTO
     activatedCriterias?: boolean;
     getAllRecords?: boolean;
     businessUnit?: string;
-    false?: boolean;
+    queryLbu?: boolean;
 }

@@ -10,9 +10,11 @@ import { ChLetterTypeListService } from "./chLetterTypeList.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { ChStandardLetter } from "src/sm_client/app/common/dataservice/domain/chStandardLetter.model";
-import { getGridInstance, GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { getGridInstance, GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import lodash from "lodash";
 
 @Component({
     selector: 'ch-letter-type-list',
@@ -27,14 +29,14 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     uiRouter: UIRouter;
     vari: any[];
 
-    chLetterTypeListData: ChStandardLetter[];
+    chLetterTypeRowData: any;
 
-    chLetterTypeGridContainer: string;
-    chLetterTypeGenericName: string;
-    chLetterTypeGridConfig: any;
+    gridData: any[];
+    gridContainer: string;
+    gridGenericName: string;
     gridHelper: GridHelper;
     gridConfig: TipGridConfig<any>;
-
+    gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(chLetterTypeListService: ChLetterTypeListService, dataService: DataService, chLetterTypeDomain: ChLetterTypeDomain,
@@ -47,19 +49,21 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        this.chLetterTypeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_CONTAINER;
-        this.chLetterTypeGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_GENERIC_NAME;
-
-        if (this.domain.loadGrid) {
-            this.domain.loadGrid = false;
-            this.loadData();
-        } else {
-            this.loadGridData();
-        }
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_CONTAINER;
+        this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_GENERIC_NAME;
     }
 
     ngOnInit(): void {
         super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.changeSelectedRow();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_DELETE", () => {
+            this.changeSelectedRow();
+            // this.gridData = this.domain.originalGridData;
+        });
     }
 
     ngOnDestroy(): void {
@@ -67,8 +71,27 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     }
 
     ngAfterViewInit(): void {
+        if(this.domain.loadGrid) {
+            this.domain.loadGrid = false;
+            this.loadData();
+        } else {
+            this.setupGrid();
+        }
+    }
+
+    setupGrid() {
         this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.dataService, this.chLetterTypeGridContainer, this.chLetterTypeGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain),
+        );
+        this.loadGridData();
     }
 
     loadData() {
@@ -84,104 +107,80 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
                     return this.convertStringToBoolean(row);
                 });
                 this.domain.originalGridData = modifiedData;
-                this.loadGridData();
+                this.domain.currentRecordIndex = -1;
+                this.domain.currentSelectedRecord = null;
+                this.domain.gridSettings = {};
+                this.setupGrid();
             }
         });
     }
 
     changeSelectedRow() {
-        let dataGrid = this.domain.getDataGrid().getGridInstance();
-        dataGrid.selectRows([this.domain.getCurrentSelectedRecord()], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.getCurrentRecordIndex(), this.domain.getCurrentSelectedRecord());
+        let dataGrid = this.domain.dataGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
     }
 
     loadGridData() {
         if (this.domain.originalGridData) {
-            this.chLetterTypeListData = this.domain.originalGridData;
+            this.gridData = this.domain.originalGridData;
         } else {
-            this.chLetterTypeListData = [];
+            this.gridData = [];
         }
         this.domain.loadIntroductionMemo = true;
         this.domain.loadClosingMemo = true;
-        this.chLetterTypeGridConfig = this.getListGridConfig();
+        this.gridConfig = this.getListGridConfig();
     }
 
      getListGridConfig() {
-    //     let gridConfig = new GridController().getGridDefaultConfig();
-    //     gridConfig.columns = self.chLetterTypeListService.getListGridColumns(this.vari[0]);
-    //     gridConfig.export = {
-    //         "enabled": true
-    //     };
-    //     gridConfig.scrolling = {
-    //         "mode": 'infinite'
-    //     };
-    //     gridConfig.height = 500;
-    //     gridConfig.bindingOptions = {
-    //         "dataSource": 'vm.results'
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = (e) => {
-    //         $log.info('onContentReady');
-    //         superOnContentReady(e);
-    //         let dataGrid = getGridInstance(self.chLetterTypeGridContainer);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
+        gridConfig.columns = this.chLetterTypeListService.getListGridColumns(this.vari[0]);
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
 
-    //         if (this.domain.originalGridData.length > 0) {
-    //             let filter = dataGrid.getCombinedFilter();
-    //             $log.info('filter', filter);
-    //             let sortOptions = dataGrid.getDataSource().sort();
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            if (this.domain.originalGridData.length > 0) {
+                this.gridDataSource.initializeSelectionOnContentReady(e.component, {
+                    forceSelection: true,
+                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                })
+                this.gridDataSource.applyFilterAndSortingChanges(e.component, {
+                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                });
+                if (this.domain.currentSelectedRecord) {
+                    this.domain.modifiedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                }
+            }
+            e.component.endUpdate();
+            this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+        };
+        
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
 
-    //             let lastSelectedRow = self.domain.currentSelectedRecord;
-    //             let keys = dataGrid.getSelectedRowKeys();
-    //             if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-    //                 e.component.selectRowsByIndexes(0);
-    //                 self.chLetterTypeRowData = e.component.getSelectedRowsData(0)[0];
-    //                 if (self.chLetterTypeRowData) {
-    //                     this.domain.currentSelectedRecord = self.chLetterTypeRowData;
-    //                     this.domain.modifiedRecord = angular.copy(this.domain.currentSelectedRecord);
-    //                 }
-    //             } else if (lastSelectedRow) {
-    //                 this.changeSelectedRow();
-    //             }
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navToTab('general');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
+                this.domain.modifiedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                this.domain.loadIntroductionMemo = true;
+                this.domain.loadClosingMemo = true;
+                this.changeSelectedRow();
+            }
+        };
 
-    //             self.mapSource.filter(filter ? filter : null);
-    //             self.mapSource.sort(sortOptions ? sortOptions : null);
-
-    //             self.domain.currentChLetterTypeGridResults = self.mapSource.store()._array;
-
-    //             if (filter || sortOptions) {
-    //                 self.mapSource.load()
-    //                     .done(function (items) {
-    //                         $log.info('My filtered datasource', items);
-    //                         self.domain.currentChLetterTypeGridResults = items;
-    //                         if (!self.domain.firstLoad) {
-    //                             self.domain.currentRecordIndex = 0;
-    //                             self.setRecord(self.domain.currentChLetterTypeGridResults[self.domain.currentRecordIndex]);
-    //                             self.changeSelectedRow();
-    //                         } else {
-    //                             self.domain.firstLoad = false;
-    //                         }
-    //                     });
-    //             }
-    //         }
-    //     };
-    //     gridConfig.stateStoring = initGridStateStoring(self, self.chLetterTypeGridContainer, self.chLetterTypeGenericName);
-    //     gridConfig.onToolbarPreparing = (e) => {
-    //         getToolBarConfig(e, self, self.chLetterTypeGridContainer, self.chLetterTypeGenericName, self.gridConfigList, self.vari[0], false, gridConfig.columns);
-    //     };
-    //     gridConfig.onRowClick = (e) => {
-    //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-    //             if (gridDoubleClick(e)) {
-    //                 this.$state.go('app.chlettertype.chlettertypegeneral');
-    //             }
-    //             this.domain.currentSelectedRecord = e.data;
-    //             this.domain.modifiedRecord = angular.copy(this.domain.currentSelectedRecord);
-    //             this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-    //             this.domain.loadIntroductionMemo = true;
-    //             this.domain.loadClosingMemo = true;
-    //             this.changeSelectedRow();
-    //         }
-    //     };
-
-    //     return gridConfig;
+        return gridConfig;
     }
 }

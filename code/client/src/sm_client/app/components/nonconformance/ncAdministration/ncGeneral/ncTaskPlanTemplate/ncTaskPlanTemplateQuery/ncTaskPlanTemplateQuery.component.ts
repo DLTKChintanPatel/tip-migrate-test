@@ -1,0 +1,71 @@
+'use strict';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import { NcTaskPlanTemplateQueryService } from './ncTaskPlanTemplateQuery.service';
+import {NcTaskPlanTemplateDomain} from '../ncTaskPlanTemplate.domain';
+import lodash from 'lodash';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { TemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/templateNameListRequestDTO.model';
+
+@Component({
+	selector: 'nc-task-plan-template-query',
+	templateUrl: './ncTaskPlanTemplateQuery.html'
+  })
+export class NcTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
+    ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: NcTaskPlanTemplateDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService, dataService: DataService, 
+        ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService ) {
+        super("ncTaskPlanTemplateQuery", dataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
+        this.ncTaskPlanTemplateQueryService = ncTaskPlanTemplateQueryService;
+        this.dataService = dataService;
+        this.domain = ncTaskPlanTemplateDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getQueryData() {
+        let params: TemplateNameListRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "templateName": this.domain.queryData.templateName,
+            "templateDesc": this.domain.queryData.templateDesc,
+            "queryLbu":     this.domain.queryData.usingChildren,
+        };
+        this.ncTaskPlanTemplateQueryService.getTemplateNameList(params)
+            .subscribe(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    data.templateNameList.forEach(item => {
+                        item.dateModified = dateToFrmtDate(frmtDateToDate(item.dateModified));
+                    });
+                    this.domain.originalGridData = lodash.get(data, 'templateNameList', []);
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+}
