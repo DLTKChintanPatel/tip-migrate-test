@@ -1,4 +1,4 @@
-// LINT_TAG F650533B38A4F1699FC94A68F9559EAB1D42E147094B9022FB04E2D9A5618740
+// LINT_TAG 7EFB59294C98DF378DF11CDC09EAF73CCD5ED3CEFA0C353A37532D607F95E1E5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -403,9 +403,13 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("        LEFT JOIN TCM_WO_RELATION  ");
         sql.append("               ON ( TCM_WO_RELATION.C_NAME = IM_MATERIAL_ALLOCATION.WORK_ORDER  ");
         sql.append("                    AND TCM_WO_RELATION.BUSINESS_UNIT  IN (:withParentBuList) )  ");
+        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("               ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
+        sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
+                "FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
 //        sql.append("        AND TCM_INV_STAT.PREVENT_CHECK_OUT = 'F'  ");
 //        if("F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
 //            sql.append("        AND TCM_INV_STAT.PRE_RELEASE = 'F'  ");

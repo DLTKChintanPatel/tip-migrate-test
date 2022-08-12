@@ -1,4 +1,4 @@
-// LINT_TAG D081FD4358218627F9970E38591EADD13DEB5A226743D1CCCC69264EE57ABE49
+// LINT_TAG 975AF1C1E5FB5A2FA009F31E15796253B0ADC202785B29686D13DC50A2DF8071
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -622,6 +622,15 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
+    public ImMaterialAllocation getMaterialAllocationByLowerLevelPk(long snLowerLevelPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snLowerLevelPk", snLowerLevelPk));
+        List<ImMaterialAllocation> inventoryList = new ArrayList<>();
+        inventoryList =  queryList(ImMaterialAllocation.class, conditions);
+        return inventoryList == null || inventoryList.isEmpty() ? null : inventoryList.get(0);
+    }
+
+    @Transactional
     public List<ImMaterialAllocation> getMaterialAllocationByWorkOrder(String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getMaterialAllocationByWorkOrder(session, workOrder, businessUnit);
@@ -1127,6 +1136,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN TCM_TRANSACTION ");
         sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = IM_MATERIAL_ALLOCATION.TRANSACTION_SN ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ");
+        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("        ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
 
         for (String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1134,6 +1145,8 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         
         sql.append("        WHERE IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
+                "FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
         
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);

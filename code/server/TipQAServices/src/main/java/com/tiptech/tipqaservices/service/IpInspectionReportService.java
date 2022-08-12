@@ -1,4 +1,4 @@
-// LINT_TAG 9189196EDDD346BB30AF43EB2D64170EF0E2AD4BC6E727CA0179B9683CDC28D
+// LINT_TAG 9A0D11EC5659676130F3BC95F1EB8AE17C193A99D3426BE1FFC708E42C47882F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -249,7 +249,9 @@ public class IpInspectionReportService {
             ipRecord.setDateModified(dateUtils.convertToBuTimeZone(ipRecord.getDateModified(), buTimeZoneId));
             ipRecordDataSource.add(ipRecord);
 
-            IpType ipType = ipRecordDetail.getIpTypeObj();
+            //for the report settings, we need to use the latest IP Type revision instead of the revision used when
+            //the inspection was created.
+            IpType ipType = inspectionDAO.retrieveLatestIpTypeRevision(ipRecord.getTypeCode(), ipRecord.getBusinessUnit());
             if(!isNull(ipType)) {
                 addPageHeader = ipType.getAddPageHeader();
                 addPageFooter = ipType.getAddPageFooter();
@@ -257,6 +259,7 @@ public class IpInspectionReportService {
                     MemoRequestDTO memoRequest = new MemoRequestDTO();
                     memoRequest.setModuleType("IP");
                     memoRequest.setMtsn(ipType.getPageHeaderMtsn());
+                    memoRequest.setrStatus("A");
                     memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
                     MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequest, ipRecord.getBusinessUnit(),
                             false);
@@ -268,6 +271,7 @@ public class IpInspectionReportService {
                     MemoRequestDTO memoRequest = new MemoRequestDTO();
                     memoRequest.setModuleType("IP");
                     memoRequest.setMtsn(ipType.getPageFooterMtsn());
+                    memoRequest.setrStatus("A");
                     memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
                     MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequest, ipRecord.getBusinessUnit(),
                             false);

@@ -1,4 +1,4 @@
-// LINT_TAG 8C7304562FE0847A31044266FF1E1DCCA5010C58E7FEEB1598C72C3F5AEB1754
+// LINT_TAG 5DD2A5D9F56F89ADDB035492A268C676FBE6686CEA517CC534A4C61C15C35515
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -420,6 +420,7 @@ public class TestInspectSaveService {
              snTransSpecInstRel.setBusinessUnit(businessUnit);
              snTransSpecInstRel.setSpecInstSn(dto.getSpecInstSn());
              snTransSpecInstRel.setSpecInstRev(dto.getSpecInstRev());
+             snTransSpecInstRel.setOrgGusinessUnit(businessUnit);
              testInspectDAO.saveSnTransSpecInstRel(snTransSpecInstRel); 
         }
     }
