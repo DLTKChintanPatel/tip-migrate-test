@@ -17,15 +17,12 @@ import { FmeReportsCommonController } from './fmeReportsCommon.controller';
   })
 export class FmeReports extends FmeReportsCommonController implements OnInit, OnDestroy{
     domain: FmeReportsDomain;
-    fmeReportsService: FmeReportsService;
     
     constructor(fmeReportsService: FmeReportsService, dataService: DataService,
-        fmeReportsDomain: FmeReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        fmeReportsDomain: FmeReportsDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("fmeReports", fmeReportsService, dataService, uiRouter, fmeReportsDomain, tipSharedService);
 
         this.domain = fmeReportsDomain;
-        this.fmeReportsService = fmeReportsService;
     }
 
     ngOnInit(): void {

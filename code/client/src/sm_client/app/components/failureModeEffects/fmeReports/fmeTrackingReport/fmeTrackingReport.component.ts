@@ -29,6 +29,7 @@ import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from '../../
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 
 @Component({
 	selector: 'fme-tracking-report',
@@ -272,7 +273,7 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
     }
 
     getSiteCodeList() {
-        let params = {
+        let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "supplier":     this.record.supplierNumber
         };

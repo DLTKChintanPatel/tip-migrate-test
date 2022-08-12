@@ -178,7 +178,7 @@
                                                 className="form-control" 
                                                 min="1900-01-01"
                                                 max="9999-12-31"
-                                                (focus)="helpModalListener(vari[0].FROM, 'From')"
+                                                (onFocusIn)="helpModalListener(vari[0].FROM, 'From')"
                                                 [(value)]="record.dateDueFrom">
                                             </tip-date-field>
                                         </div>
@@ -190,7 +190,7 @@
                                                 className="form-control" 
                                                 min="1900-01-01"
                                                 max="9999-12-31"
-                                                (focus)="helpModalListener(vari[0].TO, 'To')"
+                                                (onFocusIn)="helpModalListener(vari[0].TO, 'To')"
                                                 [(value)]="record.dateDueTo">
                                             </tip-date-field>
                                         </div>

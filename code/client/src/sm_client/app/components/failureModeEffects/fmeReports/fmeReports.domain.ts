@@ -2,8 +2,6 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 
 
 @Injectable({

@@ -11,17 +11,14 @@ import { FmeReportsDomain } from "./fmeReports.domain";
 import { FmeReportsService } from "./fmeReports.service";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
-@Injectable() 
 export class FmeReportsCommonController extends BaseComponentController {
-    fmeReportsService: FmeReportsService;
     domain: FmeReportsDomain;
 
-    constructor(name: string, fmeReportsService: FmeReportsService, dataService: DataService, uiRouter : UIRouter, 
+    constructor(name: string, private fmeReportsService: FmeReportsService, dataService: DataService, uiRouter : UIRouter, 
         fmeReportsDomain: FmeReportsDomain, tipSharedService: TipSharedService) {
         super(name, dataService, uiRouter, fmeReportsDomain, tipSharedService);
 
         this.domain = fmeReportsDomain;
-        this.fmeReportsService = fmeReportsService;
     }
 
     getFmeTypes() {
