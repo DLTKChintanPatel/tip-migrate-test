@@ -1,4 +1,4 @@
-// LINT_TAG 68985463EA148EBA5A6F1465B1E31E725D4A48C4765B3163156B4D05D7BA3663
+// LINT_TAG 22002F9548821F4E221A7D7628A306A403711D916054879FBEEF7BD7C63BA24E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -46,7 +46,7 @@ import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
 import './traceableConfiguration/traceableConfiguration';
-import tcSessionVariables from './traceableConfiguration/tcSessionVariables/tcSessionVariables';
+// import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
@@ -313,7 +313,7 @@ export default angular.module('app.components', [
     'workordertraveller',
     // 'app.massdocreassignment',
     'app.configurationInterface',
-    tcSessionVariables.name,
+    // tcSessionVariables.name,
     'app.viewdpmresults',
     'app.snparams',
     // 'app.snnotificationtemplate',

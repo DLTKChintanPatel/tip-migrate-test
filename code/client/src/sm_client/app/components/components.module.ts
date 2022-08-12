@@ -68,6 +68,8 @@ import { TemperatureControllerMaterialModule } from "./temperatureControlledMate
 import { DocumentManagementModule } from "./documentManagement/documentManagement.module";
 import { ErrorModule } from "./error/error.module";
 import { NcTaskPlanTemplateModule } from "./nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate.module";
+import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
+
 
 @NgModule({
   imports: [
@@ -134,11 +136,12 @@ import { NcTaskPlanTemplateModule } from "./nonconformance/ncAdministration/ncGe
     DmTaskPlanTemplateModule,
     NcProcessReportTypeModule,
     CaTaskPlanTemplateModule,
-  SnNotificationTemplateModule,
+    SnNotificationTemplateModule,
     TemperatureControllerMaterialModule,
     DocumentManagementModule,
     ErrorModule,
     NcTaskPlanTemplateModule,
+    TcSessionVariablesModule
   ],
   entryComponents: []
 })
