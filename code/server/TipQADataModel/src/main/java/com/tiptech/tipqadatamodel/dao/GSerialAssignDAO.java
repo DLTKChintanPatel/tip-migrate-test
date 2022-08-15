@@ -1,4 +1,4 @@
-// LINT_TAG 7D763716FD96B403128193DBA6B60E7EA3B52D0EA9589847CA3C2A2F479299E0
+// LINT_TAG 2F852D2115043E184B760FCACB3693FD58A934DDB51E0EA67216106C0270D928
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1884,15 +1884,6 @@ public class GSerialAssignDAO extends BaseDAO {
         }
         response.setSerialNumberAssignmentList(serialNumberAssignmentList);
         return response;
-    }
-    
-    public List<GSerialAssign> getGSerialAssignRecordBySn(String serialnum, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GSerialAssign.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("serialnum", serialnum));
-        List<GSerialAssign> records =  ca.list();
-        return records;
     }
     
     public void updateGSerialAssignSnTransAndSnTransHist(GSerialAssign gSerialAssign, SnTransCurr snTransCurr, List<SnTransHist> snTransHistList, String sn, String pn, String wo, String operator) throws Exception  {

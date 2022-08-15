@@ -28,6 +28,10 @@
       <column name="SPEC_INST_REV" not-null="true" precision="10" scale="0">
       </column>
     </property>
+    <property name="orgGusinessUnit" type="string">
+      <column length="3" name="ORG_BUSINESS_UNIT">
+      </column>
+    </property>
   </class>
 
   <database-object>

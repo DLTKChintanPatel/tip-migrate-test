@@ -1,4 +1,4 @@
-// LINT_TAG 76F1C48BDEC842A5DB45AA17C8554B318D5A8DEAA9AB1C77AB972D4FE43E3865
+// LINT_TAG DE46CD8A114D190F0E7FD35C12A95627412D9AF4A36C4D14A9A80DB5E7EC4731
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -119,6 +119,7 @@ import java.io.IOException;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
@@ -961,8 +962,10 @@ public class TestInspectService {
                     response.setMessage("PLEASE_SERIALNUM");
                     return response;
                 }
-                List<GSerialAssign> gSnAssignList = gSerialAssignDAO.getGSerialAssignRecordBySn(requestData.getSerialnum(), requestData.getBusinessUnit());
-                if(gSnAssignList != null && gSnAssignList.size() > 0) {
+                SnSetupDTO snSetup = snSetupDAO.getSnSetup(request.getBusinessUnit());
+                List <String> duplicateSerials = gSerialAssignDAO.checkForDuplicateSerials(Collections.singletonList(requestData.getSerialnum()),
+                        snSetup.getSnUniqueOrSnPn(), requestData.getPartNumber(), requestData.getBusinessUnit());
+                if(duplicateSerials != null && duplicateSerials.size() > 0) {
                     response.setMessage("DUPLICATE_SN_EXIST");
                     return response;
                 }
@@ -1217,8 +1220,10 @@ public class TestInspectService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GSerialAssign requestData = request.getgSerialAssignRec();
         if(!isNullorEmpty(request.getNewSn()) && !request.getNewSn().equals(requestData.getSerialnum())) {
-            List<GSerialAssign> gSnAssignList = gSerialAssignDAO.getGSerialAssignRecordBySn(request.getNewSn(), requestData.getBusinessUnit());
-            if(gSnAssignList != null && gSnAssignList.size() > 0) {
+            SnSetupDTO snSetup = snSetupDAO.getSnSetup(request.getBusinessUnit());
+            List <String> duplicateSerials = gSerialAssignDAO.checkForDuplicateSerials(Collections.singletonList(request.getNewSn()),
+                    snSetup.getSnUniqueOrSnPn(), request.getNewPn(), request.getBusinessUnit());
+            if(duplicateSerials != null && duplicateSerials.size() > 0) {
                 response.setMessage("DUPLICATE_SN_EXIST");
                 return response;
             }
