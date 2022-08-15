@@ -2570,7 +2570,9 @@ class NcIdentificationController extends NonconformanceController {
             return false;
         }
         let supplierFieldId = [ "ncSupplier" ];
-        let disableWhenSupRestricted = [ "siteCode", "ncContract", "ncProject", "customerNumber" ];
+        // let disableWhenSupRestricted = [ "siteCode", "ncContract", "ncProject", "customerNumber" ];
+        // TWJ-8329 - Enable Contract and Project field for supplier restricted user
+        let disableWhenSupRestricted = [ "siteCode", "customerNumber" ];
         if (this.readOnlyForSupplierRestrictedUser || (supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(element) ) {
             return true;
