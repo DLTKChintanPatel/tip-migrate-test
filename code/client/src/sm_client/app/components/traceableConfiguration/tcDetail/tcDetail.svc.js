@@ -1699,6 +1699,8 @@ class tcDetailService {
                 element.totalRequiredQuantity = associatedWorkOrder.orderQty * element.llQuantity;
             } else if (associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
                 element.totalRequiredQuantity = associatedWorkOrder.orderQty;
+            } else if (associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'A') {
+                element.totalRequiredQuantity = associatedWorkOrder.orderQty * element.llQuantity;
             } else {
                 element.totalRequiredQuantity = element.llQuantity;
             }
