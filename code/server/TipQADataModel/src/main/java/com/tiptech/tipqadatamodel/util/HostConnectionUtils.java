@@ -123,9 +123,12 @@ public final class HostConnectionUtils {
         final Set<String> properties = systemProperties.stringPropertyNames();
         for (final String property : properties) {
             final String propertyValue = systemProperties.getProperty(property);
-            if(property.startsWith("hibernate.")) {
+            if((property.startsWith("hibernate.")) ||
+                    (property.startsWith("oracle.")) ||
+                    (property.startsWith("sqlserver."))) {
                 prop.setProperty(property, propertyValue);
             }
+
 //            if(property.startsWith("hibernate.hikari")) {
 //                prop.setProperty(property, propertyValue);
 //            }
