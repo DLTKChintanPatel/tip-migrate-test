@@ -1,7 +1,457 @@
 <!-- --ignore-html-conversion -->
+<div id="ncPageContainer">
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            <li>
+                <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+                <i class="fa fa-circle"></i>
+            </li>
+            <li>
+                <a uiSref="app.nonconformance.ncidentification">{{vari[0].NONCONFORMANCE}}</a>
+            </li>
+        </ul>
+    </div>
+
+    <div>
+        <h4 class="header-contents" style="margin: 0px;">
+            <div class="hidden-xs" style="display: inline-block;">
+                <span class="left-menu-icon">
+                    <img src="images/icons/black_icons/nonconformance_black.png" title="Nonconformance">
+                </span>
+            </div>
+            <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].NCNUMBER}}">{{vari[0].NCNUMBER}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncnumber}}">{{domain.headerInfo.ncnumber}}</div>
+            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+            <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STATUS}}">{{vari[0].STATUS}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 4em; display: inline-block;" attr.title="{{vari[0][domain.headerInfo.ncStatus]}}">{{domain.headerInfo.ncStatus}}</div>
+            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+            <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].ASSIGNED_TO}}">{{vari[0].ASSIGNED_TO}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncWhoResp}}">{{domain.headerInfo.ncWhoResp}}</div>
+            <div class="hidden-xs" style="display: inline-block;">
+                <a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+            </div>
+            <div class="hidden-xs" style="display: inline-block;">
+                <a class="open-detail" data-toggle="modal" data-target="#NcHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
+            </div>
+            <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}">
+                <button [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
+                <!-- <a class="Copy" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></a> -->
+            </div>
+            <!-- <div class="btn" title="Copy" [disabled]="!allowCopyToClipboard()" (click)="copyToClipboard()"><i class="far fa-clipboard"></i></div> -->
+            <div class="pull-right">
+                <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-lock fa-lg"></i></button>
+                <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedNcsn != 0 || domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-unlock fa-lg"></i></button>
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="!canCreate()" (click)="createNc()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
+                <!-- future report button -->
+                <button class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <!-- <button class="btn" title="Download" [disabled]="!allowPrintReport()" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
+                <!-- <button class="btn" title="Download" (click)="downloadDailyActivity()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
+            </div>
+        </h4>
+    </div>
+    <div class="row">
+        <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
+            <button class="btn btn-md btn-primary" (click)="createCa()" [disabled]="!domain.isCreateCAEnabled() || ncStatus == 'VD' || domain.hasCanumber || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].CREATE_CA}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].PRINT_LABEL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" [disabled]="!allowPrintLabel() || domain.headerInfo.ncStatus == 'VD'" (click)="handlePrintLabelOption()">{{vari[0].PRINT_LABEL}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignNcPrompt()" [disabled]="!isReassignEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="splitNcPrompt()" [disabled]="!isSplitEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].SPLIT_NC}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].PO_DISTRIBUTION}}" (click)="getPurchasingDetailInfo() || ncStatus == 'VD'" [disabled]="!isPurchasingDetailEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].PO_DISTRIBUTION}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse() || !domain.relatedNcTypeAllowsEdit" (click)="reverseNc()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
+            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!allowSubscription() || domain.headerInfo.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit" (click)="showNcSubscription()">{{vari[0].SUBSCRIPTION}}</button> -->
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].MODIFY_KEY_DATA}}" [disabled]="!allowModifyKeyData() || !domain.relatedNcTypeAllowsEdit" (click)="showModifyKeyData()">{{vari[0].MODIFY_KEY_DATA}}</button>
+            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="openWorkflowModal() || domain.headerInfo.ncStatus == 'VD'">{{vari[0].WORKFLOW}}</button> -->
+            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openNcLetterModal()" >{{vari[0].LINE_LETTER_DETAILS}}</button> -->
+            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcUpdating || !domain.relatedNcTypeAllowsEdit" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
+        </div>
+    </div>
+
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="ncList" role="presentation" uiSref-active="active" style="max-width:6em">
+                <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.nonconformance.nclist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].LIST}}
+                    </a>
+            </li>
+            <li id="ncIdentification" role="presentation" uiSref-active="active" style="max-width:12em">
+                <a id="tab_2" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.nonconformance.ncidentification"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].IDENTIFICATION}}
+                    </a>
+            </li>
+            <li id="ncDiscrepancy" role="presentation" uiSref-active="active" style="max-width:12em" *ngIf="canViewDiscrepancy()">
+                <a id="tab_3" attr.title="{{vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel" uiSref="app.nonconformance.ncdiscrepancy"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].DISCREPANCY}}
+                    </a>
+            </li>
+            <li id="ncCauseCorrectiveAction" role="presentation" uiSref-active="active" style="max-width:19em" *ngIf="userData.menuAccessMap.NCtsCauseCorrect349 && userData.menuAccessMap.NCtsCauseCorrect349 != 'N' && !isMoveWcaToCls()">
+                <a id="tab_4" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" uiSref="app.nonconformance.nccausecorrectiveaction"
+                    aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncCauseCorrectiveAction')}">
+                        {{vari[0].CAUSE_CORRECTIVE_ACTION}}
+                    </a>
+            </li>
+            <li id="ncDisposition" role="presentation" uiSref-active="active"  style="max-width:11em" *ngIf="userData.menuAccessMap.NCtsDisposition349 && userData.menuAccessMap.NCtsDisposition349 != 'N'">
+                <a id="tab_5" attr.title="{{vari[0].DISPOSITION}}" class="inner_tab wrap-lablel" uiSref="app.nonconformance.ncdisposition"
+                    aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncDisposition')}">
+                        {{vari[0].DISPOSITION}}
+                    </a>
+            </li>
+            <li id="ncApprovals" role="presentation" uiSref-active="active"  style="max-width:19em" *ngIf="userData.menuAccessMap.NCtsApprovals349 && userData.menuAccessMap.NCtsApprovals349 != 'N'">
+                    <a id="tab_6" attr.title="{{vari[0].NC_APPROVALS}}" class="inner_tab wrap-lablel" uiSref="app.nonconformance.ncapprovals"
+                        aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncApprovals')}">
+                            {{vari[0].NC_APPROVALS}}
+                        </a>
+            </li>
+            <li id="ncCauseCorrectiveAction_" role="presentation" uiSref-active="active" style="max-width:19em" *ngIf="userData.menuAccessMap.NCtsCauseCorrect349 && userData.menuAccessMap.NCtsCauseCorrect349 != 'N' && isMoveWcaToCls()">
+                <a id="tab_9" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" uiSref="app.nonconformance.nccausecorrectiveaction"
+                    aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncCauseCorrectiveAction')}">
+                        {{vari[0].CAUSE_CORRECTIVE_ACTION}}
+                    </a>
+            </li>
+            <li id="ncClosure" role="presentation" uiSref-active="active" style="max-width:8em" *ngIf="userData.menuAccessMap.NCtsClosure349 && userData.menuAccessMap.NCtsClosure349 != 'N'">
+                <a id="tab_7" attr.title="{{vari[0].CLOSURE}}" class="inner_tab wrap-lablel" uiSref="app.nonconformance.ncclosure"
+                    aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncClosure')}">
+                        {{vari[0].CLOSURE}}
+                    </a>
+            </li>
+            <li id="ncActionHistory" role="presentation" uiSref-active="active" style="max-width:12em" [attr.disabled]="!(userData.menuAccessMap.NCfrmNcProcess65 && userData.menuAccessMap.NCfrmNcProcess65 != 'N')" [hidden]="(userData.suppliers.length > 0)">
+                <a id="tab_8" attr.title="{{vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.nonconformance.ncactionhistory"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vari[0].ACTION_HISTORY}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+
+    <div class="modal" id="NcHeaderDetail" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            {{vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{domain.headerInfo.ncsn}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                            {{vari[0].STATUS}}: <span class="blue-text">{{domain.headerInfo.ncStatus}}</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            {{vari[0].REVISION}}: <span class="blue-text">{{domain.headerInfo.revision}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                            {{vari[0].ASSIGNED_TO}}: <span class="blue-text">{{domain.headerInfo.ncWhoResp}}</span><a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            {{vari[0].REVISION_LETTER}}: <span class="blue-text">{{domain.headerInfo.ncRev}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                            {{vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{domain.headerInfo.businessUnit}}</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            {{vari[0].NC_TYPE}}: <span class="blue-text">{{ncType}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                            {{vari[0].DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo.dateModified}}</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            {{vari[0].TYPE_REVISION}}: <span class="blue-text">{{domain.headerInfo.ncTypeRev}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                            {{vari[0].REVISED_BY}}: <span class="blue-text">{{domain.headerInfo.whoModified}}</span><a class="open-assignTo" (click)="drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            {{vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{domain.headerInfo.ncSupplier}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                            {{vari[0].SITE_CODE}}: <span class="blue-text">{{domain.headerInfo.siteCode}}</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            {{vari[0].GENERATED_FROM}}: <span class="blue-text">{{domain.headerInfo.modLinkFrom}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].DONE}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- NC Type Select -->
+<div class="modal" id="NcTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_AN_NC_TYPE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tip-grid-angular
+                                    #ncTypeGrid
+                                    [gridContainer]="ncTypeListGridContainer"
+                                    [stateGenericName]="ncTypeListGenericName"
+                                    [gridConfig]="ncTypeListGridConfig"
+                                    [gridHelper]="ncTypeListGridHelper"
+                                    [lang]="vari[0]"
+                                    [results]="ncTypeListGridData"
+                                ></tip-grid-angular>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal" (click)="ncTypeSelectCancelClick()">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="typeSelectOkDisabled()" 
+                    [hidden]="domain.pwAdmin.allowDocumentCreation =='F'" (click)="ncTypeSelectOkClick()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Nc Document Reversal: Warning Model -->
+<div class="modal" id="ncDocumentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vari[0].DOCUMENT_REVERSALS}}</h5>
+        </div>
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vari[0].NONCONFORMANCE).replace('%2%', documentReversalNcStatus)}}</div>
+                <div class="row" [hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
+                    <hr>
+                    <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <dx-html-editor 
+                            #documentReversalCommentsContainer
+                            [(value)]="documentReversalCommentModel"
+                        ></dx-html-editor>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- forceReassignModal model -->
+<div class="modal" id="forceReassignModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tip-grid-angular 
+                            #forceReassignGrid
+                            [gridContainer]="forceReassignContainer"
+                            [gridConfig]="forceReassignGridConfig"
+                            [lang]="vari[0]"
+                            [results]="forceReassignGridData"
+                        ></tip-grid-angular>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" (click)="forceReassignClickCancel()">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK}}" (click)="forceReassignClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 
+<!-- Split Modal -->
+<div class="modal" id="splitTypeChoice" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 400px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].SPLIT_NC_SELECT}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">
+                    <input type="checkbox" [(ngModel)]="splitBySerial" [disabled]="!canSplitBySerial" (ngModelChange)="splitChange('serial')">
+                    <label>{{vari[0].SPLIT_BY_SERIAL}}</label>
+                </div>
+                <div class="row">
+                    <input type="checkbox" [(ngModel)]="splitByLot" [disabled]="!canSplitByLot" (ngModelChange)="splitChange('lot')">
+                    <label>{{vari[0].SPLIT_BY_LOT}}</label>
+                </div>
+                <div class="row">
+                    <input type="checkbox" [(ngModel)]="splitByLetter" [disabled]="!canSplitByLetter" (ngModelChange)="splitChange('letter')">
+                    <label>{{vari[0].SPLIT_BY_LETTER}}</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" [disabled]="!(splitBySerial || splitByLot || splitByLetter)" (click)="ncSplitTypeClickOK()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="ncSplitTypeCancel()">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Serial/Traceable Split Modal -->
+<div class="modal" id="splitTraceChoose" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{splitLabel}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row margin-btn-rows">
+                    <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].NCNUMBER}}">{{vari[0].NCNUMBER}} : &nbsp;</div>
+                    <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncnumber}}">{{domain.headerInfo.ncnumber}}</div>
+                    <div class="pull-right">
+                        <button type="button" class="btn btn-primary" [disabled]="!splitSelectCount" (click)="ncTraceSplitClickOK()">{{vari[0].OK}}</button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="ncSplitTypeCancel()">{{vari[0].CANCEL}}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tip-grid-angular 
+                            #splitGrid
+                            [gridContainer]="splitGridContainer"
+                            [gridConfig]="splitGridConfig"
+                            [lang]="vari[0]"
+                            [results]="splitGridData"
+                        ></tip-grid-angular>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Letter Split Modal -->
+<div class="modal" id="splitLetterChoose" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 800px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{splitLabel}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4">
+                        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].NCNUMBER}}">{{vari[0].NCNUMBER}} : &nbsp;</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncnumber}}">{{domain.headerInfo.ncnumber}}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].NC_QUANTITY}}">{{vari[0].NC_QUANTITY}} : &nbsp;</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.ncData.ncRecord.ncQtyNc}}">{{domain.ncData.ncRecord.ncQtyNc}}</div>
+                    </div>
+                    <div class="col-md-4 pull-right">
+                        <button type="button" class="btn btn-primary" [disabled]="!splitSelectCount" (click)="ncLetterSplitClickOK()">{{vari[0].OK}}</button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="ncSplitTypeCancel()">{{vari[0].CANCEL}}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tip-grid-angular 
+                            #splitLetterGrid
+                            [gridContainer]="splitLetterContainer"
+                            [gridConfig]="splitLetterConfig"
+                            [lang]="vari[0]"
+                            [results]="splitLetterData"
+                        ></tip-grid-angular>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modify key data Modal -->
+<div class="modal" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].MODIFY_KEY_DATA}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-bottom: 15px;">
+                    <div class="pull-right">
+                        <button class="btn" title="Beginning" [disabled]="!allowKeyDataFirst()" (click)="firstKeyData()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" [disabled]="!allowKeyDataLast()" (click)="lastKeyData()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="Save" [disabled]="!canSaveKeyData()" (click)="saveKeyData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" [disabled]="!canCancelKeyData()" (mousedown)="cancelKeyDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    </div>
+                </div>
+                <div class="row">
+                    <tip-grid-angular 
+                        #modifyKeyDataGrid
+                        [gridContainer]="keyDataGridContainer"
+                        [gridConfig]="keyDataGridConfig"
+                        [lang]="vari[0]"
+                        [results]="keyDataGridData"
+                    ></tip-grid-angular>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="modifyKeyDataClickCancel()">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 <tip-audit-trail [vari]="vari" (loadAuditDataSegment)="populateDataSegmentsForAudit($event)"></tip-audit-trail>
+
+<tip-download-file [vari]="vari"></tip-download-file>
+<tip-email-report [vari]="vari"></tip-email-report>
+<tip-sfe-clock [lang]="vari[0]"></tip-sfe-clock>
+
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
+    [fromModuleScreen]="reassignFindFormSettings.fromModule"
+    [approvalOnly]="reassignFindFormSettings.approvalOnly"
+    [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
+    [parentType]="reassignFindFormSettings.parentType"
+    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
+    (onReassign)="reassignNc($event)"
+    [parentScope]="thisContext"></tip-reassignee-find-form>

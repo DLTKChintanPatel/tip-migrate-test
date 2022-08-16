@@ -1591,7 +1591,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         }, 0);
     }
 
-    runClockOn(userId, domain, userData, fromGroupManagement) {
+    runClockOn(userId, domain, userData, fromGroupManagement: boolean) {
         $log.info("performClockOn");
         if (fromGroupManagement) {
             //there is no requirement for clock on group managemnent
@@ -1606,9 +1606,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.userData = userData;
         if (this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
             //Run multi
-            return this.clockOn(true);
+            return firstValueFrom(this.clockOn(true));
         } else {
-            return this.clockOn();
+            return firstValueFrom(this.clockOn());
         }
     }
     

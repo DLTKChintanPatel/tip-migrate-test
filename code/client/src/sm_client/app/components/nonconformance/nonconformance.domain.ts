@@ -3,15 +3,17 @@
 import $log from 'hlog';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
+import { SfeClock } from '../../common/dataservice/domain/sfeClock.model';
+import { NonconformanceDTO } from '../../common/dataservice/dto/nonconformanceDTO.model';
 
-export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS";
+export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED";
 
 @Injectable({
     providedIn: "root"
 })
 export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any> implements DomainInterface {
     ncResults: any; 
-    ncData: any;
+    ncData: NonconformanceDTO;
     siState: any;
     ncType: any; 
     ncSerailMasterList: any; 
@@ -56,7 +58,16 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     userHasViewAccessNcType: boolean;
     relatedNcTypeAllowsEdit: boolean;
     supplierRestrictionObj: boolean;
+    isNcCreateInit: boolean;
+    ncTypeModified: boolean;
     recordLockStatusMessage: string;
+    externalDomain: any;
+    dispositionManagerDispositionChanged: boolean;
+    sfeWorkOrder: any;
+    sfeOperation: any;
+    sfeClockState: SfeClock;
+    stateToReturn: string;
+    parentncsn: number;
     displayLabelID: {
         "supplier":     string;
         "siteCode":     string;
@@ -69,7 +80,27 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         "poNumber":     string;
         "partFamily":   string;
         "partRevision": string;
-        "lotResult":    string };
+        "lotResult":    string 
+    };
+    headerInfo: {
+        revision?: number;
+        ncStatus?: string;
+        ncType?: string;
+        ncTypeRev?: number;
+        whoModified?: string;
+        dateModified?: string;
+        ncWhoResp?: string;
+        ncSupplier?: string;
+        siteCode?: string;
+        businessUnit?: string;
+        modLinkFrom?: string;
+        ncnumber?: string;
+        ncsn?: number;
+        ncSubscriptionNcsn?: number;
+        keyDataNcsn?: number;
+        ncRev?: string;
+    };
+
 
     constructor () {
         super();
@@ -155,19 +186,19 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return this.selectedListRow;
     }
 
-    setSelectedListRow ( selectedListRow ) {
+    setSelectedListRow(selectedListRow) {
         this.selectedListRow = selectedListRow;
     }
 
-    setNcList (ncList) {
+    setNcList(ncList) {
         this.ncResults = ncList;
     }
 
-    getNcList () {
+    getNcList() {
         return this.ncResults;
     }
 
-    setNcData (result) {
+    setNcData (result: NonconformanceDTO) {
         this.ncData = result;
     }
 
@@ -307,7 +338,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return ((this.ncData && this.ncData.ncHoldRel && this.ncData.ncHoldRel.isOnHold == 'T') ? true : false);
     }
 
-    setReassignEnabled ( reassignEnabled ) {
+    setReassignEnabled(reassignEnabled: boolean): void {
         this.reassignEnabled = reassignEnabled;
     }
 
@@ -315,7 +346,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return (!obj || Object.keys(obj).length <= 0);
     }
 
-    isTabDisabled (tabName) {
+    isTabDisabled(tabName) {
         let flg = false;
         if ("ncCauseCorrectiveAction" == tabName) {
             flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateNca == "F";
@@ -332,10 +363,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     clearProcessReportTypeLists() {
         this.ncProcessTypeList = null;
         this.ncTypeToNcProcessReportList = null;
-    }
-
-    static factory () {
-        return new NonconformanceDomain();
     }
 }
 

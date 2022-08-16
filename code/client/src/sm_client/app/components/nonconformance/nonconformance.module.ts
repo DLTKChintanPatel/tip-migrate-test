@@ -1,15 +1,38 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
+import { UIRouterModule } from "@uirouter/angular";
 
 import { NcAdministrationModule } from "./ncAdministration/ncAdministration.module";
 import { NonconformanceComponent } from "./nonconformance.component";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
+import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
+import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { FormsModule } from "@angular/forms";
+import { nonconformanceState } from "./nonconformance.state";
+import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
     imports: [
         CommonModule,
+        FormsModule,
         TipAuditTrailModule,
         NcAdministrationModule,
+        TipDownloadFileModule,
+        TipEmailReportModule,
+        TipSfeClockModule,
+        GridModule,
+        DxHtmlEditorModule,
+        ReassigneeFindFormModule,
+        TipInfoDrilldownModule,
+        UIRouterModule.forChild({
+            states: [
+                nonconformanceState
+            ]
+          }),
     ],
     declarations: [NonconformanceComponent],
 })
