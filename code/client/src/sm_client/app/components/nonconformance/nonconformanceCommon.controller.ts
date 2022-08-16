@@ -12,6 +12,8 @@ import { firstValueFrom } from "../../utils/observableUtils";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { NonconformanceDTO } from "../../common/dataservice/dto/nonconformanceDTO.model";
 import { NonconformanceGetRequestDTO } from "../../common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { Nonconform } from "../../common/dataservice/domain/nonconform.model";
+import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
 
 
 export class NonconformanceCommonController extends BaseComponentController {
@@ -76,7 +78,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
-    lockNc(ncsn: number): Promise<boolean> {
+    lockNc(ncsn: number): Promise<RecordLockStatusDTO> {
         if (ncsn) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -144,7 +146,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.navigateToPage('ncidentification', params, reload);
     }
 
-    navigateToPage(pageName: string, params, reloadPage: boolean) {
+    navigateToPage(pageName: string, params?: any, reloadPage?: boolean) {
         let pagePath = this.stateInfoService.getCurrentState();
         if (pagePath.indexOf('app.nonconformance') != -1) {
             pagePath = 'app.nonconformance.' + pageName;
@@ -256,7 +258,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
     
-    unlockNc(ncsn: number, cleanup?: boolean) {
+    unlockNc(ncsn: number, cleanup?: boolean, hideLoadPanel?: boolean) {
         // if ( this.domain.lockedNcsn != 0 ) {
         if (ncsn != 0) {
             let params = {
@@ -361,7 +363,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
-    setHeaderInfo(rowData): void {
+    setHeaderInfo(rowData: Nonconform): void {
         if (rowData) {
             this.domain.headerInfo.revision = rowData.revision;
             this.domain.headerInfo.ncRev = rowData.ncRev;

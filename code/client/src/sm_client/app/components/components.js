@@ -2,7 +2,7 @@
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
-import './nonconformance/nonconformance';
+import 'devextreme/dist/js/dx.all';
 //import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 //import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 // import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
@@ -185,7 +185,6 @@ import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 
 export default angular.module('app.components', [
-    'app.nonconformance',
     'app.complainthandling',
     'app.nctypesetup',
     //'app.contracttoprogramrelation',

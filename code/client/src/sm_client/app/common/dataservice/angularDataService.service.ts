@@ -1086,6 +1086,10 @@ import {CaTypeHistListResponseDTO } from './dto/caTypeHistListResponseDTO.model'
 import {CaTypeUpdateSaveRequestDTO } from './dto/caTypeUpdateSaveRequestDTO.model';
 import {CaTypeUpdateSaveResponseDTO } from './dto/caTypeUpdateSaveResponseDTO.model';
 import { GetNcTypeToNcProcessReportTypeResponseDTO } from './dto/getNcTypeToNcProcessReportTypeResponseDTO.model';
+import { NonconformSplitTraceResponseDTO } from './dto/nonconformSplitTraceResponseDTO.model';
+import { NonconformSplitTraceRequestDTO } from './dto/nonconformSplitTraceRequestDTO.model';
+import { NonconformSplitLetterResponseDTO } from './dto/nonconformSplitLetterResponseDTO.model';
+import { NonconformSplitLetterRequestDTO } from './dto/nonconformSplitLetterRequestDTO.model';
 
 
 @Injectable({
@@ -4502,6 +4506,14 @@ export class AngularDataService {
         } else {
             return this.doPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
         }
+    }
+
+    splitNcTraceable(params: NonconformSplitTraceRequestDTO) {
+        return this.doPut<NonconformSplitTraceResponseDTO>('nc/splitTraceable', params);
+    }
+
+    splitNcLetter(params: NonconformSplitLetterRequestDTO) {
+        return this.doPut<NonconformSplitLetterResponseDTO>('nc/splitLetter', params);
     }
 }
 
