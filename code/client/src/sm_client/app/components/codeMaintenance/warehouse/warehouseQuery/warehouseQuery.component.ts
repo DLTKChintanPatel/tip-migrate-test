@@ -1,0 +1,108 @@
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import $log from 'hlog';
+import { WarehouseCommonController } from "../warehouseCommon.controller";
+import { WarehouseDomain } from "../warehouse.domain";
+import { WarehouseQueryService } from "./warehouseQuery.service";
+import { LocationFindFormComponent } from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { GetWarehouseListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getWarehouseListRequestDTO.model";
+import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
+import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+
+@Component({
+    selector: 'warehouse-query',
+    templateUrl: './warehouseQuery.html',
+})
+
+export class WarehouseQuery extends WarehouseCommonController implements OnInit, OnDestroy{
+    warehouseQueryService: WarehouseQueryService;
+    dataService: DataService;
+    domain: WarehouseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+
+    @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;
+
+    constructor(warehouseQueryService: WarehouseQueryService, dataService: DataService, warehouseDomain: WarehouseDomain,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("warehouseQuery", dataService, uiRouter, warehouseDomain, tipSharedService);
+        this.warehouseQueryService = warehouseQueryService;
+        this.dataService = dataService;
+        this.domain = warehouseDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData() {
+        $log.info('queryData');
+        let params : GetWarehouseListRequestDTO = {
+            "warehouse":    this.domain.queryData.warehouse,
+            "location":     this.domain.queryData.location,
+            "country":      this.domain.queryData.country,
+            "rStatus":      this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "includeChild": this.domain.includeChild
+        };
+
+        if (!(this.domain.queryData.reqBaanAutomation == undefined || this.domain.queryData.reqBaanAutomation == null)) {
+            params.reqBaanAutomation = this.domain.queryData.reqBaanAutomation ? 'T' : 'F';
+        }
+        if (!(this.domain.queryData.autoCompleteReceiver == undefined || this.domain.queryData.autoCompleteReceiver == null)) {
+            params.autoCompleteReceiver = this.domain.queryData.autoCompleteReceiver ? 'T' : 'F';
+        }
+
+        this.warehouseQueryService.getWarehouseList(params)
+            .subscribe(data => {
+                $log.info('warehouseList: ', data);
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let modifiedData = data.warehouseList.map((row: { [key: string]: any }) => {
+                        row.reqBaanAutomation = row.reqBaanAutomation == 'T' ? true : false;
+                        row.autoCompleteReceiver = row.autoCompleteReceiver == 'T' ? true : false;
+                        row.costpointLeftpadRisn = row.costpointLeftpadRisn == 'T' ? true : false;
+                        return row;
+                    });
+                    this.domain.originalGridData = modifiedData;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.navToTab('list');
+                }
+            });
+    }
+
+    clearQuery() {
+        $log.info('clearQuery');
+        this.domain.queryData = {};
+        this.domain.active = true;
+    }
+
+    openLocationFindForm() {
+        this.locationFindForm.showFindForm();
+    }
+
+    locationFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.queryData.location = selectedRows[0].locateCode;
+        }
+    }
+
+    checkBoxToggled(data) {
+        
+    }
+}

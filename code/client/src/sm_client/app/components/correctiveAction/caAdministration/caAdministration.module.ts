@@ -2,6 +2,7 @@ import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { CaReportsModule } from "./caReports/caReports.module";
 import { CaLetterModule } from "./caModuleSetup/caLetter/caLetter.module";
+import { CaTypeModule } from "./caModuleSetup/caType/caType.module";
 
 
 @NgModule({
@@ -9,6 +10,7 @@ import { CaLetterModule } from "./caModuleSetup/caLetter/caLetter.module";
         CommonModule,
         CaReportsModule,
         CaLetterModule,
+        CaTypeModule
     ],
     declarations: [],
 })

@@ -926,7 +926,7 @@ class BaseComponentController {
     // in this case, if user does not have access to none of the menu items, then the application will mark that as unauthorized
     // if the user has access to either of the menu, then user should still see the screen
     // Reference: TWJ-1047
-    validateUnAuthorizedAccessForMultipleMenuItems(menuItems, errorMsg) {
+    validateUnAuthorizedAccessForMultipleMenuItems(menuItems, errorMsg?: string) {
         let unAuthorizedMenus = menuItems.filter(key => lodash.get(this, `userData.menuAccessMap[${key}].accessType`, 'N') == 'N');
         if (unAuthorizedMenus.length == menuItems.length) {
             this.navigateToUnAuthorizedState(errorMsg);
@@ -935,7 +935,7 @@ class BaseComponentController {
         return true;
     }
 
-    validateUnAuthorizedAccess(menuItem, errorMsg) {
+    validateUnAuthorizedAccess(menuItem: string, errorMsg?: string) {
         let accessType = this.userData && this.userData.menuAccessMap[menuItem]
             ? this.userData.menuAccessMap[menuItem].accessType : "N";
         if (accessType == "N") {

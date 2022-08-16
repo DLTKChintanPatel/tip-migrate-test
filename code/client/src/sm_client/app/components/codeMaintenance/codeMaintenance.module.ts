@@ -116,6 +116,7 @@ import { GtCalibrationScheduleModule } from "./gtCalibrationSchedule/gtCalibrati
 import { GtInactiveToolsModule } from "./gtInactiveTools/gtInactiveTools.module";
 import { GtOverdueAssetsModule } from "./gtOverdueAssets/gtOverdueAssets.module";
 import { GtPmHistoryModule } from "./gtPmHistory/gtPmHistory.module";
+import { WarehouseModule } from "./warehouse/warehouse.module";
 
 
 
@@ -135,6 +136,7 @@ import { GtPmHistoryModule } from "./gtPmHistory/gtPmHistory.module";
     DesignAuthorityModule,
     FactoryCodeModule,
     FracasModule,
+    WarehouseModule,
     BinLocationModule,
     ProductGroupModule,
     WorkCenterModule,

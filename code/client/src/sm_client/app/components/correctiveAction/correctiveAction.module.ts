@@ -7,12 +7,13 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { DxHtmlEditorModule } from "devextreme-angular";
+import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { UIRouterModule } from "@uirouter/angular";
 import { correctiveActionState } from "./correctiveAction.state";
 import { CorrectiveActionComponent } from "./correctiveAction.component";
 import { CaListModule } from "./caList/caList.module";
+import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 
 
 @NgModule({
@@ -24,7 +25,9 @@ import { CaListModule } from "./caList/caList.module";
         TipAuditTrailModule,
         TipDownloadFileModule,
         DxHtmlEditorModule,
-        // ReassigneeFindFormModule,
+        ReassigneeFindFormModule,
+        LoginIdFindFormModule,
+        DxTextBoxModule,
         CaAdministrationModule,
         CaProcessReportTypeModule,
         CaListModule,

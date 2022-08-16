@@ -1,16 +1,27 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix"
-                        ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && vm.userData.businessUnitObj.buIsMasterBu == 'T'" ng-model="vm.domain.includeChild"></div>
+                    <dx-check-box 
+                        (onValueChanged)="checkBoxToggled($event)" 
+                        [(value)]="domain.includeChild"
+                        [visible]="userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T'"
+                        text={{vari[0].INCLUDE_CHILD_BU}}
+                        class="dx-check-box-font-fix">
+                    </dx-check-box>
                 </label>
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.active" class="dx-check-box-font-fix"></div>
+                    <dx-check-box
+                        (onValueChanged)="checkBoxToggled($event)"
+                        [(value)]="domain.active"
+                        text={{vari[0].ACTIVE}}
+                        class="dx-check-box-font-fix">
+                    </dx-check-box>
+                    <!-- <div dx-check-box='{value: true, text: vari[0].ACTIVE}' [(ngModel)]="domain.active" class="dx-check-box-font-fix"></div> -->
                 </label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -18,44 +29,60 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].WAREHOUSE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.warehouse" maxlength='8'  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].WAREHOUSE, 'Warehouse', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:0')" />
+                <label>{{vari[0].WAREHOUSE}}</label>
+                <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.warehouse" maxlength='8'  name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:0')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.location" maxlength='60'  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:1')" />
-                <span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label>{{vari[0].LOCATION_CODE}}</label>
+                <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.location" maxlength='60'  name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:1')" />
+                <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].COUNTRY}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.country" maxlength='3'  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY, 'Country', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:2')" />
+                <label>{{vari[0].COUNTRY}}</label>
+                <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.country" maxlength='3'  name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].COUNTRY, 'Country', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:2')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div id="automateInspectCheckBox" dx-check-box='{value: null, onValueChanged: checkBoxToggled, text: vm.vari[0].AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS}'
-            ng-model="vm.domain.queryData.reqBaanAutomation" ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS, 'Automate_Inspection', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:3')" ></div>
+            <dx-check-box
+                id="automateInspectCheckBox"
+                (onValueChanged)="checkBoxToggled($event)"
+                text={{vari[0].AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS}}
+                [(value)]="domain.queryData.reqBaanAutomation"
+                (focus)="helpModalListener(vari[0].AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS, 'Automate_Inspection', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:3')">
+            </dx-check-box>
+            <!-- <div id="automateInspectCheckBox" dx-check-box='{value: null, onValueChanged: checkBoxToggled, text: vari[0].AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS}'
+            [(ngModel)]="domain.queryData.reqBaanAutomation" (focus)="helpModalListener(vari[0].AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS, 'Automate_Inspection', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:3')" ></div> -->
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div id="automateCompleteReceiverCheckBox" dx-check-box='{value: null, onValueChanged: checkBoxToggled, text: vm.vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE}'
-            ng-model="vm.domain.queryData.autoCompleteReceiver" ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ASSOCIATED_WITH_THIS_WAREHOUSE, 'Automatically_Complete_All_Receivers', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:4')" ></div>
+            <dx-check-box
+                id="automateCompleteReceiverCheckBox"
+                (onValueChanged)="checkBoxToggled($event)"
+                text={{vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE}}
+                [(value)]="domain.queryData.autoCompleteReceiver"
+                (focus)="helpModalListener(vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ASSOCIATED_WITH_THIS_WAREHOUSE, 'Automatically_Complete_All_Receivers', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:4')">
+            </dx-check-box>
+            <!-- <div id="automateCompleteReceiverCheckBox" dx-check-box='{value: null, onValueChanged: checkBoxToggled, text: vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE}'
+            [(ngModel)]="domain.queryData.autoCompleteReceiver" (focus)="helpModalListener(vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ASSOCIATED_WITH_THIS_WAREHOUSE, 'Automatically_Complete_All_Receivers', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:4')" ></div> -->
         </div>
     </div>
 
 </div>
 
-<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
+<tip-location-find-form
+    [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)">
+</tip-location-find-form>

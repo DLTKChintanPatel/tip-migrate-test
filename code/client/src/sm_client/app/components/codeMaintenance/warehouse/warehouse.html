@@ -1,100 +1,43 @@
+<!-- Add HTML here -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
             <div class="col-md-3">
-                <label>{{vm.vari[0].WAREHOUSE}}</label>
+                <label>{{vari[0].WAREHOUSE}}</label>
             </div>
             <div class="col-md-5">
-                <input type="text" class="form-control" readonly ng-value="vm.domain.newRecord ? '' : vm.domain.currentSelectedRecord.warehouse" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].WAREHOUSE, 'Warehouse', 'ec4115b8cda26f4677fb12114bd76e75ca35b9002449f4cf1345cda94bd15d12:0')" >
+                <input type="text" class="form-control" readonly [(value)]="domain.newRecord ? '' : domain.currentSelectedRecord.warehouse" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', 'ec4115b8cda26f4677fb12114bd76e75ca35b9002449f4cf1345cda94bd15d12:0')" >
             </div>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.readOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
-                    ng-click="vm.createNewWarehouse()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.readOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
-                    ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="!domain.saveDataDisable || domain.readOnly" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                    (click)="createNewWarehouse()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.readOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                    (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.readOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
-                    ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.readOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
-                    ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.readOnly" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                    (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.readOnly" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                    (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
 
                 <button class="btn btn-primary" title="Reactivate"
-                    ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || vm.domain.readOnly"
-                    ng-hide="!vm.domain.currentSelectedRecord.rstatus || vm.domain.currentSelectedRecord.rstatus != 'I'"
-                    ng-click="vm.reactivateSelectedRecord()"> {{ vm.vari[0].REACTIVATE }} </i></button>
+                    [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit || domain.readOnly"
+                    [hidden]="!domain.currentSelectedRecord.rstatus || domain.currentSelectedRecord.rstatus != 'I'"
+                    (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }}</button>
             </div>
         </div>
     </div>
-</div>
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_warehouse_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.codemaintenance.warehouse.warehousequery" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].QUERY}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_warehouse_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.codemaintenance.warehouse.warehouselist" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active" ng-hide="!vm.showPartNumberRelation">
-                <a id="nav_tab_warehouse_partnumber" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
-                   ui-sref="app.codemaintenance.warehouse.warehousepartnumber" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].PART_NUMBER_RELATION}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_warehouse_form" ng-attr-title="{{vm.vari[0].WAREHOUSE}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.codemaintenance.warehouse.warehouseformview" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].WAREHOUSE}}
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
-    </div>
-</div>
-
-
-<!-- CM Delete Warning -->
-<div class="modal" id="cmWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSelectedRecord()">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Warning -->
-<div class="modal" id="warningWarehouse" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
+    <tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
 </div>
