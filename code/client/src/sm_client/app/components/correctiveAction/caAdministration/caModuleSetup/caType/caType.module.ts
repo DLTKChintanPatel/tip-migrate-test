@@ -5,6 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { caTypeState } from "./caType.state";
 import { CaType } from "./caType.component";
 import { CaTypeListModule } from "./caTypeList/caTypeList.module";
+import { CaTypeActivationModule } from "./activation/activation.module";
 
 @NgModule({
   imports: [
@@ -16,6 +17,7 @@ import { CaTypeListModule } from "./caTypeList/caTypeList.module";
       ]
     }),
     CaTypeListModule,
+    CaTypeActivationModule
   ],
   declarations: [ CaType ],
   entryComponents: []

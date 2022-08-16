@@ -60,7 +60,7 @@
                 <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
                 <button class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" *ngIf="!(domain.currentSelectedRecord.rstatus == 'I')" ng-mousedown="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" *ngIf="!(domain.currentSelectedRecord.rstatus == 'I')" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
             </div>
         </div>
     </div>

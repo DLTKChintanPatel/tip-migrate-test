@@ -153,8 +153,8 @@ export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any>
         this.caTypeGridData = originalGridData;
     }
 
-    setCurrentCaTypeGridResults(currentApqTypeGridResults: any[]) {
-        this.caTypeGridResults = currentApqTypeGridResults;
+    setCurrentCaTypeGridResults(currentCaTypeGridResults: any[]) {
+        this.caTypeGridResults = currentCaTypeGridResults;
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: any) {
