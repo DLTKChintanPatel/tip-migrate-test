@@ -1,0 +1,73 @@
+<div class="modal" #pivotGridModal tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-xl" role="document">
+        <div class="modal-content" style="height: 100%; margin-left: 5%; width: 90%;">
+                <div class="row" style="height: 100%; width: 100%;">
+                    <div class="pull-right" style="padding-top: 10px;">
+                        <ng-container *ngIf="pivotGridHelper">
+                            <dx-button icon="trash" (click)="pivotGridHelper.onGridConfigDeleteClick(false)"></dx-button>
+                            <dx-button icon="save" (click)="pivotGridHelper.handleGridConfigSaveClick()"></dx-button>
+                            <dx-select-box
+                                style="display: inline-block;"
+                                width="200"
+                                [dataSource]="pivotGridHelper.configList"
+                                displayExpr="text"
+                                valueExpr="value"
+                                (onInitialized)="pivotGridHelper.onInitializedGridConfigList(pivotGridHelper.configList, $event.component)"
+                                (onValueChanged)="pivotGridHelper.onValueChangedGridConfig($event.value)"
+                            ></dx-select-box>
+                        </ng-container>
+                        <dx-select-box
+                            style="display: inline-block;"
+                            [items]="types"
+                            [(value)]="currentType"
+                        ></dx-select-box>
+                        <dx-button icon="close" (click)="hidePivotGrid()"></dx-button>
+                    </div>
+                    <div class="col-md-4" style="height: 100%;">
+                        <dx-pivot-grid-field-chooser
+                            [texts]="{
+                                allFields:    'All',
+                                columnFields: 'Columns',
+                                dataFields:   'Data',
+                                rowFields:    'Rows',
+                                filterFields: 'Filter'
+                            }"
+                            [dataSource]="results"
+                        ></dx-pivot-grid-field-chooser>
+                    </div>
+                    <div class="col-md-8" style="height: inherit;">
+                        <div class="row" style="width: 100%; height: inherit;">
+                            <div class="col-md-12" style="height: 45%;">
+                                <dx-chart style="width: 100%;">
+                                    <dxo-common-series-settings [type]="currentType"></dxo-common-series-settings>
+                                    <dxo-legend position="inside" horizontalAlignment="left" [border]="{visible: true}"></dxo-legend>
+                                    <dxo-tooltip [enabled]="true"></dxo-tooltip>
+                                    <dxo-export [enabled]="true"></dxo-export>
+                                </dx-chart>
+                            </div>
+                            <div class="col-md-12" id="pivotGridDiv" style="height: 49%;">
+                                <dx-pivot-grid
+                                    [id]="pivotGridContainer"
+                                    style="width: 100%;"
+                                    [dataSource]="results"
+                                    (onContentReady)="pivotGridConfig.onContentReady && pivotGridConfig.onContentReady($event)"
+                                    [allowSortingBySummary]="pivotGridConfig.allowSortingBySummary"
+                                    [allowFiltering]="pivotGridConfig.allowFiltering"
+                                    [showBorders]="pivotGridConfig.showBorders"
+                                    [showColumnGrandTotals]="pivotGridConfig.showColumnGrandTotals"
+                                    [showRowGrandTotals]="pivotGridConfig.showRowGrandTotals"
+                                    [showRowTotals]="pivotGridConfig.showRowTotals"
+                                    [showColumnTotals]="pivotGridConfig.showColumnTotals"
+                                >
+                                    <dxo-field-chooser [enabled]="false"></dxo-field-chooser>
+                                    <dxo-export [enabled]="true"></dxo-export>
+                                </dx-pivot-grid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+        </div>
+    </div>
+</div>
+<tip-list-common-config [container]="pivotGridContainer" [listHelper]="pivotGridHelper" [lang]="lang" listType="pivot"></tip-list-common-config>
