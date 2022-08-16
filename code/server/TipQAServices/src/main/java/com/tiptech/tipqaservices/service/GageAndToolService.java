@@ -1,4 +1,4 @@
-// LINT_TAG DB09D3307FB92136DBEF41F09C0DC10253242B438F1C448024539EB2955235D3
+// LINT_TAG CEDA831F4F57D872E6FA1C2D6173E659878D83279E0CACE4C43734EA413A7144
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2612,13 +2612,7 @@ public class GageAndToolService {
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToCustomer(gtTypeMain, request.getWarningAccepted(), request.getCustomerScreenInfo(), request.getBusinessUnit(), businessUnitList);
-
-        Date currentDate = dateUtils.getCurrentUTCDate();
-        request.getCustomerScreenInfo().setDateSent(currentDate);
-        Long dateDifference = dateUtils.differenceInDays(currentDate, request.getCustomerScreenInfo().getDateOfExpectedReturn());
-        Date newDateOfExpectedReturn =  dateUtils.addDay(currentDate, dateDifference.intValue());
-        request.getCustomerScreenInfo().setDateOfExpectedReturn(newDateOfExpectedReturn);
-
+        updateSentDateAndDateOfExpectedReturnWithCurrentDateAndTime(request);
         if(fails.isEmpty()){
             fillInStati();
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
@@ -2647,11 +2641,8 @@ public class GageAndToolService {
                         }
                     }
                     String stockRoom = gtMaster.getStockRoom();
-                    List<String> buList = new ArrayList<>();
-                    buList.add(request.getBusinessUnit());
-                    GtType gtType = getGtType(gtMaster.getGtype(), buList);
+                    GtType gtType = gtTypeDao.getGtType(gtMaster.getGtype(), request.getBusinessUnit(), businessUnits);
                     Date newDueDate = request.getCustomerScreenInfo().getDateOfExpectedReturn();
-                    //Date newDueDate =  assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
                     this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnitList, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
@@ -2673,6 +2664,9 @@ public class GageAndToolService {
 //            this.insertGtTransactionAuditRecord(request.getEmployee(), request.getBusinessUnit(), transactionToolList.size(), remoteHost, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER);
         }
         response.setFailsList(fails);
+        response.setDateSent(request.getCustomerScreenInfo().getDateSent());
+        response.setFromCustomer(true);
+        response.setDateOfExpectedReturn(request.getCustomerScreenInfo().getDateOfExpectedReturn());
         return response;
     }
 
@@ -6275,5 +6269,13 @@ public class GageAndToolService {
         } else {
             return calibrationCost;
         }
+    }
+
+    void updateSentDateAndDateOfExpectedReturnWithCurrentDateAndTime(SaveGtTransactionOutRequestDTO request){
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        Long dateDifference = dateUtils.differenceInDays(currentDate, request.getCustomerScreenInfo().getDateSent());
+        request.getCustomerScreenInfo().setDateSent( dateUtils.addDay(currentDate, dateDifference.intValue()) );
+        dateDifference = dateUtils.differenceInDays(currentDate, request.getCustomerScreenInfo().getDateOfExpectedReturn());
+        request.getCustomerScreenInfo().setDateOfExpectedReturn( dateUtils.addDay(currentDate, dateDifference.intValue()));
     }
 }
