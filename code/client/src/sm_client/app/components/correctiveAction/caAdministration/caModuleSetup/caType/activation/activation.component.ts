@@ -15,34 +15,34 @@ import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngul
 
 
 @Component({
-	selector: 'activation',
-	templateUrl: './activation.html'
-  })
+    selector: 'activation',
+    templateUrl: './activation.html'
+})
 export class CaTypeActivation extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeActivationService: CaTypeActivationService;
     caTypeService: CaTypeService;
     domain: CaTypeDomain;
     dataService: DataService;
-	isTypeStyleStandard: boolean;
+    isTypeStyleStandard: boolean;
     loginIdFindFormFor: any;
     assigneeFindFor: any;
     moduleType: string;
 
 
-	@ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
-    constructor(caTypeActivationService: CaTypeActivationService, 
-        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor(caTypeActivationService: CaTypeActivationService,
+        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("activation", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.caTypeActivationService = caTypeActivationService;
         this.dataService = tipSharedService.dataService;
         this.domain = caTypeDomain;
-		this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
-        
+        this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
+
     }
-    
+
     ngOnInit(): void {
         super.onInit();
         this.moduleType = 'CA';
@@ -62,20 +62,19 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
         this.dataModified();
     }
 
+    openLoginIdFindForm(loginIdFindFormFor: string) {
+        this.loginIdFindFormFor = loginIdFindFormFor;
+        this.loginIdFindFormComponent.showFindForm();
+    }
 
-	openLoginIdFindForm(loginIdFindFormFor: string) {
-		this.loginIdFindFormFor = loginIdFindFormFor;
-		this.loginIdFindFormComponent.showFindForm();
-	  }
-
-	loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent) {
-		if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
+    loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent) {
+        if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
             this.domain.currentSelectedRecord[this.loginIdFindFormFor] = selectedRows[0].loginId;
             this.dataModified();
         }
     }
 
-	validateLoginId(field: any) {
+    validateLoginId(field: any) {
         if (this.domain.currentSelectedRecord[field]) {
             let params = {
                 "loginId": this.domain.currentSelectedRecord[field],
@@ -90,7 +89,6 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
         }
     }
 
-    
     openNotificationTemplateFindForm() {
         this.notificationTemplateFindForm.showFindForm();
     }
@@ -102,7 +100,7 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
         }
     }
 
-	effectivenessChanged() {
+    effectivenessChanged() {
         if (this.domain.currentSelectedRecord.effectivenessValue == 'F' || this.domain.currentSelectedRecord.effectivenessValue == false) {
             this.domain.currentSelectedRecord.caTypeExt.dfltEffectivenessDays = "";
             this.domain.currentSelectedRecord.caTypeExt.useDateEffectivenessDue = "F";
@@ -110,7 +108,7 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
         this.dataModified();
     }
 
-	changedTypeStyle() {
+    changedTypeStyle() {
         this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
         if (this.isTypeStyleStandard) {
             this.domain.currentSelectedRecord.emergencyResponseValue = false;

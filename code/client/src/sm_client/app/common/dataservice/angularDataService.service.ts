@@ -1090,7 +1090,7 @@ import { NonconformSplitTraceResponseDTO } from './dto/nonconformSplitTraceRespo
 import { NonconformSplitTraceRequestDTO } from './dto/nonconformSplitTraceRequestDTO.model';
 import { NonconformSplitLetterResponseDTO } from './dto/nonconformSplitLetterResponseDTO.model';
 import { NonconformSplitLetterRequestDTO } from './dto/nonconformSplitLetterRequestDTO.model';
-
+import { CaProcessCodeListRequestDTO } from './dto/caProcessCodeListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4514,6 +4514,10 @@ export class AngularDataService {
 
     splitNcLetter(params: NonconformSplitLetterRequestDTO) {
         return this.doPut<NonconformSplitLetterResponseDTO>('nc/splitLetter', params);
+    }
+
+    getCaProcessCodeListForCodeUsage(params: CaProcessCodeListRequestDTO) {
+        return this.doPut<ProcessCodeListResponseDTO>('ca/getCaProcessCodeList', params).pipe(map(response => response.body));
     }
 }
 

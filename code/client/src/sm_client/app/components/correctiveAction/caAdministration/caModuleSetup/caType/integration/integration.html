@@ -2,50 +2,50 @@
     <div class="row">
         <div class="col-sm-3">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].SUPPLIER_RATING}}</legend>
+                <legend class="scheduler-border">{{vari[0].SUPPLIER_RATING}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].ALLOW_CA_IN_SR_LETTERS}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.allowCaInSrRptValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_CA_IN_SR_LETTERS, 'Allow_CA_in_SR_Letters', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:0')" ></div>
+                        <label>{{vari[0].ALLOW_CA_IN_SR_LETTERS}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.allowCaInSrRptValue" 
+                        (focus)="helpModalListener(vari[0].ALLOW_CA_IN_SR_LETTERS, 'Allow_CA_in_SR_Letters', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:0')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_SUPPLIER_RATING}}">{{vm.vari[0].APPLIES_TO_SR}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.appliesToSrValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_SR, 'Applies_to_SR', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:1')" ></div>
+                        <label attr.title="{{vari[0].APPLIES_TO_SUPPLIER_RATING}}">{{vari[0].APPLIES_TO_SR}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.appliesToSrValue" 
+                        (focus)="helpModalListener(vari[0].APPLIES_TO_SR, 'Applies_to_SR', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:1')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_DATE_RESPONSE_RECEIVED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.useDateResponseReceivedValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].USE_DATE_RESPONSE_RECEIVED, 'Use_Date_Response_Received', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:2')" ></div>
+                        <label>{{vari[0].USE_DATE_RESPONSE_RECEIVED}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useDateResponseReceivedValue" 
+                        (focus)="helpModalListener(vari[0].USE_DATE_RESPONSE_RECEIVED, 'Use_Date_Response_Received', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:2')" />
                     </div>
                 </div>
             </fieldset>
         </div>
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].TYPE_INTEGRATION}}</legend>
+                <legend class="scheduler-border">{{vari[0].TYPE_INTEGRATION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].GENERATE_FROM_PORTAL}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.appliesToPsValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_PORTAL, 'Generate_From_Portal', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:3')" ></div>
+                        <label>{{vari[0].GENERATE_FROM_PORTAL}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.appliesToPsValue" 
+                        (focus)="helpModalListener(vari[0].GENERATE_FROM_PORTAL, 'Generate_From_Portal', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:3')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.allowPortalViewWoCauseValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE, 'Allow_Record_View_from_Portal', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:4')" ></div>
+                        <label>{{vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.allowPortalViewWoCauseValue" 
+                        (focus)="helpModalListener(vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE, 'Allow_Record_View_from_Portal', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:4')" />
                     </div>
                 </div>
             </fieldset>
