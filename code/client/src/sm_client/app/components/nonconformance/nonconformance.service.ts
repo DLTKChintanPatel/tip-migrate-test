@@ -133,6 +133,26 @@ export class NonconformanceService {
         return this.angularDataService.getMemoText(request).pipe(map(result => result.body));
     }
 
+    recordLockStatus(request: RecordLockingRequestDTO) {
+        return this.angularDataService.recordLockStatus(request).pipe(map(result => result.body));
+    }
+
+    nonconformanceLock(request: NonconformanceGetRequestDTO) {
+        return this.angularDataService.nonconformanceLock(request).pipe(map(result => result.body));
+    }
+
+    getNcProcessReportTypeList(request: BaseRequestDTO) {
+        return this.angularDataService.getNcProcessReportTypeList(request).pipe(map(result => result.body));
+    }
+
+    getNcTypeToNcProcessReportType(request: NcTypeRequestDTO) {
+        return this.angularDataService.getNcTypeToNcProcessReportType(request).pipe(map(result => result.body));
+    }
+
+    unlockNc(request: NonconformanceGetRequestDTO, cleanUp: boolean) {
+        this.angularDataService.unlockNc(request, cleanUp);
+    }
+
 
     getNcSubscriptionGridColumns ( lang ) {
         let columns = [

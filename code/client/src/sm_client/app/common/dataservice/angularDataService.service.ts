@@ -1085,6 +1085,7 @@ import { ncPwAdminResponseDTO } from './dto/ncPwAdminResponseDTO.model';
 import {CaTypeHistListResponseDTO } from './dto/caTypeHistListResponseDTO.model';
 import {CaTypeUpdateSaveRequestDTO } from './dto/caTypeUpdateSaveRequestDTO.model';
 import {CaTypeUpdateSaveResponseDTO } from './dto/caTypeUpdateSaveResponseDTO.model';
+import { GetNcTypeToNcProcessReportTypeResponseDTO } from './dto/getNcTypeToNcProcessReportTypeResponseDTO.model';
 
 
 @Injectable({
@@ -4485,6 +4486,22 @@ export class AngularDataService {
 
     updateSaveCaTypeRecord(params: CaTypeUpdateSaveRequestDTO) {
         return this.doPut<CaTypeUpdateSaveResponseDTO>('ca/updateSaveCaTypeRecord', params);
+    }
+
+    nonconformanceLock(nonconformanceGetRequestDto: NonconformanceGetRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('Nonconformances/Lock', nonconformanceGetRequestDto, true);
+    }
+
+    getNcTypeToNcProcessReportType(params: NcTypeRequestDTO) {
+        return this.doPut<GetNcTypeToNcProcessReportTypeResponseDTO>('nc/getNcTypeToNcProcessReportTypeList', params);
+    }
+
+    unlockNc(params: NonconformanceGetRequestDTO, cleanup: boolean) {
+        if (cleanup) {
+            return this.doSyncPut('Nonconformances/Unlock', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
+        }
     }
 }
 

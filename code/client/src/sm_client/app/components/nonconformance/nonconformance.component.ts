@@ -23,10 +23,28 @@ import { frmtDateToDate } from '../../utils/dateUtils';
 import { NcCustomData } from '../../common/dataservice/domain/ncCustomData.model';
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
+import { showModal } from '../../utils/htmlComponentUtils';
+import { SaveLabelDataRequestDTO } from '../../common/dataservice/dto/saveLabelDataRequestDTO.model';
+import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { EmailDataType, TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { NcReportRequestDTO } from '../../common/dataservice/dto/ncReportRequestDTO.model';
+import { VendorContactInfoRequestDTO } from '../../common/dataservice/dto/vendorContactInfoRequestDTO.model';
 
-type processReportType = {
+class processReportType implements NcReportRequestDTO {
 	letters?: string[];
 	reportType?: string;
+    reportOption?: string;
+    useEmail?: boolean;
+    printRelatedAttachments?: boolean;
+    showSqlQueryOnReport?: boolean;
+    includePopUpInformation?: boolean;
+    headerImage?: boolean;
+    showSubassy?: boolean;
+    includeSerials?: boolean;
+    includeNonSerials?: boolean;
+    onlySelectedLines?: boolean;
+    customerReportable?: boolean;
+    ncLabelVersion?: number;
 }
 type ncAuditTrailCustomDataParam = {screenName: string, tableName: string, auditTrailIndex: number, selectedAuditRecord: any}
 
@@ -72,9 +90,16 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	processReport: processReportType;
 	auditCustomElementListByScreenName: Map<string, TipQaUiElement[]> = new Map();
 	auditCustomElementListByAuditIndex: any;
-	ncsn: number;
 	isFromNcUIConfig: boolean;
 	customElementData: any;
+    ncProcessReport: any;
+    showSqlDisable: boolean;
+    labelType: string;
+    filterNcTypeProccessReportListBystatus: any;
+
+    
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
 
     constructor(public dataService: DataService, public uiRouter: UIRouter,
         public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -233,7 +258,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let params: CustomElementGetRequestDTO = {
             "moduleFk":     this.domain.ncType.ncTypePk,
             "moduleRev":    this.domain.ncType.typeRev,
-            "moduleSn":     this.ncsn,
+            "moduleSn":     this.domain.headerInfo.ncsn,
             "businessUnit": this.domain.ncData.businessUnit,
             "moduleName":   "NC"
         };
@@ -467,5 +492,451 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 		// TODO: Migration
         // this.refToMemoText = text;
         // angular.element("#zoomMemoForNcLetterModal").modal("show");
+    }
+
+    setReassignButton(): void {
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
+            this.domain.getNcData() &&
+            this.domain.getNcData().ncRecord &&
+            this.domain.getNcData().ncRecord.ncStatus != 'VD' &&
+            this.domain.getNcData().ncRecord.ncStatus != 'CLS' &&
+            this.domain.relatedNcTypeAllowsEdit);
+    }
+
+    canSupEmail(): boolean {
+        let res = false;
+        if (this.processReport) {
+            if (this.domain.pwAdmin && this.domain.pwAdmin.allowMassEmail === 'T' &&
+                    this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
+                    this.processReport && this.processReport.reportOption === "selectedNc" &&
+                    this.checkMultipleRecordsWithSameSupplierSelected())  {
+                res = true;
+            } else {
+                this.processReport.useEmail = false;
+            }
+        }
+        return res;
+    }
+
+    checkMultipleRecordsWithSameSupplierSelected(): boolean {
+        return this.domain.allSelectedListRows.length > 1 &&
+            !this.domain.allSelectedListRows.some(record =>
+                record.ncSupplier != this.domain.allSelectedListRows[0].ncSupplier
+                || record.siteCode != this.domain.allSelectedListRows[0].siteCode);
+    }
+
+    useSupplierEmailChanged(): void {
+        if (this.processReport && this.processReport.useEmail) {
+            this.printRelAttachDisable = true;
+            this.processReport.printRelatedAttachments = false;
+            this.showSqlDisable = true;
+            this.processReport.showSqlQueryOnReport = false;
+        } else {
+            this.printRelAttachDisable = false;
+            this.showSqlDisable = false;
+        }
+    }
+
+    openReportModal(): void {
+        this.processReport = {
+            'reportOption':            'selectedCurNc',
+            'includePopUpInformation': false,
+            'printRelatedAttachments': false,
+            'showSqlQueryOnReport':    false,
+            'useEmail':                false,
+            'headerImage':             true,
+            'showSubassy':             true,
+            'includeSerials':          true,
+            'includeNonSerials':       true,
+            'onlySelectedLines':       false,
+            'customerReportable':      false
+        };
+        this.ncReportOptionChanged();
+        this.processReport.letters = [];
+        if (this.domain.ncData && this.domain.ncData.ncline && this.domain.ncData.ncline.length > 0) {
+            this.processReport.letters = this.domain.ncData.ncline.map(item => item.ncLetter);
+        }
+        showModal('#processReport')
+    }
+
+    handlePrintLabelOption(): void {
+        if (this.userData.businessUnitObj.printCsvLblFile == 'C') {
+            this.createCsv();
+        } else if (this.userData.businessUnitObj.printCsvLblFile == 'P') {
+            showModal('#ncLabel')
+            if (!this.labelType) {
+                this.labelType = "v1";
+            }
+        } else {
+            this.saveLabelData();
+        }
+    }
+
+    saveLabelData(): void {
+        if (!this.validateRequestData()) {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].INVALID_REQUEST, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        let ncDfctCSVData = this.prepParamsForCsv();
+        let params: SaveLabelDataRequestDTO = {
+            "businessUnit":  this.userData.businessUnit,
+            "ncDfctCSVData": ncDfctCSVData
+        };
+
+        this.nonconformanceService.saveLabelData(params).subscribe(data => {
+            if ( data.message ) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_DFCT_LABEL_RECORD_SAVED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    prepParamsForCsv() {
+        return {
+            "ncnumber":       this.domain.ncData.ncRecord.ncnumber,
+            "ncPn":           this.domain.ncData.ncRecord.ncPn,
+            "partDesc":       this.domain.ncData.ncRecord.ncPnDesc,
+            "ncPo":           this.domain.ncData.ncRecord.ncPo,
+            "ncQtyNc":        this.domain.ncData.ncRecord.ncQtyNc,
+            "loginid":        this.domain.ncData.ncRecord.ncWhoResp,
+            "ncSummary":      this.domain.ncData.ncRecord.ncSummary,
+            "ncReferenceDoc": this.domain.ncData.ncRecord.ncReferenceDoc,
+        };
+    }
+
+    createCsv(): void {
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/downloadCSV', fields: JSON.stringify(this.prepParamsForCsv())});
+        });
+    }
+
+    downloadReport(reportType: string): void {
+        if (this.validateRequestData()) {
+            let fields = this.prepParamsForReport();
+            this.confirmDownload().then( proceed => {
+                if (proceed) {
+                    this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields});
+                }
+            });
+        }
+    }
+
+    confirmDownload(): Promise<boolean> {
+
+        let ncsnList = [];
+        if (this.processReport.reportOption == "selectedNc") {
+            let selectedRows = this.domain.allSelectedListRows;
+            ncsnList = selectedRows.map(item => item.ncsn);
+        } else if (this.processReport.reportOption == "allNcInCq") {
+            ncsnList = this.domain.ncResults.map(item => item.ncsn);
+        }
+
+        if (ncsnList.length > 10) {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].MAX_10_REPORT_ARE_ALLOWDED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return Promise.resolve(true);
+        } else if (ncsnList.length >= 2) {
+            return this.tipSharedService.messageDialogBoxService.show(this.vari[0].GENERATE_REPORT_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    return true;
+                } else {
+                    return false;
+                }
+            });
+        } else {
+            return Promise.resolve(true);
+        }
+    }
+
+    validateRequestData(): boolean {
+        let isValid = true;
+        if (!this.domain.headerInfo.ncsn || !this.userData.businessUnit) {
+            $log.info("Select Nonconformance before continue.");
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    emailReport(): void {
+        this.confirmDownload().then( proceed => {
+            if (proceed) {
+                if (this.processReport.useEmail) {
+                    this.getVendorContactAndSend();
+                } else {
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: this.prepParamsForReport()});
+                }
+            }
+        });
+    }
+
+    prepParamsForReport(): NcReportRequestDTO {
+        this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
+        let params: NcReportRequestDTO = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "selectedCurNc") {
+            params.ncsnList = [];
+            if (this.domain.headerInfo.ncsn) {
+                params.ncsnList.push(this.domain.headerInfo.ncsn);
+            }
+        } else if (this.processReport.reportOption == "selectedNc") {
+            let selectedRows = this.domain.allSelectedListRows;
+            params.ncsnList = selectedRows.map(item => item.ncsn);
+        } else if (!this.processReport || !this.processReport.reportOption) {
+            params.ncsn = this.domain.headerInfo.ncsn;
+        } else {
+            params.ncsnList = this.domain.ncResults.map(item => item.ncsn);
+        }
+        params.ncsn = this.domain.headerInfo.ncsn;
+        return params;
+    }
+
+    ncReportOptionChanged(): void {
+        console.log("ncReportOptionChanged");
+        this.reportTypeList = [];
+        this.processReport.reportType = '';
+        this.processReport.onlySelectedLines = false;
+        if (this.processReport.reportOption == "listOfAllNc") {
+            this.reportTypeDisable = true;
+            this.includePopUpInfoDisable = true;
+            this.printRelAttachDisable = true;
+        } else if (this.processReport.reportOption == "selectedCurNc") {
+            this.reportTypeDisable = false;
+            this.includePopUpInfoDisable = false;
+            this.printRelAttachDisable = false;
+            this.setNcTypeToNcProcessReportType();
+        } else if (this.processReport.reportOption == "allNcInCq") {
+            this.reportTypeDisable = false;
+            this.includePopUpInfoDisable = true;
+            this.printRelAttachDisable = false;
+            this.setNcTypeToNcProcessReportType();
+        } else if (this.processReport.reportOption == "selectedNc") {
+            this.reportTypeDisable = false;
+            this.includePopUpInfoDisable = true;
+            this.printRelAttachDisable = false;
+            this.setNcTypeToNcProcessReportType();
+        }
+        this.useSupplierEmailChanged();
+    }
+
+    setNcTypeToNcProcessReportType(): void {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        if (this.domain.ncProcessTypeList == null || this.domain.ncProcessTypeList.length < 1) {
+            this.nonconformanceService.getNcProcessReportTypeList(params).subscribe(data => {
+                console.log(data);
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let tempNcProcessTypeList = [];
+                    if (data.processReportList) {
+                        tempNcProcessTypeList = data.processReportList.sort((a, b) => a.ncRptTypeOrder - b.ncRptTypeOrder);
+                    }
+                    this.domain.ncProcessTypeList = tempNcProcessTypeList;
+                    if (this.domain.ncTypeToNcProcessReportList == null || this.domain.ncTypeToNcProcessReportList.length < 1) {
+                        this.nonconformanceService.getNcTypeToNcProcessReportType(params).subscribe(data => {
+                            console.log(data);
+                            if (data.message) {
+                                let warningMessage = data.message;
+                                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.domain.ncTypeToNcProcessReportList = data.ncTypeToNcProcessReportList;
+                                this.filterReportSetup();
+                            }
+                            let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
+                            this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
+                        });
+                    }
+                }
+            });
+        } else {
+            this.filterReportSetup();
+        }
+    }
+
+    filterReportSetup(): void {
+        let selectedNcType = [];
+        if (this.processReport.reportOption == "selectedCurNc") {
+            selectedNcType.push(this.domain.ncData.ncType);
+        } else if (this.processReport.reportOption == "selectedNc") {
+            selectedNcType = this.domain.allSelectedListRows.map(item => item.ncType);
+        } else {
+            selectedNcType = this.domain.ncResults.map(item => item.ncType);
+        }
+
+        this.filterNcTypeProccessReportListBystatus = this.domain.ncProcessTypeList;
+        for (let i = 0; i < this.domain.allSelectedListRows.length; i++) {
+            this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+        }
+
+        let reportTypeRelList = this.domain.ncTypeToNcProcessReportList
+            .filter(item => selectedNcType.includes(item.ncType))
+            .map(item => item.ncRptType);
+
+        this.reportTypeList = this.filterNcTypeProccessReportListBystatus.map(item => item.ncRptType);
+        if (reportTypeRelList != null && reportTypeRelList.length > 0) {
+            this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
+        }
+
+        if (this.reportTypeList != null && this.reportTypeList.length > 0) {
+            this.processReport.reportType = this.reportTypeList[0];
+        }
+        this.ncProcessReportTypeChanged();
+    }
+
+    checkNcReportStyleAvailableAtStatus (ncStatus: string): void {
+        let statusToReportMap = {
+            "NEW": "allowReportNew", "SPR": "allowReportSpr", "WPD": "allowReportWpd", "WCA": "allowReportWca", "WD": "allowReportWd",
+            "WA": "allowReportNew", "WCL": "allowReportSpr", "CLS": "allowReportWpd", "VD": "allowReportWca"
+        }
+        this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item[statusToReportMap[ncStatus]] === 'T');
+    }
+
+    ncProcessReportTypeChanged(): void {
+        console.log('NC Process Setup Changed');
+        let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
+        this.ncProcessReport = processReportSetup ? processReportSetup : {};
+        //this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
+        this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
+    }
+
+    clearSelectedLetterAndLine(): void {
+        this.domain.currentSelectedLine = "";
+        this.domain.currentSelectedLetter = "";
+    }
+
+    getVendorContactAndSend(): void {
+        let params: VendorContactInfoRequestDTO = {
+            "supplier":     this.domain.allSelectedListRows[0].ncSupplier,
+            "siteCode":     this.domain.allSelectedListRows[0].siteCode,
+            "contactType":  this.ncProcessReport.massEmailSelection,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.nonconformanceService.getVendorContactInfoForMassEmail(params)
+            .subscribe( data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let emailData: EmailDataType = {
+                        "emailTo":      this.ncProcessReport.massEmailSelection == "R" ? data.vQualEmail : data.contact2Email,
+                        "emailSubject": this.ncProcessReport.ncHeaderSubject,
+                        "bodyHeader":   this.ncProcessReport.ncHeaderMessage,
+                        "emailFrom":    this.ncProcessReport.ncHeaderFrom
+                    };
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: this.prepParamsForReport()}, emailData);
+                }
+            } );
+    }
+    
+    isEditingRecord(): boolean {
+        return (this.domain.currentGridResults && (this.domain.isNcUpdating || this.domain.isNcCreating));
+    }
+
+    allowPrev(): boolean {
+        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0) ? true : false;
+    }
+
+    allowNext(): boolean {
+        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
+    }
+
+    allowReverse(): boolean {
+        let row = this.domain.getSelectedListRow();
+        if (!row || this.domain.isNCOnHold()) {
+            return false;
+        }
+        if (this.domain.ncData && this.domain.lockedByOther) {
+            return false;
+        }
+        if (row.ncStatus === 'NEW' || row.ncStatus === 'VD') {
+            return false;
+        }
+        if ((this.domain.getPwAdmin().alwRvrsRvsCls !== 'T' || (this.domain.ncData && this.domain.ncData.ncTypeObject && this.domain.ncData.ncTypeObject.alwRvrsFromCls !== 'T')) && row.ncStatus === 'CLS') {
+            return false;
+        }
+        if (this.isShopFloorNcViewOnly()) {
+            return false;
+        }
+        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCL' &&
+            !(this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            return true;
+        }
+        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WA' &&
+            !(this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            return true;
+        }
+        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WD' &&
+            !(this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            return true;
+        }
+        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCA' &&
+            !(this.checkCurrentPage('causecorrectiveaction') ||
+                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            return true;
+        }
+        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && (row.ncStatus === 'SPR' || row.ncStatus === 'WPD') &&
+            !(this.checkCurrentPage('discrepancy') || this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') ||
+                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            return true;
+        }
+        if (this.domain.getPwAdmin().alwRvrsRvsCls === 'T' && row.ncStatus === 'CLS' &&
+            !(this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) &&
+            this.domain.getNcData() && this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.alwRvrsFromCls === 'T') {
+            return true;
+        }
+        return false;
+    }
+
+    allowSubscription(): boolean {
+        return !this.domain.isNCOnHold() && this.domain.headerInfo.ncSubscriptionNcsn && (this.domain.getPwAdmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwAdmin().allowSubscribeAllLogin === 'T');
+    }
+
+    allowModifyKeyData(): boolean {
+        return !this.domain.isNCOnHold() && this.domain.headerInfo.keyDataNcsn && this.domain.getPwAdmin().allowEditKeyData === 'T' && this.domain.ncData && this.domain.ncData.seralized && !this.domain.lockedByOther;
+    }
+
+    allowPrintLabel(): boolean {
+        return (
+            !this.domain.isNCOnHold() &&
+            this.domain.headerInfo.keyDataNcsn &&
+            this.domain.getNcData() &&
+            this.domain.getNcData().ncTypeObject &&
+            (this.domain.getNcData().ncTypeObject.printLabels === 'T')
+        );
+    }
+
+    allowPrintReport(): boolean {
+        return (
+            this.domain.getPwAdmin() &&
+            (this.domain.getPwAdmin().alwProcessRptPrint == 'T')
+        );
+    }
+    
+    checkCurrentPage(pageName: string): boolean {
+        return this.stateInfoService.getCurrentState().indexOf(pageName) != -1;
+    }
+
+    canDelete(): boolean {
+        return false;
+    }
+
+    canCreate(): boolean {
+        //aef 8/7/2018
+        //added (this.domain.externalDomain && lodash.has(this.domain.externalDomain, 'currentOperationInfo.woOperationStepRecord.launchExternalType')) ? this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' : false)
+        //this is for when we are coming from shop floor:
+        //since the nc tab should always be available, but the create button should be disabled if the current record launchExternalType != "N"
+        //if this is not coming from shop floor, just default allowNcCreation to "true"
+        let allowNcCreation = false;
+        if (this.domain.isShopFloorNc) {
+            allowNcCreation = (this.domain.externalDomain && lodash.has(this.domain.externalDomain, 'currentOperationInfo.woOperationStepRecord.launchExternalType') ? this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' : false);
+        } else {
+            allowNcCreation = true;
+        }
+        return (this.domain.userHasEditAccess && this.domain.getPwAdmin().allowDocumentCreation == 'T' && !this.isEditingRecord()
+                    && this.domain.externalCreateFlag && allowNcCreation);
     }
 }

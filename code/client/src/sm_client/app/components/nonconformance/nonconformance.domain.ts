@@ -56,7 +56,10 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     userHasViewAccessNcType: boolean;
     relatedNcTypeAllowsEdit: boolean;
     supplierRestrictionObj: boolean;
+    isNcCreateInit: boolean;
+    ncTypeModified: boolean;
     recordLockStatusMessage: string;
+    externalDomain: any;
     displayLabelID: {
         "supplier":     string;
         "siteCode":     string;
@@ -69,7 +72,27 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         "poNumber":     string;
         "partFamily":   string;
         "partRevision": string;
-        "lotResult":    string };
+        "lotResult":    string 
+    };
+    headerInfo: {
+        revision?: string;
+        ncStatus?: string;
+        ncType?: string;
+        ncTypeRev?: string;
+        whoModified?: string;
+        dateModified?: string;
+        ncWhoResp?: string;
+        ncSupplier?: string;
+        siteCode?: string;
+        businessUnit?: string;
+        modLinkFrom?: string;
+        ncnumber?: string;
+        ncsn?: number;
+        ncSubscriptionNcsn?: string;
+        keyDataNcsn?: string;
+        ncRev?: number;
+    };
+
 
     constructor () {
         super();
@@ -307,7 +330,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return ((this.ncData && this.ncData.ncHoldRel && this.ncData.ncHoldRel.isOnHold == 'T') ? true : false);
     }
 
-    setReassignEnabled ( reassignEnabled ) {
+    setReassignEnabled(reassignEnabled: boolean): void {
         this.reassignEnabled = reassignEnabled;
     }
 
@@ -315,7 +338,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return (!obj || Object.keys(obj).length <= 0);
     }
 
-    isTabDisabled (tabName) {
+    isTabDisabled(tabName) {
         let flg = false;
         if ("ncCauseCorrectiveAction" == tabName) {
             flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateNca == "F";
@@ -332,10 +355,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     clearProcessReportTypeLists() {
         this.ncProcessTypeList = null;
         this.ncTypeToNcProcessReportList = null;
-    }
-
-    static factory () {
-        return new NonconformanceDomain();
     }
 }
 
