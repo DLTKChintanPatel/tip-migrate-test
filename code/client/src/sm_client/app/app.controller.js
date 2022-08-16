@@ -1,4 +1,4 @@
-// LINT_TAG 611B3074219AFA377F2598E394DFD0E645BF1FD6929632B9694BFB31478F20D6
+// LINT_TAG 33398508E4EB22F0F6DC4C0F809D48861F1C6CB660E15F8C16D553AC77248563
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -598,7 +598,10 @@ class AppController extends ComponentController {
         this.newBUSubmit = (toBusinessUnit, navigateToState, navigateWithStateParams) => {
             this.newBU = toBusinessUnit ? toBusinessUnit : this.newBU;
             if (this.newBU !== this.userData.businessUnit) {
-                let buObj = { "businessUnit": this.newBU };
+                let buObj = { 
+                    "businessUnit": this.newBU, 
+                    "samlUser":     this.userData.samlUser 
+                };
                 this.dataService.deleteLoggedInUsers(this.userData.loginId, this.userData.businessUnit);
                 this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
                     console.log("NEW User Data", result.data);
@@ -612,6 +615,7 @@ class AppController extends ComponentController {
                         this.userData = this.dataService.getUser().getUserData();
                         super.updateUserData(this.newBU);
                         angular.element("#selectBU").modal("hide");
+                        this.$scope.$parent.$broadcast("USER_DATA_CHANGED_DUE_TO_BU_CHANGE");
                         // document.getElementById("defaultBUBtn").disabled = true;
                         document.getElementById("submitBU").disabled = true;
                         this.openItemsArray = [];
@@ -666,6 +670,20 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('siteCode');
                             window.localStorage.removeItem('supplierNumber');
                             window.localStorage.removeItem('securityGroups');
+                            window.localStorage.removeItem('modLinkFrom');
+                            window.localStorage.removeItem('modLinkPk');
+                            window.localStorage.removeItem('supervisorLoginId');
+                            window.localStorage.removeItem('validateSuperviseOverride');
+                            window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                            window.localStorage.removeItem('overConsumptionWarningDetail');
+                            window.localStorage.removeItem('inventoryItemNumberTransactionIn');
+                            window.localStorage.removeItem('whoApproved');
+                            window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                            window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
+                            window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
+                            window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
+                            window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                            window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
@@ -1370,7 +1388,8 @@ class AppController extends ComponentController {
         let self = this;
         let buObj = {
             "businessUnit": this.userData.businessUnit,
-            "moduleId":     newModuleId
+            "moduleId":     newModuleId,
+            "samlUser":     this.userData.samlUser
         };
         this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
             // console.log("NEW User Data", result.data);
@@ -1423,6 +1442,20 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('siteCode');
                     window.localStorage.removeItem('supplierNumber');
                     window.localStorage.removeItem('securityGroups');
+                    window.localStorage.removeItem('modLinkFrom');
+                    window.localStorage.removeItem('modLinkPk');
+                    window.localStorage.removeItem('supervisorLoginId');
+                    window.localStorage.removeItem('validateSuperviseOverride');
+                    window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                    window.localStorage.removeItem('overConsumptionWarningDetail');
+                    window.localStorage.removeItem('inventoryItemNumberTransactionIn');
+                    window.localStorage.removeItem('whoApproved');
+                    window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                    window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
+                    window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
+                    window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
+                    window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                    window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                 }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;

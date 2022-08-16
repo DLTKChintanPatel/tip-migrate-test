@@ -1,4 +1,4 @@
-// LINT_TAG F1FA90350C3941EAB2F9C8058A957473CC540FE40E08A7E7A3340E6D76AC32D5
+// LINT_TAG 5D1D699F794F96DE7C43D3046D38287728E1E6919E63877E413E8F4407BB4523
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -193,6 +193,11 @@ class NcApprovalsController extends NonconformanceController {
         if ((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)) {
             this.setIsStatusViewOnly(true);
         }
+        this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
+            if (this.readOnlyForSupplierRestrictedUser) {
+                this.setIsStatusViewOnly(true);
+            }
+        });
     }
 
     setIsStatusViewOnly ( disabled ) {

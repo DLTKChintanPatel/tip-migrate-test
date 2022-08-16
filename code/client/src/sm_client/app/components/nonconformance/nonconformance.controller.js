@@ -1,4 +1,4 @@
-// LINT_TAG 43EC3A87A6C4054E20344F9271D68B2C5B56A6133470B5DA731254B4B383D21C
+// LINT_TAG 409200006A3DBF4E2C2F3794FDD49D39FC63051C236A28715997A71472D51C9F
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1453,9 +1453,9 @@ class NonconformanceController extends ComponentController {
                         }
                     }
                     //Mod linked NC
-                    if (result && !this.canSplitByLetter && nc.modLinkSn) {
-                        result = false;
-                    }
+                    //if (result && !this.canSplitByLetter && nc.modLinkSn) {
+                    //    result = false;
+                    //}
                 } else {
                     result = false;
                 }
@@ -5519,6 +5519,23 @@ class NonconformanceController extends ComponentController {
 
     isWebAdminAndFromUiConfig() {
         return (this.userData.isWebAdmin && this.isFromNcUIConfig);
+    }
+
+    setReadOnlyFlagForSupplierRestrictedUser() {
+        this.readOnlyForSupplierRestrictedUser = false;
+        let deferred = this.$q.defer();
+        if (this.userData.restrictSupplier) {
+            this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                if (!isValid) {
+                    this.readOnlyForSupplierRestrictedUser = true;
+                }
+                deferred.resolve();
+            });
+        } else {
+            deferred.resolve();
+        }
+        return deferred.promise;
     }
 }
 

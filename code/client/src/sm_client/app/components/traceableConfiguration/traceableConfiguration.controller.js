@@ -1,4 +1,4 @@
-// LINT_TAG 92D9F626BBDFCAC973E6304F977CE7847C45369F620DE5D1E76FFF447D4AFE26
+// LINT_TAG 4EF125EA48FB9AF5490D51B767D1D65ED68BCCC71744571E098CBD28FAC51CF5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -12,7 +12,7 @@ class TraceableConfigurationController extends ComponentController {
         this.domain = traceableconfigurationdomain;
         this.Scope = $scope.vm;
         this.scope = $scope;
-        this.timeout = $timeout;
+        this.$timeout = $timeout;
 
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
@@ -187,7 +187,7 @@ class TraceableConfigurationController extends ComponentController {
                         //     let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_UID;
                         //     traceByList.push(traceby);
                         // }
-                        if ( element.traceByShelfLife == "T" && self.isNullOrEmptyString(element.lifeCycleDuration) ) {
+                        if ( element.traceByShelfLife == "T" && self.isNullOrEmptyString(element.shelfLifeExpiration) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SHELF_LIFE;
                             traceByList.push( traceby );
                         }
@@ -217,6 +217,7 @@ class TraceableConfigurationController extends ComponentController {
                             } );
                         } else {
                             angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                            self.$timeout(() => {}, 0);
                             // reject( self.warningMessage );
                         }
                     } else {

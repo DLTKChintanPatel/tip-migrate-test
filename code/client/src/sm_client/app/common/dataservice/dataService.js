@@ -1,4 +1,4 @@
-// LINT_TAG 26ED50C4CFF3F01588B9D1EBC0E7154A24F64582076B390F5139F7BF5F26C3C4
+// LINT_TAG DD2E0FD25FAA9EA9BEFFE6FD0D83F513000DEB6F270D60B9AF8D994D007BC379
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,6 +47,8 @@ class DataService {
         this.editedFiles = [];
         this.checkedInFiles = [];
         this.deleteOnUnload = true;
+
+        this.serverIpAddress = 'http://localhost:8080';
     }
 
     deleteFilesFromDirectory () {
@@ -1224,6 +1226,14 @@ class DataService {
             "businessUnit": businessUnit
         };
         return this.doPut('loginSuccess', params);
+    }
+
+    setServerIpAddress(ipAddress) {
+        this.serverIpAddress = ipAddress;
+    }
+
+    getServerIpAddress() {
+        return this.serverIpAddress;
     }
     // Start NonconformanceClosureController
 
@@ -4477,8 +4487,17 @@ class DataService {
         return this.doPut('saveSkillOverride', params);
     }
 
+    checkSkillOverride(params) {
+        return this.doPut('skillValidation/checkSkillOverride', params);
+    }
+
+
     supervisorAuthenticate(params) {
         return this.doPut('sf/supervisorValidate', params);
+    }
+
+    supervisorAuthenticateForSamlUsers(params) {
+        return this.doPut('sf/supervisorValidateForSamlUsers', params);
     }
 
     loginAuthenticate(params) {
@@ -11107,6 +11126,18 @@ class DataService {
 
     getParentAndChildBuList(params) {
         return this.doPut('getParentAndChildBuList', params);
+    }
+
+    getServerIpInfo(params = { "businessUnit": this.getUser().getUserData().businessUnit }) {
+        return this.doPut('getServerIp', params);
+    }
+
+    refreshAgentServers() {
+        return this.doPut('interface/refreshAgentServers');
+    }
+
+    removeAgentServers(params) {
+        return this.doPut('interface/removeAgentServers', params);
     }
 
     static factory($q, $http, restService) {

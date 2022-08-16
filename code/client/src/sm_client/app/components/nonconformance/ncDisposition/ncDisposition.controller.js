@@ -1,4 +1,4 @@
-// LINT_TAG 8E8F82D8267E5CA046F08718B7F170583A64CE95EF4E0AECDEC59E1E81C163CE
+// LINT_TAG 15C51D0C8BBF451E23C058A223DA2FC7AC178268E46D190D35E5DE49B4B54071
 
 'use strict';
 import $log from 'hlog';
@@ -215,7 +215,7 @@ class ncDispositionController extends NonconformanceController {
 
     updateProcessEnabled () {
         this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess
-                && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T' && this.domain.relatedNcTypeAllowsEdit);
+                && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T' && this.domain.relatedNcTypeAllowsEdit && !this.readOnlyForSupplierRestrictedUser);
     }
 
     saveParentDispositionData() {
@@ -1171,11 +1171,25 @@ class ncDispositionController extends NonconformanceController {
                 }
                 this.ncLineItem.subtierSupplierList.sort();
             }
+
+            //inactive code will not be in the list
+            if (this.ncLineItem.causeCode) {
+                let clauseCodeList = this.ncLineItem.ncCauseCodes.filter(row => row.causeCode === this.ncLineItem.causeCode);
+                if (clauseCodeList.length == 0) {
+                    this.ncLineItem.ncCauseCodes.push({ "causeCode": this.ncLineItem.causeCode });
+                }
+            }
+            if (this.ncLineItem.disposition) {
+                let dispositionList = this.ncLineItem.dispositions.filter(row => row.disCode === this.ncLineItem.disposition);
+                if (dispositionList.length == 0) {
+                    this.ncLineItem.dispositions.push({ "disCode": this.ncLineItem.disposition });
+                }
+            }
         }
     }
 
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
-        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
+        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
@@ -3511,7 +3525,8 @@ class ncDispositionController extends NonconformanceController {
     loadUILayout () {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements(!this.ncData.nclinesD || this.ncData.nclinesD.length == 0);
-        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+        let supplierRestrictionReadOnlyPromise = this.setReadOnlyFlagForSupplierRestrictedUser();
+        Promise.all( [ loadCustomElementPromise, supplierRestrictionReadOnlyPromise ] ).then( () => {
             console.log(`LOADED CUSTOM ELEMENTS`);
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
@@ -3643,17 +3658,8 @@ class ncDispositionController extends NonconformanceController {
                 }
             }
             let canEditThisStatus = (this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse);
-            if (!userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) ) {
+            if (!userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) || this.readOnlyForSupplierRestrictedUser ) {
                 this.setScreenViewOnly(canEditThisStatus);
-            } else if (this.userData.restrictSupplier) {
-                this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
-                    this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
-                    if (!isValid) {
-                        this.setScreenViewOnly(canEditThisStatus);
-                    } else {
-                        this.setIsStatusViewOnly(false);
-                    }
-                });
             } else {
                 this.setIsStatusViewOnly(false);
             }
@@ -5521,7 +5527,8 @@ class ncDispositionController extends NonconformanceController {
     }
 
     cancleDisable() {
-        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V';
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V'
+            || this.readOnlyForSupplierRestrictedUser;
         return isDisable;
     }
 

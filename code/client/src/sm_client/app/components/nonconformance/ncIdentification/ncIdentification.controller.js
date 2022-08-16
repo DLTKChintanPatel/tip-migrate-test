@@ -1,4 +1,4 @@
-// LINT_TAG 5AA5CD7DE21DF8AFA925039CA4698F1480BE7BD748C75294D5A492E3F38D2DC6
+// LINT_TAG 13BAFAF9C215BBA5386CD2250DB5BE838A4ABCE77191818D2CCF9233C05E8949
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1125,12 +1125,21 @@ class NcIdentificationController extends NonconformanceController {
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = this.getCombinedArrayOfAllSections();
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.ncData.message) {
             this.warningMessage = this.ncData.message;
             angular.element('#warningMessNcIdent').modal('show');
         }
+    }
+
+    restoreScreenViewable() {
+        let combinedArrayOfAllSection = this.getCombinedArrayOfAllSections();
+        super.restoreScreenViewable(combinedArrayOfAllSection);
+    }
+
+    getCombinedArrayOfAllSections() {
+        return [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
     }
 
     setIsStatusViewOnly(disabled, canEditThisStatus) {
@@ -1507,6 +1516,7 @@ class NcIdentificationController extends NonconformanceController {
             };
             openTwoPaneForm(this, lrparams);
             angular.element("#twoPaneForm").modal("show");
+            $("#inputField").focus();
         }
     }
 
@@ -2348,8 +2358,14 @@ class NcIdentificationController extends NonconformanceController {
     loadUILayout() {
         //let self = this;
         this.defaultUiFields();
+        //View only records get exposed as editable when the application keeps
+        //on loading data and evaluating view only logic, that's why making all the sections
+        //view only initially and then will update the editability after the logic evaluation
+        let combinedArrayOfAllSection = this.getCombinedArrayOfAllSections();
+        super.setScreenViewOnly(combinedArrayOfAllSection);
         let loadCustomElementPromise = this.loadCustomElements(this.getIsStatusViewOnly() || this.isFromNcUIConfig);
-        Promise.all([ loadCustomElementPromise ]).then(() => {
+        let supplierRestrictionReadOnlyPromise = this.setReadOnlyFlagForSupplierRestrictedUser();
+        Promise.all([ loadCustomElementPromise, supplierRestrictionReadOnlyPromise ]).then(() => {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
@@ -2358,6 +2374,9 @@ class NcIdentificationController extends NonconformanceController {
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
+                //Initially made everything view only to prevent view only records from getting exposed while data loading
+                //now restoring the default logics to make it prepared for further view only logic evaluation
+                this.restoreScreenViewable();
                 if (result && angular.isString(result.layoutObject)) {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
@@ -2489,15 +2508,8 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
             this.canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
-            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.domain.isNCOnHold())) {
+            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.domain.isNCOnHold()) || this.readOnlyForSupplierRestrictedUser) {
                 this.setScreenViewOnly(this.canEditThisStatus);
-            } else if (this.userData.restrictSupplier) {
-                this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
-                    this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
-                    if (!isValid) {
-                        this.setScreenViewOnly(this.canEditThisStatus);
-                    }
-                });
             }
         }
     }
@@ -2558,8 +2570,10 @@ class NcIdentificationController extends NonconformanceController {
             return false;
         }
         let supplierFieldId = [ "ncSupplier" ];
-        let disableWhenSupRestricted = [ "siteCode", "ncContract", "ncProject", "customerNumber" ];
-        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+        // let disableWhenSupRestricted = [ "siteCode", "ncContract", "ncProject", "customerNumber" ];
+        // TWJ-8329 - Enable Contract and Project field for supplier restricted user
+        let disableWhenSupRestricted = [ "siteCode", "customerNumber" ];
+        if (this.readOnlyForSupplierRestrictedUser || (supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(element) ) {
             return true;
         }
@@ -3117,7 +3131,7 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":               "ncPo",
             "cssClass":                'uppercase',
             "ngChangeEventName":       "poModified",
-            "ngBlurEventName":         "lookUpPO",
+            "ngBlurEventName":         "lookUpPODetails",
             "ngClickEventName":        "insertPoNumber",
             "maxlength":               20,
             "isLockIconVisible":       true,
@@ -3136,7 +3150,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncLn",
-            "ngBlurEventName":         "lookUpPO",
+            "ngBlurEventName":         "lookUpPODetails",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -3156,7 +3170,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "releaseNum",
-            "ngBlurEventName":         "lookUpPO",
+            "ngBlurEventName":         "lookUpPODetails",
             "ngChangeEventName":       "dataModified",
             "minimum":                 0,
             "isLockIconVisible":       true,
@@ -4470,6 +4484,17 @@ class NcIdentificationController extends NonconformanceController {
         return currentDate;
     }
 
+    lookUpPODetails() {
+        if (this.ncRecord.ncPo && this.ncRecord.ncLn != null && this.ncRecord.releaseNum != null) {
+            this.loadPOAndAssociatedDetails();
+            this.loadPartNumberDetails(this.ncRecord.ncPn);
+        } else {
+            this.ncRecord.ncSupplier = "";
+            this.ncRecord.siteCode = "";
+            this.clearPatNumberAndRelatedFields();
+        }
+    }
+
     lookUpPO() {
         this.isPoValid = true;
         console.log('ngblur');
@@ -4479,55 +4504,63 @@ class NcIdentificationController extends NonconformanceController {
         }
 
         if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && [ "V", "N", "L" ].includes(this.ncType.poNumberValidate)) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
-                "poLine":       this.ncRecord.ncLn,
-                "releaseNum":   this.ncRecord.releaseNum
-            };
+            this.loadPOAndAssociatedDetails();
+        }
+    }
 
-            this.ncIdentificationService.validatePO(params)
-                .then(data => {
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
+    clearPatNumberAndRelatedFields() {
+        this.ncRecord.ncPn = "";
+        this.ncRecord.ncPnDesc = "";
+        this.ncRecord.mfgPartNumber = "";
+        this.ncRecord.ncCommodity = "";
+        this.ncRecord.ncPnRev = "";
+        this.ncRecord.mslLevel = "";
+        this.ncRecord.ncBuyer = "";
+        this.ncRecord.ncModelNumber = "";
+        this.ncRecord.ncPartCriticality = "";
+        this.ncRecord.unitOfMeasure = "";
+    }
+
+    loadPOAndAssociatedDetails() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
+            "poLine":       this.ncRecord.ncLn,
+            "releaseNum":   this.ncRecord.releaseNum
+        };
+
+        this.ncIdentificationService.validatePO(params)
+            .then(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                        angular.element('#warningMessNcIdent').modal('show');
+                        this.poValidationFailure();
+                    } else {
+                        this.clearPatNumberAndRelatedFields();
+                        if (this.ncType.poNumberValidate === 'L') {
+                            this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                .then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.poValidationSuccess();
+                                    } else {
+                                        this.poValidationFailure();
+                                        this.isPoValid = true;
+                                    }
+                                });
+                        } else {
+                            this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
                             angular.element('#warningMessNcIdent').modal('show');
                             this.poValidationFailure();
-                        } else {
-                            this.ncRecord.ncPn = "";
-                            this.ncRecord.ncPnDesc = "";
-                            this.ncRecord.mfgPartNumber = "";
-                            this.ncRecord.ncCommodity = "";
-                            this.ncRecord.ncPnRev = "";
-                            this.ncRecord.mslLevel = "";
-                            this.ncRecord.ncBuyer = "";
-                            this.ncRecord.ncModelNumber = "";
-                            this.ncRecord.ncPartCriticality = "";
-
-                            if (this.ncType.poNumberValidate === 'L') {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                                    .then(response => {
-                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                            this.poValidationSuccess();
-                                        } else {
-                                            this.poValidationFailure();
-                                            this.isPoValid = true;
-                                        }
-                                    });
-                            } else {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
-                                angular.element('#warningMessNcIdent').modal('show');
-                                this.poValidationFailure();
-                            }
                         }
-                        // this.isSaveDisable = true
-                    } else {
-                        this.poValidationSuccess(data);
                     }
-                });
-        }
+                    // this.isSaveDisable = true
+                } else {
+                    this.poValidationSuccess(data);
+                }
+            });
     }
 
     poValidationFailure() {
@@ -5372,9 +5405,9 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncPnDesc = rec.partDesc;
         this.ncRecord.planner = rec.partPlanner;
         /**
-         * Only if there is no workorder or receiver number
+         * Only if there is no workorder or receiver number or PO
          */
-        if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum) {
+        if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum && !this.ncRecord.ncPo) {
             this.ncRecord.ncPnRev = rec.partRevision;
         }
         this.ncRecord.ncCommodity = rec.commRefNum;
@@ -5436,6 +5469,11 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpPO();
         this.ncRecord.ncPn = selectedRow[0].partNumber;
         this.ncRecord.ncSupplier = selectedRow[0].supplier;
+        if (this.ncRecord.siteCodeList.length == 0) {
+            this.ncRecord.siteCodeList.push("");
+            this.ncRecord.siteCodeList.push(selectedRow[0].siteCode);
+            this.ncRecord.siteCode = selectedRow[0].siteCode;
+        }
         this.dataModified();
         this.loadPartNumberDetails(this.ncRecord.ncPn);
     }

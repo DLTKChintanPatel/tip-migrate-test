@@ -1,0 +1,66 @@
+<style>
+    /* TWJ-7837: Hiding 'Export all data' option for Maintenance tab grids */
+    .dx-list-item[title="Export all data"]:first-child {
+        display: none !important;
+    }
+</style>
+<div class="white-bk">
+    <div class = "row"> 
+        <div class="col-md-5">
+            <div class="row">
+                <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.refreshGrids()">{{vm.vari[0].REFRESH}}</button>
+                <button class="btn btn-default" ng-disabled="vm.disableResendSelected() || vm.screenIsViewOnly" ng-click="vm.saveAgentGridMaintenanceData(true,false)">{{vm.vari[0].RESEND_SELECTED}}</button>
+                <button class="btn btn-default" ng-disabled="vm.disablePurgeSelected() || vm.screenIsViewOnly" ng-click="vm.saveAgentGridMaintenanceData(false,true)">{{vm.vari[0].PURGE_SELECTED}}</button>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="row">
+                <label class="switch">
+                    <input id="pending" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-click="vm.toggleSwitchToShowRecords('PENDING')" 
+                        ng-checked="vm.showPendingRecords" />
+                    <span class="slider round"></span>
+                </label>
+                <label>{{vm.vari[0].PENDING}}</label>
+            
+                <label class="switch">
+                    <input id="sent" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-click="vm.toggleSwitchToShowRecords('SENT')" 
+                        ng-checked="vm.showSentRecords" />
+                    <span class="slider round"></span>
+                </label>
+                <label>{{vm.vari[0].SENT}}</label>
+            
+                <label class="switch">
+                    <input id="errors" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-click="vm.toggleSwitchToShowRecords('TIMEOUTS')" 
+                        ng-checked="vm.showTimeoutsRecords" />
+                    <span class="slider round"></span>
+                </label>
+                <label>{{vm.vari[0].TIMEOUTS}}</label>
+            
+                <label class="switch">
+                    <input id="errors" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-click="vm.toggleSwitchToShowRecords('ERROR')" 
+                        ng-checked="vm.showErrorRecords" />
+                    <span class="slider round"></span>
+                </label>
+                <label>{{vm.vari[0].ERRORS}}</label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <!-- ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" -->
+
+        <div class="col-xs-12" ng-repeat="agent in vm.agentGrids">  
+            <label style="margin-top: 10px;">{{vm.gridLabel[agent.grid]}}</label>
+            <div>
+                <tipgrid
+                    gridcontainer="vm.gridAgentMaintenanceContainer[agent.grid]"
+                    gridconfig="vm.gridAgentMaintenanceConfig[agent.grid]"
+                    results="vm.agentMaintenanceGrid[agent.grid]"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridAgentMaintenanceContainer]"
+                    lang="vm.vari[0]"
+                    pagescope="vm">
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>

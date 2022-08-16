@@ -761,7 +761,7 @@
                             <a ng-hide = "true">{{vm.setElementReadOnly(element)}}</a>
                             <div>
                                 <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element)">{{vm.vari[0].VIEW_OVERRIDE}}</button>
-                                <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
+                                <div class="row" style="margin-bottom: 10px;" ng-if="element.elementType === 'customDataCalculation'" >
                                         <div class='col-sm-3 text-left'>
                                                 <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
                                         </div>
@@ -769,7 +769,8 @@
                                             <label >{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                                             <div class="row">
                                                 <div class="col-sm-12">
-                                                    <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:13')"/>
+                                                    <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:13')" 
+                                                    id="{{'shopData_' + element.id}}" ng-init="vm.customDataLoadStatus['shopData_' + element.id] = false"/>
                                                 </div>
                                             </div>
                                         </div>
@@ -795,8 +796,8 @@
                                             <!-- <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button> -->
                                         </div>
                                 </div>
-                                <div class="row margin-btn-rows" ng-show="element.elementType === 'customDataCalculation'" >
-                                        <div class='col-xs-12 margin-btn-rows' style="height: 400px">
+                                <div class="row margin-btn-rows" ng-if="element.elementType === 'customDataCalculation'" >
+                                        <div ng-if="vm.customDataLoadStatus['shopData_' + element.id]" class='col-xs-12 margin-btn-rows' style="height: 400px">
                                                 <tipgrid gridcontainer="vm.customDataCalcGridContainer + element.id"
                                                 gridconfig="vm.customDataCalcGridConfig"
                                                 results="vm.customDataCalcGridData[element.id]"
@@ -804,9 +805,9 @@
                                                 pagescope= "vm"></tipgrid>
                                         </div>
                                 </div>
-                                <div class="col-sm-12 tipqaui-dotted-border" ng-show = "element.elementType != 'customDataCalculation'">
+                                <div class="col-sm-12 tipqaui-dotted-border" ng-if = "element.elementType != 'customDataCalculation'">
                                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                    <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'timeControlled'">
+                                    <div class="row" style="margin-bottom: 10px;" ng-if="element.elementType === 'timeControlled'">
                                         <div class="col-sm-6" style="padding-left: 0px">
                                             <input type="text" ng-model="vm.customElementData[element.id+'oven']"
                                                 class="form-control col-md-6"
@@ -817,7 +818,7 @@
                                             <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>	
                                         </div>
                                     </div>
-                                    <div class="row margin-btn-rows" ng-show="element.elementType === 'timeControlled'">
+                                    <div class="row margin-btn-rows" ng-if="element.elementType === 'timeControlled'">
                                         <label style="padding-left: 15px;">{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
                                         <div class='col-xs-12 text-right'>
                                             <div class="col-md-5 text-left" style="padding-left: 0px">

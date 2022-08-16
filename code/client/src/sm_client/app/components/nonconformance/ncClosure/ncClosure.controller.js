@@ -1,4 +1,4 @@
-// LINT_TAG 30C74E385B746F5E5C2CC14629F800B320A1FCEF1656582627DED56983B2EA9C
+// LINT_TAG 25E8AF37BEFDE4D691ABF99F4986AFEBC6B9D05DE6894C284AD3AE1B5593DED2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -497,9 +497,9 @@ class ncClosureController extends NonconformanceController {
     enableDisableFields () {
         this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
         $('#clsCommentsText').attr('contenteditable', !this.getIsStatusViewOnly());
-        this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isNcNonTraceable || this.getIsStatusViewOnly() );
+        this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isNcNonTraceable || this.getIsStatusViewOnly() || this.readOnlyForSupplierRestrictedUser );
         if (this.ncRecord) {
-            if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm ) {
+            if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm && !this.readOnlyForSupplierRestrictedUser ) {
                 this.domain.setProcessEnabled( true );
             } else {
                 this.domain.setProcessEnabled( false );
@@ -689,7 +689,8 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
-        if (this.compareDecimalGreater(physicalQty, this.ncRecord.ncQtyNc)) {
+        physicalQty = Math.round((physicalQty + Number.EPSILON) * 100) / 100;
+        if (physicalQty > this.ncRecord.ncQtyNc) {
             return true;
         } else {
             return false;
@@ -1030,7 +1031,8 @@ class ncClosureController extends NonconformanceController {
     loadUILayout () {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+        let supplierRestrictionReadOnlyPromise = this.setReadOnlyFlagForSupplierRestrictedUser();
+        Promise.all( [ loadCustomElementPromise, supplierRestrictionReadOnlyPromise ] ).then( () => {
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             let params = {
@@ -1092,15 +1094,9 @@ class ncClosureController extends NonconformanceController {
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.ncRecord && this.ncRecord.ncStatus ) {
-                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true ) {
+                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true
+                             || this.readOnlyForSupplierRestrictedUser ) {
                             this.setScreenViewOnly();
-                        } else {
-                            this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
-                                this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
-                                if (!isValid) {
-                                    this.setScreenViewOnly();
-                                }
-                            });
                         }
                     } else {
                         this.setScreenViewOnly();

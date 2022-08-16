@@ -1,4 +1,4 @@
-// LINT_TAG 866BE68B5C6DAE828A4441E38EB69E8319FCF6059DE5E918CF2D016E7F7189F6
+// LINT_TAG A9A4749907CC9D52FC7652FDEE03BD7958910230AFF9E78F2C626039EF980021
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,7 +40,7 @@ class SFEClockController extends ComponentController {
         this.sfeClockGridData = [];
         this.sfeClockgridCanEdit = false;
         this.sfeMultiClockScreenViewOnly = false;
-        this.multiClockedInPendingData = {};
+        this.multiClockedInPendingData = [];
         $log.info("SFEClockController: ", scthis);
     }
 
@@ -286,15 +286,16 @@ class SFEClockController extends ComponentController {
 
     sfeClockMultiOn() {
         $log.info("sfeClockMultiOn");
-        if (this.checkAuthenticationMulti() && this.validateClockMultiOn()) {
+        if (this.checkAuthenticationMulti()) {
             this.dataService.getCurrentDBTime()
                 .then(result => this.insertNewClockedInRecordInGrid(result.data.currentDate));
         }
     }
 
-    validateClockMultiOn() {
+    validateClockMultiOn(newRecord) {
         const existingRecord = this.sfeClockGridData
-            .find(timeEntry => timeEntry.loginid == this.loginid && (timeEntry.transactType == 'I' || timeEntry.modified));
+            .find(timeEntry => timeEntry.loginid == this.loginid && (timeEntry.transactType == 'I' || timeEntry.modified)
+                && newRecord.workOrder == timeEntry.workOrder && newRecord.stepOrder == timeEntry.stepOrder && newRecord.stepOrderSub == timeEntry.stepOrderSub);
         if (existingRecord) {
             this.messageDialogBoxService
                 .show(this.getVariMessage('ALREADY_CLOCKED_ON_OR_UNCONFIRMED_CHANGE_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -317,8 +318,10 @@ class SFEClockController extends ComponentController {
                 this.clearFieldsForNonLaborChargeType(newRecord);
             }
         }
-        this.sfeClockGridData.push(newRecord);
-        this.confirmButtonDisabled = false;
+        if (this.validateClockMultiOn(newRecord)) {
+            this.sfeClockGridData.push(newRecord);
+            this.confirmButtonDisabled = false;
+        }
     }
 
     clearFieldsForNonLaborChargeType(newRecord) {
@@ -508,7 +511,7 @@ class SFEClockController extends ComponentController {
 
     sfeMultiClockSaveAllInternalClockInRecord(clockInDataList) {
         if (clockInDataList == null) {
-            clockInDataList = {};
+            clockInDataList = [];
         }
         let promises = clockInDataList.map(sfeClock => this.sfeMultiCLockSaveForInternalSingleClockIn(sfeClock));
         return Promise.all(promises)
@@ -534,8 +537,10 @@ class SFEClockController extends ComponentController {
                 } else {
                     angular.element('#sfeClockMultiModal').modal('hide');
                     this.refreshMultiClockState();
+                    this.checkState(parentScope.userData.businessUnitObj.allowClockMultipleOp === 'T' ? true : false);
                     if (this.deferred) {
-                        const userId = clockInDataList[0].loginid;
+                        const userId = clockInDataList.length > 0 ? clockInDataList[0].loginid : this.userId;
+
                         this.deferred.resolve({
                             "userId":    userId,
                             "message":   null,
@@ -802,6 +807,8 @@ class SFEClockController extends ComponentController {
                         self.failOnWarn = true;
                         angular.element('#sfeClockWarning').modal('show');
                     } else {
+                        this.clockState = data.data.updatedSfeClockData;
+                        this.removeClockedOffDataFromPendingList(this.clockState);
                         this.sfeMultiClockProcessInternalClockInBeforeSave(this.multiClockedInPendingData, true);
                     }
                 });
@@ -809,6 +816,18 @@ class SFEClockController extends ComponentController {
             default:
                 $log.info("default on sfeClockYesNoYes switch, should never get here...");
                 break;
+        }
+    }
+
+    removeClockedOffDataFromPendingList(removedClock) {
+        if (this.multiClockedInPendingData && this.multiClockedInPendingData.length && removedClock) {
+            this.multiClockedInPendingData = this.multiClockedInPendingData.filter((currentClock) => {
+                return !(removedClock.loginid == currentClock.loginid &&
+                    removedClock.workOrder == currentClock.workOrder &&
+                    removedClock.stepOrder == currentClock.stepOrder &&
+                    removedClock.stepOrderSub == currentClock.stepOrderSub
+                );
+            });
         }
     }
 
