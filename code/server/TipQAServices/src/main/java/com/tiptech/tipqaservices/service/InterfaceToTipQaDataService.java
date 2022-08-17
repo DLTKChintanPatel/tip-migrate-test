@@ -1,4 +1,4 @@
-// LINT_TAG 72760B8B13979A15F83D3DDCA3A05207775634BC4602E96159B662D6631A8B41
+// LINT_TAG EA5B231F69D0364A45089BF4B2C21C2908E1D4FC076085230F862AB1471A674B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7781,8 +7781,14 @@ public class InterfaceToTipQaDataService {
                         savePersonnelOrAcidsBum = false;
                     } else {
                         //ACIDS UPDATE BEGINS
-                        AcIds acIds = acIdsDAO.getAcIds(agentInfo, logId, logs,
-                                loginIdLowercase, loginAliasLowercase);
+                        AcIds acIds = null;
+                        //TWJ-8014 - SAP Personnel ID is unique.
+                        if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                            acIds = acIdsDAO.getAcIdsByPersonnelId(stgPersonnel.getPersonnelId(), agentInfo, logId, logs);
+                        } else {
+                            acIds = acIdsDAO.getAcIds(agentInfo, logId, logs,
+                                    loginIdLowercase, loginAliasLowercase);
+                        }
                         Boolean newRecord = Boolean.FALSE;
                         if (acIds == null) {
                             acIds = new AcIds();
