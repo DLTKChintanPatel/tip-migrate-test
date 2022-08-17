@@ -13,7 +13,7 @@ import { advProductQualityState } from "./advProductQuality.state";
 import { ApqIdentificationModule } from "./apqIdentification/apqIdentification.module";
 import { ApqListModule } from "./apqList/apqList.module";
 import { ApqProcessingModule } from "./apqProcessing/apqProcessing.module";
-import { ApqSubscriptionModule } from "./apqSubscription/apqSubscription.module";
+import { ApqSubscriptionModule } from "./apq-subscription/apq-subscription.module";
 import { ApqStatusPresentationModalModule } from "./apqTaskPlan/apq-status-presentation-modal/apq-status-presentation-modal.module";
 import { ApqTaskPlanModule } from "./apqTaskPlan/apqTaskPlan.module";
 import { ApqClosureModule } from './apqClosure/apqClosure.module';
