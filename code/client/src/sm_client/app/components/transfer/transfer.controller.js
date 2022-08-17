@@ -478,6 +478,10 @@ class TransferController extends ComponentController {
             this.userData.moduleId = angular.copy(workFlowTab);
             window.localStorage.removeItem('tabWorkFlow');
         }
+        if (window.localStorage.getItem("isSamlUser") && window.localStorage.getItem("isSamlUser") != "") {
+            this.userData.samlUser = angular.copy(window.localStorage.getItem("isSamlUser"));
+            window.localStorage.removeItem('isSamlUser');
+        }
         let sfeLoadUrl = null;
         if (workFlowTab == this.enums.MODULE_NAME.SFE) {
             sfeLoadUrl = this.getSFELoadURL();
