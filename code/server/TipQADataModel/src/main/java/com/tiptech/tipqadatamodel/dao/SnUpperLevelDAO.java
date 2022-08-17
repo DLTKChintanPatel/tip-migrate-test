@@ -1,4 +1,4 @@
-// LINT_TAG 5C9F56B821E20CA5C8F8F6FE9E08D4549F8F771B9BD320EC7F7AD5653B0A173F
+// LINT_TAG 912609030C31C6B5B73F7A895CBB41DBBE6BF2B0D987797422C3938C2BD31338
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,20 +108,13 @@ public class SnUpperLevelDAO extends BaseDAO {
 
     public boolean saveOrUpdateSnUpperLevel(SnUpperLevel snUpperLevel) {
         Transaction tx = null;
-        ZNextId zNextIdSnUpperLevel = null;
-        if (snUpperLevel.getUlsn() == 0) {
-            zNextIdSnUpperLevel = getNext("SN_UPPER_LEVEL", snUpperLevel.getBusinessUnit(), "ULSN");
-            snUpperLevel.setUlsn(zNextIdSnUpperLevel.getNextId());
-        }
         Session session = sessionFactory.openSession();
-        Boolean success = false;
+        boolean success;
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.saveOrUpdate(snUpperLevel);
+            success = saveOrUpdateSnUpperLevel(session, snUpperLevel);
             tx.commit();
-            session.close();
-            success = true;
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
@@ -132,6 +125,14 @@ public class SnUpperLevelDAO extends BaseDAO {
             session.close();
         }
         return success;
+    }
+    public boolean saveOrUpdateSnUpperLevel(Session session, SnUpperLevel snUpperLevel) {
+        if (snUpperLevel.getUlsn() == 0) {
+            ZNextId zNextIdSnUpperLevel = getNext("SN_UPPER_LEVEL", snUpperLevel.getBusinessUnit(), "ULSN");
+            snUpperLevel.setUlsn(zNextIdSnUpperLevel.getNextId());
+        }
+        session.saveOrUpdate(snUpperLevel);
+        return true;
     }
     
     public List<SnUpperLevel> getSnUpperLevelByTraceability(String workOrder, String receiverNumber, String lotCode, String heatCode, String dateCode, String traceCode, String businessUnit, String partNumber, String serialNumber) {
