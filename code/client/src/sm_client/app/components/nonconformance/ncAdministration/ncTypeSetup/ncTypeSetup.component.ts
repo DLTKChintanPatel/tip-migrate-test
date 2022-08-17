@@ -292,30 +292,30 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.ncTypeGridResults && this.domain.ncTypeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.ncTypeGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.ncTypeGridResults && this.domain.ncTypeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.ncTypeGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.ncTypeGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.ncTypeGridResults && this.domain.ncTypeGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.ncTypeGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.ncTypeGridResults && this.domain.ncTypeGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.ncTypeGridResults.length - 1;
+            this.setRecord(this.domain.ncTypeGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -326,11 +326,11 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.ncTypeGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.ncTypeGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.ncTypeGridResults.length - 1 ) ) ? true : false;
     }
 
     dataModified() {
@@ -359,27 +359,6 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     setHistoryToData() {
         this.useHistory = true;
         this.saveData();
-    }
-
-    isNcTypeModuleViewOnly() {
-        if (this.domain.ncType.ncTypePk != 0 && this.domain.saveDataDisable == true) {
-            if (this.domain.accessType != "E" || this.domain.ncType.businessUnit != this.userData.businessUnit) {
-                this.domain.screenIsViewOnly = true;
-                this.domain.createNewDisable = true;
-                this.domain.deleteDisable = true;
-                this.domain.saveDataDisable = true;
-                return true;
-            } else {
-                this.domain.createNewDisable = false;
-                this.domain.deleteDisable = false;
-                this.domain.saveDataDisable = true;
-                this.domain.screenIsViewOnly = false;
-                return false;
-            }
-        } else {
-            this.domain.screenIsViewOnly = false;
-            return false;
-        }
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
@@ -427,7 +406,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     isLanguageEdited() {
-        return this.domain.localizationService.edited;
+        return this.domain?.localizationService?.edited;
     }
 
     showWarningMessage(msg) {

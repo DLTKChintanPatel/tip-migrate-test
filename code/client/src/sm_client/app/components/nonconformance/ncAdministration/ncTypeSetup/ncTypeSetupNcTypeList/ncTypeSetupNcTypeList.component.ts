@@ -1,0 +1,210 @@
+// LINT_TAG 39C5CD2D7AA13F29546DB594F4B9380AC8C85295C412A0BD6398C8C5B9D7ECA1
+'use strict';
+// import $log from 'hlog';
+// import ncTypeSetupController from '../ncTypeSetup.component';
+// import GridController from '../../../../grid/grid.controller';
+// import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../../grid/grid.controller';
+
+
+import $log from 'hlog';
+import lodash from 'lodash';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
+import { NcTypeSetupNcTypeListService } from './ncTypeSetupNcTypeList.service';
+import { NcTypeSetupService } from '../ncTypeSetup.service';
+import {NcTypeSetupDomain} from '../ncTypeSetup.domain';
+import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
+
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { NcTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeListResponseDTO.model';
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+@Component({
+	selector: 'nc-type-setup-nc-type-list',
+	templateUrl: './ncTypeSetupNcTypeList.html'
+  })
+export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
+    ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService;
+    ncTypeSetupService: NcTypeSetupService;
+    ncTypeListGridContainer: string;
+    ncTypeListGenericName: string;
+    ncTypeSetupGridData: any[];
+    ncTypeGridDataSource: TipGridDataSource<any>;
+    domain: NcTypeSetupDomain;
+    ncTypeSetupListCurrentGridConfig: TipGridConfig<any>;
+    ncTypeGridHelper: GridHelper;
+    dataService: DataService;
+    uiRouter: UIRouter;
+    vari: any[];
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    ncTypeListGridData: NcTypeListResponseDTO[];
+    ncTypeListGridConfig: TipGridConfig<any>;
+
+    constructor(ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService, 
+        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("ncTypeSetupNcTypeList", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+        this.domain = ncTypeSetupDomain;
+        this.ncTypeSetupNcTypeListService = ncTypeSetupNcTypeListService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.userData = this.dataService.getUser().getUserData();
+        this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
+        this.ncTypeListGenericName = this.enums.NC_TYPE_LIST_GRID_GENERIC_NAME;
+        
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.changeSelectedRow();
+        });
+    }
+    
+    ngAfterViewInit() {
+        this.domain.dataGrid = this.dataGrid;
+        this.ncTypeGridHelper = new GridHelper(this.dataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.dataGrid.getGridInstance());
+        this.domain.ncTypeGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentNcTypeGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentNcTypeGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        )
+        this.getNcTypeList();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getNcTypeList ( refresh? ) {
+        //Clear domain data
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
+        if (!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.uiRouter.globals.current.name.includes("app.nctypesetup") || refresh) {
+            this.ncTypeSetupNcTypeListService.getNcTypeList()
+                .subscribe( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    } else {
+                        this.ncTypeListGridData = data.ncTypeList;
+                        this.domain.ncTypeListGridData = this.ncTypeListGridData;
+                        this.domain.ncTypeNameList = data.ncTypeList.map(x => x.typeCode);
+                        this.domain.childNcTypeNameList = data.ncTypeList.filter(function(obj) {
+                            return obj.appliesToNc == 'T';
+                        }).map(x => x.typeCode);
+                        this.domain.childNcTypeNameList.unshift(""); 
+                        this.domain.ncType = {};
+                        this.domain.createMapSource();
+                        // this.domain.firstLoad = true;
+                        // this.mapSource = new DevExpress.data.DataSource({
+                        //     "store":    this.domain.ncTypeListGridData,
+                        //     "paginate": false
+                        // });
+                    }
+                } );
+        } else {
+            this.ncTypeListGridData = this.domain.ncTypeListGridData;
+            this.domain.createMapSource();
+        }
+    }
+
+    getNcTypeListGridConfigs() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.ncTypeListGridContainer);
+        gridConfig.columns = this.ncTypeSetupNcTypeListService.getNcTypeListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 500;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling.mode = "infinite";
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+             $log.info('onContentReady');
+            e.component.beginUpdate();
+            if (superOnContentReady) {
+                superOnContentReady(e);
+            }
+            this.domain.ncTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            this.domain.ncTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.domain.ncTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+        };
+        gridConfig.stateStoring = this.ncTypeGridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.toolbar = this.ncTypeGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.toolbar.items.push({
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    this.vari[0].REFRESH,
+                "icon":    "refresh",
+                "onClick": () => {
+                    this.getNcTypeList(true);
+                }
+            }
+        });
+
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.setNcType( e.data );
+                this.domain.currentRecordIndex = this.domain.ncTypeListGridData.indexOf(e.data);
+                if (gridDoubleClick(e)) {
+                    this.getDispositionCodes().then(() => {
+                        this.uiRouter.stateService.go("app.nctypesetup.nctypesetupactivation.general");
+                    });
+                } else {
+                    setTimeout(() => {
+                        this.getDispositionCodes();
+                    }, 400);
+                }
+            }
+        };
+        return gridConfig;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = this.domain.dataGrid.getGridInstance(this.ncTypeListGridContainer);
+        dataGrid.selectRows(this.domain.ncType, false);
+        this.getDispositionCodes();
+        this.isNcTypeModuleViewOnly();
+    }
+
+    getDispositionCodes() {
+        if (this.domain.ncType && this.domain.ncType.typeCode) {
+            let params = {
+                "ncType":       this.domain.ncType.typeCode,
+                "businessUnit": this.domain.ncType.businessUnit
+            };
+            return firstValueFrom(this.ncTypeSetupNcTypeListService.getDispositionCodeListForNcType(params))
+                .then(data =>{
+                    if (data.message) {
+                        let warningMessage = data.message;
+                        this.messageDialogBoxService.show(this.enums.MESSAGE_DIALOG_BOX.OK, warningMessage);
+                    } else {
+                        this.domain.dispositionCodeList = data.gNcTypeToDispCodeList ? data.gNcTypeToDispCodeList : (data.gDispCodes ? data.gDispCodes : []);
+                    }
+                });
+        } else {
+            return Promise.resolve([]);
+        }
+    }
+}

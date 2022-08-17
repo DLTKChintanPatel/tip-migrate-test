@@ -1095,6 +1095,7 @@ import { CaProcessCodeListRequestDTO } from './dto/caProcessCodeListRequestDTO.m
 import { NcTypeSaveRequestDTO } from './dto/ncTypeSaveRequestDTO.model';
 import { NcTypeObjectResponseDTO } from './dto/ncTypeObjectResponseDTO.model';
 import { GetNcProcessReportListResponseDTO } from './dto/getNcProcessReportListResponseDTO.model';
+import { GetDispositionCodeListResponseDTO } from './dto/getDispositionCodeListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4534,6 +4535,10 @@ export class AngularDataService {
 
     getNcProcessReportTypeRecordsList(params: NcBaseDTO) {
         return this.doPut<GetNcProcessReportListResponseDTO>('nc/getNcProcessReportTypeRecordsList', params);
+    }
+
+    getDispositionCodeListForNcType(params: NcTypeRequestDTO) {
+        return this.doPut<GetDispositionCodeListResponseDTO>('nc/getDispositionCodeListForNcType', params);
     }
 }
 

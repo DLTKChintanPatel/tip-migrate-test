@@ -64,4 +64,25 @@ export class NcTypeSetupCommonController extends BaseComponentController {
             document.getElementById(focusId).focus();
         }
     }
+
+    isNcTypeModuleViewOnly() {
+        if (this.domain.ncType.ncTypePk != 0 && this.domain.saveDataDisable == true) {
+            if (this.domain.accessType != "E" || this.domain.ncType.businessUnit != this.userData.businessUnit) {
+                this.domain.screenIsViewOnly = true;
+                this.domain.createNewDisable = true;
+                this.domain.deleteDisable = true;
+                this.domain.saveDataDisable = true;
+                return true;
+            } else {
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
+                this.domain.saveDataDisable = true;
+                this.domain.screenIsViewOnly = false;
+                return false;
+            }
+        } else {
+            this.domain.screenIsViewOnly = false;
+            return false;
+        }
+    }
 }
