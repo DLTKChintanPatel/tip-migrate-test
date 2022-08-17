@@ -1,4 +1,4 @@
-// LINT_TAG E21E4B65293C8D3E0366D5BC47174E7C07A1A1EDB8690EAD84C69A552C6144DD
+// LINT_TAG 2D33EC0CE6700715932CF69BE947FA65ED670D80C5C51C65B9E83627FB3D6C48
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -854,7 +854,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                         }
                     }
 
-                    GItemMaster itemMaster = itemDAO.getItemMaster(snLowerLevel.getLlPartNumber(), buList);
+                    GItemMaster itemMaster = itemDAO.getItemMaster(snLowerLevel.getLlPartNumber(), buList, session);
                     if (itemMaster != null && isFromInterface && agentInfo != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
                             && itemMaster.getShelfLife() > 0) {
                         snLowerLevel.setTraceByShelfLife("T");
@@ -867,7 +867,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                         snLowerLevelExt.setCureStepOrder(snBomLowerExt.getCureStepOrder());
                         snLowerLevelExt.setCureSubStepOrder(snBomLowerExt.getCureSubStepOrder());
                     } else {
-                        itemMasterExtList = itemDAO.getItemMasterExtList(snLowerLevel.getLlPartNumber(), buList);
+                        itemMasterExtList = itemDAO.getItemMasterExtList(session, snLowerLevel.getLlPartNumber(), buList);
                         if (itemMasterExtList != null && itemMasterExtList.size() >= 1) {
                             itemMasterExt = itemMasterExtList.get(0); //Expectation is you should get only 1 here.
                             snLowerLevelExt.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber() != null ? itemMasterExt.getTraceByInventoryItemNumber() : "F");
@@ -877,7 +877,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                     }
                     snLowerLevel.setSnLowerLevelExt(snLowerLevelExt);
                     snLowerLevelExt.setSnLowerLevel(snLowerLevel);
-                    itemDAO.saveSnLowerLevel(snLowerLevel);
+                    itemDAO.saveSnLowerLevel(session, snLowerLevel);
                 }
             }
             snUpperLevelList.add(snUpperLevel);
