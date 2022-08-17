@@ -12800,6 +12800,7 @@ class ShopFloorExecutionController extends ComponentController {
             blankLowerRecords
                 .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
         }
+        this.clearTransactionPromptField();
     }
 
     getBlankLowerRecords () {
@@ -13022,7 +13023,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (applyRowChanges) {
             this.savedInventoryItemData = null;
         }
-        this.clearTransactionPromptField();
+        //this.clearTransactionPromptField();
     }
 
     updateLowerRecordTransactionRelatedField(lowerRecord, addCurrentTransaction) {
