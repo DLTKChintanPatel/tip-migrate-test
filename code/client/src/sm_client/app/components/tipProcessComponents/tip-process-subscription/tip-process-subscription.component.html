@@ -1,0 +1,63 @@
+<!-- --ignore-html-conversion -->
+<div class="modal" id="processSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width:80%;">
+        <div class="modal-content" *ngIf="vari">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{headerTitle}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;" *ngIf="parentInfo && dataSource">
+                <div class="row" style="margin-bottom: 15px;">
+                    <div class="col-md-6">
+                        <ng-content select="[headerFields]"></ng-content>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="pull-right">
+                            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button class="btn" title="New" [disabled]="!canCreateSubscription()" (click)="createSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Delete" [disabled]="!canDeleteSubscription()" (click)="deleteSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button class="btn" title="Save" [disabled]="!canSaveSubscription()" (click)="saveSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn" title="Cancel" [disabled]="!canCancelSubscription()" (click)="cancelSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <tip-grid-angular 
+                        [gridContainer]="gridContainer"
+                        [gridConfig]="processSubscriptionGridConfig"
+                        [results]="processSubscriptionGridData"
+                        [stateGenericName]="gridGenericName"
+                        [gridHelper]="processSubscriptionGridHelper"
+                        [templates]="[
+                            {templateName: 'loginViewTemplate', template: loginViewTemplate},
+                            {templateName: 'loginEditTemplate', template: loginEditTemplate},
+                        ]"
+                        [lang]="vari[0]">
+                    </tip-grid-angular>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" (click)="subscriptionClickOk()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #loginViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="parentInfo && parentInfo.allowSubscribeAllLogin == 'T'" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #loginEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onLoginCellValueChanged(options, $event)" [inputAttr]="{'style': 'text-transform: lowercase'}">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+<tip-login-id-find-form *ngIf="loginFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
