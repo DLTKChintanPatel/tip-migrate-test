@@ -14,7 +14,7 @@ import { CaTypeService } from './caType.service';
 import { CaTypeDomain } from './caType.domain';
 
 class CaTypeCommonController extends BaseComponentController {
-    apqTypeService: CaTypeService;
+    caTypeService: CaTypeService;
     domain: CaTypeDomain;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -25,7 +25,7 @@ class CaTypeCommonController extends BaseComponentController {
     constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, uiRouter, caTypeDomain, tipSharedService);
-        this.apqTypeService = caTypeService;
+        this.caTypeService = caTypeService;
         this.domain = caTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -343,7 +343,7 @@ class CaTypeCommonController extends BaseComponentController {
                         return false; 
                     }
                 }
-                if (!transitionInfo.goingToState.includes("app.apqtype")) {
+                if (!transitionInfo.goingToState.includes("app.catype")) {
                     this.domain.caTypeGridData = [];
                 }
                 break;

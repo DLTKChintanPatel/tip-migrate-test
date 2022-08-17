@@ -20,6 +20,8 @@ export type ColumnChooser = {
 export type EditingConfig = {
     mode?: DxoEditingComponent["mode"]
     allowUpdating?: DxoEditingComponent["allowUpdating"]
+    allowAdding?: DxoEditingComponent["allowAdding"]
+    allowDeleting?: DxoEditingComponent["allowDeleting"]
 }
 
 export type ExportConfig = {

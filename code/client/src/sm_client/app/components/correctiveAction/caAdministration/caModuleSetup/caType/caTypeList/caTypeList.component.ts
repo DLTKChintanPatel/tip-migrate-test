@@ -10,7 +10,6 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import { gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component'
-
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';

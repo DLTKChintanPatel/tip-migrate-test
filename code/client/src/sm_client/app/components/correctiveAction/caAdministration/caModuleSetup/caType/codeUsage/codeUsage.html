@@ -2,20 +2,20 @@
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].GENERAL}}</legend>
+                <legend class="scheduler-border">{{vari[0].GENERAL}}</legend>
                 <div class="row">
                     <div class="col-sm-5 text-right">
-                        <label>{{vm.vari[0].FORCE_THE_PROCESS_CODE_FIELD_ON_CA_PROCESS_DISCREPANCY_TAB_TO}}</label>
+                        <label>{{vari[0].FORCE_THE_PROCESS_CODE_FIELD_ON_CA_PROCESS_DISCREPANCY_TAB_TO}}</label>
                     </div>
                     <div class="col-sm-3 has-feedback">
-                        <input type="text" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.forceProcessDis" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].FORCE_THE_PROCESS_CODE_FIELD_ON_CA_PROCESS_DISCREPANCY_TAB_TO, 'Force_Process_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:0')">
-                        <span ng-click="vm.openProcessCodeFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="20" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()"
+                       [(ngModel)]="domain.currentSelectedRecord.forceProcessDis" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].FORCE_THE_PROCESS_CODE_FIELD_ON_CA_PROCESS_DISCREPANCY_TAB_TO, 'Force_Process_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:0')">
+                        <span (click)="openProcessCodeFindForm()" *ngIf="!domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.forceProcessDiscription" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].FORCE_THE_PROCESS_CODE_FIELD_ON_CA_PROCESS_DISCREPANCY_TAB_TO, 'Force_Process_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:1')">
+                        <input type="text" class="form-control"[(ngModel)]="domain.currentSelectedRecord.forceProcessDiscription" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].FORCE_THE_PROCESS_CODE_FIELD_ON_CA_PROCESS_DISCREPANCY_TAB_TO, 'Force_Process_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:1')">
                     </div>
                 </div>
             </fieldset>
@@ -24,100 +24,100 @@
     <div class="row">
         <div class="col-sm-7">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].AUTO_FILL}}</legend>
+                <legend class="scheduler-border">{{vari[0].AUTO_FILL}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.caShowCcDescValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:2')" ></div>
+                        <label>{{vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.caShowCcDescValue" 
+                        (focus)="helpModalListener(vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:2')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.caShowCaDescValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:3')" ></div>
+                        <label>{{vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.caShowCaDescValue" 
+                        (focus)="helpModalListener(vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:3')" />
                     </div>
                 </div>
             </fieldset>
         </div>
         <div class="col-sm-5">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].RELATION_TYPES}}</legend>
+                <legend class="scheduler-border">{{vari[0].RELATION_TYPES}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_CAUSE_CODE_RELATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.useCaToCcValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].USE_CA_TYPE_TO_CAUSE_CODE_RELATION, 'Use_CA_Type_Cause_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:4')" ></div>
+                        <label>{{vari[0].USE_CA_TYPE_TO_CAUSE_CODE_RELATION}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToCcValue" 
+                        (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_CAUSE_CODE_RELATION, 'Use_CA_Type_Cause_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:4')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_CORRECTIVE_ACTION_RELATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.useCaToCaValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].USE_CA_TYPE_TO_CORRECTIVE_ACTION_RELATION, 'Use_CA_Type_Corr_Act', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:5')" ></div>
+                        <label>{{vari[0].USE_CA_TYPE_TO_CORRECTIVE_ACTION_RELATION}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToCaValue" 
+                        (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_CORRECTIVE_ACTION_RELATION, 'Use_CA_Type_Corr_Act', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:5')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_STANDARD_TEXT_RELATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.useCaToStdTextValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].USE_CA_TYPE_TO_STANDARD_TEXT_RELATION, 'Use_CA_Type_Stand_Text', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:6')" ></div>
+                        <label>{{vari[0].USE_CA_TYPE_TO_STANDARD_TEXT_RELATION}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToStdTextValue" 
+                        (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_STANDARD_TEXT_RELATION, 'Use_CA_Type_Stand_Text', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:6')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_CATEGORY_CODE_RELATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.useCaToCategoryValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].USE_CA_TYPE_TO_CATEGORY_CODE_RELATION, 'Use_CA_Type_to_Category', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:7')" ></div>
+                        <label>{{vari[0].USE_CA_TYPE_TO_CATEGORY_CODE_RELATION}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToCategoryValue" 
+                        (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_CATEGORY_CODE_RELATION, 'Use_CA_Type_to_Category', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:7')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_PROCESS_CODE_RELATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.useCaToProcessValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].USE_CA_TYPE_TO_PROCESS_CODE_RELATION, 'Use_CA_Type_to_Process', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:8')" ></div>
+                        <label>{{vari[0].USE_CA_TYPE_TO_PROCESS_CODE_RELATION}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToProcessValue" 
+                        (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_PROCESS_CODE_RELATION, 'Use_CA_Type_to_Process', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:8')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_FACTORY_CODE_RELATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.useCaTypeToFactoryValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].USE_CA_TYPE_TO_FACTORY_CODE_RELATION, 'Use_CA_Type_to_Factory', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:9')" ></div>
+                        <label>{{vari[0].USE_CA_TYPE_TO_FACTORY_CODE_RELATION}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaTypeToFactoryValue" 
+                        (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_FACTORY_CODE_RELATION, 'Use_CA_Type_to_Factory', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:9')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_CA_TYPE_TO_DEFECT_LOCATION_RELATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.useCaToDefectLocationValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].USE_CA_TYPE_TO_DEFECT_LOCATION_RELATION, 'Use_CA_Type_Def_Loc_Rel', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:10')" ></div>
+                        <label>{{vari[0].USE_CA_TYPE_TO_DEFECT_LOCATION_RELATION}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToDefectLocationValue" 
+                        (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_DEFECT_LOCATION_RELATION, 'Use_CA_Type_Def_Loc_Rel', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:10')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.useProjectToProgramValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION, 'Use_Project_to_Program_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:11')" ></div>
+                        <label>{{vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useProjectToProgramValue" 
+                        (focus)="helpModalListener(vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION, 'Use_Project_to_Program_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:11')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vm.vari[0].ENABLE_ADDITIONAL_CA_TYPE_TO_APPROVAL_RELATIONS}}</legend>
-                            <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                            ng-model="vm.domain.currentSelectedRecord.enableApprovalRelationValue"
-                            ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:12')" ></div>
+                            <legend class="scheduler-border">{{vari[0].ENABLE_ADDITIONAL_CA_TYPE_TO_APPROVAL_RELATIONS}}</legend>
+                            <label>{{vari[0].LOCATION_CODE}}</label>
+                            <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.enableApprovalRelationValue" 
+                            (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:12')" />
                         </fieldset>
                     </div>
                 </div>
@@ -127,46 +127,46 @@
     <div class="row">
         <div class="col-sm-12 text-center">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].REQUIRE_THESE_CODES_TO_BE_FILLED_IN_BEFORE_PROCESSING_IS_ALLOWED_FROM_THE_FOLLOWING_STATUS}}</legend>
+                <legend class="scheduler-border">{{vari[0].REQUIRE_THESE_CODES_TO_BE_FILLED_IN_BEFORE_PROCESSING_IS_ALLOWED_FROM_THE_FOLLOWING_STATUS}}</legend>
                 <div class="row">
                     <div class="col-sm-4 col-sm-offset-2">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vm.vari[0].STATUS_NEW}}</legend>
+                            <legend class="scheduler-border">{{vari[0].STATUS_NEW}}</legend>
                             <div class="row equal-margin">
                                 <div class="col-sm-12 text-center">
-                                    <label>{{vm.vari[0].CATEGORY_CODE}}</label>
-                                    <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.fillCatNewValue"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:13')" ></div>
+                                    <label>{{vari[0].CATEGORY_CODE}}</label>
+                                    <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCatNewValue"
+                                        (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:13')" />
                                 </div>
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-12 text-center">
-                                    <label>{{vm.vari[0].PROCESS_CODE}}</label>
-                                    <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.fillPcNewValue"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:14')" ></div>
+                                    <label>{{vari[0].PROCESS_CODE}}</label>
+                                    <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillPcNewValue"
+                                        (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:14')" />
                                 </div>
                             </div>
                         </fieldset>
                     </div>
                     <div class="col-sm-4">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vm.vari[0].STATUS_WCA}}</legend>
+                            <legend class="scheduler-border">{{vari[0].STATUS_WCA}}</legend>
                             <div class="row equal-margin">
                                 <div class="col-sm-12 text-center">
-                                    <label>{{vm.vari[0].CAUSE_CODE}}</label>
-                                    <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.fillCcWcaValue"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].CAUSE_CODE, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:15')" ></div>
+                                    <label>{{vari[0].CAUSE_CODE}}</label>
+                                    <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCcWcaValue"
+                                        (focus)="helpModalListener(vari[0].CAUSE_CODE, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:15')" />
                                 </div>
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-12 text-center">
-                                    <label>{{vm.vari[0].CORRECTIVE_ACTION}}</label>
-                                    <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.fillCaWcaValue"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].CORRECTIVE_ACTION, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:16')" ></div>
+                                    <label>{{vari[0].CORRECTIVE_ACTION}}</label>
+                                    <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCaWcaValue"
+                                    (focus)="helpModalListener(vari[0].CORRECTIVE_ACTION, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:16')" />
                                 </div>
                             </div>
                         </fieldset>
@@ -179,19 +179,19 @@
         <div class="col-sm-12">
             <div class="row container-fluid form-group form-group-sm">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DEFAULT_STANDARD_TEXT}}">{{vm.vari[0].DEFAULT_STANDARD_TEXT}}</legend>
+                    <legend class="scheduler-border" attr.title="{{vari[0].DEFAULT_STANDARD_TEXT}}">{{vari[0].DEFAULT_STANDARD_TEXT}}</legend>
                         <div class="col-xs-12 col-md-4">
-                            <label>{{vm.vari[0].DISCREPANCY_DESCRIPTION}}</label>
-                            <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.discrepancyDesc" name="discrepancyDesc" maxlength="40" ng-change="vm.dataModified();" autocomplete="off" ng-blur="vm.validateStandardTextOnBlur('discrepancyDesc')" ng-focus="vm.helpModalListener(vm.vari[0].DISCREPANCY_DESCRIPTION, 'Comments_Global', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:17')">
-                            <span ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px; left: calc(100% - 46px);"
-                                ng-click="vm.showStandardText('discrepancyDesc')"><i class="fa fa-ellipsis-v"/></span>
+                            <label>{{vari[0].DISCREPANCY_DESCRIPTION}}</label>
+                            <input type="text" [disabled]="domain.isScreenReadOnly" class="form-control"[(ngModel)]="domain.currentSelectedRecord.caTypeExt.discrepancyDesc" name="discrepancyDesc" maxlength="40" (ngModelChange)="dataModified();" autocomplete="off" (blur)="validateStandardTextOnBlur('discrepancyDesc')" (focus)="helpModalListener(vari[0].DISCREPANCY_DESCRIPTION, 'Comments_Global', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:17')">
+                            <span *ngIf="!domain.isScreenReadOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px; left: calc(100% - 46px);"
+                                (click)="showStandardText('discrepancyDesc')"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-xs-12 col-md-4">
-                            <label>{{vm.vari[0].FOLLOW_UP_COMMENTS_HYPHENATED}}</label>
-                            <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.followUpDesc" name="followUpDesc" maxlength="40" ng-change="vm.dataModified();" autocomplete="off"
-                            ng-blur="vm.validateStandardTextOnBlur('followUpDesc')" ng-focus="vm.helpModalListener(vm.vari[0].FOLLOW_UP_COMMENTS_HYPHENATED, 'Follow_Up_Comments', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:18')" />
-                            <span ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px;left: calc(100% - 46px);"
-                                ng-click="vm.showStandardText('followUpDesc')"><i class="fa fa-ellipsis-v"/></span>
+                            <label>{{vari[0].FOLLOW_UP_COMMENTS_HYPHENATED}}</label>
+                            <input type="text" [disabled]="domain.isScreenReadOnly" class="form-control"[(ngModel)]="domain.currentSelectedRecord.caTypeExt.followUpDesc" name="followUpDesc" maxlength="40" (ngModelChange)="dataModified();" autocomplete="off"
+                            (blur)="validateStandardTextOnBlur('followUpDesc')" (focus)="helpModalListener(vari[0].FOLLOW_UP_COMMENTS_HYPHENATED, 'Follow_Up_Comments', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:18')" />
+                            <span *ngIf="!domain.isScreenReadOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px;left: calc(100% - 46px);"
+                                (click)="showStandardText('followUpDesc')"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                 </fieldset>
             </div>
@@ -204,14 +204,14 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].STANDARD_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].STANDARD_TEXT}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
                             <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.standardTextGridClickOK()">OK</button>
+                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="standardTextGridClickOK()">OK</button>
                         </div>
                     </div>
                 </div>
@@ -219,7 +219,13 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid gridcontainer="vm.standardTextGridContainer" gridconfig="vm.standardTextGridConfig" results="vm.standardTextGridData"></tipgrid>
+                                <tip-grid-angular 
+                                [gridContainer]="standardTextGridContainer"
+                                [gridConfig]="standardTextGridConfig"
+                                [results]="standardTextGridData"
+                                [stateGenericName]="standardTextGenericName"
+                                [lang]="vari[0]">
+                            </tip-grid-angular>  
                             </div>
                         </div>
                     </div>
@@ -227,31 +233,34 @@
 
                 <div class="row">
                     <div class="col-sm-12">
-                        <div ng-attr-title="{{vm.vari[0].CONTENT}}">
+                        <div attr.title="{{vari[0].CONTENT}}">
                             <span>
-                            <label class="wrap-lablel" style="width:95px">{{vm.vari[0].CONTENT}}</label>
-                            <label ng-click="vm.openZoomMemoForm(vm.disStdTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            <label class="wrap-lablel" style="width:95px">{{vari[0].CONTENT}}</label>
+                            <label (click)="openZoomMemoForm(disStdTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <div id="stdTextContainer" dx-html-editor="vm.getEditorConfigContent()"></div>
-                            <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardTextModalValue"></textarea> -->
+                            <dx-html-editor #standardTextHtmlEditor
+                            [readOnly]="true"></dx-html-editor>
+                            <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly[(ngModel)]="standardTextModalValue"></textarea> -->
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar class="dropup" settings="vm.standardTextAttachSettings"></attachmentbar>
+                        <tip-attachment-bar #standardTextAttachment
+                        [(settings)]="standardTextAttachSettings"
+                        [vari] = "vari"
+                         ></tip-attachment-bar>
                     </div>
                 </div>
 
             </div>
             <!-- <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardText()">OK</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardText()">OK</button>
             </div> -->
         </div>
     </div>
 </div>
 
-<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
-
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tip-process-find-form [lang]="vari[0]" (onOkClicked)="processCodeClickedOk($event)"> </tip-process-find-form>
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>

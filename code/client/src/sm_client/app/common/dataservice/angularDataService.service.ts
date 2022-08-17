@@ -1086,6 +1086,11 @@ import {CaTypeHistListResponseDTO } from './dto/caTypeHistListResponseDTO.model'
 import {CaTypeUpdateSaveRequestDTO } from './dto/caTypeUpdateSaveRequestDTO.model';
 import {CaTypeUpdateSaveResponseDTO } from './dto/caTypeUpdateSaveResponseDTO.model';
 import { GetNcTypeToNcProcessReportTypeResponseDTO } from './dto/getNcTypeToNcProcessReportTypeResponseDTO.model';
+import { NonconformSplitTraceResponseDTO } from './dto/nonconformSplitTraceResponseDTO.model';
+import { NonconformSplitTraceRequestDTO } from './dto/nonconformSplitTraceRequestDTO.model';
+import { NonconformSplitLetterResponseDTO } from './dto/nonconformSplitLetterResponseDTO.model';
+import { NonconformSplitLetterRequestDTO } from './dto/nonconformSplitLetterRequestDTO.model';
+import { CaProcessCodeListRequestDTO } from './dto/caProcessCodeListRequestDTO.model';
 
 import { NcTypeSaveRequestDTO } from './dto/ncTypeSaveRequestDTO.model';
 import { NcTypeObjectResponseDTO } from './dto/ncTypeObjectResponseDTO.model';
@@ -4507,6 +4512,17 @@ export class AngularDataService {
         }
     }
 
+    splitNcTraceable(params: NonconformSplitTraceRequestDTO) {
+        return this.doPut<NonconformSplitTraceResponseDTO>('nc/splitTraceable', params);
+    }
+
+    splitNcLetter(params: NonconformSplitLetterRequestDTO) {
+        return this.doPut<NonconformSplitLetterResponseDTO>('nc/splitLetter', params);
+    }
+
+    getCaProcessCodeListForCodeUsage(params: CaProcessCodeListRequestDTO) {
+        return this.doPut<ProcessCodeListResponseDTO>('ca/getCaProcessCodeList', params).pipe(map(response => response.body));
+    }
 
     saveOrUpdateNcType(params: NcTypeSaveRequestDTO) {
         return this.doPut<NcTypeObjectResponseDTO>('nc/saveOrUpdateNcType', params);

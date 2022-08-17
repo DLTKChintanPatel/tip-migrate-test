@@ -9,6 +9,7 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import dxTreeList from "devextreme/ui/tree_list";
 import { DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
 import lodash from 'lodash'
+import dxPivotGrid from "devextreme/ui/pivot_grid";
 
 export type CommonStateStoringConfig = {
     enabled?: DxoStateStoringComponent["enabled"];
@@ -32,11 +33,11 @@ export class TipDxListHelper {
     selectBoxInstance: dxSelectBox;
     securityGroups: any;
     selectedLayoutConfig: any;
-    instance: dxDataGrid | dxTreeList;
+    instance: dxDataGrid | dxTreeList | dxPivotGrid;
     warningMessage: string;
     selectedGridColumnsWithOriginalOrder: any;
 
-    constructor(private dataService: DataService, container: string, genericConfigName: string, instance: dxDataGrid | dxTreeList) {
+    constructor(private dataService: DataService, container: string, genericConfigName: string, instance: dxDataGrid | dxTreeList| dxPivotGrid) {
         this.container = container;
         this.genericConfigName = genericConfigName;
         this.instance = instance;
@@ -76,6 +77,10 @@ export class TipDxListHelper {
         return config;
     }
 
+    handleGridConfigSaveClick() {
+        showModal('#' + this.container + 'Config');
+    }
+
     getToolBarConfig(gridColumns): CommonToolbarConfig {
         this.configList = [];
         // predefined items can be found in https://js.devexpress.com/Documentation/ApiReference/UI_Components/dxDataGrid/Configuration/toolbar/items/
@@ -98,7 +103,7 @@ export class TipDxListHelper {
                     "hint": this.lang.SAVE_GRID_CONFIG,
                     "icon": "save",
                     "onClick": (e) => {
-                        showModal('#' + this.container + 'Config');
+                        this.handleGridConfigSaveClick();
                     }
                 }
             },
@@ -126,8 +131,10 @@ export class TipDxListHelper {
                     "hint": this.lang.CLEAR_FILTERS,
                     "icon": "clearformat",
                     "onClick": () => {
-                        this.instance.clearFilter();
-                        this.flashSelectedGridConfig();
+                        if(!(this.instance instanceof dxPivotGrid)) {
+                            this.instance.clearFilter();
+                            this.flashSelectedGridConfig();
+                        }
                     }
                 }
             },
@@ -196,7 +203,15 @@ export class TipDxListHelper {
     }
 
     restoreOriginalGridConfig() {
-        let listInstance = this.instance;
+        const listInstance = this.instance;
+        if(listInstance instanceof dxPivotGrid) {
+            this.restoreOriginalGridConfigForPivot(listInstance);
+        } else {
+            this.restoreOriginalGridConfigForDataGridAndTree(listInstance);
+        }
+    }
+
+    restoreOriginalGridConfigForDataGridAndTree(listInstance: dxDataGrid | dxTreeList) {
         if (!listInstance) {
             return;
         }
@@ -227,6 +242,13 @@ export class TipDxListHelper {
         listInstance.refresh();
     }
 
+    restoreOriginalGridConfigForPivot(listInstance: dxPivotGrid) {
+        if (!listInstance) {
+            return;
+        }
+        listInstance.getDataSource().reload();
+        listInstance.repaint();
+    }
 
     onInitializedGridConfigList(configList, selectBoxInstance) {
         this.selectBoxInstance = selectBoxInstance;
@@ -303,11 +325,15 @@ export class TipDxListHelper {
             }
             this.selectedLayoutConfig.hasSecGroups = !angular.equals(this.securityGroups, {});
             //Get the grid config from map
-            this.instance.state(this.configListMap.get(selectedValue).ldata);
+            if(this.instance instanceof dxPivotGrid) {
+                this.instance.getDataSource().state(this.configListMap.get(selectedValue).ldata)
+            } else {
+                this.instance.state(this.configListMap.get(selectedValue).ldata);
+            }
         }
     }
 
-    saveGridConfigOkClick(confirm, pivot) {
+    saveGridConfigOkClick(confirm) {
         hideModal('#' + this.container + 'Config');
         hideModal('#' + this.container + 'SavePrompt');
         let overWriteConfigPk = null;
@@ -329,8 +355,8 @@ export class TipDxListHelper {
             }
         }
         let gridSetting = {};
-        if (pivot) {
-            gridSetting = pivot.pivotgridfieldchooser.dataSource.state();
+        if (this.instance instanceof dxPivotGrid) {
+            gridSetting = this.instance.getDataSource().state();
         } else {
             gridSetting = this.instance.state();
         }

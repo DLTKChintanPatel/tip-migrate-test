@@ -27,6 +27,11 @@ import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDT
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { NcCustomDataGetRequestDTO } from "../../common/dataservice/dto/ncCustomDataGetRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { SFEClockRequestDTO } from "../../common/dataservice/dto/sfeClockRequestDTO.model";
+import { ReassignNcRequestDTO } from "../../common/dataservice/dto/reassignNcRequestDTO.model";
+import { NonconformSplitTraceRequestDTO } from "../../common/dataservice/dto/nonconformSplitTraceRequestDTO.model";
+import { NonconformSplitLetterRequestDTO } from "../../common/dataservice/dto/nonconformSplitLetterRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -149,13 +154,25 @@ export class NonconformanceService {
         return this.angularDataService.getNcTypeToNcProcessReportType(request).pipe(map(result => result.body));
     }
 
+    reassignNc(request: ReassignNcRequestDTO) {
+        return this.angularDataService.reassignNc(request).pipe(map(result => result.body));
+    }
+
     unlockNc(request: NonconformanceGetRequestDTO, cleanUp: boolean) {
         this.angularDataService.unlockNc(request, cleanUp);
     }
 
+    splitNcTraceable(request: NonconformSplitTraceRequestDTO) {
+        return this.angularDataService.splitNcTraceable(request).pipe(map(result => result.body));
+    }
 
-    getNcSubscriptionGridColumns ( lang ) {
-        let columns = [
+    splitNcLetter(request: NonconformSplitLetterRequestDTO) {
+        return this.angularDataService.splitNcLetter(request).pipe(map(result => result.body));
+    }
+
+
+    getNcSubscriptionGridColumns(lang): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'loginId',
@@ -241,8 +258,8 @@ export class NonconformanceService {
         return columns;
     }
 
-    getKeyDataGridColumns ( lang ) {
-        let columns = [
+    getKeyDataGridColumns ( lang ): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'serialNum',
@@ -267,8 +284,8 @@ export class NonconformanceService {
         return columns;
     }
 
-    getLetterDataGridColumns ( lang ) {
-        let columns = [
+    getLetterDataGridColumns ( lang ): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
@@ -293,43 +310,43 @@ export class NonconformanceService {
         return columns;
     }
 
-    getForceReassignGridColumns(lang) {
-        let columns = [
+    getForceReassignGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang.APPROVAL_GROUP
+                "caption":   lang["APPROVAL_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang.LOGIN_ID
+                "caption":   lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   lang.FIRST_NAME
+                "caption":   lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   lang.LAST_NAME
+                "caption":   lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption":   lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'date',
-                "caption":   lang.DATE_MODIFIED
+                "caption":   lang["DATE_MODIFIED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.WHO_MODIFIED
+                "caption":   lang["WHO_MODIFIED"]
             }
 
         ];

@@ -3,15 +3,17 @@
 import $log from 'hlog';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
+import { SfeClock } from '../../common/dataservice/domain/sfeClock.model';
+import { NonconformanceDTO } from '../../common/dataservice/dto/nonconformanceDTO.model';
 
-export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS";
+export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED";
 
 @Injectable({
     providedIn: "root"
 })
 export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any> implements DomainInterface {
     ncResults: any; 
-    ncData: any;
+    ncData: NonconformanceDTO;
     siState: any;
     ncType: any; 
     ncSerailMasterList: any; 
@@ -60,6 +62,12 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     ncTypeModified: boolean;
     recordLockStatusMessage: string;
     externalDomain: any;
+    dispositionManagerDispositionChanged: boolean;
+    sfeWorkOrder: any;
+    sfeOperation: any;
+    sfeClockState: SfeClock;
+    stateToReturn: string;
+    parentncsn: number;
     displayLabelID: {
         "supplier":     string;
         "siteCode":     string;
@@ -75,10 +83,10 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         "lotResult":    string 
     };
     headerInfo: {
-        revision?: string;
+        revision?: number;
         ncStatus?: string;
         ncType?: string;
-        ncTypeRev?: string;
+        ncTypeRev?: number;
         whoModified?: string;
         dateModified?: string;
         ncWhoResp?: string;
@@ -88,9 +96,9 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         modLinkFrom?: string;
         ncnumber?: string;
         ncsn?: number;
-        ncSubscriptionNcsn?: string;
-        keyDataNcsn?: string;
-        ncRev?: number;
+        ncSubscriptionNcsn?: number;
+        keyDataNcsn?: number;
+        ncRev?: string;
     };
 
 
@@ -178,19 +186,19 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return this.selectedListRow;
     }
 
-    setSelectedListRow ( selectedListRow ) {
+    setSelectedListRow(selectedListRow) {
         this.selectedListRow = selectedListRow;
     }
 
-    setNcList (ncList) {
+    setNcList(ncList) {
         this.ncResults = ncList;
     }
 
-    getNcList () {
+    getNcList() {
         return this.ncResults;
     }
 
-    setNcData (result) {
+    setNcData (result: NonconformanceDTO) {
         this.ncData = result;
     }
 
