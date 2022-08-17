@@ -21,6 +21,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../..
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { showModal } from '../../../../../../utils/htmlComponentUtils';
 
 
 @Component({
@@ -216,6 +217,64 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 			}
 		}
 	}
+
+	showStandardText(dataField) {
+        this.fieldShowingStandardText = dataField;
+        this.standardTextGridConfig = this.getStandardTextGridConfig();
+        let params: CaStdLinesRequestDTO = {
+            "businessUnit":   this.userData.businessUnit,
+            "caType":         this.domain.currentSelectedRecord.type,
+            "useCaToStdText": this.domain.currentSelectedRecord.useCaToStdText
+        };
+
+        this.caTypeCodeUsageService.getStandardText(params)
+            .subscribe( data => {
+                $log.info( 'Received: ', data );
+                if ( data?.message ) {
+                    this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                } else {
+                    this.standardTextGridData = data?.standardTexts;
+                    this.caStdLineStandardTextRecordNumber = this.standardTextGridData
+                        ? this.standardTextGridData.length
+                        : 0;
+                    let params1: StandardTextListRequestDTO = {
+                        "standardText": {
+                            "appliesToCaDiscrepancy": 'T',
+                            "businessUnit":           this.userData.businessUnit,
+                            "RStatus":                'A'
+                        },
+                        "businessUnit": this.userData.businessUnit,
+                        "rStatus":      'A'
+                    };
+
+                    this.caTypeCodeUsageService.getStandardTextList(params1).subscribe(data1 => {
+                        if ( data1?.message ) {
+                            this.uiRouter.stateService.go( 'error', { "data": data1.message } );
+                        } else if(data1?.standardTextList){
+                            for (let standardText of data1.standardTextList) {
+                                if (standardText.appliesToCaDiscrepancy == 'T') {
+                                    //Avoid duplicate insertions into the array
+                                    if (!this.standardTextGridData.some(e => (
+                                        e.messagenum === standardText.shortDesc &&
+                                            e.businessUnit === standardText.businessUnit))) {
+                                        this.standardTextGridData.push({
+                                            "moduleType":             "G",
+                                            "messagenum":             standardText.shortDesc,
+                                            "standMessMtsn":          standardText.standardTextMtsn,
+                                            "attachmentGrp":          standardText.attachmentGrp,
+                                            "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
+                                            "businessUnit":           standardText.businessUnit
+                                        });
+									
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            } );
+			showModal('#standardTextSelect');
+    }
 
 	standardTextGridClickOK() {
 		if (this.standardTextGridData.length > 0 && this.fieldShowingStandardText) {
