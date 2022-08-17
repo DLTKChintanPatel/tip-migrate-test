@@ -4,8 +4,8 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.service.utils.Ns1UserTokenWebServiceCallback;
 import com.tiptech.tipqaservices.util.JwtTokenGenerator;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.ws.client.core.WebServiceTemplate;
@@ -14,7 +14,7 @@ import org.springframework.ws.client.core.support.WebServiceGatewaySupport;
 import java.util.Base64;
 
 public class BaseSOAPClient extends WebServiceGatewaySupport {
-    private static final Logger log = LoggerFactory.getLogger(BaseSOAPClient.class);
+    private static final Logger log = LogManager.getLogger(BaseSOAPClient.class);
 
     @Autowired
     JwtTokenGenerator jwtTokenGenerator;
