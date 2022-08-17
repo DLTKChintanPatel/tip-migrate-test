@@ -1,7 +1,7 @@
 // LINT_TAG EB7A3582320E43255B5F5E0E218A629099127FD97F067F922A78AF4BBB6B8D5A
 'use strict';
 import $log from 'hlog';
-import ncTypeSetupController from '../ncTypeSetup.controller';
+import ncTypeSetupController from '../ncTypeSetup.component';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetSelectedRowsDataAll, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
 import * as dx from 'devextreme/dist/js/dx.all';

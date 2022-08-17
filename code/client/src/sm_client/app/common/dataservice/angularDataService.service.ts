@@ -1092,6 +1092,11 @@ import { NonconformSplitLetterResponseDTO } from './dto/nonconformSplitLetterRes
 import { NonconformSplitLetterRequestDTO } from './dto/nonconformSplitLetterRequestDTO.model';
 import { CaProcessCodeListRequestDTO } from './dto/caProcessCodeListRequestDTO.model';
 
+import { NcTypeSaveRequestDTO } from './dto/ncTypeSaveRequestDTO.model';
+import { NcTypeObjectResponseDTO } from './dto/ncTypeObjectResponseDTO.model';
+import { GetNcProcessReportListResponseDTO } from './dto/getNcProcessReportListResponseDTO.model';
+import { GetDispositionCodeListResponseDTO } from './dto/getDispositionCodeListResponseDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -4518,6 +4523,22 @@ export class AngularDataService {
 
     getCaProcessCodeListForCodeUsage(params: CaProcessCodeListRequestDTO) {
         return this.doPut<ProcessCodeListResponseDTO>('ca/getCaProcessCodeList', params).pipe(map(response => response.body));
+    }
+
+    saveOrUpdateNcType(params: NcTypeSaveRequestDTO) {
+        return this.doPut<NcTypeObjectResponseDTO>('nc/saveOrUpdateNcType', params);
+    }
+
+    deleteNcType(params: NcTypeRequestDTO) {
+        return this.doPut<BaseDTO>('nc/deleteNcTypeRecord', params);
+    }
+
+    getNcProcessReportTypeRecordsList(params: NcBaseDTO) {
+        return this.doPut<GetNcProcessReportListResponseDTO>('nc/getNcProcessReportTypeRecordsList', params);
+    }
+
+    getDispositionCodeListForNcType(params: NcTypeRequestDTO) {
+        return this.doPut<GetDispositionCodeListResponseDTO>('nc/getDispositionCodeListForNcType', params);
     }
 }
 

@@ -1,6 +1,7 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="" class="white-bk">
-            <tipgrid 
+            <!-- <tipgrid 
             gridcontainer="vm.ncTypeListGridContainer" 
             gridconfig="vm.ncTypeListGridConfig" 
             results="vm.ncTypeListGridData"
@@ -11,12 +12,19 @@
             savestate="vm.saveGridConfigOkClick"
             deletestate="vm.onGridConfigDeleteClick"
             pagescope="vm">
-            </tipgrid> 
+            </tipgrid>  -->
+            <tip-grid-angular 
+                [gridContainer]="ncTypeListGridContainer"
+                [gridConfig]="ncTypeListGridConfig"
+                [results]="domain.ncTypeListGridData"
+                [stateGenericName]="ncTypeListGenericName"
+                [lang]="vari[0]">
+            </tip-grid-angular> 
     </div>
 </div>
 
 <!-- Warning Modal -->
-<div class="modal" id="ncTypeListWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal" id="ncTypeListWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -27,4 +35,4 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->

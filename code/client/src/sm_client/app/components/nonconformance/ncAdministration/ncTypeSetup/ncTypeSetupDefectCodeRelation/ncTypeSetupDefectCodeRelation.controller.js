@@ -1,7 +1,7 @@
 // LINT_TAG 3A2E1EA60E82D92E747EBCD97C3524CB3B85AE9AACA2A9190932816845DB027F
 'use strict';
 import $log from 'hlog';
-import ncTypeSetupController from '../ncTypeSetup.controller';
+import ncTypeSetupController from '../ncTypeSetup.component';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
 import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';

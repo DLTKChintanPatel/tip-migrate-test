@@ -1,7 +1,7 @@
 // LINT_TAG A42843AE83D9DA1C839C70B9C0C1DE31E85E5B6CD82D63C29CA755EF9B791F35
 'use strict';
 import $log from 'hlog';
-import ncTypeSetupController from '../ncTypeSetup.controller';
+import ncTypeSetupController from '../ncTypeSetup.component';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 class ncTypeSetupEscalationController extends ncTypeSetupController {
     constructor(ncTypeSetupEscalationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {

@@ -1,7 +1,7 @@
 // LINT_TAG F87707D8B49A4F7160F8319771010E5C4CFB77F7B6002F6C4A25368D3F01F36C
 'use strict';
 import $log from 'hlog';
-import ncTypeSetupController from '../ncTypeSetup.controller';
+import ncTypeSetupController from '../ncTypeSetup.component';
 
 class ncTypeSetupVoidRevReassignController extends ncTypeSetupController {
     constructor(ncTypeSetupVoidRevReassignService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {

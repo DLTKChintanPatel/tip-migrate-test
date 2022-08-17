@@ -1,7 +1,7 @@
 // LINT_TAG 12DF52558CB3DE2EF516A88AA3476B1D377E810B764C900570FC73E21B7E5693
 'use strict';
 import $log from 'hlog';
-import ncTypeSetupController from '../ncTypeSetup.controller';
+import ncTypeSetupController from '../ncTypeSetup.component';
 import GridController from '../../../../grid/grid.controller';
 //import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../../grid/grid.controller';
 

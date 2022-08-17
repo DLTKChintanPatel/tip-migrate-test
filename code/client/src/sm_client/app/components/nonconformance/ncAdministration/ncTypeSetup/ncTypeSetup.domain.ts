@@ -8,17 +8,19 @@ import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExt
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
 import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { NcTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeListResponseDTO.model';
 
 export type NcTypeDomainEventTypes = 
-    'APQ_TYPE_RECORD_CHANGED' |
-    'CANCEL_APQ_TYPE_CHANGES' |
-    'APQ_SHOW_HISTORY_CHANGED' | 
-    'UI_CONFIG_LANGUAGE_CHANGED';
+    'RECORD_CHANGED' |
+    'CANCEL_DATA' |
+    'NC_SHOW_HISTORY_CHANGED' | 
+    'UI_CONFIG_LANGUAGE_CHANGED' |
+    'SAVE_CONFIGURATION';
 
 @Injectable({
     providedIn: 'root',
   })
-export class ncTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
+export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
     dataToConvert: string[];
     
     recordEdited: boolean;
@@ -29,16 +31,8 @@ export class ncTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     isCommentsUpdated: boolean;
     comments: string
     currentRecordIndex: number;
-    // currentSelectedRecord: ApqType | ApqTypeHist;
-    // currentSelectedRecordOriginalData: ApqType | ApqTypeHist;
-    // apqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
-    // apqTypeGridData: ApqType[] | ApqTypeHist[];
-    // apqTypeGridResults: ApqType[] | ApqTypeHist[];
-    // savedCurrentRecordIndex: number;
-    // savedCurrentSelectedRecord: ApqType | ApqTypeHist;
-    // savedApqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
-    // savedApqTypeGridData: ApqType[] | ApqTypeHist[];
-    // savedApqTypeGridResults: ApqType[] | ApqTypeHist[];
+    ncTypeListGridData: NcTypeListResponseDTO[];
+    ncTypeGridResults: NcTypeListResponseDTO[];
     showHistory: boolean;
     mapSource: any;
     timeOfDayWarn: boolean;
@@ -46,7 +40,7 @@ export class ncTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     businessUnit: string;
     gridSettings: any;
     dataGrid: any;
-    apqTypeGridDataSource: TipGridDataSource<any>;
+    ncTypeGridDataSource: TipGridDataSource<any>;
 
     screenIsViewOnly: boolean;
     createNewDisable: boolean;
@@ -66,9 +60,8 @@ export class ncTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     causeCodeList = [];
     defectCodeList = [];
     disCodeList = [];
-    originalGridData = [];
-    ncTypeListGridData = [];
     allAttachmentBarSettings: any[];
+    accessType: string;
     
 
 // class ncTypeSetupDomain {
@@ -103,7 +96,7 @@ export class ncTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
         this.causeCodeList = [];
         this.defectCodeList = [];
         this.disCodeList = [];
-        this.originalGridData = [];
+        this.ncTypeGridResults = [];
         this.ncTypeListGridData = [];
         this.allAttachmentBarSettings = [];
         this.saveDataWarningModalActive = false;
@@ -602,9 +595,47 @@ export class ncTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
         this.saveDataDisable = true;
     }
 
-    static factory() {
-        return new ncTypeSetupDomain();
+    createMapSource() {
+        this.ncTypeGridDataSource.refreshMapSource();
+    }
+
+    getOriginalGridData() {
+        return this.ncTypeListGridData;
+    }
+
+    getCurrentNcTypeGridResults() {
+        return this.ncTypeGridResults;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.ncType;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRecordIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: any[]) {
+        this.ncTypeListGridData = originalGridData;
+    }
+
+    setCurrentNcTypeGridResults(currentNcTypeGridResults: any[]) {
+        this.ncTypeGridResults = currentNcTypeGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: any) {
+        this.ncType = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 }
-
-export default ncTypeSetupDomain;

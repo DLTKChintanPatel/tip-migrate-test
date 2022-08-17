@@ -70,7 +70,7 @@ import { ErrorModule } from "./error/error.module";
 import { NcTaskPlanTemplateModule } from "./nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate.module";
 import { TcSessionVariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
-
+import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
 
 
 @NgModule({
@@ -145,6 +145,7 @@ import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffect
     NcTaskPlanTemplateModule,
     TcSessionVariablesModule,
     FailureModeEffectsModule,
+    NcTypeSetupModule,
   ],
   entryComponents: []
 })
