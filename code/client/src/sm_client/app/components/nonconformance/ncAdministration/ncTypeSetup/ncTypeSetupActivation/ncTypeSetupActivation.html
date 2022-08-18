@@ -1,15 +1,16 @@
+<!-- --ignore-html-conversion -->
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">            
-        <li id="generalActivation" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="generalActivation" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupactivation.general"
+        <li id="generalActivation" role="presentation" uiSrefActive="active" >
+            <a id="tab_0" ng-attr-title="generalActivation" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupactivation.general"
                 aria-controls="" role="tab">
-                General Activation
+                {{vari[0].GENERAL_ACTIVATION}}
             </a>
         </li>
-        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupactivation.autoassign"
+        <li id="autoAssign" role="presentation" uiSrefActive="active" >
+            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupactivation.autoassign"
                 aria-controls="" role="tab">
-                Auto Assign
+                {{vari[0].AUTO_ASSIGN}}
             </a>
         </li>
     </ul>

@@ -1,13 +1,14 @@
+<!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk">
     <div>
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NCTYPE_AUTO_ASSIGN}}">{{vm.vari[0].NCTYPE_AUTO_ASSIGN}}</legend>        
+            <legend class="scheduler-border" attr.title="{{vari[0].NCTYPE_AUTO_ASSIGN}}">{{vari[0].NCTYPE_AUTO_ASSIGN}}</legend>        
             <div class="col-xs-12">
                 <div class="row">
                     <div class="col-xs-7">
                     </div>
                     <div class="col-xs-5">
-                        <label class="section-font-size-header ng-binding" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATIVE_ASSIGNMENT, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:0')"  >{{vm.vari[0].ALTERNATIVE_ASSIGNMENT}}</label>
+                        <label class="section-font-size-header ng-binding" (focus)="helpModalListener(vari[0].ALTERNATIVE_ASSIGNMENT, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:0')"  >{{vari[0].ALTERNATIVE_ASSIGNMENT}}</label>
                     </div>
                 </div>
                 <div class="row">
@@ -16,30 +17,30 @@
                     </div>
                     <div class="col-xs-3">
                         <div class="equal-margin">
-                            <label ng-focus="vm.helpModalListener(vm.vari[0].ASSIGNEE, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:1')" >{{vm.vari[0].ASSIGNEE}}</label>
+                            <label (focus)="helpModalListener(vari[0].ASSIGNEE, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:1')" >{{vari[0].ASSIGNEE}}</label>
                         </div>
                     </div>
                     <div class="col-xs-3">
-                            <label ng-focus="vm.helpModalListener(vm.vari[0].EMAIL_LOGIN, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:2')" >CC... {{vm.vari[0].EMAIL_LOGIN}}</label>
+                            <label (focus)="helpModalListener(vari[0].EMAIL_LOGIN, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:2')" >CC... {{vari[0].EMAIL_LOGIN}}</label>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <label ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:3')" >{{vm.vari[0].AUTHOR}}</label>
+                            <label (focus)="helpModalListener(vari[0].AUTHOR, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:3')" >{{vari[0].AUTHOR}}</label>
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <label ng-focus="vm.helpModalListener(vm.vari[0].BUYER, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:4')" >{{vm.vari[0].BUYER}}</label>
+                            <label (focus)="helpModalListener(vari[0].BUYER, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:4')" >{{vari[0].BUYER}}</label>
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <label ng-focus="vm.helpModalListener(vm.vari[0].PLANNER, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:5')" >{{vm.vari[0].PLANNER}}</label>
+                            <label (focus)="helpModalListener(vari[0].PLANNER, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:5')" >{{vari[0].PLANNER}}</label>
                         </div>
                     </div>
                     <div class="col-xs-2">
                         <div>
-                            <label ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLAN, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:6')" >{{vm.vari[0].TASK_PLAN}}</label>
+                            <label (focus)="helpModalListener(vari[0].TASK_PLAN, 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:6')" >{{vari[0].TASK_PLAN}}</label>
                         </div>
                     </div>
                 </div>
@@ -48,63 +49,63 @@
                         <label>SPR</label>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltSupvr"
-                        ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorSpr == 'T'
-                            || vm.domain.ncType.autoAssignBuyerSpr == 'T'
-                            || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltSupvr', vm.domain.ncType.dfltSupvr);"  ng-blur="vm.validateLoginId('dfltSupvr')" name="none" maxlength="8"
-                            autocomplete="off" ng-focus="vm.helpModalListener('SPR', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:7')" />
-                        <span ng-click="vm.openReassignFindForm('dfltSupvr')" 
-                            ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorSpr == 'T'
-                            || vm.domain.ncType.autoAssignBuyerSpr == 'T'
-                            || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
+                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltSupvr"
+                        [disabled]="screenIsViewOnly || domain.ncType.activateSpr != 'T' 
+                            || domain.ncType.autoAssignAuthorSpr == 'T'
+                            || domain.ncType.autoAssignBuyerSpr == 'T'
+                            || domain.ncType.autoAssignPlannerSpr == 'T'"
+                            (ngModelChange)="domain.setEditedNcType('dfltSupvr', domain.ncType.dfltSupvr);"  (blur)="validateLoginId('dfltSupvr')" name="none" maxlength="8"
+                            autocomplete="off" (focus)="helpModalListener('SPR', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:7')" />
+                        <span (click)="openReassignFindForm('dfltSupvr')" 
+                            *ngIf="!(screenIsViewOnly || domain.ncType.activateSpr != 'T' 
+                            || domain.ncType.autoAssignAuthorSpr == 'T'
+                            || domain.ncType.autoAssignBuyerSpr == 'T'
+                            || domain.ncType.autoAssignPlannerSpr == 'T')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltSupvrCc"
-                        ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorSpr == 'T'
-                            || vm.domain.ncType.autoAssignBuyerSpr == 'T'
-                            || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltSupvrCc', vm.domain.ncType.dfltSupvrCc);" ng-blur="vm.validateLoginId('dfltSupvrCc')" name="none" maxlength="8"
-                            autocomplete="off" ng-focus="vm.helpModalListener('SPR', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:8')" />
-                        <span ng-click="vm.loginIdFindFormModalOpen('dfltSupvrCc')" 
-                            ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorSpr == 'T'
-                            || vm.domain.ncType.autoAssignBuyerSpr == 'T'
-                            || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
+                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltSupvrCc"
+                        [disabled]="screenIsViewOnly || domain.ncType.activateSpr != 'T' 
+                            || domain.ncType.autoAssignAuthorSpr == 'T'
+                            || domain.ncType.autoAssignBuyerSpr == 'T'
+                            || domain.ncType.autoAssignPlannerSpr == 'T'"
+                            (ngModelChange)="domain.setEditedNcType('dfltSupvrCc', domain.ncType.dfltSupvrCc);" (blur)="validateLoginId('dfltSupvrCc')" name="none" maxlength="8"
+                            autocomplete="off" (focus)="helpModalListener('SPR', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:8')" />
+                        <span (click)="loginIdFindFormModalOpen('dfltSupvrCc')" 
+                            *ngIf="!(screenIsViewOnly || domain.ncType.activateSpr != 'T' 
+                            || domain.ncType.autoAssignAuthorSpr == 'T'
+                            || domain.ncType.autoAssignBuyerSpr == 'T'
+                            || domain.ncType.autoAssignPlannerSpr == 'T')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignAuthorSpr" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'
-                            || vm.domain.ncType.autoAssignBuyerSpr == 'T'
-                            || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
-                            ng-change="vm.autoAssignAuthorSprEdit(vm.domain.ncType.autoAssignAuthorSpr)"
-                            ng-focus="vm.helpModalListener('SPR', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:9')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorSpr" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateSpr != 'T'
+                            || domain.ncType.autoAssignBuyerSpr == 'T'
+                            || domain.ncType.autoAssignPlannerSpr == 'T'"
+                            (ngModelChange)="autoAssignAuthorSprEdit(domain.ncType.autoAssignAuthorSpr)"
+                            (focus)="helpModalListener('SPR', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:9')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignBuyerSpr" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'
-                            || vm.domain.ncType.autoAssignAuthorSpr == 'T'
-                            || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
-                            ng-change="vm.autoAssignBuyerSprEdit(vm.domain.ncType.autoAssignBuyerSpr)"
-                            ng-focus="vm.helpModalListener('SPR', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:10')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerSpr" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateSpr != 'T'
+                            || domain.ncType.autoAssignAuthorSpr == 'T'
+                            || domain.ncType.autoAssignPlannerSpr == 'T'"
+                            (ngModelChange)="autoAssignBuyerSprEdit(domain.ncType.autoAssignBuyerSpr)"
+                            (focus)="helpModalListener('SPR', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:10')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignPlannerSpr" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'
-                            || vm.domain.ncType.autoAssignAuthorSpr == 'T'
-                            || vm.domain.ncType.autoAssignBuyerSpr == 'T'"
-                            ng-change="vm.autoAssignPlannerSprEdit(vm.domain.ncType.autoAssignPlannerSpr)"
-                            ng-focus="vm.helpModalListener('SPR', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:11')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerSpr" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateSpr != 'T'
+                            || domain.ncType.autoAssignAuthorSpr == 'T'
+                            || domain.ncType.autoAssignBuyerSpr == 'T'"
+                            (ngModelChange)="autoAssignPlannerSprEdit(domain.ncType.autoAssignPlannerSpr)"
+                            (focus)="helpModalListener('SPR', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:11')" />
                         </div>
                     </div>
                     <div class="col-xs-2">
@@ -115,63 +116,63 @@
                         <label>WCA</label>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWca"
-                        ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWca == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWca == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWca == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWca', vm.domain.dfltApprGrpWca);" ng-blur="vm.validateLoginId('dfltApprGrpWca')" name="none" maxlength="8"
-                            autocomplete="off" ng-focus="vm.helpModalListener('WCA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:12')" />
-                        <span ng-click="vm.openReassignFindForm('dfltApprGrpWca')" 
-                            ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWca == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWca == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWca == 'T'"
+                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWca"
+                        [disabled]="screenIsViewOnly || domain.ncType.activateNca != 'T' 
+                            || domain.ncType.autoAssignAuthorWca == 'T'
+                            || domain.ncType.autoAssignBuyerWca == 'T'
+                            || domain.ncType.autoAssignPlannerWca == 'T'"
+                            (ngModelChange)="domain.setEditedNcType('dfltApprGrpWca', domain.ncType.dfltApprGrpWca);" (blur)="validateLoginId('dfltApprGrpWca')" name="none" maxlength="8"
+                            autocomplete="off" (focus)="helpModalListener('WCA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:12')" />
+                        <span (click)="openReassignFindForm('dfltApprGrpWca')" 
+                            *ngIf="!(screenIsViewOnly || domain.ncType.activateNca != 'T' 
+                            || domain.ncType.autoAssignAuthorWca == 'T'
+                            || domain.ncType.autoAssignBuyerWca == 'T'
+                            || domain.ncType.autoAssignPlannerWca == 'T')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWcaCc"
-                        ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWca == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWca == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWca == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWcaCc', vm.domain.ncType.dfltApprGrpWcaCc);" ng-blur="vm.validateLoginId('dfltApprGrpWcaCc')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WCA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:13')" />
-                        <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWcaCc')" 
-                            ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWca == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWca == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWca == 'T'"
+                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWcaCc"
+                        [disabled]="screenIsViewOnly || domain.ncType.activateNca != 'T' 
+                            || domain.ncType.autoAssignAuthorWca == 'T'
+                            || domain.ncType.autoAssignBuyerWca == 'T'
+                            || domain.ncType.autoAssignPlannerWca == 'T'"
+                            (ngModelChange)="domain.setEditedNcType('dfltApprGrpWcaCc', domain.ncType.dfltApprGrpWcaCc);" (blur)="validateLoginId('dfltApprGrpWcaCc')" name="none"
+                            maxlength="8" autocomplete="off" (focus)="helpModalListener('WCA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:13')" />
+                        <span (click)="loginIdFindFormModalOpen('dfltApprGrpWcaCc')" 
+                            *ngIf="!(screenIsViewOnly || domain.ncType.activateNca != 'T' 
+                            || domain.ncType.autoAssignAuthorWca == 'T'
+                            || domain.ncType.autoAssignBuyerWca == 'T'
+                            || domain.ncType.autoAssignPlannerWca == 'T')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignAuthorWca" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T'
-                            || vm.domain.ncType.autoAssignBuyerWca == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWca == 'T'"
-                            ng-change="vm.autoAssignAuthorWcaEdit(vm.domain.ncType.autoAssignAuthorWca)"
-                            ng-focus="vm.helpModalListener('WCA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:14')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWca" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateNca != 'T'
+                            || domain.ncType.autoAssignBuyerWca == 'T'
+                            || domain.ncType.autoAssignPlannerWca == 'T'"
+                            (ngModelChange)="autoAssignAuthorWcaEdit(domain.ncType.autoAssignAuthorWca)"
+                            (focus)="helpModalListener('WCA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:14')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignBuyerWca" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T'
-                            || vm.domain.ncType.autoAssignAuthorWca == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWca == 'T'"
-                            ng-change="vm.autoAssignBuyerWcaEdit(vm.domain.ncType.autoAssignBuyerWca)"
-                            ng-focus="vm.helpModalListener('WCA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:15')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWca" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateNca != 'T'
+                            || domain.ncType.autoAssignAuthorWca == 'T'
+                            || domain.ncType.autoAssignPlannerWca == 'T'"
+                            (ngModelChange)="autoAssignBuyerWcaEdit(domain.ncType.autoAssignBuyerWca)"
+                            (focus)="helpModalListener('WCA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:15')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignPlannerWca" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T'
-                            || vm.domain.ncType.autoAssignAuthorWca == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWca == 'T'"
-                            ng-change="vm.autoAssignPlannerWcaEdit(vm.domain.ncType.autoAssignPlannerWca)"
-                            ng-focus="vm.helpModalListener('WCA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:16')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWca" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateNca != 'T'
+                            || domain.ncType.autoAssignAuthorWca == 'T'
+                            || domain.ncType.autoAssignBuyerWca == 'T'"
+                            (ngModelChange)="autoAssignPlannerWcaEdit(domain.ncType.autoAssignPlannerWca)"
+                            (focus)="helpModalListener('WCA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:16')" />
                         </div>
                     </div>
                     <div class="col-xs-2">
@@ -182,63 +183,63 @@
                         <label>WPD</label>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWpd"
-                        ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWpd == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWpd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWpd', vm.domain.ncType.dfltApprGrpWpd);" ng-blur="vm.validateLoginId('dfltApprGrpWpd')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WPD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:17')"/>
-                        <span ng-click="vm.openReassignFindForm('dfltApprGrpWpd')" 
-                            ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWpd == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWpd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
+                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWpd"
+                        [disabled]="screenIsViewOnly || domain.ncType.activatePre != 'T' 
+                            || domain.ncType.autoAssignAuthorWpd == 'T'
+                            || domain.ncType.autoAssignBuyerWpd == 'T'
+                            || domain.ncType.autoAssignPlannerWpd == 'T'"
+                            (ngModelChange)="domain.setEditedNcType('dfltApprGrpWpd', domain.ncType.dfltApprGrpWpd);" (blur)="validateLoginId('dfltApprGrpWpd')" name="none"
+                            maxlength="8" autocomplete="off" (focus)="helpModalListener('WPD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:17')"/>
+                        <span (click)="openReassignFindForm('dfltApprGrpWpd')" 
+                            *ngIf="!(screenIsViewOnly || domain.ncType.activatePre != 'T' 
+                            || domain.ncType.autoAssignAuthorWpd == 'T'
+                            || domain.ncType.autoAssignBuyerWpd == 'T'
+                            || domain.ncType.autoAssignPlannerWpd == 'T')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWpdCc"
-                        ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWpd == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWpd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWpdCc', vm.domain.ncType.dfltApprGrpWpdCc);" ng-blur="vm.validateLoginId('dfltApprGrpWpdCc')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WPD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:18')"/>
-                        <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWpdCc')" 
-                            ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWpd == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWpd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
+                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWpdCc"
+                        [disabled]="screenIsViewOnly || domain.ncType.activatePre != 'T' 
+                            || domain.ncType.autoAssignAuthorWpd == 'T'
+                            || domain.ncType.autoAssignBuyerWpd == 'T'
+                            || domain.ncType.autoAssignPlannerWpd == 'T'"
+                            (ngModelChange)="domain.setEditedNcType('dfltApprGrpWpdCc', domain.ncType.dfltApprGrpWpdCc);" (blur)="validateLoginId('dfltApprGrpWpdCc')" name="none"
+                            maxlength="8" autocomplete="off" (focus)="helpModalListener('WPD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:18')"/>
+                        <span (click)="loginIdFindFormModalOpen('dfltApprGrpWpdCc')" 
+                            *ngIf="!(screenIsViewOnly || domain.ncType.activatePre != 'T' 
+                            || domain.ncType.autoAssignAuthorWpd == 'T'
+                            || domain.ncType.autoAssignBuyerWpd == 'T'
+                            || domain.ncType.autoAssignPlannerWpd == 'T')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignAuthorWpd" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'
-                            || vm.domain.ncType.autoAssignBuyerWpd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
-                            ng-change="vm.autoAssignAuthorWpdEdit(vm.domain.ncType.autoAssignAuthorWpd)"
-                            ng-focus="vm.helpModalListener('WPD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:19')"/>                        
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWpd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activatePre != 'T'
+                            || domain.ncType.autoAssignBuyerWpd == 'T'
+                            || domain.ncType.autoAssignPlannerWpd == 'T'"
+                            (ngModelChange)="autoAssignAuthorWpdEdit(domain.ncType.autoAssignAuthorWpd)"
+                            (focus)="helpModalListener('WPD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:19')"/>                        
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignBuyerWpd" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'
-                            || vm.domain.ncType.autoAssignAuthorWpd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
-                            ng-change="vm.autoAssignBuyerWpdEdit(vm.domain.ncType.autoAssignBuyerWpd)"
-                            ng-focus="vm.helpModalListener('WPD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:20')"/>
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWpd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activatePre != 'T'
+                            || domain.ncType.autoAssignAuthorWpd == 'T'
+                            || domain.ncType.autoAssignPlannerWpd == 'T'"
+                            (ngModelChange)="autoAssignBuyerWpdEdit(domain.ncType.autoAssignBuyerWpd)"
+                            (focus)="helpModalListener('WPD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:20')"/>
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignPlannerWpd" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'
-                            || vm.domain.ncType.autoAssignAuthorWpd == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWpd == 'T'"
-                            ng-change="vm.autoAssignPlannerWpdEdit(vm.domain.ncType.autoAssignPlannerWpd)"
-                            ng-focus="vm.helpModalListener('WPD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:21')"/>
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWpd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activatePre != 'T'
+                            || domain.ncType.autoAssignAuthorWpd == 'T'
+                            || domain.ncType.autoAssignBuyerWpd == 'T'"
+                            (ngModelChange)="autoAssignPlannerWpdEdit(domain.ncType.autoAssignPlannerWpd)"
+                            (focus)="helpModalListener('WPD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:21')"/>
                         </div>
                     </div>
                     <div class="col-xs-2">
@@ -249,63 +250,63 @@
                         <label>WD</label>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWd"
-                        ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWd == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWd == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWd', vm.domain.ncType.dfltApprGrpWd);" ng-blur="vm.validateLoginId('dfltApprGrpWd')" name="none" maxlength="8"
-                            autocomplete="off" ng-focus="vm.helpModalListener('WD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:22')" />
-                        <span ng-click="vm.openReassignFindForm('dfltApprGrpWd')" 
-                            ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWd == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWd == 'T'"
+                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWd"
+                        [disabled]="screenIsViewOnly || domain.ncType.activateDis != 'T' 
+                            || domain.ncType.autoAssignAuthorWd == 'T'
+                            || domain.ncType.autoAssignBuyerWd == 'T'
+                            || domain.ncType.autoAssignPlannerWd == 'T'"
+                            (ngModelChange)="domain.setEditedNcType('dfltApprGrpWd', domain.ncType.dfltApprGrpWd);" (blur)="validateLoginId('dfltApprGrpWd')" name="none" maxlength="8"
+                            autocomplete="off" (focus)="helpModalListener('WD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:22')" />
+                        <span (click)="openReassignFindForm('dfltApprGrpWd')" 
+                            *ngIf="!(screenIsViewOnly || domain.ncType.activateDis != 'T' 
+                            || domain.ncType.autoAssignAuthorWd == 'T'
+                            || domain.ncType.autoAssignBuyerWd == 'T'
+                            || domain.ncType.autoAssignPlannerWd == 'T')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWdCc"
-                        ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWd == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWd == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWdCc', vm.domain.ncType.dfltApprGrpWdCc);" ng-blur="vm.validateLoginId('dfltApprGrpWdCc')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:23')" />
-                        <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWdCc')" 
-                            ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWd == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWd == 'T'"
+                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWdCc"
+                        [disabled]="screenIsViewOnly || domain.ncType.activateDis != 'T' 
+                            || domain.ncType.autoAssignAuthorWd == 'T'
+                            || domain.ncType.autoAssignBuyerWd == 'T'
+                            || domain.ncType.autoAssignPlannerWd == 'T'"
+                            (ngModelChange)="domain.setEditedNcType('dfltApprGrpWdCc', domain.ncType.dfltApprGrpWdCc);" (blur)="validateLoginId('dfltApprGrpWdCc')" name="none"
+                            maxlength="8" autocomplete="off" (focus)="helpModalListener('WD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:23')" />
+                        <span (click)="loginIdFindFormModalOpen('dfltApprGrpWdCc')" 
+                            *ngIf="!(screenIsViewOnly || domain.ncType.activateDis != 'T' 
+                            || domain.ncType.autoAssignAuthorWd == 'T'
+                            || domain.ncType.autoAssignBuyerWd == 'T'
+                            || domain.ncType.autoAssignPlannerWd == 'T')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignAuthorWd" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T'
-                            || vm.domain.ncType.autoAssignBuyerWd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWd == 'T'"
-                            ng-change="vm.autoAssignAuthorWdEdit(vm.domain.ncType.autoAssignAuthorWd)"
-                            ng-focus="vm.helpModalListener('WD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:24')" />                        
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateDis != 'T'
+                            || domain.ncType.autoAssignBuyerWd == 'T'
+                            || domain.ncType.autoAssignPlannerWd == 'T'"
+                            (ngModelChange)="autoAssignAuthorWdEdit(domain.ncType.autoAssignAuthorWd)"
+                            (focus)="helpModalListener('WD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:24')" />                        
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignBuyerWd" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T'
-                            || vm.domain.ncType.autoAssignAuthorWd == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWd == 'T'"
-                            ng-change="vm.autoAssignBuyerWdEdit(vm.domain.ncType.autoAssignBuyerWd)"
-                            ng-focus="vm.helpModalListener('WD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:25')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateDis != 'T'
+                            || domain.ncType.autoAssignAuthorWd == 'T'
+                            || domain.ncType.autoAssignPlannerWd == 'T'"
+                            (ngModelChange)="autoAssignBuyerWdEdit(domain.ncType.autoAssignBuyerWd)"
+                            (focus)="helpModalListener('WD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:25')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignPlannerWd" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T'
-                            || vm.domain.ncType.autoAssignAuthorWd == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWd == 'T'"
-                            ng-change="vm.autoAssignPlannerWdEdit(vm.domain.ncType.autoAssignPlannerWd)"
-                            ng-focus="vm.helpModalListener('WD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:26')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateDis != 'T'
+                            || domain.ncType.autoAssignAuthorWd == 'T'
+                            || domain.ncType.autoAssignBuyerWd == 'T'"
+                            (ngModelChange)="autoAssignPlannerWdEdit(domain.ncType.autoAssignPlannerWd)"
+                            (focus)="helpModalListener('WD', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:26')" />
                         </div>
                     </div>
                     <div class="col-xs-2">
@@ -321,29 +322,29 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignAuthorWa" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateApp != 'T'
-                            || vm.domain.ncType.autoAssignBuyerWa == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWa == 'T'"
-                            ng-focus="vm.helpModalListener('WA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:27')" />                        
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWa" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateApp != 'T'
+                            || domain.ncType.autoAssignBuyerWa == 'T'
+                            || domain.ncType.autoAssignPlannerWa == 'T'"
+                            (focus)="helpModalListener('WA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:27')" />                        
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignBuyerWa" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateApp != 'T'
-                            || vm.domain.ncType.autoAssignAuthorWa == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWa == 'T'"
-                            ng-focus="vm.helpModalListener('WA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:28')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWa" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateApp != 'T'
+                            || domain.ncType.autoAssignAuthorWa == 'T'
+                            || domain.ncType.autoAssignPlannerWa == 'T'"
+                            (focus)="helpModalListener('WA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:28')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignPlannerWa" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateApp != 'T'
-                            || vm.domain.ncType.autoAssignAuthorWa == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWa == 'T'"
-                            ng-focus="vm.helpModalListener('WA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:29')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWa" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateApp != 'T'
+                            || domain.ncType.autoAssignAuthorWa == 'T'
+                            || domain.ncType.autoAssignBuyerWa == 'T'"
+                            (focus)="helpModalListener('WA', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:29')" />
                         </div>
                     </div>
                     <div class="col-xs-2">
@@ -354,81 +355,81 @@
                         <label>WCL</label>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWcl"
-                        ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWcl == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWcl == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWcl == 'T'
-                            || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWcl', vm.domain.ncType.dfltApprGrpWcl);" ng-blur="vm.validateLoginId('dfltApprGrpWcl')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:30')" />
-                        <span ng-click="vm.openReassignFindForm('dfltApprGrpWcl')" 
-                            ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWcl == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWcl == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWcl == 'T'
-                            || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
+                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWcl"
+                        [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T' 
+                            || domain.ncType.autoAssignAuthorWcl == 'T'
+                            || domain.ncType.autoAssignBuyerWcl == 'T'
+                            || domain.ncType.autoAssignPlannerWcl == 'T'
+                            || domain.ncType.autoAssignTaskplanWcl == 'T'"
+                            (ngModelChange)="domain.setEditedNcType('dfltApprGrpWcl', domain.ncType.dfltApprGrpWcl);" (blur)="validateLoginId('dfltApprGrpWcl')" name="none"
+                            maxlength="8" autocomplete="off" (focus)="helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:30')" />
+                        <span (click)="openReassignFindForm('dfltApprGrpWcl')" 
+                            *ngIf="!(screenIsViewOnly || domain.ncType.activateCls != 'T' 
+                            || domain.ncType.autoAssignAuthorWcl == 'T'
+                            || domain.ncType.autoAssignBuyerWcl == 'T'
+                            || domain.ncType.autoAssignPlannerWcl == 'T'
+                            || domain.ncType.autoAssignTaskplanWcl == 'T')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWclCc"
-                        ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWcl == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWcl == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWcl == 'T'
-                            || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWclCc', vm.domain.ncType.dfltApprGrpWclCc);" ng-blur="vm.validateLoginId('dfltApprGrpWclCc')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:31')" />
-                        <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWclCc')" 
-                            ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T' 
-                            || vm.domain.ncType.autoAssignAuthorWcl == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWcl == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWcl == 'T'
-                            || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
+                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWclCc"
+                        [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T' 
+                            || domain.ncType.autoAssignAuthorWcl == 'T'
+                            || domain.ncType.autoAssignBuyerWcl == 'T'
+                            || domain.ncType.autoAssignPlannerWcl == 'T'
+                            || domain.ncType.autoAssignTaskplanWcl == 'T'"
+                            (ngModelChange)="domain.setEditedNcType('dfltApprGrpWclCc', domain.ncType.dfltApprGrpWclCc);" (blur)="validateLoginId('dfltApprGrpWclCc')" name="none"
+                            maxlength="8" autocomplete="off" (focus)="helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:31')" />
+                        <span (click)="loginIdFindFormModalOpen('dfltApprGrpWclCc')" 
+                            *ngIf="!(screenIsViewOnly || domain.ncType.activateCls != 'T' 
+                            || domain.ncType.autoAssignAuthorWcl == 'T'
+                            || domain.ncType.autoAssignBuyerWcl == 'T'
+                            || domain.ncType.autoAssignPlannerWcl == 'T'
+                            || domain.ncType.autoAssignTaskplanWcl == 'T')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignAuthorWcl" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T'
-                            || vm.domain.ncType.autoAssignBuyerWcl == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWcl == 'T'
-                            || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
-                            ng-change="vm.autoAssignAuthorWclEdit(vm.domain.ncType.autoAssignAuthorWcl)"
-                            ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:32')" /> 
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWcl" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T'
+                            || domain.ncType.autoAssignBuyerWcl == 'T'
+                            || domain.ncType.autoAssignPlannerWcl == 'T'
+                            || domain.ncType.autoAssignTaskplanWcl == 'T'"
+                            (ngModelChange)="autoAssignAuthorWclEdit(domain.ncType.autoAssignAuthorWcl)"
+                            (focus)="helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:32')" /> 
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignBuyerWcl" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T'
-                            || vm.domain.ncType.autoAssignAuthorWcl == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWcl == 'T'
-                            || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
-                            ng-change="vm.autoAssignBuyerWclEdit(vm.domain.ncType.autoAssignBuyerWcl)"
-                            ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:33')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWcl" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T'
+                            || domain.ncType.autoAssignAuthorWcl == 'T'
+                            || domain.ncType.autoAssignPlannerWcl == 'T'
+                            || domain.ncType.autoAssignTaskplanWcl == 'T'"
+                            (ngModelChange)="autoAssignBuyerWclEdit(domain.ncType.autoAssignBuyerWcl)"
+                            (focus)="helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:33')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignPlannerWcl" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T'
-                            || vm.domain.ncType.autoAssignAuthorWcl == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWcl == 'T'
-                            || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
-                            ng-change="vm.autoAssignPlannerWclEdit(vm.domain.ncType.autoAssignPlannerWcl)"
-                            ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:34')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWcl" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T'
+                            || domain.ncType.autoAssignAuthorWcl == 'T'
+                            || domain.ncType.autoAssignBuyerWcl == 'T'
+                            || domain.ncType.autoAssignTaskplanWcl == 'T'"
+                            (ngModelChange)="autoAssignPlannerWclEdit(domain.ncType.autoAssignPlannerWcl)"
+                            (focus)="helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:34')" />
                         </div>
                     </div>
                     <div class="col-xs-2">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.domain.ncType.autoAssignTaskplanWcl" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T'
-                            || vm.domain.ncType.autoAssignAuthorWcl == 'T'
-                            || vm.domain.ncType.autoAssignBuyerWcl == 'T'
-                            || vm.domain.ncType.autoAssignPlannerWcl == 'T'"
-                            ng-change="vm.autoAssignTaskplanWclEdit(vm.domain.ncType.autoAssignTaskplanWcl)"
-                            ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:35')" />
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignTaskplanWcl" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T'
+                            || domain.ncType.autoAssignAuthorWcl == 'T'
+                            || domain.ncType.autoAssignBuyerWcl == 'T'
+                            || domain.ncType.autoAssignPlannerWcl == 'T'"
+                            (ngModelChange)="autoAssignTaskplanWclEdit(domain.ncType.autoAssignTaskplanWcl)"
+                            (focus)="helpModalListener('WCL', 'Login_ID_Approval', '21b4f73f36851430bdbffc592ea3249b0b04f7af1b506dbb0d147c1f6b95ac4c:35')" />
                         </div>
                     </div>
                 </div>
@@ -437,33 +438,11 @@
 
     </div>
 </div>
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ></tipreassigneefindform>
 
-<!-- Warning Modal -->
-<div class="modal" id="generalAutoAssignWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" >
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Invalid LoginId Warnign Modal -->
-<div class="modal" id="invalidLoginIdWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" >
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-                </div>
-            </div>
-        </div>
-    </div>
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-reassignee-find-form [lang]="vari[0]"
+    [fromModuleScreen]="reassignFindFormSettings.fromModule"
+    [approvalOnly]="reassignFindFormSettings.approvalOnly"
+    (onReassign)="approvalGroupFindFormGridClickOK($event)"
+    [parentScope]="this">
+</tip-reassignee-find-form>

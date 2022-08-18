@@ -1,18 +1,44 @@
 // LINT_TAG 8E22C1D402827CC002EF68C70E7DC7FBD7173CE6EFA4FC9ECF39D536DE46C71
 'use strict';
 import $log from 'hlog';
-import ncTypeSetupController from '../../ncTypeSetup.component';
+import { Component, OnDestroy, OnInit, ViewChild, ElementRef } from '@angular/core';
+import {UIRouter} from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NcTypeSetupActivationGeneralService } from './ncTypeSetupActivationGeneral.service';
+import { NcTypeSetupService } from '../../ncTypeSetup.service';
+import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
+import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
-class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
-    constructor(ncTypeSetupActivationGeneralService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
-        super('ncTypeSetupActivationGeneral', dataService, nctypesetupdomain, ncTypeSetupActivationGeneralService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.domain = nctypesetupdomain;
-        this.ncTypeSetupActivationGeneralService = ncTypeSetupActivationGeneralService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+
+@Component({
+	selector: 'nc-type-setup-activation-general',
+	templateUrl: './ncTypeSetupActivationGeneral.html'
+  })
+export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
+    domain: NcTypeSetupDomain;
+    prcOptions: any[];
+    nmpOptions: any[];
+    findFormField: string;
+    screenIsViewOnly: boolean;
+    revDate: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    warningOkAction: Function;
+    @ViewChild("generalActivationWarningMess") warningComponent: ElementRef;
+
+    constructor(ncTypeSetupActivationGeneralService: NcTypeSetupActivationGeneralService, 
+        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
+        public tipSharedService: TipSharedService) {
+        super("ncTypeSetupActivationGeneral", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+        this.domain = ncTypeSetupDomain;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
         this.prcOptions = [ {
             "id":   'P',
             "name": this.vari[0].PRODUCTION
@@ -35,38 +61,40 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         } ];
         this.findFormField = "";
         this.manageScreenAccess();
-        this.$stateParams = $stateParams;
+        // this.$stateParams = $stateParams;
         this.warningOkAction = () => {
-            angular.element('#generalActivationWarningMess').modal('hide');
+            hideModal(this.warningComponent.nativeElement);
         };
 
-        let self = this;
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.dataService.returnLanguage();
+        });
 
-        $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
-        } );
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.manageScreenAccess();
+        });
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            this.manageScreenAccess();
+        });
 
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+            this.manageScreenAccess();
+        });
 
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
-        //this.setDefaults();
         this.loadData();
-        if (this.$stateParams.focus) {
-            $('#' + this.$stateParams.focus).focus();
-        }
+        // if (this.$stateParams.focus) {
+        //     $('#' + this.$stateParams.focus).focus();
+        // }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     loadData() {
         if (this.domain.ncType) {
-            this.revDate = this.dateToFrmtDate(this.domain.ncType.revDate);
+            this.revDate = dateToFrmtDate(this.domain.ncType.revDate);
         }
     }
 
@@ -241,14 +269,15 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         for (let row of this.domain.ncTypeListGridData) {
             if (row.typeCode === this.domain.ncType.typeCode) {
                 this.warningMessage = this.vari[0].NC_TYPE_EXIST;
+
                 this.warningOkAction = () => {
-                    angular.element('#generalActivationWarningMess').modal('hide');
+                    hideModal(this.warningComponent.nativeElement);
                     setTimeout(() => {
                         $('#ncTypeFld').focus();
                     }, 500);
                     this.domain.ncType.typeCode = "";
                 };
-                angular.element('#generalActivationWarningMess').modal('show');
+                showModal(this.warningComponent.nativeElement);
             }
         }
     }
@@ -256,25 +285,22 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
     preventWarningMessageClickOk () {
         let action = this.warningOkAction;
         this.warningOkAction = () => {
-            angular.element('#generalActivationWarningMess').modal('hide');
+            hideModal(this.warningComponent.nativeElement);
         };
         action();
     }
 
-    cleanup ( eventType, event ) {
+    cleanup ( eventType, transitionInfo ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#generalActivationWarningMess' ).modal( 'show' );
+                $log.info( "goingtostate=", transitionInfo.goingToState);
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
+                    this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
+                    doLogout = false;
                 }
-                doLogout = false;
-
                 break;
             case "tip:download":
                 doLogout = false;
@@ -290,5 +316,3 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         return doLogout;
     }
 }
-
-export default ncTypeSetupActivationGeneralController;

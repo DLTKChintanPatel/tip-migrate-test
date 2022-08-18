@@ -1,39 +1,77 @@
 // LINT_TAG 6714C8DFAFB59226C5D70280A272D47AC12D25BDBFFCD4097D8D72F1E1EDCBC6
 'use strict';
-import $log from 'hlog';
-import ncTypeSetupController from '../../ncTypeSetup.component';
-import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { openPersonApprovalGroupModal } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+// import $log from 'hlog';
+// import ncTypeSetupController from '../../ncTypeSetup.component';
+// import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
+// import { openPersonApprovalGroupModal } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
-class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
-    constructor(ncTypeSetupActivationAutoAssignService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
-        super('ncTypeSetupActivationAutoAssign', dataService, nctypesetupdomain, ncTypeSetupActivationAutoAssignService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.domain = nctypesetupdomain;
-        this.ncTypeSetupActivationAutoAssignService = ncTypeSetupActivationAutoAssignService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+import $log from 'hlog';
+import lodash from 'lodash';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import {UIRouter} from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NcTypeSetupActivationAutoAssignService } from './ncTypeSetupActivationAutoAssign.service';
+import { NcTypeSetupService } from '../../ncTypeSetup.service';
+import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
+import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+
+@Component({
+	selector: 'nc-type-setup-activation-general',
+	templateUrl: './ncTypeSetupActivationAutoAssign.html'
+  })
+export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
+    domain: NcTypeSetupDomain;
+    prcOptions: any[];
+    nmpOptions: any[];
+    findFormField: string;
+    screenIsViewOnly: boolean;
+    revDate: any;
+    reassignFindFormSettings: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    warningOkAction: Function;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
+
+    constructor(ncTypeSetupActivationAutoAssignService: NcTypeSetupActivationAutoAssignService, 
+        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
+        public tipSharedService: TipSharedService) {
+        super("ncTypeSetupActivationAutoAssign", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+        this.domain = ncTypeSetupDomain;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
         this.manageScreenAccess();
 
-        let self = this;
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.dataService.returnLanguage();
+        });
 
-        $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
-        } );
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.manageScreenAccess();
+        });
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            this.manageScreenAccess();
+        });
 
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+            this.manageScreenAccess();
+        });
 
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
+        this.reassignFindFormSettings = {
+            "fromModule": 'NC_TYPE_FIELD',
+            "approvalOnly": false 
+        }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     manageScreenAccess() {
@@ -164,12 +202,10 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
 
     loginIdFindFormModalOpen(field) {
         this.findFormField = field;
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this);
+        this.loginIdFindFormComponent.showFindForm();
     }
 
     loginIdFindFormGridClickOK(fieldValue) {
-        angular.element('#loginIdQuery').modal('hide');
         if (fieldValue[0].loginId != '') {
             this.domain.setNcTypeAndEditedType(this.findFormField, fieldValue[0].loginId);
         }
@@ -182,9 +218,9 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
             };
             this.dataService.validateAssignToData(params, true).then(result => {
                 if (result.data.message) {
-                    this.warningMessage = this.getVariMessage(result.data.message);
-                    angular.element('#invalidLoginIdWarningMess').modal('show');
-                    this.domain.ncType[field] = angular.copy(this.domain.originalNcType[field]);
+                    let warningMessage = this.getVariMessage(result.data.message);
+                    this.messageDialogBoxService.show(result.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.ncType[field] = lodash.cloneDeep(this.domain.originalNcType[field]);
                 }
             });
         }
@@ -192,7 +228,7 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
 
     openReassignFindForm(field) {
         this.findFormField = field;
-        openPersonApprovalGroupModal(this, "NC_TYPE_FIELD", false, false);
+        this.reassigneeFindFormComponent.showPersonApprovalFindForm();
     }
 
     approvalGroupFindFormGridClickOK(newAssignee) {
@@ -201,20 +237,17 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
         }
     }
 
-    cleanup ( eventType, event ) {
+    cleanup ( eventType, transitionInfo ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#generalAutoAssignWarningMess' ).modal( 'show' );
+                $log.info( "goingtostate=", transitionInfo.goingToState );
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
+                    this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
+                    doLogout = false;
                 }
-                doLogout = false;
-
                 break;
             case "tip:download":
                 doLogout = false;
@@ -230,5 +263,3 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
         return doLogout;
     }
 }
-
-export default ncTypeSetupActivationAutoAssignController;

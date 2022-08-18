@@ -53,6 +53,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         this.vari = this.dataService.returnLanguage();
         this.useHistory = false;
         this.domain.allAttachmentBarSettings = [];
+        this.domain.accessType = this.userData.menuAccessMap?.NCfrmNcType372?.accessType;
 
         // if ( !this.vari ) {
         //     this.initLanguage( $timeout );
@@ -125,7 +126,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     // save data
     saveData() {
         let ncTypeReq: NcTypeExtDTO;
-        this.setCommentTextInReqObj(ncTypeReq);
+        
         // this.ncscope.$broadcast('SAVE_DATA');
 
         if ( !this.domain.ncType.ncTypePk) {
@@ -146,20 +147,21 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             if (!this.validateDispositionForce()) {
                 return;
             }
-            ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk ? this.domain.ncType.ncTypePk : 0;
-            ncTypeReq.typeCode = this.domain.ncType.typeCode;
-            ncTypeReq.typeRev = this.domain.ncType.typeRev;
-            ncTypeReq.businessUnit = this.domain.ncType.businessUnit;
+            ncTypeReq = {};
+            ncTypeReq["ncTypePk"] = this.domain.ncType.ncTypePk ? this.domain.ncType.ncTypePk : 0;
+            ncTypeReq["typeCode"] = this.domain.ncType.typeCode;
+            ncTypeReq["typeRev"] = this.domain.ncType.typeRev;
+            ncTypeReq["businessUnit"] = this.domain.ncType.businessUnit;
 
-            ncTypeReq.notiTempltWarnUser = this.domain.ncType.notiTempltWarnUser;
-            ncTypeReq.notiTempltEscalation = this.domain.ncType.notiTempltEscalation;
-            ncTypeReq.notiTempltAssigned = this.domain.ncType.notiTempltAssigned;
-            ncTypeReq.notiTempltApproved = this.domain.ncType.notiTempltApproved;
-            ncTypeReq.notiTempltTaskCompleted = this.domain.ncType.notiTempltTaskCompleted;
-            ncTypeReq.notiTempltReassigned = this.domain.ncType.notiTempltReassigned;
-            ncTypeReq.useEmailForNc = this.domain.ncType.useEmailForNc;
+            ncTypeReq["notiTempltWarnUser"] = this.domain.ncType.notiTempltWarnUser;
+            ncTypeReq["notiTempltEscalation"] = this.domain.ncType.notiTempltEscalation;
+            ncTypeReq["notiTempltAssigned"] = this.domain.ncType.notiTempltAssigned;
+            ncTypeReq["notiTempltApproved"] = this.domain.ncType.notiTempltApproved;
+            ncTypeReq["notiTempltTaskCompleted"] = this.domain.ncType.notiTempltTaskCompleted;
+            ncTypeReq["notiTempltReassigned"] = this.domain.ncType.notiTempltReassigned;
+            ncTypeReq["useEmailForNc"] = this.domain.ncType.useEmailForNc;
 
-            for (var prop in this.domain.ncType) {
+            for (let prop in this.domain.ncType) {
                 //if (this.domain.ncType[prop] != this.domain.originalNcType[prop] ) {
                 ncTypeReq[prop] = this.domain.ncType[prop];
                 // }
@@ -175,6 +177,8 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             });
             return;
         }
+
+        this.setCommentTextInReqObj(ncTypeReq);
 
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             // TWJ-3786
@@ -377,21 +381,10 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     setCommentTextInReqObj(ncTypeReq) {
-        ncTypeReq.isCommentRevised = this.domain.ncType.isCommentRevised;
+        ncTypeReq.isCommentRevised = this.domain.ncType.isCommentRevised ? this.domain.ncType.isCommentRevised : "F";
         if (this.domain.ncType && this.domain.ncType.isCommentRevised == "T") {
             ncTypeReq.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.ncType.commentText);
         }
-    }
-
-    checkGoingIsTotallyNewState (event?) {
-        if (event?.goingToState?.include("app.nctypesetup")) {
-            return true;
-        }
-        // let goingToState = super.getGoingToState();
-        // if ( !goingToState.includes("app.nctypesetup")) {
-        //     return true;
-        // }
-        return false;
     }
 
     validateDispositionForce() {

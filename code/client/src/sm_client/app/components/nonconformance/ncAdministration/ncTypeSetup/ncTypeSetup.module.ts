@@ -6,7 +6,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { NcTypeSetup }  from './ncTypeSetup.component';
 import { ncTypeSetupState } from './ncTypeSetup.state';
 import { NcTypeSetupNcTypeListModule } from './ncTypeSetupNcTypeList/ncTypeSetupNcTypeList.module';
-// import { NcTypeSetupActivationModule } from './ncTypeSetupActivation/ncTypeSetupActivation.module';
+import { NcTypeSetupActivationModule } from './ncTypeSetupActivation/ncTypeSetupActivation.module';
 // import { NcTypeSetupVoidRevisionReassignmentModule } from './ncTypeSetupVoidRevisionReassignment/ncTypeSetupVoidRevisionReassignment.module';
 // import { NcTypeSetupNotificationsModule } from './ncTypeSetupNotifications/ncTypeSetupNotifications.module';
 // import { NcTypeSetupCommentsModule } from './ncTypeSetupComments/ncTypeSetupComments.module';
@@ -23,7 +23,7 @@ import { NcTypeSetupNcTypeListModule } from './ncTypeSetupNcTypeList/ncTypeSetup
       ]
     }),
     NcTypeSetupNcTypeListModule,
-    // NcTypeSetupActivationModule,
+    NcTypeSetupActivationModule,
     // NcTypeSetupVoidRevisionReassignmentModule,
     // NcTypeSetupNotificationsModule,
     // NcTypeSetupCommentsModule,

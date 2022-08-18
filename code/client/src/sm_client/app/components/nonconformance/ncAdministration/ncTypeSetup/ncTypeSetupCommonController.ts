@@ -85,4 +85,11 @@ export class NcTypeSetupCommonController extends BaseComponentController {
             return false;
         }
     }
+
+    checkGoingIsTotallyNewState (event?) {
+        if (event && !(event.goingToState.include("app.nctypesetup"))) {
+            return true;
+        }
+        return false;
+    }
 }

@@ -8,7 +8,6 @@ import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExt
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
 import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
-import { NcTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeListResponseDTO.model';
 
 export type NcTypeDomainEventTypes = 
     'RECORD_CHANGED' |
@@ -31,8 +30,8 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     isCommentsUpdated: boolean;
     comments: string
     currentRecordIndex: number;
-    ncTypeListGridData: NcTypeListResponseDTO[];
-    ncTypeGridResults: NcTypeListResponseDTO[];
+    ncTypeListGridData: NcTypeExtDTO[];
+    ncTypeGridResults: NcTypeExtDTO[];
     showHistory: boolean;
     mapSource: any;
     timeOfDayWarn: boolean;
