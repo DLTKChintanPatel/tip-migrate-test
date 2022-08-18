@@ -5308,7 +5308,7 @@ class ShopFloorExecutionController extends ComponentController {
             let stepSn = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : groupManagementInfo.stepSn;
             if (stepSn) {
                 let params = {
-                    "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
+                    "businessUnit": this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.businessUnit : groupManagementInfo.businessUnit,
                     "stepSn":       stepSn
                 };
                 this.shopFloorExecutionService.getWorkOrderOperationStep(params).then(data => {
@@ -12800,6 +12800,7 @@ class ShopFloorExecutionController extends ComponentController {
             blankLowerRecords
                 .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
         }
+        this.clearTransactionPromptField();
     }
 
     getBlankLowerRecords () {
@@ -13022,7 +13023,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (applyRowChanges) {
             this.savedInventoryItemData = null;
         }
-        this.clearTransactionPromptField();
+        //this.clearTransactionPromptField();
     }
 
     updateLowerRecordTransactionRelatedField(lowerRecord, addCurrentTransaction) {
