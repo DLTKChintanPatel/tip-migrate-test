@@ -106,9 +106,6 @@ public class StgWorkOrderOperationStepsDAO {
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("stepOrder", stepOrder));
         cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
-        if(!StringHelper.isNullorEmpty(hostOrganization)) {
-            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
-        }
         cr.add(Restrictions.eq("hostItemid", hostItemid));
         if (routeRev != null) {
             cr.add(Restrictions.eq("routeRev", routeRev));

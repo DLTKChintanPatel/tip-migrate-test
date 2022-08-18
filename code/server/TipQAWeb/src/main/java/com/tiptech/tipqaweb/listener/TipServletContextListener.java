@@ -24,6 +24,10 @@ import javax.servlet.ServletContextListener;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.File;
+import java.sql.Driver;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -52,6 +56,15 @@ public class TipServletContextListener implements ServletContextListener{
     public void contextDestroyed(ServletContextEvent sce) {
  //       executorService.getInstance().shutdownNow();
         logger.info("Context destroyed");
+        for (Driver driver: Collections.list(DriverManager.getDrivers())) {
+            if (driver.getClass().getClassLoader() == sce.getServletContext().getClassLoader()) {
+                try {
+                    DriverManager.deregisterDriver(driver);
+                } catch (SQLException ex) {
+                    // Continue
+                }
+            }
+        }
     }
 
     private void readTransactionDefinitions(ServletContextEvent sce) {
@@ -99,5 +112,7 @@ public class TipServletContextListener implements ServletContextListener{
             logger.info("Error in parsing transactionDefinitions.xml");
         }
     }
+
+
     
 }
