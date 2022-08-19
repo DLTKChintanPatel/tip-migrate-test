@@ -1,4 +1,4 @@
-// LINT_TAG B0550BFC0FA86CF52F0B907AE62B938707B53CB3F3B7FF8DAF2FF47C02CB9F2E
+// LINT_TAG C30A79BC9316C3B793F2FF1D878CA38E64D0F9FC42EFBEA90ECBCB12953EEE14
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -684,7 +684,7 @@ public class AccessControlService {
                     if(!isNull(request.getIsPersonnelIdRecordModified()) && request.getIsPersonnelIdRecordModified() && !isNull(personnelListWithLoginId) && !isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0){
                         acIdsToSave.setPersonnelId(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId());
                         personnelListWithLoginId.getPersonnelIdList().get(0).setLoginId(acIdsToSave.getLoginid());
-                        this.saveTmPersonnelRelatedData(personnelListWithLoginId, session, request.getCurrentBusinessUnit().getDeptNum());
+                        this.saveTmPersonnelRelatedData(personnelListWithLoginId, session, null);
                     }
 
                     if(createNew) {
