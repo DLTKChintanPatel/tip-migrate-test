@@ -1,4 +1,4 @@
-// LINT_TAG 95215864CB4ACF5890057970A8126E1BD6F9455A4F76A3948758D99FEF08CFDF
+// LINT_TAG 3D852F0985D20D5408DFFAA91B7C05FA0E3238A3C0F804071EE0C7C5AC0B568
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -920,7 +920,7 @@ public class TemperatureControlledMaterialService {
         if (req.getSplitNumber() > 1) {
             long alreadyUsedAlphabet = tcmInventoryDAO.getLatestAlphabetForInventorySplit(req.getInventory().getBusinessUnit()
                                                                                         ,req.getInventory().getInventoryItemNumber());
-            for (long i = 1; i < req.getSplitNumber(); i++) {
+            for (long i = 1; i <= req.getSplitNumber(); i++) {
                 TcmInventory newInventoryRecord = new TcmInventory();
                 IMInventoryTransactionRecordDTO iMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
                 BeanUtils.copyProperties(inventoryRecord, newInventoryRecord);
