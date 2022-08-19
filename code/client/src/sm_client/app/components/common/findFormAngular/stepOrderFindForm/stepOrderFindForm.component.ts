@@ -9,6 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GetGWorkOrderOperationStepsListRequestDTO } from '../../../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model';
+import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/dataservice/dto/findFormGWorkOrderOperationStepsDTO.model';
 
 @Component({
   selector: 'tip-step-order-find-form',
@@ -17,14 +18,14 @@ import { GetGWorkOrderOperationStepsListRequestDTO } from '../../../../common/da
 
 export class StepOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<StepOrderFindFormEventType>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<FindFormGWorkOrderOperationStepsDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -152,6 +153,8 @@ export class StepOrderFindFormComponent implements OnInit {
         return !(this.gridInfo?.gridData?.length > 0);
     }
 }
+
+export type StepOrderFindFormEventType = FindFormGWorkOrderOperationStepsDTO[];
 
 type FindFormDataType = {
     findFormValue?: string;

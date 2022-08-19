@@ -5,8 +5,12 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { SfeClock } from '../../common/dataservice/domain/sfeClock.model';
 import { NonconformanceDTO } from '../../common/dataservice/dto/nonconformanceDTO.model';
+import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
+import { SnUpperLevel } from '../../common/dataservice/domain/snUpperLevel.model';
+import { SnPwadmin } from '../../common/dataservice/domain/snPwadmin.model';
 
-export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED";
+export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
+    | "CUSTOM_DATE_TIME_MODIFIED";
 
 @Injectable({
     providedIn: "root"
@@ -25,7 +29,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     currentNcRecordIndex: any;
     currentGridResults: any; 
     selectedListRow: any;
-    pwAdmin: any;
+    pwAdmin: NcPwadmin;
     processEnabled: any;
     reassignEnabled: any;
     lockedNcsn: any;
@@ -68,6 +72,21 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     sfeClockState: SfeClock;
     stateToReturn: string;
     parentncsn: number;
+    ncRecordSaved: any;
+    isNcHoldOrRelUpdating: boolean;
+    assignedSerialListForTcUpdate: string[];
+    upperLevelsForTcUpdate: SnUpperLevel[];
+    currentUpperLevelForTcUpdate: SnUpperLevel;
+    subAssyPartNumberForTcUpdate: string;
+    subAssySerialNumberForTcUpdate: string;
+    currentIndexOfSerialForTcUpdate: number;
+    updateTcModalOpened: boolean;
+    updateConfigFromModalPromise: () => void;
+    TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL: string;
+    REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
+    REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
+    REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
+    snPwAdmin: SnPwadmin;
     displayLabelID: {
         "supplier":     string;
         "siteCode":     string;
@@ -153,17 +172,17 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.hasCaNumber = false;
         this.childNcNotSaved = false;
         this.allAttachmentBarSettings = [];
-        this.clearMemoText();
         this.updateTcModalRecord = {};
         this.currentNcRecordIndex = 0;
         this.currentGridResults = [];
         this.selectedListRow = null;
-        this.pwAdmin = [];
+        this.pwAdmin = {};
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.lockedNcsn = 0;
         this.allSelectedListRows = [];
         this.dispositionNeedsToBeSaved = false;
+        this.clearMemoText();
     }
 
     setPwAdmin (pwadmin) {

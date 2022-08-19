@@ -32,6 +32,17 @@ import { SFEClockRequestDTO } from "../../common/dataservice/dto/sfeClockRequest
 import { ReassignNcRequestDTO } from "../../common/dataservice/dto/reassignNcRequestDTO.model";
 import { NonconformSplitTraceRequestDTO } from "../../common/dataservice/dto/nonconformSplitTraceRequestDTO.model";
 import { NonconformSplitLetterRequestDTO } from "../../common/dataservice/dto/nonconformSplitLetterRequestDTO.model";
+import { NcCustomDataSaveRequestDTO } from "../../common/dataservice/dto/ncCustomDataSaveRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { NclineListDTO } from "../../common/dataservice/dto/nclineListDTO.model";
+import { NcCreateAndUpdateRequestDTO } from "../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
+import { BaseNonconformanceDTO } from "../../common/dataservice/dto/baseNonconformanceDTO.model";
+import { PurchasingDetailRequestDTO } from "../../common/dataservice/dto/purchasingDetailRequestDTO.model";
+import { NcCostPopupRequestDTO } from "../../common/dataservice/dto/ncCostPopupRequestDTO.model";
+import { GetUpperLevelForUpdateFromNcRequestDTO } from "../../common/dataservice/dto/getUpperLevelForUpdateFromNcRequestDTO.model";
+import { UpdateTraceableConfigurationFromNcRequestDTO } from "../../common/dataservice/dto/updateTraceableConfigurationFromNcRequestDTO.model";
+import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
+import { NCTypeTaskPLanTemplateRequestDTO } from "../../common/dataservice/dto/nCTypeTaskPLanTemplateRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -102,7 +113,7 @@ export class NonconformanceService {
         return this.angularDataService.saveCaDiscrepancy(request).pipe(map(result => result.body));
     }
 
-    saveNcDiscrepancy(request: NclineDListDTO) {
+    saveNcDiscrepancy(request: NclineListDTO) {
         return this.angularDataService.saveNcDiscrepancy(request).pipe(map(result => result.body));
     }
 
@@ -168,6 +179,54 @@ export class NonconformanceService {
 
     splitNcLetter(request: NonconformSplitLetterRequestDTO) {
         return this.angularDataService.splitNcLetter(request).pipe(map(result => result.body));
+    }
+
+    getSavedCustomElementDataForNc(request: NcCustomDataGetRequestDTO) {
+        return this.angularDataService.getSavedCustomElementDataForNc(request).pipe(map(result => result.body));
+    }
+
+    saveCustomElementDataForNc(request: NcCustomDataSaveRequestDTO) {
+        return this.angularDataService.saveCustomElementDataForNc(request).pipe(map(result => result.body));
+    }
+
+    updateRecordsToElementsRelation(request: EnableCustomDataCaptureRequestDTO) {
+        return this.angularDataService.updateRecordsToElementsRelation(request).pipe(map(result => result.body));
+    }
+
+    saveNcIdentification(request: NcCreateAndUpdateRequestDTO) {
+        return this.angularDataService.saveNcIdentification(request).pipe(map(result => result.body));
+    }
+
+    validateNcWorkFlow(request: BaseNonconformanceDTO) {
+        return this.angularDataService.validateNcWorkFlow(request).pipe(map(result => result.body));
+    }
+
+    getPurchasingDetailForByReceiver(request: PurchasingDetailRequestDTO) {
+        return this.angularDataService.getPurchasingDetailForByReceiver(request).pipe(map(result => result.body));
+    }
+
+    getNcPopup67Data(request: NcCostPopupRequestDTO) {
+        return this.angularDataService.getNcPopup67Data(request).pipe(map(result => result.body));
+    }
+
+    getUpperLevelListForUpdateFromNc(request: GetUpperLevelForUpdateFromNcRequestDTO) {
+        return this.angularDataService.getUpperLevelListForUpdateFromNc(request).pipe(map(result => result.body));
+    }
+
+    updateTraceableConfigurationFromNc(request: UpdateTraceableConfigurationFromNcRequestDTO) {
+        return this.angularDataService.updateTraceableConfigurationFromNc(request).pipe(map(result => result.body));
+    }
+
+    getSnPwAdmin(request: pwAdminRequestDTO) {
+        return this.angularDataService.getSnPwAdmin(request).pipe(map(result => result.body));
+    }
+
+    getTaskPlanTemplate(request: NcBaseDTO) {
+        return this.angularDataService.getNcTaskPlanTemplate(request).pipe(map(result => result.body));
+    }
+
+    getNcTypeTaskPlanTemplates(request: NCTypeTaskPLanTemplateRequestDTO) {
+        return this.angularDataService.getNcTypeTaskPlanTemplates(request).pipe(map(result => result.body));
     }
 
 

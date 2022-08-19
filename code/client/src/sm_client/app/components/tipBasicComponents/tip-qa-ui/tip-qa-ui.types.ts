@@ -5,9 +5,10 @@ import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.
 
 export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
 export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void;
+export type TipQaUiElementId = number | string;
 
 export type TipQaUiElement = {
-    id?: number | string;
+    id?: TipQaUiElementId;
     elementId?: number | string;
     guiElementsPk?: number;
     elementType?: string;
@@ -134,7 +135,7 @@ export type TipQaUiElement = {
     messageType?: string;
     revision?: number;
     whoModified?: string;
-    dateModified?: Date;
+    dateModified?: Date|string;
     businessUnit?: string;
     defaultValue?: any;
     defaultValue2?: any;
@@ -171,11 +172,12 @@ export type TipQaUiElement = {
     isCustomElement?: boolean;
     memoTextOriginal?: any; // for custom element
     carryForwardData?: boolean | string;
-    orignalIsLocked?: boolean;
-    orignalCanFlowOver?: boolean;
+    orignalIsLocked?: boolean | string;
+    orignalCanFlowOver?: boolean | string;
     startStampClickEventName?: string;
     minLimitTc?: any;
     maxLimitTc?: any;
+    textMtsn?: number;
 }
 
 export type TipQaDropDownSelectOptions = {

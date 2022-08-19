@@ -14,10 +14,19 @@ import { NonconformanceDTO } from "../../common/dataservice/dto/nonconformanceDT
 import { NonconformanceGetRequestDTO } from "../../common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { Nonconform } from "../../common/dataservice/domain/nonconform.model";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
+import { showModal } from "../../utils/htmlComponentUtils";
+import { NcCostPopupRequestDTO } from "../../common/dataservice/dto/ncCostPopupRequestDTO.model";
+import { GDllForms } from "../../common/dataservice/domain/gDllForms.model";
+import { NcCostPopup } from "../../common/dataservice/domain/ncCostPopup.model";
+import $log from 'hlog';
 
 
 export class NonconformanceCommonController extends BaseComponentController {
     siState: string;
+    ncRecord: Nonconform;
+    ncLineItem: any;
+    gDllFormsRec: GDllForms;
+    popup67Obj: NcCostPopup;
 	constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
 		public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService) {
@@ -396,6 +405,76 @@ export class NonconformanceCommonController extends BaseComponentController {
         } else {
             return "";
         }
+    }
+
+    openPopup67() {
+        this.getNcPopup67Data();
+        showModal("#popUp67Modal");
+    }
+
+    updateDecimalPlace(popupObjectField) {
+        if (this.popup67Obj[popupObjectField]) {
+            this.popup67Obj[popupObjectField] = this.popup67Obj[popupObjectField].toFixed(1).replace(/(\.0+|0+)$/, '');
+            this.popup67Obj[popupObjectField] = Number(this.popup67Obj[popupObjectField]);
+        }
+    }
+
+    updateDecimalPlace2(popupObjectField) {
+        if (this.popup67Obj[popupObjectField]) {
+            this.popup67Obj[popupObjectField] = this.popup67Obj[popupObjectField].toFixed(2).replace(/(\.0+|0+)$/, '');
+            this.popup67Obj[popupObjectField] = Number(this.popup67Obj[popupObjectField]);
+        }
+    }
+
+    costOfUnitChanged() {
+        if (this.popup67Obj.scrapRejectUnitCost) {
+            let scrapRejectUnitCost = this.popup67Obj.scrapRejectUnitCost.toFixed(2).replace(/(\.0+|0+)$/, '');
+            this.popup67Obj.scrapRejectUnitCost = Number(scrapRejectUnitCost);
+        }
+        if (this.popup67Obj.scrapRejectUnitCost && this.popup67Obj.scrapRejectTotalUnits) {
+            this.popup67Obj.scrapRejectTotalCost = this.popup67Obj.scrapRejectUnitCost * this.popup67Obj.scrapRejectTotalUnits;
+            if (this.popup67Obj.scrapRejectTotalCost) {
+                this.popup67Obj.scrapRejectTotalCost = Number(this.popup67Obj.scrapRejectTotalCost);
+            }
+        } else if (this.popup67Obj.scrapRejectTotalCost) {
+            this.popup67Obj.scrapRejectTotalCost = null;
+        }
+    }
+
+    getNcPopup67Data() {
+        let params: NcCostPopupRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "ncsn":         this.ncRecord.ncsn,
+            "ncLetter":     this.ncLineItem.ncLetter,
+            "lineNumber":   this.ncLineItem.lineNumber
+        };
+        this.nonconformanceService.getNcPopup67Data(params)
+            .subscribe(data => {
+                $log.info('NcPopup67Data: ', data);
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gDllFormsRec = data.gDllFormsRec;
+                    this.popup67Obj = data.ncCostPopup;
+                }
+            });
+    }
+
+    updateNcCostPopupData() {
+        if (this.ncLineItem.popupComplete == 'F') {
+            this.ncLineItem.popupComplete = 'T';
+            this.dataModified();
+        }
+        let params = { ...this.popup67Obj };
+        this.dataService.updateNcCostPopupData(params)
+            .then(data => {
+                $log.info('popUp75PnList: ', data);
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
     }
 
 }

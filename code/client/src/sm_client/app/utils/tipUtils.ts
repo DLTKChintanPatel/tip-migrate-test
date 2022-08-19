@@ -36,3 +36,11 @@ export function buildfailedOpCode(currRec) {
     };
     return rec;
 }
+
+export function tfToBoolean(value: string|boolean): boolean {
+    return typeof value == "boolean" ? value : value === "T";
+}
+
+export function booleanToTf(value: string|boolean): string {
+    return typeof value == "boolean" ? (value ? "T" : "F" ): value;
+}

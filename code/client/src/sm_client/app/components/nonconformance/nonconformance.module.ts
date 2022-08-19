@@ -14,6 +14,9 @@ import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFi
 import { FormsModule } from "@angular/forms";
 import { nonconformanceState } from "./nonconformance.state";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { StepOrderFindFormModule } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
+import { SerialAssignFindFormModule } from "../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
+import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 @NgModule({
     imports: [
@@ -28,6 +31,10 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
         DxHtmlEditorModule,
         ReassigneeFindFormModule,
         TipInfoDrilldownModule,
+        StepOrderFindFormModule,
+        SerialAssignFindFormModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

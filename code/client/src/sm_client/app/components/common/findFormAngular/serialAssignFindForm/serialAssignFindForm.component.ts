@@ -22,7 +22,7 @@ export class SerialAssignFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() partNumValue: string;
     @Input() woValue: string;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<SerialAssignFindFormEventType>();
     multiSelect: boolean = false;
     findForm: FindFormDataType;
     dataService: DataService;
@@ -204,6 +204,8 @@ export class SerialAssignFindFormComponent implements OnInit {
 
     
 }
+
+export type SerialAssignFindFormEventType = GSerialAssign[];
 
 type FindFormDataType = {
     serialNumber?: string;

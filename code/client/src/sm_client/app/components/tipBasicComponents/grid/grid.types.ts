@@ -90,6 +90,7 @@ export type TipGridConfig<TRowData> = {
     height?: DxDataGridComponent["height"];
     rowAlternationEnabled?: DxDataGridComponent["rowAlternationEnabled"];
     wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];
+    showBorders?: DxDataGridComponent["showBorders"];
     onCellClick?: ($event: CellClickEvent) => any; 
 	onContentReady?: ($event: ContentReadyEvent) => any;
     onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void; 

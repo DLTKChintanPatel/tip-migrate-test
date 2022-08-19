@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import DataService from './dataService';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
-import { tap, catchError, debounceTime, map } from 'rxjs/operators';
+import { tap, catchError, map } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
@@ -195,7 +195,7 @@ import { GTaskCodeRequestDTO } from './dto/gTaskCodeReqeustDTO.model';
 import { DmTaskCodeResponseDTO } from './dto/dmTaskCodeResponseDTO.model';
 import { SaveOrUpdateDmTaskCodeRequestDTO } from './dto/saveOrUpdateDmTaskCodeReqeustDTO.model';
 import { SaveOrUpdateDmTaskCodeResponseDTO } from './dto/saveOrUpdateDmTaskCodeResponseDTO.model';
-import  { TaskCodeListResponseDTO } from './dto/taskCodeListResponseDTO.model';
+import { TaskCodeListResponseDTO } from './dto/taskCodeListResponseDTO.model';
 import { TaskCodeListRequestDTO } from './dto/taskCodeListRequestDTO.model';
 import { TaskCodeUpdateRequestDTO } from './dto/taskCodeUpdateRequestDTO.model';
 import { TaskCodeUpdateResponseDTO } from './dto/TaskCodeUpdateResponseDTO.model';
@@ -238,7 +238,7 @@ import { GtToolFamilyResponseListDTO } from './dto/gtToolFamilyResponseListDTO.m
 import { FindFormSkillPersonnelRequestDTO } from './dto/findFormSkillPersonnelRequestDTO.model';
 import { FindFormSkillPersonnelResponseDTO } from './dto/findFormSkillPersonnelResponseDTO.model';
 import { SourceCodeFindFormRequestDTO } from "./dto/sourceCodeFindFormRequestDTO.model"
-import {  SourceCodeFindFormResponseDTO } from "./dto/sourceCodeFindFormResponseDTO.model";
+import { SourceCodeFindFormResponseDTO } from "./dto/sourceCodeFindFormResponseDTO.model";
 import { AttachmentUpdateRequestDTO } from './dto/attachmentUpdateRequestDTO.model';
 import { AttachmentResponseDTO } from './dto/attachmentResponseDTO.model';
 import { DMDocumentQueryRequestDTO } from './dto/dmDocumentQueryRequestDTO.model';
@@ -985,7 +985,6 @@ import { NcTaskPlanUpdateDTO } from './dto/ncTaskPlanUpdateDTO.model';
 import { NonconformanceTaskLoadResponseDTO } from './dto/nonconformanceTaskLoadResponseDTO.model';
 import { NonconformanceTaskLoadRequestDTO } from './dto/nonconformanceTaskLoadRequestDTO.model';
 import { NcTaskPlanTemplatesDTO } from './dto/ncTaskPlanTemplatesDTO.model';
-import { NcSQMListResponseDTO } from './dto/ncSQMListResponseDTO.model';
 import { NcCreateAndUpdateRequestDTO } from './dto/ncCreateAndUpdateRequestDTO.model';
 import { NcHoldOrReleaseRequestDTO } from './dto/ncHoldOrReleaseRequestDTO.model';
 import { ReassignNcRequestDTO } from './dto/reassignNcRequestDTO.model';
@@ -1091,11 +1090,21 @@ import { NonconformSplitTraceRequestDTO } from './dto/nonconformSplitTraceReques
 import { NonconformSplitLetterResponseDTO } from './dto/nonconformSplitLetterResponseDTO.model';
 import { NonconformSplitLetterRequestDTO } from './dto/nonconformSplitLetterRequestDTO.model';
 import { CaProcessCodeListRequestDTO } from './dto/caProcessCodeListRequestDTO.model';
-
 import { NcTypeSaveRequestDTO } from './dto/ncTypeSaveRequestDTO.model';
 import { NcTypeObjectResponseDTO } from './dto/ncTypeObjectResponseDTO.model';
 import { GetNcProcessReportListResponseDTO } from './dto/getNcProcessReportListResponseDTO.model';
 import { GetDispositionCodeListResponseDTO } from './dto/getDispositionCodeListResponseDTO.model';
+import { BaseNonconformanceDTO } from './dto/baseNonconformanceDTO.model';
+import BaseDto from './dataTransferObject/baseDto';
+import { PurchasingDetailRequestDTO } from './dto/purchasingDetailRequestDTO.model';
+import { PurchasingDetailResponseDTO } from './dto/purchasingDetailResponseDTO.model';
+import { NcCostPopupRequestDTO } from './dto/ncCostPopupRequestDTO.model';
+import { NcCostPopupResponseDTO } from './dto/ncCostPopupResponseDTO.model';
+import { GetUpperLevelForUpdateFromNcRequestDTO } from './dto/getUpperLevelForUpdateFromNcRequestDTO.model';
+import { UpperLevelConfigListResponseDTO } from './dto/upperLevelConfigListResponseDTO.model';
+import { UpdateTraceableConfigurationFromNcRequestDTO } from './dto/updateTraceableConfigurationFromNcRequestDTO.model';
+import { TraceableConfigurationUpdateLowerLevelResponseDTO } from './dto/traceableConfigurationUpdateLowerLevelResponseDTO.model';
+import { SnPwAdminResponseDTO } from './dto/snPwAdminResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4539,6 +4548,31 @@ export class AngularDataService {
 
     getDispositionCodeListForNcType(params: NcTypeRequestDTO) {
         return this.doPut<GetDispositionCodeListResponseDTO>('nc/getDispositionCodeListForNcType', params);
+    }
+
+    validateNcWorkFlow(params: BaseNonconformanceDTO) {
+        return this.doPut<BaseDto>('nc/validateNcWorkFlow', params);
+    }
+
+    getPurchasingDetailForByReceiver(params: PurchasingDetailRequestDTO) {
+        return this.doPut<PurchasingDetailResponseDTO>('getPurchasingDetailForByReceiver', params);
+    }
+
+    // NC Popup 37
+    getNcPopup67Data(params: NcCostPopupRequestDTO) {
+        return this.doPut<NcCostPopupResponseDTO>('nc/getNcPopup67Data', params);
+    }
+
+    getUpperLevelListForUpdateFromNc(params: GetUpperLevelForUpdateFromNcRequestDTO) {
+        return this.doPut<UpperLevelConfigListResponseDTO>("tc/getUpperLevelListForUpdateFromNc", params);
+    }
+
+    updateTraceableConfigurationFromNc(params: UpdateTraceableConfigurationFromNcRequestDTO) {
+        return this.doPut<TraceableConfigurationUpdateLowerLevelResponseDTO>("tc/updateConfigurationFromNc", params);
+    }
+
+    getSnPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<SnPwAdminResponseDTO>('sn/pwAdmin', params);
     }
 }
 

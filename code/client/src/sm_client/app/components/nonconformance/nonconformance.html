@@ -35,9 +35,7 @@
             </div>
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}">
                 <button [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
-                <!-- <a class="Copy" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></a> -->
             </div>
-            <!-- <div class="btn" title="Copy" [disabled]="!allowCopyToClipboard()" (click)="copyToClipboard()"><i class="far fa-clipboard"></i></div> -->
             <div class="pull-right">
                 <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-lock fa-lg"></i></button>
                 <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedNcsn != 0 || domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-unlock fa-lg"></i></button>
@@ -50,9 +48,8 @@
                 <button class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
-                <!-- future report button -->
                 <button class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                <!-- <button class="btn" title="Download" [disabled]="!allowPrintReport()" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
+                <button class="btn" title="Download" [disabled]="!allowPrintReport()" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 <!-- <button class="btn" title="Download" (click)="downloadDailyActivity()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
             </div>
         </h4>
@@ -67,8 +64,8 @@
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse() || !domain.relatedNcTypeAllowsEdit" (click)="reverseNc()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
             <!-- <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!allowSubscription() || domain.headerInfo.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit" (click)="showNcSubscription()">{{vari[0].SUBSCRIPTION}}</button> -->
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].MODIFY_KEY_DATA}}" [disabled]="!allowModifyKeyData() || !domain.relatedNcTypeAllowsEdit" (click)="showModifyKeyData()">{{vari[0].MODIFY_KEY_DATA}}</button>
-            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="openWorkflowModal() || domain.headerInfo.ncStatus == 'VD'">{{vari[0].WORKFLOW}}</button> -->
-            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openNcLetterModal()" >{{vari[0].LINE_LETTER_DETAILS}}</button> -->
+            <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="domain.headerInfo.ncStatus == 'VD' && openWorkflowModal()">{{vari[0].WORKFLOW}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openNcLetterModal()" >{{vari[0].LINE_LETTER_DETAILS}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcUpdating || !domain.relatedNcTypeAllowsEdit" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
         </div>
@@ -440,12 +437,542 @@
 </div>
 
 
+
+<!-- NC Process Print -->
+<div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vari[0].NC_PROCESS}}</h5>
+                <div class="modal-title text-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button type="button" style="margin-left: 10px;" [disabled]="!reportTypeList || reportTypeList.length == 0" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button type="button" class="btn-sm btn-primary" [disabled]="!reportTypeList || reportTypeList.length == 0 || processReport.useEmail" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <!-- <input type="checkbox" [(ngModel)]="processReport.showPrinterOptions"/>
+                    <label>{{vari[0].SHOW_PRINTER_OPTIONS}}</label> -->
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
+                            <div class="row" style="margin-bottom:60px">
+                                <div class="col-sm-12">
+                                    <input type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="selectedCurNc"/>
+                                    <label>{{vari[0].PRINT_CURRENTLY_SELECTED_NONCONFORMANCE}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:60px">
+                                <div class="col-sm-12">
+                                    <input type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="listOfAllNc"/>
+                                    <label>{{vari[0].PRINT_LIST_OF_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:60px">
+                                <div class="col-sm-12">
+                                    <input type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="allNcInCq"/>
+                                    <label>{{vari[0].PRINT_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:5px">
+                                <div class="col-sm-12">
+                                    <input type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="selectedNc"/>
+                                    <label>{{vari[0].PRINT_SELECTED_NONCONFORMANCES}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row">
+                                <div class="col-sm-6" style="text-align: right;">
+                                    <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <select [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (ngModelChange)="ncProcessReportTypeChanged()">
+                                        <option *ngFor="let type of reportTypeList" [value]="type">{{type}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
+                                        <input type="checkbox" [(ngModel)]="processReport.includePopUpInformation"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row"> 
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                                        <input type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                                        <input type="checkbox" [(ngModel)]="processReport.showSqlQueryOnReport" [disabled]="showSqlDisable || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
+                                        <input [disabled]="!canSupEmail()" type="checkbox" [(ngModel)]="processReport.useEmail" (ngModelChange)="useSupplierEmailChanged()"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                        <input type="checkbox" [(ngModel)]="processReport.headerImage"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].SHOW_SUBASSY_COMPONENT_PART_INFORMATION}}</label>
+                                        <input type="checkbox" [(ngModel)]="processReport.showSubassy"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border">{{vari[0].TRACEABILITY}}</legend>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div style="text-align: right;">
+                                                    <label>{{vari[0].INCLUDE_SERIAL_NUMBERS_IF_THEY_EXIST}}</label>
+                                                    <input type="checkbox" [(ngModel)]="processReport.includeSerials"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div style="text-align: right;">
+                                                    <label>{{vari[0].INCLUDE_NON_SERIAL_TRACEABLE_ELEMENTS_IF_THEY_EXIST}}</label>
+                                                    <input type="checkbox" [(ngModel)]="processReport.includeNonSerials"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].CUSTOMER_REPORTABLE_ONLY}}</label>
+                                        <input type="checkbox" [(ngModel)]="processReport.customerReportable"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div>
+                            <input [disabled]="processReport.reportOption != 'selectedCurNc'" type="checkbox" [(ngModel)]="processReport.onlySelectedLines"/>
+                            <label>{{vari[0].ONLY_PRINT_SELECTED_LINES_ON_REPORT}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <select multiple [(ngModel)]="processReport.selectedLetters" [disabled]="!processReport.onlySelectedLines" class="form-control">
+                            <option *ngFor="let type of processReport.letters" [value]="type">{{type}}</option>
+                        </select>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- workflow data modal -->
+<div class="modal" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vari[0].NC_WORKFLOW}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="tipitem margin-betn-divs">
+                    <div class="row">
+                        <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vari[0].FOUND}}</label>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="currentWorkflow.operationCode"
+                                    [disabled]="true"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="currentWorkflow.stepOrder"
+                                    [disabled]="true"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class=" col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="currentWorkflow.stepOrderSub"
+                                    [disabled]="true"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            <label style="font-weight: bold; margin-top:20px; margin-left:10px;">{{vari[0].HOLD}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input id="holdOperationCode" class="no-padding form-control input-sm uppercase" type="text"
+                                    [(ngModel)]="currentWorkflow.holdOperationCode" [disabled]="isWorkflowReadOnly"  name="holdOperationCode" autocomplete="off"/>
+                                <span (click)="!isWorkflowReadOnly && stepOrderFindHold()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class=" col-sm-6 no-padding">{{vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding has-feedback">
+                                <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="currentWorkflow.holdStepOrder"
+                                    [disabled]="isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                <span (click)="!isWorkflowReadOnly && stepOrderFindHold()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="currentWorkflow.holdStepOrderSub"
+                                    [disabled]="isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                <span (click)="!isWorkflowReadOnly && stepOrderFindHold()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vari[0].REWORK_OR_REPAIR_BEFORE}}</label>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input id="reworkOperationCode" class="no-padding form-control input-sm uppercase" type="text"
+                                    [(ngModel)]="currentWorkflow.reworkOperationCode" [disabled]="isWorkflowReadOnly"  name="reworkOperationCode" autocomplete="off"/>
+                                <span (click)="!isWorkflowReadOnly && stepOrderFindRework()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="currentWorkflow.reworkStepOrder"
+                                    [disabled]="isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                <span (click)="!isWorkflowReadOnly && stepOrderFindRework()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="currentWorkflow.reworkStepOrderSub"
+                                    [disabled]="isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                <span (click)="!isWorkflowReadOnly && stepOrderFindRework()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px)" class="form-control-feedback icon-position-1">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" (mousedown)="cancelWorkflow()">
+                    <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="saveWorkflow()">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                    (click)="workflowWarningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- purchasingDetailModal Modal -->
+<div class="modal" id="purchasingDetailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="width: 80%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].RECEIPTS}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tip-grid-angular
+                            #purchasingDetailGrid
+                            [gridContainer]="purchasingDetailGridContainer"
+                            [stateGenericName]="purchasingDetailGenericName"
+                            [gridConfig]="purchasingDetailGridConfig"
+                            [gridHelper]="purchasingDetailGridHelper"
+                            [lang]="vari[0]"
+                            [results]="purchasingDetailsData"
+                        ></tip-grid-angular>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-primary" attr.title="{{vari[0].OK }}" >
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Update Traceablity Configuration Modal -->
+<!-- Any update in this modal needs to be mirrored in sfeNonconformance.html -->
+<div class="modal" id="updateTraceableConfigModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width:60%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].UPDATE_TRACEABLE_CONFIGURATION}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-bottom: 15px;">
+                    <div class="col-md-12">
+                        <label>{{domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>{{vari[0].PLEASE_SELECT_AN_OPTION_FROM_THE_FOLLOWING_LIST}}</label>
+                    </div>
+                </div>
+                <hr/>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" [(ngModel)]="domain.updateTcModalRecord.updateOption" (ngModelChange)="updateConfigOptionChanged()" value="removeLlSerialNumber" />
+                        <label>{{domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" [(ngModel)]="domain.updateTcModalRecord.updateOption" (ngModelChange)="updateConfigOptionChanged()" value="removeAndReplaceLlSerialNumber" />
+                        <label>{{domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" [(ngModel)]="domain.updateTcModalRecord.updateOption" (ngModelChange)="updateConfigOptionChanged()" value="removeAndReplaceLlPartAndSerialNumber" />
+                        <label>{{domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" [(ngModel)]="domain.updateTcModalRecord.updateOption" (ngModelChange)="updateConfigOptionChanged()" value="doNotUpdate" />
+                        <label>{{vari[0].DO_NOT_UPDATE_THE_CONFIGURATION_AT_THIS_TIME}}</label>
+                    </div>
+                </div>
+                <hr style="margin-bottom: 2px">
+                <hr style="margin-top: 2px">            
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].REPLACEMENT_SERIAL_NUMBER}}">{{vari[0].REPLACEMENT_SERIAL_NUMBER}}</label>
+                        <input type="text" class="form-control" id="replaceSerialId" [(ngModel)]="domain.updateTcModalRecord.replaceSerialNumber" 
+                            [disabled]="!isReplaceSerialNumEnabled()" capitalize="true" name="none" autocomplete="off" >
+                        <span (click)="openSerialAssignFindForm()" [hidden]="!isReplaceSerialNumEnabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].REPLACEMENT_PART_NUMBER}}">{{vari[0].REPLACEMENT_PART_NUMBER}}</label>
+                        <input type="text" class="form-control" id="replacePartId" list="partNumberMRUList" [(ngModel)]="domain.updateTcModalRecord.replacePartNumber" 
+                            [disabled]="!isReplacePartNumEnabled()" capitalize="true" name="none" autocomplete="off">
+                        <datalist id="partNumberMRUList">
+                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData">{{partNumberMRUData}}</option>
+                        </datalist>
+                        <span (click)="openPartNumberFindFromUpdateTC()" [hidden]="!isReplacePartNumEnabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="cancelClickedOnUpdateTcModal()">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-default" (click)="okClickedOnUpdateTcModal()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NC Label Option-->
+<div class="modal" id="ncLabel" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 720px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vari[0].NC_LABEL_OPTION}}</h5>
+                <div class="modal-title text-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" (click)="downloadReport('Label')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].LABEL_TYPES}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="radio" [(ngModel)]="labelType" value="v1"/>
+                                    <label>{{vari[0].NC_LABEL_VERSION1}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="radio" [(ngModel)]="labelType" value="v2"/>
+                                    <label>{{vari[0].NC_LABEL_VERSION2}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--NC Line/Letter Deatils Popup -->
+<div class="modal2" id="selectNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: -60px;">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center" style="font-weight: bold">{{vari[0].LINE_LETTER_DETAILS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div role="tabpanel" class="tab-pane active">
+                    <div class="white-bk">
+                        <tip-grid-angular
+                            #ncLetterListGrid
+                            [gridContainer]="ncLetterListGridContainer"
+                            [stateGenericName]="ncLetterListGenericName"
+                            [gridConfig]="ncLetterListGridConfig"
+                            [gridHelper]="ncLetterListGridHelper"
+                            [lang]="vari[0]"
+                            [results]="ncLetterListGridData"
+                        ></tip-grid-angular>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="slimAttachmentBar">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <label>{{vari[0].CA_DESC}}</label>
+                                    <span (click)="openZoomMemoForm(ncDiscDesc)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
+                                    <dx-html-editor #ncDiscDescHtmlEditor
+                                        [(value)]="ncDiscDesc"
+                                        [readOnly]="true"
+                                        style="height:83px;"
+                                    ></dx-html-editor>
+                                    <tip-attachment-bar 
+                                        #ncDiscDescAttachment
+                                        [vari]="vari"
+                                        [(settings)]="ncDiscDescAttachmentSettings"
+                                    ></tip-attachment-bar>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label>{{vari[0].DISPOSITION_INSTRUCTIONS}}</label>
+                                    <span (click)="openZoomMemoForm(ncDispInst)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
+                                    <dx-html-editor #ncDispInstHtmlEditor
+                                        [(value)]="ncDispInst"
+                                        [readOnly]="true"
+                                        style="height:83px;"
+                                    ></dx-html-editor>
+                                    <tip-attachment-bar 
+                                        #ncDispInstAttachment
+                                        [vari]="vari"
+                                        [(settings)]="ncDispInstAttachmentSettings"
+                                    ></tip-attachment-bar>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].CLOSE}}" data-dismiss="modal">{{vari[0].CLOSE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="zoomMemoForNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="width: 60%">
+        <div class="modal-content">
+            <div class="modal-body">
+                <dx-html-editor #refToMemoTextHtmlEditor
+                    [(value)]="refToMemoText"
+                    [readOnly]="true"
+                ></dx-html-editor>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
 <tip-audit-trail [vari]="vari" (loadAuditDataSegment)="populateDataSegmentsForAudit($event)"></tip-audit-trail>
 
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-email-report [vari]="vari"></tip-email-report>
 <tip-sfe-clock [lang]="vari[0]"></tip-sfe-clock>
 
+
+<tip-step-order-find-form [lang]="vari[0]" *ngIf="stepOrderFindForm.componentLoaded" (onOkClicked)="stepOrderFindFormGridClickOK($event)"></tip-step-order-find-form>
+<tip-serial-assign-find-form [lang]="vari[0]" [partNumValue]="" [woValue]="" *ngIf="serialAssignFindForm.componentLoaded" (onOkClicked)="serialAssignFindFormGridClickOK($event)"></tip-serial-assign-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 <tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
@@ -455,3 +982,10 @@
     [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
     (onReassign)="reassignNc($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
+    
+<!-- <tiploginidfindform lang='attr.titlevari[0]' pagescope='vm' *ngIf="attr.titledomain.findFormLoaded.loginId"></tiploginidfindform> -->
+<!-- <tiplinkedcacreationprompt lang='attr.titlevari[0]' pagescope='vm' *ngIf="attr.titledomain.findFormLoaded.linkedCaCreation"></tiplinkedcacreationprompt> -->
+<!-- <tipncworkflowholdstatusprompt lang="attr.titlevari[0]" pagescope="vm" *ngIf="attr.titledomain.findFormLoaded.ncWorkflow"></tipncworkflowholdstatusprompt> -->
+    
+    
+    
