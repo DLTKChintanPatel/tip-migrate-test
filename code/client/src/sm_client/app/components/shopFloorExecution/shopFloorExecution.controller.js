@@ -1,4 +1,4 @@
-// LINT_TAG 224FC811B01B084F0056BC46C249D58499C5068D3AAB61286DB299E3F1A7A7FD
+// LINT_TAG 5ACC3F6B4B26EC43D4ADCB08733386F76CE562A1B434669BC6B2336EF3E7A34E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2670,6 +2670,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            self.setViewTimeHeader(e.selectedRowKeys.length ? e.selectedRowKeys[0] : null);
         };
         gridConfig.export = {
             "enabled": true
@@ -2814,6 +2815,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setViewTimeHeader(data) {
+        if (this.isNull(data)) {
+            this.ctWoNumber = null;
+            this.ctStepOrder = null;
+            this.ctSubStepOrder = null;
+            this.ctOperationCode = null;
+            return;
+        }
+
         this.ctWoNumber = data.workOrder;
         this.ctStepOrder = data.stepOrder;
         this.ctSubStepOrder = data.stepOrderSub;
@@ -19619,9 +19628,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.domain.showCurrentStepOrderOnlySelected && this.originalViewTimeGridData.length > 0) {
             this.viewTimeGridData = this.originalViewTimeGridData.filter(record =>
                 (record.workOrder == this.domain.currentOperationInfo.woOperationStepRecord.workOrder) &&
-                (record.operationCode == this.domain.currentOperationInfo.woOperationStepRecord.operationCode) &&
-                (record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder) &&
-                (record.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub));
+                (record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder));
         } else {
             this.viewTimeGridData = angular.copy(this.originalViewTimeGridData);
         }
