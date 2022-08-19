@@ -1,6 +1,6 @@
 /* 
 TIPQA ORACLE V11.5.10 Script
-Version 16.X
+Version 16.02
 Copyright (C) TIP Technologies, Inc. 1989-2022
 
 This directory contains the SQL scripts required for interface setup. 

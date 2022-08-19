@@ -1,4 +1,4 @@
-// LINT_TAG E2AC109D4288D5831B7FC6C48F674F99FFE46228332D015EC2287D6A20A80C5
+// LINT_TAG D51F207A4934DD776010B638C0314141F4A69536AD2B33B7F0DE7E97719DB2C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1416,7 +1416,7 @@ public class RiskManagementService extends BaseDAO {
                 isAssignToUpdated = !isNullorEmpty(taskPlanFromReq.getAssignTo());
 
                 updateTaskPlan(taskPlanFromReq, taskPlanToSave, rskType, req.getLoginId(), priorTaskPlan);
-//                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+                updateTaskPlanMemoText(taskPlanFromReq);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
             } else {
@@ -1424,16 +1424,15 @@ public class RiskManagementService extends BaseDAO {
                 BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
 
                 updateTaskPlan(taskPlanFromReq, taskPlanOrig, rskType, req.getLoginId(), priorTaskPlan);
-//                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+                updateTaskPlanMemoText(taskPlanFromReq);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
 
-                String[] excludedProperties = {"rskTaskPlanPk", "nextEscDate", "dateModified", "revision"};
+                String[] excludedProperties = {"rskTaskPlanPk", "nextEscDate", "dateModified", "isTaskPlanTextRevised", "revision"};
                 boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);
 
-                canSave = recordModified;
                 isAssignToUpdated = !isNullorEmpty(taskPlanToSave.getAssignTo()) && !taskPlanToSave.getAssignTo().equals(taskPlanOrig.getAssignTo());
-//                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
+                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
             }
 
             taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
@@ -1517,23 +1516,16 @@ public class RiskManagementService extends BaseDAO {
         }
     }
 
-//    private void updateTaskPlanMemoText(RskTaskPlanDTO taskPlan, boolean isNew) {
-//        if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
-//            String memoText = taskPlan.getTaskPlanText();
-//            if (isNew) {
-//                MemoRequestDTO memoReq = new MemoRequestDTO();
-//                memoReq.setModuleType("G");
-//                memoReq.setMtsn(taskPlan.getTaskPlanMtsn());
-//                memoReq.setrStatus("A");
-//                memoText = memoService.getMemoText(memoReq, taskPlan.getBusinessUnit()).getMemoHtml();
-//                taskPlan.setTaskPlanMtsn(0L);
-//            }
-//            taskPlan.setTaskPlanMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), memoText, taskPlan.getTaskPlanMtsn()));
-//        }
+    private void updateTaskPlanMemoText(RskTaskPlanDTO taskPlan) {
+        if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
+            taskPlan.setTaskPlanMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), taskPlan.getTaskPlanMtsn()));
+        } else if(!isNull(taskPlan.getTaskPlanMtsnToDelete())) {
+            memosDAO.handleCancelledMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanMtsn(), taskPlan.getTaskPlanMtsnToDelete());
+        }
 //        if ("T".equals(taskPlan.getIsResultTextRevised())) {
 //            taskPlan.setResultMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
 //        }
-//    }
+    }
 
     public RskActionHistoryListResponseDTO getRskActionHistoryList(RskActionHistoryListRequestDTO request) {
         RskActionHistoryListResponseDTO response = new RskActionHistoryListResponseDTO();

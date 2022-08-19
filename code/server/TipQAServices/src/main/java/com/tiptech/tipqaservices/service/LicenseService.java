@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.LicenseDAO;
+import com.tiptech.tipqadatamodel.dao.LoggedInUsersDAO;
 import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -49,6 +50,9 @@ public class LicenseService {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private LoggedInUsersDAO loggedInUsersDAO;
 
     public LicenseResponseDTO verifyLicense(LicenseRequestDTO licenseRequestDTO, String absoluteContextPath, String sessionId) throws Exception {
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
@@ -184,6 +188,9 @@ public class LicenseService {
             licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
             return licenseResponseDTO;
         }
+
+        //Sync Logged In Users
+        loggedInUsersDAO.deleteLoggedInUsers(loginId, businessUnit, sessionId);
        
         return licenseResponseDTO;
     }    

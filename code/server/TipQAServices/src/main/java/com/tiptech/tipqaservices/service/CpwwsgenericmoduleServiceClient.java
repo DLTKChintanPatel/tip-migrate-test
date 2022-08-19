@@ -14,8 +14,8 @@ import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.Cpwwsgenericim
 import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.CpwwsgenericimportResponse;
 import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.dto.RcminspInsphdrQcinspections;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
@@ -32,7 +32,7 @@ import java.util.List;
 @Scope("singleton")
 public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
 
-    private static final Logger log = LoggerFactory.getLogger(CpwwsgenericmoduleServiceClient.class);
+    private static final Logger log = LogManager.getLogger(CpwwsgenericmoduleServiceClient.class);
 
     private static final String suffixWebserviceUrl = "/webservices/cpwwsgenericmodulews";
 
@@ -463,15 +463,21 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 "                    <INVT_LOC_ID_FR>%locatorId%</INVT_LOC_ID_FR>" +
                 "                    <ITEM_ID>%partNumber%</ITEM_ID>" +
                 "                    <ITEM_RVSN_ID>%partRev%</ITEM_RVSN_ID>" +
-                "                    <TRN_QTY>%qty%</TRN_QTY>" +
-                "                   <MMMSRLT tranType='INSERT'>" +
-                "                       <LOT_ID>%lotID%</LOT_ID>" +
-                "                       <LOT_ID_TO>%toLotID%</LOT_ID_TO>" +
-                "                       <MAINT_FL>Y</MAINT_FL>" +
-                "                       <MMMSRLT_TRN_QTY>%mmmsrltTRNQty%</MMMSRLT_TRN_QTY>" +
-                "                       <SERIAL_ID>%serialID%</SERIAL_ID>" +
-                "                       <SERIAL_ID_TO>%toSerialID%</SERIAL_ID_TO>" +
-                "                   </MMMSRLT>" +
+                "                    <TRN_QTY>%qty%</TRN_QTY>";
+                if(gHostTransDisp != null &&
+                        (!StringHelper.isNullorEmpty(gHostTransDisp.getLotCode()) ||
+                        !StringHelper.isNullorEmpty(gHostTransDisp.getSerialNum()))) {
+                    xml = xml +
+                            "                   <MMMSRLT tranType='INSERT'>" +
+                            "                       <LOT_ID>%lotID%</LOT_ID>" +
+                            "                       <LOT_ID_TO>%toLotID%</LOT_ID_TO>" +
+                            "                       <MAINT_FL>Y</MAINT_FL>" +
+                            "                       <MMMSRLT_TRN_QTY>%mmmsrltTRNQty%</MMMSRLT_TRN_QTY>" +
+                            "                       <SERIAL_ID>%serialID%</SERIAL_ID>" +
+                            "                       <SERIAL_ID_TO>%toSerialID%</SERIAL_ID_TO>" +
+                            "                   </MMMSRLT>";
+                }
+                xml = xml +
                 "              </PCMMOISS_INVTTRNLN_CTW>" +
                 "        </PCMMOISS_INVTTRN_HDR>" +
                 "</pcmmoissinvttrn>";
@@ -484,12 +490,13 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         xml = xml.replace("%locatorId%",materialTransactionRecord.getLocatorId() == null ? "" : String.valueOf(materialTransactionRecord.getLocatorId()));
         xml = xml.replace("%partNumber%", materialTransactionRecord.getPartNumber());
         xml = xml.replace("%partRev%", materialTransactionRecord.getPartRevision() == null ? "" : materialTransactionRecord.getPartRevision());
-        xml = xml.replace("%qty%", String.valueOf(gHostTransDisp.getQuantity().negate()));
-        xml = xml.replace("%lotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
-        xml = xml.replace("%toLotID%",gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
-        xml = xml.replace("%mmmsrltTRNQty%",  String.valueOf(gHostTransDisp.getQuantity().negate()));
-        xml = xml.replace("%serialID%", gHostTransDisp.getSerialNum() == null ? "" : gHostTransDisp.getSerialNum());
-        xml = xml.replace("%toSerialID%", gHostTransDisp.getSerialNum() == null ? "" : gHostTransDisp.getSerialNum());
+        xml = xml.replace("%qty%", String.valueOf(materialTransactionRecord.getQtyAccepted().negate()));
+        if(gHostTransDisp != null) {
+            xml = xml.replace("%lotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
+            xml = xml.replace("%toLotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
+            xml = xml.replace("%mmmsrltTRNQty%", String.valueOf(gHostTransDisp.getQuantity().negate()));
+            xml = xml.replace("%serialID%", gHostTransDisp.getSerialNum() == null ? "" : gHostTransDisp.getSerialNum());
+        }
 
         return xml;
     }

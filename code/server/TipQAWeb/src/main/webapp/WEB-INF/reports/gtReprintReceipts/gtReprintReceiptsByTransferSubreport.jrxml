@@ -37,7 +37,7 @@
 				<text><![CDATA[Asset Number]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="61" y="135" width="94" height="21" uuid="c1f27d14-ff29-4a93-8081-d7f8a3ec716d"/>
+				<reportElement x="61" y="133" width="94" height="21" uuid="c1f27d14-ff29-4a93-8081-d7f8a3ec716d"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
@@ -51,7 +51,7 @@
 				<text><![CDATA[Revision]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="160" y="101" width="200" height="18" uuid="0f7c84ca-3dcf-42f3-ae95-19fb69e499ea"/>
+				<reportElement x="160" y="100" width="200" height="18" uuid="0f7c84ca-3dcf-42f3-ae95-19fb69e499ea"/>
 				<textElement>
 					<font size="9"/>
 				</textElement>
@@ -79,7 +79,7 @@
 				<textFieldExpression><![CDATA[$F{toolNumDesc}]]></textFieldExpression>
 			</textField>
 			<frame>
-				<reportElement x="12" y="6" width="548" height="86" uuid="7e249954-d2a8-49a8-905b-fe888174d62f"/>
+				<reportElement x="12" y="6" width="548" height="94" uuid="7e249954-d2a8-49a8-905b-fe888174d62f"/>
 				<box>
 					<pen lineWidth="1.25"/>
 					<topPen lineWidth="1.25"/>
@@ -88,21 +88,21 @@
 					<rightPen lineWidth="1.25"/>
 				</box>
 				<staticText>
-					<reportElement x="293" y="64" width="139" height="20" uuid="2d3cd29c-3b6e-47db-a13e-b87ec7f40b94"/>
+					<reportElement x="293" y="64" width="139" height="30" uuid="2d3cd29c-3b6e-47db-a13e-b87ec7f40b94"/>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
 					</textElement>
 					<text><![CDATA[Transfer To Stock Room]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="140" y="23" width="90" height="18" uuid="7b64fd15-1364-4b19-a05c-3d5745f9be41"/>
+					<reportElement x="140" y="23" width="110" height="18" uuid="7b64fd15-1364-4b19-a05c-3d5745f9be41"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{outEmployee}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="4" y="64" width="131" height="20" uuid="6369378d-8165-4edc-9774-7ade08d6e36b"/>
+					<reportElement x="4" y="65" width="131" height="29" uuid="6369378d-8165-4edc-9774-7ade08d6e36b"/>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
 					</textElement>
@@ -116,14 +116,14 @@
 					<textFieldExpression><![CDATA[$F{workShift}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="221" y="23" width="90" height="18" uuid="d6c972b8-baf0-41b2-94c2-d57d12010261"/>
+					<reportElement x="250" y="23" width="106" height="18" uuid="d6c972b8-baf0-41b2-94c2-d57d12010261"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{firstname}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="140" y="65" width="149" height="18" uuid="681be918-88ef-4516-a4e1-0b1563bc5255"/>
+					<reportElement x="140" y="65" width="149" height="29" uuid="681be918-88ef-4516-a4e1-0b1563bc5255"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
@@ -137,21 +137,21 @@
 					<text><![CDATA[Date Taken]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="437" y="65" width="105" height="18" uuid="8cb12051-415b-4342-97cf-dde3256a57d6"/>
+					<reportElement x="437" y="65" width="105" height="29" uuid="8cb12051-415b-4342-97cf-dde3256a57d6"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{outStockRoom}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="297" y="23" width="108" height="18" uuid="04ba1ab8-c8d8-4f71-899a-ffd33b730440"/>
+					<reportElement x="356" y="23" width="185" height="18" uuid="04ba1ab8-c8d8-4f71-899a-ffd33b730440"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{lastname}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="306" y="3" width="123" height="21" uuid="4c0d0ed9-87ae-4f1d-bcd3-f819ff05252b"/>
+					<reportElement x="306" y="2" width="123" height="21" uuid="4c0d0ed9-87ae-4f1d-bcd3-f819ff05252b"/>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
 					</textElement>
@@ -179,7 +179,7 @@
 					<textFieldExpression><![CDATA[$F{outDate}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="40" y="42" width="94" height="21" uuid="2de5629b-ed47-4dab-b494-4f0796da3eee"/>
+					<reportElement x="41" y="43" width="94" height="21" uuid="2de5629b-ed47-4dab-b494-4f0796da3eee"/>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
 					</textElement>
@@ -202,7 +202,7 @@
 					<rightPen lineWidth="1.25"/>
 				</box>
 				<staticText>
-					<reportElement x="17" y="5" width="94" height="15" uuid="8beef866-bb28-46be-96b5-ec9b5a3d51ff"/>
+					<reportElement x="17" y="3" width="94" height="15" uuid="8beef866-bb28-46be-96b5-ec9b5a3d51ff"/>
 					<textElement>
 						<font isBold="true"/>
 					</textElement>
@@ -247,7 +247,7 @@
 				<reportElement x="396" y="382" width="128" height="1" uuid="2c5d25ce-9066-40f0-b569-3889bf958a62"/>
 			</line>
 			<staticText>
-				<reportElement x="8" y="313" width="116" height="15" uuid="2c7b0858-65cb-4012-89ea-0547b546e947"/>
+				<reportElement x="15" y="313" width="110" height="15" uuid="2c7b0858-65cb-4012-89ea-0547b546e947"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
@@ -257,14 +257,14 @@
 				<reportElement x="386" y="359" width="138" height="1" uuid="526a462c-c2b6-409d-ae70-c334fd11d6de"/>
 			</line>
 			<staticText>
-				<reportElement x="237" y="315" width="116" height="15" uuid="ff9d25d4-653e-419d-9f0b-5a8a86d405ad"/>
+				<reportElement x="271" y="315" width="82" height="13" uuid="ff9d25d4-653e-419d-9f0b-5a8a86d405ad"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Attendant Initial]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="154" y="346" width="159" height="18" uuid="4881bbf6-163d-4f6d-8df7-ffa2a64e0035"/>
+				<reportElement x="154" y="346" width="155" height="18" uuid="4881bbf6-163d-4f6d-8df7-ffa2a64e0035"/>
 				<textElement>
 					<font size="9"/>
 				</textElement>
@@ -277,14 +277,14 @@
 				<reportElement x="357" y="325" width="159" height="1" uuid="083d0485-082a-43cd-ba2d-578b4d8f474d"/>
 			</line>
 			<staticText>
-				<reportElement x="225" y="328" width="110" height="15" uuid="b8db7449-8d76-4250-b533-e1acedc8357a"/>
+				<reportElement x="225" y="328" width="110" height="13" uuid="b8db7449-8d76-4250-b533-e1acedc8357a"/>
 				<textElement textAlignment="Justified">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Return Information]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="266" y="345" width="116" height="15" uuid="874a7b5d-da1d-4eaf-9d41-411d50447e3c"/>
+				<reportElement x="309" y="345" width="73" height="15" uuid="874a7b5d-da1d-4eaf-9d41-411d50447e3c"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
@@ -304,14 +304,14 @@
 				</graphicElement>
 			</line>
 			<staticText>
-				<reportElement x="8" y="345" width="142" height="15" uuid="4770252d-1506-4081-bfb2-1c26c6ed848c"/>
+				<reportElement x="16" y="345" width="134" height="15" uuid="4770252d-1506-4081-bfb2-1c26c6ed848c"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date of Expected Return]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="280" y="368" width="116" height="15" uuid="75aee3e8-9e1a-44ca-8f13-df8b814b15c5"/>
+				<reportElement x="318" y="368" width="78" height="15" uuid="75aee3e8-9e1a-44ca-8f13-df8b814b15c5"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>

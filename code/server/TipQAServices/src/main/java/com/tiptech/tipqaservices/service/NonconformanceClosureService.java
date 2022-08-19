@@ -1,4 +1,4 @@
-// LINT_TAG A13E690F1C08A4BA397837DCEEB15B060B87475E825E3AA56958885B7C1CFE4D
+// LINT_TAG 744FE71C124C03B7A87E998176704AFB1690C8981BC9007A3A6B496F72B8407A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -19,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -35,6 +37,7 @@ import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.NonconformCloseRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformCloseSaveRequestDTO;
@@ -46,6 +49,7 @@ import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -131,6 +135,12 @@ public class NonconformanceClosureService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private OperationDAO operationDAO;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         if (isNull(request)){
@@ -657,8 +667,8 @@ public class NonconformanceClosureService {
             gHostTrans.setOpControlManufacturing(snTransHist.getOpControlManufacturing());
             gHostTrans.setOpControlOsp(snTransHist.getOpControlOsp());
 
-            gHostTrans.setDateModified(dateUtils.getCurrentSQLDate());
-            gHostTrans.setDateCompleted(dateUtils.getCurrentSQLDate());
+            gHostTrans.setDateModified(dateUtils.getCurrentUTCDate());
+            gHostTrans.setDateCompleted(dateUtils.getCurrentUTCDate());
 
             gHostTrans.setQtyAccepted(new BigDecimal(accept));
             gHostTrans.setQtyMrb(new BigDecimal(0L));
@@ -674,6 +684,9 @@ public class NonconformanceClosureService {
             gHostTrans.setNcReferenceDoc(nonconform.getNcReferenceDoc());
             gHostTrans.setPersonnelId(userDAO.getPersonnelId(nonconform.getWhoModified()));
             gHostTrans.setOrigLotQty(nonconform.getNcLotQty());
+            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(nonconform.getHostMrpType())) {
+                timeZoneConvertService.convertTimeZoneForGHostTrans(gHostTrans);
+            }
             inspectionDAO.saveGHostTrans(gHostTrans);
         }
     }
@@ -759,20 +772,35 @@ public class NonconformanceClosureService {
                 currentDBDate,
                 false);
 
-
-        saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);
-
-        for (Object[] row : queryResponse){
-            GHostTransDisp gHostTransDisp = new GHostTransDisp();
-            gHostTransDisp.setModuleCode("SN");
-            gHostTransDisp.setTranstat("R");
-            gHostTransDisp.setQaOrderNumber(snTransHist.getWorkOrder());
-            gHostTransDisp.setBusinessUnit(snTransHist.getBusinessUnit());
-            gHostTransDisp.setSerialNum((String)row[0]);
-            gHostTransDisp.setDisposition((String)row[1]);
-            gHostTransDisp.setQuantity(new BigDecimal(1L));
-            gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
-            inspectionDAO.saveGHostTransDisp(gHostTransDisp);
+        boolean isGHostTransSaved = false;
+        if (snTransHist.getOperation() != null) {
+            GOperation operation = null;
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(snTransHist.getBusinessUnit());
+            operation = operationDAO.getOperation(snTransHist.getOperation(), businessUnits);
+            if (operation != null && !StringHelper.isNullorEmpty(operation.getHostMrpType())) {
+                saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);
+                isGHostTransSaved = true;
+            }
+        } else {
+            saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);
+            isGHostTransSaved = true;
+        }
+        if (isGHostTransSaved) {
+            for (Object[] row : queryResponse) {
+                GHostTransDisp gHostTransDisp = new GHostTransDisp();
+                gHostTransDisp.setModuleCode("SN");
+                gHostTransDisp.setTranstat("R");
+                gHostTransDisp.setQaOrderNumber(snTransHist.getWorkOrder());
+                gHostTransDisp.setBusinessUnit(snTransHist.getBusinessUnit());
+                gHostTransDisp.setSerialNum((String)row[0]);
+                gHostTransDisp.setDisposition((String)row[1]);
+                gHostTransDisp.setQuantity(new BigDecimal(1L));
+                gHostTransDisp.setdateModified(dateUtils.getCurrentUTCDate());
+                if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(snTransHist.getHostMrpType())) {
+                    timeZoneConvertService.convertTimeZoneForGHostTransDisp(gHostTransDisp);
+                }
+                inspectionDAO.saveGHostTransDisp(gHostTransDisp);
+            }
         }
     }
 
@@ -871,6 +899,16 @@ public class NonconformanceClosureService {
                         false);
                 }
 //            }
-        saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);
+
+        if (snTransHist.getOperation() != null) {
+            GOperation operation = null;
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(snTransHist.getBusinessUnit());
+            operation = operationDAO.getOperation(snTransHist.getOperation(), businessUnits);
+            if (operation != null && !StringHelper.isNullorEmpty(operation.getHostMrpType())) {
+                saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);
+            }
+        } else {
+            saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);
+        }
     }
 }

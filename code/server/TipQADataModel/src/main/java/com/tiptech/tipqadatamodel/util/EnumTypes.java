@@ -1,4 +1,4 @@
-// LINT_TAG 37BC490B4FADC9CDB13EDBB4792C723B0A000558426A9B918C6138331022422D
+// LINT_TAG 4EFF4F5D03ABDE1547FA33BFC751E9A55839C598827D866B88FD429374D0C67C
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -373,6 +373,7 @@ public final class EnumTypes {
         V70(MRP_TYPE.DELTEK, "V7.0"),
         V71(MRP_TYPE.DELTEK, "V7.1"),
         V71142(MRP_TYPE.DELTEK, "V7.1.1.42"),
+        V80(MRP_TYPE.DELTEK, "V8.0"),
         BAAN22b(MRP_TYPE.INFOR, "BAAN 2.2b"),
         BAAN71c(MRP_TYPE.INFOR, "BAAN 7.1c"),
         ERPLNFP3(MRP_TYPE.INFOR, "ERP LN FP3"),
@@ -466,7 +467,8 @@ public final class EnumTypes {
         SR_LETTER_DISTRIBUTION ("SRLETTERDIST"),
         WORK_ORDER_BOM("WorkOrderBOM"),
         WORK_ORDER_PICKLIST("WorkOrderPickList"),
-        WORK_ORDER_ROUTING("WorkOrderRouting");
+        WORK_ORDER_ROUTING("WorkOrderRouting"),
+        LABOR_DATA_SYNC("LaborDataSync");
 
         private final String value;
 

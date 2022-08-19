@@ -1,4 +1,4 @@
-// LINT_TAG CFAA2C4BC119980FCA18CD0D3439DC8C0ED9CE934E67182F539736CE5E87DDED
+// LINT_TAG 20118B9039717D206F5F93C4CD2BEFA1753BE8F587032F37364A89FD25029919
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1706,7 +1706,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
         
-        sb.append(" SELECT DISTINCT " + joinCa + " as groupRow, COUNT( DISTINCT ca.CASN ) as groupCount, de." + groupDesc + " as description \n"
+        sb.append(" SELECT DISTINCT COALESCE( " + joinCa + " ,'') as groupRow, COUNT( DISTINCT ca.CASN ) as groupCount, de." + groupDesc + " as description \n"
                 + " FROM CORRECT ca \n"
                 + " LEFT JOIN CALINE_D lnd ON ca.BUSINESS_UNIT = lnd.BUSINESS_UNIT and ca.CASN = lnd.CASN \n" 
                 + " LEFT JOIN CALINE_CA_CO lncaco ON ca.BUSINESS_UNIT = lncaco.BUSINESS_UNIT and ca.CASN = lncaco.CASN \n" 
@@ -1721,7 +1721,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         //allow blank groups 
         if(req.isShowBlank()== false){
-            sb.append("and " + joinCa + " IS NOT NULL \n");
+            sb.append("and " + joinCa + " IS NOT NULL and " + joinCa + " <> '' \n");
         }
         
         //add in query fields for nonconform table
@@ -1729,7 +1729,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "ca", "CA_SUPPLIER", "SITE_CODE"));
 
-        sb.append(" GROUP BY " + joinCa + ", de." + groupDesc + " \n" 
+        sb.append(" GROUP BY COALESCE(  " + joinCa + ", ''), de." + groupDesc + " \n"
                 + " HAVING COUNT( DISTINCT ca.CASN ) >= :minPareto \n" 
                 + " ORDER BY groupCount DESC \n" );
         
@@ -1749,7 +1749,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         for ( Object item[] : qlist ) {
             CaParetoDTO dto = new CaParetoDTO();
-            dto.setHeaderValue2((String) item[0] );
+            dto.setHeaderValue2(isNullorEmpty((String)item[0]) ? null:  (String) item[0]);
             dto.setHeaderValue1(((Number) item[1]).longValue());
             dto.setHeaderValue3((String) item[2] );
             response.add( dto );
@@ -4560,5 +4560,22 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.NE, "caStatus", "CLS"));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(Correct.class, conditions, session).stream().map(item -> item.getCanumber()).collect(Collectors.toList());
+    }
+
+    public Correct getCaRecordsNative(String businessUnit, Long casn, String projectAccessCondition) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(
+                " SELECT * FROM CORRECT  " +
+                        " WHERE CASN = :casn  AND BUSINESS_UNIT = :businessUnit "
+        );
+        sql.append(projectAccessCondition);
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(Correct.class);
+        query.setParameter("casn", casn);
+        query.setParameter("businessUnit", businessUnit);
+        Correct caRecord = (Correct)query.uniqueResult();
+        return caRecord;
     }
 }

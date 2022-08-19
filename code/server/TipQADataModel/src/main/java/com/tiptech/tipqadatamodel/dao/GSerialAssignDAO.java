@@ -1,4 +1,4 @@
-// LINT_TAG CAC6F5C0ADC5BC706BC340652E0E8346C6D3F24375B81FCF1DFDBCF85EC27299
+// LINT_TAG 2F852D2115043E184B760FCACB3693FD58A934DDB51E0EA67216106C0270D928
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -271,9 +272,16 @@ public class GSerialAssignDAO extends BaseDAO {
         
         return records;
     }
-    
-    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, String businessUnit, List<String> serialNums){
+
+    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, String businessUnit, List<String> serialNums) {
         Session session = sessionFactory.getCurrentSession();
+        return getGSerialAssignRecords(session, workOrder, businessUnit, serialNums);
+    }
+    
+    public List<GSerialAssign> getGSerialAssignRecords(Session session, String workOrder, String businessUnit, List<String> serialNums){
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(GSerialAssign.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workOrder", workOrder));
@@ -417,7 +425,7 @@ public class GSerialAssignDAO extends BaseDAO {
         boolean includePart = (!isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
         List<String> serialsWithQuote = new ArrayList<>();
         for (String serial : serialNums) {
-            serialsWithQuote.add("'" + serial +"'");
+            serialsWithQuote.add(StringHelper.stringToSQLString(serial));
         }
         sql.append("SELECT SERIALNUM \n");
         sql.append("FROM G_SERIAL_ASSIGN \n");
@@ -1315,6 +1323,14 @@ public class GSerialAssignDAO extends BaseDAO {
                 sql.append(" AND (SFE_WORK_ORDER_GROUPS.GROUP_NUMBER = :groupNumber) \n");
             }
         }
+        if(!isNullorEmpty(ncNumber)){
+            if(ncNumber.contains("%") || ncNumber.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.NCNUMBER like :ncNumber) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.NCNUMBER = :ncNumber) \n");
+            }
+        }
         sql.append("ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
                     "         SN_TRANS_HIST.PART_NUMBER,\n" +
                     "         SN_TRANS_HIST.OPDATETIME \n");
@@ -1470,6 +1486,9 @@ public class GSerialAssignDAO extends BaseDAO {
         }
         if(!isNullorEmpty(groupNumber)) {
             query.setParameter("groupNumber", groupNumber);
+        }
+        if(!isNullorEmpty(ncNumber)) {
+            query.setParameter("ncNumber", ncNumber);
         }
 
         List<Object[]> qlist = query.list();
@@ -1865,15 +1884,6 @@ public class GSerialAssignDAO extends BaseDAO {
         }
         response.setSerialNumberAssignmentList(serialNumberAssignmentList);
         return response;
-    }
-    
-    public List<GSerialAssign> getGSerialAssignRecordBySn(String serialnum, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GSerialAssign.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("serialnum", serialnum));
-        List<GSerialAssign> records =  ca.list();
-        return records;
     }
     
     public void updateGSerialAssignSnTransAndSnTransHist(GSerialAssign gSerialAssign, SnTransCurr snTransCurr, List<SnTransHist> snTransHistList, String sn, String pn, String wo, String operator) throws Exception  {

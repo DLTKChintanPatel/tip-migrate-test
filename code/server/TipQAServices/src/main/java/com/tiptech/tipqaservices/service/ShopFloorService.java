@@ -1,4 +1,4 @@
-// LINT_TAG 6FC2DF6693AFD46CA486BF98A611D55165364DF94F10A67F4F84B7D12DBF8E07
+// LINT_TAG B6B29324F6FCBEB7A879CB4F030FB762AF7509FDAEE49E2C89A1F5038F9CE83A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,7 @@ import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AdditionalParamsToFetchInstruction;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -217,6 +218,7 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqadatamodel.util.Pair;
@@ -237,6 +239,7 @@ import com.tiptech.tipqaservices.dto.DataSegmentOverrideResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.ExternalClockResponseDTO;
+import com.tiptech.tipqaservices.dto.ExternalClockSendDataToApiFromCronRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -333,6 +336,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -362,6 +366,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.net.HttpURLConnection;
+import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.security.InvalidParameterException;
@@ -371,9 +376,9 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -603,6 +608,12 @@ public class ShopFloorService {
     @Autowired
     private InterfaceService interfaceService;
 
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private AgentLog agentLog;
+
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
         String customer = userInfo.getRestrictCustomer();
@@ -695,7 +706,7 @@ public class ShopFloorService {
         List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
         for(SFEWorkOrderDTO workOrderData : workOrders) {
             List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(
-                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), buList, workOrderData.getRouteRev(), false, 0,0, 0, req.getShowGroupOp());
+                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), buList, workOrderData.getRouteRev(), false, 0, req.getShowGroupOp());
             WorkOrderOperationStepBatchDTO woBatchDto = new WorkOrderOperationStepBatchDTO();
             woBatchDto.setWorkOrder(workOrderData.getWorkOrder());
             woBatchDto.setBusinessUnit(isNullorEmpty(workOrderData.getBusinessUnit()) ? userInfo.getBusinessUnit() : workOrderData.getBusinessUnit());
@@ -739,7 +750,7 @@ public class ShopFloorService {
         List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
         for(SFEWorkOrderDTO workOrderData : pass) {
             List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(
-                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0,0, 0, showBatchOp);
+                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0, showBatchOp);
             WorkOrderOperationStepBatchDTO woBatchDto = new WorkOrderOperationStepBatchDTO();
             woBatchDto.setWorkOrder(workOrderData.getWorkOrder());
             woBatchDto.setBusinessUnit(workOrderData.getBusinessUnit());
@@ -1468,9 +1479,8 @@ public class ShopFloorService {
                         return response;
                     }
                 }
-                
                 List<SnSpecInstructions> existingInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto,
-                        businessUnits, false, snSetup);
+                        Arrays.asList(sfeInstDataRequestDto.getBusinessUnit()), false, snSetup);
                 if(existingInstructions.size() > 0) {
                     SnSpecInstructions oldSpecInstruction = existingInstructions.get(0);
                     oldSpecInstruction.setRStatus("I");
@@ -1660,7 +1670,11 @@ public class ShopFloorService {
             List<SnSpecInstructions> specificInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto,
                     businessUnits, false, snSetup);
             if(specificInstructions != null && specificInstructions.size() > 0) {
-                SnSpecInstructions specificInstructionResponse = specificInstructions.get(0);
+                SnSpecInstructions specificInstructionResponse = specificInstructions.stream().filter(specInst -> userInfo.getBusinessUnit().equals(specInst.getBusinessUnit()))
+                        .findFirst().orElse(null);
+                if (specificInstructionResponse == null) {
+                    specificInstructionResponse = specificInstructions.get(0);
+                }
                 specificInstructionResponse.setPlanNumber(specificInstructionToSave.getPlanNumber());
                 specificInstructionResponse.setPlanRevision(specificInstructionToSave.getPlanRevision());
                 specificInstructionResponse.setPlanApprovalStatus(specificInstructionToSave.getPlanApprovalStatus());
@@ -1723,7 +1737,7 @@ public class ShopFloorService {
     public void gatherAllInstructinDataForGroupManagement(List<SFEInstructionDataResponseDTO> instructionData, List<SFEInstructionDataRequestDTO> requestDTOS) throws SQLException {
         if(requestDTOS != null && requestDTOS.size() > 0) {
             for(SFEInstructionDataRequestDTO requestDTO : requestDTOS) {
-                SFEInstructionDataResponseDTO responseDTO = getInstructionData(requestDTO);
+                SFEInstructionDataResponseDTO responseDTO = getInstructionData(requestDTO, null);
                 instructionData.add(responseDTO);
             }
         }
@@ -1733,7 +1747,15 @@ public class ShopFloorService {
                                                                       List<String> businessUnits,
                                                                       long changeEventNum,
                                                                       AdditionalParamsToFetchInstruction additionalParams) {
-        List<SnSpecInstructions> instructions = snSpecInstDAO.getSnSpecInstructionUptoChangeEvent(null, workOrder, businessUnits, changeEventNum, additionalParams);
+        return getWorkInstructionUptoChangeEvent(null, workOrder, businessUnits, changeEventNum, additionalParams);
+    }
+    
+
+    public List<SnSpecInstructions> getWorkInstructionUptoChangeEvent(Session session, String workOrder,
+                                                                      List<String> businessUnits,
+                                                                      long changeEventNum,
+                                                                      AdditionalParamsToFetchInstruction additionalParams) {
+        List<SnSpecInstructions> instructions = snSpecInstDAO.getSnSpecInstructionUptoChangeEvent(session, workOrder, businessUnits, changeEventNum, additionalParams);
         List<SnSpecInstructions> activeInstructions = new ArrayList<>();
         for(SnSpecInstructions inst: instructions) {
             if("I".equals(inst.getRStatus())) {
@@ -1741,7 +1763,9 @@ public class ShopFloorService {
                 // or the instruction might be updated in the later change event
                 // Deactivated: if no later revision exists for the instruction
                 // otherwise updated
-                long maxRevision = snSpecInstDAO.maxRevisionOfASpecificInstruction(inst.getSpecInstSn(), inst.getBusinessUnit());
+                long maxRevision = session != null ? 
+                        snSpecInstDAO.maxRevisionOfASpecificInstruction(session, inst.getSpecInstSn(), inst.getBusinessUnit())
+                        : snSpecInstDAO.maxRevisionOfASpecificInstruction(inst.getSpecInstSn(), inst.getBusinessUnit());
                 if(maxRevision > inst.getSpecInstRev()) {
                     activeInstructions.add(inst);
                 }
@@ -1752,7 +1776,7 @@ public class ShopFloorService {
         return activeInstructions;
     }
 
-    public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req ) throws SQLException {
+    public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req, Session session ) throws SQLException {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
 
         List<String> buList = new ArrayList<>();
@@ -1760,21 +1784,30 @@ public class ShopFloorService {
         if ( userInfo.getMasterBusinessUnit() != null ) {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
-        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+        SnSetupDTO snSetup = session != null ?
+                snSetUpDAO.getSnSetup(session, userInfo.getBusinessUnit())
+                : snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
         if("T".equals(snSetup.getTurnOffPartRevSpecInst())) {
             /** DO NOT CHECK FOR INSTRUCTIONS USING PART REVISION */
             req.setPartRevision(null);
         }
-        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(req.getWorkOrder(), buList);
+        GWorkOrders gWorkOrders = session != null ?  
+                workOrderDAO.getGWorkOrder(session, req.getWorkOrder(), buList)
+                : workOrderDAO.getGWorkOrder(req.getWorkOrder(), buList);
+        
         if ((!isNull(req.isIsFromSFEInstruction()) && req.isIsFromSFEInstruction()) && (!isNull(gWorkOrders) && !isNullorEmpty(gWorkOrders.getPlanApprovalStatus()) && !"APPROVED".equals(gWorkOrders.getPlanApprovalStatus()))) {
             response.setMessage("WORK_ORDER_NOT_APPROVED");
         }
         //looks for existing history to determine memo notes at started instance
-        List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( req );
+        List<SnTransHist> transHist = session != null ? 
+                shopFloorDAO.getSnIdentHist(session, req )
+                : shopFloorDAO.getSnIdentHist(req ) ;
         List<SnSpecInstructions> instructions = new ArrayList<>();
         if ( transHist.size() > 0 && !req.isIgnoreTransHistRelation()) {
             // Work Order, Step Order and Step Order Sub is enough to get Specific Instructions. Hence removing the usage of work order's plan number and plan revision.
-            instructions = shopFloorDAO.getSpecificInstructionsInstRel( transHist.get( 0 ), req.getBusinessUnit() , isNull(gWorkOrders) ? req.getPlanNumber() : null, isNull(gWorkOrders) ? req.getPlanRevision() : null);
+            instructions = session != null ?
+                    shopFloorDAO.getSpecificInstructionsInstRel(session, transHist.get( 0 ), req.getBusinessUnit() , isNull(gWorkOrders) ? req.getPlanNumber() : null, isNull(gWorkOrders) ? req.getPlanRevision() : null)
+                    : shopFloorDAO.getSpecificInstructionsInstRel(transHist.get( 0 ), req.getBusinessUnit() , isNull(gWorkOrders) ? req.getPlanNumber() : null, isNull(gWorkOrders) ? req.getPlanRevision() : null);
         }
         String reqWorkOrder = req.getWorkOrder();
         if(instructions.isEmpty()) {
@@ -1783,12 +1816,21 @@ public class ShopFloorService {
                 req.setWorkOrder(snSetup.getSubstWorkOrder()); // to handle work order's change event separately, will reset again after the block
             }
             AdditionalParamsToFetchInstruction additionalParams = new AdditionalParamsToFetchInstruction(req);
-            instructions = shopFloorDAO.getSpecificInstructionsByWo( req, buList );
+            instructions = session != null ?
+                shopFloorDAO.getSpecificInstructionsByWo(session, req, buList )
+                : shopFloorDAO.getSpecificInstructionsByWo( req, buList );
             if(checkChangeEventNumber) {
-                instructions.addAll(getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
+                instructions.addAll(session != null ? 
+                        getWorkInstructionUptoChangeEvent(session, gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams)
+                        : getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
             }
             if(instructions.isEmpty()){
-                instructions = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(),
+                instructions = session != null ? 
+                        shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(),
+                        req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getSubStepOrder(), buList,
+                        req.getRouteCode(), req.getRouteNumber(), snSetup.getSubstPartNumber(), snSetup.getSubstPartRevSpecInst(),
+                        snSetup.getSubstWorkOrder(), session)
+                        : shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(),
                         req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getSubStepOrder(), buList,
                         req.getRouteCode(), req.getRouteNumber(), snSetup.getSubstPartNumber(), snSetup.getSubstPartRevSpecInst(),
                         snSetup.getSubstWorkOrder());
@@ -1797,10 +1839,14 @@ public class ShopFloorService {
                     additionalParams.setPartRevisionAndRoute(req);
                     additionalParams.setNaPartNumberAllowed(true);
                     additionalParams.setNaPartRevisionAllowed(true);
-                    instructions.addAll(getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
+                    instructions.addAll(session != null ? 
+                            getWorkInstructionUptoChangeEvent(session, gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams)
+                            : getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
                 }
                 if(instructions.isEmpty()) {
-                    instructions = shopFloorDAO.getSpecificInstructionsRoute(req, buList, snSetup);
+                    instructions = session != null ?  
+                            shopFloorDAO.getSpecificInstructionsRoute(req, buList, true, snSetup, session)
+                            : shopFloorDAO.getSpecificInstructionsRoute(req, buList, true, snSetup);
                     if(checkChangeEventNumber) {
                         // Following the conditions of above function, if any change occurred in above function, please review the below conditions
                         additionalParams.setAlternateAndMrpRouteRev(req);
@@ -1808,15 +1854,21 @@ public class ShopFloorService {
                         additionalParams.setNullStepOrderAllowed(true);
                         additionalParams.setZeroStepOrderSubAllowed(true);
                         additionalParams.setNullStepOrderSubAllowed(true);
-                        instructions.addAll(getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
+                        instructions.addAll(session != null ? 
+                                getWorkInstructionUptoChangeEvent(session, gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams)
+                                : getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
                     }
                     if (instructions.isEmpty()) {
-                        instructions = shopFloorDAO.getSpecificInstructions(req, buList, snSetup);
+                        instructions = session != null ? 
+                                shopFloorDAO.getSpecificInstructions(req, buList, true, snSetup, session)
+                                : shopFloorDAO.getSpecificInstructions(req, buList, true, snSetup);
                         if(checkChangeEventNumber) {
                             // Following the conditions of above function, if any change occurred in above function, please review the below conditions
                             additionalParams.setNaRouteCodeAllowed(true);
                             additionalParams.setNullRouteCodeAllowed(true);
-                            instructions.addAll(getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
+                            instructions.addAll(session != null ? 
+                                    getWorkInstructionUptoChangeEvent(session, gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams)
+                                    : getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
                         }
                     }
                 }
@@ -1826,14 +1878,17 @@ public class ShopFloorService {
 
         GOperation operationCode = null;
         if(req.getGOperationHistPk() != null && req.getGOperationHistPk() != 0) {
-            operationCode = operationDAO.getOperationByHist(req.getGOperationHistPk());
+            operationCode = session != null ? operationDAO.getOperationByHist(req.getGOperationHistPk(), session) 
+                    : operationDAO.getOperationByHist(req.getGOperationHistPk());
         } else if(req.getOpcodeRevision()!=null) {
             // TODO: should get from operationHistPk of step
-            operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
+            operationCode = session != null ? 
+                    operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision(), session)
+                    : operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
         }
 
         if (!instructions.isEmpty()) {
-            instructions = filterSpecInstructions(instructions, req, operationCode, gWorkOrders, buList);
+            instructions = filterSpecInstructions(session, instructions, req, operationCode, gWorkOrders, buList);
         }
 
         List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
@@ -1873,7 +1928,7 @@ public class ShopFloorService {
                 attReq.setBusinessUnit( userInfo.getBusinessUnit() );
                 attReq.setModuleType( "SN" );
                 attReq.setrStatus( "A" );
-                inst.setAttatchment( attachmentsService.getAttachment( attReq ) );
+                inst.setAttatchment(session != null ? attachmentsService.getAttachment(session, attReq, false ) : attachmentsService.getAttachment( attReq ) );
             }
 
             if ( temp.getSpecInstMtsn() != null && temp.getSpecInstMtsn() > 0 ) {
@@ -1882,7 +1937,9 @@ public class ShopFloorService {
                 memoReq.setMtsn( temp.getSpecInstMtsn() );
                 memoReq.setrStatus( "A" );
                 memoReq.setBusinessUnit( userInfo.getBusinessUnit() );
-                inst.setMemoText( memoService.getMemoText( memoReq, temp.getBusinessUnit() ).getMemoHtml() );
+                inst.setMemoText(session != null 
+                        ? memoService.getMemoText( memoReq, temp.getBusinessUnit(), false, session ).getMemoHtml()
+                        : memoService.getMemoText( memoReq, temp.getBusinessUnit(), false ).getMemoHtml());
             }
             
             if(temp.getAttachmentGrp() != 0) {
@@ -1892,7 +1949,8 @@ public class ShopFloorService {
             //get custom element data
             //CustomElementGetSaveDataRequestDTO custElementRequest = new CustomElementGetSaveDataRequestDTO();
             CustomElementGetRequestDTO custElementReq = new CustomElementGetRequestDTO(temp.getSnSpecInstructionsPk(), temp.getSpecInstRev(), "SNS", null, 0L, temp.getBusinessUnit());
-            CustomElementGetResponseDTO customElementDetails = customDataCaptureService.getElementsByCustomRecord(custElementReq);
+            CustomElementGetResponseDTO customElementDetails = session != null ? customDataCaptureService.getElementsByCustomRecord(session, custElementReq)
+                    : customDataCaptureService.getElementsByCustomRecord(custElementReq);
             if(customElementDetails != null) {
                 inst.setCustomElementsData(customElementDetails.getElements());
                 inst.setCustomRecordDetail(customElementDetails.getCustomRecordDetail());
@@ -2037,6 +2095,24 @@ public class ShopFloorService {
         return response;
     }
 
+    public SupervisorAuthenticateResponseDTO validateSupervisorForSamlUsers ( SupervisorAuthenticateRequestDTO req ) throws SQLException, Exception {
+        //included the AcId loginId
+        SupervisorAuthenticateResponseDTO response = new SupervisorAuthenticateResponseDTO();
+        AcIds acIds = businessUnitDAO.getAcIds( req.getLoginId() );
+        AcIds alias = businessUnitDAO.getLoginAlias( req.getLoginId() );
+
+        if ( !isNull( acIds ) ) {
+            completeSupervisorValidateForSamlUsers(acIds, req, response);
+        } else if(!isNull(alias)){
+            completeSupervisorValidateForSamlUsers(alias, req, response);
+        }
+        else{
+            response.setMessage( "INVALID_LOGIN_PASS" );
+        }
+
+        return response;
+    }
+
     private void completeSupervisorValidate(AcIds acIds, SupervisorAuthenticateRequestDTO req, SupervisorAuthenticateResponseDTO response) throws SQLException, Exception{
         if ( !"A".equals( acIds.getRStatus() ) || !userService.validate( acIds.getLoginid(), req.getPassword(), acIds ) ) {
                 response.setMessage( "INVALID_LOGIN_PASS" );
@@ -2058,6 +2134,37 @@ public class ShopFloorService {
         businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
 
 
+        if(req.getValidateSuperviseOverride()) {
+            List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
+            AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
+
+            if ("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
+                response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
+            } else {
+                response.setMessage("USER_NOT_AUTH_TO_SUPERVISOR_OVERRIDE");
+            }
+        } else {
+            response.setLoginId(acIds.getLoginid());
+        }
+
+        return;
+    }
+
+
+    private void completeSupervisorValidateForSamlUsers(AcIds acIds, SupervisorAuthenticateRequestDTO req, SupervisorAuthenticateResponseDTO response) throws SQLException, Exception{
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+
+        if ( gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount() ) {
+            response.setMessage( "CONTACT_SYSTEM_ADMIN" );
+            return;
+        }
+
+        if (!isNullorEmpty(req.getApprovalGroup()) && !validateSuperVisorApprovalGroup(req)) {
+            response.setMessage("LOGIN_ID_NOT_ASSOCIATED_WITH_AUTHORIZED_APPROVAL_GROUP");
+            return;
+        }
+
+        businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
         if(req.getValidateSuperviseOverride()) {
             List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
             AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
@@ -2135,11 +2242,12 @@ public class ShopFloorService {
             String busUnit = newClock.getBusinessUnit() != null ? newClock.getBusinessUnit() : userInfo.getBusinessUnit();
             
             SfeClock lastClock = sfeClockDAO.getClockState( loginId, busUnit );
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( busUnit, session );
             if ( lastClock != null ) {
-                GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( busUnit );
                 if(gBusinessUnit != null && "T".equals(gBusinessUnit.getAllowClockMultipleOp())) {
                     //Don't prevent multi clock on. Prevent only if clocking on the same wo/operation/step/substep
                     if ( lastClock.getTransactType().equals(newClock.getTransactType()) &&
+                            ! isNullorEmpty(lastClock.getWorkOrder()) && lastClock.getWorkOrder().equals(newClock.getWorkOrder()) &&
                             lastClock.getOperationCode().equals(newClock.getOperationCode()) &&
                             lastClock.getStepOrder() == newClock.getStepOrder() &&
                             lastClock.getStepOrderSub() != null && newClock.getStepOrderSub() != null &&
@@ -2164,14 +2272,23 @@ public class ShopFloorService {
                 }
             }
             
-            AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, busUnit);
-            newClock.setWorkShift(acIdsBum.getWorkShift());
+            AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(session, loginId, busUnit);
+            if(acIdsBum != null) {
+                newClock.setWorkShift(acIdsBum.getWorkShift());
+            }
+            
 
-            String externalApiError = saveInExternalClock(newClock);
+            String externalApiError = null;
+            if(gBusinessUnit != null && gBusinessUnit.getgBusinessUnitExt() != null 
+                    && "T".equals(gBusinessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+                externalApiError = saveInExternalClock(newClock);
+            }
 
             /** TIPQA Logic continues below, if there are no errors*/
             if (StringHelper.isNullorEmpty(externalApiError)) {
+                newClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
                 sfeClockDAO.saveSfeClockRecord(newClock);
+                response.setUpdatedSfeClockData(newClock);
                 response.setSuccess(true);
                 UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
                 if ( request.getSfeClock().getTransactType().equals("I") &&
@@ -2244,21 +2361,33 @@ public class ShopFloorService {
             tx.setTimeout( 1000 );
             for(SfeClock sfeClock : request.getSfeClockList()) {
                 SfeClock newSfeClock = sfeClockDAO.getClockState(session, sfeClock.getLoginid(), sfeClock.getBusinessUnit(), sfeClock.getWorkOrder(), sfeClock.getOperationCode(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub());
-                session.detach(newSfeClock);
-                if ( "O".equals(newSfeClock.getTransactType()) ) {
+                if(newSfeClock == null) {
+                    continue;
+                }
+                if (newSfeClock != null &&  "O".equals(newSfeClock.getTransactType()) ) {
                     response.setMessage( "ALREADY_CLOCKED_OFF" );
                     return response;
                 }
 
                 if (newSfeClock != null) {
+                    session.detach(newSfeClock);
                     newSfeClock.setSfeClockPk(0);
                     newSfeClock.setClockSn(0);
                     newSfeClock.setTransactType("O");
                     newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
                 }
+                
+                String clockBusinessUnit = !isNullorEmpty(sfeClock.getBusinessUnit()) ? sfeClock.getBusinessUnit() : userInfo.getBusinessUnit();
+                GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(clockBusinessUnit, session);
 
-                String externalApiError = saveInExternalClock(newSfeClock);
+                String externalApiError = null;
+                if(businessUnitObj != null && businessUnitObj.getgBusinessUnitExt() != null
+                        && "T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+                    externalApiError = saveInExternalClock(newSfeClock);
+                }
+                
                 if (StringHelper.isNullorEmpty(externalApiError)) {
+                    newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
                     sfeClockDAO.saveSfeClockRecord(newSfeClock);
                 } else {
                     response.setMessage( externalApiError );
@@ -2324,8 +2453,8 @@ public class ShopFloorService {
             req.getWorkOrderOperationStep().setPartRevision(wo.getPartRevision());
             // need to save transaction to lock data segments and instructions
             req.getWorkOrderOperationStep().setDateCodeQuantity(0L);
-            saveSnTransHistRecordForWo(new SnTransHist(), req, "", null);
-            updateSnTransToSpecificInstructionRelation(req);
+            saveSnTransHistRecordForWo(new SnTransHist(), req, "", null, null);
+            updateSnTransToSpecificInstructionRelation(req, null);
         }
         return success;
     }
@@ -2401,7 +2530,7 @@ public class ShopFloorService {
 
         emailSend = notificationTemplateService.writeEmailRecordForSfeWoOperationSteps(sfeNotificationDTO,
                 approvalGrp, templateDescription, operation.getBusinessUnit(), "OPERATION_CODE",
-                recordType, recordNumber, false);
+                recordType, recordNumber, false, session);
 
         return emailSend;
     }
@@ -3737,6 +3866,7 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList) throws Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+        logger.debug("QARBON start serializedWoCompletionUpdate");
         WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(request.getWorkOrderOperationStep().getWorkOrder(),
                 request.getRouteRev(),
                 request.getWorkOrderOperationStep().getOperationStatus(),
@@ -3745,128 +3875,244 @@ public class ShopFloorService {
 //            request.getWorkOrderOperationStep().setOperationStatus("S");
             response.setMessage(String.join("\n", wocvResponse.getResults()));
         } else {
-            AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
-            SfeBatchRecords batchRecord = null;
-            long minStepSn = 0;
-            GWorkOrderOperationSteps operationSteps = shopFloorDAO.getOperationSteps(request.getCurrentWoOperationStep().getStepSn(), request.getCurrentWoOperationStep().getBusinessUnit());
-            if (operationSteps != null) {
-                minStepSn = shopFloorDAO.getMinStepSn(operationSteps.getWorkOrder(), operationSteps.getOperationCode(), operationSteps.getStepOrder(), operationSteps.getStepOrderSub(),
-                        request.getCurrentWoOperationStep().getBusinessUnit());
-            } else {
-                minStepSn = request.getCurrentWoOperationStep().getStepSn();
-            }
-
-            SfeWorkOrderGroups workOrderGroupRecord = null;
-            if (request.getGroupNumber() != null) {
-                //Completion from group management, update group status and revision
-                workOrderGroupRecord = shopFloorDAO.getWorkOrderGroupBySnsnAndGroupNumber(minStepSn, request.getGroupNumber(),
-                        request.getCurrentWoOperationStep().getBusinessUnit(), request.getSerialNumbers().size() == 1 ? request.getSerialNumbers().get(0) : null);
-            }
-
-            if (request.getBatchNumber() != null) {
-                //complete partial
-                batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(request.getBatchNumber(), minStepSn,
-                        request.getCurrentWoOperationStep().getBusinessUnit());
-            }
-            for (int i = 0; i < request.getSerialNumbers().size(); i++) {
-                //            SnTransHist  snTransHistRecord = new SnTransHist();
-                //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
-                //            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
-                String serialNumber = request.getSerialNumbers().get(i);
-                SnTransCurr snTransCurrRecord = null;
-                snTransCurrRecord = snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit());
-                if (!isNull(snTransCurrRecord)) {
-                    snTransCurrRecord.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
-                    snTransCurrRecord.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
-                    snTransCurrRecord.setNextOperation(request.getNextWoOperationStep().getOperationCode());
-                    snTransCurrRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
-                    snTransCurrRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
-                    snTransCurrRecord.setLastOperation(request.getCurrentWoOperationStep().getOperationCode());
-                    snTransCurrRecord.setWhoModified(userInfo.getLoginId());
-                    snTransCurrRecord.setOpControlInspection(request.getCurrentWoOperationStep().getOpControlInspection());
-                    snTransCurrRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
-                    snTransCurrRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
-                    snTransCurrRecord.setDateCodeQuantity(1L);
-                    snTransCurrRecord.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
-                    snTransCurrRecord.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
-                    snTransCurrRecord.setWorkOrder(request.getCurrentWoOperationStep().getWorkOrder());
-                    snTransCurrRecord.setOperresp(userInfo.getLoginId());
-                    snTransCurrRecord.setWorkShift(acIdsBum.getWorkShift());
-                    snTransCurrRecord.setOperator(userInfo.getLoginId());
-                    String batchNumber = null;
-                    GSerialAssign serialRecord = gSerialAssignDAO.getGSerialAssignRecord(serialNumber, request.getWorkOrderOperationStep().getPartNumber(),
+            //TCS-2026 moving both methods to before completion and batch close to prevent from batch to be completed and WO to stay open due to failure.
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+                logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
+                this.updateSnTransToSpecificInstructionRelation(request, session);
+                logger.debug("QARBON end updateSnTransToSpecificInstructionRelation start updateMaterialAllocationOnOpcompletion");
+                updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, true, session);
+                logger.debug("QARBON end updateMaterialAllocationOnOpcompletion");
+                logger.debug("QARBON end 2026 catch block");
+                
+                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(session, userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
+                SfeBatchRecords batchRecord = null;
+                long minStepSn = findMinStepSnByStepSn(session, request.getCurrentWoOperationStep().getStepSn(), request.getCurrentWoOperationStep().getBusinessUnit());
+    
+                SfeWorkOrderGroups workOrderGroupRecord = getGroupRecordFromOpCompletionRequest(session, minStepSn, request);
+    
+                if (request.getBatchNumber() != null) {
+                    //complete partial
+                    batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(session, request.getBatchNumber(), minStepSn,
                             request.getCurrentWoOperationStep().getBusinessUnit());
-                    if (serialRecord != null) {
-                        batchRecord = request.getBatchNumber() != null ? batchRecord : shopFloorDAO.getBatchRecordBySerialPkAndSnsn(serialRecord.getGSerialAssignPk(),
-                                minStepSn, request.getCurrentWoOperationStep().getBusinessUnit());
-                        if (batchRecord != null) {
-                            batchNumber = batchRecord.getBatchNumber();
-                        }
-                    }
-                    SnTransHistParamsFromSfeDTO sfeParams = new SnTransHistParamsFromSfeDTO(batchNumber,
-                            workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteMtsn() : 0,
-                            workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteAttachGrp() : 0);
-                    SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurrWithBatch(snTransCurrRecord, null, sfeParams);
-                    //Update SnCustomData
-                    if (transactionRecord.getSnTransHistSn() != null) {
-                        customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), serialNumber, batchNumber);
-                        updateToolUsageForAssetNumber(request);
-                    }
+                }
+    
+                logger.debug("QARBON start sntransCurrUpdate");
+                
+                long groupNoteMtsn = workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteMtsn() : 0;
+                long groupNoteAttachGrp = workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteAttachGrp() : 0;
+                
+                for (int i = 0; i < request.getSerialNumbers().size(); i++) {
+                    //            SnTransHist  snTransHistRecord = new SnTransHist();
+                    //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
+                    //            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
+                    transactOnOperationCompletion(session, request, i, acIdsBum, batchRecord, minStepSn, groupNoteMtsn, groupNoteAttachGrp);
+                }
+                logger.debug("QARBON end sntransCurrUpdate");
+                Date now = dateUtils.getCurrentUTCDate();
+                logger.debug("QARBON start batch update");
+                updateBatchRecordsOnOperationCompletion(session, batchRecord, request, minStepSn, now);
+                logger.debug("QARBON end batch update");
+    
+                //Completion from group management, update group status and revision
+                if (workOrderGroupRecord != null) {
+                    updateGroupRecordOnOperationCompletion(session, workOrderGroupRecord, now);
+                }
+    
+                response = performCompletionUpdates(session, request, response);
+                tx.commit();
+            } catch(Exception ex) {
+                if(tx != null) {
+                    tx.rollback();
+                }
+                throw ex;
+            } finally {
+                if(session != null) {
+                    session.close();
                 }
             }
-            Date now = dateUtils.getCurrentUTCDate();
-            if (request.getBatchNumber() != null) {
-                //Partial completion, update batch status
-                batchRecord.setStatus("C");
-                batchRecord.setWhoModified(userInfo.getLoginId());
-                batchRecord.setDateModified(now);
-                batchRecord.setRevision(batchRecord.getRevision() + 1);
-                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
-            } else {
-                //Complete all, update all batches in that particular step
-                List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCurrentWoOperationStep().getBusinessUnit());
-                List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(minStepSn, businessUnits);
-                if (batchRecords != null && batchRecords.size() > 0) {
-                    for (SfeBatchRecords record : batchRecords) {
-                        record.setStatus("C");
-                        record.setWhoModified(userInfo.getLoginId());
-                        record.setDateModified(now);
-                        record.setRevision(record.getRevision() + 1);
-                        shopFloorDAO.updateOrSaveSfeBatchRecords(record, false, null, null);
-                    }
-                }
-            }
-
-            //Completion from group management, update group status and revision
-            if (workOrderGroupRecord != null) {
-                workOrderGroupRecord.setRevision(workOrderGroupRecord.getRevision() + 1);
-                workOrderGroupRecord.setGroupStatus("C");
-                workOrderGroupRecord.setWhoModified(userInfo.getLoginId());
-                workOrderGroupRecord.setDateModified(now);
-                workOrderGroupRecord.setStopDateTime(now);
-                workOrderGroupRecord.setStopLoginId(userInfo.getLoginId());
-                List<SfeWorkOrderGroups> groupsToUpdate = new ArrayList<>();
-                groupsToUpdate.add(workOrderGroupRecord);
-                shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false);
-            }
-
-            this.updateSnTransToSpecificInstructionRelation(request);
-            updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, true);
-            response = performCompletionUpdates(request, response);
         }
         return response;
     }
+    
+    public long findMinStepSnByStepSn(Session session, long stepSn, String businessUnit) {
+        long minStepSn = 0;
+        GWorkOrderOperationSteps operationSteps = session != null ?  shopFloorDAO.getOperationSteps(session, stepSn, businessUnit)
+                : shopFloorDAO.getOperationSteps(stepSn, businessUnit);
+        if (operationSteps != null) {
+            minStepSn = session != null ? 
+                shopFloorDAO.getMinStepSn(session, operationSteps.getWorkOrder(), operationSteps.getOperationCode(), operationSteps.getStepOrder(), operationSteps.getStepOrderSub(),businessUnit)
+                : shopFloorDAO.getMinStepSn(operationSteps.getWorkOrder(), operationSteps.getOperationCode(), operationSteps.getStepOrder(), operationSteps.getStepOrderSub(),businessUnit) ;
+        } else {
+            minStepSn = stepSn;
+        }
+        return minStepSn;
+    }
+    
+    public void transactOnOperationCompletion(Session session, WoOperationStepCompletionQtyUpdateRequestDTO request, int serialIndex, AcIdsBum acIdsBum, SfeBatchRecords batchRecord,
+                                                             long minStepSn, long groupNoteMtsn, long groupNoteAttachGrp) throws Exception {
+        String serialNumber = request.getSerialNumbers().get(serialIndex);
+        SnTransCurr snTransCurrRecord = null;
+        snTransCurrRecord = session != null ?
+                            snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit(), session)
+                            :snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit());
+        if (!isNull(snTransCurrRecord)) {
+            populateSnTransCurRecordOnOpCompletion(snTransCurrRecord, request, acIdsBum);
+            String batchNumber = null;
+            GSerialAssign serialRecord = session != null ?
+                    gSerialAssignDAO.getGSerialAssignRecord(session, serialNumber, request.getWorkOrderOperationStep().getPartNumber(),
+                            request.getCurrentWoOperationStep().getBusinessUnit())
+                    : gSerialAssignDAO.getGSerialAssignRecord(serialNumber, request.getWorkOrderOperationStep().getPartNumber(),
+                    request.getCurrentWoOperationStep().getBusinessUnit());
+            if (serialRecord != null) {
+                batchRecord = request.getBatchNumber() != null ? batchRecord 
+                        : (
+                            session != null ? 
+                            shopFloorDAO.getBatchRecordBySerialPkAndSnsn(session, serialRecord.getGSerialAssignPk(),
+                            minStepSn, request.getCurrentWoOperationStep().getBusinessUnit())
+                            : shopFloorDAO.getBatchRecordBySerialPkAndSnsn( serialRecord.getGSerialAssignPk(),
+                            minStepSn, request.getCurrentWoOperationStep().getBusinessUnit())
+                        );
+                if (batchRecord != null) {
+                    batchNumber = batchRecord.getBatchNumber();
+                }
+            }
+            SnTransHistParamsFromSfeDTO sfeParams = new SnTransHistParamsFromSfeDTO(batchNumber,
+                    groupNoteMtsn, groupNoteAttachGrp);
+            SnTransSnDTO transactionRecord = session != null ?
+                    snProcDAO.saveSnTransCurrWithBatch(session, snTransCurrRecord, null, sfeParams)
+                    : snProcDAO.saveSnTransCurrWithBatch(snTransCurrRecord, null, sfeParams);
 
-    public void updateMaterialAllocationOnOpcompletion(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList, boolean performMarkCured) {
+            //Update SnCustomData
+            if (transactionRecord.getSnTransHistSn() != null) {
+                customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(),
+                        userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), serialNumber, batchNumber, session);
+                updateToolUsageForAssetNumber(request, session);
+            }
+        }
+    }
+    
+    
+    public void populateSnTransCurRecordOnOpCompletion(SnTransCurr snTransCurrRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, AcIdsBum acIdsBum) {
+        snTransCurrRecord.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
+        snTransCurrRecord.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
+        snTransCurrRecord.setNextOperation(request.getNextWoOperationStep().getOperationCode());
+        snTransCurrRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
+        snTransCurrRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
+        snTransCurrRecord.setLastOperation(request.getCurrentWoOperationStep().getOperationCode());
+        snTransCurrRecord.setWhoModified(userInfo.getLoginId());
+        snTransCurrRecord.setOpControlInspection(request.getCurrentWoOperationStep().getOpControlInspection());
+        snTransCurrRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
+        snTransCurrRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
+        snTransCurrRecord.setDateCodeQuantity(1L);
+        snTransCurrRecord.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
+        snTransCurrRecord.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
+        snTransCurrRecord.setWorkOrder(request.getCurrentWoOperationStep().getWorkOrder());
+        snTransCurrRecord.setOperresp(userInfo.getLoginId());
+        snTransCurrRecord.setWorkShift(acIdsBum.getWorkShift());
+        snTransCurrRecord.setOperator(userInfo.getLoginId());
+    }
+    
+    public void updateBatchRecordsOnOperationCompletion(Session session, SfeBatchRecords batchRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, long minStepSn, Date now) throws Exception {
+        if (request.getBatchNumber() != null) {
+            //Partial completion, update batch status
+            logger.error("TCS-2246: serialized wo, Batch records update starts here on operation completion partial");
+            logger.error("TCS-2246: Work order: " + request.getCurrentWoOperationStep().getWorkOrder() + ", step order: " + request.getCurrentWoOperationStep().getStepOrder() 
+                + ", step order sub: " + request.getCurrentWoOperationStep().getStepOrderSub());
+            logger.error("TCS-2246: Batch number: " + batchRecord.getBatchNumber() + ", snsn: " + batchRecord.getSnsn() + ", Batch quantity: " + batchRecord.getQuantity());
+            batchRecord.setStatus("C");
+            batchRecord.setWhoModified(userInfo.getLoginId());
+            batchRecord.setDateModified(now);
+            batchRecord.setRevision(batchRecord.getRevision() + 1);
+            //Check if SFE Batch Records Hist Exists for the new Revision record
+            SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(session, batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
+            if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
+                batchRecord.setRevision(histRecord.getRevision()+1);
+            }
+            if(session != null) {
+                shopFloorDAO.updateOrSaveSfeBatchRecords(session, batchRecord, false, null, null);
+            } else {
+                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
+            }
+            logger.error("TCS-2246: Batch " + batchRecord.getBatchNumber() + " completed on operation partial completion");
+        } else {
+            //Complete all, update all batches in that particular step
+            List<String> businessUnits = session != null ? businessUnitService.getBusinessUnitList(session, request.getCurrentWoOperationStep().getBusinessUnit())
+                    :businessUnitService.getBusinessUnitList( request.getCurrentWoOperationStep().getBusinessUnit()) ;
+            List<SfeBatchRecords> batchRecords = session != null ? shopFloorDAO.getBatchRecordsBySnsn(session, minStepSn, businessUnits)
+                    :  shopFloorDAO.getBatchRecordsBySnsn(minStepSn, businessUnits);
+            logger.error("TCS-2246: serialized wo, Batch records update starts here on operation completion all, it will complete all open batches");
+            logger.error("TCS-2246: Work order: " + request.getWorkOrderOperationStep().getWorkOrder() + ", step order: " + request.getWorkOrderOperationStep().getStepOrder()
+                    + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub());
+            if (batchRecords != null && batchRecords.size() > 0) {
+                for (SfeBatchRecords record : batchRecords) {
+                    logger.error("TCS-2246: Batch number: " + record.getBatchNumber() + ", snsn: " + record.getSnsn() + ", Batch quantity: " + record.getQuantity());
+                    record.setStatus("C");
+                    record.setWhoModified(userInfo.getLoginId());
+                    record.setDateModified(now);
+                    record.setRevision(record.getRevision() + 1);
+                    //Check if SFE Batch Records Hist Exists for the new Revision record
+                    SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(session, record.getSnsn(), record.getBusinessUnit(), record.getBatchNumber());
+                    if(histRecord != null && histRecord.getRevision() >= record.getRevision()) {
+                        record.setRevision(histRecord.getRevision()+1);
+                    }
+                    if(session != null) {
+                        shopFloorDAO.updateOrSaveSfeBatchRecords(session, record, false, null, null);
+                    } else {
+                        shopFloorDAO.updateOrSaveSfeBatchRecords(record, false, null, null);
+                    }
+                    logger.error("TCS-2246: Batch " + record.getBatchNumber() + " completed on operation completion all");
+                }
+                logger.error("TCS-2246 All batch completed on operation complete all");
+            }
+        }
+    }
+    
+    public void updateGroupRecordOnOperationCompletion(Session session, SfeWorkOrderGroups workOrderGroupRecord, Date now) throws Exception {
+        workOrderGroupRecord.setRevision(workOrderGroupRecord.getRevision() + 1);
+        workOrderGroupRecord.setGroupStatus("C");
+        workOrderGroupRecord.setWhoModified(userInfo.getLoginId());
+        workOrderGroupRecord.setDateModified(now);
+        workOrderGroupRecord.setStopDateTime(now);
+        workOrderGroupRecord.setStopLoginId(userInfo.getLoginId());
+        List<SfeWorkOrderGroups> groupsToUpdate = new ArrayList<>();
+        groupsToUpdate.add(workOrderGroupRecord);
+        if(session != null) {
+            shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(session, groupsToUpdate, false, null, null);
+        } else {
+            shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false, null, null);
+        }
+    }
+    
+    public SfeWorkOrderGroups getGroupRecordFromOpCompletionRequest(Session session, long minStepSn, WoOperationStepCompletionQtyUpdateRequestDTO request) {
+        if (request.getGroupNumber() != null) {
+            //Completion from group management, update group status and revision
+            return session != null ?
+                    shopFloorDAO.getWorkOrderGroupBySnsnAndGroupNumber(session, minStepSn, request.getGroupNumber(),
+                    request.getCurrentWoOperationStep().getBusinessUnit(), request.getSerialNumbers().size() == 1 ? request.getSerialNumbers().get(0) : null)
+                    : shopFloorDAO.getWorkOrderGroupBySnsnAndGroupNumber(minStepSn, request.getGroupNumber(),
+                    request.getCurrentWoOperationStep().getBusinessUnit(), request.getSerialNumbers().size() == 1 ? request.getSerialNumbers().get(0) : null);
+        }
+        return null;
+    }
+
+    public void updateMaterialAllocationOnOpcompletion(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList, boolean performMarkCured, Session session) {
         //TODO: need to discuss
         List<ImMaterialAllocation> materialAllocationsToBeUpdated = new ArrayList<>();
         boolean markAsCuredPerformed = initiateMateAllocUpdateBasedOnAssocaitedAssetDataSegments(request.getWorkOrderOperationStep().getWorkOrder(),
-                request.getWorkOrderOperationStep().getBusinessUnit(), assetCustomDataList, materialAllocationsToBeUpdated);
+                request.getWorkOrderOperationStep().getBusinessUnit(), assetCustomDataList, materialAllocationsToBeUpdated, session);
         if(!markAsCuredPerformed && performMarkCured) {
-            this.markMaterialAllocationAsCured(request, materialAllocationsToBeUpdated);
+            this.markMaterialAllocationAsCured(session, request, materialAllocationsToBeUpdated);
         }
         if(!materialAllocationsToBeUpdated.isEmpty()) {
-            shopFloorDAO.saveOrUpdateObjects(materialAllocationsToBeUpdated);
+            if(session != null) {
+                shopFloorDAO.saveOrUpdateObjects(session, materialAllocationsToBeUpdated);
+            } else {
+                shopFloorDAO.saveOrUpdateObjects(materialAllocationsToBeUpdated);
+            }
         }
     }
 
@@ -3879,6 +4125,7 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO nonSNWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+        logger.debug("QARBON start nonWoCompletionUpdate");
         WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(request.getWorkOrderOperationStep().getWorkOrder(),
                 request.getRouteRev(),
                 request.getWorkOrderOperationStep().getOperationStatus(),
@@ -3887,101 +4134,139 @@ public class ShopFloorService {
 //            request.getWorkOrderOperationStep().setOperationStatus("S");
             response.setMessage(String.join("\n", wocvResponse.getResults()));
         } else {
-            SnTransHist snTransHistRecord = new SnTransHist();
-            Long snTransHistSn = null;
-            Date now = dateUtils.getCurrentUTCDate();
-            long minStepSn = 0;
-            GWorkOrderOperationSteps operationSteps = shopFloorDAO.getOperationSteps(request.getCurrentWoOperationStep().getStepSn(), request.getCurrentWoOperationStep().getBusinessUnit());
-            if (operationSteps != null) {
-                minStepSn = shopFloorDAO.getMinStepSn(operationSteps.getWorkOrder(), operationSteps.getOperationCode(), operationSteps.getStepOrder(), operationSteps.getStepOrderSub(),
-                        request.getCurrentWoOperationStep().getBusinessUnit());
-            } else {
-                minStepSn = request.getCurrentWoOperationStep().getStepSn();
-            }
-            SfeWorkOrderGroups workOrderGroupRecord = null;
-            if(request.getGroupNumber() != null) {
-                workOrderGroupRecord = shopFloorDAO.getWorkOrderGroupBySnsnAndGroupNumber(minStepSn, request.getGroupNumber(),
-                        request.getCurrentWoOperationStep().getBusinessUnit(), null);
-            }
-            SnTransHistParamsFromSfeDTO sfeParams = new SnTransHistParamsFromSfeDTO(request.getBatchNumber(),
-                    workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteMtsn() : 0,
-                    workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteAttachGrp() : 0);
-            if (request.getBatchNumber() != null) {
-                snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams);
-                //Update SnCustomData
-                if (snTransHistSn != null) {
-                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), null, request.getBatchNumber());
-                    updateToolUsageForAssetNumber(request);
-                    SfeBatchRecords batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(request.getBatchNumber(),
-                            minStepSn,
-                            request.getCurrentWoOperationStep().getBusinessUnit());
-                    //Update Batch record
-                    batchRecord.setStatus("C");
-                    batchRecord.setWhoModified(userInfo.getLoginId());
-                    batchRecord.setDateModified(now);
-                    batchRecord.setRevision(batchRecord.getRevision() + 1);
-                    shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
-                }
-            } else {
-                if (request.getCustomElementsData() != null && request.getCustomElementsData().size() > 0) {
-                    List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getCurrentWoOperationStep().getBusinessUnit());
-                    List<SfeBatchRecords> currentOpBatchRecords = shopFloorDAO.getBatchRecordsBySnsn(minStepSn,
-                            businessUnitList);
-                    if (currentOpBatchRecords != null && currentOpBatchRecords.size() > 0) {
-                        currentOpBatchRecords = currentOpBatchRecords.stream().filter(record -> "O".equals(record.getStatus())).collect(Collectors.toList());
-                        for (SfeBatchRecords batchRecord : currentOpBatchRecords) {
-                            snTransHistRecord = new SnTransHist();
-                            snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams);
-                            //Update SnCustomData
-                            if (snTransHistSn != null) {
-                                customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), null, batchRecord.getBatchNumber());
-                                updateToolUsageForAssetNumber(request);
-                                //Update Batch record
-                                batchRecord.setStatus("C");
-                                batchRecord.setWhoModified(userInfo.getLoginId());
-                                batchRecord.setDateModified(now);
-                                batchRecord.setRevision(batchRecord.getRevision() + 1);
-                                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
-                            }
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+            try {
+                tx = session.beginTransaction();
+                //TCS-2026 moving both methods to before completion and batch close to prevent from batch to be completed and WO to stay open due to failure.
+                logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
+                this.updateSnTransToSpecificInstructionRelation(request, session);
+                logger.debug("QARBON end updateSnTransToSpecificInstructionRelation start updateMaterialAllocationOnOpcompletion");
+                updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, false, session);
+                logger.debug("QARBON end updateMaterialAllocationOnOpcompletion");
+                logger.debug("QARBON end 2026 catch block");
+                SnTransHist snTransHistRecord = new SnTransHist();
+                Long snTransHistSn = null;
+                Date now = dateUtils.getCurrentUTCDate();
+                
+                long minStepSn = findMinStepSnByStepSn(session, request.getCurrentWoOperationStep().getStepSn(), request.getCurrentWoOperationStep().getBusinessUnit());
+                SfeWorkOrderGroups workOrderGroupRecord = getGroupRecordFromOpCompletionRequest(session, minStepSn, request);
+                
+                SnTransHistParamsFromSfeDTO sfeParams = new SnTransHistParamsFromSfeDTO(request.getBatchNumber(),
+                        workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteMtsn() : 0,
+                        workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteAttachGrp() : 0);
+                
+                logger.debug("QARBON start batch update");
+                if (request.getBatchNumber() != null) {
+                    snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams, session);
+                    //Update SnCustomData
+                    if (snTransHistSn != null) {
+                        customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(),
+                                dateUtils.getCurrentUTCDate(), null, request.getBatchNumber(), session);
+                        updateToolUsageForAssetNumber(request, session);
+                        SfeBatchRecords batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(session, request.getBatchNumber(),
+                                minStepSn,
+                                request.getCurrentWoOperationStep().getBusinessUnit());
+                        //Update Batch record
+                        logger.error("TCS-2246: non-serialized wo, Batch records update starts here on operation completion partial");
+                        logger.error("TCS-2246: Work order: " + request.getCurrentWoOperationStep().getWorkOrder() + ", step order: " + request.getCurrentWoOperationStep().getStepOrder()
+                                + ", step order sub: " + request.getCurrentWoOperationStep().getStepOrderSub());
+                        logger.error("TCS-2246: Batch number: " + batchRecord.getBatchNumber() + ", snsn: " + batchRecord.getSnsn() + ", Batch quantity: " + batchRecord.getQuantity());
+                        batchRecord.setStatus("C");
+                        batchRecord.setWhoModified(userInfo.getLoginId());
+                        batchRecord.setDateModified(now);
+                        batchRecord.setRevision(batchRecord.getRevision() + 1);
+                        //Check if SFE Batch Records Hist Exists for the new Revision record
+                        SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(session, batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
+                        if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
+                            batchRecord.setRevision(histRecord.getRevision()+1);
                         }
+                        shopFloorDAO.updateOrSaveSfeBatchRecords(session, batchRecord, false, null, null);
+                        logger.error("TCS-2246: Batch " + batchRecord.getBatchNumber() + " completed on operation complete partial");
                     }
                 } else {
-                    //There is no data segments
-                    snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", null);
+                    if (request.getCustomElementsData() != null && request.getCustomElementsData().size() > 0) {
+                        List<String> businessUnitList = businessUnitService.getBusinessUnitList(session, request.getCurrentWoOperationStep().getBusinessUnit());
+                        List<SfeBatchRecords> currentOpBatchRecords = shopFloorDAO.getBatchRecordsBySnsn(session, minStepSn,
+                                businessUnitList);
+                        if (currentOpBatchRecords != null && currentOpBatchRecords.size() > 0) {
+                            currentOpBatchRecords = currentOpBatchRecords.stream().filter(record -> "O".equals(record.getStatus())).collect(Collectors.toList());
+                            logger.error("TCS-2246: nonserialized wo, Batch records update starts here on operation completion all, it will complete all open batches");
+                            logger.error("TCS-2246: Work order: " + request.getWorkOrderOperationStep().getWorkOrder() + ", step order: " + request.getWorkOrderOperationStep().getStepOrder()
+                                    + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub());
+                            for (SfeBatchRecords batchRecord : currentOpBatchRecords) {
+                                snTransHistRecord = new SnTransHist();
+                                snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams, session);
+                                //Update SnCustomData
+                                if (snTransHistSn != null) {
+                                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(),
+                                            dateUtils.getCurrentUTCDate(), null, batchRecord.getBatchNumber(), session);
+                                    updateToolUsageForAssetNumber(request, session);
+                                    //Update Batch record
+                                    logger.error("TCS-2246: Batch number: " + batchRecord.getBatchNumber() + ", snsn: " + batchRecord.getSnsn() + ", Batch quantity: " + batchRecord.getQuantity());
+                                    batchRecord.setStatus("C");
+                                    batchRecord.setWhoModified(userInfo.getLoginId());
+                                    batchRecord.setDateModified(now);
+                                    batchRecord.setRevision(batchRecord.getRevision() + 1);
+                                    //Check if SFE Batch Records Hist Exists for the new Revision record
+                                    SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(session, batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
+                                    if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
+                                        batchRecord.setRevision(histRecord.getRevision()+1);
+                                    }
+                                    shopFloorDAO.updateOrSaveSfeBatchRecords(session, batchRecord, false, null, null);
+                                    logger.error("TCS-2246: Batch " + batchRecord.getBatchNumber() + " completed on operation completion all");
+                                }
+                            }
+                            logger.error("TCS-2246 All batch completed on operation complete all");
+                        }
+                    } else {
+                        //There is no data segments
+                        snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", null, session);
+                    }
+                }
+
+                logger.debug("QARBON end batch update");
+
+                if (workOrderGroupRecord != null) {
+                    //Completion from group management, update group status and revision
+                    updateGroupRecordOnOperationCompletion(session, workOrderGroupRecord, now);
+                }
+                response = performCompletionUpdates(session, request, response);
+                tx.commit();
+            } catch(Exception ex) {
+                if(tx != null) {
+                    tx.rollback();
+                }
+                throw ex;
+            } finally {
+                if(session != null) {
+                    session.close();
                 }
             }
-
-            if (workOrderGroupRecord != null) {
-                //Completion from group management, update group status and revision
-                workOrderGroupRecord.setRevision(workOrderGroupRecord.getRevision() + 1);
-                workOrderGroupRecord.setGroupStatus("C");
-                workOrderGroupRecord.setWhoModified(userInfo.getLoginId());
-                workOrderGroupRecord.setDateModified(now);
-                workOrderGroupRecord.setStopLoginId(userInfo.getLoginId());
-                workOrderGroupRecord.setStopDateTime(now);
-                List<SfeWorkOrderGroups> groupsToUpdate = new ArrayList<>();
-                groupsToUpdate.add(workOrderGroupRecord);
-                shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false);
-            }
-            this.updateSnTransToSpecificInstructionRelation(request);
-            updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, false);
-            response = performCompletionUpdates(request, response);
+           
         }
         return response;
     }
 
-    private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request, WoOperationStepCompletionQtyUpdateResponseDTO response) throws SQLException, Exception{
-        boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep());
-        UpdateWorkOrderOperationStepsRequestDTO completedParentOpStep = checkUpdateParentOperation(request.getWorkOrderOperationStep());
+    private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(Session session, WoOperationStepCompletionQtyUpdateRequestDTO request, WoOperationStepCompletionQtyUpdateResponseDTO response) throws SQLException, Exception{
+        logger.debug("QARBON start update mfg qty and status");
+        boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep(), session);
+        logger.debug("QARBON end update mfg qty and status");
+        UpdateWorkOrderOperationStepsRequestDTO completedParentOpStep = checkUpdateParentOperation(request.getWorkOrderOperationStep(), session);
         boolean isParentOpStepCompleted = !isNullorEmpty(completedParentOpStep.getOperationCode()) && "C".equals(completedParentOpStep.getOperationStatus());
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, request.getPlanNumber(), request.getPlanRevision(), 0, "F");
+        List<String> businessUnitList = session != null ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<WorkOrderOperationsResponseDTO> operationList = session != null ? 
+                workOrderDAO.getWorkOrderOperationsItems(session, request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), businessUnitList, 
+                request.getRouteRev(), false, 0, "F", null)
+                : workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), businessUnitList,
+                request.getRouteRev(), false, 0, "F", null);
         boolean lastSubStep = isLastSubStepForReqStepOrder(request.getWorkOrderOperationStep().getStepOrder(),
                 request.getWorkOrderOperationStep().getStepOrderSub(), operationList);
 
         boolean allOperationsComplete = true;
         boolean performMrbUpload = true;
-        boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(userInfo.getBusinessUnit(), EnumTypes.MRP_TYPE.DELTEK);
+        boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(session, userInfo.getBusinessUnit(), EnumTypes.MRP_TYPE.DELTEK);
         boolean hasIncompleteNonHostOperationForSameStepOrderAsOfReq = false;
         boolean hasIncompleteNonHostOperationForCompletedParentStep = false;
         boolean isCompletedParentStepPerformOutbound = isParentOpStepCompleted && "T".equals(request.getCurrentWoOperationStep().getFromHost());
@@ -4028,10 +4313,10 @@ public class ShopFloorService {
                      boolean hasNextWoOpStep = !isNull(request.getNextWoOperationStep()) && !isNullorEmpty(request.getNextWoOperationStep().getOperationCode());
                     if ("S".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
                         PropertyHelper.copyProperties(request.getWorkOrderOperationStep(), opStep);
-                        writeEmailRecordsForSfeOpSteps(opStep, false, null);
+                        writeEmailRecordsForSfeOpSteps(opStep, false, null, session);
                     } else if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus()) && hasNextWoOpStep) {
                         PropertyHelper.copyProperties(request.getNextWoOperationStep(), opStep);
-                        writeEmailRecordsForSfeOpSteps(opStep, true, null);
+                        writeEmailRecordsForSfeOpSteps(opStep, true, null, session);
             }
                 }
             }
@@ -4048,10 +4333,10 @@ public class ShopFloorService {
                 setMrpObject(mrpObject, operation, request);
             } else if (isUsingDeltekInterface) {
                 if (isThisStepCompletedParentStep) {
-                    processToCreateOutboundRecord(request, operation, opStepListSegmentForCompletedParentStep,
+                    processToCreateOutboundRecord(session, request, operation, opStepListSegmentForCompletedParentStep,
                             hasIncompleteNonHostOperationForCompletedParentStep);
                 } else if (isSameStepOrderAsOfRequest && isSameSubStepOrderAsOfRequest) {
-                    processToCreateOutboundRecord(request, operation, opStepListSegmentForRequstedStepAndSubStepOrder,
+                    processToCreateOutboundRecord(session, request, operation, opStepListSegmentForRequstedStepAndSubStepOrder,
                             hasIncompleteNonHostOperationForSameStepOrderAsOfReq);
                 }
             }
@@ -4062,7 +4347,7 @@ public class ShopFloorService {
         }
         if(success && performMrbUpload) {
             //Do this only for manufacturing operation
-            this.doMrbUploadCreate(mrpObject, request.getSerialNumbers());
+            this.doMrbUploadCreate(session, mrpObject, request.getSerialNumbers());
         }
         if(allOperationsComplete){
 //            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
@@ -4083,9 +4368,13 @@ public class ShopFloorService {
         return response;
     }
 
-    public UpdateWorkOrderOperationStepsRequestDTO checkUpdateParentOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws Exception {
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, 0,0,request.getStepOrder(), "F");
+    public UpdateWorkOrderOperationStepsRequestDTO checkUpdateParentOperation(UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws Exception {
+        List<String> businessUnitList = session != null ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<WorkOrderOperationsResponseDTO> operationList = session != null ? workOrderDAO.getWorkOrderOperationsItems(session, request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList,
+                request.getRouteRev(), false, request.getStepOrder(), "F", null)
+                : workOrderDAO.getWorkOrderOperationsItems( request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList,
+                request.getRouteRev(), false, request.getStepOrder(), "F", null);
         operationList = getOpStepsSegmentBasedOnLaunchTypeAndHost(operationList, request.getStepOrder(), request.getStepOrderSub());
 
         boolean stepComplete = true;
@@ -4127,17 +4416,17 @@ public class ShopFloorService {
                     GWorkOrderOperationSteps nextOpStep = getNextOperationStep(parentOperationObject.getWorkOrder(),
                             parentOperationObject.getBusinessUnit(), parentOperationObject.getRouteRev(),
                             parentOperationObject.getOperationCode(), parentOperationObject.getStepOrder(),
-                            parentOperationObject.getStepOrderSub(), true);
+                            parentOperationObject.getStepOrderSub(), true, session);
                     if (!isNull(nextOpStep)) {
-                        writeEmailRecordsForSfeOpSteps(nextOpStep, true, null);
+                        writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, session);
                     }
                 } else {
                     parentOperationObject.setOperationStatus("S");
                     GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
-                            String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
-                    writeEmailRecordsForSfeOpSteps(opStep, false, null);
+                            String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "", session);
+                    writeEmailRecordsForSfeOpSteps(opStep, false, null, session);
                 }
-                workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject);
+                workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject, session);
             }
         }
         return parentOperationObject;
@@ -4221,17 +4510,19 @@ public class ShopFloorService {
         return response;
     }
 
-    public void doMrbUploadCreate( UpdateWorkOrderOperationStepsRequestDTO request, List<String> serialNums ) throws Exception {
+    public void doMrbUploadCreate(Session session, UpdateWorkOrderOperationStepsRequestDTO request, List<String> serialNums ) throws Exception {
         if (isNull(request)) {
             return;
         }
 //        if ("T".equals(ncTypeHist.getActivateOutboundWorkflow())) {
-            doMrbUpload(request, serialNums);
+            doMrbUpload(request, serialNums, session);
 //        }
     }
     
-    public void doMrbUpload(UpdateWorkOrderOperationStepsRequestDTO request, List<String> serialNums) throws Exception {
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+    public void doMrbUpload(UpdateWorkOrderOperationStepsRequestDTO request, List<String> serialNums, Session session) throws Exception {
+        GBusinessUnit gBusinessUnit = session != null ?
+                businessUnitDAO.getGBusinessUnit(request.getBusinessUnit(), session)
+                : businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
 
         if (isNull(gBusinessUnit)) {
             return;
@@ -4239,11 +4530,16 @@ public class ShopFloorService {
         String masterBusinessUnit = gBusinessUnit.getParentBu();
         boolean outboundActivated = (gBusinessUnit.getActivateOutboundMfg().equals("T") && !isNullorEmpty(request.getWorkOrder()));
         if (outboundActivated) {
-            shopFloorDAO.mrbUpload(request, masterBusinessUnit, serialNums, userInfo.getLoginId(), userDAO.getPersonnelId(userInfo.getLoginId()));
+            if(session != null) {
+                shopFloorDAO.mrbUpload(session, request, masterBusinessUnit, serialNums, userInfo.getLoginId(), userDAO.getPersonnelId(userInfo.getLoginId()));
+            } else {
+                shopFloorDAO.mrbUpload(request, masterBusinessUnit, serialNums, userInfo.getLoginId(), userDAO.getPersonnelId(userInfo.getLoginId()));
+            }
         }
     }
 
-    private Long saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber, SnTransHistParamsFromSfeDTO sfeParams) throws Exception{
+    private Long saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber, 
+                                            SnTransHistParamsFromSfeDTO sfeParams, Session session) throws Exception{
         snTransHistRecord.setAccepted("F");
         snTransHistRecord.setAttachmentGrp(0L);
         snTransHistRecord.setBusinessUnit(userInfo.getBusinessUnit());
@@ -4306,7 +4602,7 @@ public class ShopFloorService {
             snTransHistRecord.setOverrideBy(request.getWorkOrderOperationStep().getOverrideBy());
         }
         if(!isNullorEmpty(request.getWorkOrderOperationStep().getOverrideComment())){
-            snTransHistRecord.setOverrideMtsn(memoService.saveMemo("G", request.getWorkOrderOperationStep().getBusinessUnit(), request.getWorkOrderOperationStep().getOverrideComment(), 0L));
+            snTransHistRecord.setOverrideMtsn(memoService.saveMemo(session,"G", request.getWorkOrderOperationStep().getBusinessUnit(), request.getWorkOrderOperationStep().getOverrideComment(), 0L));
         }
         snTransHistRecord.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
         snTransHistRecord.setPartRev(request.getWorkOrderOperationStep().getPartRevision());
@@ -4333,24 +4629,36 @@ public class ShopFloorService {
         snTransHistRecord.setWhoUidConfirmed(null);
         snTransHistRecord.setWorkCenter(request.getCurrentWoOperationStep().getWorkCenter());
         snTransHistRecord.setWorkOrder(request.getWorkOrderOperationStep().getWorkOrder());
-        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
+        AcIdsBum acIdsBum = session != null ? 
+                accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(session, userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit())
+                : accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
         snTransHistRecord.setWorkShift(acIdsBum.getWorkShift());
         if(sfeParams != null) {
             snTransHistRecord.setBatchNumber(sfeParams.getBatchNumber());
             snTransHistRecord.setTransHistMtsn(sfeParams.getGroupNoteMtsn());
             snTransHistRecord.setAttachmentGrp(sfeParams.getGroupNoteAttachGrp());
         }
-        return snProcDAO.saveSnTransHist(snTransHistRecord);
+        if(session != null) {
+            return snProcDAO.saveSnTransHist(snTransHistRecord, session);
+        } else {
+            return snProcDAO.saveSnTransHist(snTransHistRecord);
+        }
     }
     
-    private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
+    private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request, Session session) throws Exception {
         SFEInstructionDataRequestDTO specInstReqest = new SFEInstructionDataRequestDTO(request.getCurrentWoOperationStep().getOperationCode(), request.getWorkOrderOperationStep().getPartNumber(), request.getWorkOrderOperationStep().getPartRevision(), request.getWorkOrderOperationStep().getWorkOrder(), request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub(), request.getCurrentWoOperationStep().getBusinessUnit());
         //Get SnTransHist records
         specInstReqest.setBusinessUnit(request.getCurrentWoOperationStep().getBusinessUnit());
-        List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( specInstReqest );
+        List<SnTransHist> transHist = session != null ?
+                shopFloorDAO.getSnIdentHist(session, specInstReqest )
+                : shopFloorDAO.getSnIdentHist(specInstReqest);
         List<SnSpecInstructions> instructions = new ArrayList<>();
-        List<String> buList = businessUnitService.getBusinessUnitList( request.getCurrentWoOperationStep().getBusinessUnit() );
-        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), buList);
+        List<String> buList = session != null 
+                ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit() )
+                : businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
+        GWorkOrders gWorkOrders = session != null ?
+                workOrderDAO.getGWorkOrder(session, request.getWorkOrderOperationStep().getWorkOrder(), buList)
+                : workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), buList);
         WorkOrderOperationsResponseDTO currentStep = request.getCurrentWoOperationStep();
         specInstReqest = new SFEInstructionDataRequestDTO();
         specInstReqest.setOperationCode(currentStep.getOperationCode());
@@ -4371,7 +4679,7 @@ public class ShopFloorService {
         specInstReqest.setOpcodeRevision(currentStep.getOpcodeRevision());
         specInstReqest.setGOperationHistPk(currentStep.getGOperationHistPk());
         //Get all current active instructions
-        instructions = getInstructionData(specInstReqest).getInstructionsList(); // using the same endpoint of SFE instruction screen
+        instructions = getInstructionData(specInstReqest, session).getInstructionsList(); // using the same endpoint of SFE instruction screen
 //        instructions = shopFloorDAO.getSpecificInstructionsByWo( specInstReqest, buList );
 //        if(instructions.isEmpty()){
 //            instructions = shopFloorDAO.getSpecificInstructions( specInstReqest, buList );
@@ -4399,7 +4707,12 @@ public class ShopFloorService {
                 snTransSpecInstRel.setBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
                 snTransSpecInstRel.setSpecInstSn(instructions.get(i).getSpecInstSn());
                 snTransSpecInstRel.setSpecInstRev(instructions.get(i).getSpecInstRev());
-                shopFloorDAO.saveSnTransSpecInst(snTransSpecInstRel);   
+                snTransSpecInstRel.setOrgGusinessUnit(instructions.get(i).getBusinessUnit());
+                if(session != null) {
+                    shopFloorDAO.saveSnTransSpecInst(session, snTransSpecInstRel);
+                } else {
+                    shopFloorDAO.saveSnTransSpecInst(snTransSpecInstRel);   
+                }
             }
 
         }
@@ -4423,6 +4736,9 @@ public class ShopFloorService {
         ghostTransRecord.setOpControlInspection(request.getCurrentWoOperationStep().getOpControlInspection());
         ghostTransRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
         ghostTransRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
+        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getCurrentWoOperationStep().getHostMrpType())) {
+            timeZoneConvertService.convertTimeZoneForGHostTrans(ghostTransRecord);
+        }
         inspectionDAO.saveGHostTrans(ghostTransRecord);
     }
 
@@ -4461,7 +4777,7 @@ public class ShopFloorService {
         RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
 
         BeanUtils.copyProperties(req, recordToolUsageRequestDTO);
-        GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
+        GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO, null); // updateRelation GT_Master and GtPreventMaintenance
         if(toolRecord != null) {
             req.setToolNumDesc(toolRecord.getToolNumDesc());
             req.setToolFamily(toolRecord.getToolFamily());
@@ -4477,21 +4793,22 @@ public class ShopFloorService {
         sfeToolUsageDAO.deleteTool(gtMasterUsageData);
     }
 
-    public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
+    public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req, Session session) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
 
         req.setModule("SN");
         req.setDateUsed(dateUtils.getCurrentUTCDate());
-        GtMaster toolRecord = toolUsageService.update(ToolUpdateType.Tool, req);
+        GtMaster toolRecord = toolUsageService.update(ToolUpdateType.Tool, req, session);
         return toolRecord;
     }
 
 
     public RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO getRouteCodeAndOpenWOWithWaitingRoutingRecords(OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO request){
         RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO response = new RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        //If we are updating a Parent Operation we need to check all child routes and work orders which use that operation
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<OpenWOWaitingOperationRoutingRecordResponseDTO> openWOWaitingOperationRoutingList = workOrderOperationStepsDAO.getOpenWOWithWaitingRoutingRecords(request.getOperationCode(), businessUnitList);
         List<RouteCodeTemplateResponseDTO> routeCodeTemplateResponseList = workOrderOperationStepsDAO.getRoutingCodeTemplateRecordsList(request.getOperationCode(), businessUnitList);
         response.setOpenWOWaitingOperationRoutingList(openWOWaitingOperationRoutingList);
@@ -4582,7 +4899,8 @@ public class ShopFloorService {
         workOrderOperationStepsDAO.updateGRouteOperationStepsRecordsPerOperation(request);
 
         List<String> businessUnits = new ArrayList<>();
-        businessUnits =  businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
+        //If we are updating a Parent Operation we need to check all child routes and work orders which use that operation
+        businessUnits =  businessUnitService.getChildrenOrParentBusinessUnits(request.getOperationRecord().getBusinessUnit());
         List<RouteCodeTemplateResponseDTO> routeCodeTemplateResponseList = workOrderOperationStepsDAO.getRoutingCodeTemplateRecordsList(request.getOperationRecord().getOperationCode(), businessUnits);
         response.setRouteCodeTemplateList(routeCodeTemplateResponseList);
         return response;
@@ -4599,7 +4917,8 @@ public class ShopFloorService {
             GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(record.getWorkOrder(), record.getRouteRev(), record.getOperationCode(), record.getStepOrder(), record.getStepOrderSub(), record.getBusinessUnit());
             GWorkOrderOperationSteps gWorkOrderOperationStepsNew = new GWorkOrderOperationSteps();
             BeanUtils.copyProperties(gWorkOrderOperationStepsOld, gWorkOrderOperationStepsNew);
-            BeanUtils.copyProperties(request.getOperationRecord(), gWorkOrderOperationStepsNew);
+            //Operation Record was copying MBU business unit to LBU Operation Step
+            BeanUtils.copyProperties(request.getOperationRecord(), gWorkOrderOperationStepsNew, new String[]{ "businessUnit" });
             gWorkOrderOperationStepsNew.setStepSn(0);
             gWorkOrderOperationStepsNew.setRouteRev(gWorkOrderOperationStepsOld.getRouteRev() +1);
             gWorkOrderOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
@@ -4608,7 +4927,8 @@ public class ShopFloorService {
             workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWorkOrderOperationStepsNew, true);
         }
         List<String> businessUnits = new ArrayList<>();
-        businessUnits =  businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
+        //If we are updating a Parent Operation we need to check all child routes and work orders which use that operation
+        businessUnits =  businessUnitService.getChildrenOrParentBusinessUnits(request.getOperationRecord().getBusinessUnit());
         List<OpenWOWaitingOperationRoutingRecordResponseDTO> openWOWaitingOperationRoutingRecords = workOrderOperationStepsDAO.getOpenWOWithWaitingRoutingRecords(request.getOperationRecord().getOperationCode(), businessUnits);
         response.setOpenWOWaitingOperationRoutingList(openWOWaitingOperationRoutingRecords);
         return response;
@@ -5567,7 +5887,7 @@ public class ShopFloorService {
     public TimeLapseWarningDataResponseDTO getTimeLapseWarningData(TimeLapseWarningDataRequestDTO request) throws SQLException{
         TimeLapseWarningDataResponseDTO response = new TimeLapseWarningDataResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()), 0,0, 0, "F");
+        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()),  0, "F");
         List<TimeLapseOperationDataForAllBatchesResponseDTO> eventList = new ArrayList<>();
         List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys = new ArrayList<>();
         for(WorkOrderOperationsResponseDTO operation : operationList){
@@ -5738,20 +6058,31 @@ public class ShopFloorService {
                 hostTrans.setInvAbbrev(material.getInvAbbr());
                 hostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
                 hostTrans.setHostOrganization(material.getHostOrganization());
+                hostTrans.setInspBy(userInfo.getLoginId());
+                if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getHostMrpType())) {
+                    timeZoneConvertService.convertTimeZoneForGHostTrans(hostTrans);
+                }
                 long GHostTransPk = inspectionDAO.saveGHostTrans(hostTrans);
-                GHostTransDisp hostTransDisp = new GHostTransDisp();
-                hostTransDisp.setgHostTransPk(GHostTransPk);
-                hostTransDisp.setTranstat("R");
-                hostTransDisp.setModuleCode("TCM");
-                hostTransDisp.setBusinessUnit(hostTrans.getBusinessUnit());
-                hostTransDisp.setQaOrderNumber(hostTrans.getQaOrderNumber());
-                hostTransDisp.setQuantity(request.getTransactionQuantity());
-                hostTransDisp.setHostTransQty(request.getTransactionQuantity());
-                hostTransDisp.setHostOrderNumber(request.getTransactionTypeId());
-                hostTransDisp.setLotCode(material.getLotNumber());
-                hostTransDisp.setSerialNum(material.getSerialnum());
-                hostTransDisp.setShelfLifeExpire(material.getExpirationDate());
-                inspectionDAO.saveGHostTransDisp(hostTransDisp);
+                // project requires no gHost trans disp
+                GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+                if(!isNull(businessUnitObj) && !isNull(businessUnitObj.getgBusinessUnitExt()) && "T".equals(businessUnitObj.getgBusinessUnitExt().getHostMatConsumption())) {
+                    GHostTransDisp hostTransDisp = new GHostTransDisp();
+                    hostTransDisp.setgHostTransPk(GHostTransPk);
+                    hostTransDisp.setTranstat("R");
+                    hostTransDisp.setModuleCode("TCM");
+                    hostTransDisp.setBusinessUnit(hostTrans.getBusinessUnit());
+                    hostTransDisp.setQaOrderNumber(hostTrans.getQaOrderNumber());
+                    hostTransDisp.setQuantity(request.getTransactionQuantity());
+                    hostTransDisp.setHostTransQty(request.getTransactionQuantity());
+                    hostTransDisp.setHostOrderNumber(request.getTransactionTypeId());
+                    hostTransDisp.setLotCode(material.getLotNumber());
+                    hostTransDisp.setSerialNum(material.getSerialnum());
+                    hostTransDisp.setShelfLifeExpire(material.getExpirationDate());
+                    if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getHostMrpType())) {
+                        timeZoneConvertService.convertTimeZoneForGHostTransDisp(hostTransDisp);
+                    }
+                    inspectionDAO.saveGHostTransDisp(hostTransDisp);
+                }
             }
         }
         return response;
@@ -5794,7 +6125,10 @@ public class ShopFloorService {
         request.setMatlAllocProjectValidate(imSetup.getMatlAllocProjectValidate());
         String commonStockPlanningGroup = interfaceDAO.getCommonStockPlanningGroup(request.getBusinessUnit());
         boolean isSerialFromHost = isSerialNumberFromHost(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit());
-        boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(request.getBusinessUnit(), EnumTypes.MRP_TYPE.DELTEK);
+        boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(null, request.getBusinessUnit(), EnumTypes.MRP_TYPE.DELTEK);
+        request.setExcludedLocationCodeList(temperatureControlledMaterialDAO.getExcludedLocationCodeList(
+                request.getBusinessUnit(),
+                temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit())));
         List <GSnTransactions> gSnTransactionsList = new ArrayList<>();
         if(isSerialFromHost) {
             gSnTransactionsList = shopFloorDAO.getSnTransactionRecords(request, commonStockPlanningGroup, isUsingDeltekInterface);
@@ -6339,9 +6673,9 @@ public class ShopFloorService {
         return assetCustomDataList;
     }
 
-    public void updateToolUsageForAssetNumber(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
+    public void updateToolUsageForAssetNumber(WoOperationStepCompletionQtyUpdateRequestDTO request, Session session) throws Exception {
         for (SnCustomData elementData : request.getCustomElementsData()) {
-            GUiElements element = customElementDao.getGUiElementOfSpecificRevision(elementData.getElementId(), elementData.getRevision());
+            GUiElements element = customElementDao.getGUiElementOfSpecificRevision(session, elementData.getElementId(), elementData.getRevision());
             if (element != null && "recordAsset".equals(element.getElementType())) {
                 List<SnAssetCustomData> assetCustomData = new ArrayList<>();
                 ObjectMapper mapper = new ObjectMapper();
@@ -6359,7 +6693,7 @@ public class ShopFloorService {
                     customData.setAssetValue(elementData.getTextValue());
                     assetCustomData.add(customData);
                 } else {
-                    assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(elementData.getSnCustomDataPk());
+                    assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(session, elementData.getSnCustomDataPk());
                 }
                 if(assetCustomData != null && assetCustomData.size() > 0) {
                     assetCustomData = assetCustomData.stream().filter(record -> record.getAssetValue() != null).collect(Collectors.toList());
@@ -6374,7 +6708,7 @@ public class ShopFloorService {
                             req.setOperation(request.getCurrentWoOperationStep().getOperationCode());
                             req.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
                             req.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
-                            updateToolUsageSN(req);
+                            updateToolUsageSN(req, session);
                         }
                     }
                 }
@@ -6383,24 +6717,27 @@ public class ShopFloorService {
     }
 
 
-    public boolean initiateMateAllocUpdateBasedOnAssocaitedAssetDataSegments(String workOrder, String businessUnit, List<SnAssetCustomData> assetCustomDataList, List<ImMaterialAllocation> materialAllocationToUpdate) {
+    public boolean initiateMateAllocUpdateBasedOnAssocaitedAssetDataSegments(String workOrder, String businessUnit, List<SnAssetCustomData> assetCustomDataList, 
+                                                                             List<ImMaterialAllocation> materialAllocationToUpdate, Session session) {
 
-        Map<String, Boolean> matAllocUpdateFuncDecisionMap = decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(assetCustomDataList, businessUnit);
+        Map<String, Boolean> matAllocUpdateFuncDecisionMap = decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(session, assetCustomDataList, businessUnit);
 
         boolean initiateMaterialHandlingLifeFunc = matAllocUpdateFuncDecisionMap.get(EnumTypes.MAT_ALLOC_FUNC_ON_OP_COMPLETION.MAT_HANDLE_LIFE_FUNC.getValue());
         boolean initiateMarkAsCuredFunc = matAllocUpdateFuncDecisionMap.get(EnumTypes.MAT_ALLOC_FUNC_ON_OP_COMPLETION.MARK_AS_CURED_FUNC.getValue());
         boolean needToPeformUpdateOnMatAlloc = initiateMaterialHandlingLifeFunc || initiateMarkAsCuredFunc;
 
         if(needToPeformUpdateOnMatAlloc) {
-            performMatAllocUpdateOnOpCompletion(workOrder, businessUnit, initiateMaterialHandlingLifeFunc, initiateMarkAsCuredFunc, materialAllocationToUpdate);
+            performMatAllocUpdateOnOpCompletion(session, workOrder, businessUnit, initiateMaterialHandlingLifeFunc, initiateMarkAsCuredFunc, materialAllocationToUpdate);
         }
         //if mark as cured function is initiated, that will update all the allocations record as cured
         //therefore the flag will tell calling methods whether all allocation records get updated or not
         return initiateMarkAsCuredFunc;
     }
 
-    public void performMatAllocUpdateOnOpCompletion(String workOrder, String businessUnit, boolean initiateMaterialHandlingLifeFunc, boolean initiateMarkAsCuredFunc, List<ImMaterialAllocation> materialAllocationToUpdate) {
-        List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(workOrder, businessUnit);
+    public void performMatAllocUpdateOnOpCompletion(Session session, String workOrder, String businessUnit, boolean initiateMaterialHandlingLifeFunc, boolean initiateMarkAsCuredFunc, List<ImMaterialAllocation> materialAllocationToUpdate) {
+        List<ImMaterialAllocation> materialAllocations = session != null ?
+                tcmInventoryDAO.getMaterialAllocationByWorkOrder(session, workOrder, businessUnit)
+                : tcmInventoryDAO.getMaterialAllocationByWorkOrder(workOrder, businessUnit);
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
         for(ImMaterialAllocation matAllocRecord : materialAllocations) {
@@ -6410,7 +6747,7 @@ public class ShopFloorService {
             }
             boolean needToUpdate = false;
             if(initiateMaterialHandlingLifeFunc) {
-                needToUpdate = performMatHandlingLifeFunc(matAllocRecord, now);
+                needToUpdate = performMatHandlingLifeFunc(session, matAllocRecord, now);
             }
             if(initiateMarkAsCuredFunc) {
                 needToUpdate = performMarkAsCuredFuncBasedOnAssetDataUponOpComp(matAllocRecord, now, whoModified);
@@ -6432,9 +6769,13 @@ public class ShopFloorService {
         return true;
     }
 
-    public boolean performMatHandlingLifeFunc(ImMaterialAllocation matAllocRecToUpdate, Date now) {
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(matAllocRecToUpdate.getBusinessUnit());
-        GItemMasterExt itemMasterExtRecord = shopFloorDAO.getItemMasterExtAssociatedWithInventory(matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList);
+    public boolean performMatHandlingLifeFunc(Session session, ImMaterialAllocation matAllocRecToUpdate, Date now) {
+        List<String> businessUnitList = session != null ? 
+                businessUnitService.getBusinessUnitList(session, matAllocRecToUpdate.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(matAllocRecToUpdate.getBusinessUnit());
+        GItemMasterExt itemMasterExtRecord = session != null ? 
+                shopFloorDAO.getItemMasterExtAssociatedWithInventory(session, matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList)
+                : shopFloorDAO.getItemMasterExtAssociatedWithInventory(matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList);
         if(itemMasterExtRecord.getMatHandlingLifeMinutes() != null) {
             matAllocRecToUpdate.setMatHandlingExpLifeDate(dateUtils.addOrSubtractMinutes(now, itemMasterExtRecord.getMatHandlingLifeMinutes().intValue()));
             return true;
@@ -6442,7 +6783,7 @@ public class ShopFloorService {
         return false;
     }
 
-    public Map<String, Boolean> decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(List<SnAssetCustomData> assetCustomDataList, String businessUnit) {
+    public Map<String, Boolean> decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(Session session, List<SnAssetCustomData> assetCustomDataList, String businessUnit) {
         Map<String, Boolean> matAllocUpdateFuncDecisionMap = new HashMap<String, Boolean>();
         boolean initiateMaterialHandlingLifeFunc = false;
         boolean initiateMarkAsCuredFunc = false;
@@ -6450,7 +6791,9 @@ public class ShopFloorService {
                 .collect(Collectors.toList());
         List<String> assetValues = assetCustomDataWithAssetValue.stream().map(SnAssetCustomData :: getAssetValue).collect(Collectors.toList());
         if(!assetValues.isEmpty()) {
-            List<GtMaster> gtMasterRecords = gtMasterDAO.getGtMasterByToolNumList(assetValues, businessUnit);
+            List<GtMaster> gtMasterRecords = session != null ?  
+                    gtMasterDAO.getGtMasterByToolNumList(session, assetValues, businessUnit)
+                    : gtMasterDAO.getGtMasterByToolNumList(assetValues, businessUnit);
             if(gtMasterRecords != null && !gtMasterRecords.isEmpty()) {
                 //If any asset record is found with "Recording of this Asset in SFE Initiates Mechanical Handling Life Expiration" parameter checked
                 //then material handling life function needs to be initiated
@@ -6468,8 +6811,11 @@ public class ShopFloorService {
         return matAllocUpdateFuncDecisionMap;
     }
 
-    public void markMaterialAllocationAsCured(WoOperationStepCompletionQtyUpdateRequestDTO request, List<ImMaterialAllocation> matAllocsToBeUpdated) {
-        List<ImMaterialAllocation> associatedAllocations = shopFloorDAO.findMaterialAllocationWithCompletionsSerials(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getStepOrder(), request.getWorkOrderOperationStep().getStepOrderSub(),
+    public void markMaterialAllocationAsCured(Session session, WoOperationStepCompletionQtyUpdateRequestDTO request, List<ImMaterialAllocation> matAllocsToBeUpdated) {
+        List<ImMaterialAllocation> associatedAllocations = session != null ? 
+                shopFloorDAO.findMaterialAllocationWithCompletionsSerials(session, request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getStepOrder(), request.getWorkOrderOperationStep().getStepOrderSub(),
+                request.getWorkOrderOperationStep().getBusinessUnit(), request.getSerialNumbers())
+                : shopFloorDAO.findMaterialAllocationWithCompletionsSerials(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getStepOrder(), request.getWorkOrderOperationStep().getStepOrderSub(),
                 request.getWorkOrderOperationStep().getBusinessUnit(), request.getSerialNumbers());
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
@@ -6832,8 +7178,7 @@ public class ShopFloorService {
     public GetOpStepsInfoListForGroupCreationResponseDTO verifyOpAndGetStepsListForGroupCreation(GetOpStepsInfoListForGroupCreationRequestDTO req) throws Exception {
         GetOpStepsInfoListForGroupCreationResponseDTO response = new GetOpStepsInfoListForGroupCreationResponseDTO();
         if(req.getOperationCode() != null) {
-            List<String> businessUnitList = new ArrayList<>();
-            businessUnitList.add(req.getBusinessUnit());
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList);
             if(operationRecord == null || operationRecord.getAllowGroupOpCompletion() == null || !"T".equals(operationRecord.getAllowGroupOpCompletion())) {
                 response.setMessage("PLEASE_ENTER_A_VALID_OPERATION_CODE_THAT_ALLOWS_GROUP_OPERATION_COMPLETION");
@@ -6943,6 +7288,7 @@ public class ShopFloorService {
         if(woGroups != null && woGroups.size() > 0) {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(req.getBusinessUnit());
+            List<String> businessUnitListWithParentBu = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
             Map<String, GWorkOrders> workOrderFetchd = new HashMap<>();
             Map<String, GItemMaster> partDetailFetched = new HashMap<>();
@@ -6967,8 +7313,8 @@ public class ShopFloorService {
                         }
                         if(specificWo != null) {
                             if(partDetailFetched.get(specificWo.getPartNumber()) == null && specificWo.getPartNumber() != null) {
-                                specificPart = itemDAO.getItemMaster(specificWo.getPartNumber(), specificWo.getBusinessUnit());
-                                partDetailFetched.put(specificPart.getPartNumber(), specificPart);
+                                specificPart = itemDAO.getItemMasterActiveInactive(specificWo.getPartNumber(), businessUnitListWithParentBu);
+                                partDetailFetched.put(specificWo.getPartNumber(), specificPart);
                             } else {
                                 specificPart = partDetailFetched.get(specificWo.getPartNumber());
                             }
@@ -6988,7 +7334,7 @@ public class ShopFloorService {
                 }
                 if(specificStep != null) {
                     BeanUtils.copyProperties(specificStep, singleGroupRecord);
-                    GOperation operationData = operationDAO.getOperationByRev(specificStep.getOperationCode(), businessUnitList, specificStep.getOpcodeRevision());
+                    GOperation operationData = operationDAO.getOperationByRev(specificStep.getOperationCode(), businessUnitListWithParentBu, specificStep.getOpcodeRevision());
                     singleGroupRecord.setOperationDesc(operationData != null ? operationData.getOperationDesc() : null);
                 }
                 BeanUtils.copyProperties(woGroup, singleGroupRecord);
@@ -7387,7 +7733,13 @@ public class ShopFloorService {
     }
 
     private void filterSpecInstBySpecInstSn(long planNumber, long planRevision, List<SnSpecInstructions> filteredSpecificInstructions, List<SnSpecInstructions> instructionList, List<String> businessUnitList) {
-        final List<SnSpecInstructionsExt> instructionsExtList = shopFloorDAO.getSpecificInstructionExtByPlan(planNumber, planRevision, businessUnitList);
+        filterSpecInstBySpecInstSn(null, planNumber, planRevision, filteredSpecificInstructions, instructionList, businessUnitList);
+    }
+
+    private void filterSpecInstBySpecInstSn(Session session, long planNumber, long planRevision, List<SnSpecInstructions> filteredSpecificInstructions, List<SnSpecInstructions> instructionList, List<String> businessUnitList) {
+        final List<SnSpecInstructionsExt> instructionsExtList = session != null ? 
+                shopFloorDAO.getSpecificInstructionExtByPlan(session, planNumber, planRevision, businessUnitList)
+                : shopFloorDAO.getSpecificInstructionExtByPlan(planNumber, planRevision, businessUnitList);
         Set<Long> snSpecExtSet = new HashSet<>();
         for (SnSpecInstructionsExt instExt : instructionsExtList) {
             snSpecExtSet.add(instExt.getSpecInstSn());
@@ -7430,12 +7782,12 @@ public class ShopFloorService {
         return respose;
     }
 
-    private List<SnSpecInstructions> filterSpecInstructions(List<SnSpecInstructions> instructions, SFEInstructionDataRequestDTO request,
+    private List<SnSpecInstructions> filterSpecInstructions(Session session, List<SnSpecInstructions> instructions, SFEInstructionDataRequestDTO request,
                                                             GOperation operationCode, GWorkOrders workOrder, List<String> buList) {
         List<SnSpecInstructions> resultList = new ArrayList<>();
 
         if (!isNull(workOrder) && workOrder.getPlanNumber() > 0L && workOrder.getPlanRevision() > 0L) {
-            filterSpecInstBySpecInstSn(workOrder.getPlanNumber(), workOrder.getPlanRevision(), resultList, instructions, buList);
+            filterSpecInstBySpecInstSn(session, workOrder.getPlanNumber(), workOrder.getPlanRevision(), resultList, instructions, buList);
         }
 
         if (resultList.isEmpty()
@@ -7445,9 +7797,9 @@ public class ShopFloorService {
         }
         if (resultList.isEmpty()) {
             if (!isNull(operationCode) && "T".equals(operationCode.getCommonOperation())) {
-                filterSpecInstBySpecInstSn(0L, 0L, resultList, instructions, buList);
+                filterSpecInstBySpecInstSn(session,0L, 0L, resultList, instructions, buList);
             } else {
-                filterSpecInstBySpecInstSn(request.getPlanNumber(), request.getPlanRevision(), resultList, instructions, buList);
+                filterSpecInstBySpecInstSn(session, request.getPlanNumber(), request.getPlanRevision(), resultList, instructions, buList);
             }
         }
 
@@ -7554,7 +7906,7 @@ public class ShopFloorService {
     }
 
     public List<CustomElementDTO> getCustomElementsFromSpecInst(SFEInstructionDataRequestDTO request) throws SQLException {
-        SFEInstructionDataResponseDTO instructionResponse = getInstructionData(request);
+        SFEInstructionDataResponseDTO instructionResponse = getInstructionData(request, null);
         List<CustomElementDTO> customElementsFromSpecInst = new ArrayList<>();
         if(instructionResponse != null && instructionResponse.getInstructionData() != null) {
             for(SFEInstructionDTO instructionDTO : instructionResponse.getInstructionData()) {
@@ -7564,63 +7916,89 @@ public class ShopFloorService {
         return customElementsFromSpecInst;
     }
 
-    public ExternalClockDataResponseDTO getExtClockedInDataForCurrentLoggedInUser(BaseRequestDTO request) {
+    public ExternalClockDataResponseDTO getExtClockedInDataForCurrentLoggedInUser(BaseRequestDTO request) throws Exception {
         ExternalClockDataResponseDTO response = new ExternalClockDataResponseDTO();
-        List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInDataByLoginId(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
+        List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInData(userInfo.getLoginId(), userInfo.getBusinessUnit(),
+                sfePwadmin != null ? sfePwadmin.getAllowViewAllWorkOrderTime() : "F");
         response.setExternalClockData(externalClockData);
         return response;
     }
-
-    public BaseDTO externalClockInOut(ExternalClockDataRequestDTO request) {
+     public boolean isSetEventOffLine( GBusinessUnit businessUnitObj){
+            return businessUnitObj != null && businessUnitObj.getgBusinessUnitExt() != null 
+                    && "T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())
+                    && "F".equals(businessUnitObj.getgBusinessUnitExt().getEnableExternalLink());
+     }
+     
+    public BaseDTO externalClockInOut(ExternalClockDataRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<Long> current = new ArrayList<>();
-        if (request.getIsClockIn()) {
-            ExternalClockData clockIn = request.getExternalClockData();
-            GWorkOrderOperationSteps immediateOperationStepFromHost =
-                    getImmediateOperationStepFromHost(clockIn.getWorkOrder(), clockIn.getStepOrder(), clockIn.getStepOrderSub(), clockIn.getBusinessUnit());
-            if (!isNull(immediateOperationStepFromHost)) {
-            ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(clockIn.getLoginid(), clockIn.getBusinessUnit(),
-                        clockIn.getWorkOrder(), clockIn.getStepOrder(), immediateOperationStepFromHost.getStepOrderSub(), clockIn.getTimeChargeType());
+        for(ExternalClockData clockIn: request.getExternalClockInDataList()) {
+            boolean relatedToStep = "L".equals(clockIn.getTimeChargeType());
+            GWorkOrderOperationSteps immediateOperationStepFromHost = null;
+            if(relatedToStep) {
+                immediateOperationStepFromHost =
+                        getImmediateOperationStepFromHost(clockIn.getWorkOrder(), clockIn.getStepOrder(), clockIn.getStepOrderSub(), clockIn.getBusinessUnit());
+            }
+            if (!relatedToStep || !isNull(immediateOperationStepFromHost)) {
+                ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(clockIn.getLoginid(), clockIn.getBusinessUnit(),
+                            clockIn.getWorkOrder(), clockIn.getStepOrder(), relatedToStep ? immediateOperationStepFromHost.getStepOrderSub(): null, clockIn.getTimeChargeType());
 
-            if (isNull(alreadyClockedIn)) {
-                String timeZoneId = businessUnitDAO.getBuTimeZone(businessUnitObj);
-                clockIn.setClockedOut("F");
-                clockIn.setEventOffline("F");
-                clockIn.setBuTimeZone(timeZoneId);
-                clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
-                clockIn.setRStatus("A");
-                    clockIn.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
-                    clockIn.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
-                sfeClockDAO.saveOrUpdate(clockIn);
-                current.add(clockIn.getExternalClockDataPk());
-            }
-            }
-        } else {
-            for (ExternalClockData data : request.getExternalClockDataList()) {
-                GWorkOrderOperationSteps immediateOperationStepFromHost =
-                        getImmediateOperationStepFromHost(data.getWorkOrder(), data.getStepOrder(), data.getStepOrderSub(), data.getBusinessUnit());
-                if (isNull(immediateOperationStepFromHost)) {
-                    continue;
+                if (isNull(alreadyClockedIn)) {
+                    String timeZoneId = businessUnitDAO.getBuTimeZone(businessUnitObj);
+                    clockIn.setClockedOut("F");
+                    if(isSetEventOffLine(businessUnitObj)){
+                        clockIn.setEventOffline("T");
+                    } else {
+                        clockIn.setEventOffline("F");
+                    }
+                    clockIn.setBuTimeZone(timeZoneId);
+                    if(clockIn.getClockInOutTime() == null) {
+                        clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                    }
+                    clockIn.setrStatus("A");
+                    clockIn.setIsLocked("F");
+                    if(relatedToStep) {
+                        clockIn.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
+                        clockIn.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+                        clockIn.setOperationCode(immediateOperationStepFromHost.getOperationCode());
+                    }
+                    sfeClockDAO.saveOrUpdate(clockIn);
+                    current.add(clockIn.getExternalClockDataPk());
                 }
-                
-                ExternalClockData clockOut = new ExternalClockData();
-                PropertyHelper.copyProperties(data, clockOut);
-                clockOut.setExternalClockDataPk(0);
-                clockOut.setEventOffline("F");
-                clockOut.setTransactType("O");
-                clockOut.setRStatus("A");
-                clockOut.setClockInOutTime(dateUtils.getCurrentUTCDate());
-                clockOut.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
-                clockOut.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
-                sfeClockDAO.saveOrUpdate(clockOut);
-                current.add(clockOut.getExternalClockDataPk());
-                // Update clocked out
-                data.setClockedOut("T");
-                sfeClockDAO.saveOrUpdate(data);
             }
         }
-        if ("T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+        for (ExternalClockData data : request.getExternalClockOutDataList()) {
+            boolean relatedToStep = "L".equals(data.getTimeChargeType());
+            GWorkOrderOperationSteps immediateOperationStepFromHost = null;
+            if (relatedToStep) {
+                immediateOperationStepFromHost = getImmediateOperationStepFromHost(data.getWorkOrder(), data.getStepOrder(), data.getStepOrderSub(), data.getBusinessUnit());
+            }
+
+            if(relatedToStep && immediateOperationStepFromHost == null) {
+                continue;
+            }
+
+            ExternalClockData alreadyClockedInData = sfeClockDAO.getExternalClockedInData(data.getLoginid(), data.getBusinessUnit(),
+                    data.getWorkOrder(), data.getStepOrder(), relatedToStep ? immediateOperationStepFromHost.getStepOrderSub(): null, data.getTimeChargeType());
+
+            ExternalClockData clockOut = prepareClockoutExternalClockDataToSave(data, businessUnitObj);
+            clockOut.setClockInOutTime(dateUtils.getCurrentUTCDate());
+            if(relatedToStep) {
+                clockOut.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
+                clockOut.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+                clockOut.setOperationCode(immediateOperationStepFromHost.getOperationCode());
+            }
+            sfeClockDAO.saveOrUpdate(clockOut);
+            current.add(clockOut.getExternalClockDataPk());
+            // Update clocked out
+            if(!isNull(alreadyClockedInData)) {
+                alreadyClockedInData.setClockedOut("T");
+                sfeClockDAO.saveOrUpdate(alreadyClockedInData);
+            }
+        }
+        if (shouldSendClockRecordToExternalApi(businessUnitObj) ) {
             ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
             if(clockResponse.getExternalClockData() != null && !"T".equals(clockResponse.getExternalClockData().getEventOffline())) {
                 //Display the error to the user only if Event is not offline. This will also fail clock on/off on the screen
@@ -7634,134 +8012,75 @@ public class ShopFloorService {
      * This function will push the clock data to external API - SFT Integration.
      * List<Long> current - This function sends all previously failed data to external API. However, we only need to show the error related to current clock in/out transaction to the user on screen. This parameter contains the primary key of all current clock in/out transaction
      */
-    private ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current) {
+    public ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current,
+                                                          ExternalClockSendDataToApiFromCronRequestDTO externalSendDataReqDTO,
+                                                          List<AgentLogDTO> logs) throws Exception {
         ExternalClockResponseDTO responseObj = new ExternalClockResponseDTO();
         String errorMsg = "";
-        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        GBusinessUnit buObject = null;
+        String maxWaitTimeInProperty = PropertyUtil.getSystemPropertiesValue("MAX_WAITING_TIME_FOR_API_RESPONSE");
+        int maxWaitTimeForApiResponse = Integer.parseInt(maxWaitTimeInProperty);
 
         //Get all clock data in the order they were inserted
-        List<ExternalClockData> clockDataList = sfeClockDAO.getExternalClockDataOffline(userInfo.getBusinessUnit());
+        List<ExternalClockData> clockDataList = new ArrayList<>();
+        boolean isFromCronSchedule = externalSendDataReqDTO != null && externalSendDataReqDTO.isFromCronSchedule();
+        if (isFromCronSchedule) {
+            buObject = businessUnitDAO.getGBusinessUnit(externalSendDataReqDTO.getAgentInfo().getBusinessUnit());
+            clockDataList = sfeClockDAO.getExternalClockDataOffline(null,
+                    externalSendDataReqDTO.getAgentInfo().getBusinessUnit(), true);
+        } else {
+            buObject = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+            clockDataList = sfeClockDAO.getExternalClockDataOffline(userInfo.getLoginId(),
+                    userInfo.getBusinessUnit(), false);
+        }
 
+        boolean isEventOffline = false;
         for (ExternalClockData data : clockDataList) {
-            try {
-                //LOGIN API BEGIN
-                //1. Get session token
-                URL loginUrl = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/login"); //https://avionics.demo.kronos.com/IHTTPLCE/REST/login
-                HttpURLConnection authConnection = (HttpURLConnection)loginUrl.openConnection();
-                authConnection.setRequestMethod("POST");
-                authConnection.setRequestProperty("Content-Type", "application/json");
-                authConnection.setRequestProperty("Accept", "application/json");
-                authConnection.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
+            if (isEventOffline) {
+                data.setEventOffline("T");
+                sfeClockDAO.saveOrUpdate(data);
+                continue;
+            }
 
-                authConnection.setDoOutput(true);
+            //Try to acquire lock on the current record so that the crone job does not process the record again.
+            if (sfeClockDAO.setLockOnExternalClockRecord(data.getExternalClockDataPk())) {
+                try {
+                    //LOGIN API BEGIN
+                    //1. Get session token
+                    URL loginUrl = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/login"); //https://avionics.demo.kronos.com/IHTTPLCE/REST/login
+                    HttpURLConnection authConnection = (HttpURLConnection) loginUrl.openConnection();
+                    authConnection.setRequestMethod("POST");
+                    authConnection.setRequestProperty("Content-Type", "application/json");
+                    authConnection.setRequestProperty("Accept", "application/json");
+                    authConnection.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
+                    authConnection.setConnectTimeout(maxWaitTimeForApiResponse * 1000);
+                    authConnection.setReadTimeout(maxWaitTimeForApiResponse * 1000);
+                    authConnection.setDoOutput(true);
 
-                String authPayloadJson = prepareLoginPayloadJsonString(buObject.getgBusinessUnitExt().getSftUsername(), buObject.getgBusinessUnitExt().getSftPassword());
-                //write the payload in outputstream
-                try (OutputStream os = authConnection.getOutputStream()) {
-                    byte[] input = authPayloadJson.getBytes("utf-8");
-                    os.write(input, 0, input.length);
-                }
-                String sessionToken = null;
-                int loginResponseCode = authConnection.getResponseCode();
-                if (loginResponseCode == 200) {
-                    //If we do not get any error then extract the session token from response
-                    try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(authConnection.getInputStream(), "utf-8"))) {
-                        String responseLine = null;
-                        StringBuilder response = new StringBuilder();
-                        while ((responseLine = bufferedReader.readLine()) != null) {
-                            response.append(responseLine.trim());
-                        }
-                        JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
-                        sessionToken = responseJson.get("sessionToken") + "";
-                    }
-                } else {
-                    //If we get any error then fail
-                    InputStream stream = authConnection.getErrorStream();
-                    if (stream == null) {
-                        stream = authConnection.getInputStream();
-                    }
-                    String response;
-                    try (Scanner scanner = new Scanner(stream)) {
-                        scanner.useDelimiter("\\Z");
-                        response = scanner.next();
-                    }
-                    JsonNode responseJson = JsonHelper.stringToJSON(response);
-                    ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
-                    String errorMessage = "";
-                    if (errorDetail != null) {
-                        logger.debug(String.format("7689 - Preparing to display the error message for Clock in action. Response : %s", response.toString()));
-                        //Display error message only for current clock on/in
-                        if(current.contains(data.getExternalClockDataPk())) {
-                            for (JsonNode error : errorDetail) {
-                                errorMsg += error.get("message") + "\n";
-                                errorMessage += error.get("message") + "\n";
-                            }
-                            logger.error(errorMessage);
-                            data.setErrorMsgStr(errorMessage);
-                        }
-                    }
-                }
-                //LOGIN API ENDS
-                if(sessionToken != null) {
-                    //2. Use the session token
-                    URL url = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/import?logical_name=TIP_SFE_ACTION_IMPORT&import_name=TIPSFEjson&show_success_details=true");
-                    HttpURLConnection con = (HttpURLConnection)url.openConnection();
-                    con.setRequestMethod("POST");
-                    con.setDoOutput(true);
-                    con.setDoInput(true);
-
-                    con.setRequestProperty("Content-Type", "application/json");
-                    con.setRequestProperty("Transfer-Encoding", "chunked");
-                    con.setRequestProperty("Accept", "application/json");
-                    con.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
-                    sessionToken = sessionToken.replace("\"", "");
-                    con.setRequestProperty("Authorization", "Bearer "+ sessionToken);
-
-
-                    String payloadJsonString = preparePayloadJsonString(data);
-                    //write the payload in output stream
-                    try (OutputStream os = con.getOutputStream()) {
-                        byte[] input = payloadJsonString.getBytes("utf-8");
+                    String authPayloadJson = utilService.prepareLoginPayloadJsonString(buObject.getgBusinessUnitExt().getSftUsername(), buObject.getgBusinessUnitExt().getSftPassword());
+                    //write the payload in outputstream
+                    try (OutputStream os = authConnection.getOutputStream()) {
+                        byte[] input = authPayloadJson.getBytes("utf-8");
                         os.write(input, 0, input.length);
                     }
-
-                    int responseCode = con.getResponseCode();
-                    if (responseCode == 200) {
-                        try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(con.getInputStream(), "utf-8"))) {
+                    String sessionToken = null;
+                    int loginResponseCode = authConnection.getResponseCode();
+                    if (loginResponseCode == 200) {
+                        //If we do not get any error then extract the session token from response
+                        try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(authConnection.getInputStream(), "utf-8"))) {
                             String responseLine = null;
                             StringBuilder response = new StringBuilder();
                             while ((responseLine = bufferedReader.readLine()) != null) {
                                 response.append(responseLine.trim());
                             }
-                            logger.trace(String.format("7733 - The external clock data API response is : %s for the request : %s ", response.toString(), payloadJsonString));
                             JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
-                            ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
-                            //If there is any error then display it to the user but mark the record as inactive
-                            logger.debug(String.format("7737 - Marking the errored record as inactive. Response is : %s for the request : %s ", response.toString(), payloadJsonString));
-                            if (errorDetail != null) {
-                                //Display error message only for current clock on/in
-                                logger.debug(String.format("7740 - Preparing to display the error message for Clock in/out action. " +
-                                        "Response is : %s for the request : %s ", response.toString(), payloadJsonString));
-                                if(current.contains(data.getExternalClockDataPk())) {
-                                    for (JsonNode error : errorDetail) {
-                                        errorMsg += error.get("message") + "\n";
-                                    }
-                                }
-                                if("I".equals(data.getTransactType())) {
-                                    //If we receive any validation error from API and if the record Transaction Type is "Clock In", immediately mark the record as Clocked Out since we are not going to process this record again.
-                                    //This should also prevent this record from showing under "Clocked In" transaction list
-                                    data.setClockedOut("T");
-                                }
-                            }
-                            data.setEventOffline("F");
-                            data.setRStatus("I");
+                            sessionToken = responseJson.get("sessionToken") + "";
                         }
-                        sfeClockDAO.saveOrUpdate(data);
                     } else {
-                        //If we are here that means our request did not reach the server hence mark the record as Event Offline
-                        InputStream stream = con.getErrorStream();
+                        //If we get any error then fail
+                        InputStream stream = authConnection.getErrorStream();
                         if (stream == null) {
-                            stream = con.getInputStream();
+                            stream = authConnection.getInputStream();
                         }
                         String response;
                         try (Scanner scanner = new Scanner(stream)) {
@@ -7769,63 +8088,192 @@ public class ShopFloorService {
                             response = scanner.next();
                         }
                         JsonNode responseJson = JsonHelper.stringToJSON(response);
-                        logger.debug(String.format("7769 - External clock data API is offline. HTTP response code received is : %s and The complete response is : %s", responseCode, response));
                         ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                         String errorMessage = "";
                         if (errorDetail != null) {
+                            logger.debug(String.format("7689 - Preparing to display the error message for Clock in action. Response : %s", response.toString()));
+                            if (isFromCronSchedule) {
+                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                        "Could not connect using the API credentials, system may be offline.", logs);
+                            }
                             //Display error message only for current clock on/in
-                            logger.debug(String.format("7774 - Preparing to display the error message for Clock in/out action. " +
-                                    "Response is : %s for the request : %s ", response.toString(), payloadJsonString));
                             if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
                                     errorMsg += error.get("message") + "\n";
                                     errorMessage += error.get("message") + "\n";
                                 }
+                                if (errorMessage.length() > 0) {
+                                    errorMessage = "Message from SFT:\n" + errorMessage;
+                                }
                                 logger.error(errorMessage);
                                 data.setErrorMsgStr(errorMessage);
                             }
                         }
-                        data.setEventOffline("T");
-                        sfeClockDAO.saveOrUpdate(data);
                     }
-                    con.disconnect();
-                } else {
-                    //If there is issue in configuration, set eventoffline to T
-                    logger.debug("Configuration issue detected in the external API recipient. Setting Event Offline to True");
+                    //LOGIN API ENDS
+                    if (sessionToken != null) {
+                        //2. Use the session token
+                        URL url = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/import?logical_name=TIP_SFE_ACTION_IMPORT&import_name=TIPSFEjson&show_success_details=true");
+                        HttpURLConnection con = (HttpURLConnection) url.openConnection();
+                        con.setRequestMethod("POST");
+                        con.setDoOutput(true);
+                        con.setDoInput(true);
+
+                        con.setRequestProperty("Content-Type", "application/json");
+                        con.setRequestProperty("Transfer-Encoding", "chunked");
+                        con.setRequestProperty("Accept", "application/json");
+                        con.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
+                        sessionToken = sessionToken.replace("\"", "");
+                        con.setRequestProperty("Authorization", "Bearer " + sessionToken);
+                        con.setConnectTimeout(maxWaitTimeForApiResponse * 1000);
+                        con.setReadTimeout(maxWaitTimeForApiResponse * 1000);
+
+                        String payloadJsonString = preparePayloadJsonString(data);
+                        //write the payload in output stream
+                        try (OutputStream os = con.getOutputStream()) {
+                            byte[] input = payloadJsonString.getBytes("utf-8");
+                            os.write(input, 0, input.length);
+                        }
+
+                        int responseCode = con.getResponseCode();
+                        if (responseCode == 200) {
+                            if (isFromCronSchedule) {
+                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                        "Connection Successful, beginning data sync.", logs);
+                            }
+                            try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(con.getInputStream(), "utf-8"))) {
+                                String responseLine = null;
+                                StringBuilder response = new StringBuilder();
+                                while ((responseLine = bufferedReader.readLine()) != null) {
+                                    response.append(responseLine.trim());
+                                }
+                                logger.trace(String.format("7733 - The external clock data API response is : %s for the request : %s ", response.toString(), payloadJsonString));
+                                JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
+                                ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+                                //If there is any error then display it to the user but mark the record as inactive
+                                logger.debug(String.format("7737 - Marking the errored record as inactive. Response is : %s for the request : %s ", response.toString(), payloadJsonString));
+                                String errorMessage = "";
+                                if (errorDetail != null) {
+                                    //Display error message only for current clock on/in
+                                    logger.debug(String.format("7740 - Preparing to display the error message for Clock in/out action. " +
+                                            "Response is : %s for the request : %s ", response.toString(), payloadJsonString));
+                                    errorMessage = getErrorMessageFromErrorDetail(errorDetail);
+                                    if (current.contains(data.getExternalClockDataPk())) {
+                                        errorMsg += errorMessage;
+                                        data.setErrorMsgStr(errorMsg);
+                                    }
+                                    if ("I".equals(data.getTransactType())) {
+                                        //If we receive any validation error from API and if the record Transaction Type is "Clock In", immediately mark the record as Clocked Out since we are not going to process this record again.
+                                        //This should also prevent this record from showing under "Clocked In" transaction list
+                                        data.setClockedOut("T");
+                                    }
+                                }
+                                if (isFromCronSchedule && errorDetail != null) {
+                                    agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                            errorMessage, logs);
+                                    data.setrStatus("E");
+                                } else {
+                                    data.setrStatus("I");
+                                }
+                                data.setEventOffline("F");
+                            }
+                            sfeClockDAO.saveOrUpdate(data);
+                            if (isFromCronSchedule) {
+                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                        "Update External Clock data" +
+                                                " LoginId: " + data.getLoginid() +
+                                                " Work Order: " + data.getWorkOrder() +
+                                                " Step Order: " + data.getStepOrder() + " Sub Step Order: " + data.getStepOrderSub(), logs);
+                            }
+                        } else {
+                            //If we are here that means our request did not reach the server hence mark the record as Event Offline
+                            InputStream stream = con.getErrorStream();
+                            if (stream == null) {
+                                stream = con.getInputStream();
+                            }
+                            String response;
+                            try (Scanner scanner = new Scanner(stream)) {
+                                scanner.useDelimiter("\\Z");
+                                response = scanner.next();
+                            }
+                            JsonNode responseJson = JsonHelper.stringToJSON(response);
+                            logger.debug(String.format("7769 - External clock data API is offline. HTTP response code received is : %s and The complete response is : %s", responseCode, response));
+                            ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+                            String errorMessage = "";
+                            if (errorDetail != null) {
+                                //Display error message only for current clock on/in
+                                logger.debug(String.format("7774 - Preparing to display the error message for Clock in/out action. " +
+                                        "Response is : %s for the request : %s ", response.toString(), payloadJsonString));
+                                if (current.contains(data.getExternalClockDataPk())) {
+                                    for (JsonNode error : errorDetail) {
+                                        errorMsg += error.get("message") + "\n";
+                                        errorMessage += error.get("message") + "\n";
+                                    }
+                                    if (errorMessage.length() > 0) {
+                                        errorMessage = "Message from SFT:\n" + errorMessage;
+                                    }
+                                    logger.error(errorMessage);
+                                    data.setErrorMsgStr(errorMessage);
+                                }
+                            }
+                            if (isFromCronSchedule) {
+                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                        "Could not connect using the API credentials, system may be offline.", logs);
+                            }
+                            data.setEventOffline("T");
+                            sfeClockDAO.saveOrUpdate(data);
+                            isEventOffline = true;
+                        }
+                        con.disconnect();
+                    } else {
+                        //If there is issue in configuration, set eventoffline to T
+                        logger.debug("Configuration issue detected in the external API recipient. Setting Event Offline to True");
+                        if (isFromCronSchedule) {
+                            agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                    "Could not connect using the API credentials, system may be offline.", logs);
+                        }
+                        data.setEventOffline("T");
+                        data.setErrorMsgStr("SFT System unresponsive");
+                        sfeClockDAO.saveOrUpdate(data);
+                        isEventOffline = true;
+                    }
+                } catch (SocketTimeoutException timeoutException) {
+                    processTimeoutFauiler(data, externalSendDataReqDTO, logs);
+                    isEventOffline = true;
+                } catch (Exception e) {
+                    if (current.contains(data.getExternalClockDataPk())) {
+                        //Return the error only for current transaction
+                        errorMsg = e.getMessage();
+                        data.setErrorMsgStr(errorMsg);
+                    }
+                    logger.error("External Clock API Call Error: " + errorMsg, e);
+                    if (isFromCronSchedule) {
+                        agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                "Processing External Clock data Failed " + e.getMessage(), logs);
+                    }
+                    //If we come here than chances are external system is offline
                     data.setEventOffline("T");
-                    data.setErrorMsgStr("System unresponsive");
                     sfeClockDAO.saveOrUpdate(data);
-                }
-            } catch (Exception e) {
-                if(current.contains(data.getExternalClockDataPk())) {
-                    //Return the error only for current transaction
-                    errorMsg = e.getMessage();
-                }
-                logger.error("External Clock API Call Error: " + errorMsg, e);
-                //If we come here than chances are external system is offline
-                data.setEventOffline("T");
-                sfeClockDAO.saveOrUpdate(data);
-            } finally {
-                if(current.contains(data.getExternalClockDataPk())) {
-                    //Return the response only for current transaction
-                    responseObj.setExternalClockData(data);
-                    if(!StringHelper.isNullorEmpty(errorMsg)) {
-                        responseObj.setMessage("External Clock API Call Error: "+errorMsg);
+                } finally {
+                    sfeClockDAO.releaseLockOnExternalClockRecord(data.getExternalClockDataPk());
+                    if (current.contains(data.getExternalClockDataPk())) {
+                        //Return the response only for current transaction
+                        responseObj.setExternalClockData(data);
+                        if (!StringHelper.isNullorEmpty(errorMsg)) {
+                            responseObj.setMessage("External Clock API Call Error: " + errorMsg);
+                        }
                     }
                 }
             }
         }
         return responseObj;
-    }
-
-    private String prepareLoginPayloadJsonString(String username, String password) {
-        ObjectMapper mapper = new ObjectMapper();
-        ObjectNode payloadJson = mapper.createObjectNode();
-        ObjectNode authentication = mapper.createObjectNode();
-        authentication.put("username", username);
-        authentication.put("password", password);
-        payloadJson.set("authentication", authentication);
-        return payloadJson.toString();
     }
 
     /**
@@ -7865,10 +8313,10 @@ public class ShopFloorService {
         if (!isNull(data.getWorkOrder())) {
             action.put("orderNum", data.getWorkOrder());
         }
-        if (!isNull(data.getStepOrder())) {
+        if (!isNull(data.getStepOrder()) && data.getStepOrder() != 0) {
             action.put("operationNum", data.getStepOrder());
         }
-        if (!isNull(data.getStepOrderSub())) {
+        if (!isNull(data.getStepOrderSub()) && data.getStepOrderSub() != 0) {
             action.put("activityNum", data.getStepOrderSub());
         }
         payloadJson.set("action", action);
@@ -7881,7 +8329,7 @@ public class ShopFloorService {
      * @param sfeClock
      * @return returns error message if anything is failed.
      */
-    private String saveInExternalClock(SfeClock sfeClock) {
+    private String saveInExternalClock(SfeClock sfeClock) throws Exception {
         GWorkOrderOperationSteps immediateOperationStepFromHost =
                 getImmediateOperationStepFromHost(sfeClock.getWorkOrder(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub(), sfeClock.getBusinessUnit());
         if (!isNull(immediateOperationStepFromHost)) {
@@ -7902,19 +8350,25 @@ public class ShopFloorService {
         PropertyHelper.copyProperties(sfeClock, extClock);
             extClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
         extClock.setTimeChargeType("L");
-        extClock.setEventOffline("F");
+        if(isSetEventOffLine(businessUnit)) {
+            extClock.setEventOffline("T");
+        } else {
+            extClock.setEventOffline("F");
+        }
         extClock.setClockedOut("F");
-        extClock.setRStatus("A");
+        extClock.setrStatus("A");
+        extClock.setIsLocked("F");
         extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
-            extClock.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
-            extClock.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+        extClock.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
+        extClock.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+        extClock.setOperationCode(immediateOperationStepFromHost.getOperationCode());
         if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
             alreadyClockedIn.setClockedOut("T");
             sfeClockDAO.saveOrUpdate(alreadyClockedIn);
         }
         sfeClockDAO.saveOrUpdate(extClock);
 
-        if ("T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+        if (shouldSendClockRecordToExternalApi(businessUnit)) {
             List<Long> current = new ArrayList<>();
             current.add(extClock.getExternalClockDataPk());
             ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
@@ -7927,6 +8381,13 @@ public class ShopFloorService {
         
                 return null;
             }
+            
+            
+    public boolean shouldSendClockRecordToExternalApi(GBusinessUnit businessUnit) {
+        return businessUnit != null && businessUnit.getgBusinessUnitExt() != null 
+                && "T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt()) 
+                && "T".equals(businessUnit.getgBusinessUnitExt().getEnableExternalLink());
+    }
 
     private void setMrpObject(UpdateWorkOrderOperationStepsRequestDTO mrpObject,
                               WorkOrderOperationsResponseDTO operation, WoOperationStepCompletionQtyUpdateRequestDTO request) {
@@ -7963,7 +8424,7 @@ public class ShopFloorService {
         return !serialNumbers.isEmpty() || !isSerializedWo;
     }
 
-    private void processPerviouslySuppressedStepsToPerformMrbUpload(WoOperationStepCompletionQtyUpdateRequestDTO request,
+    private void processPerviouslySuppressedStepsToPerformMrbUpload(Session session, WoOperationStepCompletionQtyUpdateRequestDTO request,
                                                                     List <WorkOrderOperationsResponseDTO> operationList) throws Exception {
         for (WorkOrderOperationsResponseDTO operation : operationList) {
             boolean isSameStepOrderAsOfRequest = operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder();
@@ -7973,10 +8434,10 @@ public class ShopFloorService {
                 UpdateWorkOrderOperationStepsRequestDTO mrpObject = new UpdateWorkOrderOperationStepsRequestDTO();
                 List<String> serialNumbers = new ArrayList<>();
                 if (request.isSerializedWorkOrder()) {
-                    serialNumbers = getNotEmptyAndDistinctSerialNumbersOfWO(operation.getWorkOrder(), operation.getBusinessUnit());
+                    serialNumbers = getNotEmptyAndDistinctSerialNumbersOfWO(operation.getWorkOrder(), operation.getBusinessUnit(), session);
                 }
                 if (hasSerialsOrNonSerializedWo(serialNumbers, request.isSerializedWorkOrder())) {
-                    setAndCreateOutboundRecord(mrpObject, operation, request, serialNumbers);
+                    setAndCreateOutboundRecord(mrpObject, operation, request, serialNumbers, session);
                 }
             }
         }
@@ -8123,7 +8584,7 @@ public class ShopFloorService {
                 .filter(item -> item.getStepOrder()== stepOrder)
                 .collect(Collectors.toList());
         int lastIndex = operationListOfSameStepOrderAsOfReq.size() - 1;
-        return operationListOfSameStepOrderAsOfReq.size() == 1 || subStepOrder == operationListOfSameStepOrderAsOfReq.get(lastIndex).getStepOrderSub();
+        return lastIndex < 0 || operationListOfSameStepOrderAsOfReq.size() == 1 || subStepOrder == operationListOfSameStepOrderAsOfReq.get(lastIndex).getStepOrderSub();
     }
 
 
@@ -8147,7 +8608,7 @@ public class ShopFloorService {
         return opStepList.stream().anyMatch(operation -> "F".equals(operation.getFromHost()) && !"C".equals(operation.getOperationStatus()));
     }
 
-    public void processToCreateOutboundRecord(WoOperationStepCompletionQtyUpdateRequestDTO request,
+    public void processToCreateOutboundRecord(Session session, WoOperationStepCompletionQtyUpdateRequestDTO request,
                                               WorkOrderOperationsResponseDTO operationStep,
                                               List<WorkOrderOperationsResponseDTO> opStepListSegment,
                                               boolean hasIncompleteNonHostOperation) throws Exception {
@@ -8157,19 +8618,21 @@ public class ShopFloorService {
             if (checkCommonEligibilityToPerformMrbUpload(operationStep)) {
                 List<String> serialNumbers = new ArrayList<>();
                 if (request.isSerializedWorkOrder()) {
-                    serialNumbers = getNotEmptyAndDistinctSerialNumbersOfWO(operationStep.getWorkOrder(), operationStep.getBusinessUnit());
+                    serialNumbers = getNotEmptyAndDistinctSerialNumbersOfWO(operationStep.getWorkOrder(), operationStep.getBusinessUnit(), session);
                 }
                 if (hasSerialsOrNonSerializedWo(serialNumbers, request.isSerializedWorkOrder())) {
-                    setAndCreateOutboundRecord(mrpObject, operationStep, request, serialNumbers);
+                    setAndCreateOutboundRecord(mrpObject, operationStep, request, serialNumbers, session);
                 }
             } else if ("F".equals(operationStep.getFromHost())) {
-                processPerviouslySuppressedStepsToPerformMrbUpload(request, opStepListSegment);
+                processPerviouslySuppressedStepsToPerformMrbUpload(session, request, opStepListSegment);
             }
         }
     }
 
-    private List<String> getNotEmptyAndDistinctSerialNumbersOfWO(String workOrder, String businessUnit) {
-        List<GSerialAssign> serialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder, businessUnit);
+    private List<String> getNotEmptyAndDistinctSerialNumbersOfWO(String workOrder, String businessUnit, Session session) {
+        List<GSerialAssign> serialAssignList = session != null 
+                ? gSerialAssignDAO.getGSerialAssignRecords(session, workOrder, businessUnit)
+                : gSerialAssignDAO.getGSerialAssignRecords(workOrder, businessUnit);
         List<String> serialNumbers = serialAssignList.stream()
                 .map(GSerialAssign::getSerialnum)
                 .filter(serialNum -> !isNullorEmpty(serialNum))
@@ -8180,9 +8643,51 @@ public class ShopFloorService {
     public void setAndCreateOutboundRecord(UpdateWorkOrderOperationStepsRequestDTO mrpObject,
                                             WorkOrderOperationsResponseDTO opStep,
                                             WoOperationStepCompletionQtyUpdateRequestDTO request,
-                                            List<String> serialNumbers) throws Exception {
+                                            List<String> serialNumbers, Session session) throws Exception {
         setMrpObject(mrpObject, opStep, request);
-        doMrbUploadCreate(mrpObject, serialNumbers);
+        doMrbUploadCreate(session, mrpObject, serialNumbers);
+    }
+
+    public ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current) throws Exception {
+        return sendDataToExternalAPI(current, null, null);
+    }
+
+    private String getErrorMessageFromErrorDetail(ArrayNode errorDetail) {
+        String errorMessage = "";
+        for (JsonNode error : errorDetail) {
+            errorMessage += error.get("message") + "\n";
+        }
+        return errorMessage;
+    }
+
+    public ExternalClockData prepareClockoutExternalClockDataToSave(ExternalClockData extClockData, GBusinessUnit buObj) {
+        ExternalClockData externalClockDataToSave = new ExternalClockData();
+        PropertyHelper.copyProperties(extClockData, externalClockDataToSave);
+        externalClockDataToSave.setExternalClockDataPk(0);
+        if (isSetEventOffLine(buObj)) {
+            externalClockDataToSave.setEventOffline("T");
+        } else {
+            externalClockDataToSave.setEventOffline("F");
+        }
+        externalClockDataToSave.setTransactType("O");
+        externalClockDataToSave.setrStatus("A");
+        externalClockDataToSave.setIsLocked("F");
+        return externalClockDataToSave;
+    }
+
+    private void processTimeoutFauiler(ExternalClockData externalClockData,
+                                       ExternalClockSendDataToApiFromCronRequestDTO externalSendDataFromCronReqDTO,
+                                       List<AgentLogDTO> logs) throws Exception {
+        logger.debug("System did not receive a valid response within the time limit, flagging record as timed out.");
+        if (externalSendDataFromCronReqDTO != null) {
+            agentLog.addAgentLogDetails(externalSendDataFromCronReqDTO.getAgentInfo(), externalSendDataFromCronReqDTO.getLogId(),
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                    "System did not receive a valid response within the time limit, flagging record as timed out.", logs);
+        }
+        externalClockData.setEventOffline("T");
+        externalClockData.setrStatus("T");
+        externalClockData.setErrorMsgStr("Record has exceeded the time out, and will no longer be processed");
+        sfeClockDAO.saveOrUpdate(externalClockData);
     }
 }
 

@@ -10,8 +10,8 @@
                 <param name="sequence">G_CHAR_MNGMNT_PART_NUM_REL_SEQ</param>
             </generator>
         </id>
-        <property name="partNumber" type="string" not-null="true">
-            <column length="50" name="PART_NUMBER"/>
+        <property name="partNumber" type="string">
+            <column length="50" name="PART_NUMBER" not-null="true"/>
         </property>
         <property name="partRevision" type="string">
             <column length="20" name="PART_REVISION">
@@ -26,6 +26,9 @@
         </property>
         <property name="gCharManagementPk" type="long">
             <column name="G_CHAR_MANAGEMENT_PK" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
         </property>
     </class>
 

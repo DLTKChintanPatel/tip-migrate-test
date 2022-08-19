@@ -1247,7 +1247,6 @@
 				<reportElement positionType="Float" x="2" y="41" width="554" height="39" uuid="e4d0309a-c527-44d2-9c51-e3380c8c002b">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($P{isTraceable})]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{inspectorRemarksData}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["RIInstructionRemarksReport.jasper"]]></subreportExpression>

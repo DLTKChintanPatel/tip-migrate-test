@@ -1,4 +1,4 @@
-// LINT_TAG FF8CBE72563C51944939F56747B84D628D7FE23BF99931E7AFAC323BAF6F41FC
+// LINT_TAG 9A0D11EC5659676130F3BC95F1EB8AE17C193A99D3426BE1FFC708E42C47882F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.IpReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IpAbbreviatedCriteriaDTO;
@@ -248,7 +249,9 @@ public class IpInspectionReportService {
             ipRecord.setDateModified(dateUtils.convertToBuTimeZone(ipRecord.getDateModified(), buTimeZoneId));
             ipRecordDataSource.add(ipRecord);
 
-            IpType ipType = ipRecordDetail.getIpTypeObj();
+            //for the report settings, we need to use the latest IP Type revision instead of the revision used when
+            //the inspection was created.
+            IpType ipType = inspectionDAO.retrieveLatestIpTypeRevision(ipRecord.getTypeCode(), ipRecord.getBusinessUnit());
             if(!isNull(ipType)) {
                 addPageHeader = ipType.getAddPageHeader();
                 addPageFooter = ipType.getAddPageFooter();
@@ -292,7 +295,7 @@ public class IpInspectionReportService {
                         false);
                 if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
                     inspectorRemarks = memoResponseDTO.getText();
-                    ipRecord.setLotResultText(inspectorRemarks);
+                    ipRecord.setLotResultText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(inspectorRemarks)));
                 }
             }
 
@@ -320,7 +323,7 @@ public class IpInspectionReportService {
                     memoTxt = ipCriteria.getInstructions();
                 }
                 if ( StringUtils.isNotBlank(memoTxt)) {
-                    memoTxt = "<html><body>" + memoTxt + "</body></html>";
+                    memoTxt = StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoTxt));
                     ipCriteriaRecord.setInstructions(memoTxt);
                 }
                 // Results
@@ -330,7 +333,7 @@ public class IpInspectionReportService {
                 ipCriteriaRecord.setAttachmentList(attachmentFileNamesForCriteriaSubReport);
                 memoTxt = ipCriteria.getResult();
                 if ( StringUtils.isNotBlank(memoTxt)) {
-                    memoTxt = "<html><body>" + memoTxt + "</body></html>";
+                    memoTxt = StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoTxt));
                     ipCriteriaRecord.setResult(memoTxt);
                 }
                 // num results

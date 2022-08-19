@@ -1,4 +1,4 @@
-// LINT_TAG 82000D37DAC0A6E699BD2A3A48765EF4FA158C033E7B885D0F0B6B120D46AAAB
+// LINT_TAG 5784E153D91A8857F8AE8AC595C941564F060C5935DE895155CE3CD7E849A7A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -425,7 +425,9 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append("rc.ALTERNATE, ");
         sql.append("rc.G_ROUTE_CODE_PK, ");
         sql.append("rc.PLAN_NUMBER, ");
-        sql.append("rc.PLAN_REVISION ");
+        sql.append("rc.PLAN_REVISION, ");
+        sql.append("G_MANUFACTURING_PLAN.PART_NUMBER, ");
+        sql.append("G_MANUFACTURING_PLAN.PART_REVISION ");
         sql.append(" FROM G_ROUTE_CODE rc ");
 
 //        if(!StringHelper.isNullorEmpty(req.getOperationCode()) 
@@ -437,6 +439,7 @@ public class GRouteCodeDAO extends BaseDAO{
 //                || !StringHelper.isNullorEmpty(req.getSkillLevel())){
             sql.append(GRouteCodeDAO.getSQLToJoinRouteOperationStepsAndRouteCode("rc", "op", true, null));
             sql.append(" LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = op.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT = op.BUSINESS_UNIT) ");
+            sql.append(" LEFT JOIN G_MANUFACTURING_PLAN ON (rc.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER AND rc.PLAN_REVISION = G_MANUFACTURING_PLAN.PLAN_REVISION AND rc.BUSINESS_UNIT = G_MANUFACTURING_PLAN.BUSINESS_UNIT) ");
 //        }
 //        if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc()))
         
@@ -609,6 +612,22 @@ public class GRouteCodeDAO extends BaseDAO{
             }
         }
 
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+            if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
+                sql.append(" AND G_MANUFACTURING_PLAN.PART_NUMBER LIKE :partNumber ");
+            }else{
+                sql.append(" AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber ");
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getPartRevision())){
+            if(req.getPartRevision().contains("%") || req.getPartRevision().contains("_")){
+                sql.append(" AND G_MANUFACTURING_PLAN.PART_REVISION LIKE :partRevision ");
+            }else{
+                sql.append(" AND G_MANUFACTURING_PLAN.PART_REVISION = :partRevision ");
+            }
+        }
+
         if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("AND ROWNUM <= :maxRecordCount \n ");
         }
@@ -713,6 +732,12 @@ public class GRouteCodeDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc())){
             query.setParameter("workCenterDesc", req.getWorkCenterDesc()); 
         }
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+            query.setParameter("partNumber", req.getPartNumber());
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartRevision())){
+            query.setParameter("partRevision", req.getPartRevision());
+        }
         if (limit > 0) {
             query.setParameter("maxRecordCount", limit);
         }
@@ -757,8 +782,8 @@ public class GRouteCodeDAO extends BaseDAO{
         } else {
             cr.add(Restrictions.isNull("mrpRouteRev"));
         }
-        
-        if (!StringHelper.isNullorEmpty(alternate)) {
+
+        if (alternate != null) {
             cr.add(Restrictions.eq("alternate", alternate));
         } else {
             cr.add(Restrictions.isNull("alternate"));

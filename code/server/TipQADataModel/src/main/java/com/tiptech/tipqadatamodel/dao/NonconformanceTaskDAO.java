@@ -1,4 +1,4 @@
-// LINT_TAG AEC00C839A5B91B2E1BAF008F26FB8315187EC9552D4EB5D46F7C9B1BD8E7B9B
+// LINT_TAG 9739F82BCC398AE6E9FD0971FD50D4B65400516FC5D8F5071593794FAE79869B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -12,14 +12,6 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.sql.SQLException;
-import java.sql.Timestamp;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -30,6 +22,16 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import static java.util.Objects.isNull;
 
 
 @Repository(value = "NonconformanceTaskDAO")
@@ -678,6 +680,17 @@ public class NonconformanceTaskDAO extends BaseDAO{
         cr.add(Restrictions.eq("RStatus", "A"));
         NcTaskCode response = (NcTaskCode) cr.uniqueResult();  
         return response;
+    }
+    public List<NcTypeTaskPlanTemplate> getTaskPlanTemplate(String ncType, List<String> dispositionCodes, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> queryConditionList = new ArrayList<>();
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "ncType", ncType));
+        if(dispositionCodes != null && dispositionCodes.size() > 0){
+            queryConditionList.add(new QueryCondition(ConditionType.IN, "disposition", dispositionCodes));
+        }
+        List<NcTypeTaskPlanTemplate> ncTypeTaskPlanTemplates = queryList(NcTypeTaskPlanTemplate.class, queryConditionList,session);
+        return ncTypeTaskPlanTemplates;
     }
     
 }

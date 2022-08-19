@@ -7,8 +7,11 @@
 package com.tiptech.api.security;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
+import com.tiptech.tipqaservices.service.SerialNumberRangeService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.security.TipUser;
 import java.util.ArrayList;
@@ -28,10 +31,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController(value="LoginControllerAPI")
 public class LoginController {
@@ -43,6 +43,9 @@ public class LoginController {
     
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private SerialNumberRangeService serialNumberRangeService;
     
        
     @RequestMapping(value = "/api/login", method = RequestMethod.PUT)
@@ -95,5 +98,22 @@ public class LoginController {
                 session.setMaxInactiveInterval(defaultInactiveUserTime * 60);
             }
         }
+    }
+
+    @RequestMapping(value = "/api/getSerialNumberRange", method = RequestMethod.PUT)
+    public @ResponseBody
+    SerialNumberRangeResponseDTO getSerialNumberRange(@RequestBody SerialNumberRangeRequestDTO req){
+        SerialNumberRangeResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = serialNumberRangeService.getSerialNumberRange(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SerialNumberRangeResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
     }
 }

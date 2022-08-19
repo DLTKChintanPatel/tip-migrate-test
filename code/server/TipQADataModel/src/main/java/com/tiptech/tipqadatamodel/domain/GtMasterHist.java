@@ -186,7 +186,9 @@ public class GtMasterHist  extends DomainBase {
     private String hostMrpType;
     private String hostOrganization;
 
-    public GtMasterHist() {
+    private String useAssetStockLocRel;
+
+    public GtMasterHist() { this.useAssetStockLocRel = "F";
     }
 
 	
@@ -1210,6 +1212,14 @@ public class GtMasterHist  extends DomainBase {
 
     public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe) {
         this.initMachHandlExpInSfe = initMachHandlExpInSfe;
+    }
+
+    public String getUseAssetStockLocRel() {
+        return useAssetStockLocRel;
+    }
+
+    public void setUseAssetStockLocRel(String useAssetStockLocRel) {
+        this.useAssetStockLocRel = useAssetStockLocRel;
     }
 }
 

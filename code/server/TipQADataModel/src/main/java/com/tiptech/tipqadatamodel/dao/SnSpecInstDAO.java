@@ -1,4 +1,4 @@
-// LINT_TAG 5D5FFC56E8BDB9C63FCD48568279E84F6995E76CE95548A7D476A65E800D37B2
+// LINT_TAG A10ABFFD8458B7E6F36A0243CCD225AB26F94A47059A12458C8AFA75A853E91
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -59,7 +59,7 @@ public class SnSpecInstDAO extends BaseDAO {
                 "  SELECT SI.*\n" + "    FROM SN_TRANS_SPEC_INST_REL SREL\n" + "         LEFT JOIN " +
                         "SN_SPEC_INSTRUCTIONS SI\n" + "             ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN\n" +
                         "                 AND SI.SPEC_INST_REV = SREL.SPEC_INST_REV\n" + "                 AND SI" +
-                        ".BUSINESS_UNIT = SREL.BUSINESS_UNIT)\n" + "   WHERE SREL.SNSN = :snsn AND SREL.REVISION = " +
+                        ".BUSINESS_UNIT = SREL.ORG_BUSINESS_UNIT)\n" + "   WHERE SREL.SNSN = :snsn AND SREL.REVISION = " +
                         ":revision AND SREL.BUSINESS_UNIT = :businessUnit \n" + "ORDER BY SI.SPEC_INST_ORDER ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -401,10 +401,17 @@ public class SnSpecInstDAO extends BaseDAO {
     }
 
     public Long maxRevisionOfASpecificInstruction(long specInstSn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return maxRevisionOfASpecificInstruction(session, specInstSn, businessUnit);
+    }
+
+    public Long maxRevisionOfASpecificInstruction(Session session, long specInstSn, String businessUnit) {
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT MAX(SPEC_INST_REV) AS MAXREV FROM SN_SPEC_INSTRUCTIONS WHERE SPEC_INST_SN = :specInstSn AND BUSINESS_UNIT = :bu ");
 
-        Session session = sessionFactory.getCurrentSession();
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addScalar("MAXREV", StandardBasicTypes.LONG);
         query.setParameter("bu", businessUnit);

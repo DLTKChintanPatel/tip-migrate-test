@@ -683,7 +683,7 @@ public class CustomDataCaptureController {
     }
 
     @RequestMapping(value = "sn/dataCapture/saveDataInBatches", method = RequestMethod.PUT)
-    public @ResponseBody CustomElementsSaveInBatchResponseDTO saveCustomElementDataForSn(@RequestBody CustomElementsSaveInBatchRequestDTO request) {
+    public @ResponseBody CustomElementsSaveInBatchResponseDTO saveCustomElementDataInBatchesForSn(@RequestBody CustomElementsSaveInBatchRequestDTO request) {
         CustomElementsSaveInBatchResponseDTO response = null;
         try {
             if(request != null && request.validate()){

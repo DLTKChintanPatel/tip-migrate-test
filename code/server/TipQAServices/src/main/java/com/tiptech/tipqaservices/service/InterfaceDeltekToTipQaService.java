@@ -1,4 +1,4 @@
-// LINT_TAG 3EA6BECDE65FFCF4FD21F9A04DECDD157A924FC0681512E73FC4130A496D74B0
+// LINT_TAG F698AB1E02DF4D35618C3DEFDAC56FC6581C000E592D74FD71602F36D7234EBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDeltekViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.SerialDAO;
 import com.tiptech.tipqadatamodel.dao.StgAltItemDAO;
 import com.tiptech.tipqadatamodel.dao.StgAslDAO;
 import com.tiptech.tipqadatamodel.dao.StgBomDAO;
@@ -41,7 +42,6 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
@@ -80,14 +80,7 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
-import com.tiptech.tipqadatamodel.util.AgentLog;
-import com.tiptech.tipqadatamodel.util.AgentUtil;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
+import com.tiptech.tipqadatamodel.util.*;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -97,7 +90,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
 
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
@@ -210,9 +202,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     private MemoService memoService;
 
     @Autowired
-    private SerialNumberRangeService serialNumberRangeService;
-
-    @Autowired
     private StgSerialAssignDAO stgSerialAssignDAO;
 
     @Autowired
@@ -220,6 +209,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     private GProjectTaskDAO gProjectTaskDAO;
+
+    @Autowired
+    private SerialDAO serialDAO;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
@@ -235,6 +227,17 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return true;
     }
 
+    private StgWorkOrder getWorkOrderInSystem(String workOrder, String businessUnit) {
+        StgWorkOrder workOrderInSystem = null;
+        StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, workOrder, "A");
+        workOrderInSystem = stgWorkOrder;
+        if(isNull(stgWorkOrder)) {
+            GWorkOrders gWorkOrders = stgWorkOrderDAO.getWorkOrder(businessUnit, workOrder);
+            workOrderInSystem = new StgWorkOrder(); //Should be a facade instead of StgWO object. TODO - in future and not 2 days before hotfix.
+            PropertyHelper.copyProperties(gWorkOrders, workOrderInSystem);
+        }
+        return workOrderInSystem;
+    }
 
     @Override
     public Boolean processAgentBom(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
@@ -873,20 +876,19 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         boolean shouldProcessRecord = populateBomUpperFormView(bomUpper, upperQueryResult, agentInfo, logId, logs);
                         if(shouldProcessRecord) {
                             String workOrder = bomUpper.getWorkOrder();
-                            boolean isWorkOrderExist = isWorkOrderExist(workOrder, agentInfo.getBusinessUnit());
+                            /*boolean isWorkOrderExist = isWorkOrderExist(workOrder, agentInfo.getBusinessUnit());
                             if (!isWorkOrderExist) {
-    //                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-    //                                    "Work Order BOM record coming to the interface before Work Order", logs);
-    //                            continue;
-//                                processAgentWorkOrder(agentInfo, logId, workOrder);
-                                currentDate = null;
+                                continue;
+                            }*/
+                            StgWorkOrder workOrderObjectInSystem = getWorkOrderInSystem(workOrder, agentInfo.getBusinessUnit());
+                            if (isNull(workOrderObjectInSystem)) {
                                 continue;
                             }
                             bomUpper.generateDefaultValues(agentInfo);
                             bomUpper.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                             hostRecordDate = bomUpper.getHostLastModifiedDate();
                             stgBomDAO.saveBomUpper(bomUpper, true, logId, agentInfo, logs);
-                            processWorkOrderBomLower(agentInfo, logId, agentOptions, logs, workOrder, lowerViewName, bomUpper.getBomUpperId());
+                            processWorkOrderBomLower(agentInfo, logId, agentOptions, logs, workOrderObjectInSystem, lowerViewName, bomUpper.getBomUpperId());
                             if (!isNull(hostRecordDate) && !isNull(currentDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                                 currentDate = hostRecordDate;
                             }
@@ -911,7 +913,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
 
-    private void populateBomLowerIdFromView(StgBomLower stgBomLower, Object[] lowerQueryResult) {
+    private void populateBomLowerIdFromView(StgWorkOrder workOrderInSystem, StgBomLower stgBomLower, Object[] lowerQueryResult) {
         if(lowerQueryResult != null && lowerQueryResult.length > 0) {
             Number llOrder = (Number) lowerQueryResult[0];
             if(llOrder != null) {
@@ -952,11 +954,24 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             stgBomLower.setPhantomNextAssembly(StringHelper.getStringValueFromQueryResult(lowerQueryResult[29]));
             stgBomLower.setEcpNumber((lowerQueryResult[30] != null) ? String.valueOf(lowerQueryResult[30]) : null);
             stgBomLower.setLlCustMtsn((lowerQueryResult[31] != null) ? Long.valueOf(String.valueOf(lowerQueryResult[31])) : null);
+
+            if("A".equalsIgnoreCase(stgBomLower.getLlQtyType()) &&
+                    stgBomLower.getLlQuantity() != null && workOrderInSystem.getOrderQty() != null &&
+                    (BigDecimal.ZERO.compareTo(workOrderInSystem.getOrderQty()) != 0)) {
+                /**
+                 * Quantity Type explanation below :
+                 *      A = 'Quantity Per Assembly' - Number of components required to make 1 assembly
+                 *      R = 'Quantity As Required' - Always '0' by default, adjusted during manufacturing as component is needed.
+                 *      O = 'Quantity Per Order' - A fixed number of components this assembly will require in total.
+                 */
+                BigDecimal correctLLQty = stgBomLower.getLlQuantity().divide(workOrderInSystem.getOrderQty());
+                stgBomLower.setLlQuantity(correctLLQty);
+            }
         }
     }
 
     public Boolean processWorkOrderBomLower(AgentInfoDTO agentInfo, long logId, DeltekToQAOptions agentOptions, List<AgentLogDTO> logs,
-                                            String workOrder,String viewName, long bomUpperId) {
+                                            StgWorkOrder workOrder,String viewName, long bomUpperId) {
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "Started Work Order Bom Lower", logs);
         Boolean response = false;
@@ -968,7 +983,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     StgBomLower stgBomLower = new StgBomLower();
                     stgBomLower.generateDefaultValues(agentInfo);
                     stgBomLower.setBomUpperId(bomUpperId);
-                    populateBomLowerIdFromView(stgBomLower, lowerQueryResult);
+                    populateBomLowerIdFromView(workOrder, stgBomLower, lowerQueryResult);
                     response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
                 }
             }
@@ -1016,7 +1031,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         Session session = sessionFactoryDeltek.openSession();
         try {
-            autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType);
+            serialDAO.autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processSubAgentWoSNAssign", interfaceAgentLogDTO);
@@ -1175,154 +1190,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
         return true;
     }
-
-    private boolean commonValidationForAutoAssignSnToWo(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GItemMaster partFamily, long logId) throws SQLException, IOException {
-        if (itemMaster == null) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Unable to auto assign work order serial numbers because Item Master record for %s could not found",
-                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
-            return false;
-        }
-
-        if ("F".equals(itemMaster.getSerialNumberUniqueness()) && partFamily == null) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The PartFamily %s from Work Order Part not found in the Item Master",
-                            workOrder.getWorkOrder(), itemMaster.getPartFamily()));
-            return false;
-        }
-
-        GItemMaster itemMasterForGeneration = itemMaster;
-
-        if("F".equals(itemMaster.getSerialNumberUniqueness())) {
-            itemMasterForGeneration = partFamily;
-        }
-
-        if (!"T".equals(itemMaster.getTraceBySerialNumber())) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Part %s is not Traced By Serial Number",
-                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
-            return false;
-        }
-        if (itemMasterForGeneration != null) {
-            if (!"I".equals(itemMasterForGeneration.getAutoGenSerialNumber())) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Auto Generate Serial Numbers is not set \"From Interface\" for Part %s",
-                                workOrder.getWorkOrder(), workOrder.getPartNumber()));
-                return false;
-            }
-            GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(itemMaster.getPartNumber(), itemMaster.getBusinessUnit());
-            if (gItemMasterExt != null && "T".equals(gItemMasterExt.getAutoGenSnWorkOrder())) {
-                if (StringHelper.isNullorEmpty(gItemMasterExt.getWoSnSuffPattern())) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Pattern Format is empty for Part %s",
-                                    workOrder.getWorkOrder(), workOrder.getPartNumber()));
-                    return false;
-                }
-            } else {
-                if (StringHelper.isNullorEmpty(itemMasterForGeneration.getStartingSerialNumber())) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Starting Serial Number is empty for Part %s",
-                                    workOrder.getWorkOrder(), workOrder.getPartNumber()));
-                    return false;
-                }
-                if (StringHelper.isNullorEmpty(itemMasterForGeneration.getSerialNumberUniqueness())) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is not set for Part %s",
-                                    workOrder.getWorkOrder(), workOrder.getPartNumber()));
-                    return false;
-                }
-                if ("F".equals(itemMasterForGeneration.getSerialNumberUniqueness()) && StringHelper.isNullorEmpty(itemMasterForGeneration.getPartFamily())) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is set to Part Family but Part Family is empty for Part %s",
-                                    workOrder.getWorkOrder(), workOrder.getPartNumber()));
-                    return false;
-                }
-                if (StringHelper.isNullorEmpty(itemMasterForGeneration.getPatternNumber())) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Pattern Format is empty for Part %s",
-                                    workOrder.getWorkOrder(), workOrder.getPartNumber()));
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
-
-    public boolean autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup, GItemMaster itemMaster, GBusinessUnit buObject, long logId, List<AgentLogDTO> logs, GWorkOrderType workOrderType) throws Exception {
-        List<String> buList = new ArrayList<>();
-        buList.add(buObject.getBusinessUnit());
-        GItemMaster itemFamily = null;
-        if(itemMaster != null) {
-            itemFamily = itemDAO.getPartFamily(itemMaster.getPartFamily(), buList);
-            if(itemFamily != null && itemFamily.getPartNumber().equals(workOrder.getPartNumber())) {
-                itemFamily= itemMaster;
-            }
-        }
-        if (!commonValidationForAutoAssignSnToWo(agentInfo, workOrder, itemMaster, itemFamily, logId)) {
-            return false;
-        }
-        List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
-        List<StgSerialAssign> existingIntSerialList = stgWorkOrderDAO.getStgSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
-        int orderQty = workOrder.getOrderQty() == null ? 0 : workOrder.getOrderQty().intValue();
-        int totalSn = existingSerialList.size() + existingIntSerialList.size();
-        if (totalSn >= orderQty) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SERIAL_ASSIGN combined %d already met or exceeds the Quantity Requested %d",
-                            workOrder.getWorkOrder(), totalSn, orderQty));
-            return false;
-        }
-
-        GItemMaster itemMasterForGeneration = itemMaster;
-        if("F".equals(itemMaster.getSerialNumberUniqueness())) {
-            itemMasterForGeneration = itemFamily;
-        }
-        List<String> autoAssignSerials = autoGenerateSerialNumber(itemMasterForGeneration, orderQty - totalSn,
-                workOrder.getWorkOrder(), logId, agentInfo);
-       // vm.domain.currentBuRecord.activateOutSnAssignments
-        String fromHostSnFlag = "F";
-        if(buObject != null && "T".equals(buObject.getActivateOutSnAssignments())) {
-            fromHostSnFlag = "T";
-        }
-
-        List<StgSerialAssign> newSnList = new ArrayList<>();
-        String lastSn = itemMasterForGeneration.getLastSerialNumberUsed();
-        for (String serialSn : autoAssignSerials) {
-            StgSerialAssign newSn = new StgSerialAssign();
-            newSn.setSerialnum(serialSn);
-            newSn.setPartNumber(workOrder.getPartNumber());
-            newSn.setWorkOrder(workOrder.getWorkOrder());
-            newSn.setHostOrganization(workOrder.getHostOrganization());
-            newSn.setComponent(workOrder.getPartNumber());
-            newSn.setPartRev(workOrder.getPartRevision());
-            newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
-            newSn.setrStatus("A");
-            newSn.setOperation(snSetup.getDefaultOpcodeConfig());
-            newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
-            newSn.setOperator("system");
-            newSn.setFromHost(fromHostSnFlag);//vm.domain.currentBuRecord.activateOutSnAssignments
-            newSn.setBusinessUnit(workOrder.getBusinessUnit());
-            String autoCreateConfig = "F";
-            if ("T".equals(buObject.getAutoCreateConfiguration())
-                    && "T".equals(itemMaster.getConfigurationRequired())
-                    && workOrder.getOrderQty() != null
-                    && workOrder.getOrderQty().compareTo(BigDecimal.ZERO) > 0
-                    && workOrderType != null
-                    && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
-                autoCreateConfig = "T";
-            }
-            newSn.setCreateConfiguration(autoCreateConfig);
-            newSn.setHostMrpType(agentInfo.getMrpType());
-            newSn.setHostLastImportDate(dateUtils.getCurrentUTCDate());
-            newSnList.add(newSn);
-            lastSn = serialSn;
-        }
-        stgSerialAssignDAO.saveOrUpdateStgSerialAssign(newSnList, logId, agentInfo, logs);
-
-        itemMasterForGeneration.setLastSerialNumberUsed(lastSn);
-        businessUnitDAO.saveOrUpdateObject(itemMasterForGeneration);
-        return true;
-    }
-
 
     private void populatePickListRecordFromView(StgWoPickList stgWoPickList, Object[] queryResult) {
         stgWoPickList.setWorkOrder(StringHelper.getStringValueFromQueryResult(queryResult[0]));
@@ -3352,61 +3219,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private List<String> autoGenerateSerialNumber(GItemMaster itemMasterForGeneration, int targetNumberOfSerials,
-                                                  String workOrder, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
-        List<String> serialList = new ArrayList<>();
-        boolean removeStarting = false;
-        String startingSerial = "";
-        String endingSerial = "";
-        String serialPattern = "";
-        GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(itemMasterForGeneration.getPartNumber(), itemMasterForGeneration.getBusinessUnit());
-        if (gItemMasterExt != null && "T".equals(gItemMasterExt.getAutoGenSnWorkOrder())) {
-            if(targetNumberOfSerials == 1) {
-                serialPattern = workOrder;
-                endingSerial = workOrder;
-            } else if(targetNumberOfSerials > 1){
-                serialPattern = workOrder + "-" + gItemMasterExt.getWoSnSuffPattern();
-                startingSerial = workOrder + "-" + serialNumberRangeService.getWoFirstSn(gItemMasterExt.getWoSnSuffPattern());
-            }
-        } else if (!StringHelper.isNullorEmpty(itemMasterForGeneration.getLastSerialNumberUsed())) {
-            startingSerial = itemMasterForGeneration.getLastSerialNumberUsed();
-            removeStarting = true;
-            targetNumberOfSerials += 1;
-            serialPattern = itemMasterForGeneration.getPatternNumber();
-        } else if (!StringHelper.isNullorEmpty(itemMasterForGeneration.getStartingSerialNumber())) {
-            startingSerial = itemMasterForGeneration.getStartingSerialNumber();
-            serialPattern = itemMasterForGeneration.getPatternNumber();
-        }
-
-        if(serialNumberRangeService.serialPatternMatch(serialPattern, startingSerial) || serialNumberRangeService.serialPatternMatch(serialPattern, endingSerial)){
-            SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
-            serialNumberRangeRequestDTO.setStartingSerial(startingSerial);
-            if(!StringHelper.isNullorEmpty(itemMasterForGeneration.getEndingSerialNumber()) && StringHelper.isNullorEmpty(endingSerial)) {
-                serialNumberRangeRequestDTO.setEndingSerial(itemMasterForGeneration.getEndingSerialNumber());
-            } else {
-                serialNumberRangeRequestDTO.setEndingSerial(endingSerial);
-            }
-            serialNumberRangeRequestDTO.setBusinessUnit(itemMasterForGeneration.getBusinessUnit());
-            serialNumberRangeRequestDTO.setPartNumber(itemMasterForGeneration.getPartNumber());
-            serialNumberRangeRequestDTO.setSerialPattern(serialPattern);
-            serialNumberRangeRequestDTO.setQuantity(targetNumberOfSerials);
-            serialNumberRangeRequestDTO.setRemoveStarting(removeStarting);
-            serialNumberRangeRequestDTO.setCheckDupPnSn("P");
-            serialNumberRangeRequestDTO.setModuleType("G");
-            serialNumberRangeRequestDTO.setSnUniqueOrSnPn("P");
-
-            SerialNumberRangeResponseDTO responseDTO = serialNumberRangeService.getSerialNumberRangeAuto(serialNumberRangeRequestDTO);
-            if(!StringHelper.isNullorEmpty(responseDTO.getMessage())){
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        String.format("(Work Order: %s) Unable to auto assign work order serial numbers because %s",
-                                workOrder, responseDTO.getMessage()));
-            }else{
-                serialList = responseDTO.getSerialNumbers();
-            }
-        }
-        return serialList;
-    }
-
     @Override
     public Boolean processAgentInventory(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
@@ -3537,21 +3349,5 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private String getFullyQualifiedViewName(String viewName, String schemaUserName) {
-        String result = viewName;
 
-        if(schemaUserName != null && schemaUserName.trim().length() > 0) {
-            result = schemaUserName.trim() + "." + viewName.trim();
-        }
-        logger.trace("Deltek view fully qualified name is : "+ result);
-        return result;
-    }
-
-    private String getSchemaName (SessionFactory sessionFactory) {
-        String schemaName = "";
-        if(sessionFactory != null && sessionFactory.getProperties().containsKey("hibernate.connection.schemausername")) {
-            schemaName = (String) sessionFactory.getProperties().get("hibernate.connection.schemausername");
-        }
-        return schemaName;
-    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG EEDACD804F264FE52F1D5B51B46CDFE0AA48BBE3E74377034E4E0C7CAB26C45F
+// LINT_TAG 2FB6560FAD5727456702D241B8208F14ED62BDC4B26A0FBF50878B90A86C1820
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,10 +123,12 @@ import javax.sql.rowset.serial.SerialClob;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.rtf.RTFEditorKit;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
 import java.security.InvalidParameterException;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -198,6 +200,9 @@ public class TrainingManagementService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private GInspSkillLevelDAO gInspSkillLevelDAO;
 
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
@@ -331,7 +336,7 @@ public class TrainingManagementService {
                     skillLevelRec.setSkillLevelMtsn(instMtsn);
                 }
                 if(!isNull(requestData.getIsTrainingTextRevised()) && "T".equals(requestData.getIsTrainingTextRevised())){
-                    long instMtsn = memoService.saveMemoHtml("G", requestData.getBusinessUnit(), requestData.getTrainingText(), requestData.getSkillTrainMtsn());
+                    long instMtsn = memoService.saveMemoHtml("TM", requestData.getBusinessUnit(), requestData.getTrainingText(), requestData.getSkillTrainMtsn());
                     skillLevelRec.setSkillTrainMtsn(instMtsn);
                 }
                 inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, true);
@@ -371,7 +376,7 @@ public class TrainingManagementService {
                         skillLevelRec.setSkillLevelMtsn(instMtsn);
                     }
                     if(!isNull(requestData.getIsTrainingTextRevised()) && "T".equals(requestData.getIsTrainingTextRevised())){
-                        long instMtsn = memoService.saveMemoHtml("G", requestData.getBusinessUnit(), requestData.getTrainingText(), requestData.getSkillTrainMtsn());
+                        long instMtsn = memoService.saveMemoHtml("TM", requestData.getBusinessUnit(), requestData.getTrainingText(), requestData.getSkillTrainMtsn());
                         skillLevelRec.setSkillTrainMtsn(instMtsn);
                     }
                     inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, false);
@@ -1319,7 +1324,7 @@ public class TrainingManagementService {
         if(isNull(skillLevelRec)){
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(gSkillsToEmpUpdate.getSkillLevel(), busienssUnitList);
         }
-        if(!isNull(gSkillsToEmpUpdate.getDateSkillObtained()) && (isNull( gSkillsToEmpUpdate.getDateSkillExpires()) || ignoreExistingExpiry) && !isNullorEmpty(skillLevelRec.getFrequencyType()) ){
+        if(!isNull(skillLevelRec) && !isNull(gSkillsToEmpUpdate.getDateSkillObtained()) && (isNull( gSkillsToEmpUpdate.getDateSkillExpires()) || ignoreExistingExpiry) && !isNullorEmpty(skillLevelRec.getFrequencyType()) ){
             Long frequency = isNull(skillLevelRec.getFrequency()) ? 0L : skillLevelRec.getFrequency();
             switch(skillLevelRec.getFrequencyType()){
                 case "D":
@@ -1345,7 +1350,7 @@ public class TrainingManagementService {
 
     private void savePersonnelToSkillRelComments(GSkillsToEmp record) throws InvalidParameterException, IOException{
         if(!isNull(record.getIsCommentTextRevised()) && "T".equals(record.getIsCommentTextRevised())){
-            long instMtsn = memoService.saveMemoHtml("G", record.getBusinessUnit(), record.getCommentText(), record.getSkillRelMtsn());
+            long instMtsn = memoService.saveMemoHtml("TM", record.getBusinessUnit(), record.getCommentText(), record.getSkillRelMtsn());
             record.setSkillRelMtsn(instMtsn);
         }
     }
@@ -1580,10 +1585,11 @@ public class TrainingManagementService {
     public TmPersonnelJobListDTO saveOrUpdatePersonnelJobCode(TmPersonnelJobListDTO req) throws Exception {
         TmPersonnelJobListDTO response = new TmPersonnelJobListDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<TmJobCodeToSkills> tmJobCodeToSkillList = new ArrayList<>();
 
         TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(req.getBusinessUnit());
         ValidationType validationType = ValidationType.fromString(tmSetup.getJobCodeValidate());
-        if(!req.isAcceptWarning()) {
+        if(!req.isAcceptWarning() && !req.isIsDeleting()) {
             for(int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
                 TmpersonnelJobDTO jobCodeDto = req.getTmpersonnelJobDTO().get(i);
                 ResultAndMessage resultAndMessage = validationService.validateJobCode(jobCodeDto.getJobCode(),
@@ -1597,6 +1603,62 @@ public class TrainingManagementService {
                 }
             }
         }
+        if (!req.isAcceptInsertSkillRelationWarning() && !req.isIsDeleting()) {
+            for(int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
+                TmpersonnelJobDTO personnelJobDTO = req.getTmpersonnelJobDTO().get(i);
+                tmJobCodeToSkillList = trainingManagementDAO.getTmJobCodeToSkillList(personnelJobDTO.getJobCode(), personnelJobDTO.getBusinessUnit());
+                // warn user if there is more than 1 skill level exists for job code
+                if (tmJobCodeToSkillList.size() > 0) {
+                    response.setFailedJobCode(personnelJobDTO.getJobCode());
+                    response.setMessage("WARN_INSERT_PERSONNEL_TO_SKILL_RELATION");
+                    return response;
+                }
+            }
+        }
+
+        if (req.isIsDeleting() && !req.isAcceptDeleteWarning()) {
+            // Warn user if one or more Skill Level records that have been related to the Job Code are not related to any other associated Job Code's, but they exist in the Personnel to Skill Relation table for the Personnel ID / Login ID record
+            boolean deleteSkillLevel = false;
+            for (int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
+                TmpersonnelJobDTO tmpersonnelJobDTO = req.getTmpersonnelJobDTO().get(i);
+                tmJobCodeToSkillList = trainingManagementDAO.getTmJobCodeToSkillList(tmpersonnelJobDTO.getJobCode(), tmpersonnelJobDTO.getBusinessUnit());
+                if (tmJobCodeToSkillList != null && tmJobCodeToSkillList.size() > 0) {
+                    List<GSkillsToEmp> personnelToSkillRelListFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(tmpersonnelJobDTO.getPisn(), tmpersonnelJobDTO.getBusinessUnit(), null);
+                    GSkillsToEmp skillsToEmpDb = new GSkillsToEmp();
+                    List<String> associatedJobCodes = new ArrayList<>();
+                    List<String> jobCodeSkilsToDelete = new ArrayList<>();
+                    List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmpersonnelJobDTO.getPisn(), tmpersonnelJobDTO.getBusinessUnit());
+                    if (jobList != null && jobList.size() > 0 && tmpersonnelJobDTO.getJobCode() != null) {
+                        List<TmpersonnelJobDTO> associatedJobList = jobList.stream().filter(item -> !item.getJobCode().equals(tmpersonnelJobDTO.getJobCode())).collect(Collectors.toList());
+                        if (associatedJobList.size() > 0) {
+                            for (TmpersonnelJobDTO jobCode : associatedJobList) {
+                                associatedJobCodes.add(jobCode.getJobCode());
+                            }
+                            jobCodeSkilsToDelete = trainingManagementDAO.getTmAssociatedJobCodeToSkills(tmpersonnelJobDTO.getJobCode(), associatedJobCodes, tmpersonnelJobDTO.getBusinessUnit());
+                            if (jobCodeSkilsToDelete.size() > 0) {
+                                for (String skill : jobCodeSkilsToDelete) {
+                                    if (personnelToSkillRelListFromDb != null && personnelToSkillRelListFromDb.size() > 0) {
+                                        skillsToEmpDb = personnelToSkillRelListFromDb.stream().filter(item -> item.getSkillLevel().equals(skill)).findFirst().orElse(null);
+                                        if (skillsToEmpDb != null) {
+                                            deleteSkillLevel = true;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            deleteSkillLevel = true;
+                        }
+                    }
+                    if (deleteSkillLevel) {
+                        response.setFailedJobCode(tmpersonnelJobDTO.getJobCode());
+                        response.setMessage("WARN_DELETE_JOB_CODE");
+                        return response;
+                    }
+                }
+            }
+        }
+
         for(int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
             if(!req.isIsDeleting()) {
                 TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
@@ -1607,7 +1669,86 @@ public class TrainingManagementService {
                 }
                 tmPersonnelBumJob.setRStatus("A");
                 trainingManagementDAO.saveUpdateObject(tmPersonnelBumJob);
+
+                // Insert personnel to skill relation
+                List<GSkillsToEmp> tmPersonnelToSkillRelListFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(tmPersonnelBumJob.getPisn(), tmPersonnelBumJob.getBusinessUnit(), null);
+                tmJobCodeToSkillList = trainingManagementDAO.getTmJobCodeToSkillList(tmPersonnelBumJob.getJobCode(), tmPersonnelBumJob.getBusinessUnit());
+                boolean skillExist = false;
+                if (tmJobCodeToSkillList.size() > 0) {
+                    for(TmJobCodeToSkills jobCodeToskill : tmJobCodeToSkillList) {
+                        if (tmPersonnelToSkillRelListFromDb != null && tmPersonnelToSkillRelListFromDb.size() > 0) {
+                            skillExist = tmPersonnelToSkillRelListFromDb.stream().anyMatch(item -> item.getSkillLevel().equals(jobCodeToskill.getSkillLevel()));
+                        }
+                        GSkillsToEmp gSkillsToEmpDTO = new GSkillsToEmp();
+                        if(!skillExist) {
+                            // If not exists then insert new Personnel to skill relation
+                            GInspSkillLevel skillLevelFromDb = gInspSkillLevelDAO.checkSkillLevel(jobCodeToskill.getSkillLevel(),buList);
+                            if (skillLevelFromDb != null) {
+                                gSkillsToEmpDTO.setPisn(tmPersonnelBumJob.getPisn());
+                                gSkillsToEmpDTO.setGSkillsToEmpPk(0);
+                                gSkillsToEmpDTO.setSkillLevel(skillLevelFromDb.getSkillLevel());
+                                gSkillsToEmpDTO.setBusinessUnit(skillLevelFromDb.getBusinessUnit());
+                                gSkillsToEmpDTO.setOrigBusinessUnit(skillLevelFromDb.getBusinessUnit());
+                                gSkillsToEmpDTO.setRStatus("A");
+                                gSkillsToEmpDTO.setRevision(1);
+                                gSkillsToEmpDTO.setSkillRelMtsn(0L);
+                                gSkillsToEmpDTO.setAttachmentGrp(0);
+                                gSkillsToEmpDTO.setEscsn(0L);
+                                gSkillsToEmpDTO.setSkillReq("T");
+                                gSkillsToEmpDTO.setLoginid(req.getLoginId());
+                                gSkillsToEmpDTO.setDateModified(dateUtils.getCurrentUTCDate());
+                                gSkillsToEmpDTO.setWhoModified(userInfo.getLoginId());
+                                inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(gSkillsToEmpDTO, true);
+                            }
+                        } else {
+                            // If exists then update Personnel to skill relation and set skill req to "T"
+                            gSkillsToEmpDTO = tmPersonnelToSkillRelListFromDb.stream().filter( item -> item.getSkillLevel().equals(jobCodeToskill.getSkillLevel())).findFirst().orElse(null);
+                            if (gSkillsToEmpDTO != null && gSkillsToEmpDTO.getGSkillsToEmpPk() > 0) {
+                                gSkillsToEmpDTO.setSkillReq("T");
+                                gSkillsToEmpDTO.setDateModified(dateUtils.getCurrentUTCDate());
+                                gSkillsToEmpDTO.setWhoModified(userInfo.getLoginId());
+                                gSkillsToEmpDTO.setLoginid(req.getLoginId());
+                                gSkillsToEmpDTO.setRevision(gSkillsToEmpDTO.getRevision() + 1);
+                                inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(gSkillsToEmpDTO, false);
+                            }
+                        }
+                    }
+                }
             } else {
+                // TWJ-4866 - set skill required "F" if  one or more Skill Level records that have been related to the Job Code are not related to any other associated Job Code's, but they exist in the Personnel to Skill Relation table for the Personnel ID / Login ID record
+                for (int k = 0; k < req.getTmpersonnelJobDTO().size(); k++) {
+                    TmpersonnelJobDTO tmpersonnelJobDTO = req.getTmpersonnelJobDTO().get(i);
+                    List<GSkillsToEmp> personnelToSkillRelListFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(tmpersonnelJobDTO.getPisn(), tmpersonnelJobDTO.getBusinessUnit(), null);
+                    GSkillsToEmp skillsToEmpDb = new GSkillsToEmp();
+                    List<String> associatedJobCodes = new ArrayList<>();
+                    List<String> jobCodeSkilsToDelete = new ArrayList<>();
+                    List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmpersonnelJobDTO.getPisn(), tmpersonnelJobDTO.getBusinessUnit());
+                    if (jobList != null && jobList.size() > 0 && tmpersonnelJobDTO.getJobCode() != null) {
+                        List<TmpersonnelJobDTO> associatedJobList = jobList.stream().filter(item -> !item.getJobCode().equals(tmpersonnelJobDTO.getJobCode())).collect(Collectors.toList());
+                        if (associatedJobList.size() > 0) {
+                            for (TmpersonnelJobDTO jobCode : associatedJobList) {
+                                associatedJobCodes.add(jobCode.getJobCode());
+                            }
+                        }
+                        jobCodeSkilsToDelete = trainingManagementDAO.getTmAssociatedJobCodeToSkills(tmpersonnelJobDTO.getJobCode(), associatedJobCodes, tmpersonnelJobDTO.getBusinessUnit());
+                        if (jobCodeSkilsToDelete.size() > 0) {
+                            for (String skill : jobCodeSkilsToDelete) {
+                                if (personnelToSkillRelListFromDb != null && personnelToSkillRelListFromDb.size() > 0) {
+                                    skillsToEmpDb = personnelToSkillRelListFromDb.stream().filter(item -> item.getSkillLevel().equals(skill)).findFirst().orElse(null);
+                                    if (skillsToEmpDb != null && skillsToEmpDb.getSkillReq() != null && skillsToEmpDb.getSkillReq().equals("T")) {
+                                        skillsToEmpDb.setSkillReq("F");
+                                        skillsToEmpDb.setDateModified(dateUtils.getCurrentUTCDate());
+                                        skillsToEmpDb.setWhoModified(userInfo.getLoginId());
+                                        skillsToEmpDb.setLoginid(req.getLoginId());
+                                        skillsToEmpDb.setRevision(skillsToEmpDb.getRevision() + 1);
+                                        inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(skillsToEmpDb, false);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
                 TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
                 BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);
                 trainingManagementDAO.deleteObject(tmPersonnelBumJob);
@@ -1700,6 +1841,8 @@ public class TrainingManagementService {
             }
         }
 
+        TmPersonnel tmPersonnel = null;
+
         if(!isNull(tmPersonnelDTO)){
             if(!request.isBypassValidation()) {
                 TmValidateDTO tmVal = new TmValidateDTO(tmPersonnelDTO.getBusinessUnit(), tmPersonnelDTO.getDeptNum(), tmPersonnelDTO.getWorkCenter(), tmPersonnelDTO.getLocationCode(), tmPersonnelDTO.getSupervisor(), tmPersonnelDTO.getPersonnelType(), tmPersonnelDTO.getPersonnelClass(), tmPersonnelDTO.getWorkShift());
@@ -1710,7 +1853,6 @@ public class TrainingManagementService {
                 }
             }
 
-            TmPersonnel tmPersonnel = null;
             if(tmPersonnelDTO.getTmPersonnelPk() > 0){
                tmPersonnel =  tmPersonnelDAO.getTmPersonnelRecordByPk(tmPersonnelDTO.getTmPersonnelPk());
             }
@@ -1752,8 +1894,11 @@ public class TrainingManagementService {
             }
         }
 
-        TmPersonnel tmPersonnel = new TmPersonnel();
+        if (isNull(tmPersonnel)) {
+            tmPersonnel = new TmPersonnel();
+        }
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnel);
+
         if (!isNullorEmpty(tmPersonnelDTO.getCommentsText())) {
             tmPersonnel.setCommentsText(new SerialClob(tmPersonnelDTO.getCommentsText().toCharArray()));
         }
@@ -1847,8 +1992,8 @@ public class TrainingManagementService {
 
         List<String> additionalCriteria = getCriteriaWithPersonnelAccess(buList.get(0), response);
         if(!isNullorEmpty(response.getMessage())) {
-            return response;
-        }
+                    return response;
+                }
 
         // no special handling at this time
 
@@ -1861,6 +2006,48 @@ public class TrainingManagementService {
         for(TmPersonnelDTO tmPersonnelDTO: list){
             TmPersonnelDTO duplicateTmPersonnel = filteredListWithoutDuplicate.stream().filter(record -> record.getTmPersonnelPk() == tmPersonnelDTO.getTmPersonnelPk()).findAny().orElse(null);
             if(duplicateTmPersonnel == null) {
+                //we need to convert the memo text here. The Personnel Memo is stored in TM_PERSONNEL.
+                //Legacy memo data will be in RTF so we need to do the conversion
+                if(tmPersonnelDTO.getCommentsText() != null){
+                    InputStream inForText = null;
+                    InputStream inForHtml = null;
+                    String text = null;
+                    String htmlText = null;
+
+                    htmlText = tmPersonnelDTO.getCommentsText();
+                    if (htmlText.startsWith("{\\rtf1")) {
+                        inForText = new ByteArrayInputStream(tmPersonnelDTO.getCommentsText().getBytes());
+                        inForHtml = new ByteArrayInputStream(tmPersonnelDTO.getCommentsText().getBytes());
+                        RTFEditorKit rtfParser = new RTFEditorKit();
+                        Document document = rtfParser.createDefaultDocument();
+                        rtfParser.read(inForText, document, 0);
+                        text = document.getText(0, document.getLength());
+                        String rtfText = IOUtils.toString(inForHtml, "UTF-8");
+                        // create a converter instance
+                        ScroogeXHTML scrooge = new ScroogeXHTML();
+                        //                 configure conversion options
+                        scrooge.setAddOuterHTML(true);
+                        scrooge.setConvertTables(true);
+                        scrooge.setDocumentType(DocumentType.HTML5);
+                        htmlText = scrooge.convert(rtfText);
+                    } else {
+                        htmlText = tmPersonnelDTO.getCommentsText();
+                        text = htmlText;
+                    }
+
+                    if (!isNull(htmlText)) { // DDD 2/21/2018: Need to remove title tag from appearing in the memo text to user
+                        htmlText = htmlText.replace("<title>Untitled document</title>", "");
+                    }
+                    if (text.length() == 0) {
+                        StringWriter w = new StringWriter();
+                        Clob commentsText = new SerialClob(tmPersonnelDTO.getCommentsText().toCharArray());
+                        IOUtils.copy(commentsText.getCharacterStream(), w);
+                        text = w.toString();
+                        htmlText = text;
+                    }
+                    tmPersonnelDTO.setCommentsText(htmlText);
+                }
+
                 filteredListWithoutDuplicate.add(tmPersonnelDTO);
                 List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmPersonnelDTO.getPisn(), tmPersonnelDTO.getBusinessUnit());
                 tmPersonnelDTO.setTmpersonnelJobDTO(jobList);

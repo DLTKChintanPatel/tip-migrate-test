@@ -1,4 +1,4 @@
-// LINT_TAG 3B0245CF5861E26715A252778A8C708E1D86C97D5B12227CB1C1027EE21C96AC
+// LINT_TAG 189E1F1BAF7ED683D3374F7E2B4DD080F2DB442B5973410CDC2AA7F6153A4307
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -459,9 +459,6 @@ public class LookupService {
     private WorkOrderDAO workOrderDAO;
 
     @Autowired
-    private WorkOrderService workOrderService;
-
-    @Autowired
     private ChangeManagementDAO changeManagementDAO;
 
     @Autowired
@@ -564,7 +561,9 @@ public class LookupService {
         }
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
-        buList.add(gBusinessUnit.getParentBu());
+        if (!request.getUseReqBuOnly()) {
+            buList.add(gBusinessUnit.getParentBu());
+        }
 
         List<Object[]> supplierDataList = null;
         if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
@@ -1440,21 +1439,21 @@ public class LookupService {
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnitList);
             changeEventNum = workOrder.getChangeEventNum();
             if(!EnumTypes.PLAN_APPROVAL_STATUS.APPROVED.getValue().equals(workOrder.getPlanApprovalStatus())) {
-                changeEventNum = changeEventNum - 1;
                 response.setWorkOrderHoldStepOrder(workOrder.getHoldStepOrder());
                 response.setWorkOrderHoldStepOrderSub(workOrder.getHoldStepOrderSub());
             }
         }
         List<FindFormGWorkOrderOperationStepsDTO> operationStepList = gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(),
-                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn(), changeEventNum);
-        if(request.isFromWorkOrderHoldStep()) {
-            int latestWaitingStepIndex = workOrderService.indexOfLatestWaitingStep(operationStepList.stream().map(r -> {
-                GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
-                PropertyHelper.copyProperties(r, step);
-                return step;
-            }).collect(Collectors.toList()));
-            operationStepList = operationStepList.subList(latestWaitingStepIndex, operationStepList.size());
-        }
+                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn(), changeEventNum, request.isFromWorkOrderHoldStep());
+        //TCS-1980 removing latest waiting step validation - allowing user to select any step. leaving code in incase we want to revert this.
+//        if(request.isFromWorkOrderHoldStep()) {
+//            int latestWaitingStepIndex = workOrderService.indexOfLatestWaitingStep(operationStepList.stream().map(r -> {
+//                GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
+//                PropertyHelper.copyProperties(r, step);
+//                return step;
+//            }).collect(Collectors.toList()));
+//            operationStepList = operationStepList.subList(latestWaitingStepIndex, operationStepList.size());
+//        }
         response.setOperationCodeList(operationStepList);
 
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG FFC5D818631DC21CD35E35D4683CE99982B274131DAACA45379098EBA7E895E2
+// LINT_TAG F7FD4500219557982F52D73829D8F6CAECC9D8BFE6424BA8E01A97C2BF8FA6DA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -594,7 +594,9 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.OWNER, \n");
             sql.append("NONCONFORM.NC_QTY_INSP, \n");
             sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB, \n");
-            sql.append("G_PROJECT.PROJECT_DESC \n");
+            sql.append("G_PROJECT.PROJECT_DESC, \n");
+            sql.append("NC_END_ITEM_SN, \n" );
+            sql.append("NC_MODEL_NUMBER \n" );
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -617,7 +619,10 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
-            sql.append("LEFT JOIN NC_TYPE_HIST ON NC_TYPE_HIST.TYPE_CODE = NONCONFORM.NC_TYPE \n");
+            sql.append("LEFT JOIN NC_TYPE_HIST ON \n");
+            sql.append("        NC_TYPE_HIST.TYPE_CODE = NONCONFORM.NC_TYPE \n");
+            sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT IN (:buList) \n");
+            sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
             sql.append("LEFT JOIN G_PROJECT G_PROJECT ON NONCONFORM.NC_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buListWithParent ) \n");
             sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
@@ -631,7 +636,6 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(crit);
                 sql.append("\n");
             }
-            ////
             sql.append("ORDER BY NONCONFORM.NCSN");
             
             logger.debug( "getListNc: " + sql.toString() );
@@ -760,10 +764,12 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setNcQtyInsp((BigDecimal) item[80]);
                 ncRecord.setSrCauseCodeUsedFromTab((String) item[81]);
                 ncRecord.setNcProjectDesc((String) item[82]);
+                ncRecord.setNcEndItemSn((String) item[83]);
+                ncRecord.setNcModelNumber((String) item[84]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 82;
+                    int i = 84;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
@@ -926,7 +932,7 @@ public class NonconformanceListDAO extends BaseDAO {
         return causeCodeLineObjLists;
     }
 
-    private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeFromLineTables(String lineTable,
+private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeFromLineTables(String lineTable,
                                                                   String tabCode,
                                                                   List<Long> ncsnList,
                                                                   String businessUnit) {
@@ -947,9 +953,8 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("    WHERE \n");
         sql.append(getInClause("NCSN", ncsnList));
         sql.append("    AND LINES.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("    AND " + fieldName + " IS NOT NULL \n");
-        sql.append("    AND " + fieldName + " <> '' \n");
-
+        String nullOrEmptyCheckSql = utilDAO.getFieldNameNullOrEmptyCheckSql(fieldName);
+        sql.append(" AND " + nullOrEmptyCheckSql);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);

@@ -80,7 +80,8 @@ public class UserDAO extends BaseDAO {
 
         sql.append("SELECT * \n");
         sql.append("FROM G_SKILLS_TO_EMP \n");
-        sql.append("WHERE (LOGINID = :loginId) \n");
+        sql.append("WHERE ((LOGINID = :loginId) \n");
+        sql.append(" OR (PISN = (SELECT TM_PERSONNEL.PISN FROM TM_PERSONNEL WHERE TM_PERSONNEL.LOGINID = :loginId))) \n");
         sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" AND (DATE_SKILL_OBTAINED IS NOT NULL) \n");
@@ -371,12 +372,8 @@ public class UserDAO extends BaseDAO {
 
         return getSecurityGrps;
     }
-    
-    public List<UserSkillLevelAccessInfo> getRequiredSkillLevelList(String operationCode, String businessUnit, String loginId) throws SQLException {
-        return getRequiredSkillLevelList(operationCode, businessUnit, loginId, null, null);
-    }
-    
-    public List<UserSkillLevelAccessInfo> getRequiredSkillLevelList(String operationCode, String businessUnit, String loginId, Long planNumber, Long planRevision) throws SQLException {
+
+    public List<UserSkillLevelAccessInfo> getRequiredSkillLevelList(String operationCode, List<String> businessUnits, String loginId, Long planNumber, Long planRevision) throws SQLException {
         if (planNumber == null) {
             planNumber = 0L;
         }
@@ -394,11 +391,13 @@ public class UserDAO extends BaseDAO {
             "ON G_OPERATION_TO_SKILL.SKILL_LEVEL    = G_SKILLS_TO_EMP.SKILL_LEVEL\n" +
             "AND G_OPERATION_TO_SKILL.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT\n" +
             "AND G_SKILLS_TO_EMP.R_STATUS  = 'A' "+
-            "AND G_SKILLS_TO_EMP.LOGINID            = :loginId \n" +
+            "AND (G_SKILLS_TO_EMP.LOGINID            = :loginId \n" +
+                //TCS-2095 - When a personnel is made and relations are made we save via pisn only. after a login id is added to a personnel the previous rows are not updated
+            " OR (PISN = (SELECT TM_PERSONNEL.PISN FROM TM_PERSONNEL WHERE TM_PERSONNEL.LOGINID = :loginId))) \n" +
             "LEFT JOIN G_INSP_SKILL_LEVEL\n" +
             "ON G_OPERATION_TO_SKILL.SKILL_LEVEL      = G_INSP_SKILL_LEVEL.SKILL_LEVEL\n" +
             "AND G_OPERATION_TO_SKILL.BUSINESS_UNIT   = G_INSP_SKILL_LEVEL.BUSINESS_UNIT\n" +
-            "WHERE G_OPERATION_TO_SKILL.BUSINESS_UNIT = :businessUnit \n" +
+            "WHERE G_OPERATION_TO_SKILL.BUSINESS_UNIT IN (:businessUnits) \n" +
             "AND G_OPERATION_TO_SKILL.OPERATION_CODE  = :operationCode ");
         
         sql.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = :planNumber ");
@@ -406,12 +405,12 @@ public class UserDAO extends BaseDAO {
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnits", businessUnits);
         query.setParameter("operationCode", operationCode);
         query.setParameter("loginId", loginId);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
-        
+
         List<Object[]> queryResult = query.list(); 
         Date today =  dateUtils.getCurrentUTCDate();
         List<UserSkillLevelAccessInfo> response = new ArrayList<>();

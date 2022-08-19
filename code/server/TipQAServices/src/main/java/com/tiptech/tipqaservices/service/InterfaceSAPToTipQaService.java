@@ -1,4 +1,4 @@
-// LINT_TAG 5AF0C321271B5935A36DE63103A2E051FDC65236F7F68BF59ED09AC05FBED943
+// LINT_TAG 66E96A4B49018CA1BFC30F606F4F471F86F51C507025F0D2993FFE9B816364BC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceSAPToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.SerialDAO;
 import com.tiptech.tipqadatamodel.dao.StgAltItemDAO;
 import com.tiptech.tipqadatamodel.dao.StgBomDAO;
 import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
@@ -204,6 +205,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     
     @Autowired
     private StgSerialAssignDAO stgSerialAssignDAO;
+
+    @Autowired
+    private SerialDAO serialDAO;
 
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
@@ -1631,7 +1635,16 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             return true;
         }
         operationMap.put(operationKey, true);
-        boolean isOperationAlreadyExist = stgOperationDAO.isOperationAlreadyExist(operation.getOperationCode(),
+        boolean isOperationAlreadyExist = false;
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(operation.getBusinessUnit());
+        if (!isNullorEmpty(gBusinessUnit.getParentBu()) && !gBusinessUnit.getParentBu().equals(gBusinessUnit.getBusinessUnit())) {
+           isOperationAlreadyExist = stgOperationDAO.isOperationAlreadyExist(operation.getOperationCode(),
+                   operation.getOperationDesc(), operation.getHostMrpType(), gBusinessUnit.getParentBu());
+           if (isOperationAlreadyExist) {
+               return true;
+           }
+        }
+        isOperationAlreadyExist = stgOperationDAO.isOperationAlreadyExist(operation.getOperationCode(),
                 operation.getOperationDesc(), operation.getHostMrpType(), operation.getBusinessUnit());
         if(isOperationAlreadyExist) {
             return true;
@@ -2022,18 +2035,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-    private StgSerialAssign populateSnAssignFromJSON(JsonNode hostSnAssign, StgWorkOrder stgWorkOrder, AgentInfoDTO agentInfo) {
+    private StgSerialAssign populateSnAssignFromJSON(JsonNode hostSnAssign, StgWorkOrder stgWorkOrder, GBusinessUnit buObject, SnSetup snSetup, GItemMaster itemMaster,
+                                                     GWorkOrderType workOrderType, AgentInfoDTO agentInfo) {
         StgSerialAssign stgSerialAssign = new StgSerialAssign();
-        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-        SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
-        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
-        GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), agentInfo.getBusinessUnit(), businessUnitList);
-        List<GWorkOrderType> typeList = stgWorkOrderDAO.getWorkOrderType(stgWorkOrder.getWorkOrderType(),
-                businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
-        GWorkOrderType workOrderType = null;
-        if (!(typeList.isEmpty() || typeList.get(0) == null)) {
-            workOrderType = typeList.get(0);
-        }
         stgSerialAssign.setWorkOrder(hostSnAssign.get("Aufnr").asText());
         stgSerialAssign.setSerialnum(hostSnAssign.get("Serial").asText());
         String operation = hostSnAssign.get("Ktsch").asText();
@@ -2068,15 +2072,27 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgSerialAssign;
     }
 
-    private void processSubAgentSnAssign(ArrayNode hostSnAssignList, StgWorkOrder stgWorkOrder, InterfaceAgentLogDTO logDTO) throws Exception{
+    private void processSubAgentSnAssign(ArrayNode hostSnAssignList, StgWorkOrder stgWorkOrder, InterfaceAgentLogDTO logDTO) throws Exception {
         try {
+            AgentInfoDTO agentInfo = logDTO.getAgentInfo();
+            GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+            SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
+            List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
+            GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), agentInfo.getBusinessUnit(), businessUnitList);
+            List<GWorkOrderType> typeList = stgWorkOrderDAO.getWorkOrderType(stgWorkOrder.getWorkOrderType(),
+                    businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
+            GWorkOrderType workOrderType = null;
+            if (!(typeList.isEmpty() || typeList.get(0) == null)) {
+                workOrderType = typeList.get(0);
+            }
             for(JsonNode hostSnAssign : hostSnAssignList) {
-                StgSerialAssign stgSerialAssign = populateSnAssignFromJSON(hostSnAssign, stgWorkOrder, logDTO.getAgentInfo());
+                StgSerialAssign stgSerialAssign = populateSnAssignFromJSON(hostSnAssign, stgWorkOrder, buObject, snSetup, itemMaster, workOrderType,  agentInfo);
                 agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Serial Assign Record: Work Order: " + stgSerialAssign.getWorkOrder() + " Serial Number: " +
                         stgSerialAssign.getSerialnum());
                 stgSerialAssignDAO.saveOrUpdateStgSerialAssign(stgSerialAssign, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
             }
+            serialDAO.processAutoAssignSerialNumber( stgWorkOrder, itemMaster, logDTO,  buObject, snSetup );
         } catch (Exception ex) {
             logExceptionForAgent(ex,"InterfaceSAPToTipQaService.processSubAgentSnAssign", logDTO);
             throw ex;

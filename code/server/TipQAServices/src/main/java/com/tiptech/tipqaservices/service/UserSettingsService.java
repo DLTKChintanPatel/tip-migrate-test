@@ -1,4 +1,4 @@
-// LINT_TAG 2F57DD436B39836F2D91AF749F100970860DE3389945010E4425C67BD762DFBA
+// LINT_TAG 4696DC59699179B0F3075D42AF06D5DBCAF73F1B0AD2FB21831C7F5FCBFD39DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,17 +10,21 @@ import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.CollapsiblePanelStateSettingsDTO;
 import com.tiptech.tipqadatamodel.dto.GetCollapsibleStateRequestDTO;
-import com.tiptech.tipqaservices.dto.SuccessDTO;
-import com.tiptech.tipqaservices.dto.UserSettingsGenericRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSplitterSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.SetSplitterSettingsResponseDTO;
 import com.tiptech.tipqaservices.dto.SplitterSettingsDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.UserSettingsGenericRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
-import java.sql.Clob;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.sql.Clob;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -32,6 +36,12 @@ public class UserSettingsService {
     
     @Autowired
     private GUserSettingsDAO gUserSettingDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
     
     public UserSettingsResponseDTO getUserPreferences(UserSettingsRequestDTO request) throws Exception{
         final String settingType = "4";
@@ -209,5 +219,37 @@ public class UserSettingsService {
         SuccessDTO responseDto = new SuccessDTO();
         responseDto.setSuccess(success);
         return responseDto;
+    }
+
+    public boolean checkWhoRespInternal(UserLoginRequestDTO request) {
+        return gUserSettingDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
+    }
+    
+    public boolean isSameLoginIdOrValidApprGrpMember(String loginId, String approvalGrpOrLoginId, String moduleName, String businessUnit) {
+        //See if current loginId is same as approvalGrpLoginId
+        if (loginId.equals(approvalGrpOrLoginId)) {
+            return true;
+        } else {
+            Map<String,Set<String>> approvalGroups = approvalGroupService.getAllApprovalGrousByLoginId(loginId, businessUnit);
+            if(!approvalGroups.isEmpty()) {
+                return approvalGroups.get(moduleName).contains(approvalGrpOrLoginId);
+            }
+            return false;
+        }
+    }
+
+    public boolean isValidRecordForSupplierRestrictedUser(String supplier, String siteCode, String whoResp, String businessUnit, String siteCodeEnabled) {
+        boolean isWhoRespSupplierRestricted = gUserSettingDAO.checkWhoRespInternal(whoResp, businessUnit);
+        if(isWhoRespSupplierRestricted) {
+            boolean isValid = userInfo.getSuppliers() != null
+                    && userInfo.getSuppliers().contains(supplier);
+            if(isValid && "T".equals(siteCodeEnabled)) {
+                isValid = userInfo.getSiteCodesBySupplierNum() != null
+                          && userInfo.getSiteCodesBySupplierNum().get(supplier) != null  
+                          && userInfo.getSiteCodesBySupplierNum().get(supplier).contains(siteCode);
+            }
+            return isValid;
+        }
+        return false;
     }
 }

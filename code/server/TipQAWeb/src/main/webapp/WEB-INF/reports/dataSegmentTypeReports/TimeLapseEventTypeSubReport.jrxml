@@ -150,14 +150,14 @@
 			<staticText>
 				<reportElement x="0" y="0" width="100" height="17" uuid="8721d5c7-def5-41a0-85ff-1dc0f1055471"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Time Lapse Event]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement x="110" y="0" width="490" height="17" uuid="fae9c046-8999-4517-9f3a-484e6ae13ae4"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{timeLapseEventLabel}]]></textFieldExpression>
 			</textField>
@@ -169,72 +169,114 @@
 					<reportElement mode="Opaque" x="1" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="4a14714b-c433-4530-b5bb-8146e99e8ad1">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$F{collectOperationCode}]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="120" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="3f7261a5-3764-4a06-bb4a-4c8e6dda594a">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$F{collectStepOrder}]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="239" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="bbe24df7-ce3f-43d2-b843-905a9467b197">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$F{collectSubStepOrder}]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="360" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="c2d0db30-6233-410c-9e1a-23dea67fe368">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$F{collectSegmentName}]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="480" y="15" width="140" height="15" backcolor="#B3B1B1" uuid="b659573b-e962-4051-bcc5-f68146937c78"/>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$F{completionDate}]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="119" y="36" width="151" height="15" backcolor="#B8B6B6" uuid="1b5341f8-de22-4c59-a9ef-6efd9e00a3c7">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$F{endTime}]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="ScaleFont">
 					<reportElement x="0" y="0" width="100" height="15" uuid="3972aaaf-f600-4227-86f1-d9239d6e9c9e"/>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA["Operation Code"]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="ScaleFont">
 					<reportElement x="119" y="0" width="100" height="15" uuid="48d2fa3f-279a-4252-8bd8-986d480b0a26"/>
+					<textElement>
+						<font size="11" isBold="false"/>
+					</textElement>
 					<textFieldExpression><![CDATA["Step Order"]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="ScaleFont">
 					<reportElement x="240" y="0" width="100" height="15" uuid="c295ed25-dc5c-4bfb-b808-e589eeb0c1fe">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA["Sub-Step Order"]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="ScaleFont">
 					<reportElement x="360" y="0" width="100" height="15" uuid="a94770a6-cabc-4cdd-9bee-6441b271f76a"/>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA["Segment Name"]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="ScaleFont">
 					<reportElement x="480" y="0" width="140" height="15" uuid="20a18018-2d6d-4bf4-8fb5-f24a9539de9f">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA["Completion Date/Time"]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="ScaleFont">
 					<reportElement x="0" y="36" width="100" height="15" uuid="e5da1e76-07d9-44f4-8c81-4ebc331e5d1c"/>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA["End Time"]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="ScaleFont">
 					<reportElement x="640" y="0" width="100" height="15" uuid="bfcbc038-b8bc-4280-abc4-3be39375cac7"/>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA["Batch Number"]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="640" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="b33342c4-060a-4c7e-8682-06f327b79b53">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$F{batchNumber}]]></textFieldExpression>
 				</textField>
 			</frame>

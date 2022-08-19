@@ -1,9 +1,8 @@
-// LINT_TAG B2D8BBC118583698A0D944D9F3E2AEF8CAAB286819CF83E6C9EA0B12A59FEBB3
+// LINT_TAG E68DE41B7F7DBA6CE0C9AA3BA965AAFFE70667A55E514E060C9B4105D92AC15A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
@@ -36,12 +35,12 @@ import org.springframework.stereotype.Service;
 
 import java.io.StringReader;
 import java.math.BigDecimal;
-import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -97,8 +96,7 @@ public class SchedulerService {
     private DateUtils dateUtils;
 
     @Autowired
-    private AgentStatusDAO agentStatusDao;
-
+    private UtilService utilService;
     private static Long lastAuditRecordTime = 0L;
 
     // ToDo: We'll probably want to make the schedule run time configurable
@@ -125,9 +123,7 @@ public class SchedulerService {
             return;
         }
         lastAuditRecordTime = currentTime;
-        String serverName = InetAddress.getLocalHost().getHostName();
-        boolean isAgentServerUsed = agentStatusDao.isAgentServerUsed(serverName);
-        if(isAgentServerUsed) {
+        if(allowRecordHourlyCountScheduler()) {
             Date currentDate = dateUtils.getCurrentUTCDate();
             currentDate.setSeconds(currentDate.getSeconds() + 5); //This is to avoid any delay of time between database and server (when it's 3 PM on server it's possible that database will have 2.59.59 PM)
             Date timeNow = dateUtils.truncateSeconds(currentDate);
@@ -138,10 +134,22 @@ public class SchedulerService {
             }
         }
     }
+    public boolean allowRecordHourlyCountScheduler() {
+        List<String> businessUnitList = licenseDao.getBusinessUnitListForHourlyCount();
+        return utilService.canRunScheduler(businessUnitList);
+    }
 
     //    @PostConstruct
     private void scheduleOverdueJobs() {
         List<GDashboardConfigWeb> jobs = gDashboardConfigWebDAO.getScheduledJobs();
+        List<String> businessUnitList =
+                jobs.stream().filter(job -> !StringHelper.isNullorEmpty(job.getExecuteBusinessUnit()))
+                        .map(GDashboardConfigWeb::getExecuteBusinessUnit)
+                        .distinct()
+                        .collect(Collectors.toList());
+        if (!utilService.canRunScheduler(businessUnitList)) {
+            return;
+        }
 
         LOGGER.info(jobs.size() + " jobs found ===================================");
 

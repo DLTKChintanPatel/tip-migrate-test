@@ -1,4 +1,4 @@
-// LINT_TAG 1E249C22AAAD115AC5B2C6CF6AA14DC308D0C8E81D151BB07DEC13B0FB69CFA4
+// LINT_TAG FECA08C7B935BB98532D3F1E772FEDF85D02A0576B3E156E1B117CF9710FC172
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -167,11 +167,11 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!isNullorEmpty(request.getFirstname())) {
-            sql.append(" AND ((AC_IDS.FIRSTNAME) like :firstname)");
+            sql.append(" AND (UPPER(AC_IDS.FIRSTNAME) like UPPER(:firstname))");
         }
 
         if (!isNullorEmpty(request.getLastname())) {
-            sql.append(" AND ((AC_IDS.LASTNAME) like :lastname)");
+            sql.append(" AND (UPPER(AC_IDS.LASTNAME) like UPPER(:lastname))");
         }
 
         if (request.getDepartmentNumber() != null) {
@@ -1060,7 +1060,7 @@ public class AccessControlDAO extends BaseDAO {
         }
     }
 
-    private void saveAcIdsBumAuditExtTable(Session session, AcIdsBumAudit acIdsBumAudit) throws Exception {
+    private void saveAcIdsBumAuditExtTable(Session session, AcIdsBumAudit acIdsBumAudit) {
         AcIdsBumAuditExt bumAuditExt = new AcIdsBumAuditExt();
         bumAuditExt.setLoginid(acIdsBumAudit.getLoginid());
         bumAuditExt.setBusinessUnit(acIdsBumAudit.getBusinessUnit());
@@ -1072,7 +1072,8 @@ public class AccessControlDAO extends BaseDAO {
         bumAuditExt.setCmAccess(acIdsBumAudit.getCmAccess());
         bumAuditExt.setDmViewerOnly(acIdsBumAudit.getDmViewerOnly());
         bumAuditExt.setRevision(acIdsBumAudit.getRevision());
-        bumAuditExt.setProgramCodeAccess(acIdsBumAudit.getProgramCodeAccess());
+        bumAuditExt.setProgramCodeAccess(!isNullorEmpty(acIdsBumAudit.getProgramCodeAccess()) ?
+                acIdsBumAudit.getProgramCodeAccess(): "D");
         session.save(bumAuditExt);
     }
 

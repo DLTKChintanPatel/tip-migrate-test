@@ -389,7 +389,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
     private void createDatabaseTablesFromHibernateFiles(ConnectionSettings connectionSettings) {
         try {
             Log.appendLog("Creating database tables from hibernate file...\n");
-            SessionFactory sessionFactory = DatabaseConnection.getSessionFactoryForConfiguration(connectionSettings);
+            SessionFactory sessionFactory = DatabaseConnection.getSessionFactoryConfigurationForDBCreate(connectionSettings);
             sessionFactory.close();
             Log.appendLog("The tables from hibernate files have been created successfully.\n");
         } catch (Exception e) {

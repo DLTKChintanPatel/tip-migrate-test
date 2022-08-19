@@ -1,7 +1,8 @@
-// LINT_TAG E117CB6C86B0CB3E806EC29442EF90982CF2B935FC8BDE7AE17D8E6D4E7E4607
+// LINT_TAG 34CBAFD62342455AC06BD74E936C9FE5A3A178290A7C34FEBEE43A0C1A92EA45
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
@@ -12,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -26,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.IpOperationToCritExt;
 import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
@@ -53,6 +56,7 @@ import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.ParentChileBuListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import org.springframework.beans.BeanUtils;
@@ -113,6 +117,9 @@ public class OperationCodeService {
 
     @Autowired
     private SnSetupDAO snSetupDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -190,10 +197,12 @@ public class OperationCodeService {
                 if(isNull(existingManufacturingPlanDto)){
                     response.setMessage("INVALID_PLAN_NUMBER");
                 }else {
+                    List<String> opBusinessUnit = new ArrayList<>();
+                    opBusinessUnit.add(request.getOperationRecord().getBusinessUnit());
                     GOperation fetchedOperationRecord = operationDAO.getOperation(request.getOperationRecord().getOperationCode(),
                                 request.getOperationRecord().getPlanNumber(),
                                 request.getOperationRecord().getPlanRevision(),
-                                businessUnits);
+                            opBusinessUnit);
                     if(!isNull(request.getOperationRecord().getGOperationPk()) && request.getOperationRecord().getGOperationPk() != 0 ){
                         OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
                         requestForOpeartionCodeExistInDb.setOperationCode(request.getOperationRecord().getOperationCode());
@@ -204,6 +213,7 @@ public class OperationCodeService {
                                 || ("T".equalsIgnoreCase(request.getOperationRecord().getIsAttachmentGrpTemplateRevised())));
                         if(canSave){
                             boolean hasActiveRouteCode = false;
+                            String concatenatedRouteCode = "";
                             if(request.getOperationRecord().getRStatus().equals("I")) {
                                 List<GRouteOperationSteps> routeOperationSteps = gRouteCodeDAO.getRouteOperationStepsByOperation(request.getOperationRecord().getOperationCode(),
                                         request.getOperationRecord().getPlanNumber(),
@@ -222,13 +232,19 @@ public class OperationCodeService {
                                         if(routeCode != null &&
                                            "A".equals(routeCode.getRStatus()) &&
                                            steps.getRouteRev() == routeCode.getRouteRev()) {
+                                            if(concatenatedRouteCode == ""){
+                                                concatenatedRouteCode += steps.getRouteCode();
+                                            } else {
+                                                concatenatedRouteCode += ", "+ steps.getRouteCode();
+                                            }
                                             hasActiveRouteCode = true;
-                                            break;
+
                                         }
                                     }
                                 }
                             }
                             if(hasActiveRouteCode) {
+                                response.setConcatenatedRouteCode(concatenatedRouteCode);
                                 response.setMessage("HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING");
                             } else {
                                 request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
@@ -382,7 +398,8 @@ public class OperationCodeService {
             opCodeSkillRelationListFormDb.forEach((opCodeSkillRelRecordFromDb) -> {
                 boolean found = false;
                 for(int i = 0; i < request.getOpeartionCodeToSkillLevelList().size() && !found; i++) {
-                    found = request.getOpeartionCodeToSkillLevelList().get(i).getgOperationToSkill().getSkillLevel().equals(opCodeSkillRelRecordFromDb.getgOperationToSkill().getSkillLevel());
+                    found = request.getOpeartionCodeToSkillLevelList().get(i).getgOperationToSkill().getSkillLevel().equals(opCodeSkillRelRecordFromDb.getgOperationToSkill().getSkillLevel())
+                            && request.getOpeartionCodeToSkillLevelList().get(i).getgOperationToSkill().getBusinessUnit().equals(opCodeSkillRelRecordFromDb.getgOperationToSkill().getBusinessUnit());
                 }
                 if (!found) {
                     operationDAO.deleteOpCodeToSkillLevelRecord(opCodeSkillRelRecordFromDb.getgOperationToSkill());
@@ -396,7 +413,8 @@ public class OperationCodeService {
 
             boolean found = false;
             for(int i = 0; i < opCodeSkillRelationListFormDb.size() && !found; i++) {
-                if (opCodeSkillRelationListFormDb.get(i).getgOperationToSkill().getSkillLevel().equals(opCodeSkillRelation.getgOperationToSkill().getSkillLevel())) {
+                if (opCodeSkillRelationListFormDb.get(i).getgOperationToSkill().getSkillLevel().equals(opCodeSkillRelation.getgOperationToSkill().getSkillLevel())
+                    && opCodeSkillRelationListFormDb.get(i).getgOperationToSkill().getBusinessUnit().equals(opCodeSkillRelation.getgOperationToSkill().getBusinessUnit())){
                     fetchedOpCodeSkillRelation = opCodeSkillRelationListFormDb.get(i);
                     found = true;
                 }
@@ -626,6 +644,19 @@ public class OperationCodeService {
             }
         }
         return newOperationRecord;
+    }
+
+    public ParentChileBuListResponseDTO getParentAndChildBuList(BaseRequestDTO request) throws SQLException{
+        ParentChileBuListResponseDTO response = new ParentChileBuListResponseDTO();
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        response.setParentChildBuList(buList);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if (!StringHelper.isNullorEmpty(gBusinessUnit.getParentBu()) && !gBusinessUnit.getParentBu().equals(gBusinessUnit.getBusinessUnit())) {
+            response.setParentBu(false);
+        } else{
+            response.setParentBu(true);
+        }
+        return response;
     }
 
     public SaveOperationCodeResponseDTO copyOperationCodeData(CopyOperationCodeRequestDTO request) throws SQLException{

@@ -1,5 +1,6 @@
 package com.tiptech.cleandbtool.repositories;
 
+import com.tiptech.cleandbtool.controllers.LogDetailForPartNumberCleanup;
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.utils.Log;
@@ -34,7 +35,7 @@ public class CleanDbRepository {
      *
      */
     public Boolean deleteMemoText(String memoTableName, String currentTableName, String mtsnFieldName, String moduleSnFieldName, String processTableName, String partNumberFieldName, String partNumber, String businessUnit) throws Exception {
-            Log.appendLog("Processing Table: " + memoTableName + " for Part Number: " + partNumber + " and Business Unit: " + businessUnit + " of Module: " + Settings.currentProcessedModule);
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + memoTableName + " for Part Number: " + partNumber + " and Business Unit: " + businessUnit + " of Module: " + Settings.currentProcessedModule);
             Connection connection = databaseConnection.makeConnection(connectionSettings);
             String sqlQuery = "delete from :memoTableName \n" +
                             "   where mtsn in \n" +
@@ -51,18 +52,18 @@ public class CleanDbRepository {
             sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
             sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
             sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-            Log.appendSqlLog(sqlQuery);
+            LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery);
 
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
-            Log.appendLog("Processing Table: " + memoTableName + " Completed.");
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + memoTableName + " Completed.");
             connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            Log.appendLog(e.getMessage(), e);
-            Log.appendLog("Processing Table: " + memoTableName + " Failed.");
+            LogDetailForPartNumberCleanup.appendLog(e.getMessage(), e);
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + memoTableName + " Failed.");
             connection.close();
             return false;
         }
@@ -81,7 +82,7 @@ public class CleanDbRepository {
      *
      */
     public boolean deleteTableData(String currentTableName, String moduleSnFieldName, String processTableName, String partNumberFieldName, String partNumber, String businessUnit) throws Exception {
-        Log.appendLog("Processing Table: " + currentTableName + " for Part Number: " + partNumber + " and Business Unit: " + businessUnit + " of Module: " + Settings.currentProcessedModule);
+        LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " for Part Number: " + partNumber + " and Business Unit: " + businessUnit + " of Module: " + Settings.currentProcessedModule);
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "delete from :currentTableName \n" +
                 "   where :moduleSnFieldName in \n" +
@@ -94,17 +95,17 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        Log.appendSqlLog(sqlQuery);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
-            Log.appendLog("Processing Table: " + currentTableName + " Completed.");
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " Completed.");
             connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            Log.appendLog(e.getMessage(), e);
-            Log.appendLog("Processing Table: " + currentTableName + " Failed.");
+            LogDetailForPartNumberCleanup.appendLog(e.getMessage(), e);
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " Failed.");
             connection.close();
             return false;
         }
@@ -121,7 +122,7 @@ public class CleanDbRepository {
      *
      */
     public boolean deleteTableDataByPart(String processTableName, String partNumberFieldName, String partNumber, String businessUnit) throws Exception {
-        Log.appendLog("Processing Table: " + processTableName + " for Part Number: " + partNumber + " and Business Unit: " + businessUnit + " of Module: " + Settings.currentProcessedModule);
+        LogDetailForPartNumberCleanup.appendLog("Processing Table: " + processTableName + " for Part Number: " + partNumber + " and Business Unit: " + businessUnit + " of Module: " + Settings.currentProcessedModule);
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "delete from :processTableName \n" +
                 "  where business_unit = :businessUnit and :partNumberFieldName = :partNumber \n";
@@ -129,17 +130,17 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        Log.appendSqlLog(sqlQuery);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
-            Log.appendLog("Processing Table: " + processTableName + " Completed.");
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + processTableName + " Completed.");
             connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            Log.appendLog(e.getMessage(), e);
-            Log.appendLog("Processing Table: " + processTableName + " Failed.");
+            LogDetailForPartNumberCleanup.appendLog(e.getMessage(), e);
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + processTableName + " Failed.");
             connection.close();
             return false;
         }
@@ -181,9 +182,9 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        Log.appendSqlLog(sqlQuery);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery);
 
-        Log.appendLog("Processing Table: " + attachmentGroupTableName + " for Part Number: " + partNumber + " and Business Unit: " + businessUnit + " of Module: " + Settings.currentProcessedModule);
+        LogDetailForPartNumberCleanup.appendLog("Processing Table: " + attachmentGroupTableName + " for Part Number: " + partNumber + " and Business Unit: " + businessUnit + " of Module: " + Settings.currentProcessedModule);
         String sqlQuery2 = "delete from :attachmentGroupTableName \n" +
                 "    where attachment_grp in \n" +
                 "       (select :attachmentGroupFieldName from :currentTableName \n" +
@@ -199,18 +200,18 @@ public class CleanDbRepository {
         sqlQuery2 = sqlQuery2.replaceAll(":partNumberFieldName", partNumberFieldName);
         sqlQuery2 = sqlQuery2.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery2 = sqlQuery2.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        Log.appendSqlLog(sqlQuery2);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery2);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
             statement.execute(sqlQuery2);
-            Log.appendLog("Processing Table: " + attachmentGroupTableName + " Completed.");
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + attachmentGroupTableName + " Completed.");
             connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            Log.appendLog(e.getMessage(), e);
-            Log.appendLog("Processing Table: " + attachmentGroupTableName + " Failed.");
+            LogDetailForPartNumberCleanup.appendLog(e.getMessage(), e);
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + attachmentGroupTableName + " Failed.");
             connection.close();
             return false;
         }
@@ -224,21 +225,21 @@ public class CleanDbRepository {
      *
      */
     public Boolean tableExists(String currentTableName) throws Exception {
-        Log.appendLog("Checking Table: " + currentTableName + " of Module: " + Settings.currentProcessedModule);
+        LogDetailForPartNumberCleanup.appendLog("Checking Table: " + currentTableName + " of Module: " + Settings.currentProcessedModule);
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "select 1 from :currentTableName where 1 = 2\n";
         sqlQuery = sqlQuery.replaceAll(":currentTableName", currentTableName);
-        Log.appendSqlLog(sqlQuery);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
-            Log.appendLog("Checking Table: " + currentTableName + " Completed.");
+            LogDetailForPartNumberCleanup.appendLog("Checking Table: " + currentTableName + " Completed.");
             connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            Log.appendLog(e.getMessage(), e);
-            Log.appendLog("Checking Table: " + currentTableName + " Failed.");
+            LogDetailForPartNumberCleanup.appendLog(e.getMessage(), e);
+            LogDetailForPartNumberCleanup.appendLog("Checking Table: " + currentTableName + " Failed.");
             connection.close();
             return false;
         }
@@ -255,7 +256,7 @@ public class CleanDbRepository {
      *
      */
     public boolean deleteTableDataByPk(String processTableName, String processTablePkFieldName, String currentTableName, String currentTablePkFieldName) throws Exception {
-        Log.appendLog("Processing Table: " + currentTableName + " of Module: " + Settings.currentProcessedModule);
+        LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " of Module: " + Settings.currentProcessedModule);
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "delete from :currentTableName \n" +
                 "   where :currentTablePkFieldName not in (select :processTablePkFieldName from :processTableName) \n";
@@ -263,17 +264,17 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":processTableName", processTableName);
         sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery = sqlQuery.replaceAll(":currentTablePkFieldName", currentTablePkFieldName);
-        Log.appendSqlLog(sqlQuery);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
-            Log.appendLog("Processing Table: " + currentTableName + " Completed.");
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " Completed.");
             connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            Log.appendLog(e.getMessage(), e);
-            Log.appendLog("Processing Table: " + currentTableName + " Failed.");
+            LogDetailForPartNumberCleanup.appendLog(e.getMessage(), e);
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " Failed.");
             connection.close();
             return false;
         }
@@ -291,7 +292,7 @@ public class CleanDbRepository {
      *
      */
     public boolean deleteTableDataByPkAndBU(String processTableName, String processTablePkFieldName, String currentTableName, String currentTablePkFieldName, String businessUnit) throws Exception {
-        Log.appendLog("Processing Table: " + currentTableName + " of Module: " + Settings.currentProcessedModule);
+        LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " of Module: " + Settings.currentProcessedModule);
         Connection connection = databaseConnection.makeConnection(connectionSettings);
         String sqlQuery = "delete from :currentTableName \n" +
                 "   where :currentTablePkFieldName not in \n" +
@@ -303,17 +304,17 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery = sqlQuery.replaceAll(":currentTablePkFieldName", currentTablePkFieldName);
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        Log.appendSqlLog(sqlQuery);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
-            Log.appendLog("Processing Table: " + currentTableName + " Completed.");
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " Completed.");
             connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            Log.appendLog(e.getMessage(), e);
-            Log.appendLog("Processing Table: " + currentTableName + " Failed.");
+            LogDetailForPartNumberCleanup.appendLog(e.getMessage(), e);
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " Failed.");
             connection.close();
             return false;
         }
@@ -341,7 +342,7 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery = sqlQuery.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        Log.appendSqlLog(sqlQuery);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery);
 
         String sqlQuery1 = "delete from g_crit_attach \n" +
                 "   where at_sn in \n" +
@@ -356,7 +357,7 @@ public class CleanDbRepository {
         sqlQuery1 = sqlQuery1.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery1 = sqlQuery1.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
         sqlQuery1 = sqlQuery1.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        Log.appendSqlLog(sqlQuery1);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery1);
 
         String sqlQuery2 = "delete from g_grp_to_attach \n" +
                 "   where attachment_grp in \n" +
@@ -368,9 +369,9 @@ public class CleanDbRepository {
         sqlQuery2 = sqlQuery2.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery2 = sqlQuery2.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
         sqlQuery2 = sqlQuery2.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        Log.appendSqlLog(sqlQuery2);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery2);
 
-        Log.appendLog("Processing Table: g_skill_level_override for Module: " + Settings.currentProcessedModule);
+        LogDetailForPartNumberCleanup.appendLog("Processing Table: g_skill_level_override for Module: " + Settings.currentProcessedModule);
         String sqlQuery3 = "delete from g_skill_level_override \n" +
                 "    where mod_link_from = :modLinkFromFieldValue and business_unit = :businessUnit and MOD_LINK_PK NOT IN \n" +
                 "       (Select :processTablePkFieldName From :processTableName Where BUSINESS_UNIT = :businessUnit) \n";
@@ -378,20 +379,20 @@ public class CleanDbRepository {
         sqlQuery3 = sqlQuery3.replaceAll(":processTablePkFieldName", processTablePkFieldName);
         sqlQuery3 = sqlQuery3.replaceAll(":modLinkFromFieldValue", "\'" + modLinkFromFieldValue + "\'");
         sqlQuery3 = sqlQuery3.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        Log.appendSqlLog(sqlQuery3);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery3);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
             statement.execute(sqlQuery1);
             statement.execute(sqlQuery2);
             statement.execute(sqlQuery3);
-            Log.appendLog("Processing Table: g_skill_level_override Completed.");
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: g_skill_level_override Completed.");
             connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            Log.appendLog(e.getMessage(), e);
-            Log.appendLog("Processing Table: g_skill_level_override Failed.");
+            LogDetailForPartNumberCleanup.appendLog(e.getMessage(), e);
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: g_skill_level_override Failed.");
             connection.close();
             return false;
         }
@@ -416,7 +417,7 @@ public class CleanDbRepository {
         String processTablePartNumberField, String currentTableName, String currentTablePkFieldName,
         String currentModuleFieldName, String moduleName,  String partNumber, String businessUnit) throws Exception {
 
-        Log.appendLog("Processing Table: " + currentTableName + " of Module: " + Settings.currentProcessedModule);
+        LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " of Module: " + Settings.currentProcessedModule);
         Connection connection = databaseConnection.makeConnection(connectionSettings);
 
         String sqlQuery = "delete from :currentTableName \n" +
@@ -435,17 +436,17 @@ public class CleanDbRepository {
         sqlQuery = sqlQuery.replaceAll(":processTablePartNumberField", processTablePartNumberField);
         sqlQuery = sqlQuery.replaceAll(":partNumber", "\'" + partNumber + "\'");
         sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        Log.appendSqlLog(sqlQuery);
+        LogDetailForPartNumberCleanup.appendSqlLog(sqlQuery);
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
-            Log.appendLog("Processing Table: " + currentTableName + " Completed.");
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " Completed.");
             connection.close();
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
-            Log.appendLog(e.getMessage(), e);
-            Log.appendLog("Processing Table: " + currentTableName + " Failed.");
+            LogDetailForPartNumberCleanup.appendLog(e.getMessage(), e);
+            LogDetailForPartNumberCleanup.appendLog("Processing Table: " + currentTableName + " Failed.");
             connection.close();
             return false;
         }

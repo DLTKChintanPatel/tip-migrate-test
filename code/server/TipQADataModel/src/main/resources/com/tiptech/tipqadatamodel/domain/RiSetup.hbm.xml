@@ -1044,7 +1044,7 @@
       </column>
     </property>
     <property name="partGroupValidate" type="string">
-      <column length="1" name="PART_GROUP_VALIDATE" not-null="true"/>
+      <column length="1" name="PART_GROUP_VALIDATE" not-null="true" default="'O'"/>
     </property>
     <property name="newFaiMonthsNoReceipts" type="java.lang.Long">
       <column name="NEW_FAI_MONTHS_NO_RECEIPTS" precision="10" scale="0"/>
@@ -1165,6 +1165,17 @@
       <property name="appliesToSiPartCritCode" type="string">
           <column length="1" name="APPLIES_TO_SI_PART_CRIT_CODE" default="'F'">
               <comment>Applies to Source Inspection: When checked (true), denotes whether the Part Criticality Code validation can apply to source inspections.</comment>
+          </column>
+      </property>
+      <property name="lockPartGroupFld" type="string">
+          <column length="1" name="LOCK_PART_GROUP_FLD" default="'F'">
+              <comment>Lock Part Group Field: When checked (true), this parameter prevents changes to the Part Group field within TIPQA(TM). Generally, this data field is passed
+                  over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+          </column>
+      </property>
+      <property name="appliesToSiPartGroup" type="string">
+          <column length="1" name="APPLIES_TO_SI_PART_GROUP" default="'F'">
+              <comment>Applies to Source Inspection: When checked (true), denotes whether the Part Group validation can apply to source inspections.</comment>
           </column>
       </property>
   </class>

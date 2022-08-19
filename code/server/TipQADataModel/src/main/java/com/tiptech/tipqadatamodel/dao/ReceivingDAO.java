@@ -1,4 +1,4 @@
-// LINT_TAG 819A125B6525AAB3372AFB41EE2F6CA2DAA91CEAD8FEC70EC0042CA1844E7378
+// LINT_TAG 3F90752E85BBA4D100BA68B637E34E56F6A75FC4E78865F339A44C3000893031
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -514,7 +514,7 @@ public class ReceivingDAO extends BaseDAO {
         riRecord.setDateModified(utilDAO.getCurrentUTCDate());
 
         if (!isNullorEmpty(riRecord.getSupplier()) && riRecord.getDateRec() != null) {
-            GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
+            GVendor supplier = gVendorDAO.getActiveGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
             if (supplier != null) {
                 if (supplier.getVLastRec() == null) {
                     supplier.setVLastRec(riRecord.getDateRec());
@@ -1105,7 +1105,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RES.CHILD_NCSN AND NONCONFORM.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
         sql.append("WHERE RES.BUSINESS_UNIT = :busUnit \n");
         sql.append(String.format("AND RES.%s = :risn \n", snField));
-        sql.append("ORDER BY CRIT_CODE_ORDER ASC ");
+        sql.append("ORDER BY CRIT_CODE_ORDER, RI_NUM_RESULT.NUM_RESULT_SN ASC ");
 
         logger.debug("getRiCriteriaRecords: " + sql.toString());
 
@@ -1212,7 +1212,9 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setAttachmentGrpViewable(((BigDecimal)item[24]).longValue());
                 dto.setComponentPartNumber((String)item[25]);
                 dto.setComponentPartDesc((String)item[26]);
-                dto.setInstMtsn(!isNull(item[28]) ? ((BigDecimal)item[28]).longValue() : 0);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setInstMtsn(!isNull(item[28]) ? ((BigDecimal)item[28]).longValue() : 0);
+                }
                 dto.setMeasurementReq((String)item[29]);
 
                 if(item[41] != null) {
@@ -1228,7 +1230,9 @@ public class ReceivingDAO extends BaseDAO {
                 if(item[49] != null) {
                     dto.setMinDecimalPrecision(((BigDecimal)item[49]).longValue());
                 }
-                dto.setCritDesc((String)item[59]);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setCritDesc((String)item[59]);
+                }
                 dto.setPreloadQtyType((String)item[64]);
                 if(item[66] != null) {
                     dto.setNumberRowsPerPiece(((BigDecimal)item[66]).longValue());
@@ -1263,7 +1267,9 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
                 dto.setAttachmentGrpTemplate(((BigDecimal)item[32]).longValue());
                 dto.setAttachmentGrpViewable(((BigDecimal)item[33]).longValue());
-                dto.setInstMtsn(!isNull(item[35]) ? ((BigDecimal)item[35]).longValue() : 0);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setInstMtsn(!isNull(item[35]) ? ((BigDecimal)item[35]).longValue() : 0);
+                }
                 dto.setMeasurementReq((String)item[36]);
 
                 if(item[42] != null) {
@@ -1279,7 +1285,9 @@ public class ReceivingDAO extends BaseDAO {
                 if(item[50] != null) {
                     dto.setMinDecimalPrecision(((BigDecimal)item[50]).longValue());
                 }
-                dto.setCritDesc((String)item[60]);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setCritDesc((String)item[60]);
+                }
                 dto.setPreloadQtyType((String)item[65]);
                 if(item[67] != null) {
                     dto.setNumberRowsPerPiece(((BigDecimal)item[67]).longValue());
@@ -2641,7 +2649,7 @@ public class ReceivingDAO extends BaseDAO {
             // TWJ-6383 - To handle more than 2100 serials in List
             List<String> serialNumsWithQuote = new ArrayList<>();
             for (String serial : serialNums) {
-                serialNumsWithQuote.add("'" + serial +"'");
+                serialNumsWithQuote.add(StringHelper.stringToSQLString(serial));
             }
             sb.append("      AND ");
             sb.append(getInClause("rt.BEGINNING_SN", serialNumsWithQuote));
@@ -3290,22 +3298,22 @@ public class ReceivingDAO extends BaseDAO {
         return max;
     }
 
-    @Transactional
-    public long getMaxCritCodeOrder(long risn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        return getMaxCritCodeOrder(session, risn, businessUnit);
-    }
-
-    public long getMaxCritCodeOrder(Session session, long risn, String businessUnit) {
+    public long getMaxCritCodeOrder(Session session, long risn, String businessUnit, Boolean isSourceInspection) {
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT MAX(CRIT_CODE_ORDER) AS MAXORD FROM RI_RESULT \n");
+        sql.append("SELECT MAX(CRIT_CODE_ORDER) AS MAXORD \n");
+        if (isSourceInspection) {
+            sql.append("FROM RI_SRC_RESULT \n");
+            sql.append("WHERE BUSINESS_UNIT = :bu and SRCSN = :sn ");
+        } else {
+            sql.append("FROM RI_RESULT \n");
         sql.append("WHERE BUSINESS_UNIT = :bu and RISN = :sn ");
+        }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addScalar("MAXORD", StandardBasicTypes.LONG);
         query.setParameter("bu", businessUnit);
         query.setParameter("sn", risn);
-        long max = (Long)query.uniqueResult();
+        long max = query.uniqueResult() != null ? (Long)query.uniqueResult() : 0L;
         return max;
     }
 

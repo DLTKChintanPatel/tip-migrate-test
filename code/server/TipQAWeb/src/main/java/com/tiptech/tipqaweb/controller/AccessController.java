@@ -1,4 +1,4 @@
-// LINT_TAG 220BD14DFB30565E484E25A1079188108F38961E10FDC8387DE38B106F0D3116
+// LINT_TAG AF3297744ABF8B906A92F14398CDC6030B98D6CEE03AC24CE44E1A97A0F42AB8
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dto.FmePwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuGtAccessListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessMapRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessMapResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
@@ -59,8 +61,8 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.MdPwadminResponseDTO;
-import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.MenuAccessItemReportRequestDTO;
+import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdLastReadDTO;
@@ -752,6 +754,22 @@ public class AccessController {
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getMenuItemAccessMap", method = RequestMethod.PUT)
+    public MenuItemAccessMapResponseDTO getMenuItemAccessMap(@RequestBody MenuItemAccessMapRequestDTO request) {
+        MenuItemAccessMapResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = userService.getMenuItemAccessMap(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new MenuItemAccessMapResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 4E8B36154D0BCAA15171469394B413E7572C62540C7CBB888162A754DB00AE8D
+// LINT_TAG A3D192E68CB1CC9745646394A4F1DECB029544967C3440204135975F5A3134B5
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -34,7 +34,9 @@ public class ExternalClockData extends DomainBase {
     private Long stepOrder;
     private Long stepOrderSub;
     private String clockedOut;
-    private String RStatus;
+    private String rStatus;
+    private String isLocked;
+    private String operationCode;
 
     @JsonIgnore
     @Lob
@@ -44,6 +46,10 @@ public class ExternalClockData extends DomainBase {
 
     // Non-DB field
     private String errorMsgStr;
+
+    public ExternalClockData() {
+        this.isLocked = "F";
+    }
 
     public long getExternalClockDataPk() {
         return externalClockDataPk;
@@ -157,14 +163,14 @@ public class ExternalClockData extends DomainBase {
         this.clockedOut = clockedOut;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getrStatus() {
+        return rStatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
-    
+
     public Long getStepOrderSub() {
         return stepOrderSub;
     }
@@ -191,4 +197,19 @@ public class ExternalClockData extends DomainBase {
         this.errorMsg = StringHelper.stringToClob(errorMsgStr);
     }
 
+    public String getIsLocked() {
+        return isLocked;
+    }
+
+    public void setIsLocked(String isLocked) {
+        this.isLocked = isLocked;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
 }

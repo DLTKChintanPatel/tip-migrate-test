@@ -6,31 +6,22 @@ import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import java.util.List;
 
 public class ExternalClockDataRequestDTO extends BaseRequestDTO {
-    private boolean isClockIn;
-    private ExternalClockData externalClockData;
-    private List<ExternalClockData> externalClockDataList;
+    private List<ExternalClockData> externalClockInDataList;
+    private List<ExternalClockData> externalClockOutDataList;
 
-    public boolean getIsClockIn() {
-        return isClockIn;
+    public List<ExternalClockData> getExternalClockInDataList() {
+        return externalClockInDataList;
     }
 
-    public void setIsClockIn(boolean clockIn) {
-        isClockIn = clockIn;
+    public void setExternalClockInDataList(List<ExternalClockData> externalClockInDataList) {
+        this.externalClockInDataList = externalClockInDataList;
     }
 
-    public ExternalClockData getExternalClockData() {
-        return externalClockData;
+    public List<ExternalClockData> getExternalClockOutDataList() {
+        return externalClockOutDataList;
     }
 
-    public void setExternalClockData(ExternalClockData externalClockData) {
-        this.externalClockData = externalClockData;
-    }
-
-    public List<ExternalClockData> getExternalClockDataList() {
-        return externalClockDataList;
-    }
-
-    public void setExternalClockDataList(List<ExternalClockData> externalClockDataList) {
-        this.externalClockDataList = externalClockDataList;
+    public void setExternalClockOutDataList(List<ExternalClockData> externalClockOutDataList) {
+        this.externalClockOutDataList = externalClockOutDataList;
     }
 }

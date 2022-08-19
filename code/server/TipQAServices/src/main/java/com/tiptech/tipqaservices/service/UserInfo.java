@@ -55,6 +55,8 @@ public class UserInfo implements Serializable {
     private byte[] reportHeaderImage;
     private APPLICATION_ID applicationId;
 
+    private boolean samlUser;
+
     final static Logger logger = LogManager.getLogger(UserInfo.class);
 
     public boolean isIsAuthenticated() {
@@ -227,6 +229,14 @@ public class UserInfo implements Serializable {
 
     public void setTimeZoneInfo(UserTimeZoneInfo timeZoneInfo) {
         this.timeZoneInfo = timeZoneInfo;
+    }
+
+    public boolean isSamlUser() {
+        return samlUser;
+    }
+
+    public void setSamlUser(boolean samlUser) {
+        this.samlUser = samlUser;
     }
 
     @Override

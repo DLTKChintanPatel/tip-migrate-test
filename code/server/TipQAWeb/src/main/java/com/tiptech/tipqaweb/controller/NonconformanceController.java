@@ -1,4 +1,4 @@
-// LINT_TAG D0DFDCC844BE8C0CC3D529D5E9291E284787BD34546057CE692C9E6894AD0090
+// LINT_TAG 4D30EAA1BC4890A9CD9F621BCAAB7B655755A9C3D8AACD27F35AAD27C0420585
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,8 @@ import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryResponseDTO;
@@ -281,7 +283,24 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "/nc/getNcSerialList", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcSerialListResponseDTO getNcSerialList(@RequestBody NcSerialListRequestDTO req) {
+        NcSerialListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcSerialList(req);
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new NcSerialListResponseDTO();
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/nc/updateKeyData", method = RequestMethod.PUT)
     public @ResponseBody
     BaseDTO updateNcKeyData(@RequestBody NcKeyDataUpdateListRequestDTO req) {
@@ -1166,6 +1185,20 @@ public class NonconformanceController {
             res = nonconformanceService.creationOfChildNcNeeded(req);
         } catch(Exception ex) {
             res = new NclineDListDTO();
+            logger.error(ex.getMessage(), ex);
+            res.setMessage(ex.getMessage());
+        }
+        return res;
+    }
+
+    @RequestMapping(value = "/nc/confirmChildNcSaveforDiscrepancy", method = RequestMethod.PUT)
+    public @ResponseBody
+    NclineListDTO confirmChildNcSaveforDiscrepancy(@RequestBody NclineListDTO req) {
+        NclineListDTO res = null;
+        try{
+            res = nonconformanceService.creationOfChildNcNeededForDiscrepancy(req);
+        } catch(Exception ex) {
+            res = new NclineListDTO();
             logger.error(ex.getMessage(), ex);
             res.setMessage(ex.getMessage());
         }

@@ -1,10 +1,11 @@
-// LINT_TAG D9FB92AB4D8B55D9D4AF61AF884AFAB53875C5BC3603722E551081BDA19AC5E
+// LINT_TAG D4C233790246959C5E360B667A1A443233D7E4F8E36E7C93461BC9A9AADB67CF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 import com.tiptech.tipqadatamodel.domain.TDpmResultsOptions;
+import com.tiptech.tipqadatamodel.domain.TLaborDataSyncOptions;
 import com.tiptech.tipqadatamodel.domain.TPODetailOptions;
 import com.tiptech.tipqadatamodel.domain.TRIRoutingsOptions;
 import com.tiptech.tipqadatamodel.domain.TSRLetterDistributionOptions;
@@ -71,7 +72,6 @@ public class AgentLogPurgeExecutor implements Runnable {
                         null
                 );
             }
-
         } catch (Exception e) {
             logger.error(String.format("%s: %s", AgentLogPurgeExecutor.class.getName(), e));
             return;
@@ -136,7 +136,11 @@ public class AgentLogPurgeExecutor implements Runnable {
                     case "ESCALATION":
 //                        TEscalationOptions tEscalationOptions = agent.getAgentOptions().tEscalationOptions;
 //                        noOfDaysToPurgeLog =  tEscalationOptions.noOfDaysToPurgeLog;
-                        break; 
+                        break;
+                    case "LaborDataSync":
+                        TLaborDataSyncOptions laborDataSyncOptions = agent.getAgentOptions().laborDataSyncOptions;
+                        noOfDaysToPurgeLog = laborDataSyncOptions != null ? laborDataSyncOptions.noOfDaysToPurgeLog : null;
+                        break;
                     default:
                         break;
                 }

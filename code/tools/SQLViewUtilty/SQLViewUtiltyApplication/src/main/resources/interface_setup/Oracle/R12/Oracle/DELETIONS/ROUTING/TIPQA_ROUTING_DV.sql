@@ -1,6 +1,6 @@
 /*
   TIPQA ORACLE R12 Script
-  Version 16.X
+  Version 16.02
   Copyright (C) TIP Technologies, Inc. 1989-2022
 
   Note: This script will create a spool (log file) and run all necessary SQL Scripts

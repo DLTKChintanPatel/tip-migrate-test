@@ -110,6 +110,16 @@
             <column name="STOCK_ROOM_LOCATION" length="25">
                 <comment> Stock Room Location of the Inventory</comment>
             </column>
+        </property> 
+        <property name="partNumber" type="string">
+            <column name="PART_NUMBER" length="50">
+                <comment> Part NUmber of the Inventory</comment>
+            </column>
+        </property>
+        <property name="workOrder" type="string">
+            <column name="WORK_ORDER" length="50">
+                <comment> Work Order of the Inventory. Needs to be populated for Work Order (Transaction Type) while transaction IN and OUT</comment>
+            </column>
         </property>
     </class>
 

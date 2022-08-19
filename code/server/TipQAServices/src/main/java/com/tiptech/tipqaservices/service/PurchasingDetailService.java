@@ -1,4 +1,4 @@
-// LINT_TAG E3F89DE3C43FCCAF2D115422421EFBE828A9381E3C54259E21386450E0E8E99D
+// LINT_TAG FE686B7AA06A1B4FD5E61F82E088328569CD247F17068C86735BC6A343804DB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -22,36 +21,35 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FullPurchasingDetailAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
-import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailAuditTrailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailResponseDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseDeleteResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.InspectionPlanResponseDTO;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service(value = "PurchasingDetailService")
 @Scope("singleton")
@@ -78,9 +76,6 @@ public class PurchasingDetailService {
     private MemoService memoService;
     
     @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-    
-    @Autowired
     private ExportLicenseService exportLicenseSvc;
     
     @Autowired
@@ -91,7 +86,6 @@ public class PurchasingDetailService {
     
     public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception {
         List<PurchasingDetailListResponseDTO> purchasingDetailList;
-        HashSet<String> buList = new HashSet<>();
         List<String> businessUList = new ArrayList<>();
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
@@ -100,19 +94,15 @@ public class PurchasingDetailService {
             maxplus = max + 1;
         }
 
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());   
-        buList.addAll(businessUnits);
-        
-        if(!request.isInternalUser()){
-            List<MasterBUDTO> buTempList = businessUnitDAO.getBU(request.getLoginId(), false);
-            for (MasterBUDTO buTemp : buTempList) {
-                buList.add(buTemp.getBusinessUnit());
-                for(int i=0; i< buTemp.getChildBU().size(); i++){
-                    buList.add(buTemp.getChildBU().get(i).getChildBU());
-                }
-            }   
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+        if ("T".equals(this.userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            businessUList = businessUnitService.getBuListWithEditViewAccessMenuItems(businessUnits, request.getLoginId(),
+                                                                                    "RI", "RIfrmRiPoLineItem2");
+        } else {
+            businessUList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        businessUList.addAll(buList);
+
         Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(), businessUnits);
 
         purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request, allowProprietary, businessUList, maxplus);

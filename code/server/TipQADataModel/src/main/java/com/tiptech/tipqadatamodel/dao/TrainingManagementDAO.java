@@ -852,6 +852,15 @@ public class TrainingManagementDAO extends BaseDAO {
         return session.createQuery(criteria).uniqueResult();
     }
 
+    public List<TmJobCodeToSkills> getTmJobCodeToSkillList(String jobCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmJobCodeToSkills.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("jobCode", jobCode));
+        List<TmJobCodeToSkills>  tmJobCodeToSkills = cr.list();
+        return tmJobCodeToSkills;
+    }
+
     public List<TmJobCodeToSkillLevelRelationDetailsDTO> getTmJobCodeToSkillRelationList(String jobCode, List<String> businessUnits) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT TM_JOB_CODE_TO_SKILLS.JOB_CODE,");
@@ -1376,7 +1385,7 @@ public class TrainingManagementDAO extends BaseDAO {
                 "TM_PERSONNEL_BUM_JOB.JOB_CODE,"+
             "TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT,\n" +
             "TM_JOB_CODE.JOB_CODE_DESC,\n" +
-            "TM_JOB_CODE.R_STATUS,\n" +
+            "TM_PERSONNEL_BUM_JOB.R_STATUS,\n" +
             "TM_JOB_CODE.TM_JOB_CODE_PK\n" );
         sb.append("  FROM TM_PERSONNEL_BUM_JOB TM_PERSONNEL_BUM_JOB\n" +
             " LEFT JOIN TM_JOB_CODE  TM_JOB_CODE\n"); // since invalid values can be inserted based on validation setup
@@ -1865,5 +1874,33 @@ public class TrainingManagementDAO extends BaseDAO {
         }
         sql.append(" ORDER BY LASTNAME, FIRSTNAME, LOGINID, PERSONNEL_ID ASC \n");
         return sql.toString();
+    }
+
+    public List<String> getTmAssociatedJobCodeToSkills(String jobCode, List<String> associatedJobCodes, String businessUnit) {
+        List<String> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT SKILL_LEVEL from TM_JOB_CODE_TO_SKILLS");
+        sql.append("    WHERE BUSINESS_UNIT = :businessUnit AND JOB_CODE = :jobCode ");
+        if (associatedJobCodes.size() > 0) {
+            sql.append("    AND SKILL_LEVEL NOT IN (SELECT SKILL_LEVEL from TM_JOB_CODE_TO_SKILLS ");
+            sql.append("        WHERE BUSINESS_UNIT = :businessUnit and JOB_CODE in (:associatedJobCodes)) ");
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("jobCode", jobCode);
+        if (associatedJobCodes.size() > 0) {
+            query.setParameter("associatedJobCodes", associatedJobCodes);
+        }
+        List<Object[]> queryList = query.list();
+        if (queryList != null && queryList.size() > 0) {
+            for (Object element : queryList) {
+                if (element != null) {
+                    response.add((String) element);
+                }
+            }
+        }
+        return response;
     }
 }

@@ -1,6 +1,7 @@
-// LINT_TAG A204B017D5FBDBD5B60092DE51C4507D24E9EEBF77CA7D51ABC048D886B63DF5
+// LINT_TAG C9CA76FC8131387AB6A39CD62440A2FFD036031947838F4D2E549F6D4680A82D
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 
 public class GtOverdueAssetsReportRequestDTO extends BaseRequestDTO{
@@ -14,6 +15,8 @@ public class GtOverdueAssetsReportRequestDTO extends BaseRequestDTO{
     private String stockRoom;
     private String transactionBy;
     private boolean showSqlQuery;
+    @JsonProperty
+    private boolean isReportTypePDF;
 
     public Date getDateCreatedFrom() {
         return dateCreatedFrom;
@@ -91,9 +94,9 @@ public class GtOverdueAssetsReportRequestDTO extends BaseRequestDTO{
         return showSqlQuery;
     }
 
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
-    }
+    public void setShowSqlQuery(boolean showSqlQuery) { this.showSqlQuery = showSqlQuery; }
+    public boolean isIsReportTypePdf() { return isReportTypePDF;}
+    public void setReportTypePDF(boolean reportTypePDF) { isReportTypePDF = reportTypePDF; }
 
     
 }

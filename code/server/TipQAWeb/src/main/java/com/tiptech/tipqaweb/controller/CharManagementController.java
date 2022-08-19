@@ -1,17 +1,22 @@
-// LINT_TAG B1184E32CD81FB1DE9F5A2FC1E88C4012F938B37A1E8B6E3DF415E2A597752EB
+// LINT_TAG 687A66CF3D2A31A5A421F778B8A89E90667E4D2275CD8A52B99F487910928726
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CharManagementAllBubblesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CharManagementActivePartNumRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.CharManagementActivePartNumRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementBubblesDTO;
 import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementPartNumbersDTO;
-import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ServerIpResponseDTO;
 import com.tiptech.tipqaservices.service.CharManagementService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -143,6 +148,49 @@ public class CharManagementController {
         try {
             if (request != null && request.validate()) {
                 response = charManagementService.getCharManagementPartNumberRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/getCharManagementActivePartNumRelList", method = RequestMethod.PUT)
+    public CharManagementActivePartNumRelListResponseDTO getCharManagementPartNumberRelList(@RequestBody CharManagementActivePartNumRelListRequestDTO request) {
+        CharManagementActivePartNumRelListResponseDTO response = new CharManagementActivePartNumRelListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = charManagementService.getActivePartNumberRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/getCharManagementAllBubbles", method = RequestMethod.PUT)
+    public CharManagementBubblesDTO getCharManagementBubbleList(@RequestBody CharManagementAllBubblesRequestDTO request) {
+        CharManagementBubblesDTO response = new CharManagementBubblesDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = charManagementService.getCharManagementAllBubbleList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getServerIp", method = RequestMethod.PUT)
+    public ServerIpResponseDTO getServerIp(@RequestBody BaseRequestDTO request) {
+        ServerIpResponseDTO response = new ServerIpResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = charManagementService.getServerIp();
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

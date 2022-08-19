@@ -1,4 +1,4 @@
-// LINT_TAG 5AC68369A65186FEBEA8851BD0FD66178B1B4EF7ACD006A2A684D4583507C9AE
+// LINT_TAG 4E8197E4BCBF7413E019AA23273DAF2CD1A8D38FB2F2F70E49279AF80E0999DA
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -25,6 +25,8 @@ public class ViewTransactionDTO {
     private String poNumber;
     private Long poReleaseNum;
     private Long poLine;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -38,8 +40,8 @@ public class ViewTransactionDTO {
     private String receiverDisposition;
     private String certificateNumber;
     private String preReleaseNumber;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private String revisedBy;
     @JsonSerialize(using=UTCDateSerializer.class)
@@ -53,7 +55,7 @@ public class ViewTransactionDTO {
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date coolerExpirationDate;
-    
+    private String workOrder;
     
     //RI_PO_LINE_ITEM
     private String supplier;
@@ -135,6 +137,7 @@ public class ViewTransactionDTO {
         this.revisedBy = (String) element[i++];
         this.roomTemperatureExpirationDate = (Date) element[i++];
         this.coolerExpirationDate = (Date)element[i++];
+        this.workOrder = (String)element[i++];
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }

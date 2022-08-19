@@ -1,4 +1,4 @@
-// LINT_TAG 4A25F7EDE994D1C3267ABE32E98B2950173DACF61FA260FA547EFF20A84AC684
+// LINT_TAG 671E1279C6723763D6B7040580536BC72C83468F3251DFA36F1FD71FFFB842F1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -623,7 +623,9 @@ public class ManufacturingPlanService {
         if(req.getForceCloneOperationList() == null) {
             req.setForceCloneOperationList(new ArrayList<>());
         }
-        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
+        List<String> businessUnitListWithoutChildParent = new ArrayList<>();
+        businessUnitListWithoutChildParent.add(req.getBusinessUnit());
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitListWithoutChildParent, null);
 
         // Finding the operations that are not being used anymore under this plan and inactivating them and associated instructions
         List<GRouteOperationSteps> oldOperationSteps = routingCodeService.getOperationStepsForRoute(req.getRouteCode());
@@ -822,7 +824,10 @@ public class ManufacturingPlanService {
         long planNumber = ((req.getPlanNumber() != null) ? req.getPlanNumber() : 0L);
         long planRevision = ((req.getPlanRevision() != null) ? req.getPlanRevision() : 0L);
 
-        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
+        
+        List<String> businessUnitListWithoutChildParent = new ArrayList<>();
+        businessUnitListWithoutChildParent.add(req.getBusinessUnit());
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitListWithoutChildParent, null);
         logger.error("TEMP : Mfg Plan retrieved from DB is : "+plan);
         if(req.isOverwritePlanAlternate()) {
             plan.setAlternate(routeCode.getAlternate());
@@ -999,7 +1004,7 @@ public class ManufacturingPlanService {
         logger.error("TEMP : response OperationSteps : "+response.getOperationSteps());
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         logger.error("TEMP : After saving/updates to Route");
-        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
+        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitListWithoutChildParent, null);
         gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
         gManufacturingPlan.setWhoModified(userInfo.getLoginId());
         gManufacturingPlan.setDateModified(dateUtils.getCurrentUTCDate());
@@ -2242,7 +2247,9 @@ public class ManufacturingPlanService {
         GetSummeryChagesForPlanResponseDTO response = new GetSummeryChagesForPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setSummeryChanges(manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null));
-        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
+        List<String> businessUnitListWithoutChildParent = new ArrayList<>();
+        businessUnitListWithoutChildParent.add(request.getBusinessUnit());
+        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitListWithoutChildParent, null);
         if(gManufacturingPlan != null) {
             response.setDateModified(gManufacturingPlan.getDateModified());
             response.setAuditRevision(gManufacturingPlan.getAuditRevision());
@@ -2347,8 +2354,14 @@ public class ManufacturingPlanService {
                     Long maxAsmtOrder = 0L;
                     for (GPlanAppr existedApp : existedList) {
                         if (existedApp.getApprovedBy().equals(approval.getApprovedBy())) {
-                            isDuplicate = true;
-                            break;
+                            if("workInstruction".equals(req.getScreenName()) && existedApp.getRevision().equals(approval.getRevision())) {
+                                isDuplicate = true;
+                                break;
+                            }
+                           else if("workInstruction".equals(req.getScreenName()) == false) {
+                               isDuplicate = true;
+                               break;
+                            }
                         }
 
                         if(!isNull(existedApp.getAsmntOrder()) && existedApp.getRevision().equals(approval.getRevision())) {
@@ -3221,8 +3234,12 @@ public class ManufacturingPlanService {
                                     request.getgPlanningApprovalType(),
                                     request.getBusinessUnit(),
                                     utilService.getCurrentLoginId());
+                            if(isNullorEmpty(request.getRevisionForCancelApproval())) {
+                                manufacturingPlanDAO.deleteGWorkOrdersPlanApprs(request.getItemValue(), request.getBusinessUnit(), session);
+                            } else {
+                                manufacturingPlanDAO.deleteGWorkOrdersPlanApprs(request.getItemValue(), request.getBusinessUnit(), request.getRevisionForCancelApproval(), session);
+                            }
 
-                            manufacturingPlanDAO.deleteGWorkOrdersPlanApprs(request.getItemValue(), request.getBusinessUnit(), session);
                         }
                         break;
                         default:

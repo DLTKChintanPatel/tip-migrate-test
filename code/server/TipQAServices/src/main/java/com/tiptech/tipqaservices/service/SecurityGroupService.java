@@ -1,4 +1,4 @@
-// LINT_TAG 226AC6C4AB2E87115715A630A6BF6C42507AA6786541871F9F6DFF0678BFA65
+// LINT_TAG 4328435D36261A60D7176CDC9E575C4CB18D3CDB4B2ACADB87554E03DECBBE37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SprTypeDAO;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
@@ -71,6 +72,7 @@ import com.tiptech.tipqadatamodel.domain.SprType;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigResponseDTO;
@@ -108,6 +110,7 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateItemMasterUiConfigRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -210,6 +213,12 @@ public class SecurityGroupService {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private SecurityDAO securityDAO;
+
     @Transactional
     public GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(GetItemMasterUiConfigRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
@@ -264,6 +273,7 @@ public class SecurityGroupService {
             } else if( !request.isIsNewSecurityGroup() && securityGroup == null ){
                 response.setMessage("SECURITY_GROUP_NOT_FOUND");
             }
+            boolean updateSecurityGroupViewOnly = false;
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 secGrpExt = securityGroup.getAcSecurityGroupExt();
                 Set<String> nullProps = PropertyHelper.getNullPropertyNamesSet(securityGroupDto);
@@ -271,10 +281,14 @@ public class SecurityGroupService {
                 String[] excludedProperties = new String[nullProps.size()];
                 excludedProperties = nullProps.toArray(excludedProperties);
                 PropertyHelper.copyProperties(securityGroupDto, securityGroup, excludedProperties);
+
                 if ( secGrpExt == null) {
                     secGrpExt = new AcSecurityGroupExt();
                     securityGroup.setAcSecurityGroupExt(secGrpExt);
                     secGrpExt.setAcSecurityGroup(securityGroup);
+                    updateSecurityGroupViewOnly = "T".equals(securityGroupDto.getViewOnlySecurityGroup());
+                } else if ( "F".equals(secGrpExt.getViewOnlySecurityGroup()) && "T".equals(securityGroupDto.getViewOnlySecurityGroup()) ) {
+                    updateSecurityGroupViewOnly = true;
                 }
                 PropertyHelper.copyProperties(securityGroupDto, secGrpExt, excludedProperties);
                 success = securityDao.saveOrUpdate(securityGroup);
@@ -282,11 +296,57 @@ public class SecurityGroupService {
 //                    success = securityDao.saveOrUpdate(secGrpExt);
 //                }
             }
-            if( success && request.isIsNewSecurityGroup()) {
-                this.createPwadminRecords(request.getSecurityGroup().getSecurityGroup(), request.getSecurityGroup().getBusinessUnit());
+            if (success) {
+                if(request.isIsNewSecurityGroup()) {
+                    this.createPwadminRecords(request.getSecurityGroup().getSecurityGroup(), request.getSecurityGroup().getBusinessUnit());
+
+                }
+                if (updateSecurityGroupViewOnly) {
+                    this.updateMenuItemAccess(request.getSecurityGroup().getSecurityGroup(), request.getSecurityGroup().getBusinessUnit(), request.isIsNewSecurityGroup());
+                }
             }
         }
         return response;
+    }
+
+    public void updateMenuItemAccess(String securityGroup, String businessUnit, boolean newSecurityGroup) {
+        List<AcMenuItemDTO> menuItemAccessList = new ArrayList<>();
+        List<AcModuleAccess> acModuleAccessList = new ArrayList<>();
+        if (newSecurityGroup) {
+            List<String> allowedModules = securityDAO.getAllModules();
+            for (String module : allowedModules) {
+                if (!"GT".equals(module)) {
+                    menuItemAccessList = securityDAO.getMenuItemAccessList( securityGroup, businessUnit, module, (long)0);
+                    acModuleAccessList.addAll(getDefaultVModuleAccessListFromMenuItemAccessList(menuItemAccessList, securityGroup, businessUnit, (long)0));
+                }
+            }
+
+        } else {
+            acModuleAccessList = accessControlDAO.getAcModuleAccessList(securityGroup, businessUnit);
+            for (AcModuleAccess acModuleAccess : acModuleAccessList) {
+                if ("E".equals(acModuleAccess.getAccessType())) {
+                    acModuleAccess.setAccessType("V");
+                }
+            }
+        }
+        securityDao.saveOrUpdateModuleAccess(acModuleAccessList);
+    }
+
+    public List<AcModuleAccess> getDefaultVModuleAccessListFromMenuItemAccessList(List<AcMenuItemDTO> menuItemAccessList, String securityGroup, String businessUnit, Long acGtsn) {
+        List<AcModuleAccess> acModuleAccessList = new ArrayList<>();
+        for (AcMenuItemDTO acMenuItemDTO : menuItemAccessList) {
+            if (!StringHelper.isNullorEmpty(acMenuItemDTO.getMenuItem())) {
+                AcModuleAccess acModuleAccess = new AcModuleAccess();
+                acModuleAccess.setSecurityGroup(securityGroup);
+                acModuleAccess.setBusinessUnit(businessUnit);
+                acModuleAccess.setMenuId(acMenuItemDTO.getMenuId());
+                acModuleAccess.setAcGtsn(acGtsn);
+                acModuleAccess.setAccessType("V");
+                acModuleAccess.setModuleType(acMenuItemDTO.getModuleType());
+                acModuleAccessList.add(acModuleAccess);
+            }
+        }
+        return acModuleAccessList;
     }
     
     public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin,
@@ -310,7 +370,7 @@ public class SecurityGroupService {
         apqPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F");
         fmePwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "T");
         rskPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T");
-        cmPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T" );
+        cmPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F" );
 
         //setExtension Table properties
         NcPwadminExt ncPwadminExt = new NcPwadminExt();
@@ -518,13 +578,18 @@ public class SecurityGroupService {
     public SecGrpToGtTypeRelResponseDTO saveUpdateSecToGtTypeRel(SecGrpToGtTypeRelSaveRequestDTO request) throws Exception {
         SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        AcSecurityGroup securityGroup = securityDao.getSecurityGroup(request.getSecurityGroup(), request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToGtTypeRelList().size(); i++) {
             if(!request.isIsDeleting()) {
                 GtType gtType = gtTypeDao.getGtType(request.getSecGrpToGtTypeRelList().get(i).getGtype(), request.getBusinessUnit(), businessUnits);
                 GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(request.getSecGrpToGtTypeRelList().get(i).getStockRoom(),"A", request.getBusinessUnit(), businessUnits);
                 if (!isNull(gtType) && !isNull(stockRoom)) {
                     request.getSecGrpToGtTypeRelList().get(i).setWhoModified(userInfo.getLoginId());
+                    boolean isNew = request.getSecGrpToGtTypeRelList().get(i).getAcGtAccessPk() == 0;
                     gtTypeDao.saveOrUpdateAcGtAccess(request.getSecGrpToGtTypeRelList().get(i));
+                    if (isNew && "T".equals(securityGroup.getAcSecurityGroupExt().getViewOnlySecurityGroup())) {
+                        updateGTMenuItemAccess(request.getSecGrpToGtTypeRelList().get(i));
+                    }
                 } else {
                     if(isNull(gtType)) {
                         response.setMessage("WARN_ENTER_VALID_GT_TYPE");
@@ -544,6 +609,12 @@ public class SecurityGroupService {
             }
         }
         return response;
+    }
+
+    public void updateGTMenuItemAccess(AcGtAccess acGtAccess) {
+        List<AcMenuItemDTO> menuItemAccessList = securityDAO.getMenuItemAccessList( acGtAccess.getSecurityGroup(), acGtAccess.getBusinessUnit(), "GT", acGtAccess.getAcGtsn());
+        List<AcModuleAccess> acModuleAccessList = getDefaultVModuleAccessListFromMenuItemAccessList(menuItemAccessList, acGtAccess.getSecurityGroup(), acGtAccess.getBusinessUnit(), acGtAccess.getAcGtsn());
+        securityDao.saveOrUpdateModuleAccess(acModuleAccessList);
     }
     
     public SecGrpToAmTypeRelResponseDTO getSecToAmTypeRelList(SecGrpRelListRequestDTO request) {

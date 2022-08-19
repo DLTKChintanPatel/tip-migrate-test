@@ -1,4 +1,4 @@
-// LINT_TAG 56B23CCACC5B9E1411DE17C9D6A6E1737517DCA86C87C16FB5F1693F19CC429F
+// LINT_TAG 38DE1A779C515B1438B66D2668B60D9E2AFB73E5C0D324A888EF989F841C5C9E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -26,9 +26,12 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessMapRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessMapResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
@@ -38,11 +41,11 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqadatamodel.util.UserPref;
-import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
@@ -486,6 +489,9 @@ public class UserService {
         // Need to be able to check for site code enabled
         userLoginResponseDTO.setActivateSupplierBySiteCode(gBusinessUnit.getActivateSupplierBySiteCode().equals("T"));
 
+        // set SAML user flag
+        userLoginResponseDTO.setSamlUser(userLoginRequestDTO.isSamlUser());
+
         //Set Skill Level list
         List<GSkillsToEmp> skillToEmpList = getGSkillsToEmpList(userLoginResponseDTO.getLoginId(), userLoginResponseDTO.getBusinessUnit());
         userLoginResponseDTO.setEmpSkillLevel(getListOfSkill(skillToEmpList));
@@ -592,7 +598,7 @@ public class UserService {
         userLoginResponseDTO.setMotdList(accessControlDAO.getMotdQueryResult(businessUnitName, dateUtils.getCurrentUTCDate()));
 
         //get Interface Profiles associated with the current BU
-        userLoginResponseDTO.setInterfaceProfileListForCurrentBU(interfaceService.getInterfaceProfiles(businessUnitName).getInterfaceProfileToBuDTO());
+        userLoginResponseDTO.setInterfaceProfileListForCurrentBU(interfaceService.getInterfaceProfiles(null, businessUnitName).getInterfaceProfileToBuDTO());
 
 //        exportLicenseService.checkAllRestricted();
         return userLoginResponseDTO;
@@ -641,6 +647,7 @@ public class UserService {
         userInfo.setSiteCodesBySupplierNum(userLoginResponseDTO.getSupplierSiteCodeMap());
         userInfo.setReportHeaderImage(userLoginResponseDTO.getBusinessUnitObj().getReportHeaderImage());
         userInfo.setPrimarySecurityGroup(userLoginResponseDTO.getPrimarySecurityGroup());
+        userInfo.setSamlUser(userLoginResponseDTO.isSamlUser());
     }
 
     //mob: Added logout to remove GAudit for a loginId
@@ -1209,7 +1216,7 @@ public class UserService {
                     }
                 }
                 List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(
-                        req.getOperationCode(), req.getBusinessUnit(), req.getLoginid(),
+                        req.getOperationCode(), businessUnitList, req.getLoginid(),
                         planNumber, planRevision);
                 response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
             }
@@ -1269,4 +1276,20 @@ public class UserService {
         return response;
     }
 
+    public MenuItemAccessMapResponseDTO getMenuItemAccessMap(MenuItemAccessMapRequestDTO request) {
+        MenuItemAccessMapResponseDTO response = new MenuItemAccessMapResponseDTO();
+        List<AcSecurityGroupDTO> securityGroupList = securityDAO.getSecurityGroups(request.getLoginId(), request.getBusinessUnit());
+        if (ListUtils.isListNullOrEmpty(securityGroupList)) {
+            return response;
+        }
+        MenuAccessDataDTO menuData = securityDAO.getMenuAccess(
+                securityGroupList.stream().map(secGrp -> secGrp.getSecurityGroup()).collect(Collectors.toList()),
+                request.getBusinessUnit(),
+                request.getModules(),
+                null
+        );
+        Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
+        response.setMenuAccessMap(menuAccessMap);
+        return response;
+    }
 }

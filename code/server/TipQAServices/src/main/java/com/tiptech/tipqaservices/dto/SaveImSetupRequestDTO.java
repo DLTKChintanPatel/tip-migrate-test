@@ -1,13 +1,17 @@
-// LINT_TAG 1FC4D4BD9031E9BB130C7EA8EAEE74F69752AFF3114FBBC0A8A8C97E2E362BFB
+// LINT_TAG E8922779B31671BF4EA01BC6FCA12F780AFABD46CAACA87434FB5F874D329DA2
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
+import java.util.List;
+
 public class SaveImSetupRequestDTO extends BaseRequestDTO{
     private ImSetup imSetup;
     private String commentText;
     private boolean commentsChanged;
+    private List<String> locateCodeList;
+
     public SaveImSetupRequestDTO() {
     }
 
@@ -33,5 +37,13 @@ public class SaveImSetupRequestDTO extends BaseRequestDTO{
 
     public void setCommentsChanged(boolean commentsChanged) {
         this.commentsChanged = commentsChanged;
+    }
+
+    public List<String> getLocateCodeList() {
+        return locateCodeList;
+    }
+
+    public void setLocateCodeList(List<String> locateCodeList) {
+        this.locateCodeList = locateCodeList;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7C86422FF2593D16D7402F4B8F9CC86D298141BBB623B7573D369249210188D
+// LINT_TAG 2419D766E60302FD46960D6BC96BAB4986CCFFD8E5750CC4561A8BB70461AEE4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -134,10 +134,13 @@ public class SecurityDAO extends BaseDAO {
     }
 
     public <T> T getPwadmin(Session session, List securityGroupList, String businessUnit, Class<T> classType) throws Exception {
-        Criteria cr = session.createCriteria(classType);
-        cr.add(Restrictions.in("securityGroup", securityGroupList));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<T> pwAdminObjList = (List<T>) cr.list();
+        List<T> pwAdminObjList = new ArrayList<>();
+        if(securityGroupList != null && !securityGroupList.isEmpty()) {
+            Criteria cr = session.createCriteria(classType);
+            cr.add(Restrictions.in("securityGroup", securityGroupList));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            pwAdminObjList = (List<T>) cr.list();
+        }
         T consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwAdminObjList, classType);
         return consolidatedAdmin;
     }
@@ -322,6 +325,12 @@ public class SecurityDAO extends BaseDAO {
         return acSecurityGroups;
     }
 
+    public List<String> getAllModules() {
+        return new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
+                "NC", "RI", "SFE", "SN", "MD",
+                "AC", "SPC", "TM","TCM", "APQ","RSK", "FME", "CM"));
+    }
+
     /**
      * getMenuAccess retrieves all menu item access settings for all menu items
      * in the passed in business unit and list of security groups. The output
@@ -335,9 +344,7 @@ public class SecurityDAO extends BaseDAO {
      */
     public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit, List<String> modules, List<Long> gtsnGroup) {
         if (modules == null || modules.isEmpty()) {
-            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
-                    "NC", "RI", "SFE", "SN", "MD",
-                    "AC", "SPC", "TM","TCM", "APQ","RSK", "FME", "CM"));
+            modules = getAllModules();
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");

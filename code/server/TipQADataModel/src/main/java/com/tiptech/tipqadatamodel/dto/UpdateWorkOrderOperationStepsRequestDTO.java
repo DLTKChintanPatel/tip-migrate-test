@@ -230,4 +230,34 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
     public void setFromHost(String fromHost) {
         this.fromHost = fromHost;
     }
+
+    @Override
+    public String toString() {
+        return "UpdateWorkOrderOperationStepsRequestDTO{" +
+                "workOrder='" + workOrder + '\'' +
+                ", operationStatus='" + operationStatus + '\'' +
+                ", operationCode='" + operationCode + '\'' +
+                ", whoModifiedStep='" + whoModifiedStep + '\'' +
+                ", stepOrder=" + stepOrder +
+                ", stepOrderSub=" + stepOrderSub +
+                ", routeRev=" + routeRev +
+                ", mfgQty=" + mfgQty +
+                ", partNumber='" + partNumber + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", dateCodeQuantity=" + dateCodeQuantity +
+                ", hostOrganization='" + hostOrganization + '\'' +
+                ", overrideBy='" + overrideBy + '\'' +
+                ", overrideComment='" + overrideComment + '\'' +
+                ", overrideAttachmentGrp=" + overrideAttachmentGrp +
+                ", storedUID='" + storedUID + '\'' +
+                ", concatenatedUID='" + concatenatedUID + '\'' +
+                ", heatCode='" + heatCode + '\'' +
+                ", dateCode='" + dateCode + '\'' +
+                ", lotCode='" + lotCode + '\'' +
+                ", traceCode='" + traceCode + '\'' +
+                ", qtyAccepted=" + qtyAccepted +
+                ", altOperation='" + altOperation + '\'' +
+                ", fromHost='" + fromHost + '\'' +
+                '}';
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG B94595B5FB142CE2DD8239E0FFCA81681AAF04F758A955BA4C21DD6EFACD9F35
+// LINT_TAG BE9BD358D7F8D3F47F1FEAB24C5FF63D81FB72E52DA12A8D82087C9C1A5FDE14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,6 +96,21 @@ public class GVendorDAO extends BaseDAO{
         cr.add(Restrictions.ilike("VNumber", supplier));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
 //        cr.add(Restrictions.eq("RStatus", "A"));
+        GVendor vendor = (GVendor) cr.uniqueResult();
+        return vendor;
+    }
+
+    @Transactional
+    public GVendor getActiveGVendor(String supplier, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getActiveGVendor(session, supplier, businessUnit);
+    }
+
+    public GVendor getActiveGVendor(Session session, String supplier, String businessUnit) {
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.ilike("VNumber", supplier));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
         GVendor vendor = (GVendor) cr.uniqueResult();
         return vendor;
     }
@@ -204,14 +219,17 @@ public class GVendorDAO extends BaseDAO{
         sb.append("select gv.V_NUMBER from G_VENDOR gv, G_VENDOR_SUBTIERS sub, G_VENDOR_SITES sites \n" +
                     "  where sites.BUSINESS_UNIT = :businessUnit and \n" +
                     "  sites.V_NUMBER = :primarySupplier and \n" +
-                    "  sites.SITE_CODE = :siteCode and \n" +
                     "  sites.G_VENDOR_SITES_PK = sub.G_VENDOR_SITES_PK and\n" +
-                    "  sub.G_VENDOR_PK = gv.G_VENDOR_PK");
-        
+                    "  sub.G_VENDOR_PK = gv.G_VENDOR_PK\n");
+        if (siteCode != null) {
+            sb.append(" and sites.SITE_CODE = :siteCode \n");
+        }
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("primarySupplier", primarySupplier);
-        query.setParameter("siteCode", siteCode);
+        if (siteCode != null) {
+            query.setParameter("siteCode", siteCode);
+        }
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> gVendorSites = query.list();   
         for (Object obj : gVendorSites) {

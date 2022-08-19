@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListResponseDTO;
 import com.tiptech.tipqaservices.dto.SkillLevelOverrideDTO;
 import com.tiptech.tipqaservices.service.SkillValidationService;
 import org.apache.logging.log4j.LogManager;
@@ -62,4 +63,20 @@ public class SkillValidationController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/skillValidation/checkSkillOverride", method = RequestMethod.PUT)
+    public GSkillLevelOverrideListResponseDTO checkSkillOverride(@RequestBody SkillLevelOverrideDTO request) {
+        GSkillLevelOverrideListResponseDTO response = null;
+        try {
+            if (request != null) {
+                response = skillValidationService.checkSkillOverride(request);
+            }
+        } catch (Throwable th) {
+            response = new GSkillLevelOverrideListResponseDTO();
+            logger.error(th.getMessage(), th);
+            response.setMessage(th.getMessage());
+        }
+        return response;
+    }
+
 }

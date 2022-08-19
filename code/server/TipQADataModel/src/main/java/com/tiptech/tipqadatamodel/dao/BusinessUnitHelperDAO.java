@@ -1,4 +1,4 @@
-// LINT_TAG 683C5DF073DF2FB0EC5EA48E48ED7B99DAEC6F00B541B345735B4AB74B92BB78
+// LINT_TAG BCD302C2AF40EEA4178204247769467F8F3C0BE8A80A66E8FD5EECDDD4FC4A2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1600,7 +1600,7 @@ public class BusinessUnitHelperDAO {
         StringBuilder sb = new StringBuilder(2000);
         
         String[] agentType= 
-        {"SNPROC", "EMAIL", "DPM", "AUTOSAMP", "GTCAL", "ESCALATION", "SRMNTHRSLT", "PODETAIL", "DASHBOARD", "RIROUTINGS", "APARCHIVE", "APPURGE", "SRLETTERDIST"};
+        {"SNPROC", "EMAIL", "DPM", "AUTOSAMP", "GTCAL", "ESCALATION", "SRMNTHRSLT", "PODETAIL", "DASHBOARD", "RIROUTINGS", "APARCHIVE", "APPURGE", "SRLETTERDIST", "LaborDataSync"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
@@ -2257,15 +2257,14 @@ public class BusinessUnitHelperDAO {
         StringBuilder sb = new StringBuilder(2000);
         
         if(isNull(interfaceOptionsPk) || interfaceOptionsPk.longValue() == 0){
-            sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, AGENT_OPTIONS_PK) \n" +
-                        " VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :AGENT_OPTIONS_PK)");            
+            sb.append("INSERT INTO G_AGENT_STATUS (AGENT_PK, AGENT_STATUS, AGENT_OPTIONS_PK) \n" +
+                        " VALUES (:AGENT_PK, :AGENT_STATUS, :AGENT_OPTIONS_PK)");
         } else {
-            sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) \n" +
-                        " VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :INTERFACE_OPTIONS_PK, :AGENT_OPTIONS_PK)");
+            sb.append("INSERT INTO G_AGENT_STATUS (AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) \n" +
+                        " VALUES (:AGENT_PK, :AGENT_STATUS, :INTERFACE_OPTIONS_PK, :AGENT_OPTIONS_PK)");
         }
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("AGENT_SERVERS_PK", agentServerPk);
         query.setParameter("AGENT_PK", agentPk);
         query.setParameter("AGENT_STATUS", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
         if(!isNull(interfaceOptionsPk) && interfaceOptionsPk.longValue() != 0){
@@ -2373,6 +2372,9 @@ public class BusinessUnitHelperDAO {
             case "crons":
             case "reports":
                 agentOptions = null;
+                break;
+            case "labordatasync":
+                agentOptions = "{\"TLaborDataSyncOptions.Data\":{\"Username\":\"\",\"Password\":\"\",\"ApiUrl\":\"\",\"ApiKey\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             default:
                 agentOptions = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";

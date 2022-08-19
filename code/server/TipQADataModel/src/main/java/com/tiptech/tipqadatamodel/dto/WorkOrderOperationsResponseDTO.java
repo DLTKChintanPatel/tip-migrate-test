@@ -1,4 +1,4 @@
-// LINT_TAG 1DE9D2193A9C1D5E2032E3611D3C32D6665B133FCD1EA73BD95260D0663FEEFA
+// LINT_TAG A481733D0D07D7D4E2CCD683E909018EE6CBFFAC73480AA5B3A2E31893262BC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -106,8 +108,8 @@ public class WorkOrderOperationsResponseDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -798,5 +800,88 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setGWorkOrderPk(Long GWorkOrderPk) {
         this.GWorkOrderPk = GWorkOrderPk;
+    }
+
+    @Override
+    public String toString() {
+        return "WorkOrderOperationsResponseDTO{" +
+                "GWorkOrderPk=" + GWorkOrderPk +
+                ", workOrder='" + workOrder + '\'' +
+                ", stepSn=" + stepSn +
+                ", groupId=" + groupId +
+                ", routeRev=" + routeRev +
+                ", operationCode='" + operationCode + '\'' +
+                ", stepOrder=" + stepOrder +
+                ", altOperation='" + altOperation + '\'' +
+                ", operationHours=" + operationHours +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", workCenter='" + workCenter + '\'' +
+                ", operationStatus='" + operationStatus + '\'' +
+                ", deptCode='" + deptCode + '\'' +
+                ", reworkType='" + reworkType + '\'' +
+                ", processCode='" + processCode + '\'' +
+                ", toolNum='" + toolNum + '\'' +
+                ", priorityOverrideType='" + priorityOverrideType + '\'' +
+                ", skillLevel='" + skillLevel + '\'' +
+                ", launchExternalType='" + launchExternalType + '\'' +
+                ", stepOrderDesc='" + stepOrderDesc + '\'' +
+                ", RStatus='" + RStatus + '\'' +
+                ", whoModifiedStep='" + whoModifiedStep + '\'' +
+                ", dateModifiedStep=" + dateModifiedStep +
+                ", hostMrpType='" + hostMrpType + '\'' +
+                ", hostOrganization='" + hostOrganization + '\'' +
+                ", hostLastImportDate=" + hostLastImportDate +
+                ", hostItemid=" + hostItemid +
+                ", stepOrderSub=" + stepOrderSub +
+                ", fromHost='" + fromHost + '\'' +
+                ", reworkStep='" + reworkStep + '\'' +
+                ", stepOrderMtsn=" + stepOrderMtsn +
+                ", stepOrderAttachmentGrp=" + stepOrderAttachmentGrp +
+                ", opControlInspection='" + opControlInspection + '\'' +
+                ", opControlManufacturing='" + opControlManufacturing + '\'' +
+                ", opControlOsp='" + opControlOsp + '\'' +
+                ", qtyAccepted=" + qtyAccepted +
+                ", qtyScrap=" + qtyScrap +
+                ", qtyNcr=" + qtyNcr +
+                ", qtyMfg=" + qtyMfg +
+                ", GWorkOrderOperStepsPk=" + GWorkOrderOperStepsPk +
+                ", opcodeRevision=" + opcodeRevision +
+                ", planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", operationDesc='" + operationDesc + '\'' +
+                ", workOrderQty=" + workOrderQty +
+                ", ipCompletedQty=" + ipCompletedQty +
+                ", prevFailedCount=" + prevFailedCount +
+                ", openNcCount=" + openNcCount +
+                ", closedNcCount=" + closedNcCount +
+                ", openFailchainNcCount=" + openFailchainNcCount +
+                ", ncFlagCount=" + ncFlagCount +
+                ", ncClosedFlagCount=" + ncClosedFlagCount +
+                ", reqSfeWitness='" + reqSfeWitness + '\'' +
+                ", GOperationPk=" + GOperationPk +
+                ", customDataSegments=" + customDataSegments +
+                ", minStepSn=" + minStepSn +
+                ", preventIfPriorIncomplete='" + preventIfPriorIncomplete + '\'' +
+                ", reqToolUsage='" + reqToolUsage + '\'' +
+                ", minToolsRequired=" + minToolsRequired +
+                ", planApprovalStatus='" + planApprovalStatus + '\'' +
+                ", allowProcessPreReleaseTcm='" + allowProcessPreReleaseTcm + '\'' +
+                ", allowGroupOpCompletion='" + allowGroupOpCompletion + '\'' +
+                ", availableQuantity=" + availableQuantity +
+                ", associatedToGroup=" + associatedToGroup +
+                ", alternateGrp=" + alternateGrp +
+                ", commonOperation='" + commonOperation + '\'' +
+                ", cloneAssociatedSpecInst='" + cloneAssociatedSpecInst + '\'' +
+                ", changeEventNum=" + changeEventNum +
+                ", GOperationHistPk=" + GOperationHistPk +
+                ", operator='" + operator + '\'' +
+                ", coolerExpirationDate=" + coolerExpirationDate +
+                ", remainingCoolerMinutes=" + remainingCoolerMinutes +
+                ", inventoryItemNumber='" + inventoryItemNumber + '\'' +
+                ", shelfLifeExpirationDate=" + shelfLifeExpirationDate +
+                ", shelfLifeWipExpirationDate=" + shelfLifeWipExpirationDate +
+                ", roomTemperatureExpirationDate=" + roomTemperatureExpirationDate +
+                ", imMaterialAllocationPk=" + imMaterialAllocationPk +
+                '}';
     }
 }

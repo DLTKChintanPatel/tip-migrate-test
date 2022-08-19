@@ -1,6 +1,7 @@
 package com.tiptech.cleandbtool.controllers;
 
 import com.tiptech.cleandbtool.entities.Settings;
+import com.tiptech.cleandbtool.entities.enums.Enums;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -17,8 +18,8 @@ public class LogDetailsController {
     Label logTopLabel;
     Stage logStage;
 
-    public LogDetailsController() {
-        initialize();
+    public LogDetailsController(String tabName) {
+        initialize(tabName);
     }
 
     public void initUiElements() {
@@ -29,15 +30,14 @@ public class LogDetailsController {
         mainAnchorPane.setMinSize(550.0 * scaleValue, 550.0 * scaleValue);
 
         logTopLabel = new Label();
-        logTopLabel.setText("Part Number Log Details");
         logTopLabel.setAlignment(Pos.CENTER);
         logTopLabel.setStyle("-fx-font-weight: bold;-fx-font-size: 14px;");
         AnchorPane.setTopAnchor(logTopLabel, 40.0 * scaleValue);
-        AnchorPane.setRightAnchor(logTopLabel, 160.0 * scaleValue);
-        AnchorPane.setLeftAnchor(logTopLabel, 160.0 * scaleValue);
+        AnchorPane.setRightAnchor(logTopLabel, 150.0 * scaleValue);
+        AnchorPane.setLeftAnchor(logTopLabel, 150.0 * scaleValue);
 
         logAnchorPane = new AnchorPane();
-        logAnchorPane.setStyle("-fx-background-color: FFFFFF;-fx-border-color: #D3D3D3;");
+        logAnchorPane.setStyle("-fx-background-color: FFFFFF;" + Enums.BORDER_COLOR.GRAY_BORDER_COLOR.getValue());
         AnchorPane.setTopAnchor(logAnchorPane, 90.0 * scaleValue);
         AnchorPane.setRightAnchor(logAnchorPane, 40.0 * scaleValue);
         AnchorPane.setLeftAnchor(logAnchorPane, 40.0 * scaleValue);
@@ -56,7 +56,7 @@ public class LogDetailsController {
         mainAnchorPane.getChildren().addAll(logAnchorPane, logTopLabel);
     }
 
-    public void initialize() {
+    public void initialize(String tabName) {
         initUiElements();
         logTextArea.setEditable(false);
         logStage = new Stage();
@@ -64,7 +64,7 @@ public class LogDetailsController {
         logStage.setScene(scene);
         Image icon = new Image("/images/TIPQA.png");
         logStage.getIcons().add(icon);
-        logStage.setTitle("Part Number Log Details");
+        setLogTopLabelAndLogStageName(tabName);
     }
 
     public void populateLog(String text) {
@@ -72,7 +72,16 @@ public class LogDetailsController {
     }
 
     public void start() {
-
         logStage.show();
+    }
+
+    private void setLogTopLabelAndLogStageName(String tabName) {
+        if (tabName.equals(Enums.TAB_NAME.DATA_CONVERSION_TOOL.getValue())) {
+            logTopLabel.setText("Data Conversion Log Details");
+            logStage.setTitle("Data Conversion Log Details");
+        } else if (tabName.equals(Enums.TAB_NAME.PART_NUMBER_CLEANUP.getValue())) {
+            logTopLabel.setText("Part Number Log Details");
+            logStage.setTitle("Part Number Log Details");
+        }
     }
 }
