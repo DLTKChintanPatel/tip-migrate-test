@@ -347,6 +347,10 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 self.selectedSkillRowData = e.data;
                 e.component.selectRows(e.data, false);
             } else {
+                if (e.data && self.tmSkillRelationListGridData.length > 0) {
+                    self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.indexOf(e.data) : self.tmSkillRelationListGridData.indexOf(e.data);
+                    self.newRecIndex = self.selectedRelationIndex;
+                }
                 e.component.selectRowsByIndexes(this.selectedRelationIndex);
             }
         };
@@ -445,11 +449,11 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             };
             this.timeout(() => {
                 this.tmSkillRelationListGridData.push(row);
+                this.refreshMapSource();
                 this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
                 this.newRecIndex = this.selectedRelationIndex;
                 let dataGrid = getGridInstance(this.tmSkillRelationListGridContainer);
                 dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-                this.refreshMapSource();
                 this.dataChanged();
             }, 0);
         });
