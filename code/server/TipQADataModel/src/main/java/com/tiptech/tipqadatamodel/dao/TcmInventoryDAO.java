@@ -1,4 +1,4 @@
-// LINT_TAG 4D45B64C1ECEA0690D4CBDA84017543EFAF234D0AE00210B6C4B4E425784C4CC
+// LINT_TAG 975AF1C1E5FB5A2FA009F31E15796253B0ADC202785B29686D13DC50A2DF8071
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -423,12 +423,13 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public long getNextContainerVal(String lotCode, String businessUnit) {
+    public long getNextContainerVal(String lotCode, String businessUnit, String partNumber) {
         StringBuilder sql = new StringBuilder(200);
-        sql.append("select CONTAINER from TCM_INVENTORY where LOT_CODE = :lotCode AND BUSINESS_UNIT = :businessUnit");
+        sql.append("select CONTAINER from TCM_INVENTORY where LOT_CODE = :lotCode AND PART_NUMBER = :partNumber AND BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("lotCode", lotCode);
+        query.setParameter("partNumber", partNumber);
         query.setParameter("businessUnit", businessUnit);
         long response = -1;
         try{
@@ -619,13 +620,34 @@ public class TcmInventoryDAO extends BaseDAO{
         ImMaterialAllocation inventory = (ImMaterialAllocation) querySingle(ImMaterialAllocation.class, conditions);
         return inventory;
     }
-    
+
+    @Transactional
+    public ImMaterialAllocation getMaterialAllocationByLowerLevelPk(long snLowerLevelPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snLowerLevelPk", snLowerLevelPk));
+        List<ImMaterialAllocation> inventoryList = new ArrayList<>();
+        inventoryList =  queryList(ImMaterialAllocation.class, conditions);
+        return inventoryList == null || inventoryList.isEmpty() ? null : inventoryList.get(0);
+    }
+
     @Transactional
     public List<ImMaterialAllocation> getMaterialAllocationByWorkOrder(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getMaterialAllocationByWorkOrder(session, workOrder, businessUnit);
+    }
+
+
+    @Transactional
+    public List<ImMaterialAllocation> getMaterialAllocationByWorkOrder(Session session, String workOrder, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
+        List<ImMaterialAllocation> inventory = new ArrayList<>();
+        if(session != null) {
+           inventory =  queryList(ImMaterialAllocation.class, conditions, session);
+        } else {
+            inventory =  queryList(ImMaterialAllocation.class, conditions);
+        }
         return inventory;
     }
 
@@ -932,7 +954,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.PRE_RELEASE_NUMBER, ");
         sql.append("        RI_PO_LINE_ITEM.SUPPLIER, ");
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
-        sql.append("        TCM_INVENTORY.PART_NUMBER, ");
+        sql.append("        TCM_TRANSACTION.PART_NUMBER, ");
         sql.append("        G_VENDOR.V_NAME, ");
         sql.append("        TCM_INVENTORY.PART_PLANNER, ");
         sql.append("        TCM_INVENTORY.PART_BUYER, ");
@@ -949,8 +971,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.DATE_REVISED, ");
         sql.append("        TCM_TRANSACTION.REVISED_BY, ");
         sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
-        sql.append("        IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE \n");
-        
+        sql.append("        IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, ");
+        sql.append("        TCM_TRANSACTION.WORK_ORDER \n");
+
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
             sql.append(s.getDbField());
@@ -971,7 +994,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
         sql.append("        LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
-        sql.append("        ON G_ITEM_MASTER.PART_NUMBER =  TCM_INVENTORY.PART_NUMBER ");
+        sql.append("        ON G_ITEM_MASTER.PART_NUMBER =  TCM_TRANSACTION.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT  IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
@@ -1113,6 +1136,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN TCM_TRANSACTION ");
         sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = IM_MATERIAL_ALLOCATION.TRANSACTION_SN ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ");
+        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("        ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
 
         for (String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1120,6 +1145,8 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         
         sql.append("        WHERE IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
+                "FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
         
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);
@@ -1279,7 +1306,7 @@ public class TcmInventoryDAO extends BaseDAO{
         TcmInventory response = null;
         RiTransact riTransact = getRiTransact(riTransactPk);
         if(riTransact != null) {
-            List<TcmInventory> inventoryList = getAssociatedInvetoryForTransact(riTransact.getInventoryItemNumber(), businessUnitList);
+            List<TcmInventory> inventoryList = getAssociatedInvetoryForTransact(riTransact.getInventoryItemNumber(), riTransact.getPartNumber(), businessUnitList);
             if(inventoryList != null && !inventoryList.isEmpty()) {
                 response = inventoryList.get(0);
             }
@@ -1295,18 +1322,19 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<TcmInventory> getAssociatedInvetoryForTransact(String inventoryNumber, List<String> businessUnitList) {
+    public List<TcmInventory> getAssociatedInvetoryForTransact(String inventoryNumber, String partNumber, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        return getAssociatedInventoryForTransact(session, inventoryNumber, businessUnitList);
+        return getAssociatedInventoryForTransact(session, inventoryNumber, partNumber, businessUnitList);
     }
     
     @Transactional
-    public List<TcmInventory> getAssociatedInventoryForTransact(Session session, String inventoryNumber, List<String> businessUnitList) {
+    public List<TcmInventory> getAssociatedInventoryForTransact(Session session, String inventoryNumber, String partNumber,List<String> businessUnitList) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
         Root<TcmInventory> root = criteria.from(TcmInventory.class);
         final List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("inventoryItemNumber"), inventoryNumber));
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TcmInventory> queryResult = session.createQuery(criteria).getResultList();
@@ -1319,7 +1347,7 @@ public class TcmInventoryDAO extends BaseDAO{
     public long getLatestAlphabetForInventorySplit(String businessUnit, String inventoryItemNumber) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.LIKE, "inventoryItemNumber", inventoryItemNumber + "_"));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "inventoryItemNumber", inventoryItemNumber + "[A-Z]"));
 
         List<OrderCondition> orderConditions = new ArrayList<>();
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "inventoryItemNumber"));
@@ -1653,14 +1681,13 @@ public class TcmInventoryDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK ");
         sql.append(" FROM TCM_TRANSACTION TCM_TRANSACTION");
-        sql.append(" WHERE TRANSACTION_SN IN (:transactionSnList) ");
-        sql.append(" AND STATUS_TYPE = 'IN' ");
+        sql.append(" WHERE STATUS_TYPE = 'IN' ");
+        sql.append(" AND " + getInClause("TRANSACTION_SN", transactionSnList));
         sql.append(" AND BUSINESS_UNIT IN (:buList) ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.setParameterList("transactionSnList", transactionSnList);
+
         query.setParameterList("buList", buList);
 
         List<Object> queryResponse = query.list();

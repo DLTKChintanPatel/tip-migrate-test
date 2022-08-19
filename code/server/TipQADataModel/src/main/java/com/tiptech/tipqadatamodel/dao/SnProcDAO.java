@@ -1,4 +1,4 @@
-// LINT_TAG BD9C02ADB6BA899C01E19874CADF678F2DBA853738980BF549F587C408EFD18
+// LINT_TAG D323138B97AC49E24E4EF3A28D8F7C1E2F468CFB3777EFC8C83F7572C4A94498
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,6 +112,9 @@ public class SnProcDAO extends BaseDAO {
     
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
     
     private SnSetupDTO snSetup;
     private boolean inspectionOperation;
@@ -248,8 +251,13 @@ public class SnProcDAO extends BaseDAO {
     }
 
     public SnTransSnDTO saveSnTransCurrWithBatch ( SnTransCurr snTransCurr, SnProcRequestDTO aRequest, SnTransHistParamsFromSfeDTO sfeParams) throws Exception {
-        SnTransSnDTO response = new SnTransSnDTO();
         Session session = sessionFactory.getCurrentSession();
+        return saveSnTransCurrWithBatch(session, snTransCurr, aRequest, sfeParams);
+    }
+    
+
+    public SnTransSnDTO saveSnTransCurrWithBatch (Session session, SnTransCurr snTransCurr, SnProcRequestDTO aRequest, SnTransHistParamsFromSfeDTO sfeParams) throws Exception {
+        SnTransSnDTO response = new SnTransSnDTO();
         ZNextId zNextId = null;
         snTransCurr.setRevision( snTransCurr.getRevision() + 1L );
         if(snTransCurr.getWhoModified() == null) {
@@ -327,7 +335,7 @@ public class SnProcDAO extends BaseDAO {
                 }
                 snTransHist.setTransHistMtsn(aRequest.getTransHistMtsn());
             }
-            response.setSnTransHistSn(saveSnTransHist(snTransHist));
+            response.setSnTransHistSn(saveSnTransHist(snTransHist, session));
 
         } catch ( Throwable e ) {
             throw e;
@@ -1967,10 +1975,12 @@ public class SnProcDAO extends BaseDAO {
         }
         String woHostOrg = "";
         if (isInsertOutbound && inspectionOperation && "SNTI".equals(aRequest.getTransactionType())) {
-            java.sql.Date currentDBDate = dateUtils.getCurrentSQLDate(); 
+            Date currentDBDate = dateUtils.getCurrentUTCDate();
             GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
+            String mrpTypeForTimeZoneConversion = "";
             if (gWorkOrder != null) {
                 woHostOrg = gWorkOrder.getHostOrganization();
+                mrpTypeForTimeZoneConversion = gWorkOrder.getHostMrpType();
             }
             GHostTrans gHostTrans = new GHostTrans();
             gHostTrans.setModuleCode("SN");
@@ -2014,7 +2024,9 @@ public class SnProcDAO extends BaseDAO {
                 gHostTrans.setQtyMrb(new BigDecimal(0L));
                 gHostTrans.setQtyRejected(new BigDecimal(0L));
             }
-
+            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
+                interfaceDAO.convertTimeZoneForGHostTrans(gHostTrans);
+            }
             logger.log(Level.DEBUG, "save gHostTrans data");
             return inspectionDAO.saveGHostTrans(gHostTrans);
         }
@@ -2293,6 +2305,7 @@ public class SnProcDAO extends BaseDAO {
     }
     
     private void insertOutBoundSnDisp(SnProcRequestDTO aRequest, String serialnum, long gHostTransPk) throws SQLException, Exception {
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
         GHostTransDisp gHostTransDisp = new GHostTransDisp();
         logger.log(Level.DEBUG, "set gHostTransDisp data");
         gHostTransDisp.setTranstat("R");
@@ -2310,8 +2323,11 @@ public class SnProcDAO extends BaseDAO {
             gHostTransDisp.setDisposition("A");
         }
         gHostTransDisp.setQuantity(new BigDecimal(1L));
-        gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+        gHostTransDisp.setdateModified(dateUtils.getCurrentUTCDate());
         gHostTransDisp.setgHostTransPk(gHostTransPk);
+        if (gWorkOrders != null && EnumTypes.MRP_TYPE.TIPQA.getValue().equals(gWorkOrders.getHostMrpType())) {
+            interfaceDAO.convertTimeZoneForGHostTransDisp(gHostTransDisp);
+        }
         logger.log(Level.DEBUG, "save gHostTransDisp data");
         inspectionDAO.saveGHostTransDisp(gHostTransDisp);
     }

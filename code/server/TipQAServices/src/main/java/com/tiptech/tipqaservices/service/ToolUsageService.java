@@ -1,4 +1,4 @@
-// LINT_TAG 2BCA29F51EAEA503E7646A026E6CA93D1666C2DDBFA47DB4A44234F79753270A
+// LINT_TAG CB4E4D821BB3A2807DB1996A9628AF34FAD79A38FAF4FC4C94D0C3C1FA104FE4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
@@ -22,6 +22,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -61,7 +62,7 @@ public class ToolUsageService {
             req.setLoginid(tool.getLoginid());
             req.setDateUsed(tool.getDateUsed());
             req.setCritCode(tool.getCritCode());
-            update(ToolUpdateType.Inspection, req);            
+            update(ToolUpdateType.Inspection, req, null);            
         }
         RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
         resp.setIsMasterUdpated(req.getIsMasterUpdated());
@@ -77,7 +78,7 @@ public class ToolUsageService {
             req.setLoginid(tool.getLoginid());
             req.setDateUsed(tool.getDateUsed());
             req.setCritCode(tool.getCritCode());
-            update(ToolUpdateType.Inspection, req);            
+            update(ToolUpdateType.Inspection, req, null);            
         }
         RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
         resp.setIsMasterUdpated(req.getIsMasterUpdated());
@@ -103,30 +104,41 @@ public class ToolUsageService {
         }
         
         req.setModule("SN");
-        update(ToolUpdateType.Inspection, req);            
+        update(ToolUpdateType.Inspection, req, null);            
     }
     
     //mob 11/6/2016 #32049
     public RecordToolUsageResponseDTO updateToolUsageWO(RecordToolUsageRequestDTO req) throws Exception {
         req.setModule("GT");        
-        update(ToolUpdateType.Inspection, req);            
+        update(ToolUpdateType.Inspection, req, null);            
         RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
         resp.setIsMasterUdpated(req.getIsMasterUpdated());
         return resp;
     }    
 
-    public GtMaster update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception {
+    public GtMaster update(ToolUpdateType updateType, RecordToolUsageRequestDTO req, Session session) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
-        writeNewToolUsageRecord(req);
+        writeNewToolUsageRecord(req, session);
         
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtMaster gtMaster = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
-        GtPreventMaintenance gtPM = toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
+        List<String> businessUnits = session != null ? 
+                businessUnitService.getBusinessUnitList(req.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        
+        GtMaster gtMaster = session != null ? 
+                toolDAO.getGtMaster(session, req.getToolNum(), req.getBusinessUnit(), null, null)
+                : toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
+        
+        GtPreventMaintenance gtPM = session != null ?
+                toolDAO.getGtPM(session, req.getToolNum(), req.getBusinessUnit())
+                :toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
+        
         GtType gtType = null;
         if(!isNull(gtMaster)){           
-            gtType = gtTypeDao.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), businessUnits);
+            gtType = session != null ?
+                    gtTypeDao.getGtType(session, gtMaster.getGtype(), gtMaster.getBusinessUnit(), businessUnits)
+                    : gtTypeDao.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), businessUnits);
         }
         String calculateToolUsage = "";
         if(!isNull(gtType)){
@@ -136,16 +148,16 @@ public class ToolUsageService {
                 ((updateType == ToolUpdateType.Tool) && ("T".equalsIgnoreCase(calculateToolUsage) || "B".equalsIgnoreCase(calculateToolUsage)))  ||
                 (updateType == ToolUpdateType.CalibrationInfo) || (updateType == ToolUpdateType.PMInfo)){
             if(!isNull(gtMaster) && !req.getPMInfo()){
-                updateGtMaster(gtMaster, req);
+                updateGtMaster(gtMaster, req, session);
             }
             if(!isNull(gtPM)){
-                updateGtPM(gtPM, req);
+                updateGtPM(gtPM, req, session);
             }
         }
         return gtMaster;
     }
     
-    private void writeNewToolUsageRecord(RecordToolUsageRequestDTO req) throws Exception{
+    private void writeNewToolUsageRecord(RecordToolUsageRequestDTO req, Session session) throws Exception{
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req,RecordToolUsageRequestDTO.class));
         }
@@ -180,10 +192,10 @@ public class ToolUsageService {
         gtMasterUsage.setDeptNumber(req.getDeptNumber());
         gtMasterUsage.setContract(req.getContract());
         gtMasterUsage.setProgramCode(req.getProgramCode());
-        toolDAO.saveGtMasterUsage(gtMasterUsage);        
+        toolDAO.saveGtMasterUsage(session, gtMasterUsage);        
     }
     
-    private void updateGtMaster(GtMaster gtMaster, RecordToolUsageRequestDTO req) throws Exception {
+    private void updateGtMaster(GtMaster gtMaster, RecordToolUsageRequestDTO req, Session session) throws Exception {
         if (isNull(gtMaster)) {
             throw new IllegalArgumentException(objToString(gtMaster, GtMaster.class));
         }
@@ -214,11 +226,15 @@ public class ToolUsageService {
         if(!isNullorEmpty(req.getWhoModified())) {
             gtMaster.setWhoModified(req.getWhoModified());            
         }
-        toolDAO.saveGtMaster(gtMaster);
+        if(session != null) {
+            toolDAO.saveGtMaster(session, gtMaster);
+        } else {
+            toolDAO.saveGtMaster(gtMaster);
+        }
         req.setIsMasterUpdated(Boolean.TRUE);
     }
     
-    private void updateGtPM(GtPreventMaintenance gtPM, RecordToolUsageRequestDTO req) throws Exception {
+    private void updateGtPM(GtPreventMaintenance gtPM, RecordToolUsageRequestDTO req, Session session) throws Exception {
         if (isNull(gtPM)) {
             throw new IllegalArgumentException(objToString(gtPM, GtPreventMaintenance.class));
         }
@@ -245,6 +261,10 @@ public class ToolUsageService {
         if(!isNullorEmpty(req.getWhoModified())) {
             gtPM.setWhoModified(req.getWhoModified());            
         }
-        toolDAO.saveGtPM(gtPM);
+        if(session != null) {
+            toolDAO.saveOrUpdate(session, gtPM);
+        } else {
+            toolDAO.saveGtPM(gtPM);
+        }
     }
 }

@@ -15,7 +15,7 @@ DECLARE
   CURSOR business_unit_cursor is 
     SELECT DISTINCT BUSINESS_UNIT FROM G_HOST_INFO;
 BEGIN
-  filename := 'o210915b';
+  filename := 'o210915c';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

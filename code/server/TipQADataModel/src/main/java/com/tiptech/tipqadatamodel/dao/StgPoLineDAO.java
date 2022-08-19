@@ -1,4 +1,4 @@
-// LINT_TAG C634F18BC2E373B3BB6D684997044FB056AA03C64B3E31FE8692AEC578786E4F
+// LINT_TAG E2B42D2BD50B075EA8EB5C5ABBABCFFC66D333109AA7CB28B79C3E766B15A7C7
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -292,7 +292,7 @@ public class StgPoLineDAO {
         return;
     }
    
-    public RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, long poLine, String clauseCode, long releaseNum ) {
+    public RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, long poLine, String clauseCode, long releaseNum, long shipmentNum ) {
         Session session = null;
         try {
             session = sessionFactory.getCurrentSession();
@@ -302,8 +302,13 @@ public class StgPoLineDAO {
             cr.add(Restrictions.eq("poNumber", poNumber));
             cr.add(Restrictions.eq("poLine", poLine));
             cr.add(Restrictions.eq("releaseNum", releaseNum));
+            cr.add(Restrictions.eq("shipmentNum", shipmentNum));
 
-            RiPoLineItemClause riPoLineItemClause = (RiPoLineItemClause) cr.uniqueResult();
+            List<RiPoLineItemClause> riPoLineItemClauseList = (List<RiPoLineItemClause>) cr.list();
+            RiPoLineItemClause riPoLineItemClause = null;
+            if (riPoLineItemClauseList.size() > 0) {
+                riPoLineItemClause = riPoLineItemClauseList.get(0);
+            }
             if(Objects.isNull(riPoLineItemClause)) {
                 riPoLineItemClause = new RiPoLineItemClause();
                 // riPoLineItemClause.setR("A");

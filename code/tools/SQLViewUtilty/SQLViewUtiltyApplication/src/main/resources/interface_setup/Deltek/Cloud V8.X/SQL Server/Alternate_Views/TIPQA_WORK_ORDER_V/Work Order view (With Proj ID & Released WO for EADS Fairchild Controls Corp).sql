@@ -31,6 +31,8 @@ SELECT
       WHEN 'S' THEN 'WIP'
       WHEN 'C' THEN 'CLS'
       WHEN 'L' THEN 'CLS'
+	  --WHEN 'F' THEN 'FRM' Firm Planned is not currently supported
+      --WHEN 'P' THEN 'PLD' 	 Planned is not currently supported
      END) AS WORK_ORDER_STATUS,
   (CASE HDR_RT.PRF WHEN 'Y' THEN 'P' ELSE 'S' END) AS ROUTE_TYPE,
   'T' AS ROUTE_RELEASED,
@@ -67,4 +69,5 @@ FROM
     AND MOH.BUILD_PART_ID=HDR_RT.PART_ID
     AND MOH.BUILD_PART_RVSN_ID=HDR_RT.PART_RVSN_ID
     AND MOH.ROUT_NO=HDR_RT.ROUT_NO
-  WHERE (MOH.BUILD_QTY <> MOH.COMPLTD_QTY) AND (MOH.S_MO_STATUS_CD <> 'F');
+  WHERE (MOH.BUILD_QTY <> MOH.COMPLTD_QTY) 
+	AND MOH.S_MO_STATUS_CD NOT IN ('F', 'P'); -- FIlters out unsupported statuses

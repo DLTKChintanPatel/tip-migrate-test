@@ -1,4 +1,4 @@
-// LINT_TAG 2D8D537AA4060C4BEB94A7BC45444B487DAFEE1992056F4FDDCE2756C967BD39
+// LINT_TAG 2F406BB802A95655C265C4EE2ECB9A64A1AF3ACBD41CB61A79EC111A9A672007
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -214,6 +214,20 @@ public class ShopFloorController {
         SupervisorAuthenticateResponseDTO response = null;
         try {
             response = shopFloorService.validateSupervisor(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new SupervisorAuthenticateResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/supervisorValidateForSamlUsers", method = RequestMethod.PUT)
+    public SupervisorAuthenticateResponseDTO supervisorValidationForSamlUsers(@RequestBody SupervisorAuthenticateRequestDTO req) {
+        SupervisorAuthenticateResponseDTO response = null;
+        try {
+            response = shopFloorService.validateSupervisorForSamlUsers(req);
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -466,7 +480,7 @@ public class ShopFloorController {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
         try {
             if (req != null && req.validate()) {
-                response = shopFloorService.getInstructionData(req);
+                response = shopFloorService.getInstructionData(req, null);
                 response.setInstructionsList(new ArrayList<>());
             }
         } catch (Exception e) {
@@ -635,6 +649,7 @@ public class ShopFloorController {
             response = shopFloorService.updateWoOperationStepBasedOnCompletionQty(req);
         } catch (Exception e) {
             System.out.println(req.toString());
+            logger.error("Request Object Causing Error: " + req.toString());
             logger.error(e.getMessage(), e);
             response = new WoOperationStepCompletionQtyUpdateResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());

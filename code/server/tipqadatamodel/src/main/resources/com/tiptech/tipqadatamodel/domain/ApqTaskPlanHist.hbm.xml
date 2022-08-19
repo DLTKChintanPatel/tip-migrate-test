@@ -227,6 +227,21 @@
         <property name="riskAssessmentReq" type="string">
             <column name="RISK_ASSESSMENT_REQ" length="1" not-null="true" default="'F'"></column>
         </property>
+        <property name="approvalRequired" type="string">
+            <column name="APPROVAL_REQUIRED" length="1" not-null="true" default="'F'">
+                <comment>Defines if task approval required or not. Value taken from g_task_code table's task_approval_required column.</comment>
+            </column>
+        </property>
+        <property name="approvedBy" type="string">
+            <column name="APPROVED_BY" length="8">
+                <comment>Login ID of the user who approves the task plan.</comment>
+            </column>
+        </property>
+        <property name="dateApproved" type="timestamp">
+            <column name="DATE_APPROVED" length="7">
+                <comment>Date Approved: The date user approves the task plan.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

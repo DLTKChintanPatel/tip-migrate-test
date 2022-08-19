@@ -1,4 +1,4 @@
-// LINT_TAG F3352555BF355F62C00524F96BEBB4D926F974C38EEF0F56AA8718A5110D6B0
+// LINT_TAG 189E1F1BAF7ED683D3374F7E2B4DD080F2DB442B5973410CDC2AA7F6153A4307
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1439,7 +1439,6 @@ public class LookupService {
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnitList);
             changeEventNum = workOrder.getChangeEventNum();
             if(!EnumTypes.PLAN_APPROVAL_STATUS.APPROVED.getValue().equals(workOrder.getPlanApprovalStatus())) {
-                changeEventNum = changeEventNum - 1;
                 response.setWorkOrderHoldStepOrder(workOrder.getHoldStepOrder());
                 response.setWorkOrderHoldStepOrderSub(workOrder.getHoldStepOrderSub());
             }

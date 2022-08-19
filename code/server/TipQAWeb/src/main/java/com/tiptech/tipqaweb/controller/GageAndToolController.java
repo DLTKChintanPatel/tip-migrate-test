@@ -247,6 +247,20 @@ public class GageAndToolController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/api/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
+    public GtMasterResponseDTO saveOrupdateGtmasterAPI(@RequestBody GtMasterRequestDTO request) {
+        GtMasterResponseDTO response = null;
+        try {
+            response = gageAndToolService.saveOrUpdateGtMaster(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtMasterResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/gt/getMaintenanceDetails", method = RequestMethod.PUT)
     public GtIntervalResultResponseListDTO getGtIntervalResult(@RequestBody GtIntervalResultRequestDTO request){

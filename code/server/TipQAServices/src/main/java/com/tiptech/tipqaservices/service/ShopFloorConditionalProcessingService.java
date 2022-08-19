@@ -1,4 +1,4 @@
-// LINT_TAG AEE3FFB8B6CD6EAFD7B481290DE5E7714DF9688279BDD9ABEE605813318FBA2A
+// LINT_TAG 3005D014C81DAD75F71CD44BF59138B579D5062A6652B6582834B6B8D1D28E93
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -50,6 +50,9 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private UtilService utilService;
     
     
     @Override
@@ -221,7 +224,9 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
     public void process() throws Exception {
         List<ConditionalFormat> conditionalFormatList = conditionalFormatDAO.getAllEnabled(EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.SFE_SHOP_FLOOR_LIST.getValue());
         List<SFEWorkOrderDTO> workOrderList = new ArrayList<>();
-
+        if(!utilService.checkWhetherAllowedToRunSchedulerForConFormat(conditionalFormatList)) {
+            return;
+        }
         for (ConditionalFormat conditionalFormat : conditionalFormatList) {
             List<String> businessUnitList = getBusinessUnitList(conditionalFormat.getOwnerId());
             

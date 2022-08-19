@@ -2927,6 +2927,22 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/api/gt/getGtMaster", method = RequestMethod.PUT)
+    public GtMasterResponseListDTO getGtMasterAPI(@RequestBody GtMasterRequestDTO req) {
+        GtMasterResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getGtMaster(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtMasterResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/gt/queryGtMaster", method = RequestMethod.PUT)
     public GtMasterResponseListDTO queryGtMaster(@RequestBody QueryRequestDTO req) {

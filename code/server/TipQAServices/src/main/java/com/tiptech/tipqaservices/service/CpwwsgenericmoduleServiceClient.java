@@ -14,8 +14,8 @@ import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.Cpwwsgenericim
 import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.CpwwsgenericimportResponse;
 import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.dto.RcminspInsphdrQcinspections;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
@@ -32,7 +32,7 @@ import java.util.List;
 @Scope("singleton")
 public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
 
-    private static final Logger log = LoggerFactory.getLogger(CpwwsgenericmoduleServiceClient.class);
+    private static final Logger log = LogManager.getLogger(CpwwsgenericmoduleServiceClient.class);
 
     private static final String suffixWebserviceUrl = "/webservices/cpwwsgenericmodulews";
 
@@ -464,7 +464,9 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 "                    <ITEM_ID>%partNumber%</ITEM_ID>" +
                 "                    <ITEM_RVSN_ID>%partRev%</ITEM_RVSN_ID>" +
                 "                    <TRN_QTY>%qty%</TRN_QTY>";
-                if(gHostTransDisp != null) {
+                if(gHostTransDisp != null &&
+                        (!StringHelper.isNullorEmpty(gHostTransDisp.getLotCode()) ||
+                        !StringHelper.isNullorEmpty(gHostTransDisp.getSerialNum()))) {
                     xml = xml +
                             "                   <MMMSRLT tranType='INSERT'>" +
                             "                       <LOT_ID>%lotID%</LOT_ID>" +

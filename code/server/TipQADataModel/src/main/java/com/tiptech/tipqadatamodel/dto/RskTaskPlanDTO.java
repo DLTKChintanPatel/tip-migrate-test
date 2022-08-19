@@ -1,4 +1,4 @@
-// LINT_TAG CE4AA273DBE392491CAE1D6BE24B5D551136C967A505D9DAC980405C89ACC41A
+// LINT_TAG F03337211E8921B4AE95D478166858D32A5A1F4E5BBD437F099FF3C53497A47B
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
@@ -10,6 +10,7 @@ public class RskTaskPlanDTO extends RskTaskPlan {
     private int index;
     private String caStatus;
     private String taskPlanText;
+    private Long taskPlanMtsnToDelete;
 
     public String getTaskCompleting() {
         return taskCompleting;
@@ -57,5 +58,13 @@ public class RskTaskPlanDTO extends RskTaskPlan {
 
     public void setTaskPlanText(String taskPlanText) {
         this.taskPlanText = taskPlanText;
+    }
+
+    public Long getTaskPlanMtsnToDelete() {
+        return taskPlanMtsnToDelete;
+    }
+
+    public void setTaskPlanMtsnToDelete(Long taskPlanMtsnToDelete) {
+        this.taskPlanMtsnToDelete = taskPlanMtsnToDelete;
     }
 }

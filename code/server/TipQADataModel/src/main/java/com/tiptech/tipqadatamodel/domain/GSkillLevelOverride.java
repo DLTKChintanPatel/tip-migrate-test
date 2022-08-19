@@ -1,4 +1,4 @@
-// LINT_TAG C63765732CC9C85650624080B538FD8EE2CCF6DDCDC4A324B9C45066422D93A0
+// LINT_TAG FF450A1D10B084C12E9D8E703AD6954B0410C5B9C5E339124DB6349AE5C9AABA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import java.util.Date;
  * @author rs
  */
 public class GSkillLevelOverride extends DomainBase{
+    private long skillLevelOvrPk;
     private String modLinkFrom;
     private Long modLinkPk;
     private Long modLinkRev;
@@ -116,5 +117,12 @@ public class GSkillLevelOverride extends DomainBase{
     public void setOverriddenFor(String overriddenFor) {
         this.overriddenFor = overriddenFor;
     }
-    
+
+    public long getSkillLevelOvrPk() {
+        return skillLevelOvrPk;
+    }
+
+    public void setSkillLevelOvrPk(long skillLevelOvrPk) {
+        this.skillLevelOvrPk = skillLevelOvrPk;
+    }
 }

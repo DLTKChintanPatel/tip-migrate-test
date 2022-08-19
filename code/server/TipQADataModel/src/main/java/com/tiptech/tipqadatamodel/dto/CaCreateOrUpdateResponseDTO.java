@@ -6,14 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.CaCategory;
-import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
-import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.GCaCode;
-import com.tiptech.tipqadatamodel.domain.GCauseCodes;
-import com.tiptech.tipqadatamodel.domain.GDefectLocation;
-import com.tiptech.tipqadatamodel.domain.GProcessCodes;
-import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
+import com.tiptech.tipqadatamodel.domain.*;
+
 import java.util.List;
 
 /**
@@ -25,6 +19,7 @@ public class CaCreateOrUpdateResponseDTO extends BaseDTO{
     private Correct caRecord;
     private List<CaCategory> CaCategories;
     private List<GProcessCodes> caProcessCodes;
+    private List<GCategory> GCategories;
     private List<GDefectLocation> caDefectLocation;
     private List<GCaCode> caCode;
     private List<GCauseCodes> caCauseCodes;
@@ -64,6 +59,9 @@ public class CaCreateOrUpdateResponseDTO extends BaseDTO{
     public void setCaProcessCodes(List<GProcessCodes> caProcessCodes) {
         this.caProcessCodes = caProcessCodes;
     }
+
+    public List<GCategory> getGCategories() { return GCategories; }
+    public void setGCategories(List<GCategory> gCategories) { this.GCategories = gCategories; }
 
     public List<GDefectLocation> getCaDefectLocation() {
         return caDefectLocation;
