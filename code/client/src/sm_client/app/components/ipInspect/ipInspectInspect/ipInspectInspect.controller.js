@@ -468,7 +468,9 @@ class IpInspectInspectController extends IpInspectController {
                                 let params = {
                                     "value":     e.row.data.critCode,
                                     "valueSn":   e.row.data.pk,
-                                    "valueType": "ipCriteria"
+                                    "valueType": "ipCriteria",
+                                    "modLinkFrom": "IP_RESULT",
+                                    "module": "IP"
                                 };
                                 this.validationData = e.row.data;
                                 self.checkSkillValidation(params);
@@ -673,7 +675,9 @@ class IpInspectInspectController extends IpInspectController {
                             let params = {
                                 "value":     e.row.data.critCode,
                                 "valueSn":   e.row.data.pk,
-                                "valueType": "ipCriteria"
+                                "valueType": "ipCriteria",
+                                "modLinkFrom": "IP_RESULT",
+                                "module": "IP"
                             };
                             self.validationData = e.row.data;
                             self.checkSkillValidation(params);
@@ -738,7 +742,9 @@ class IpInspectInspectController extends IpInspectController {
                             let params = {
                                 "value":     e.data.critCode,
                                 "valueSn":   e.data.pk,
-                                "valueType": "ipCriteria"
+                                "valueType": "ipCriteria",
+                                "modLinkFrom": "IP_RESULT",
+                                "module": "IP"
                             };
                             this.validationData = e.data;
                             self.checkSkillValidation(params);
@@ -797,7 +803,9 @@ class IpInspectInspectController extends IpInspectController {
                     let params = {
                         "value":     selectedRowsData[0].critCode,
                         "valueSn":   selectedRowsData[0].pk,
-                        "valueType": "ipCriteria"
+                        "valueType": "ipCriteria",
+                        "modLinkFrom": "IP_RESULT",
+                        "module": "IP"
                     };
                     this.validationData = selectedRowsData[0];
                     this.checkSkillValidation(params);
@@ -832,7 +840,9 @@ class IpInspectInspectController extends IpInspectController {
                                 let params = {
                                     "value":     selectedRowsData[0].critCode,
                                     "valueSn":   selectedRowsData[0].pk,
-                                    "valueType": "ipCriteria"
+                                    "valueType": "ipCriteria",
+                                    "modLinkFrom": "IP_RESULT",
+                                    "module": "IP"
                                 };
                                 this.validationData = selectedRowsData[0];
                                 this.checkSkillValidation(params);
@@ -2081,7 +2091,7 @@ class IpInspectInspectController extends IpInspectController {
                 "ipCrit":              [],
                 "serialNumbers":       this.inspectionData.serialList,
                 "inspBy":              this.inspectionData.ipRec.inspBy,
-                "isUpdatingOperation": true,
+                "isUpdatingOperation": true
             };
             let findingPopulatedWithoutAction = false;
 

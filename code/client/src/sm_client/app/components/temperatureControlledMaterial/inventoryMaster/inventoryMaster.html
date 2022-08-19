@@ -361,12 +361,20 @@
                 {{ vm.vari[0].COPY_CURRENT_RECORD_MULTIPLE_COPY_WARNING }}
             </div>
             <div class="modal-footer">
-                <div>
+                <div class="col-md-12">
                     <div class="col-md-5" style="margin-left:-30px">
                         <label> {{vm.vari[0].NUMBER_OF_RECORDS_TO_CREATE }} </label>
                     </div>
                     <div class="col-md-2">
                         <input type="number" class="form-control" ng-model="vm.domain.numberOfCopies">
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-5" style="margin-left:-30px">
+                        <label> {{vm.vari[0].COPY_PRN_TO_NEW_RECORD }} </label>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="checkbox" checked ng-model="vm.domain.copyPRNtoNewRecord">
                     </div>
                 </div>
                 <div>

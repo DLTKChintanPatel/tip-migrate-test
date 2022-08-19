@@ -25,10 +25,10 @@
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="viewIdenture"  ng-click="vm.getIndenturedList()" ng-disabled="vm.isFromUIConfig">{{vm.vari[0].VIEW_INDENTURE}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="modifyKeyData" ng-click="vm.openModifyKeyDataModal()" ng-disabled="vm.isFromUIConfig">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="modifyKeyData" ng-click="vm.openModifyKeyDataModal()" ng-disabled="vm.isFromUIConfig || vm.snUpperLevel.rstatus == 'D'">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="uid" ng-click="vm.openUidForm(true)" ng-disabled="!vm.snUpperLevel.ulSerialNumber || vm.configurationComplete || vm.isFromUIConfig">{{vm.vari[0].UID}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="uid" ng-click="vm.openUidForm(true)" ng-disabled="!vm.snUpperLevel.ulSerialNumber || vm.configurationComplete || vm.isFromUIConfig || vm.snUpperLevel.rstatus == 'D'">{{vm.vari[0].UID}}</button>
             </div>
             <div class="col-md-8 pull-right">
                 <div class="col-sm-4">
@@ -43,8 +43,8 @@
                         {{vm.vari[0].DEVICE_APPROVED}}
                     </div>
                 </div>
-                <button class="btn btn-primary btn-sm" type="button" ng-disabled="vm.snUpperLevel.ulOperation == vm.domain.snSetup.dfltScrapOpCode || !vm.allowComplete() || vm.isFromUIConfig" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
-                <button class="btn btn-primary btn-sm" type="button" ng-disabled=" vm.snUpperLevel.ulOperation == vm.domain.snSetup.dfltScrapOpCode || vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly || vm.isFromUIConfig" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
+                <button class="btn btn-primary btn-sm" type="button" ng-disabled="vm.snUpperLevel.ulOperation == vm.domain.snSetup.dfltScrapOpCode || !vm.allowComplete() || vm.isFromUIConfig || vm.snUpperLevel.rstatus == 'D'" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
+                <button class="btn btn-primary btn-sm" type="button" ng-disabled=" vm.snUpperLevel.ulOperation == vm.domain.snSetup.dfltScrapOpCode || vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly || vm.isFromUIConfig || vm.snUpperLevel.rstatus == 'D'" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
                 <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>            
                 <button class="btn btn-default btn-sm" ng-click="vm.firstRecord()" ng-disabled="vm.isTcDetailFromChange">
@@ -59,18 +59,19 @@
                 <button class="btn btn-default btn-sm" ng-click="vm.lastRecord()" ng-disabled="vm.isTcDetailFromChange">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.allowCreateNewConfig == 'F'" ng-disabled=" vm.isTcDetailFromChange || vm.domain.accessType != 'E'" ng-click="vm.openCreateIndependentTcModal()">
+                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.allowCreateNewConfig == 'F' || vm.snUpperLevel.rstatus == 'D'" ng-disabled=" vm.isTcDetailFromChange || vm.domain.accessType != 'E'" ng-click="vm.openCreateIndependentTcModal()">
                     <span class="glyphicon glyphicon-plus "></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.upperConfigDel == 'F'" ng-disabled=" vm.isTcDetailFromChange || !vm.domain.tcSelectedRow || vm.domain.tcSelectedRow.isConfigComplete == 'T' || vm.domain.accessType != 'E' || vm.isScreenViewOnly" ng-click="vm.promptForDeleteRecord()">
+                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.upperConfigDel == 'F' || vm.snUpperLevel.rstatus == 'D'" ng-disabled=" vm.isTcDetailFromChange || !vm.domain.tcSelectedRow || vm.domain.tcSelectedRow.isConfigComplete == 'T' || vm.domain.accessType != 'E' || vm.isScreenViewOnly" ng-click="vm.promptForDeleteRecord()">
                     <span class="glyphicon glyphicon-minus "></span>
                 </button>
-                <button id="saveSFETcDetailFrom" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
+                <button id="saveSFETcDetailFrom" ng-hide="vm.snUpperLevel.rstatus == 'D'" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button id="cancelSFETcDetailFrom" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange"  ng-mousedown="vm.cancel()">
+                <button id="cancelSFETcDetailFrom"  ng-hide="vm.snUpperLevel.rstatus == 'D'" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange"  ng-mousedown="vm.cancel()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button> 
+                <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.isShopFloorTc || vm.domain.snPwadmin.allowCreateNewConfig == 'F' || vm.snUpperLevel.businessUnit != vm.userData.businessUnit" ng-hide="vm.snUpperLevel.rstatus != 'D'" ng-click="vm.reactivateTc()"> {{ vm.vari[0].REACTIVATE }} </i></button>
                 <button class="btn btn-default btn-sm" type="button" name="button" ng-click="vm.onDoneClick()" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.upperLevelAudit()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
                 <button class="btn btn-default btn-sm" title="Report" ng-disabled="!vm.allowPrintReport() || vm.isFromUIConfig" ng-click="vm.openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
@@ -246,20 +247,20 @@
                             <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
                                 <span class="glyphicon glyphicon-step-forward "></span>
                             </button> -->
-                            <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.allowLowerConfigInsert != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickAddLower()">
+                            <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.allowLowerConfigInsert != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly || vm.snUpperLevel.rstatus == 'D'"  ng-click="vm.clickAddLower()">
                                 <span class="glyphicon glyphicon-plus"></span>
                             </button>
-                            <button class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.lowerConfigDel != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickDeleteLower()">
+                            <button class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.lowerConfigDel != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly || vm.snUpperLevel.rstatus == 'D'"  ng-click="vm.clickDeleteLower()">
                                 <span class="glyphicon glyphicon-minus"></span>
                             </button>
-                            <button class="btn btn-default btn-md" ng-click="vm.saveGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
+                            <button class="btn btn-default btn-md" ng-click="vm.saveGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly || vm.snUpperLevel.rstatus == 'D'">
                                 <span class="glyphicon glyphicon-ok"></span>
                             </button>
-                            <button class="btn btn-default btn-md" ng-click="vm.cancelGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
+                            <button class="btn btn-default btn-md" ng-click="vm.cancelGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly || vm.snUpperLevel.rstatus == 'D'">
                                 <span class="glyphicon glyphicon-remove"></span>
                             </button>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancel()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].CANCEL}}</button>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].APPLY}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancel()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly || vm.snUpperLevel.rstatus == 'D'">{{vm.vari[0].CANCEL}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly || vm.snUpperLevel.rstatus == 'D'">{{vm.vari[0].APPLY}}</button>
                         
                             <!-- <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
                                 <span class="glyphicon glyphicon-ok"></span>

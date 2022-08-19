@@ -118,6 +118,20 @@ let appModule = angular.module( 'app', [
                                 window.localStorage.removeItem('siteCode');
                                 window.localStorage.removeItem('supplierNumber');
                                 window.localStorage.removeItem('securityGroups');
+                                window.localStorage.removeItem('modLinkFrom');
+                                window.localStorage.removeItem('modLinkPk');
+                                window.localStorage.removeItem('supervisorLoginId');
+                                window.localStorage.removeItem('validateSuperviseOverride');
+                                window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                                window.localStorage.removeItem('overConsumptionWarningDetail');
+                                window.localStorage.removeItem('inventoryItemNumberTransactionIn');
+                                window.localStorage.removeItem('whoApproved');
+                                window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                                window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
+                                window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
+                                window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
+                                window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                                window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                             }
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );

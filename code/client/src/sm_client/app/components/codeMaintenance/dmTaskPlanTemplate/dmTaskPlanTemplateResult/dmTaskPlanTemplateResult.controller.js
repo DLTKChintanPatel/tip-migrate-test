@@ -1,4 +1,4 @@
-// LINT_TAG F65374BE959EDA802A01E0C455D7150228C3C8F2498D8B89AD6515746F4261C8
+// LINT_TAG C0EB51560D301374D6BE1430B9016505F2949687615FF6BD2EB7CFA5220EEB3A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -588,7 +588,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     openPersonApprovalGroupModal(rowIndex) {
-        if (this.domain.recordEdited || (this.domain.fromModule != "CM"
+        if (this.domain.recordEdited || (this.domain.fromModule == "APQ"
             && this.domain.currentRelationGridResults[rowIndex].header == 'T')) {
             return;
         }

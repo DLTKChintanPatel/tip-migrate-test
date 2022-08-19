@@ -1,4 +1,4 @@
-// LINT_TAG 9FC7DC896FC612904686818ED6311E6EE88D993061905428C3404DC34D9C683B
+// LINT_TAG 9F26A2F34174BF3CB4B9DC9F96D921C93CAF938B343C251F5722338F181A6574
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -33,6 +33,9 @@ class CommonCriteriaFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#commonCriteriaQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.commonCriteriaListGridConfig = this.getCommonCriteriaListGridConfig();
         this.commonCriteriaListGridData = [];

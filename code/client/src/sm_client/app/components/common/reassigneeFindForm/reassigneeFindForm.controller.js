@@ -1,4 +1,4 @@
-// LINT_TAG 77BB861AD57AA51C09512332069DD67C0188B3B0D595A164068EBF34040F5CA
+// LINT_TAG 5DE92A04AD34AAA113773C33F037DA9CDC8E792007A297D55B94ABE5C8563667
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -45,6 +45,9 @@ class ReassigneeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#reassignModel').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.assigneeListGridConfig = this.getAssigneeListGridConfig();
         this.loginIdMRUValues = this.dataService.getMRUList("loginIdMRU");
@@ -175,7 +178,7 @@ class ReassigneeFindFormController {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.loginId ? true : false;
                     });
-                /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */ 
+                /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */
                 } else if (fromModuleScreen == "PLANNING_APPROVAL_TYPE" && (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu == "F")) {
                     let currentBusinessUnit = this.userData.businessUnit;
                     this.assigneeListGridData = this.assigneeListGridData.filter(bu => bu.businessUnit == currentBusinessUnit);

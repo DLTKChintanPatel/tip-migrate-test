@@ -1,4 +1,4 @@
-// LINT_TAG 8556DB5FFD6E1FF94401A8C2C608DE7AA0F9BCDD012E48BC01E73B3CA197328F
+// LINT_TAG 408D7B8BFB09830852243EB1E319268FDF7F603FE377A7DE868279327B29E05A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -768,6 +768,7 @@ class SmAddressController extends SupplierMasterController {
             params.srCategory = this.domain.currentSupplier.srCategory;
             params.isReportsUpdating = "F";
             params.isSmUpdating = "T";
+            params.vnumber = this.domain.currentSupplier.supplier;
             this.smAddressService.saveSmAddress(params).then(data => {
                 $log.info('deleteAddress received: ', data);
                 if (data.message) {
@@ -794,6 +795,7 @@ class SmAddressController extends SupplierMasterController {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
+            smRecordParams.vnumber = this.domain.currentSupplier.supplier;
             if (this.addressList.length && (this.addressIdx > -1) && this.smRecord.useForReports != this.addressList[this.addressIdx].useForReports) {
                 smRecordParams.isReportsUpdating = "T";
             } else {
@@ -1419,6 +1421,7 @@ class SmAddressController extends SupplierMasterController {
         angular.element("#loginIdQuery").modal("hide");
         if (selectedRowsData && selectedRowsData.length > 0) {
             this.smRecord[this.loginIdFindFromData] = selectedRowsData[0].loginId;
+            this.dataModified();
         }
     }
 

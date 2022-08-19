@@ -1,4 +1,4 @@
-// LINT_TAG 30B383B395E7FD7280FC87687DF9F35D40DA963D981079CBC9273E35F5F10DCB
+// LINT_TAG B216D9ADCECEDFB07CF0B2E8E7363CE15D817B517FE2E385158FBD741EBDBC3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -27,6 +27,9 @@ class DMCategoryFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#dmCategoryQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.dmCategoryListGridConfig = this.getdmCategoryListGridConfig();
         this.dmCategoryListGridData = [];

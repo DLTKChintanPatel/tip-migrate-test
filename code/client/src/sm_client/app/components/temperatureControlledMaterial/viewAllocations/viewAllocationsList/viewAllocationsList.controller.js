@@ -1,4 +1,4 @@
-// LINT_TAG E3680F752C904885EDE7A03D203E56EA54E6E6A0EDA6D67067D1E27798FAD9AD
+// LINT_TAG 67CCFE642C2207292EF7DE9BDA2948D77A1ED71DCAC7593DA0AC40AFC26BDDFF
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -36,7 +36,6 @@ class ViewAllocationsListController extends ViewAllocationsController {
             "loadFunction": this.queryData,
             "autoLoad":     false,
             "ctx":          this,
-            "addCol":       this.domain.addCol,
         };
 
         $scope.$on('SEND_QB_PREP', function () {
@@ -263,7 +262,6 @@ class ViewAllocationsListController extends ViewAllocationsController {
         if (qsource == 'QF') {
             this.domain.qfQuery = angular.copy(params);
         }
-        params.rStatus = this.domain.active == true ? "A" : "I";
         $log.info('queryData: ', params);
         this.domain.lastQuery = angular.copy(params);
         this.viewAllocationsListService.getViewAllocationQueryList(params).then(data => {

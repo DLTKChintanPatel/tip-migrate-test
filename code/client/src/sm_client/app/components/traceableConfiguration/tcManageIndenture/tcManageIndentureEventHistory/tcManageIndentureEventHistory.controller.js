@@ -1,4 +1,4 @@
-// LINT_TAG 64C5468F6783A21B6C664993F33816CC798175310CA84A6EAC31BE1F214A3AFD
+// LINT_TAG EEAA40D2F26C3227BD14D36165C31CAB5DB429BA6A28A47171F0541586FBCE99
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -41,7 +41,9 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
                 'max-height': '100%'
             });
         });
-
+        $('#eventTypeModal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
         this.timeout(() => {
             this.reloadGrid();
         }, 0);

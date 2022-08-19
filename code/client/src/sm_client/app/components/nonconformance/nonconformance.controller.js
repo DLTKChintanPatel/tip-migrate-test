@@ -1,4 +1,4 @@
-// LINT_TAG 8227FA3C541C80E528797A60F345B7FB9C08EFCCE21D3358C671027EB60A0A7
+// LINT_TAG 409200006A3DBF4E2C2F3794FDD49D39FC63051C236A28715997A71472D51C9F
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -266,7 +266,7 @@ class NonconformanceController extends ComponentController {
                     this.processReport && this.processReport.reportOption === "selectedNc" &&
                     this.checkMultipleRecordsWithSameSupplierSelected())  {
                 res = true;
-            /* Current selected TWJ-7703 misread ticket added functionality for "print currently selected nonconformance" */
+            /* Current selected */
             // } else if (this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
             //                 this.processReport && this.processReport.reportOption === 'selectedCurNc' &&
             //                 this.domain.allSelectedListRows.length == 1) {
@@ -1353,7 +1353,7 @@ class NonconformanceController extends ComponentController {
         this.ncRecord = this.domain.getNcData();
         this.ncType = this.domain.getNcType();
         if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
-            if (this.userData.restrictSupplier && (!this.defaultContacts || this.defaultContacts.length == 0)) {
+            if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessNc').modal('show');
             } else {
@@ -1453,9 +1453,9 @@ class NonconformanceController extends ComponentController {
                         }
                     }
                     //Mod linked NC
-                    if (result && !this.canSplitByLetter && nc.modLinkSn) {
-                        result = false;
-                    }
+                    //if (result && !this.canSplitByLetter && nc.modLinkSn) {
+                    //    result = false;
+                    //}
                 } else {
                     result = false;
                 }
@@ -5519,6 +5519,23 @@ class NonconformanceController extends ComponentController {
 
     isWebAdminAndFromUiConfig() {
         return (this.userData.isWebAdmin && this.isFromNcUIConfig);
+    }
+
+    setReadOnlyFlagForSupplierRestrictedUser() {
+        this.readOnlyForSupplierRestrictedUser = false;
+        let deferred = this.$q.defer();
+        if (this.userData.restrictSupplier) {
+            this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                if (!isValid) {
+                    this.readOnlyForSupplierRestrictedUser = true;
+                }
+                deferred.resolve();
+            });
+        } else {
+            deferred.resolve();
+        }
+        return deferred.promise;
     }
 }
 

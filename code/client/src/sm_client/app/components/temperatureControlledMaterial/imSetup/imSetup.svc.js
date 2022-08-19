@@ -1,4 +1,4 @@
-// LINT_TAG 91035F84E50CF396052CD73740A0DD41E58725DA4CC271B988CC8B759AC176F6
+// LINT_TAG F324DE0941CA2B67D00295273A1B62B9AB34F3BF84A2C1A5964405062355012E
 'use strict';
 
 class ImSetupService {
@@ -6,36 +6,46 @@ class ImSetupService {
         this.dataService = dataService;
     }
 
-
     getImSetupRevisionList(params) {
         return this.dataService.getImSetupRevisionList(params).then(result => result.data);
     }
-    
+
     saveImSetup(params) {
         return this.dataService.saveImSetup(params).then(result => result.data);
     }
 
     revisionHistoryGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION
-            },
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'revision',
+            "caption":   lang.REVISION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'revisionDate',
+            "caption":   lang.DATE_REVISED,
+            "dataType":  'date'
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'revisedBy',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
+        }
+        ];
+        return columns;
+    }
+
+    excludedLocationGridColumns(lang) {
+        let columns = [
             {
-                alignment: 'center',
-                dataField: 'revisionDate',
-                caption: lang.DATE_REVISED,
-                dataType: 'date'
-            },
-            {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'locateCode',
+                "caption":   lang.LOCATIONS
             }
         ];
         return columns;
@@ -46,5 +56,5 @@ class ImSetupService {
     }
 }
 
-ImSetupService.factory.$inject = ['dataService'];
+ImSetupService.factory.$inject = [ 'dataService' ];
 export default ImSetupService;

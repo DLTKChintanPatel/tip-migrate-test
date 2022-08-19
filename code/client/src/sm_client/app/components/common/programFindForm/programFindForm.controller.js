@@ -1,4 +1,4 @@
-// LINT_TAG 27550340081DA6084B8724A9D5C42CF960BFA500B76F8C759160A711D64062A2
+// LINT_TAG DA4ACEFDFEBBF10E6D8209C01B3DBDFE48EED0FC8496F64AFA5F02FC823E8C41
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,6 +28,9 @@ class ProgramFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#programQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.programListGridData = [];
         this.findForm = {};

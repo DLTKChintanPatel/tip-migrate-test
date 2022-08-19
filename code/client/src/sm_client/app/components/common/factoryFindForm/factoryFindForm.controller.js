@@ -1,4 +1,4 @@
-// LINT_TAG EC58D8338E07B211A466B9402F7157B2ACE202749B53E16F63AB6927C80493E5
+// LINT_TAG CEB8E4B18776548F2B6DF43713988A0E84D7AC5DE0A423D130C555D72A5863A5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -27,6 +27,9 @@ class FactoryFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#factoryQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.factoryListGridConfig = this.getFactoryListGridConfig();
         this.factoryListGridData = [];
