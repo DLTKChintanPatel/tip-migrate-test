@@ -1,4 +1,4 @@
-// LINT_TAG E2D46058E056BB47D0504E90BC2C4786BFE980377A694D989B182F23D01D78E6
+// LINT_TAG C22DE914C8070015572A4D220AD1B49D0086B007AF0D3BAF3BC2B11A21CC3262
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -46,6 +46,7 @@ class IpInspectResultController extends IpInspectController {
         this.currentInspectorRemarks = "";
         this.findFormLoaded = {};
         this.totalNcQtyInLinkedNC = 0;
+        this.disableIpCompletionButtons = false;
         this.quantities = {
             "openQuantity":       0,
             "qtyAcceptedChanged": 0,
@@ -222,8 +223,19 @@ class IpInspectResultController extends IpInspectController {
                 this.getTotalNcQtyForLinkedNC();
                 this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
                 this.checkNcWorkFlowValidation();
+                this.checkToDisableIpCompletionButtons();
             } );
         }
+    }
+
+    async checkToDisableIpCompletionButtons() {
+        let partNumber = lodash.get(this.inspectionData, 'ipRec.partNumber');
+        let businessUnit = lodash.get(this.inspectionData, 'ipRec.businessUnit');
+        let holdItemMasterData = await this.getItemMasterHoldData(partNumber, businessUnit);
+        this.disableIpCompletionButtons = !this.isNullOrUndefined(holdItemMasterData)
+            && holdItemMasterData.partIsOnHold == 'T'
+            && holdItemMasterData.holdCompleteInspect == 'T';
+        this.timeout(() => {}, 0);
     }
 
     getIpInspectResultGridConfig ( lang ) {

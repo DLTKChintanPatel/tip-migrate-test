@@ -1,9 +1,10 @@
-// LINT_TAG 365F7CA6E5BEE2F345C3953D095EBCE324175A5A76F96FBFC7460BBB6B1F94E3
+// LINT_TAG C11A9876E5CADEC41292203881F7D1AAEDF938D36F98BD29E67CBA61767DC1CF
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll, getAllSortOptions } from '../../../../grid/grid.controller';
+import lodash from 'lodash';
 
 class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelController {
     constructor(tmPersonnelToSkillRelationListService, dataService, $state, tmpersonneltoskillrelationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -224,6 +225,9 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
                 this.domain.clear();
                 // this.domain.headerFlagsReset();
                 this.domain.tmPersonnelToSkillRelGridData = data.personnelToSkillRelList;
+                this.domain.tmPersonnelToSkillRelGridData.forEach(element => {
+                    element.deptNum = lodash.toUpper(element.deptNum);
+                });
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
                 this.loadListData();

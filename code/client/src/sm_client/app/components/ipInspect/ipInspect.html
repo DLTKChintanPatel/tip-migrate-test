@@ -154,7 +154,7 @@
                 <div class="row" style="font-size: 20px;" ng-if="vm.banner && vm.newRec.iptype == 'L'">
                     <span>{{vm.banner}}</span>
                 </div>
-                <div class="row" ng-if="vm.ipCreateFormValidate">
+                <div class="row" ng-if="vm.showIpCreateFormValidateMessage">
                     <span class="red-color ">{{vm.createMessage}}</span>
                 </div>
                 <div class="row">
@@ -172,7 +172,7 @@
                         <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" cancel="vm.createIpCancel()">{{vm.vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.checkSaveRecord()" ng-disabled="!vm.newRec.lotQty">{{vm.vari[0].OK}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.checkSaveRecord()" ng-disabled="!vm.newRec.lotQty || vm.preventIpCreationForHoldItemMaster">{{vm.vari[0].OK}}</button>
                     </div>
                 </div>
             </div>

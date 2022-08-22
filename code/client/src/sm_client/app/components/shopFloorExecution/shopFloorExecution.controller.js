@@ -1,4 +1,4 @@
-// LINT_TAG FB310AB22A83200212374E25E03021243985BE5D01ABCF514C0AB18CA25C5134
+// LINT_TAG 224FC811B01B084F0056BC46C249D58499C5068D3AAB61286DB299E3F1A7A7FD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5308,7 +5308,7 @@ class ShopFloorExecutionController extends ComponentController {
             let stepSn = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : groupManagementInfo.stepSn;
             if (stepSn) {
                 let params = {
-                    "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
+                    "businessUnit": this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.businessUnit : groupManagementInfo.businessUnit,
                     "stepSn":       stepSn
                 };
                 this.shopFloorExecutionService.getWorkOrderOperationStep(params).then(data => {
@@ -9527,6 +9527,7 @@ class ShopFloorExecutionController extends ComponentController {
 
             let filters = e.component.getCombinedFilter(true);
             if (this.tcGridLoaded && (this.isNullOrUndefined(filters) || filters.length == 0)) {
+                this.tiOnly = false;
                 this.showTcmItemsOnly = false;
                 this.showOpenQuantityOnly = false;
                 this.showCurrentOperationSelected = false;
@@ -10235,7 +10236,9 @@ class ShopFloorExecutionController extends ComponentController {
                 "or",
                 [ "traceByUid", true ],
                 "or",
-                [ "traceByWorkOrder", true ]
+                [ "traceByWorkOrder", true ],
+                "or",
+                [ "traceByInventoryItemNumber", true ]
             ];
             comboFilter.push(tiOnlyFilter);
             comboFilter.push([ [ "llSupplyType", "<>", "Bulk"  ] ]);
@@ -12797,6 +12800,7 @@ class ShopFloorExecutionController extends ComponentController {
             blankLowerRecords
                 .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
         }
+        this.clearTransactionPromptField();
     }
 
     getBlankLowerRecords () {
@@ -13019,7 +13023,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (applyRowChanges) {
             this.savedInventoryItemData = null;
         }
-        this.clearTransactionPromptField();
+        //this.clearTransactionPromptField();
     }
 
     updateLowerRecordTransactionRelatedField(lowerRecord, addCurrentTransaction) {
