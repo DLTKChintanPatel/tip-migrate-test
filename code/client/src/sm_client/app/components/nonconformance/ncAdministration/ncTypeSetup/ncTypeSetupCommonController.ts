@@ -87,7 +87,7 @@ export class NcTypeSetupCommonController extends BaseComponentController {
     }
 
     checkGoingIsTotallyNewState (event?) {
-        if (event && !(event.goingToState.include("app.nctypesetup"))) {
+        if (!(event?.goingToState?.includes("app.nctypesetup")) || event?.goingToState?.includes("app.nctypesetup.nctypesetupnctypelist")) {
             return true;
         }
         return false;
