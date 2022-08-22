@@ -3,30 +3,30 @@
         <div class="col-md-6 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                    <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input id="notificationTemplate" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.notiTempltReassigned"
-                        ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltReassigned')"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '361e6d76da9775ac1b0eb131f173fa41497b9d128d97f76de73ba25a57c6bd45:0')" />
-                    <span ng-click="vm.openNotificationTemplateFindForm('notiTempltReassigned')"
-                        ng-hide="vm.domain.isScreenReadOnly"
+                    <input id="notificationTemplate" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.caTypeExt.notiTempltReassigned"
+                        (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notiTempltReassigned')"
+                       (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '361e6d76da9775ac1b0eb131f173fa41497b9d128d97f76de73ba25a57c6bd45:0')" />
+                    <span (click)="openNotificationTemplateFindForm('notiTempltReassigned')"
+                        *ngIf="!domain.isScreenReadOnly"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
-                        <input type="checkbox"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.useEmailForCa"
-                        ng-true-value="'T'" ng-false-value="'F'"
-                        ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS, 'Send_Email_with_CA_reassignments', '361e6d76da9775ac1b0eb131f173fa41497b9d128d97f76de73ba25a57c6bd45:1')"/>
-                        {{vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}
+                    <label attr.title="{{vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [(ngModel)]="domain.currentSelectedRecord.caTypeExt.useEmailForCa" [disabled]="domain.isScreenReadOnly"
+                            (ngModelChange)="dataModified()"
+                            (focus)="helpModalListener(vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS, 'Send_Email_with_CA_reassignments', '361e6d76da9775ac1b0eb131f173fa41497b9d128d97f76de73ba25a57c6bd45:1')" />
+                        {{vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}
                     </label>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>
+<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form>
