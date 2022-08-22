@@ -1,4 +1,4 @@
-// LINT_TAG 7A55CF8A641A94D63D83DF02439BDF8DED6F235CA23471202E038DB39575D7B4
+// LINT_TAG 164D1DEFC1AFD5105EDD5A19A2B6A05A6C2D173ADBE85BB69E67BA2D9A811CDB
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -38,7 +38,7 @@ class TmPersonnelMasterQueryController extends TmPersonnelMasterController {
                     angular.element('#warningMessLocationCodeQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.tmPersonnelDTO;
-                    this.domain.forEach(item => {
+                    this.domain.originalGridData.forEach(item => {
                         item.deptNum = lodash.upperCase(item.deptNum);
                     });
                     if (this.domain.originalGridData) {
