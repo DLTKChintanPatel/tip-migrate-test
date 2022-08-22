@@ -4590,6 +4590,14 @@ export class AngularDataService {
     updateNcPhysicalAccountability(params: NcMultipleNcsnRequestDTO) {
         return this.doPut<BaseDto>('nc/updatePhysicalAccountability', params);
     }
+
+    getCauseCodesForNcType(params: SimpleCodeRequestDTO) {
+        return this.doPut<CauseCodeListResponseDTO>('nc/getCauseCodesForNcType', params);
+    }
+
+    getDispositionCodesForNcType(params: SimpleCodeRequestDTO) {
+        return this.doPut<FindFormDispositionResponseDTO>('nc/getDispositionCodesForNcType', params);
+    }
 }
 
  

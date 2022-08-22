@@ -337,10 +337,6 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         return ( this.domain.ncTypeGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.ncTypeGridResults.length - 1 ) ) ? true : false;
     }
 
-    dataModified() {
-        this.domain.saveDataDisable = false;
-    }
-
     getNcProcessReportTypeList() {
         if (this.domain.ncType && this.domain.ncType.typeCode) {
             let params = {

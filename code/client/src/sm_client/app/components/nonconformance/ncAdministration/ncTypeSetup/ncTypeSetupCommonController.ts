@@ -92,4 +92,8 @@ export class NcTypeSetupCommonController extends BaseComponentController {
         }
         return false;
     }
+
+    dataModified() {
+        this.domain.saveDataDisable = false;
+    }
 }

@@ -1,61 +1,62 @@
+<!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk">
     <div class="row">
         <div class="col-sm-12">
             <div class="row container-fluid form-group form-group-sm">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
+                    <legend class="scheduler-border" attr.title="{{vari[0].GENERAL}}">{{vari[0].GENERAL}}</legend>
                     <div class="col-md-4 col-sm-6">
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useContractToLocation"
-                                ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].USE_CONTRACT_TO_LOCATION_RELATION, 'Use_Contract_to_Location', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:0')"/>
-                                <label>{{vm.vari[0].USE_CONTRACT_TO_LOCATION_RELATION}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.useContractToLocation"
+                                (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].USE_CONTRACT_TO_LOCATION_RELATION, 'Use_Contract_to_Location', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:0')"/>
+                                <label>{{vari[0].USE_CONTRACT_TO_LOCATION_RELATION}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useFactoryToOperation"
-                                ng-change="vm.dataModified();"  ng-focus="vm.helpModalListener(vm.vari[0].USE_FACTORY_TO_OPERATION_RELATION, 'Use_Factory_to_Op', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:1')" />
-                                <label>{{vm.vari[0].USE_FACTORY_TO_OPERATION_RELATION}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.useFactoryToOperation"
+                                (ngModelChange)="dataModified();"  (focus)="helpModalListener(vari[0].USE_FACTORY_TO_OPERATION_RELATION, 'Use_Factory_to_Op', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:1')" />
+                                <label>{{vari[0].USE_FACTORY_TO_OPERATION_RELATION}}</label>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SELECT_ONLY_ONE}}">{{vm.vari[0].SELECT_ONLY_ONE}}</legend>
+                            <legend class="scheduler-border" attr.title="{{vari[0].SELECT_ONLY_ONE}}">{{vari[0].SELECT_ONLY_ONE}}</legend>
                             <div class="col-xs-12">
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-click="vm.domain.ncType.useProjectToProgram = 'F'; vm.domain.ncType.useProgramToProject = 'F' " ng-model="vm.domain.ncType.useContractToProgram"
-                                        ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].USE_CONTRACT_TO_PROGRAM_CODE_RELATION, 'Use_Contract_to_Program', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:2')" />
-                                        <label>{{vm.vari[0].USE_CONTRACT_TO_PROGRAM_CODE_RELATION}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (click)="domain.ncType.useProjectToProgram = 'F'; domain.ncType.useProgramToProject = 'F' " [(ngModel)]="domain.ncType.useContractToProgram"
+                                        (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].USE_CONTRACT_TO_PROGRAM_CODE_RELATION, 'Use_Contract_to_Program', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:2')" />
+                                        <label>{{vari[0].USE_CONTRACT_TO_PROGRAM_CODE_RELATION}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-click="vm.domain.ncType.useContractToProgram = 'F'; vm.domain.ncType.useProgramToProject = 'F'"
-                                        ng-model="vm.domain.ncType.useProjectToProgram" ng-change="vm.dataModified();"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION, 'Use_Project_to_Program_Code', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:3')" />
-                                        <label>{{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (click)="domain.ncType.useContractToProgram = 'F'; domain.ncType.useProgramToProject = 'F'"
+                                        [(ngModel)]="domain.ncType.useProjectToProgram" (ngModelChange)="dataModified();"
+                                        (focus)="helpModalListener(vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION, 'Use_Project_to_Program_Code', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:3')" />
+                                        <label>{{vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-click="vm.domain.ncType.useProjectToProgram = 'F'; vm.domain.ncType.useContractToProgram = 'F'"
-                                        ng-model="vm.domain.ncType.useProgramToProject" ng-change="vm.dataModified();"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].USE_PROGRAM_CODE_TO_PROJECT_RELATION, 'Use_Program_to_Proj_Rel', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:4')" />
-                                        <label>{{vm.vari[0].USE_PROGRAM_CODE_TO_PROJECT_RELATION}}</label>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (click)="domain.ncType.useProjectToProgram = 'F'; domain.ncType.useContractToProgram = 'F'"
+                                        [(ngModel)]="domain.ncType.useProgramToProject" (ngModelChange)="dataModified();"
+                                        (focus)="helpModalListener(vari[0].USE_PROGRAM_CODE_TO_PROJECT_RELATION, 'Use_Program_to_Proj_Rel', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:4')" />
+                                        <label>{{vari[0].USE_PROGRAM_CODE_TO_PROJECT_RELATION}}</label>
                                     </div>
                                 </div>
                             </div>
                         </fieldset>
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.autofillNcdescWithSummary" ng-change="vm.dataModified();"/>
-                                <label>{{vm.vari[0].AUTOFILL_NC_DESC_FOR_LINE_A}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.autofillNcdescWithSummary" (ngModelChange)="dataModified();"/>
+                                <label>{{vari[0].AUTOFILL_NC_DESC_FOR_LINE_A}}</label>
                             </div>
                         </div>
                     </div>
@@ -67,20 +68,20 @@
         <div class="col-sm-12">
             <div class="row container-fluid form-group form-group-sm">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DISPOSITION_CODE}}">{{vm.vari[0].DISPOSITION_CODE}}</legend>
+                    <legend class="scheduler-border" attr.title="{{vari[0].DISPOSITION_CODE}}">{{vari[0].DISPOSITION_CODE}}</legend>
                     <div class="col-md-4 col-sm-6">
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useDisToTypRel"
-                                ng-change="vm.dataModified();"  ng-focus="vm.helpModalListener(vm.vari[0].USE_NC_TYPE_TO_DISPOSITION_CODE_RELATION, 'Use_NC_Type_to_Disposition_Code', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:5')" />
-                                <label>{{vm.vari[0].USE_NC_TYPE_TO_DISPOSITION_CODE_RELATION}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.useDisToTypRel"
+                                (ngModelChange)="dataModified();"  (focus)="helpModalListener(vari[0].USE_NC_TYPE_TO_DISPOSITION_CODE_RELATION, 'Use_NC_Type_to_Disposition_Code', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:5')" />
+                                <label>{{vari[0].USE_NC_TYPE_TO_DISPOSITION_CODE_RELATION}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.allowZeroSplit"
-                                ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_SPLIT_DISPOSITION_WITH_ZERO_QUANTITY, 'Allow_Split_Dispositions', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:6')" />
-                                <label>{{vm.vari[0].ALLOW_SPLIT_DISPOSITION_WITH_ZERO_QUANTITY}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.allowZeroSplit"
+                                (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].ALLOW_SPLIT_DISPOSITION_WITH_ZERO_QUANTITY, 'Allow_Split_Dispositions', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:6')" />
+                                <label>{{vari[0].ALLOW_SPLIT_DISPOSITION_WITH_ZERO_QUANTITY}}</label>
                             </div>
                         </div>
                     </div>
@@ -88,29 +89,29 @@
                         <div class="col-xs-12">
                             <div class="row equal-margin">
                                 <div class="col-md-12 col-sm-12">
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useFctryStdDsp"
-                                    ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].USE_FACTORY_TO_DISPOSITION_COMMENTS_RELATION, 'Use_Factory_to_Disp', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:7')" />
-                                    <label>{{vm.vari[0].USE_FACTORY_TO_DISPOSITION_COMMENTS_RELATION}}</label>
+                                    <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.useFctryStdDsp"
+                                    (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].USE_FACTORY_TO_DISPOSITION_COMMENTS_RELATION, 'Use_Factory_to_Disp', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:7')" />
+                                    <label>{{vari[0].USE_FACTORY_TO_DISPOSITION_COMMENTS_RELATION}}</label>
                                 </div>
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-md-12 col-sm-12">
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.ncShowDisDesc"
-                                    ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].AUTO_FILL_DESCRIPTION_BASED_ON_DISPOSITION_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:8')" />
-                                    <label>{{vm.vari[0].AUTO_FILL_DESCRIPTION_BASED_ON_DISPOSITION_CODE}}</label>
+                                    <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.ncShowDisDesc"
+                                    (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].AUTO_FILL_DESCRIPTION_BASED_ON_DISPOSITION_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:8')" />
+                                    <label>{{vari[0].AUTO_FILL_DESCRIPTION_BASED_ON_DISPOSITION_CODE}}</label>
                                 </div>
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-md-12 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-3 col-sm-3">
-                                            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.preventDispUseIfRework" ng-change="vm.dataModified();"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_USING_DISPOSITION_CODE_IF_THE_THRESHOLD_MET, 'PREVENT_USING_DISPOSITION_CODE_IF_THE_THRESHOLD_MET', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:9')" >
-                                                <option ng-repeat="select in vm.preventDispUseIfReworkArray" value="{{select}}">{{select}}</option>
+                                            <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.preventDispUseIfRework" (ngModelChange)="dataModified();"
+                                            (focus)="helpModalListener(vari[0].PREVENT_USING_DISPOSITION_CODE_IF_THE_THRESHOLD_MET, 'PREVENT_USING_DISPOSITION_CODE_IF_THE_THRESHOLD_MET', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:9')" >
+                                                <option *ngFor="let select of preventDispUseIfReworkArray" value="{{select}}">{{select}}</option>
                                             </select> 
                                         </div>
                                         <div class="col-md-9 col-sm-9">
-                                            <label>{{vm.vari[0].PREVENT_USING_DISPOSITION_CODE_IF_THE_THRESHOLD_MET}}</label>
+                                            <label>{{vari[0].PREVENT_USING_DISPOSITION_CODE_IF_THE_THRESHOLD_MET}}</label>
                                         </div>
                                     </div>
                                 </div>
@@ -119,13 +120,13 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-3 col-sm-3">
-                                            <input type="input" capitalize="true" maxlength = "3" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-model="vm.domain.ncType.dfltDispMngDispCode" ng-change="vm.dataModified();"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_DISPOSITION_CODE_FOR_DISPOSITION_MANAGER, 'Default_Disp_Code_for_Disp_Manager', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:10')"/>
-                                            <span ng-hide="vm.screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer;left: calc(100% - 46px);"
-                                            ng-click="vm.openDispositionCodeFindForm()"><i class="fa fa-ellipsis-v"/></span>
+                                            <input type="input" capitalize="true" maxlength = "3" class="form-control" [disabled]="screenIsViewOnly"  [(ngModel)]="domain.ncType.dfltDispMngDispCode" (ngModelChange)="dataModified();"
+                                            (focus)="helpModalListener(vari[0].DEFAULT_DISPOSITION_CODE_FOR_DISPOSITION_MANAGER, 'Default_Disp_Code_for_Disp_Manager', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:10')"/>
+                                            <span *ngIf="!screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer;left: calc(100% - 46px);"
+                                            (click)="openDispositionCodeFindForm()"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                         <div class="col-md-9 col-sm-9">
-                                            <label >{{vm.vari[0].DEFAULT_DISPOSITION_CODE_FOR_DISPOSITION_MANAGER}}</label>
+                                            <label >{{vari[0].DEFAULT_DISPOSITION_CODE_FOR_DISPOSITION_MANAGER}}</label>
                                         </div>
                                     </div>                             
                                 </div>
@@ -140,13 +141,13 @@
         <div class="col-sm-12">
             <div class="row container-fluid form-group form-group-sm">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}">{{vm.vari[0].CAUSE_CODE}}</legend>
+                    <legend class="scheduler-border" attr.title="{{vari[0].CAUSE_CODE}}">{{vari[0].CAUSE_CODE}}</legend>
                     <div class="col-md-4 col-sm-6">
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useCcToTypeRel" ng-change="vm.dataModified();"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USE_NC_TYPE_TO_CAUSE_CODE_RELATION, 'Use_NC_Type_to_Cause_Code', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:11')"/>
-                                <label>{{vm.vari[0].USE_NC_TYPE_TO_CAUSE_CODE_RELATION}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.useCcToTypeRel" (ngModelChange)="dataModified();"
+                                (focus)="helpModalListener(vari[0].USE_NC_TYPE_TO_CAUSE_CODE_RELATION, 'Use_NC_Type_to_Cause_Code', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:11')"/>
+                                <label>{{vari[0].USE_NC_TYPE_TO_CAUSE_CODE_RELATION}}</label>
                             </div>
                         </div>
                     </div>
@@ -154,9 +155,9 @@
                         <div class="col-xs-12">
                             <div class="row equal-margin">
                                 <div class="col-md-12 col-sm-12">
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.ncShowCcDesc"
-                                    ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:12')"/>
-                                    <label>{{vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
+                                    <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.ncShowCcDesc"
+                                    (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:12')"/>
+                                    <label>{{vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
                                 </div>
                             </div>
                         </div>
@@ -167,54 +168,54 @@
     </div>
     <div class="row margin-btn-rows container-fluid form-group form-group-sm">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</legend>
+            <legend class="scheduler-border" attr.title="{{vari[0].DEFECT_CODE}}">{{vari[0].DEFECT_CODE}}</legend>
             <div class="col-md-4 col-sm-6">
                 <div class="row equal-margin">
                     <div class="col-md-12 col-sm-12">
-                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.ncShowDefDesc" ng-change="vm.dataModified();"
-                        ng-focus="vm.helpModalListener(vm.vari[0].AUTO_FILL_NC_DESC_BASED_ON_DEFECT_CODE, 'Auto_Fill_NC', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:13')" />
-                        <label>{{vm.vari[0].AUTO_FILL_NC_DESC_BASED_ON_DEFECT_CODE}}</label>
+                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.ncShowDefDesc" (ngModelChange)="dataModified();"
+                        (focus)="helpModalListener(vari[0].AUTO_FILL_NC_DESC_BASED_ON_DEFECT_CODE, 'Auto_Fill_NC', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:13')" />
+                        <label>{{vari[0].AUTO_FILL_NC_DESC_BASED_ON_DEFECT_CODE}}</label>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 col-sm-6">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SELECT_ONLY_ONE}}">{{vm.vari[0].SELECT_ONLY_ONE}}</legend>
+                    <legend class="scheduler-border" attr.title="{{vari[0].SELECT_ONLY_ONE}}">{{vari[0].SELECT_ONLY_ONE}}</legend>
                     <div class="col-xs-12">
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-click="vm.domain.ncType.useDefToTypRel = 'F';vm.domain.ncType.useDefectLocRel = 'F';vm.domain.ncType.useProcessToDefect = 'F';"
-                                ng-model="vm.domain.ncType.useFactoryToDef" ng-change="vm.dataModified();"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USE_FACTORY_TO_DEFECT_CODE_RELATION, 'Use_Factory_to_Def_Rel', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:14')" />
-                                <label>{{vm.vari[0].USE_FACTORY_TO_DEFECT_CODE_RELATION}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (click)="domain.ncType.useDefToTypRel = 'F';domain.ncType.useDefectLocRel = 'F';domain.ncType.useProcessToDefect = 'F';"
+                                [(ngModel)]="domain.ncType.useFactoryToDef" (ngModelChange)="dataModified();"
+                                (focus)="helpModalListener(vari[0].USE_FACTORY_TO_DEFECT_CODE_RELATION, 'Use_Factory_to_Def_Rel', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:14')" />
+                                <label>{{vari[0].USE_FACTORY_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-click="vm.domain.ncType.useFactoryToDef = 'F';vm.domain.ncType.useDefectLocRel = 'F';vm.domain.ncType.useProcessToDefect = 'F';"
-                                ng-model="vm.domain.ncType.useDefToTypRel" ng-change="vm.dataModified();"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USE_NC_TYPE_TO_DEFECT_CODE_RELATION, 'Use_NC_Type_to_Defect_Code', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:15')"/>
-                                <label>{{vm.vari[0].USE_NC_TYPE_TO_DEFECT_CODE_RELATION}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (click)="domain.ncType.useFactoryToDef = 'F';domain.ncType.useDefectLocRel = 'F';domain.ncType.useProcessToDefect = 'F';"
+                                [(ngModel)]="domain.ncType.useDefToTypRel" (ngModelChange)="dataModified();"
+                                (focus)="helpModalListener(vari[0].USE_NC_TYPE_TO_DEFECT_CODE_RELATION, 'Use_NC_Type_to_Defect_Code', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:15')"/>
+                                <label>{{vari[0].USE_NC_TYPE_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-click="vm.domain.ncType.useFactoryToDef = 'F';vm.domain.ncType.useDefToTypRel = 'F';vm.domain.ncType.useProcessToDefect = 'F';"
-                                ng-model="vm.domain.ncType.useDefectLocRel" ng-change="vm.dataModified();"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USE_DEFECT_LOCATION_TO_DEFECT_CODE_RELATION, 'Use_Defect_Location_to', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:16')" />
-                                <label>{{vm.vari[0].USE_DEFECT_LOCATION_TO_DEFECT_CODE_RELATION}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (click)="domain.ncType.useFactoryToDef = 'F';domain.ncType.useDefToTypRel = 'F';domain.ncType.useProcessToDefect = 'F';"
+                                [(ngModel)]="domain.ncType.useDefectLocRel" (ngModelChange)="dataModified();"
+                                (focus)="helpModalListener(vari[0].USE_DEFECT_LOCATION_TO_DEFECT_CODE_RELATION, 'Use_Defect_Location_to', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:16')" />
+                                <label>{{vari[0].USE_DEFECT_LOCATION_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-click="vm.domain.ncType.useFactoryToDef = 'F';vm.domain.ncType.useDefToTypRel = 'F';vm.domain.ncType.useDefectLocRel = 'F';"
-                                ng-model="vm.domain.ncType.useProcessToDefect" ng-change="vm.dataModified();"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USE_PROCESS_CODE_TO_DEFECT_CODE_RELATION, 'Use_Proc_Code_to_Def_Rel', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:17')" />
-                                <label>{{vm.vari[0].USE_PROCESS_CODE_TO_DEFECT_CODE_RELATION}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (click)="domain.ncType.useFactoryToDef = 'F';domain.ncType.useDefToTypRel = 'F';domain.ncType.useDefectLocRel = 'F';"
+                                [(ngModel)]="domain.ncType.useProcessToDefect" (ngModelChange)="dataModified();"
+                                (focus)="helpModalListener(vari[0].USE_PROCESS_CODE_TO_DEFECT_CODE_RELATION, 'Use_Proc_Code_to_Def_Rel', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:17')" />
+                                <label>{{vari[0].USE_PROCESS_CODE_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                         </div>
                     </div>
@@ -226,13 +227,13 @@
         <div class="col-sm-12">
             <div class="row container-fluid form-group form-group-sm">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].CORRECTIVE_ACTION_CODE}}</legend>
+                    <legend class="scheduler-border" attr.title="{{vari[0].DEFECT_CODE}}">{{vari[0].CORRECTIVE_ACTION_CODE}}</legend>
                     <div class="col-md-7 col-sm-7">
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
-                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.ncShowCaDesc" ng-change="vm.dataModified();"
-                                ng-focus="vm.helpModalListener(vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:18')"/>
-                                <label>{{vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
+                                <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.ncShowCaDesc" (ngModelChange)="dataModified();"
+                                (focus)="helpModalListener(vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:18')"/>
+                                <label>{{vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
                             </div>
                         </div>
                     </div>
@@ -244,20 +245,20 @@
         <div class="col-sm-12">
             <div class="row container-fluid form-group form-group-sm">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DEFAULT_STANDARD_TEXT}}">{{vm.vari[0].DEFAULT_STANDARD_TEXT}}</legend>
+                    <legend class="scheduler-border" attr.title="{{vari[0].DEFAULT_STANDARD_TEXT}}">{{vari[0].DEFAULT_STANDARD_TEXT}}</legend>
                         <div class="col-xs-12 col-md-4">
-                            <label>{{vm.vari[0].DISCREPANCY_DESCRIPTION}}</label>
-                            <input type="text" ng-disabled="vm.screenIsViewOnly" maxlength = "30" class="form-control" ng-model="vm.domain.ncType.discrepancyDesc" name="discrepancyDesc" ng-change="vm.dataModified();" autocomplete="off"
-                            ng-blur="vm.validateDiscrepancyDescOnBlur()">
-                            <span ng-hide="vm.screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px; left: calc(100% - 46px);"
-                                ng-click="vm.openDiscrepancyDescFindForm()"><i class="fa fa-ellipsis-v"/></span>
+                            <label>{{vari[0].DISCREPANCY_DESCRIPTION}}</label>
+                            <input type="text" [disabled]="screenIsViewOnly" maxlength = "30" class="form-control" [(ngModel)]="domain.ncType.discrepancyDesc" name="discrepancyDesc" (ngModelChange)="dataModified();" autocomplete="off"
+                            (blur)="validateDiscrepancyDescOnBlur()">
+                            <span *ngIf="!screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px; left: calc(100% - 46px);"
+                                (click)="openDiscrepancyDescFindForm()"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-xs-12 col-md-4">
-                            <label>{{vm.vari[0].DISPOSITION_DESCRIPTION}}</label>
-                            <input type="text" ng-disabled="vm.screenIsViewOnly" maxlength = "30" class="form-control" ng-model="vm.domain.ncType.dispositionDesc" name="dispositionDesc" ng-change="vm.dataModified();" autocomplete="off"
-                            ng-blur="vm.validateDispositionDescOnBlur()">
-                            <span ng-hide="vm.screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px;left: calc(100% - 46px);"
-                                ng-click="vm.openDispositionDescFindForm()"><i class="fa fa-ellipsis-v"/></span>
+                            <label>{{vari[0].DISPOSITION_DESCRIPTION}}</label>
+                            <input type="text" [disabled]="screenIsViewOnly" maxlength = "30" class="form-control" [(ngModel)]="domain.ncType.dispositionDesc" name="dispositionDesc" (ngModelChange)="dataModified();" autocomplete="off"
+                            (blur)="validateDispositionDescOnBlur()">
+                            <span *ngIf="!screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px;left: calc(100% - 46px);"
+                                (click)="openDispositionDescFindForm()"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                 </fieldset>
             </div>
@@ -265,20 +266,6 @@
     </div>
 </div>
 
-<!-- Warning Modal -->
-<div class="modal" id="codeUsageWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" >
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Find Form -->
-<tipstddispositionfindform lang="vm.vari[0]" pagescope="vm"></tipstddispositionfindform>
-<tipdispositioncodefindform lang="vm.vari[0]" pagescope="vm"></tipdispositioncodefindform>
+<tip-standard-disposition-find-form [lang]="vari[0]" (onOkClicked)="standardDispositionFindFormGridClickOK($event)"></tip-standard-disposition-find-form>
+<tip-disposition-code-find-form [lang]="vari[0]" (onOkClicked)="dispositionCodeFindFormGridClickOK($event)"></tip-disposition-code-find-form>

@@ -1,43 +1,68 @@
 // LINT_TAG 7CC8FFDFA177548E5747725C730A7FDD7BC19C1EA9260E905E88AB4BDD31A2B9
 'use strict';
-import $log from 'hlog';
-import ncTypeSetupController from '../../ncTypeSetup.component';
 
-class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
-    constructor(ncTypeSetupCodeUsageForceService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
-        super('ncTypeSetupCodeUsageForce', dataService, nctypesetupdomain, ncTypeSetupCodeUsageForceService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.domain = nctypesetupdomain;
-        this.ncTypeSetupCodeUsageForceService = ncTypeSetupCodeUsageForceService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+import $log from 'hlog';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import {UIRouter} from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NcTypeSetupCodeUsageForceService } from './ncTypeSetupCodeUsageForce.service';
+import { NcTypeSetupService } from '../../ncTypeSetup.service';
+import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
+import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
+import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
+import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
+
+@Component({
+	selector: 'nc-type-setup-code-usage-force',
+	templateUrl: './ncTypeSetupCodeUsageForce.html'
+  })
+export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController implements OnInit, OnDestroy {
+    domain: NcTypeSetupDomain;
+    screenIsViewOnly: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    causeCodeList: GCauseCodes[];
+    dispositionCodeList: GDispCodes[];
+    processCodeList: GProcessCode[];
+
+    constructor(public ncTypeSetupCodeUsageForceService: NcTypeSetupCodeUsageForceService, 
+        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public uiRouter : UIRouter, 
+        public tipSharedService: TipSharedService) {
+        super("ncTypeSetupCodeUsageForce", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+        this.domain = ncTypeSetupDomain;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
         this.causeCodeList = [];
         this.dispositionCodeList = [];
         this.processCodeList = [];
         this.loadCauseCodeByNcType("T");
         this.loadDispositionCodeByNcType("T");
-        this.loadProcessCodeList("T");
+        this.loadProcessCodeList();
         this.manageScreenAccess();
 
-        let self = this;
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.dataService.returnLanguage();
+        });
 
-        $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
-        } );
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.manageScreenAccess();
+        });
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            this.manageScreenAccess();
+        });
 
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+            this.manageScreenAccess();
+        });
+    }
 
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            self.manageScreenAccess();
-        } );
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     manageScreenAccess() {
@@ -47,7 +72,7 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
         }
     }
 
-    loadCauseCodeByNcType( useRelation ) {
+    loadCauseCodeByNcType( useRelation: string ) {
         if ( this.domain.ncType && this.domain.ncType.typeCode ) {
             let req = {
                 "typeCode":     this.domain.ncType.typeCode,
@@ -56,10 +81,10 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                 "businessUnit": this.userData.businessUnit
             };
             this.ncTypeSetupCodeUsageForceService.getCauseCodesFromNcType( req )
-                .then( data =>{
+                .subscribe( data =>{
                     if ( data.message ) {
                         this.warningMessage = data.message;
-                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.causeCodeList = data.causeRecordList;
                         if ( this.causeCodeList.length == 0 && useRelation === 'T') {
@@ -75,7 +100,7 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
         }
     }
 
-    loadDispositionCodeByNcType ( useRelation ) {
+    loadDispositionCodeByNcType ( useRelation: string ) {
         if ( this.domain.ncType && this.domain.ncType.typeCode ) {
             let req = {
                 "typeCode":     this.domain.ncType.typeCode,
@@ -84,10 +109,9 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                 "businessUnit": this.userData.businessUnit
             };
             this.ncTypeSetupCodeUsageForceService.findDispositionCodeList( req )
-                .then( data =>{
+                .subscribe( data =>{
                     if ( data.message ) {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.dispositionCodeList = data.dispositionCodeList;
                         if ( this.dispositionCodeList.length == 0 && useRelation === 'T') {
@@ -109,10 +133,9 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                 "businessUnit": this.userData.businessUnit
             };
             this.ncTypeSetupCodeUsageForceService.findProcessCodeList( req )
-                .then( data =>{
+                .subscribe( data =>{
                     if ( data.message ) {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.processCodeList = data.processCodeList;
                         for (let i = 0; i < this.processCodeList.length; i++) {
@@ -124,20 +147,17 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
         }
     }
 
-    cleanup ( eventType, event ) {
+    cleanup ( eventType, transitionInfo ) {
         $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
+        let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#forceUsageWarningMess' ).modal( 'show' );
+                $log.info( "goingtostate=", transitionInfo.goingToState);
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
+                    this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
+                    doLogout = false;
                 }
-                doLogout = false;
-
                 break;
             case "tip:download":
                 doLogout = false;
@@ -153,5 +173,3 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
         return doLogout;
     }
 }
-
-export default ncTypeSetupCodeUsageForceController;
