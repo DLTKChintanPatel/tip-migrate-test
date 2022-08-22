@@ -1,21 +1,55 @@
-// LINT_TAG 170689762253B8330B848593D761B560666D9DB0AF676166026836B1D628ABD4
+// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
-import $log from 'hlog';
-import CaTypeController from '../caType.controller';
-import GridController from '../../../../../grid/grid.controller';
-import TreeListController, { getTreeListInstance } from "../../../../../treeList/treeList.controller";
-import { getDefaultHtmlEditorConfig } from '../../../../../components.controller';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import CaTypeCommonController from '../caTypeCommonController';
+import { CaTypeService } from '../caType.service';
+import { CaTypeDomain } from '../caType.domain';
+import { CaTypeCaPopUpService } from './caPopUp.service';
+import { TipGridColumn, TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListColumn, TipTreeListConfig } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 
-class CaPopUpController extends CaTypeController {
-    constructor(caPopUpService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, caTypeService, messageDialogBoxService) {
-        super("caPopUp", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
-        this.caPopUpService = caPopUpService;
-        this.parentScope = $scope.$parent.$parent;
-        this.ca6mPopUpGridContainer = 'ca6mPopUpGridContainer';
-        this.caSupplierRecoveryContainer = this.enums.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER;
+
+@Component({
+	selector: 'ca-pop-up',
+	templateUrl: './capopup.html'
+  })
+export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {
+    caTypeCaPopUpService: CaTypeCaPopUpService;
+    caTypeService: CaTypeService;
+    domain: CaTypeDomain;
+    dataService: DataService;
+    caSupplierRecoveryContainer: string;
+    ca6mPopUpGridContainer: string;
+	caSupplierRecoveryGenericName: string;
+	caSupplierRecoveryGridConfig: TipGridConfig<any>;
+    ca6mPopUpGridConfig: TipTreeListConfig<any>
+    identPopUps: popUpType[];
+    dispPopUps: popUpType[];
+    caCoPopUps: popUpType[];
+    flwPopUps: popUpType[];
+    vari: any;
+    remarksAttachmentSettings: TipAttachmentSettings;
+
+    @ViewChild("remarksAttachment") remarksAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("standardTextHtmlEditor") summaryRemarksMemo: DxHtmlEditorComponent;
+    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+
+    constructor(caTypeCaPopUpService: CaTypeCaPopUpService, 
+        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("caPopUp", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        this.caTypeCaPopUpService = caTypeCaPopUpService;
+        this.dataService = tipSharedService.dataService;
+        this.domain = caTypeDomain;
+        this.initAttachmentBars();
         this.identPopUps = [
             {
                 "value": 0,
@@ -60,9 +94,33 @@ class CaPopUpController extends CaTypeController {
                 "label": this.vari[0].CA_6M_POPUP
             }
         ];
-        this.ca6mPopUpGridConfig = this.getCa6mPopUpGridConfig();
+        
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+        this.ca6mPopUpGridContainer = 'ca6mPopUpGridContainer';
+        this.caSupplierRecoveryContainer = this.enums.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER;
         this.caSupplierRecoveryGridConfig = this.getCaSupplierRecoveryPopUpGridConfig();
-        this.remarksAttachmentSettings = {
+        this.ca6mPopUpGridConfig = this.getCa6mPopUpGridConfig();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+		this.setEditorConfig()
+	}
+
+    setEditorConfig() {
+		let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = true;
+	}
+
+    initAttachmentBars() {
+		this.remarksAttachmentSettings =  {
             "isViewOnly":          true,
             "moduleType":          "CA",
             "canInsertAttachment": true,
@@ -73,38 +131,52 @@ class CaPopUpController extends CaTypeController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-        let self = this;
-    }
+	}
 
     clickPreviewPopUp(typePopup) {
         if (typePopup != null && typePopup > 0) {
             if (typePopup == 81) {
                 setTimeout(() => {
-                    angular.element('#ca6mPopUpForm').modal('show');
+                    showModal('#ca6mPopUpForm');
                 }, 0);
             }
             else if (typePopup == 78) {
                 setTimeout(() => {
-                    angular.element('#caSupplierRecoveryPopUpForm').modal('show');
+                    showModal('#caSupplierRecoveryPopUpForm');
                 }, 0);
             }
         }
     }
 
     clickCa6mPopUpOkFunction () {
-        angular.element('#ca6mPopUpForm').modal('hide');
+        hideModal('#ca6mPopUpForm');
     }
 
     getCa6mPopUpGridConfig() {
-        let treeListConfig = new TreeListController().getGridDefaultConfig();
+        let treeListConfig = TipTreeListComponent.getTreeListDefaultConfig();
         treeListConfig.keyExpr = 'gDllCodesPk';
         treeListConfig.columns = this.getCa6mPopUpGridColumns(this.vari[0]);
         treeListConfig.parentIdExpr = 'parentPk';
         return treeListConfig;
     }
 
+    getCaSupplierRecoveryPopUpGridConfig() {
+        var self = this;
+        let gridConfig = GridComponent.getGridDefaultConfig(this.caSupplierRecoveryContainer);
+        gridConfig.columns = self.getCaSupplierRecoveryPopUpGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 250;
+        return gridConfig;
+    }
+
+
+    clickCaSupplierRecoveryPopUpOkFunction () {
+        hideModal('#caSupplierRecoveryPopUpForm');
+    }
+
     getCa6mPopUpGridColumns(lang) {
-        let columns = [
+        let columns : Array<TipTreeListColumn> = [
             {
                 "alignment": 'left',
                 "dataField": 'codeId',
@@ -119,30 +191,8 @@ class CaPopUpController extends CaTypeController {
         return columns;
     }
 
-    getCaSupplierRecoveryPopUpGridConfig() {
-        var self = this;
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = self.getCaSupplierRecoveryPopUpGridColumns(this.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 250;
-        return gridConfig;
-    }
-
-    getRemarksConfig() {
-        let self = this;
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        return editorConfig;
-    }
-
-    clickCaSupplierRecoveryPopUpOkFunction () {
-        angular.element('#caSupplierRecoveryPopUpForm').modal('hide');
-    }
-
     getCaSupplierRecoveryPopUpGridColumns(lang) {
-        let columns = [
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'left',
                 "dataField": 'referenceDocument',
@@ -265,6 +315,10 @@ class CaPopUpController extends CaTypeController {
         ];
         return columns;
     }
+
 }
 
-export default CaPopUpController;
+interface popUpType {
+    value?: number;
+    label?: string;
+}

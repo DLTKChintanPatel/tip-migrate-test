@@ -108,6 +108,9 @@ class CaTypeCommonController extends BaseComponentController {
         item.fillPcNewValue = item.fillPcNew == 'T' ? true : false;
         item.fillCcWcaValue = item.fillCcWca == 'T' ? true : false;
         item.fillCaWcaValue = item.fillCaWca == 'T' ? true : false;
+        item.frcCmpltDisPopValue = item.frcCmpltDisPop == 'T' ? true : false;
+        item.frcCmpltCaPopValue = item.frcCmpltCaPop == 'T' ? true : false;
+        item.frcCmpltFlwPopValue = item.frcCmpltFlwPop == 'T' ? true : false;
 
         item.alwVdFromNewValue = item.alwVdFromNew == 'T' ? true : false;
         item.alwVdFromWcaValue = item.alwVdFromWca == 'T' ? true : false;
@@ -215,6 +218,9 @@ class CaTypeCommonController extends BaseComponentController {
         item.fillPcNew = item.fillPcNewValue == true ? 'T' : 'F';
         item.fillCcWca = item.fillCcWcaValue == true ? 'T' : 'F';
         item.fillCaWca = item.fillCaWcaValue == true ? 'T' : 'F';
+        item.frcCmpltDisPop = item.frcCmpltDisPopValue == true ? 'T' : 'F';
+        item.frcCmpltCaPop = item.frcCmpltCaPopValue == true ? 'T' : 'F';
+        item.frcCmpltFlwPop = item.frcCmpltFlwPopValue == true ? 'T' : 'F';
 
         item.alwVdFromNew = item.alwVdFromNewValue == true ? 'T' : 'F';
         item.alwVdFromWca = item.alwVdFromWcaValue == true ? 'T' : 'F';

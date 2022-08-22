@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-md-12">
@@ -5,69 +6,91 @@
                 <!--<div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModalListener(vm.vari[0].SPRsss, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:0')" >{{vm.vari[0].IDENTIFICATION}}</label>
-                            <select class="form-control" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.typeIdnPopup" ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.identPopUps" style="width:auto; display:inline"></select>
+                            <label (focus)="helpModalListener(vari[0].SPRsss, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:0')" >{{vari[0].IDENTIFICATION}}</label>
+                            <select class="form-control"[disabled]="true" [(ngModel)]="domain.currentSelectedRecord.typeIdnPopup" (ngModelChange)="dataModified()" ng-options="option.value as option.label for option in identPopUps" style="width:auto; display:inline"></select>
                         </div>
                     </div>
                 </div> -->
                 <div class="row margin-btn-rows">
                     <div class="col-md-3" style="text-align: right">
-                        <label>{{vm.vari[0].DISCREPANCY}}</label>
+                        <label>{{vari[0].DISCREPANCY}}</label>
                     </div>
                     <div class="col-md-3">
-                        <select class="form-control" style="width:100%" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeDisPopup"
-                        ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.dispPopUps" style="width:auto; display:inline"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DISCREPANCY, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:1')" ></select>
+                        <select class="form-control" style="width:100%" [disabled]="domain.isScreenReadOnly"
+                            [(ngModel)]="domain.currentSelectedRecord.typeDisPopup" (ngModelChange)="dataModified()"
+                            style="width:auto; display:inline"
+                            (focus)="helpModalListener(vari[0].DISCREPANCY, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:1')">
+                            <option *ngFor="let type of dispPopUps" [ngValue]="type.value"> {{type.label}} </option>
+                        </select>
+
+
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-primary btn-md" type="button" name="button" ng-if="vm.domain.currentSelectedRecord.typeDisPopup" ng-click="vm.clickPreviewPopUp(vm.domain.currentSelectedRecord.typeDisPopup)">{{vm.vari[0].PREVIEW}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button"
+                            *ngIf="domain.currentSelectedRecord.typeDisPopup"
+                            (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeDisPopup)">{{vari[0].PREVIEW}}</button>
                     </div>
                     <div class="col-md-4" style="text-align: left">
                         <label>
-                            {{vm.vari[0].MUST_COMPLETE}}
-                            <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltDisPop"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:2')"> 
-                        </label>                                  
+                            {{vari[0].MUST_COMPLETE}}
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                                [(ngModel)]="domain.currentSelectedRecord.frcCmpltDisPopValue"
+                                (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:2')">
+                        </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3" style="text-align: right">
-                        <label>{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
+                        <label>{{vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
                     </div>
                     <div class="col-md-3">
-                        <select class="form-control" style="width:100%" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeCaPopup"
-                        ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.caCoPopUps" style="width:auto; display:inline"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CAUSE_CORRECTIVE_ACTION, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:3')" ></select>
+                        <select class="form-control" style="width:100%" [disabled]="domain.isScreenReadOnly"
+                            [(ngModel)]="domain.currentSelectedRecord.typeCaPopup" (ngModelChange)="dataModified()"
+                            style="width:auto; display:inline"
+                            (focus)="helpModalListener(vari[0].CAUSE_CORRECTIVE_ACTION, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:3')">
+                            <option *ngFor="let type of caCoPopUps" [ngValue]="type.value"> {{type.label}} </option>
+                        </select>
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-primary btn-md" type="button" name="button" ng-if="vm.domain.currentSelectedRecord.typeCaPopup" ng-click="vm.clickPreviewPopUp(vm.domain.currentSelectedRecord.typeCaPopup)">{{vm.vari[0].PREVIEW}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button"
+                            *ngIf="domain.currentSelectedRecord.typeCaPopup"
+                            (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeCaPopup)">{{vari[0].PREVIEW}}</button>
                     </div>
                     <div class="col-md-4" style="text-align: left">
                         <label>
-                            {{vm.vari[0].MUST_COMPLETE}}
-                            <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltCaPop"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:4')"> 
-                        </label>                                  
+                            {{vari[0].MUST_COMPLETE}}
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                                [(ngModel)]="domain.currentSelectedRecord.frcCmpltCaPopValue"
+                                (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:4')">
+                        </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3" style="text-align: right">
-                        <label>{{vm.vari[0].FOLLOW_UP}}</label>
+                        <label>{{vari[0].FOLLOW_UP}}</label>
                     </div>
                     <div class="col-md-3">
-                        <select class="form-control" style="width:100%" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeFlwPopup"
-                        ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.flwPopUps" style="width:auto; display:inline"
-                        ng-focus="vm.helpModalListener(vm.vari[0].FOLLOW_UP, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:5')"></select>
+                        <select class="form-control" style="width:100%" [disabled]="domain.isScreenReadOnly"
+                            [(ngModel)]="domain.currentSelectedRecord.typeFlwPopup" (ngModelChange)="dataModified()"
+                            style="width:auto; display:inline"
+                            (focus)="helpModalListener(vari[0].FOLLOW_UP, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:5')">
+                            <option *ngFor="let type of flwPopUps" [ngValue]="type.value"> {{type.label}} </option>
+                        </select>
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-primary btn-md" type="button" name="button" ng-if="vm.domain.currentSelectedRecord.typeFlwPopup" ng-click="vm.clickPreviewPopUp(vm.domain.currentSelectedRecord.typeFlwPopup)">{{vm.vari[0].PREVIEW}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button"
+                            *ngIf="domain.currentSelectedRecord.typeFlwPopup"
+                            (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeFlwPopup)">{{vari[0].PREVIEW}}</button>
                     </div>
                     <div class="col-md-4" style="text-align: left">
                         <label>
-                            {{vm.vari[0].MUST_COMPLETE}}
-                            <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltFlwPop"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:6')" > 
-                        </label>                                  
+                            {{vari[0].MUST_COMPLETE}}
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"
+                                (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.frcCmpltFlwPopValue"
+                                (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:6')">
+                        </label>
                     </div>
                 </div>
             </fieldset>
@@ -80,79 +103,81 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px !important;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].CA_6M_POPUP}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].CA_6M_POPUP}}</h5>
             </div>
             <div class="modal-body">
                 <div id="ca6mPopUpFormData" class="white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-md-6">
-                            <button class="btn btn-primary" type="button" ng-disabled="true"
-                                ng-attr-title="{{vm.vari[0].ADD_CAUSE }}">
-                                <div class="fixed-length">{{vm.vari[0].ADD_CAUSE }} </div>
+                            <button class="btn btn-primary" type="button" [disabled]="true"
+                                attr.title="{{vari[0].ADD_CAUSE }}">
+                                <div class="fixed-length">{{vari[0].ADD_CAUSE }} </div>
                             </button>
-                            <button class="btn btn-primary" type="button" ng-disabled="true"
-                                ng-attr-title="{{vm.vari[0].REMOVE_CAUSE }}">
-                                <div class="fixed-length">{{vm.vari[0].REMOVE_CAUSE }}</div>
+                            <button class="btn btn-primary" type="button" [disabled]="true"
+                                attr.title="{{vari[0].REMOVE_CAUSE }}">
+                                <div class="fixed-length">{{vari[0].REMOVE_CAUSE }}</div>
                             </button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
-                            <tiptreelist treelistcontainer="vm.ca6mPopUpGridContainer" treelistconfig="vm.ca6mPopUpGridConfig"
-                                ></tiptreelist>
+                            <tip-tree-list [treeListContainer]="ca6mPopUpGridContainer"
+                                [treeListConfig]="ca6mPopUpGridConfig">
+                            </tip-tree-list>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2">
-                            <label>{{vm.vari[0].PRIMARY_CAUSE}}</label>
+                            <label>{{vari[0].PRIMARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">
                             <select class="form-control" readonly
-                            ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CAUSE, 'Primary_Cause')"></select>></select>
+                                (focus)="helpModalListener(vari[0].PRIMARY_CAUSE, 'Primary_Cause')"></select>>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2">
-                            <label>{{vm.vari[0].SECONDARY_CAUSE}}</label>
+                            <label>{{vari[0].SECONDARY_CAUSE}}</label>
                         </div>
-                        <div class="col-md-10">    
+                        <div class="col-md-10">
                             <select class="form-control" readonly
-                            ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_CAUSE, 'Secondary_Cause')"></select>></select>
+                                (focus)="helpModalListener(vari[0].SECONDARY_CAUSE, 'Secondary_Cause')"></select>>
                         </div>
                     </div>
-                    <div class="row margin-btn-rows">        
+                    <div class="row margin-btn-rows">
                         <div class="col-md-2">
-                            <label>{{vm.vari[0].TERTIARY_CAUSE}}</label>
+                            <label>{{vari[0].TERTIARY_CAUSE}}</label>
                         </div>
-                        <div class="col-md-10">    
+                        <div class="col-md-10">
                             <select class="form-control" readonly
-                            ng-focus="vm.helpModalListener(vm.vari[0].TERTIARY_CAUSE, 'Tertiary_Cause')"></select>></select>
+                                (focus)="helpModalListener(vari[0].TERTIARY_CAUSE, 'Tertiary_Cause')"></select>>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2" style="text-align:right">
-                            <label>{{vm.vari[0].REVISED_BY}}</label>
-                        </div>    
-                        <div class="col-md-2">
-                            <input type="input" class="form-control" readonly
-                            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:7')" >
-                        </div> 
-                        <div class="col-md-2" style="text-align:right">
-                            <label>{{vm.vari[0].REVISED_DATE}}</label>
-                        </div>    
-                        <div class="col-md-2">
-                            <input type="input" class="form-control" readonly
-                            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_DATE, 'Date_Revised_or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:8')" >
+                            <label>{{vari[0].REVISED_BY}}</label>
                         </div>
-                    </div>    
+                        <div class="col-md-2">
+                            <input type="input" class="form-control" readonly
+                                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:7')">
+                        </div>
+                        <div class="col-md-2" style="text-align:right">
+                            <label>{{vari[0].REVISED_DATE}}</label>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="input" class="form-control" readonly
+                                (focus)="helpModalListener(vari[0].REVISED_DATE, 'Date_Revised_or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:8')">
+                        </div>
+                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">
-                                <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div>
+                            <button class="btn btn-default " type="button" data-dismiss="modal"
+                                attr.title="{{vari[0].CANCEL }}">
+                                <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL }} </div>
                             </button>
-                            <button type="button" class="btn btn-primary" ng-click="vm.clickCa6mPopUpOkFunction()"
-                                ng-attr-title="{{vm.vari[0].OK }}">
-                                <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
+                            <button type="button" class="btn btn-primary" (click)="clickCa6mPopUpOkFunction()"
+                                attr.title="{{vari[0].OK }}">
+                                <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
                             </button>
                         </div>
                     </div>
@@ -163,106 +188,107 @@
 </div>
 
 <!--CA POP UP 78 model -->
-<div class="modal" id="caSupplierRecoveryPopUpForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
+<div class="modal" id="caSupplierRecoveryPopUpForm" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].SUPPLIER_RECOVERY_POPUP_TITLE}}</h5>
+                <h5 class="modal-title" style="font-weight: bold">{{vari[0].SUPPLIER_RECOVERY_POPUP_TITLE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-1">
-                        <label>{{vm.vari[0].SUPPLIER_RECOVERY_POPUP_LINE}}</label>
+                        <label>{{vari[0].SUPPLIER_RECOVERY_POPUP_LINE}}</label>
                         <input type="text" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_RECOVERY_POPUP_LINE, 'Supplier_Recovery_PopUp_Line')">  
+                            (focus)="helpModalListener(vari[0].SUPPLIER_RECOVERY_POPUP_LINE, 'Supplier_Recovery_PopUp_Line')">
                     </div>
                     <div class="col-md-3">
-                        <label>{{vm.vari[0].CA_NUMBER}}</label>
+                        <label>{{vari[0].CA_NUMBER}}</label>
                         <input type="text" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].CA_NUMBER, 'CA_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:9')" > 
+                            (focus)="helpModalListener(vari[0].CA_NUMBER, 'CA_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:9')">
                     </div>
                     <div class="col-md-2">
-                        <label>{{vm.vari[0].REVISION}}</label>
+                        <label>{{vari[0].REVISION}}</label>
                         <input type="text" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:10')" >
+                            (focus)="helpModalListener(vari[0].REVISION, 'Revision', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:10')">
                     </div>
                     <div class="col-md-2">
-                        <label>{{vm.vari[0].REVISED_BY}}</label> 
+                        <label>{{vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:11')" >                   
+                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:11')">
                     </div>
                     <div class="col-md-3">
-                        <label>{{vm.vari[0].DATE_REVISED}}</label>  
+                        <label>{{vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:12')" >                  
+                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:12')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4">
-                        <label>{{vm.vari[0].SUPPLIER}}</label>
+                        <label>{{vari[0].SUPPLIER}}</label>
                         <input type="text" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:13')" >
+                            (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:13')">
                     </div>
                     <div class="col-md-4">
-                        <label>{{vm.vari[0].SITE_CODE}}</label>
+                        <label>{{vari[0].SITE_CODE}}</label>
                         <input type="text" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:14')" >
+                            (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:14')">
                     </div>
                     <div class="col-md-3">
-                        <button class="btn btn-md btn-primary" ng-disabled="true">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-primary" [disabled]="true">{{vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6">
-                        <fieldset> 
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SUMMARY_COST_TOTALS}}">{{vm.vari[0].SUMMARY_COST_TOTALS}}</legend> 
+                        <fieldset>
+                            <legend class="scheduler-border" attr.title="{{vari[0].SUMMARY_COST_TOTALS}}">
+                                {{vari[0].SUMMARY_COST_TOTALS}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
-                                    <label>{{vm.vari[0].TOTAL_COST_INCURRED}}</label>
+                                    <label>{{vari[0].TOTAL_COST_INCURRED}}</label>
                                     <input type="text" class="form-control" readonly
-                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_COST_INCURRED, 'Total_Cost_Incurred')" >
+                                        (focus)="helpModalListener(vari[0].TOTAL_COST_INCURRED, 'Total_Cost_Incurred')">
                                 </div>
                                 <div class="col-md-6">
-                                    <label>{{vm.vari[0].TOTAL_RECOVERED_AMOUNT}}</label>
+                                    <label>{{vari[0].TOTAL_RECOVERED_AMOUNT}}</label>
                                     <input type="text" class="form-control" readonly
-                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_RECOVERED_AMOUNT, 'Total_Recovered_Amount')" >>
+                                        (focus)="helpModalListener(vari[0].TOTAL_RECOVERED_AMOUNT, 'Total_Recovered_Amount')">>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
-                                    <label>{{vm.vari[0].RECOVERY_PERCENTAGE}}</label>
-                                    <input type="text"  class="form-control" readonly
-                                    ng-focus="vm.helpModalListener(vm.vari[0].RECOVERY_PERCENTAGE, 'Recovery_Percentage')" >
+                                    <label>{{vari[0].RECOVERY_PERCENTAGE}}</label>
+                                    <input type="text" class="form-control" readonly
+                                        (focus)="helpModalListener(vari[0].RECOVERY_PERCENTAGE, 'Recovery_Percentage')">
                                 </div>
                                 <div class="col-md-6">
-                                    <label>{{vm.vari[0].TOTAL_LABOR_HOURS}}</label>
-                                    <input type="text"  class="form-control" readonly
-                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_LABOR_HOURS, 'Total_Labor_Hours')" >
-                                </div>
-                            </div>
-                            <div class="row margin-btn-rows">
-                                <div class="col-md-6">
-                                    <label>{{vm.vari[0].TOTAL_LABOR_COST}}</label>
-                                    <input type="text"  class="form-control" readonly
-                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_LABOR_COST, 'Total_Labor_Cost')" >
-                                </div>
-                                <div class="col-md-6">
-                                    <label>{{vm.vari[0].TOTAL_OTHER_COST}}</label>
-                                    <input type="text"  class="form-control" readonly
-                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_OTHER_COST, 'Total_Other_Cost')" >
+                                    <label>{{vari[0].TOTAL_LABOR_HOURS}}</label>
+                                    <input type="text" class="form-control" readonly
+                                        (focus)="helpModalListener(vari[0].TOTAL_LABOR_HOURS, 'Total_Labor_Hours')">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
-                                    <label>{{vm.vari[0].TOTAL_MATERIAL_COST}}</label>
-                                    <input type="text"  class="form-control" readonly 
-                                    ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_MATERIAL_COST, 'Total_Material_Cost')" >
+                                    <label>{{vari[0].TOTAL_LABOR_COST}}</label>
+                                    <input type="text" class="form-control" readonly
+                                        (focus)="helpModalListener(vari[0].TOTAL_LABOR_COST, 'Total_Labor_Cost')">
                                 </div>
                                 <div class="col-md-6">
-                                    <label>{{vm.vari[0].DATE_COMPLETED}}</label>
+                                    <label>{{vari[0].TOTAL_OTHER_COST}}</label>
+                                    <input type="text" class="form-control" readonly
+                                        (focus)="helpModalListener(vari[0].TOTAL_OTHER_COST, 'Total_Other_Cost')">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_MATERIAL_COST}}</label>
+                                    <input type="text" class="form-control" readonly
+                                        (focus)="helpModalListener(vari[0].TOTAL_MATERIAL_COST, 'Total_Material_Cost')">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>{{vari[0].DATE_COMPLETED}}</label>
                                     <input type="date" class="form-control" readonly
-                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:15')" >
+                                        (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:15')">
                                 </div>
                             </div>
                         </fieldset>
@@ -271,14 +297,14 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].SUMMARY_REMARKS}}">{{vm.vari[0].SUMMARY_REMARKS}}</label>
-                                    <div id="summaryRemarksMemoContainer" dx-html-editor="vm.getRemarksConfig()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].SUMMARY_REMARKS, 'Summary', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:16')"></div>
-                                    <attachmentbar class="dropup" settings="vm.remarksAttachmentSettings"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].SUMMARY_REMARKS, 'Summary', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:17')"></attachmentbar>
+                                    <label class="wrap-lablel equal-margin"
+                                        attr.title="{{vari[0].SUMMARY_REMARKS}}">{{vari[0].SUMMARY_REMARKS}}</label>
+                                    <dx-html-editor #summaryRemarksMemo [readOnly]="true"></dx-html-editor>
+                                    <tip-attachment-bar #remarksAttachment [(settings)]="remarksAttachmentSettings"
+                                        [vari]="vari"></tip-attachment-bar>
                                 </div>
                             </div>
-                        </div>  
+                        </div>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -286,14 +312,22 @@
                         <fieldset>
                             <legend>
                                 <div class="pull-left">
-                                    <button class="btn" title="Beginning" ng-disabled="true"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                                    <button class="btn" title="Back" ng-disabled="true"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                                    <button class="btn" title="Forward" ng-disabled="true"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                                    <button class="btn" title="End" ng-disabled="true"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                                    <button class="btn" title="New" ng-disabled="true"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                    <button class="btn" title="Delete" ng-disabled="true"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                    <button class="btn" title="Save" ng-disabled="true"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                    <button class="btn" title="Cancel" ng-disabled="true"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                    <button class="btn" title="Beginning" [disabled]="true"><i
+                                            class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                                    <button class="btn" title="Back" [disabled]="true"><i
+                                            class="glyphicon glyphicon-backward noMargin"></i></button>
+                                    <button class="btn" title="Forward" [disabled]="true"><i
+                                            class="glyphicon glyphicon-forward noMargin"></i></button>
+                                    <button class="btn" title="End" [disabled]="true"><i
+                                            class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                                    <button class="btn" title="New" [disabled]="true"><i
+                                            class="glyphicon glyphicon-plus noMargin"></i></button>
+                                    <button class="btn" title="Delete" [disabled]="true"><i
+                                            class="glyphicon glyphicon-minus noMargin"></i></button>
+                                    <button class="btn" title="Save" [disabled]="true"><i
+                                            class="glyphicon glyphicon-ok noMargin"></i></button>
+                                    <button class="btn" title="Cancel" [disabled]="true"><i
+                                            class="glyphicon glyphicon-remove noMargin"></i></button>
                                 </div>
                             </legend>
                         </fieldset>
@@ -303,51 +337,56 @@
                     <div class="col-sm-12">
                         <fieldset>
                             <legend>
-                                <tipgrid gridcontainer="vm.caSupplierRecoveryContainer" gridconfig="vm.caSupplierRecoveryGridConfig"
-                                    lang="vm.vari[0]"
-                                    pagescope="vm"></tipgrid>
+                                <tip-grid-angular [gridContainer]="caSupplierRecoveryContainer"
+                                    [gridConfig]="caSupplierRecoveryGridConfig"
+                                    [stateGenericName]="caSupplierRecoveryGenericName" [lang]="vari[0]">
+                                </tip-grid-angular>
                             </legend>
                         </fieldset>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
-                        <button class="btn btn-md btn-primary" ng-disabled="true" >{{vm.vari[0].VIEW_DETAIL_HISTORY}}</button>
+                        <button class="btn btn-md btn-primary"
+                            [disabled]="true">{{vari[0].VIEW_DETAIL_HISTORY}}</button>
                     </div>
                     <div class="col-md-2">
-                        <label>{{vm.vari[0].REVISION}}</label>
+                        <label>{{vari[0].REVISION}}</label>
                         <input type="text" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:18')" >
+                            (focus)="helpModalListener(vari[0].REVISION, 'Revision', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:18')">
                     </div>
                     <div class="col-md-2">
-                        <label>{{vm.vari[0].REVISED_BY}}</label> 
+                        <label>{{vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:19')" >                   
+                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:19')">
                     </div>
                     <div class="col-md-3">
-                        <label>{{vm.vari[0].DATE_REVISED}}</label>  
+                        <label>{{vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:20')" >                  
+                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:20')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <div class="row">
                             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].ITEM_SPECIFIC_REMARKS}}">{{vm.vari[0].ITEM_SPECIFIC_REMARKS}}</label>
-                                <div id="itemRemarksMemoContainer" dx-html-editor="vm.getRemarksConfig()"></div>
-                                <attachmentbar class="dropup" settings="vm.remarksAttachmentSettings"></attachmentbar>
+                                <label class="wrap-lablel equal-margin"
+                                    attr.title="{{vari[0].ITEM_SPECIFIC_REMARKS}}">{{vari[0].ITEM_SPECIFIC_REMARKS}}</label>
+                                <div id="itemRemarksMemoContainer" dx-html-editor="getRemarksConfig()"></div>
+                                <tip-attachment-bar #remarksAttachment [(settings)]="remarksAttachmentSettings"
+                                    [vari]="vari"></tip-attachment-bar>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL }}" data-dismiss="modal">
-                    <div class="fixed-length">{{ vm.vari[0].CANCEL }}</div>
+                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickCaSupplierRecoveryPopUpOkFunction()">
-                    <div class="fixed-length">{{ vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}"
+                    (click)="clickCaSupplierRecoveryPopUpOkFunction()">
+                    <div class="fixed-length">{{ vari[0].OK }}</div>
                 </button>
             </div>
         </div>

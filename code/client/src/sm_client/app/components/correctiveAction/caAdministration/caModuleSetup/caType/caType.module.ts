@@ -8,6 +8,7 @@ import { CaTypeListModule } from "./caTypeList/caTypeList.module";
 import { CaTypeActivationModule } from "./activation/activation.module";
 import { CaTypeIntegrationModule } from "./integration/integration.module";
 import { CaTypeCodeUsageModule } from "./codeUsage/codeUsage.module";
+import { CaTypeCaPopUpModule } from "./caPopUp/caPopUp.module";
 
 @NgModule({
   imports: [
@@ -21,7 +22,8 @@ import { CaTypeCodeUsageModule } from "./codeUsage/codeUsage.module";
     CaTypeListModule,
     CaTypeActivationModule,
     CaTypeIntegrationModule,
-    CaTypeCodeUsageModule
+    CaTypeCodeUsageModule,
+    CaTypeCaPopUpModule
   ],
   declarations: [ CaType ],
   entryComponents: []

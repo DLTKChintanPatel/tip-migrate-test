@@ -372,7 +372,7 @@
                                     <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <select [disabled]="reportTypeDisable || processReport.reportOption == 'listOfAllCa'" class="form-control" [(ngModel)]="processReport.reportTypeObj" ng-options="x as (x.caRptType + ' - '+ x.businessUnit) for x in reportTypeList"
+                                <select [disabled]="reportTypeDisable || processReport.reportOption == 'listOfAllCa'" class="form-control" [(ngModel)]="processReport.reportTypeObj" ng-options="x as (x.caRptType + ' - '+ x.businessUnit) for x in reportTypeList"
                                     (change)="caProcessReportTypeChanged()"
                                     (focus)="helpModalListener(vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:4')" >
                                     <option *ngFor="let type of reportTypeList" [ngValue]="type"> {{type.caRptType + ' - ' + type.businessUnit}} </option>
