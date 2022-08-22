@@ -1,4 +1,4 @@
-// LINT_TAG 164D1DEFC1AFD5105EDD5A19A2B6A05A6C2D173ADBE85BB69E67BA2D9A811CDB
+// LINT_TAG ADEB04915F1EC8FA635C5079EEDB646E95EC61EBDBE611DF77EA02F0E1142751
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -39,7 +39,7 @@ class TmPersonnelMasterQueryController extends TmPersonnelMasterController {
                 } else {
                     this.domain.originalGridData = data.tmPersonnelDTO;
                     this.domain.originalGridData.forEach(item => {
-                        item.deptNum = lodash.upperCase(item.deptNum);
+                        item.deptNum = lodash.toUpper(item.deptNum);
                     });
                     if (this.domain.originalGridData) {
                         for (var i = 0; i < this.domain.originalGridData.size; i++) {

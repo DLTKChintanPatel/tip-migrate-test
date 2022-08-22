@@ -1,8 +1,9 @@
-// LINT_TAG 6335FD3F8DEA2D2980688650D0A325007CD6C4A4CEC8C2549F669A8C7CECCAEB
+// LINT_TAG 5BF56D77DFBC87D8AC547046187C40C39DAE05C2E6C79246C65C7D706355F14
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import lodash from 'lodash';
 var parentScope = {};
 var multipleSelect = false;
 var currentScope = {};
@@ -77,6 +78,9 @@ class PersonnelIdFindFormController {
                 angular.element('#warningMess').modal('show');
             } else {
                 this.personnelIdListGridData = data.data.personnelIdList ? data.data.personnelIdList.filter(element => element.personnelId) : [];
+                this.personnelIdListGridData.forEach(element => {
+                    element.deptNum = lodash.toUpper(element.deptNum);
+                });
                 if (currentScope.isInstructor) {
                     this.personnelIdListGridData = this.personnelIdListGridData.filter(row => row.instructor == 'T');
                 }
