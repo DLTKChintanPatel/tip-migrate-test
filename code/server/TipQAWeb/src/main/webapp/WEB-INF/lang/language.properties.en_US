@@ -11440,3 +11440,4 @@ SELECT_AGENT_SERVER_TO_REMOVE = Select Agent Server to remove
 INVALID_EMAIL_ADDRESS = Invalid Email Address
 OPEN_NC_EXIST_FOR_INSPECTION=Open Nonconformance (%1%) exist for the following Serial Numbers (%2%). The Inspection cannot be completed with Open Nonconformance
 OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE=Open Nonconformance (%1%) exist for the following Serial Numbers (%2%). Do you wish to continue to complete the Inspection?
+PART_NUMBER_ON_HOLD = Part Number: %1% on Hold
