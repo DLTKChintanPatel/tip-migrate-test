@@ -1,4 +1,4 @@
-// LINT_TAG 48ED594ACA78779DB6BB88E0A34B64EE1D4680AD9467D80B2922C03F0CDD7EF9
+// LINT_TAG 55D5E32AD7699FB742C4CAD40139AB770D7203B1BE0F60179124A94D91EB751B
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -507,7 +507,7 @@ class WOOpStepRelController extends WorkInstructionController {
                     this.updateSaveStepsList(this.selectedStep);
                     if (this.isAutoSaving) {
                         this.isAutoSaving = false;
-                        this.updateSelectedData(newSelectedRow);
+                        this.updateSelectedData(newSelectedRow, this);
                     }
                     this.newRec = this.selectedStepIndex;
                 });
@@ -780,7 +780,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 self.isAutoSaving = true;
                 self.saveStepRelation(e.selectedRowsData[0]);
             } else {
-                self.updateSelectedData(e.selectedRowsData[0]);
+                self.updateSelectedData(e.selectedRowsData[0], self);
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -1931,27 +1931,27 @@ class WOOpStepRelController extends WorkInstructionController {
         return !self.domain.alwEditRouteInspStepOnly || self.domain.allowedOpMethods.includes(lodash.get(data, "launchExternalType", ""));
     }
 
-    updateSelectedData(selectedRow) {
-        this.selectedStepIndex = this.opStepListGridData.indexOf(selectedRow);
-        if (this.selectedStepIndex != -1) {
-            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-            this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
-            this.domain.workInstructions.selectedOperationStep = this.selectedStep;
-            this.domain.canEditCurrentOperationStep = true;
-            this.stepOrderAttachSettings.isViewOnly = (this.domain.workInstructions.selectedOperationStep
-                && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !this.domain.canEditCurrentOperationStep))
-                || this.domain.workInstructions.header.approvalStatus !== 'NEW'
-                || !this.canEditOpStep(this, this.domain.workInstructions.selectedOperationStep);
+    updateSelectedData(selectedRow, self) {
+        self.selectedStepIndex = self.opStepListGridData.indexOf(selectedRow);
+        if (self.selectedStepIndex != -1) {
+            self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+            self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
+            self.domain.workInstructions.selectedOperationStep = self.selectedStep;
+            self.domain.canEditCurrentOperationStep = true;
+            self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep
+                && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !self.domain.canEditCurrentOperationStep))
+                || self.domain.workInstructions.header.approvalStatus !== 'NEW'
+                || !self.canEditOpStep(self, self.domain.workInstructions.selectedOperationStep);
 
-            if (!this.objectIsEmpty(this.opStepListGridData)) {
-                this.operationNotes = this.opStepListGridData[this.selectedStepIndex].text;
-                this.stepOrderAttachSettings.attachmentGrp = this.opStepListGridData[this.selectedStepIndex].stepOrderAttachmentGrp;
-                this.getOperationNotesData(this.opStepListGridData[this.selectedStepIndex]);
-                this.getSpecificInstructionList(this.selectedStep, false);
+            if (!self.objectIsEmpty(self.opStepListGridData)) {
+                self.operationNotes = self.opStepListGridData[self.selectedStepIndex].text;
+                self.stepOrderAttachSettings.attachmentGrp = self.opStepListGridData[self.selectedStepIndex].stepOrderAttachmentGrp;
+                self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
+                self.getSpecificInstructionList(self.selectedStep, false);
             }
         } else {
-            this.selectedStep = null;
-            this.domain.workInstructions.selectedOperationStep = null;
+            self.selectedStep = null;
+            self.domain.workInstructions.selectedOperationStep = null;
         }
     }
 }
