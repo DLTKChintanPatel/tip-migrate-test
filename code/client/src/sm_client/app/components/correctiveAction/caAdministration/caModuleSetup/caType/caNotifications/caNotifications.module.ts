@@ -5,6 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { caTypeNotificationsState } from "./caNotifications.state";
 import { CaTypeNotifications } from "./caNotifications.component";
 import { CaNotificationModule } from "./notification/notification.module";
+import { CaEscalationModule } from "./escalation/escalation.module";
 
 
 @NgModule({
@@ -17,6 +18,7 @@ import { CaNotificationModule } from "./notification/notification.module";
       ]
     }),
     CaNotificationModule,
+    CaEscalationModule
   ],
   declarations: [ CaTypeNotifications ],
   entryComponents: []

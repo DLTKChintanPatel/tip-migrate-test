@@ -1,35 +1,35 @@
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-12 text-center">
-            <label>{{vm.vari[0].ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION}}</label>
+            <label>{{vari[0].ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION}}</label>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].WARN_USER}}</legend>
+                <legend class="scheduler-border">{{vari[0].WARN_USER}}</legend>
                 <div class="row equal-margin">
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].NEW_ONLY}}</label>
+                                <label>{{vari[0].NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escNotifyNew" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:0')" >
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escNotifyNew" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                (focus)="helpModalListener(vari[0].NEW_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:0')" >
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WCA_ONLY}}</label>
+                                <label>{{vari[0].WCA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escNotifyWca" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WCA_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:1')" >
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWca" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                (focus)="helpModalListener(vari[0].WCA_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:1')" >
                             </div>
                         </div>
                     </div>
@@ -38,24 +38,24 @@
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WA_ONLY}}</label>
+                                <label>{{vari[0].WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escNotifyWa" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WA_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:2')" >
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWa" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                (focus)="helpModalListener(vari[0].WA_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:2')" >
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WFL_STAR}}</label>
+                                <label>{{vari[0].WFL_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escNotifyWfl" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WFL_STAR, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:3')" >
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWfl" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                (focus)="helpModalListener(vari[0].WFL_STAR, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:3')" >
                             </div>
                         </div>
                     </div>
@@ -64,12 +64,12 @@
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WCL_ONLY}}</label>
+                                <label>{{vari[0].WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escNotifyWcl" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WCL_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:4')" >
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWcl" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                (focus)="helpModalListener(vari[0].WCL_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:4')" >
                             </div>
                         </div>
                     </div>
@@ -77,21 +77,21 @@
                 <div class="row equal-margin">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-xs-12 col-sm-12"> 
-                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.effectivenessValue"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.useDateEffectivenessDue" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].USE_DATE_EFFECT_DUE_FOR_CA_WHEN_WCL, 'Use_Date_Effectivness_Due_For_CA_Status_WCL', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:5')"/>
-                            <label>{{vm.vari[0].USE_DATE_EFFECT_DUE_FOR_CA_WHEN_WCL}}</label>                             
+                            <input type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.effectivenessValue"  [(ngModel)]="domain.currentSelectedRecord.caTypeExt.useDateEffectivenessDue" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].USE_DATE_EFFECT_DUE_FOR_CA_WHEN_WCL, 'Use_Date_Effectivness_Due_For_CA_Status_WCL', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:5')"/>
+                            <label>{{vari[0].USE_DATE_EFFECT_DUE_FOR_CA_WHEN_WCL}}</label>                             
                         </div>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                        <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <input id="notiTempltWarnUser" type="text" maxlength="100" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.notiTempltWarnUser"
-                            ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltWarnUser')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Escalation_Template', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:6')"/>
-                        <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
-                            ng-hide="vm.domain.isScreenReadOnly"
+                        <input id="notiTempltWarnUser" type="text" maxlength="100" class="form-control" [(ngModel)]="domain.currentSelectedRecord.caTypeExt.notiTempltWarnUser"
+                            (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notiTempltWarnUser')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Escalation_Template', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:6')"/>
+                        <span (click)="openNotificationTemplateFindForm('notiTempltWarnUser')"
+                            *ngIf="!domain.isScreenReadOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -100,29 +100,29 @@
         </div>
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].ESCALATION}}</legend>
+                <legend class="scheduler-border">{{vari[0].ESCALATION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].NEW_ONLY}}</label>
+                                <label>{{vari[0].NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escOverdueNew" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:7')" >
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escOverdueNew" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                (focus)="helpModalListener(vari[0].NEW_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:7')" >
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WCA_ONLY}}</label>
+                                <label>{{vari[0].WCA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escOverdueWca" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WCA_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:8')" >
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWca" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                (focus)="helpModalListener(vari[0].WCA_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:8')" >
                             </div>
                         </div>
                     </div>
@@ -131,24 +131,24 @@
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WA_ONLY}}</label>
+                                <label>{{vari[0].WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escOverdueWa" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WA_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:9')" >
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWa" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                (focus)="helpModalListener(vari[0].WA_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:9')" >
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WFL_STAR}}</label>
+                                <label>{{vari[0].WFL_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escOverdueWfl" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WFL_STAR, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:10')" >
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWfl" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                (focus)="helpModalListener(vari[0].WFL_STAR, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:10')" >
                             </div>
                         </div>
                     </div>
@@ -157,25 +157,25 @@
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WCL_ONLY}}</label>
+                                <label>{{vari[0].WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escOverdueWcl" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WCL_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:11')" >
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWcl" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                (focus)="helpModalListener(vari[0].WCL_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:11')" >
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                        <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <input id="notiTempltEscalation" type="text" maxlength="100" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.notiTempltEscalation"
-                            ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltEscalation')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Escalation_Template', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:12')"/>
-                        <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
-                            ng-hide="vm.domain.isScreenReadOnly"
+                        <input id="notiTempltEscalation" type="text" maxlength="100" class="form-control" [(ngModel)]="domain.currentSelectedRecord.caTypeExt.notiTempltEscalation"
+                            (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notiTempltEscalation')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Escalation_Template', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:12')"/>
+                        <span (click)="openNotificationTemplateFindForm('notiTempltEscalation')"
+                            *ngIf="!domain.isScreenReadOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -185,27 +185,27 @@
         <div class="row">
             <div class="col-md-9 col-xs-12 col-sm-9">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TASK_PLANNING}}">{{vm.vari[0].TASK_PLANNING}}</legend>
-                    <label>{{vm.vari[0].ESCALATION_FOR_OVERDUE_TASK_PLAN_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION}}</label>
+                    <legend class="scheduler-border" attr.title="{{vari[0].TASK_PLANNING}}">{{vari[0].TASK_PLANNING}}</legend>
+                    <label>{{vari[0].ESCALATION_FOR_OVERDUE_TASK_PLAN_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION}}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-xs-12 col-sm-12">
                             <fieldset class="scheduler-border">
                                 <div class="row">
                                     <div class="col-md-12 col-xs-12 col-sm-12">
                                         <div>
-                                            <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRecord.caTypeExt.reqTaskActionDueDate" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID, 'Require_Action_Due_Date_For', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:13')" />
-                                            <label>{{vm.vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.caTypeExt.reqTaskActionDueDate" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID, 'Require_Action_Due_Date_For', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:13')" />
+                                            <label>{{vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID}}</label>
                                         </div>
                                         <fieldset class="scheduler-border">
-                                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CA_STATUS_FOR_ASSIGNEE_EMAIL_NOTIFICATION}}">{{vm.vari[0].CA_STATUS_FOR_ASSIGNEE_EMAIL_NOTIFICATION}}</legend>
+                                            <legend class="scheduler-border" attr.title="{{vari[0].CA_STATUS_FOR_ASSIGNEE_EMAIL_NOTIFICATION}}">{{vari[0].CA_STATUS_FOR_ASSIGNEE_EMAIL_NOTIFICATION}}</legend>
                                             <div class="row margin-btn-rows">
                                                 <div class="col-md-6 col-sm-12">
-                                                    <label>{{vm.vari[0].PRIOR_TO_WAITING_FOLLOW_UP}}</label>
-                                                    <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" value="P" ng-model="vm.domain.currentSelectedRecord.caTypeExt.statusForTaskEmail" ng-change="vm.dataModified(); vm.domain.currentSelectedRecord.caTypeExt.sendTaskEmailPrior = 'F'; vm.domain.currentSelectedRecord.caTypeExt.sendTaskEmailApproved = 'F' " ng-focus="vm.helpModalListener(vm.vari[0].PRIOR_TO_WAITING_FOLLOW_UP, 'Prior_To_Waiting_Follow_Up', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:14')" />
+                                                    <label>{{vari[0].PRIOR_TO_WAITING_FOLLOW_UP}}</label>
+                                                    <input type="radio" [disabled]="domain.isScreenReadOnly" value="P" [(ngModel)]="domain.currentSelectedRecord.caTypeExt.statusForTaskEmail" (ngModelChange)="dataModified(); domain.currentSelectedRecord.caTypeExt.sendTaskEmailPrior = 'F'; domain.currentSelectedRecord.caTypeExt.sendTaskEmailApproved = 'F' " (focus)="helpModalListener(vari[0].PRIOR_TO_WAITING_FOLLOW_UP, 'Prior_To_Waiting_Follow_Up', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:14')" />
                                                 </div>
                                                 <div class="col-md-6 col-sm-12">
-                                                    <label>{{vm.vari[0].WAITING_FOLLOW_UP}}</label>
-                                                    <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" value="W"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.statusForTaskEmail" ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_FOLLOW_UP, 'Waiting_Follow_Up', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:15')" />
+                                                    <label>{{vari[0].WAITING_FOLLOW_UP}}</label>
+                                                    <input type="radio" [disabled]="domain.isScreenReadOnly" value="W"  [(ngModel)]="domain.currentSelectedRecord.caTypeExt.statusForTaskEmail" (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].WAITING_FOLLOW_UP, 'Waiting_Follow_Up', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:15')" />
                                                 </div>
                                             </div>
                                         </fieldset>
@@ -214,25 +214,25 @@
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-12 col-xs-12 col-sm-12">
                                         <fieldset class="scheduler-border">
-                                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSIGNEE_EMAIL_NOTIFICATION}}">{{vm.vari[0].ASSIGNEE_EMAIL_NOTIFICATION}}</legend>
+                                            <legend class="scheduler-border" attr.title="{{vari[0].ASSIGNEE_EMAIL_NOTIFICATION}}">{{vari[0].ASSIGNEE_EMAIL_NOTIFICATION}}</legend>
                                             <div class="row">
                                                 <div class="col-md-12 col-xs-12 col-sm-12">
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.sendTaskEmailAssigned" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WHEN_ASSIGNED, 'Send_Email_When_Assigned', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:16')"/>
-                                                            <label>{{vm.vari[0].SEND_EMAIL_WHEN_ASSIGNED}}</label>
+                                                            <input type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.caTypeExt.sendTaskEmailAssigned" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_ASSIGNED, 'Send_Email_When_Assigned', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:16')"/>
+                                                            <label>{{vari[0].SEND_EMAIL_WHEN_ASSIGNED}}</label>
                                                         </div>
                                                     </div>
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.newRecord || (vm.domain.currentSelectedRecord.caTypeExt.statusForTaskEmail == 'P')"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.sendTaskEmailApproved" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WHEN_CA_APPROVED, 'Send_Email_When_CA_Approved', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:17')"/>
-                                                            <label>{{vm.vari[0].SEND_EMAIL_WHEN_CA_APPROVED}}</label>
+                                                            <input type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.newRecord || (domain.currentSelectedRecord.caTypeExt.statusForTaskEmail == 'P')"  [(ngModel)]="domain.currentSelectedRecord.caTypeExt.sendTaskEmailApproved" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_CA_APPROVED, 'Send_Email_When_CA_Approved', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:17')"/>
+                                                            <label>{{vari[0].SEND_EMAIL_WHEN_CA_APPROVED}}</label>
                                                         </div>
                                                     </div>
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.newRecord || (vm.domain.currentSelectedRecord.caTypeExt.statusForTaskEmail == 'P')"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.sendTaskEmailPrior" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED, 'Send_Email_When_Previous_Task_In_Sequence_Is_Completed', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:18')"/>
-                                                            <label>{{vm.vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED}}</label>
+                                                            <input type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.newRecord || (domain.currentSelectedRecord.caTypeExt.statusForTaskEmail == 'P')"  [(ngModel)]="domain.currentSelectedRecord.caTypeExt.sendTaskEmailPrior" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED, 'Send_Email_When_Previous_Task_In_Sequence_Is_Completed', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:18')"/>
+                                                            <label>{{vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED}}</label>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -245,13 +245,13 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2">
-                            <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                            <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                         </div>
                         <div class="col-md-4">
-                            <input id="notificationTemplate" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.notiTempltAssigned"
-                                ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltAssigned')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Escalation_Template', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:19')"/>
-                            <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAssigned')"
-                                ng-hide="vm.domain.isScreenReadOnly"
+                            <input id="notificationTemplate" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.caTypeExt.notiTempltAssigned"
+                                (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notiTempltAssigned')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Escalation_Template', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:19')"/>
+                            <span (click)="openNotificationTemplateFindForm('notiTempltAssigned')"
+                                *ngIf="!domain.isScreenReadOnly"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -262,9 +262,9 @@
     </div>
     <div class="row">
         <div class="col-sm-12 text-right">
-            <label>{{vm.vari[0].FIELD_ALSO_APPLIES_TO_CA_TASK_PLANNING_ESCALATION}}</label>
+            <label>{{vari[0].FIELD_ALSO_APPLIES_TO_CA_TASK_PLANNING_ESCALATION}}</label>
         </div>
     </div>
 </div>
 
-<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>
+<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form>

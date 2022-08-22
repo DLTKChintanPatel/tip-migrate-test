@@ -24,7 +24,7 @@ export class CaNotification extends CaTypeCommonController implements OnInit, On
 
     constructor(caNotificationService: CaNotificationService, 
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("notification", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        super("caNotification", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.caNotificationService = caNotificationService;
         this.domain = caTypeDomain;
     }

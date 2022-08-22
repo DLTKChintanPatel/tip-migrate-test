@@ -1,185 +1,216 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <div class="row">
-        <div class="col-md-4 col-sm-6 col-xs-12">
-            <fieldset class="scheduler-border" ng-disabled="vm.domain.isScreenReadOnly">
-                <legend class="scheduler-border">{{vm.vari[0].REQUIRED_FIELDS}}</legend>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+            <fieldset class="scheduler-border" [disabled]="domain.isScreenReadOnly">
+                <legend class="scheduler-border">{{vari[0].REQUIRED_FIELDS}}</legend>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_DISCREPANCY_DESCRIPTION}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterDiscrepancyDesc" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
-                            ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_DISCREPANCY_DESCRIPTION, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:0')" ></select>
-                        </div>
-                    </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12">
-                        <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_CAUSE_DESCRIPTION}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterCauseDesc" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
-                            ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_CAUSE_DESCRIPTION, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:1')" ></select>
+                            <label>{{vari[0].REQUIRE_DISCREPANCY_DESCRIPTION}}</label>
+                            <select class="form-control"
+                                [(ngModel)]="domain.currentSelectedRecord.mustEnterDiscrepancyDesc"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_DISCREPANCY_DESCRIPTION, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:0')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_CORRECTIVE_ACTION_DESCRIPTION}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterCaDesc" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
-                            ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_CORRECTIVE_ACTION_DESCRIPTION, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')" ></select>
+                            <label>{{vari[0].REQUIRE_CAUSE_DESCRIPTION}}</label>
+                            <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.mustEnterCauseDesc"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_CAUSE_DESCRIPTION, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:1')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_PREVENTATIVE_ACTION_DESCRIPTION}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterPaDesc" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
-                            ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_PREVENTATIVE_ACTION_DESCRIPTION, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:3')" ></select>
+                            <label>{{vari[0].REQUIRE_CORRECTIVE_ACTION_DESCRIPTION}}</label>
+                            <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.mustEnterCaDesc"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_CORRECTIVE_ACTION_DESCRIPTION, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_CUSTOMER_CA_NUMBER}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.requireCanumber" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
-                            ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_CUSTOMER_CA_NUMBER, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:4')" ></select>
+                            <label>{{vari[0].REQUIRE_PREVENTATIVE_ACTION_DESCRIPTION}}</label>
+                            <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.mustEnterPaDesc"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_PREVENTATIVE_ACTION_DESCRIPTION, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:3')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_PRIORITY_RATING}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.priorityRatingValidate" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
-                            ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_PRIORITY_RATING, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:5')" ></select>
+                            <label>{{vari[0].REQUIRE_CUSTOMER_CA_NUMBER}}</label>
+                            <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.requireCanumber"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_CUSTOMER_CA_NUMBER, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:4')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_FOLLOWUP}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqFollowupComment" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
-                            ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_FOLLOWUP, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:6')" ></select>
+                            <label>{{vari[0].REQUIRE_PRIORITY_RATING}}</label>
+                            <select class="form-control"
+                                [(ngModel)]="domain.currentSelectedRecord.priorityRatingValidate"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_PRIORITY_RATING, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:5')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_TASK_PLANNING_FOLLOWUP}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqFollowupCommentTask" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
-                            ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_TASK_PLANNING_FOLLOWUP, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:7')" ></select>
-                        </div>
-                    </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12">
-                        <div class="pull-left">
-                            <label>{{vm.vari[0].REQUIRE_CUSTOMER_DUE_DATE}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.custDueDateValidate" 
-                                ng-change="vm.dataModified()"
-                                ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:block"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_CUSTOMER_DUE_DATE, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')" ></select>
-                        </div>
-                    </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12">
-                        <div class="pull-left">
-                            <label>{{vm.vari[0].REQUIRE_DATE_SUBMITTED_TO_CUSTOMER}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.dateSubmitToCustValidate" 
-                                ng-change="vm.dataModified()"
-                                ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:block"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_DATE_SUBMITTED_TO_CUSTOMER, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')" ></select>
+                            <label>{{vari[0].REQUIRE_FOLLOWUP}}</label>
+                            <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.reqFollowupComment"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_FOLLOWUP, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:6')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_APPROVAL_REJECTION_REASON}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.reqApprRejectReason" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_APPROVAL_REJECTION_REASON, 'Requirement_Verification')" ></select>
+                            <label>{{vari[0].REQUIRE_TASK_PLANNING_FOLLOWUP}}</label>
+                            <select class="form-control"
+                                [(ngModel)]="domain.currentSelectedRecord.reqFollowupCommentTask"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_TASK_PLANNING_FOLLOWUP, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:7')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].REQUIRE_APPROVAL_REJECTION_COMMENT}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.reqApprRejectComment" ng-change="vm.dataModified()"
-                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_APPROVAL_REJECTION_COMMENT, 'Requirement_Verification')" ></select>
+                            <label>{{vari[0].REQUIRE_CUSTOMER_DUE_DATE}}</label>
+                            <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.custDueDateValidate"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_CUSTOMER_DUE_DATE, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-12">
+                        <div class="pull-right">
+                            <label>{{vari[0].REQUIRE_DATE_SUBMITTED_TO_CUSTOMER}}</label>
+                            <select class="form-control"
+                                [(ngModel)]="domain.currentSelectedRecord.dateSubmitToCustValidate"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_DATE_SUBMITTED_TO_CUSTOMER, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-12">
+                        <div class="pull-right">
+                            <label>{{vari[0].REQUIRE_APPROVAL_REJECTION_REASON}}</label>
+                            <select class="form-control"
+                                [(ngModel)]="domain.currentSelectedRecord.caTypeExt.reqApprRejectReason"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_APPROVAL_REJECTION_REASON, 'Requirement_Verification')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-12">
+                        <div class="pull-right">
+                            <label>{{vari[0].REQUIRE_APPROVAL_REJECTION_COMMENT}}</label>
+                            <select class="form-control"
+                                [(ngModel)]="domain.currentSelectedRecord.caTypeExt.reqApprRejectComment"
+                                (ngModelChange)="dataModified()" style="width:auto; display:inline"
+                                (focus)="helpModalListener(vari[0].REQUIRE_APPROVAL_REJECTION_COMMENT, 'Requirement_Verification')">
+                                <option *ngFor="let option of nmpOptions" [ngValue]="option.id"> {{option.name}} </option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 <!-- DDD: Commeting cause UI Config has these -->
                 <!-- <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_SUMMARY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceCaSummary"></div>
+                        <label>{{vari[0].REQUIRE_SUMMARY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceCaSummary"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_DATE_IDENTIFIED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceCaDateIdentified"></div>
+                        <label>{{vari[0].REQUIRE_DATE_IDENTIFIED}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceCaDateIdentified"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_DATE_ACTION_DUE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceDateActionDue"></div>
+                        <label>{{vari[0].REQUIRE_DATE_ACTION_DUE}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceDateActionDue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_LOT_QUANTITY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceLotQty"></div>
+                        <label>{{vari[0].REQUIRE_LOT_QUANTITY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceLotQty"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_INSPECTION_QUANTITY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceInspectQty"></div>
+                        <label>{{vari[0].REQUIRE_INSPECTION_QUANTITY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceInspectQty"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_NONCONFORMING_QUANTITY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceNcQty"></div>
+                        <label>{{vari[0].REQUIRE_NONCONFORMING_QUANTITY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceNcQty"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_COST_OF_QUALITY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceCostOfQuality"></div>
+                        <label>{{vari[0].REQUIRE_COST_OF_QUALITY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceCostOfQuality"></div>
                     </div>
                 </div> -->
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.promptDateExtendedComment"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT, 'When_Changing_Value_of', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:8')" ></div>
+                        <label>{{vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.promptDateExtendedComment" 
+                        (focus)="helpModalListener(vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT, 'When_Changing_Value_of', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:8')" />
                     </div>
                 </div>
-                <div class="row equal-margin" ng-if="vm.domain.currentSelectedRecord.promptDateExtendedComment">
+                <div class="row equal-margin" *ngIf="domain.currentSelectedRecord.promptDateExtendedComment">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].REQUIRE_DATE_EXTENDED_COMMENT}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.requireDateExtendedComment"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_DATE_EXTENDED_COMMENT, 'Require_Date_Extended_Comment', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:9')" ></div>
+                        <label>{{vari[0].REQUIRE_DATE_EXTENDED_COMMENT}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.requireDateExtendedComment" 
+                        (focus)="helpModalListener(vari[0].REQUIRE_DATE_EXTENDED_COMMENT, 'Require_Date_Extended_Comment', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:9')" />
                     </div>
                 </div>
             </fieldset>
