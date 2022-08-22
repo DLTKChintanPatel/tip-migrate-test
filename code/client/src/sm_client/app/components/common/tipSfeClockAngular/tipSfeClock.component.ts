@@ -1591,7 +1591,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         }, 0);
     }
 
-    runClockOn(userId, domain, userData, fromGroupManagement: boolean) {
+    runClockOn(userId: string, domain, userData, fromGroupManagement: boolean = false) {
         $log.info("performClockOn");
         if (fromGroupManagement) {
             //there is no requirement for clock on group managemnent

@@ -21,7 +21,7 @@ export class LocationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<LocationFindFormEvent>();
-    @Output() onCancelClicked= new EventEmitter<any>();
+    @Output() onCancelClicked= new EventEmitter();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;

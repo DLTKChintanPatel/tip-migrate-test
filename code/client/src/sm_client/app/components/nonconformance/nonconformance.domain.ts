@@ -8,6 +8,10 @@ import { NonconformanceDTO } from '../../common/dataservice/dto/nonconformanceDT
 import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
 import { SnUpperLevel } from '../../common/dataservice/domain/snUpperLevel.model';
 import { SnPwadmin } from '../../common/dataservice/domain/snPwadmin.model';
+import { NcSQMListDTO } from '../../common/dataservice/dto/ncSQMListDTO.model';
+import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { NcTypeExtDTO } from '../../common/dataservice/dto/ncTypeExtDTO.model';
+import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
     | "CUSTOM_DATE_TIME_MODIFIED";
@@ -16,28 +20,28 @@ export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DA
     providedIn: "root"
 })
 export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any> implements DomainInterface {
-    ncResults: any; 
+    ncResults: NcSQMListDTO[]; 
     ncData: NonconformanceDTO;
     siState: any;
-    ncType: any; 
+    ncType: NcTypeExtDTO; 
     ncSerailMasterList: any; 
-    isNcNonTraceble: any;
-    isNcLotControlled: any;
-    isNcSerialized: any;
-    highestLetter: any; 
-    isStateFromNcUIConfig: any;
-    currentNcRecordIndex: any;
-    currentGridResults: any; 
-    selectedListRow: any;
+    isNcNonTraceble: boolean;
+    isNcLotControlled: boolean;
+    isNcSerialized: boolean;
+    highestLetter: string; 
+    isStateFromNcUIConfig: boolean;
+    currentNcRecordIndex: number;
+    currentGridResults: NcSQMListDTO[]; 
+    selectedListRow: NcSQMListDTO;
     pwAdmin: NcPwadmin;
-    processEnabled: any;
-    reassignEnabled: any;
+    processEnabled: boolean;
+    reassignEnabled: boolean;
     lockedNcsn: any;
     modLinkList: string[];
-    allSelectedListRows: any; 
+    allSelectedListRows: NcSQMListDTO[]; 
     currentSelectedLetter: any; 
     currentSelectedLine: any; 
-    ncTypeObject: any;
+    ncTypeObject: NcTypeExtDTO;
     hasCaNumber: any;
     ncRecord: any;
     failedLinkedRecMessage: any;
@@ -87,6 +91,13 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
     REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
     snPwAdmin: SnPwadmin;
+    listGridLoadModule: string;
+    query: QueryBuilderQueryType;
+    showLine: boolean;
+    lastQuery: QueryBuilderQueryType;
+    qfQuery: QueryBuilderQueryType;
+    ncDispositionHidden: boolean;
+    tipSfeClockComponent: TipSfeClockComponent;
     displayLabelID: {
         "supplier":     string;
         "siteCode":     string;
@@ -119,6 +130,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         keyDataNcsn?: number;
         ncRev?: string;
     };
+    lineItemUpdated: boolean;
 
 
     constructor () {
@@ -142,11 +154,11 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.clear();
     }
     
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(userData: any): void {
         this.setUserData(userData)
     }
 
-    setUserData(userData: any) {
+    setUserData(userData: any): void {
         this.userData = userData;
     }   
 
@@ -154,7 +166,8 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
-    clear () {
+    clear(): void {
+        this.headerInfo = {};
         this.ncResults = [];
         this.ncType = {};
         this.ncData = {};
@@ -182,114 +195,115 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.lockedNcsn = 0;
         this.allSelectedListRows = [];
         this.dispositionNeedsToBeSaved = false;
+        this.ncDispositionHidden = false;
         this.clearMemoText();
     }
 
-    setPwAdmin (pwadmin) {
+    setPwAdmin (pwadmin: NcPwadmin): void {
         this.pwAdmin = pwadmin;
     }
 
-    getPwAdmin () {
+    getPwAdmin(): NcPwadmin {
         return this.pwAdmin;
     }
 
-    setCurrentGridResults (results) {
+    setCurrentGridResults(results: NcSQMListDTO[]): void {
         this.currentGridResults = results;
     }
 
-    getCurrentGridResults () {
+    getCurrentGridResults(): NcSQMListDTO[] {
         return this.currentGridResults;
     }
 
-    getSelectedListRow () {
+    getSelectedListRow(): NcSQMListDTO {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow) {
+    setSelectedListRow(selectedListRow: NcSQMListDTO): void {
         this.selectedListRow = selectedListRow;
     }
 
-    setNcList(ncList) {
+    setNcList(ncList: NcSQMListDTO[]): void {
         this.ncResults = ncList;
     }
 
-    getNcList() {
+    getNcList(): NcSQMListDTO[] {
         return this.ncResults;
     }
 
-    setNcData (result: NonconformanceDTO) {
+    setNcData (result: NonconformanceDTO): void {
         this.ncData = result;
     }
 
-    getNcData () {
+    getNcData(): NonconformanceDTO {
         return this.ncData;
     }
 
-    setSiStateData (result) {
+    setSiStateData(result: any): void {
         this.siState = result;
     }
 
-    getSiStateData () {
+    getSiStateData(): any {
         return this.siState;
     }
 
-    setNcType (type) {
+    setNcType(type: NcTypeExtDTO): void {
         this.ncType = type;
     }
 
-    getNcType () {
+    getNcType(): NcTypeExtDTO {
         return this.ncType;
     }
 
-    setIsStateFromNcUIConfig (value) {
+    setIsStateFromNcUIConfig(value: boolean): void {
         this.isStateFromNcUIConfig = value;
     }
 
-    getIsStateFromNcUIConfig () {
+    getIsStateFromNcUIConfig(): boolean {
         return this.isStateFromNcUIConfig;
     }
 
-    getNcSerialMasterList () {
-        this.ncSerailMasterList;
+    getNcSerialMasterList(): any {
+        return this.ncSerailMasterList;
     }
 
-    setNcSerialMasterList (list) {
+    setNcSerialMasterList(list: any): void {
         this.ncSerailMasterList = list;
     }
 
-    setIsNcSerialized (isNcSerialized) {
+    setIsNcSerialized(isNcSerialized: boolean): void {
         this.isNcSerialized = isNcSerialized;
     }
 
-    getIsNcSerialized () {
+    getIsNcSerialized(): boolean {
         return this.isNcSerialized;
     }
 
-    setIsNcLotControlled (isNcLotControlled) {
+    setIsNcLotControlled(isNcLotControlled: boolean): void {
         this.isNcLotControlled = isNcLotControlled;
     }
 
-    getIsNcLotControlled () {
+    getIsNcLotControlled(): boolean {
         return this.isNcLotControlled;
     }
 
-    setIsNcNonTraceble (isNcNonTraceble) {
+    setIsNcNonTraceble(isNcNonTraceble: boolean): void {
         this.isNcNonTraceble = isNcNonTraceble;
     }
 
-    getIsNcNonTraceble () {
+    getIsNcNonTraceble(): boolean {
         return this.isNcNonTraceble;
     }
 
-    setHighestLetter (highestLetter) {
+    setHighestLetter(highestLetter: string): void {
         this.highestLetter = highestLetter;
     }
 
-    getHighestLetter () {
+    getHighestLetter(): string {
         return this.highestLetter;
     }
 
-    getMemoText(keyString) {
+    getMemoText(keyString: string): string {
         if (!this.memoMap) {
             this.memoMap = new Map();
             $log.info("new memoMap");
@@ -303,7 +317,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return retval;
     }
 
-    setMemoText ( keyString, keyValue ) {
+    setMemoText(keyString: string, keyValue: string): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
             $log.info("new memoMap");
@@ -313,7 +327,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         $log.info("setMemoText: ", this.memoMap);
     }
 
-    clearMemoText () {
+    clearMemoText(): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
             $log.info("new memoMap");
@@ -322,11 +336,11 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.memoMap.clear();
     }
 
-    getProcessEnabled () {
+    getProcessEnabled(): boolean {
         return (this.processEnabled && !this.isNCOnHold() && this.ncData && !this.lockedByOther);
     }
 
-    isCreateCAEnabled () {
+    isCreateCAEnabled(): boolean {
         return (
             (!this.isNCOnHold() &&
             !this.lockedByOther &&
@@ -339,11 +353,11 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
             this.ncData.nclines && this.ncData.nclines.length > 0) ? true : false);
     }
 
-    setProcessEnabled ( processEnabled ) {
+    setProcessEnabled(processEnabled: boolean): void {
         this.processEnabled = processEnabled;
     }
 
-    getReassignEnabled () {
+    getReassignEnabled(): boolean {
         return (!this.isNCOnHold() &&
             this.getNcData() &&
             this.getNcData().ncRecord &&
@@ -353,7 +367,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
             this.pwAdmin.alwReassign == 'T');
     }
 
-    isNCOnHold() {
+    isNCOnHold(): boolean {
         return ((this.ncData && this.ncData.ncHoldRel && this.ncData.ncHoldRel.isOnHold == 'T') ? true : false);
     }
 
@@ -361,11 +375,11 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.reassignEnabled = reassignEnabled;
     }
 
-    objectIsEmpty(obj) {
+    objectIsEmpty(obj: any): boolean {
         return (!obj || Object.keys(obj).length <= 0);
     }
 
-    isTabDisabled(tabName) {
+    isTabDisabled(tabName: string): boolean {
         let flg = false;
         if ("ncCauseCorrectiveAction" == tabName) {
             flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateNca == "F";
@@ -379,7 +393,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return flg;
     }
 
-    clearProcessReportTypeLists() {
+    clearProcessReportTypeLists(): void {
         this.ncProcessTypeList = null;
         this.ncTypeToNcProcessReportList = null;
     }

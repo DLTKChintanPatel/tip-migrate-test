@@ -25,7 +25,7 @@ export type QueryBuilderConfig = {
 }
 
 export type QueryBuilderField = {
-    display?: boolean;
+    display?: string|boolean;
     label?: string;
     val?: boolean | string;
     [key: string]: any;

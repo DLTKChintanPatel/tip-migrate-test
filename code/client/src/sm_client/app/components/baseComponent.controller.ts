@@ -984,7 +984,7 @@ class BaseComponentController {
         }
     }
 
-    isNewFilterOrSortApplied(previousFilter, newFilter, previousSortOption, newSortOption) {
+    isNewFilterOrSortApplied(previousFilter: any, newFilter: any, previousSortOption: any, newSortOption: any): boolean {
         if (!previousFilter && !newFilter) { // why? because, lodash says null != undefined
             newFilter = null;
             previousFilter = null;
@@ -1006,65 +1006,10 @@ class BaseComponentController {
 
     /**
      *
-     * @deprecated create a util and move these code there, once moved please mention the usage in this jsdoc
+     * @deprecated Use GridHelper.getAdditionalGridColumns() instead.
      */
-    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore, scope) {
-        if (!fieldsToIgnore) {
-            fieldsToIgnore = [];
-        }
-
-        let addon;
-        if (gridDataList && gridDataList[0] && gridDataList[0].additionalFields) {
-            addon = gridDataList[0].additionalFields;
-        }
-
-        if (!addon) {
-            return gridColumns;
-        }
-
-        let state = dataGrid.state();
-
-        for (let i = 0; i < addon.length; i++) {
-            if (fieldsToIgnore.includes(addon[i].displayName)) {
-                continue;
-            }
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-            let display =  this && this.getVariMessage(addon[i].displayName) ? this.getVariMessage(addon[i].displayName) : this.getVariMessage(addon[i].displayName);
-            let type = "string";
-            if (addon[i].name.includes("DATE")) {
-                type = "datetime";
-            } else if (addon[i].name.includes("NUMBER")) {
-                type = "number";
-            }
-            let column = {
-                "name":      name,
-                "alignment": 'center',
-                "dataField": field,
-                "dataType":  type,
-                "caption":   display
-            };
-            gridColumns.push(column);
-        }
-
-        dataGrid.option("columns", gridColumns);
-
-        dataGrid.state(state);
-
-        for (let i = 0; i < addon.length; i++) {
-            if (fieldsToIgnore.includes(addon[i].displayName)) {
-                continue;
-            }
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-
-            let colopt = dataGrid.columnOption(name);
-            if (colopt) {
-                let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
-            }
-        }
-        return gridColumns;
+    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore, scope?) {
+        throw Error("This is a deprecated Method. Use GridHelper.getAdditionalGridColumns() instead.");
     }
 
     /**

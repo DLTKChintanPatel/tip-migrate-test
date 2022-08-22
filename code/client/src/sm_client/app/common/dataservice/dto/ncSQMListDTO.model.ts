@@ -1,5 +1,5 @@
 import { CustomDataDTO } from '../dto/customDataDTO.model';
-export interface NcSQMListDTO {
+export class NcSQMListDTO {
     siteCode?: string;
     ncNumber?: string;
     ncType?: string;

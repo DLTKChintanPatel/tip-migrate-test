@@ -1105,6 +1105,8 @@ import { UpperLevelConfigListResponseDTO } from './dto/upperLevelConfigListRespo
 import { UpdateTraceableConfigurationFromNcRequestDTO } from './dto/updateTraceableConfigurationFromNcRequestDTO.model';
 import { TraceableConfigurationUpdateLowerLevelResponseDTO } from './dto/traceableConfigurationUpdateLowerLevelResponseDTO.model';
 import { SnPwAdminResponseDTO } from './dto/snPwAdminResponseDTO.model';
+import { NcSQMListResponseDTO } from './dto/ncSQMListResponseDTO.model';
+import { NcMultipleNcsnRequestDTO } from './dto/ncMultipleNcsnRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4090,8 +4092,8 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('subscription/deleteNcSubscriptionRelation', params);
     }
 
-    getNcRecord(params: NonconformanceGetRequestDTO) {
-        return this.doPut<NonconformanceDTO>('nc/get', params);
+    getNcRecord(params: NonconformanceGetRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<NonconformanceDTO>('nc/get', params, hideLoadPanel);
     }
 
     getNcKeyData(params: NcKeyDataGetRequestDTO) {
@@ -4573,6 +4575,20 @@ export class AngularDataService {
 
     getSnPwAdmin(params: pwAdminRequestDTO) {
         return this.doPut<SnPwAdminResponseDTO>('sn/pwAdmin', params);
+    }
+
+    //Nonconformance
+    // TODO Remove
+    getNcList(params) {
+        return this.doPut('nc/list', params);
+    }
+
+    queryNcList(params: QueryRequestDTO) {
+        return this.doPut<NcSQMListResponseDTO>('nc/queryNCList', params);
+    }
+
+    updateNcPhysicalAccountability(params: NcMultipleNcsnRequestDTO) {
+        return this.doPut<BaseDto>('nc/updatePhysicalAccountability', params);
     }
 }
 

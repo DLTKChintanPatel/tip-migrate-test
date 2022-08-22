@@ -17,6 +17,7 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
 import { StepOrderFindFormModule } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
 import { SerialAssignFindFormModule } from "../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { NcListModule } from "./ncList/ncList.module";
 
 @NgModule({
     imports: [
@@ -35,6 +36,7 @@ import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar
         SerialAssignFindFormModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
+        NcListModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

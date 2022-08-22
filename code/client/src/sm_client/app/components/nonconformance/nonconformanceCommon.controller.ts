@@ -4,7 +4,7 @@ import DataService from "../../common/dataservice/dataService";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { StateInfoService } from "../../common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import BaseComponentController from "../baseComponent.controller";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import NonconformanceDomain from "./nonconformance.domain";
 import NonconformanceService from "./nonconformance.service";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
@@ -19,6 +19,10 @@ import { NcCostPopupRequestDTO } from "../../common/dataservice/dto/ncCostPopupR
 import { GDllForms } from "../../common/dataservice/domain/gDllForms.model";
 import { NcCostPopup } from "../../common/dataservice/domain/ncCostPopup.model";
 import $log from 'hlog';
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
 
 
 export class NonconformanceCommonController extends BaseComponentController {
@@ -27,6 +31,12 @@ export class NonconformanceCommonController extends BaseComponentController {
     ncLineItem: any;
     gDllFormsRec: GDllForms;
     popup67Obj: NcCostPopup;
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
+    tipSfeClockComponent: LazyLoadedChildHelper<TipSfeClockComponent> = new LazyLoadedChildHelper();;
+    goingToStateWithoutSaving: string;
+    goingToStateParam: any;
+    alreadyWarnedForClockOn: boolean;
+    doExtendChecks: boolean;
 	constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
 		public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService) {
@@ -150,7 +160,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.lockedByOther = lockByOther;
     }
 
-    navigateToIdentification(params, reload: boolean) {
+    navigateToIdentification(params, reload?: boolean) {
         // this.$state.go('app.nonconformance.ncidentification', params);
         this.navigateToPage('ncidentification', params, reload);
     }
@@ -475,6 +485,86 @@ export class NonconformanceCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
+    }
+
+    showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
+        this.infoDrillDown.loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(caption, params);
+            })
+    }
+
+    clearSelectedLetterAndLine(): void {
+        this.domain.currentSelectedLine = "";
+        this.domain.currentSelectedLetter = "";
+    }
+
+    getClockState(): void {
+        this.tipSharedService.angularDataService.getSfeClockState().subscribe(data => {
+            $log.info('getClockState: ', data);
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.sfeClockState = data.clock;
+                this.domain.externalDomain.sfeClockState = data.clock;
+            }
+        });
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                if (transitionInfo) {
+                    this.goingToStateWithoutSaving = transitionInfo.goingToState;
+                    this.goingToStateParam = transitionInfo.goingToStateParams;
+                    if (this.domain.isShopFloorNc &&
+                        !this.alreadyWarnedForClockOn &&
+                        (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
+                            this.doExtendChecks = true;
+                            this.tipSfeClockComponent.loadComponent().then(element => {
+                                element.runClockOn( this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                                    this.alreadyWarnedForClockOn = true;
+                                    if (result.clockedOn) {
+                                        this.getClockState();
+                                    }
+                                    setTimeout(() => {
+                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                                    }, 100);
+                                });
+                            });
+                            break;
+                    } else {
+                        super.cleanup();
+                        $log.info("goingtostate=", transitionInfo.goingToState);
+                        // this.saveData();
+                        if ((!transitionInfo.goingToState.includes("app.nonconformance"))) {
+                            if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                                this.unlockNc(this.domain.getNcData().ncsn, true);
+                            }
+                        }
+                        doLogout = false;
+                    }
+                    break;
+                }
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                break;
+            }
+            case "tip:logout": {
+                $log.info("unloadHandler");
+                super.cleanup();
+                if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                    this.unlockNc(this.domain.getNcData().ncsn, true);
+                }
+                doLogout = false;
+                break;
+            }
+        }
+        return doLogout;
     }
 
 }

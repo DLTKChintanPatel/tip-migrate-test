@@ -210,7 +210,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
-    @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
     @ViewChild('ncTypeGrid') ncTypeGrid: GridComponent;
     @ViewChild('forceReassignGrid') forceReassignGrid: GridComponent;
     @ViewChild('splitLetterGrid') splitLetterGrid: GridComponent;
@@ -238,7 +237,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {}
-    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
@@ -258,7 +256,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     @ViewChild(SerialAssignFindFormComponent) set serialAssignFindFormInit(element: SerialAssignFindFormComponent) {
         this.serialAssignFindForm.componentSetter(element)
     }
-    
+    @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
+        this.tipSfeClockComponent.componentSetter(element)
+    }
     constructor(public dataService: DataService, public uiRouter: UIRouter,
         public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
@@ -961,11 +961,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
     }
 
-    clearSelectedLetterAndLine(): void {
-        this.domain.currentSelectedLine = "";
-        this.domain.currentSelectedLetter = "";
-    }
-
     getVendorContactAndSend(): void {
         let params: VendorContactInfoRequestDTO = {
             "supplier":     this.domain.allSelectedListRows[0].ncSupplier,
@@ -1298,7 +1293,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     ncTypeSelectOkClick(): void {
         $log.info('Submit NC type');
-        let dataGrid = this.ncTypeGrid.getGridInstance();
+        let dataGrid = this.ncTypeGrid?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         let pass = true;
 
@@ -1342,7 +1337,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (!this.ncTypeListGridData || this.ncTypeListGridData.length < 1) {
             retval = true;
         } else {
-            let dataGrid = this.ncTypeGrid.getGridInstance();;
+            let dataGrid = this.ncTypeGrid?.getGridInstance();;
             let selectedRows = dataGrid.getSelectedRowsData();
             if (!selectedRows || selectedRows.length < 1) {
                 retval = true;
@@ -1514,7 +1509,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     forceReassignClickOk(): void {
-        let dataGrid = this.forceReassignGrid.getGridInstance();
+        let dataGrid = this.forceReassignGrid?.getGridInstance();
         let selectedRow = dataGrid.getSelectedRowsData()[0];
         if (selectedRow && selectedRow != null && selectedRow.loginid && selectedRow.loginid != null) {
             hideModal('#forceReassignModal');
@@ -1524,24 +1519,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     checkClockOn(): void {
         this.doExtendChecks = true;
-        this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain.externalDomain, this, false).then(result => {
-            $log.info("checkClockOn: ", result.clockedOn);
-            if (result.clockedOn) {
-                this.getClockState();
-            }
-            this.ncTypeSelectCreate();
-        });
-    }
-
-    getClockState(): void {
-        this.tipSharedService.angularDataService.getSfeClockState().subscribe(data => {
-            $log.info('getClockState: ', data);
-            if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.sfeClockState = data.clock;
-                this.domain.externalDomain.sfeClockState = data.clock;
-            }
+        this.tipSfeClockComponent.loadComponent().then(element => {
+            element.runClockOn(this.userData.loginId, this.domain.externalDomain, this, false).then(result => {
+                $log.info("checkClockOn: ", result.clockedOn);
+                if (result.clockedOn) {
+                    this.getClockState();
+                }
+                this.ncTypeSelectCreate();
+            });
         });
     }
 
@@ -1807,7 +1792,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (!this.splitGridConfig) {
                 this.splitGridConfig = this.getTraceableSplitGridConfig(false);
             } else {
-                let datagrid = this.splitGrid.getGridInstance();
+                let datagrid = this.splitGrid?.getGridInstance();
                 datagrid.clearSelection();
             }
             showModal("#splitTraceChoose");
@@ -1819,7 +1804,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (!this.splitGridConfig) {
                 this.splitGridConfig = this.getTraceableSplitGridConfig(false);
             } else {
-                let datagrid = this.splitGrid.getGridInstance();
+                let datagrid = this.splitGrid?.getGridInstance();
                 datagrid.clearSelection();
             }
             showModal("#splitTraceChoose");
@@ -1831,7 +1816,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (!this.splitLetterConfig) {
                 this.splitLetterConfig = this.getTraceableSplitGridConfig(true);
             } else {
-                let datagrid = this.splitLetterGrid.getGridInstance();
+                let datagrid = this.splitLetterGrid?.getGridInstance();
                 datagrid.clearSelection();
             }
             this.letterValues = [];
@@ -2038,7 +2023,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     ncTraceSplitClickOK() {
-        let grid = this.splitGrid.getGridInstance();
+        let grid = this.splitGrid?.getGridInstance();
         let selected = grid.getSelectedRowsData();
         // validate
         if (this.splitGridData.length == this.splitSelectCount) {
@@ -2131,7 +2116,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     ncLetterSplitClickOK() {
-        let grid = this.splitLetterGrid.getGridInstance();
+        let grid = this.splitLetterGrid?.getGridInstance();
         let selected = grid.getSelectedRowsData();
         $log.info("ncLetterSplitClickOK: ", selected);
 
@@ -2491,7 +2476,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     getFilteredKeyDataGridData() {
-        let dataGrid = this.modifyKeyDataGrid.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         if (dataGrid) {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
@@ -2549,7 +2534,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowKeyDataFirst(): boolean {
-        let dataGrid = this.modifyKeyDataGrid.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
@@ -2564,7 +2549,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowKeyDataPrev(): boolean {
-        let dataGrid = this.modifyKeyDataGrid.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
@@ -2579,7 +2564,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowKeyDataNext(): boolean {
-        let dataGrid = this.modifyKeyDataGrid.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
@@ -2594,7 +2579,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowKeyDataLast(): boolean {
-        let dataGrid = this.modifyKeyDataGrid.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
@@ -2617,12 +2602,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     firstKeyData(): void {
-        let dataGrid = this.modifyKeyDataGrid.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(0), false);
     }
 
     prevKeyData(): void {
-        let dataGrid = this.modifyKeyDataGrid.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         let keys = dataGrid.getSelectedRowKeys();
         if (keys.length > 0) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) - 1), false);
@@ -2630,7 +2615,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     nextKeyData(): void {
-        let dataGrid = this.modifyKeyDataGrid.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         let keys = dataGrid.getSelectedRowKeys();
         if (keys.length > 0) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) + 1), false);
@@ -2638,7 +2623,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     lastKeyData(): void {
-        let dataGrid = this.modifyKeyDataGrid.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredKeyDataGridData().length - 1), false);
     }
 
@@ -2714,25 +2699,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     
     drilldownAssignedTo(): void {
-        this.infoDrillDown.loadComponent()
-            .then(element => {
-                element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: this.domain.headerInfo.ncWhoResp,
-                    businessUnit: this.userData.businessUnit
-                });
-            })
+        this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownValue: this.domain.headerInfo.ncWhoResp,
+            businessUnit: this.userData.businessUnit
+        });
     }
 
     drilldownRevisedBy(): void {
-        this.infoDrillDown.loadComponent()
-            .then(element => {
-                element.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: this.domain.headerInfo.whoModified,
-                    businessUnit: this.userData.businessUnit
-                });
-            })
+        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownValue: this.domain.headerInfo.whoModified,
+            businessUnit: this.userData.businessUnit
+        });
     }
 
     allowCopyToClipboard(): boolean {
