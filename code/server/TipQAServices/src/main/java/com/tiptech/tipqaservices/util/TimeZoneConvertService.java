@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RskAging;
 import com.tiptech.tipqadatamodel.domain.RskAppr;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
@@ -598,5 +599,11 @@ public class TimeZoneConvertService {
         if (!StringHelper.isNullorEmpty(timeZoneId)) {
             dateUtils.convertToBuTimeZoneForObject(gHostTransDisp, fields, timeZoneId);
         }
+    }
+
+    public void convertTimeZoneForSnCustomData(SnCustomData snCustomData) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String[] fields = {"dateValue"};
+        dateUtils.convertToBuTimeZoneForObject(snCustomData, fields, targetTimeZone);
     }
 }

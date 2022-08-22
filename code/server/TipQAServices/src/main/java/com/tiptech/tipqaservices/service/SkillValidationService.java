@@ -9,6 +9,8 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GtCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelValidationRequestDTO;
@@ -16,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.SkillLevelValidationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListResponseDTO;
 import com.tiptech.tipqaservices.dto.SkillLevelOverrideDTO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +26,10 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -52,7 +58,12 @@ public class SkillValidationService {
     
     @Autowired
     private MemoService memoService;
-    
+
+    @Autowired
+    private ShopFloorDAO shopFloorDao;
+
+    @Autowired
+    private UtilDAO utilDAO;
     @Autowired
     private DateUtils dateUtils;
     
@@ -101,10 +112,26 @@ public class SkillValidationService {
             BeanUtils.copyProperties(overriddenSkill, req);
             req.setDateApproved(dateUtils.getCurrentUTCDate());
             if(!StringHelper.isNullorEmpty(overriddenSkill.getComments())) {
-                long mtsn = memoService.saveMemo("G", overriddenSkill.getBusinessUnit(), overriddenSkill.getComments(), new Long(0));
+                String module = overriddenSkill.getModule() != null ? overriddenSkill.getModule() : "G";
+                long mtsn = memoService.saveMemo(module, overriddenSkill.getBusinessUnit(), overriddenSkill.getComments(), new Long(0));
                 req.setOverrideMtsn(mtsn);
             }
             riCriteriaDAO.saveObject(req);
+        }
+        return resp;
+    }
+
+    public GSkillLevelOverrideListResponseDTO checkSkillOverride(SkillLevelOverrideDTO req) throws SQLException {
+        GSkillLevelOverrideListResponseDTO resp = new GSkillLevelOverrideListResponseDTO();
+        if(req != null) {
+            Date currentDate = utilDAO.getCurrentUTCDate();
+            LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+            localDateTime = localDateTime.minusHours(6);
+            Date currentDateMinusSixHours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+            List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkillbyDate(req.getBusinessUnit(), req.getModLinkFrom(), req.getModLinkPk(), req.getOverriddenFor(), currentDateMinusSixHours);
+            if (!skillOverrides.isEmpty()) {
+                resp.setgSkillLevelOverrideList(skillOverrides);
+            }
         }
         return resp;
     }

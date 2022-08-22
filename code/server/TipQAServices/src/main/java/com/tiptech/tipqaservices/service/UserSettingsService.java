@@ -1,4 +1,4 @@
-// LINT_TAG 4CE508D1301B648560FA6AAD813E57B8D3A8C525A6E6F6857594E8EF876F7A30
+// LINT_TAG 4696DC59699179B0F3075D42AF06D5DBCAF73F1B0AD2FB21831C7F5FCBFD39DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.sql.Clob;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -37,6 +39,9 @@ public class UserSettingsService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
     
     public UserSettingsResponseDTO getUserPreferences(UserSettingsRequestDTO request) throws Exception{
         final String settingType = "4";
@@ -220,12 +225,28 @@ public class UserSettingsService {
         return gUserSettingDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
     }
     
+    public boolean isSameLoginIdOrValidApprGrpMember(String loginId, String approvalGrpOrLoginId, String moduleName, String businessUnit) {
+        //See if current loginId is same as approvalGrpLoginId
+        if (loginId.equals(approvalGrpOrLoginId)) {
+            return true;
+        } else {
+            Map<String,Set<String>> approvalGroups = approvalGroupService.getAllApprovalGrousByLoginId(loginId, businessUnit);
+            if(!approvalGroups.isEmpty()) {
+                return approvalGroups.get(moduleName).contains(approvalGrpOrLoginId);
+            }
+            return false;
+        }
+    }
+
     public boolean isValidRecordForSupplierRestrictedUser(String supplier, String siteCode, String whoResp, String businessUnit, String siteCodeEnabled) {
         boolean isWhoRespSupplierRestricted = gUserSettingDAO.checkWhoRespInternal(whoResp, businessUnit);
         if(isWhoRespSupplierRestricted) {
-            boolean isValid = userInfo.getSuppliers().contains(supplier);
+            boolean isValid = userInfo.getSuppliers() != null
+                    && userInfo.getSuppliers().contains(supplier);
             if(isValid && "T".equals(siteCodeEnabled)) {
-                isValid = userInfo.getSiteCodesBySupplierNum().get(supplier).contains(siteCode);
+                isValid = userInfo.getSiteCodesBySupplierNum() != null
+                          && userInfo.getSiteCodesBySupplierNum().get(supplier) != null  
+                          && userInfo.getSiteCodesBySupplierNum().get(supplier).contains(siteCode);
             }
             return isValid;
         }

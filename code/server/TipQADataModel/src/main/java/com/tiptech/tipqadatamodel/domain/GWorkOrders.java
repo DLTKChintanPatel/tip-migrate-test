@@ -98,12 +98,8 @@ public class GWorkOrders  extends DomainBase {
     private Long hostWorkOrderPriority;
     private String changeEventParentWorkOrder;
 
-    @Getter
-    @Setter
     private String planApprovalStatus;
 
-    @Getter
-    @Setter
     private String planningApprovalType;
 
     private long workOrderRevision;

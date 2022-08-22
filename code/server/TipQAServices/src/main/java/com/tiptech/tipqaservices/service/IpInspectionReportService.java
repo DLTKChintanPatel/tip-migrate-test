@@ -1,4 +1,4 @@
-// LINT_TAG 58FD81B6F355151499EEB6B3BBC0830AE341D662E96507993E6891923F27A257
+// LINT_TAG 9A0D11EC5659676130F3BC95F1EB8AE17C193A99D3426BE1FFC708E42C47882F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -249,7 +249,9 @@ public class IpInspectionReportService {
             ipRecord.setDateModified(dateUtils.convertToBuTimeZone(ipRecord.getDateModified(), buTimeZoneId));
             ipRecordDataSource.add(ipRecord);
 
-            IpType ipType = ipRecordDetail.getIpTypeObj();
+            //for the report settings, we need to use the latest IP Type revision instead of the revision used when
+            //the inspection was created.
+            IpType ipType = inspectionDAO.retrieveLatestIpTypeRevision(ipRecord.getTypeCode(), ipRecord.getBusinessUnit());
             if(!isNull(ipType)) {
                 addPageHeader = ipType.getAddPageHeader();
                 addPageFooter = ipType.getAddPageFooter();

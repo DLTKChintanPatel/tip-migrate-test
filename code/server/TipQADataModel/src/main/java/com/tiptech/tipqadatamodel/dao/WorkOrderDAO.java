@@ -1,7 +1,15 @@
-// LINT_TAG 92C5759FBF8CF9D50E076AACBFC21A50952954150C031B9A0A363FD936CAC1AE
+// LINT_TAG 549FECA9F5F05DF5FDAD3A118E873404FEFE965CE17B59E3AB5996C64B6A176
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
@@ -47,7 +55,10 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1128,8 +1139,6 @@ public class WorkOrderDAO extends BaseDAO {
              businessUnitList, 
              request.getRouteRev(), 
              request.getAllowQueryLbu().equals("T"),
-             request.getPlanNumber(),
-             request.getPlanRevision(),
              0, showBatchOp,
              (request.isCheckChangeEventNumber() && request.getChangeEventNumber() != null) ? request.getChangeEventNumber(): null);
  }
@@ -1139,8 +1148,6 @@ public class WorkOrderDAO extends BaseDAO {
             List<String> businessUnitList, 
             long routeRev, 
             boolean allowQueryLbu,
-            long planNumber,
-            long planRevision,
             long stepOrder,
             String showBatchOp) {
         return getWorkOrderOperationsItems(
@@ -1149,8 +1156,6 @@ public class WorkOrderDAO extends BaseDAO {
                 businessUnitList,
                 routeRev,
                 allowQueryLbu,
-                planNumber,
-                planRevision,
                 stepOrder, showBatchOp, null);
     }
 
@@ -1160,13 +1165,11 @@ public class WorkOrderDAO extends BaseDAO {
             List<String> businessUnitList,
             long routeRev,
             boolean allowQueryLbu,
-            long planNumber,
-            long planRevision,
             long stepOrder,
             String showBatchOp,
             Long changeEventNumber) {
         Session session = sessionFactory.getCurrentSession();
-        return getWorkOrderOperationsItems(session, workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, planNumber, planRevision, stepOrder, showBatchOp, changeEventNumber);
+        return getWorkOrderOperationsItems(session, workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, stepOrder, showBatchOp, changeEventNumber);
     }
 
         public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems( Session session,
@@ -1175,8 +1178,6 @@ public class WorkOrderDAO extends BaseDAO {
             List<String> businessUnitList,
             long routeRev,
             boolean allowQueryLbu,
-            long planNumber,
-            long planRevision,
             long stepOrder,
             String showBatchOp,
             Long changeEventNumber) {
@@ -1231,8 +1232,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          WHERE G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
         sb.append("          AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("          AND G_WORK_ORDERS.WORK_ORDER = :workOrder \n");
-        sb.append("          AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
-        sb.append("          AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
+//        sb.append("          AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
+//        sb.append("          AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
         sb.append("          ) AS WORK_ORDER_QTY,\n");                          // 44
         sb.append("         (SELECT SUM (QTY_ACCEPTED + QTY_SCRAP) \n");
         sb.append("          FROM IP_RECORD \n");
@@ -1347,11 +1348,14 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("            AND BUSINESS_UNIT IN (:businessUnitList)\n");
         }
         sb.append("            AND ROUTE_REV <= :routeRev \n");
+        logger.debug("TWJ-8149: Start of Params Listing.");
+        logger.debug("TWJ-8149: changeEventNumber " + changeEventNumber);
         if(changeEventNumber != null && changeEventNumber >= 0) {
             sb.append("            AND CHANGE_EVENT_NUM <= :changeEventNumber \n");
         }
         sb.append("            GROUP BY GROUP_ID) \n");
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder) \n");
+        logger.debug("TWJ-8149: allowQueryLbu: " + allowQueryLbu);
         if (allowQueryLbu) {
             sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
@@ -1359,6 +1363,7 @@ public class WorkOrderDAO extends BaseDAO {
         } else {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
         }
+        logger.debug("TWJ-8149: showBatchOp: " + showBatchOp);
         if("T".equals(showBatchOp)) {
             sb.append("AND (G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION = 'T') \n");
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS in ('W', 'S', 'A'))\n");
@@ -1371,6 +1376,15 @@ public class WorkOrderDAO extends BaseDAO {
         String sql = sb.toString();
 
         //logger.debug(sql);
+        logger.debug("TWJ-8149: workOrder: " + workOrder);
+        logger.debug("TWJ-8149: routeRev: " + routeRev);
+//        logger.debug("TWJ-8149: planNumber: " + planNumber);
+//        logger.debug("TWJ-8149: planRevision: " + planRevision);
+        logger.debug("TWJ-8149: Step Order: " + stepOrder);
+        logger.debug("TWJ-8149: BU: " + businessUnit);
+        logger.debug("TWJ-8149: BU List: " + StringUtils.join(businessUnitList, ", "));
+        logger.debug("TWJ-8149: End of Params Listing.");
+        logger.debug("TWJ-8149: Query That is being performed: " + sql);
 
         NativeQuery query = session.createNativeQuery(sql);
         if (allowQueryLbu) {
@@ -1380,8 +1394,8 @@ public class WorkOrderDAO extends BaseDAO {
         }
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
-        query.setParameter("planNumber", planNumber);
-        query.setParameter("planRevision", planRevision);
+//        query.setParameter("planNumber", planNumber);
+//        query.setParameter("planRevision", planRevision);
         if(stepOrder != 0) {
             query.setParameter("stepOrder", stepOrder);
         }
@@ -1391,23 +1405,34 @@ public class WorkOrderDAO extends BaseDAO {
         
         List<Object[]> queryResult = query.list();
 
+        if(queryResult != null) {
+            logger.debug("TWJ-8149: Total Record Found So Far: " + queryResult.size());
+        } else {
+            logger.debug("TWJ-8149: No Records Found");
+        }
         List<WorkOrderOperationsResponseDTO> resultList = new ArrayList<>();
         // The records are sorted in ascending order of step combination. In case of same step combination latest record i.e record with max step sn will come first
         WorkOrderOperationsResponseDTO lastRecord = null;
         for (Object[] element : queryResult) {
             WorkOrderOperationsResponseDTO record = new WorkOrderOperationsResponseDTO(element);
             if(lastRecord == null || lastRecord.getStepOrder() != record.getStepOrder() || lastRecord.getStepOrderSub() != record.getStepOrderSub()) {
+                logger.debug("TWJ-8149: Adding Record - step: " + record.getStepOrder() + " Sub Step: " + record.getStepOrderSub());
                 resultList.add(record);
+            } else {
+                logger.debug("TWJ-8149: Rejecting Record - step: " + record.getStepOrder() + " Sub Step: " + record.getStepOrderSub());
             }
             lastRecord = record;
         }
 
+        if(resultList != null) {
+            logger.debug("TWJ-8149: Total Record Sending from WorkOrderDAO so far: " + resultList.size());
+        }
         return resultList;
     }
 
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev, boolean allowQueryLbu) {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
-        List<WorkOrderOperationsResponseDTO> resultList = getWorkOrderOperationsItems(workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, 0, 0, 0, "F");
+        List<WorkOrderOperationsResponseDTO> resultList = getWorkOrderOperationsItems(workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu,  0, "F");
         response.setWorkOrderOperationsList(resultList);
         return response;
     }
@@ -1568,7 +1593,11 @@ public class WorkOrderDAO extends BaseDAO {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
+        logger.error("TCS-2246: Work order operation step is updating with new mfgQty and status");
+        logger.error("TCS-2246: Work order: " +  request.getWorkOrder() + ", step order: " + request.getStepOrder() +", step order sub: " + request.getStepOrderSub());
+        logger.error("TCS-2246: Updated mfg qty: " + request.getMfgQty() + ", Updated status: " + request.getOperationStatus());
         success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request, session);
+        logger.error("TCS-2246: work order operation step status and quantity updated");
         return success;
     }
 
@@ -1683,6 +1712,10 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard, int limit) {
+        return getWorkOrderQueryList(req, buList, approvalGroup, ignorWildCard, limit, "");
+    }
+
+    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard, int limit, String projectAccessCondition) {
         StringBuilder sb = new StringBuilder(2048);
         Session session = sessionFactory.getCurrentSession();
         sb.append("SELECT DISTINCT  ");
@@ -2103,6 +2136,9 @@ public class WorkOrderDAO extends BaseDAO {
         if( req.getTemplateRouteNumberUsed() > 0) {
             sb.append(" AND G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED = :templateRouteNumberUsed ");
         }
+
+        sb.append(projectAccessCondition);
+        sb.append("\n");
 
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
@@ -2576,7 +2612,7 @@ public class WorkOrderDAO extends BaseDAO {
         return gWoPickList;
     }
     
-    public List<SnBomLower> getWoBOM(String workOrder,String partNumber, String businessUnit) {
+    public List<SnBomLower> getWoBOM(String workOrder, String partNumber, String businessUnit) {
 
         StringBuilder sb = new StringBuilder(2048);
 
@@ -3313,10 +3349,17 @@ public class WorkOrderDAO extends BaseDAO {
         String sql = sb.toString();
 
         logger.debug(sql);
+        logger.debug("TWJ-8149: SQL Generated for fetching Data: " + sql);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
+        logger.debug("TWJ-8149: Started Params Listing: ");
         query.setParameterList("businessUnitList", businessUnitList);
+        logger.debug("TWJ-8149: BU List: " + StringUtils.join(businessUnitList, ", "));
+        logger.debug("TWJ-8149: Work Order:" + workOrder);
+        logger.debug("TWJ-8149: Route Rev:" + routeRev);
+        logger.debug("TWJ-8149: launchExternalTypeList:" + StringUtils.join(launchExternalTypeList, ", "));
+        logger.debug("TWJ-8149: Ended Params Listing: ");
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev == null ? 0L : routeRev);
         if (!isNull(launchExternalTypeList) && launchExternalTypeList.size() > 0) {
@@ -3324,6 +3367,7 @@ public class WorkOrderDAO extends BaseDAO {
         }
         List<Object[]> queryResult = query.list();
 
+        logger.debug("TWJ-8149: Total Result Found: " + queryResult.size());
         List<WoOpStepResultDTO> resultList = new ArrayList<>();
         for (Object[] element : queryResult) {
             WoOpStepResultDTO record = new WoOpStepResultDTO(element);
@@ -3789,7 +3833,6 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public GWorkOrdersAudit getMaxGWorkOrdersAuditByRevision(String workOrder, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));

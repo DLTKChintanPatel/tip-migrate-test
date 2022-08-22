@@ -1,4 +1,4 @@
-// LINT_TAG D261C85BCF186A4DC3FAC0729FA2326807F26AE60CB205A18C934A144C9833
+// LINT_TAG ADF7F40563C94EAEC10257AECA1CC5547F3C670996E5FC99A985D6ED1E71ED1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,14 +70,14 @@ public class StgRoutingDAO extends BaseDAO{
         return response;
     }
     
-    public GRouteCode getGRouting(String routeCode, Long routingSequenceId, long routeNumber,  String businessUnit, String mrpRouteRev, String alternate){
+    public GRouteCode getGRouting(String routeCode, Long routingSequenceId, long routeNumber, String currentBu, String mrpRouteRev, String alternate, List<String> childParentBuList){
         Session session = sessionFactory.getCurrentSession();
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GRouteCode.class)
 //                .setProjection(Projections.max("routeRev"));
         
         Criteria cr = session.createCriteria(GRouteCode.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.in("businessUnit", childParentBuList));
+//        cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("routeCode", routeCode));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
@@ -96,22 +96,39 @@ public class StgRoutingDAO extends BaseDAO{
             cr.add(Restrictions.isNull("alternate"));
         }
         cr.addOrder(Order.desc("routeRev"));
-        cr.setMaxResults(1);
-        GRouteCode routing = (GRouteCode) cr.uniqueResult();
+
+       List<GRouteCode> routingList =  cr.list();
+
+        GRouteCode routing = null;
+        if (!Objects.isNull(routingList) && !routingList.isEmpty()) {
+            routing = routingList.get(0);
+            for (GRouteCode gRoute: routingList) {
+                if (currentBu.equals(gRoute.getBusinessUnit())) {
+                    routing = gRoute;
+                    break;
+                }
+            }
+        }
         
         if (Objects.isNull(routing)) {
-            routing = new GRouteCode();
-            routing.setRouteCode(routeCode);
-            routing.setRoutingSequenceId(routingSequenceId);
-            routing.setRouteNumber(routeNumber);
-            routing.setRouteRev(1);  // new route
-            routing.setBusinessUnit(businessUnit);
-            routing.setRStatus("A");
-            routing.setPlanNumber(0L);
-            routing.setPlanRevision(0L);
-            routing.setRouteType("S");
-            routing.setRouteReleased("T");
+             routing = initializeRouting(routeCode, routingSequenceId,routeNumber, currentBu);
         }
+        return routing;
+    }
+
+    public GRouteCode initializeRouting(String routeCode, Long routingSequenceId, long routeNumber,  String currentBu){
+        GRouteCode   routing = new GRouteCode();
+        routing.setRouteCode(routeCode);
+        routing.setRoutingSequenceId(routingSequenceId);
+        routing.setRouteNumber(routeNumber);
+        routing.setRouteRev(1);  // new route
+        routing.setBusinessUnit(currentBu);
+        routing.setRStatus("A");
+        routing.setPlanNumber(0L);
+        routing.setPlanRevision(0L);
+        routing.setRouteType("S");
+        routing.setRouteReleased("T");
+
         return routing;
     }
 

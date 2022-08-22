@@ -1,4 +1,4 @@
-// LINT_TAG 21EBE9D46E11BAF8CB1EA1244B06D31F2D34235EBE60D8F2ACE782EBCFD97E33
+// LINT_TAG 671E1279C6723763D6B7040580536BC72C83468F3251DFA36F1FD71FFFB842F1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2354,8 +2354,14 @@ public class ManufacturingPlanService {
                     Long maxAsmtOrder = 0L;
                     for (GPlanAppr existedApp : existedList) {
                         if (existedApp.getApprovedBy().equals(approval.getApprovedBy())) {
-                            isDuplicate = true;
-                            break;
+                            if("workInstruction".equals(req.getScreenName()) && existedApp.getRevision().equals(approval.getRevision())) {
+                                isDuplicate = true;
+                                break;
+                            }
+                           else if("workInstruction".equals(req.getScreenName()) == false) {
+                               isDuplicate = true;
+                               break;
+                            }
                         }
 
                         if(!isNull(existedApp.getAsmntOrder()) && existedApp.getRevision().equals(approval.getRevision())) {

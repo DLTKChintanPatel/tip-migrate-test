@@ -1,4 +1,4 @@
-// LINT_TAG 569B7DAC3F20A4625EF507948AFBF97BD7E57D1B50013D09758A33B442C57E61
+// LINT_TAG 3BA87D66F6AC6C89B23C2D2D93FF81C7F9A6B79644DE94B6985E7483F13F8649
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,14 +167,13 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.SortedMap;
 import java.util.StringJoiner;
-import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import static java.lang.Long.max;
@@ -1088,7 +1087,7 @@ public class TCMInventoryMasterService {
             Date curDate = dateUtils.getCurrentUTCDate();
             for(ImMaterialAllocation materialAllocation: materialAllocations) {
                 BigDecimal workingQty = request.getWorkingQty();
-                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), materialAllocation.getInventoryItemNumber(), null);
+                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getPartNumber(), materialAllocation.getInventoryItemNumber(), null);
                 TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
 
                 TcmTransaction transactionRecord = processTransactionOutForMaterialAllocations(inventory,materialAllocation,curDate);
@@ -1132,7 +1131,7 @@ public class TCMInventoryMasterService {
 
                 BigDecimal workingQty = request.getWorkingQty();
 
-                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), materialAllocation.getInventoryItemNumber(), null);
+                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getPartNumber(), materialAllocation.getInventoryItemNumber(), null);
 
                 List<SnLowerLevel> snLowerLevelList;
 
@@ -1601,6 +1600,10 @@ public class TCMInventoryMasterService {
     }
 
     public MaterialInfoResponseDTO getMaterialInfo(String transactionId, boolean active, String businessUnit) {
+        return getMaterialInfo(transactionId, active, businessUnit, "");
+    }
+
+    public MaterialInfoResponseDTO getMaterialInfo(String transactionId, boolean active, String businessUnit, String transactionType) {
         StringJoiner sql = new StringJoiner(" ");
 
         sql.add("SELECT")
@@ -1613,7 +1616,7 @@ public class TCMInventoryMasterService {
                 .add("TCM_TRANSACTION.LOT_CODE,")
                 .add("TCM_TRANSACTION.CONTAINER,")
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
-                .add("TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
+                .add("WorkOrder".equals(transactionType) ? "TCM_TRANSACTION.REMAINING_ROOM_MINUTES," : "TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
                 .add("IM_MATERIAL_ALLOCATION.WORK_ORDER");
                 
         sql.add("FROM TCM_TRANSACTION");
@@ -1953,7 +1956,7 @@ public class TCMInventoryMasterService {
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if (materialLabelInfo.getExpiresAt() != null){
             Date date = new Date(materialLabelInfo.getExpiresAt().getTime()+ 86340000);
-            String expirationDate = df.format(date);
+            String expirationDate = df.format(getTimeZoneConvertedDate(date));
             label.setExpirationDate(expirationDate);
         }
         else {
@@ -2034,7 +2037,7 @@ public class TCMInventoryMasterService {
 
         MaterialLabel label = new MaterialLabel();
         MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(transactionId, "A".equals(request.getrStatus()), 
-                request.getBusinessUnit());
+                request.getBusinessUnit(), request.getTransactionType());
         label.setLotCode(materialLabelInfo.getLotCode());
 
         if(StringHelper.isNullorEmpty(materialLabelInfo.getSupplier())) {
@@ -2057,7 +2060,7 @@ public class TCMInventoryMasterService {
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if (materialLabelInfo.getExpiresAt() != null){
             Date date = new Date(materialLabelInfo.getExpiresAt().getTime()+ 86340000);
-            String expirationDate = df.format(date);
+            String expirationDate = df.format(getTimeZoneConvertedDate(date));
             label.setExpirationDate(expirationDate);
         }
         else {
@@ -2105,7 +2108,7 @@ public class TCMInventoryMasterService {
             throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         ReportResponseDTO response = new ReportResponseDTO();
         List<JasperPrint> reportList = new ArrayList();
-        SortedMap<String, JasperPrint> sortedJasperPrint = new TreeMap<>();
+        List<Pair<String, JasperPrint>> jasperList = new ArrayList<>();
         List<String> transactionIdList = request.getTransactionIdList();
         long start = System.currentTimeMillis();
         Pair<String, JasperPrint> resultPair;
@@ -2113,7 +2116,7 @@ public class TCMInventoryMasterService {
         if (request.getTransactionIdList() != null && !request.getTransactionIdList().isEmpty()) {
             for(String transactionId : transactionIdList) {
                 resultPair = fillMaterialLabelForInTransactions(compiledReportFilePath, transactionId, request);
-                sortedJasperPrint.put(resultPair.getKey(), resultPair.getValue());
+                jasperList.add(resultPair);
             }
         }
         
@@ -2123,12 +2126,20 @@ public class TCMInventoryMasterService {
             for (String transactionSerial : request.getTransactionOutSnList()) {
                 bondingMaterialLabelDTO.setTransactionSn(transactionSerial);
                 resultPair = temperatureControlledMaterialService.fillBondingMaterialLabel(compiledReportFilePathForOutTransaction, bondingMaterialLabelDTO);
-                sortedJasperPrint.put(resultPair.getKey(), resultPair.getValue());
+                jasperList.add(resultPair);
+                
             }
         }
+
+        jasperList.sort(new Comparator<Pair<String, JasperPrint>>() {
+            @Override
+            public int compare(Pair<String, JasperPrint> pair1, Pair<String, JasperPrint> pair2) {
+                return pair1.getKey().compareTo(pair2.getKey()) <= 0 ? -1 : 1;
+            }
+        });
         
-        for (Map.Entry<String, JasperPrint> inventoryJasperPair : sortedJasperPrint.entrySet()) {
-            reportList.add(inventoryJasperPair.getValue());
+        for (Pair<String, JasperPrint> jasperInventoryPair : jasperList) {
+            reportList.add(jasperInventoryPair.getValue());
         }
 
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
@@ -2239,6 +2250,14 @@ public class TCMInventoryMasterService {
     }
     public TcmTransaction processTransactionOutForMaterialAllocations(TcmInventory inventory,ImMaterialAllocation materialAllocation, Date curDate) {
         TcmTransaction transactionRecord = new TcmTransaction();
+        //check if already out, no need to make multiple out records
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), businessUnitList);
+        if(isNull(transactionRecord) || !"OUT".equals(transactionRecord.getStatusType())){
+            transactionRecord = new TcmTransaction();
+            transactionRecord.setTcmTransactionPk(0L);
+        }
+
         BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
         transactionRecord.setRevisedBy(userInfo.getLoginId());
         transactionRecord.setDateRevised(curDate);
@@ -2249,8 +2268,8 @@ public class TCMInventoryMasterService {
         }
         transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
         transactionRecord.setStatusType("OUT");
-        transactionRecord.setTcmTransactionPk(0L);
         transactionRecord.setAllocationStatus(materialAllocation.getAllocationStatus());
+        transactionRecord.setWorkOrder(materialAllocation.getWorkOrder());
         transactionRecord.setOutDate(curDate);
         transactionRecord.setRStatus("A");
         transactionRecord.setLifeLimitExpDate(inventory.getLifeLimitExpDate());

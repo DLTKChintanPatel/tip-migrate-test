@@ -1,4 +1,4 @@
-// LINT_TAG 23A161446E4DE90F59FCF3969AF6E0F01007F92D8C5A4DD1BB3F9DB40F77AC98
+// LINT_TAG E331F65096A1B0491F8263E26C54E030FBEF1E30BEA55FDAD59879370E707119
 package com.tiptech.tipqadatamodel.domain;
 
 public class SnTransSpecInstRel extends DomainBase{
@@ -8,6 +8,7 @@ public class SnTransSpecInstRel extends DomainBase{
     private String businessUnit;
     private Long specInstSn;
     private Long specInstRev;
+    private String orgGusinessUnit;
 
     public SnTransSpecInstRel() {
         super();
@@ -60,6 +61,12 @@ public class SnTransSpecInstRel extends DomainBase{
     public void setSpecInstRev(Long specInstRev){
         this.specInstRev = specInstRev;
     }
-    
-    
+
+    public String getOrgGusinessUnit() {
+        return orgGusinessUnit;
+    }
+
+    public void setOrgGusinessUnit(String orgGusinessUnit) {
+        this.orgGusinessUnit = orgGusinessUnit;
+    }
 }

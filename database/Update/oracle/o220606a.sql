@@ -29,7 +29,11 @@ BEGIN
         execute immediate 
 		'UPDATE GT_TYPE SET MAINT_SCREEN = 0 WHERE MAINT_SCREEN NOT IN (0, 5)';
 		execute immediate 
+		'UPDATE GT_TYPE SET MAINT_SCREEN = 0 WHERE MAINT_SCREEN IS NULL';
+		execute immediate 
 		'UPDATE GT_TYPE_HIST SET MAINT_SCREEN = 0 WHERE MAINT_SCREEN NOT IN (0, 5)';
+		execute immediate 
+		'UPDATE GT_TYPE_HIST SET MAINT_SCREEN = 0 WHERE MAINT_SCREEN IS NULL';
 
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again

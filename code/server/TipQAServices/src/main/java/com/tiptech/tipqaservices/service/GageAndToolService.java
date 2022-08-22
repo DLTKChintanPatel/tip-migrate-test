@@ -1,4 +1,4 @@
-// LINT_TAG 5BE7838144BAACA8320FC2B1348095C30EAF9D7FF631CA80BE2E66A2AD5A9997
+// LINT_TAG DB09D3307FB92136DBEF41F09C0DC10253242B438F1C448024539EB2955235D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1215,7 +1215,7 @@ public class GageAndToolService {
     public GtMasterResponseDTO saveOrUpdateGtMaster(GtMasterRequestDTO req) throws Exception {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
         GtMaster gtMaster = null;
-        String loginid = req.isFromInterface() ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
+        String loginid = (req.isFromInterface() || isNull(userInfo.getLoginId())) ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
 
@@ -2613,6 +2613,12 @@ public class GageAndToolService {
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToCustomer(gtTypeMain, request.getWarningAccepted(), request.getCustomerScreenInfo(), request.getBusinessUnit(), businessUnitList);
 
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        request.getCustomerScreenInfo().setDateSent(currentDate);
+        Long dateDifference = dateUtils.differenceInDays(currentDate, request.getCustomerScreenInfo().getDateOfExpectedReturn());
+        Date newDateOfExpectedReturn =  dateUtils.addDay(currentDate, dateDifference.intValue());
+        request.getCustomerScreenInfo().setDateOfExpectedReturn(newDateOfExpectedReturn);
+
         if(fails.isEmpty()){
             fillInStati();
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
@@ -2641,8 +2647,9 @@ public class GageAndToolService {
                         }
                     }
                     String stockRoom = gtMaster.getStockRoom();
-
-                    GtType gtType = getGtType(gtMaster.getGtype(), businessUnits);
+                    List<String> buList = new ArrayList<>();
+                    buList.add(request.getBusinessUnit());
+                    GtType gtType = getGtType(gtMaster.getGtype(), buList);
                     Date newDueDate = request.getCustomerScreenInfo().getDateOfExpectedReturn();
                     //Date newDueDate =  assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
                     this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER, gtType);
@@ -4110,12 +4117,14 @@ public class GageAndToolService {
         if(!isNullorEmpty(updateCalRecord.getCritCode())){
         gtProcessDAO.saveGtCalResult(updateCalRecord);
 
-        for(gtToolCriteriaSaveDTO crit : toolCriteria){
-            if (!isNull(crit) && crit.isHasBeenOverridden()) {
-                long overrideMtsn = memosDAO.updateMemo("GT", crit.getOverrideComments(), gtMaster.getBusinessUnit(), 0);
-                GSkillLevelOverride skillOverride = new GSkillLevelOverride("GT_CAL_RESULT", updateCalRecord.getGtCalResultPk(), updateCalRecord.getRevision(), overrideMtsn, crit.getOverrideAttachmentGrp(), crit.getWhoApprovedOverride(), userInfo.getLoginId(), utilDAO.getCurrentUTCDate(), gtMaster.getBusinessUnit());
-                gtProcessDAO.saveGtCalResultSkillOverride(skillOverride);
-                break;
+        if (!userInfo.isSamlUser()) {
+            for (gtToolCriteriaSaveDTO crit : toolCriteria) {
+                if (!isNull(crit) && crit.isHasBeenOverridden()) {
+                    long overrideMtsn = memosDAO.updateMemo("GT", crit.getOverrideComments(), gtMaster.getBusinessUnit(), 0);
+                    GSkillLevelOverride skillOverride = new GSkillLevelOverride("GT_CAL_RESULT", updateCalRecord.getGtCalResultPk(), updateCalRecord.getRevision(), overrideMtsn, crit.getOverrideAttachmentGrp(), crit.getWhoApprovedOverride(), userInfo.getLoginId(), utilDAO.getCurrentUTCDate(), gtMaster.getBusinessUnit());
+                    gtProcessDAO.saveGtCalResultSkillOverride(skillOverride);
+                    break;
+                }
             }
         }
 
@@ -4325,7 +4334,7 @@ public class GageAndToolService {
         for(GtCommToCrit rel : comCritList) {
             logger.info("saveUpdateGtProcess: CritCode: "+rel.getCritCode());
             GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
-            if(comm != null && (("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle()))){
+            if(comm != null && ((("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle())))){
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                 copyProperties( comm, gtCriteriaDTO );
                 gtCriteriaDTO.setCritType("C");

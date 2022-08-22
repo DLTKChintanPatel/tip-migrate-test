@@ -19,6 +19,8 @@ public class GtCommToCritResponseDTO extends BaseDTO {
      private String businessUnit;
      private String critCodeDesc;
 
+    private long gtCommToCritPk;
+
     public void setCommRefNum(String commRefNum) {
         this.commRefNum = commRefNum;
     }
@@ -58,7 +60,12 @@ public class GtCommToCritResponseDTO extends BaseDTO {
     public void setCritCodeDesc(String critCodeDesc) {
         this.critCodeDesc = critCodeDesc;
     }
-    
-    
 
+    public long getGtCommToCritPk() {
+        return gtCommToCritPk;
+    }
+
+    public void setGtCommToCritPk(long gtCommToCritPk) {
+        this.gtCommToCritPk = gtCommToCritPk;
+    }
 }

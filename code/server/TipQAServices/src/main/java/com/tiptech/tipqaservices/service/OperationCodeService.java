@@ -1,4 +1,4 @@
-// LINT_TAG 573C3ADFB0F72E0CF8D08CAFC282015F70EF7CB55F25840B54E677F5419180C3
+// LINT_TAG 34CBAFD62342455AC06BD74E936C9FE5A3A178290A7C34FEBEE43A0C1A92EA45
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -197,10 +197,12 @@ public class OperationCodeService {
                 if(isNull(existingManufacturingPlanDto)){
                     response.setMessage("INVALID_PLAN_NUMBER");
                 }else {
+                    List<String> opBusinessUnit = new ArrayList<>();
+                    opBusinessUnit.add(request.getOperationRecord().getBusinessUnit());
                     GOperation fetchedOperationRecord = operationDAO.getOperation(request.getOperationRecord().getOperationCode(),
                                 request.getOperationRecord().getPlanNumber(),
                                 request.getOperationRecord().getPlanRevision(),
-                                businessUnits);
+                            opBusinessUnit);
                     if(!isNull(request.getOperationRecord().getGOperationPk()) && request.getOperationRecord().getGOperationPk() != 0 ){
                         OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
                         requestForOpeartionCodeExistInDb.setOperationCode(request.getOperationRecord().getOperationCode());
@@ -211,6 +213,7 @@ public class OperationCodeService {
                                 || ("T".equalsIgnoreCase(request.getOperationRecord().getIsAttachmentGrpTemplateRevised())));
                         if(canSave){
                             boolean hasActiveRouteCode = false;
+                            String concatenatedRouteCode = "";
                             if(request.getOperationRecord().getRStatus().equals("I")) {
                                 List<GRouteOperationSteps> routeOperationSteps = gRouteCodeDAO.getRouteOperationStepsByOperation(request.getOperationRecord().getOperationCode(),
                                         request.getOperationRecord().getPlanNumber(),
@@ -229,13 +232,19 @@ public class OperationCodeService {
                                         if(routeCode != null &&
                                            "A".equals(routeCode.getRStatus()) &&
                                            steps.getRouteRev() == routeCode.getRouteRev()) {
+                                            if(concatenatedRouteCode == ""){
+                                                concatenatedRouteCode += steps.getRouteCode();
+                                            } else {
+                                                concatenatedRouteCode += ", "+ steps.getRouteCode();
+                                            }
                                             hasActiveRouteCode = true;
-                                            break;
+
                                         }
                                     }
                                 }
                             }
                             if(hasActiveRouteCode) {
+                                response.setConcatenatedRouteCode(concatenatedRouteCode);
                                 response.setMessage("HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING");
                             } else {
                                 request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);

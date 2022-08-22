@@ -17,6 +17,8 @@ public class GtCommToCritRequestDTO extends BaseRequestDTO{
      private String critCodeDesc;
      private Long critCodeOrder;
      private String businessUnit;
+
+     private long gtCommToCritPk;
      private boolean isNew;
      private boolean isDeleting;
 
@@ -65,6 +67,15 @@ public class GtCommToCritRequestDTO extends BaseRequestDTO{
 
     public String getBusinessUnit() {
         return businessUnit;
+    }
+
+
+    public long getGtCommToCritPk() {
+        return gtCommToCritPk;
+    }
+
+    public void setGtCommToCritPk(long gtCommToCritPk) {
+        this.gtCommToCritPk = gtCommToCritPk;
     }
 
     public boolean isIsNew() {

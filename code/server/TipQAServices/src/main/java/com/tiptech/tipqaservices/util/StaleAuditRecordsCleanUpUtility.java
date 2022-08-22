@@ -1,14 +1,22 @@
-// LINT_TAG C5E61C107B07CA77A6F4E88264BEC33B4F0553D129AF69285A2C9B60A36F909B
+// LINT_TAG 11FAD8FF257325515784024759E7F60C6F7F3E5ED195822E1E411CA60B77BBFD
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import javax.annotation.PostConstruct;
+
+import com.tiptech.tipqaservices.service.UtilService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.List;
 
 @Service(value = "StaleAuditRecordsCleanUpUtility")
 public class StaleAuditRecordsCleanUpUtility {
@@ -17,6 +25,12 @@ public class StaleAuditRecordsCleanUpUtility {
 
     @Autowired
     private GUserSettingsDAO gUserSettings;
+
+    @Autowired
+    private UtilDAO utilDAO;
+
+    @Autowired
+    private UtilService utilService;
 
    
     @PostConstruct
@@ -32,12 +46,41 @@ public class StaleAuditRecordsCleanUpUtility {
 
     public void identifyStaleLoginRecordsAndPerformCleanup() {
         if (ConnectionStats.USED_DATABASE != null) {
-            gUserSettings.cleanUpStaleAuditRecords();
-            gUserSettings.cleanUpStaleLoggedInUsersRecords();
-            gUserSettings.unlockStaleRecords();
-
-
+            Date currentDateMinus9Hours = getCurrentDateMinusXHours(9);
+            Date currentDateMinus12Hours = getCurrentDateMinusXHours(12);
+            if(allowScheduleForCleanUpStaleAudit(currentDateMinus9Hours)) {
+                gUserSettings.cleanUpStaleAuditRecords(currentDateMinus9Hours);
+            }
+            if(allowScheduleForCleanUpStaleLoggedInUsersRecords(currentDateMinus9Hours)) {
+                gUserSettings.cleanUpStaleLoggedInUsersRecords(currentDateMinus9Hours);
+            }
+            if(allowScheduleFoUnlockStaleRecords(currentDateMinus12Hours)) {
+                gUserSettings.unlockStaleRecords(currentDateMinus12Hours);
+            }
         }
+    }
+
+    public boolean allowScheduleFoUnlockStaleRecords(Date currentDateMinus12Hours) {
+        List<String> businessUnitList = gUserSettings.getBusinessUnitListForLockFile(currentDateMinus12Hours);
+        return utilService.canRunScheduler(businessUnitList);
+    }
+
+    public boolean allowScheduleForCleanUpStaleAudit(Date currentDateMinus9Hours) {
+        List<String> businessUnitList = gUserSettings.getBuForCleanUpStaleAuditRecords(currentDateMinus9Hours);
+        return utilService.canRunScheduler(businessUnitList);
+    }
+
+    public boolean allowScheduleForCleanUpStaleLoggedInUsersRecords(Date currentDateMinus9Hours) {
+        List<String> businessUnitList = gUserSettings.getBuForCleanUpStaleLoggedInUsersRecords(currentDateMinus9Hours);
+        return utilService.canRunScheduler(businessUnitList);
+    }
+
+    public Date getCurrentDateMinusXHours(int minusInHours) {
+        Date currentDate = utilDAO.getCurrentUTCDate();
+        LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+        localDateTime = localDateTime.minusHours(minusInHours);
+        Date currentDateMinus9Hours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+        return currentDateMinus9Hours;
     }
 
     /*private List<GAudit> identifyStaleGAuditRecords() {

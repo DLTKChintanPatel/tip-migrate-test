@@ -1,4 +1,4 @@
-// LINT_TAG CB1F5300596010045F848EEF858E76C98D9A6C2AE79D160FEA835D3325E4FE83
+// LINT_TAG A3D192E68CB1CC9745646394A4F1DECB029544967C3440204135975F5A3134B5
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -34,7 +34,7 @@ public class ExternalClockData extends DomainBase {
     private Long stepOrder;
     private Long stepOrderSub;
     private String clockedOut;
-    private String RStatus;
+    private String rStatus;
     private String isLocked;
     private String operationCode;
 
@@ -163,14 +163,14 @@ public class ExternalClockData extends DomainBase {
         this.clockedOut = clockedOut;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getrStatus() {
+        return rStatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
-    
+
     public Long getStepOrderSub() {
         return stepOrderSub;
     }
