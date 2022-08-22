@@ -1,4 +1,4 @@
-// LINT_TAG B6B29324F6FCBEB7A879CB4F030FB762AF7509FDAEE49E2C89A1F5038F9CE83A
+// LINT_TAG 9B205A73B48C8CE722BBCD44EE3CCCE6D57939C12E867DA4421AC658408B0DAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3924,10 +3924,14 @@ public class ShopFloorService {
     
                 response = performCompletionUpdates(session, request, response);
                 tx.commit();
+                logger.error("TCS-2246: The operation completion has been completed without any exception.");
             } catch(Exception ex) {
                 if(tx != null) {
                     tx.rollback();
                 }
+                logger.error("TCS-2246: An exception occurred while completing the operation");
+                logger.error("TCS-2246: Work order: " + request.getWorkOrderOperationStep().getWorkOrder() + ", step order: " + request.getWorkOrderOperationStep().getStepOrder()
+                    + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub() + ", record business unit: " + request.getWorkOrderOperationStep().getBusinessUnit());
                 throw ex;
             } finally {
                 if(session != null) {
@@ -4158,6 +4162,7 @@ public class ShopFloorService {
                 
                 logger.debug("QARBON start batch update");
                 if (request.getBatchNumber() != null) {
+                    logger.error("TCS-2246: non serialized wo: complete partial, batch no: ", request.getBatchNumber());
                     snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams, session);
                     //Update SnCustomData
                     if (snTransHistSn != null) {
@@ -4233,10 +4238,14 @@ public class ShopFloorService {
                 }
                 response = performCompletionUpdates(session, request, response);
                 tx.commit();
+                logger.error("TCS-2246: The operation completion has been completed without any exception");
             } catch(Exception ex) {
                 if(tx != null) {
                     tx.rollback();
                 }
+                logger.error("TCS-2246: An exception occurred while completing the operation");
+                logger.error("TCS-2246: Work order: " + request.getWorkOrderOperationStep().getWorkOrder() + ", step order: " + request.getWorkOrderOperationStep().getStepOrder()
+                        + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub() + ", record business unit: " + request.getWorkOrderOperationStep().getBusinessUnit());
                 throw ex;
             } finally {
                 if(session != null) {
