@@ -1,4 +1,4 @@
-// LINT_TAG FE8667EFA83BCDC236E7DE05C2CF1CB69AE62E68B3280A7DB78073EEB33C5540
+// LINT_TAG 68647D0EAC1728639618FF23446EA30E10E6F5ACBE96B143A639C089C24D1F90
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
@@ -158,7 +158,17 @@ public class CmTypeDAO extends BaseDAO {
         criteria.multiselect(cmApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.asc(cmApprovalsRoot.get("asmntOrder")));
 
-        return session.createQuery(criteria).uniqueResult();
+        List<CmTypeApprGroupRelDTO> queryList  = session.createQuery(criteria).getResultList();
+        CmTypeApprGroupRelDTO response = new CmTypeApprGroupRelDTO();
+
+        if(!queryList.isEmpty()) {
+            response = queryList.stream().filter(x -> x.getBusinessUnit().equals(businessUnitList.get(0))).findFirst().orElse(null);
+            if(isNull(response)) {
+                response = queryList.get(0);
+            }
+        }
+
+        return response;
     }
 
     public List<CmTypeTaskPlanTempRelDTO> getCmTypeTaskPlanTempRelList(String cmType, List<String> businessUnitList) {
