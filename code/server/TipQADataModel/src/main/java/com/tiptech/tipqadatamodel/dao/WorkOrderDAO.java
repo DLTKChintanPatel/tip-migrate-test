@@ -1,4 +1,4 @@
-// LINT_TAG 549FECA9F5F05DF5FDAD3A118E873404FEFE965CE17B59E3AB5996C64B6A176
+// LINT_TAG 137587F6397528BF19DB2C09B7A67BB28993290BAF1277FDE7904BAAC1A1F038
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1594,10 +1594,15 @@ public class WorkOrderDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         logger.error("TCS-2246: Work order operation step is updating with new mfgQty and status");
-        logger.error("TCS-2246: Work order: " +  request.getWorkOrder() + ", step order: " + request.getStepOrder() +", step order sub: " + request.getStepOrderSub());
+        logger.error("TCS-2246: Work order: " +  request.getWorkOrder() + ", step order: " + request.getStepOrder() +", step order sub: " + request.getStepOrderSub() 
+            + ", record business unit: " + request.getBusinessUnit() + ", route rev: " + request.getRouteRev());
         logger.error("TCS-2246: Updated mfg qty: " + request.getMfgQty() + ", Updated status: " + request.getOperationStatus());
         success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request, session);
-        logger.error("TCS-2246: work order operation step status and quantity updated");
+        if(success) {
+            logger.error("TCS-2246: work order operation step status and quantity updated");
+        } else {
+            logger.error("TCS-2246: Work order operation step update failed");
+        }
         return success;
     }
 

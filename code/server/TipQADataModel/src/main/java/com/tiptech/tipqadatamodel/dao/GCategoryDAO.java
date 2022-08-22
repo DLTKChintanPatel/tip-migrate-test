@@ -77,7 +77,7 @@ public class GCategoryDAO extends BaseDAO {
         if(useCaToCategory.equalsIgnoreCase("T")){
             sql.append("    LEFT JOIN CA_TYPE_CATEGORY_CD_REL\n");
             sql.append("    ON G_CATEGORY.CATEGORY = CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY\n");
-            sql.append("    AND G_CATEGORY.BUSINESS_UNIT = CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT\n");
+//            sql.append("    AND G_CATEGORY.BUSINESS_UNIT = CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT\n");
             sql.append("    WHERE CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType\n");
             sql.append("    AND G_CATEGORY.BUSINESS_UNIT IN (:businessUnitList)\n");
             sql.append("    AND G_CATEGORY.R_STATUS = 'A'\n");

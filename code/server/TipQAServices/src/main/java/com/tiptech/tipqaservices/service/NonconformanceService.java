@@ -5094,7 +5094,7 @@ public class NonconformanceService {
                 approvalsWithoutDuplicates.add(approvalGroups.getApprovalGroup());
             }
             if(!approvalsWithoutDuplicates.contains(approvalGroups.getApprovalGroup()) &&
-                    (approvalGroups.getLocateCode().equals("") || (aNonconformance.getNcLocation() != null && aNonconformance.getNcLocation().equals(approvalGroups.getLocateCode())))) {
+                    ((approvalGroups.getLocateCode() != null && approvalGroups.getLocateCode().equals("")) || (aNonconformance.getNcLocation() != null && aNonconformance.getNcLocation().equals(approvalGroups.getLocateCode())))) {
                 NcAppr ncAppr = new NcAppr();
                 ncAppr.setNcsn(aNonconformance.getNcsn());
                 ncAppr.setPresp(approvalGroups.getApprovalGroup());
