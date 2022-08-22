@@ -1,89 +1,91 @@
+<!-- --ignore-html-conversion -->
 <div class="row">
     <div class="col-xs-12">
         <div>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>        
+                <legend class="scheduler-border" attr.title="{{vari[0].GENERAL}}">{{vari[0].GENERAL}}</legend>        
                 <div>
                     <fieldset class="scheduler-border">             
                         <div>
-                            <input type="checkbox" id="useSerialFromSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.ncType.useSerialFromSn" ng-change="vm.useSerialFromSnEdit(vm.domain.ncType.useSerialFromSn);"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_USE_SERIAL_FROM_SN, 'Use_Serial_Numbers_from_SN', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:0')" />
-                            <label>{{vm.vari[0].NCTYPE_USE_SERIAL_FROM_SN}}</label>
+                            <input type="checkbox" id="useSerialFromSn" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [(ngModel)]="domain.ncType.useSerialFromSn" (ngModelChange)="useSerialFromSnEdit(domain.ncType.useSerialFromSn);"
+                            (focus)="helpModalListener(vari[0].NCTYPE_USE_SERIAL_FROM_SN, 'Use_Serial_Numbers_from_SN', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:0')" />
+                            <label>{{vari[0].NCTYPE_USE_SERIAL_FROM_SN}}</label>
                             <!-- set default: useSerialFromSn: 'T' -->
                         </div>
                         <div>
-                            <input type="checkbox" id="forceSerialUse" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.useSerialFromSn != 'T'"
-                            ng-model="vm.domain.ncType.forceSerialUse" ng-change="vm.domain.setEditedNcType('forceSerialUse', vm.domain.ncType.forceSerialUse);"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_FORCE_SERIAL_USE, 'Force_Use', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:1')" />
-                            <label>{{vm.vari[0].NCTYPE_FORCE_SERIAL_USE}}</label>
+                            <input type="checkbox" id="forceSerialUse" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.useSerialFromSn != 'T'"
+                            [(ngModel)]="domain.ncType.forceSerialUse" (ngModelChange)="domain.setEditedNcType('forceSerialUse', domain.ncType.forceSerialUse);"
+                            (focus)="helpModalListener(vari[0].NCTYPE_FORCE_SERIAL_USE, 'Force_Use', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:1')" />
+                            <label>{{vari[0].NCTYPE_FORCE_SERIAL_USE}}</label>
                             <!-- set default: forceSerialUse: 'T' -->
                         </div>
                     </fieldset>
                 </div>
                 <div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}">{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}</label>
-                        <select class="form-control" ng-model="vm.domain.ncType.childDocType" style="max-width:80px" ng-options="x for x in vm.domain.childNcTypeNameList" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.domain.setEditedNcType('childDocType', vm.domain.ncType.childDocType);" ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_CHILD_DOC_TYPE, 'Child_Document_Type', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:2')" >
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NCTYPE_CHILD_DOC_TYPE}}">{{vari[0].NCTYPE_CHILD_DOC_TYPE}}</label>
+                        <select class="form-control" [(ngModel)]="domain.ncType.childDocType" style="max-width:80px" [disabled]="screenIsViewOnly"
+                        (ngModelChange)="domain.setEditedNcType('childDocType', domain.ncType.childDocType);" (focus)="helpModalListener(vari[0].NCTYPE_CHILD_DOC_TYPE, 'Child_Document_Type', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:2')" >
+                            <option *ngFor="let x of domain.childNcTypeNameList">{{x}}</option>
                         </select>
                     </div>
-                    <!-- dropdropdown of all current ncTypes (names only) vm.domain.ncTypeNameList -->
+                    <!-- dropdropdown of all current ncTypes (names only) domain.ncTypeNameList -->
                 </div>
                 <div>
-                    <input type="checkbox" id="unlockWoFromSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.unlockWoFromSn" ng-change="vm.domain.setEditedNcType('unlockWoFromSn', vm.domain.ncType.unlockWoFromSn);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_UNLOCK_WO_FROM_SN, 'Unlock_Work_Order_when', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:3')"/>
-                    <label>{{vm.vari[0].NCTYPE_UNLOCK_WO_FROM_SN}}</label>
+                    <input type="checkbox" id="unlockWoFromSn" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.unlockWoFromSn" (ngModelChange)="domain.setEditedNcType('unlockWoFromSn', domain.ncType.unlockWoFromSn);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_UNLOCK_WO_FROM_SN, 'Unlock_Work_Order_when', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:3')"/>
+                    <label>{{vari[0].NCTYPE_UNLOCK_WO_FROM_SN}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="autoProcessCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.autoProcessCls" ng-change="vm.domain.setEditedNcType('autoProcessCls', vm.domain.ncType.autoProcessCls);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_AUTO_PROCESS_CLS, 'Auto_Process_Document', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:4')" />
-                    <label>{{vm.vari[0].NCTYPE_AUTO_PROCESS_CLS}}</label>
+                    <input type="checkbox" id="autoProcessCls" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.autoProcessCls" (ngModelChange)="domain.setEditedNcType('autoProcessCls', domain.ncType.autoProcessCls);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_AUTO_PROCESS_CLS, 'Auto_Process_Document', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:4')" />
+                    <label>{{vari[0].NCTYPE_AUTO_PROCESS_CLS}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="classKNcType" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.classKNcType" ng-change="vm.domain.setEditedNcType('classKNcType', vm.domain.ncType.classKNcType);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_CLASS_K_NC_TYPE, 'This_NC_type_available', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:5')" />
-                    <label>{{vm.vari[0].NCTYPE_CLASS_K_NC_TYPE}}</label>
+                    <input type="checkbox" id="classKNcType" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.classKNcType" (ngModelChange)="domain.setEditedNcType('classKNcType', domain.ncType.classKNcType);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_CLASS_K_NC_TYPE, 'This_NC_type_available', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:5')" />
+                    <label>{{vari[0].NCTYPE_CLASS_K_NC_TYPE}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="allowPortalViewWoCause" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.allowPortalViewWoCause" ng-change="vm.domain.setEditedNcType('allowPortalViewWoCause', vm.domain.ncType.allowPortalViewWoCause);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALLOW_PORTAL_VIEW_WO_CAUSE, 'Allow_Record_View_from_Portal', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:6')" />
-                    <label>{{vm.vari[0].NCTYPE_ALLOW_PORTAL_VIEW_WO_CAUSE}}</label>
+                    <input type="checkbox" id="allowPortalViewWoCause" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.allowPortalViewWoCause" (ngModelChange)="domain.setEditedNcType('allowPortalViewWoCause', domain.ncType.allowPortalViewWoCause);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_ALLOW_PORTAL_VIEW_WO_CAUSE, 'Allow_Record_View_from_Portal', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:6')" />
+                    <label>{{vari[0].NCTYPE_ALLOW_PORTAL_VIEW_WO_CAUSE}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="excessiveReworkNcType" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.excessiveReworkNcType" ng-change="vm.domain.setEditedNcType('excessiveReworkNcType', vm.domain.ncType.excessiveReworkNcType);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_EXCESSIVE_REWORK_NC_TYPE, 'Excessive_Rework', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:7')" />
-                    <label>{{vm.vari[0].NCTYPE_EXCESSIVE_REWORK_NC_TYPE}}</label>
+                    <input type="checkbox" id="excessiveReworkNcType" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.excessiveReworkNcType" (ngModelChange)="domain.setEditedNcType('excessiveReworkNcType', domain.ncType.excessiveReworkNcType);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_EXCESSIVE_REWORK_NC_TYPE, 'Excessive_Rework', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:7')" />
+                    <label>{{vari[0].NCTYPE_EXCESSIVE_REWORK_NC_TYPE}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="excessiveDeliddingNcType" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.excessiveDeliddingNcType" ng-change="vm.domain.setEditedNcType('excessiveDeliddingNcType', vm.domain.ncType.excessiveDeliddingNcType);" 
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_EXCESSIVE_DELIDDING_NC_TYPE, 'Excessive_Delidding', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:8')" />
-                    <label>{{vm.vari[0].NCTYPE_EXCESSIVE_DELIDDING_NC_TYPE}}</label>
+                    <input type="checkbox" id="excessiveDeliddingNcType" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.excessiveDeliddingNcType" (ngModelChange)="domain.setEditedNcType('excessiveDeliddingNcType', domain.ncType.excessiveDeliddingNcType);" 
+                    (focus)="helpModalListener(vari[0].NCTYPE_EXCESSIVE_DELIDDING_NC_TYPE, 'Excessive_Delidding', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:8')" />
+                    <label>{{vari[0].NCTYPE_EXCESSIVE_DELIDDING_NC_TYPE}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="promptForTraceability" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.promptForTraceability" ng-change="vm.domain.setEditedNcType('promptForTraceability', vm.domain.ncType.promptForTraceability);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_PROMPT_FOR_TRACEABILITY, 'Prompt_User_To_Assign', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:9')" />
-                    <label>{{vm.vari[0].NCTYPE_PROMPT_FOR_TRACEABILITY}}</label>
+                    <input type="checkbox" id="promptForTraceability" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.promptForTraceability" (ngModelChange)="domain.setEditedNcType('promptForTraceability', domain.ncType.promptForTraceability);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_PROMPT_FOR_TRACEABILITY, 'Prompt_User_To_Assign', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:9')" />
+                    <label>{{vari[0].NCTYPE_PROMPT_FOR_TRACEABILITY}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="suppressMrpDispUpdates" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.suppressMrpDispUpdates" ng-change="vm.domain.setEditedNcType('suppressMrpDispUpdates', vm.domain.ncType.suppressMrpDispUpdates);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_SUPPRESS_MRP_DISP_UPDATES, 'Suppress_NC_Disposition_Updates', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:10')" />
-                    <label>{{vm.vari[0].NCTYPE_SUPPRESS_MRP_DISP_UPDATES}}</label>
+                    <input type="checkbox" id="suppressMrpDispUpdates" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.suppressMrpDispUpdates" (ngModelChange)="domain.setEditedNcType('suppressMrpDispUpdates', domain.ncType.suppressMrpDispUpdates);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_SUPPRESS_MRP_DISP_UPDATES, 'Suppress_NC_Disposition_Updates', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:10')" />
+                    <label>{{vari[0].NCTYPE_SUPPRESS_MRP_DISP_UPDATES}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="appliesToSampling" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.appliesToSampling" ng-change="vm.domain.setEditedNcType('appliesToSampling', vm.domain.ncType.srUseNcTypeStatus);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_APPLIES_TO_SAMPLING, 'Applies_To_Sampling', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:11')" />
-                    <label>{{vm.vari[0].NCTYPE_APPLIES_TO_SAMPLING}}</label>
+                    <input type="checkbox" id="appliesToSampling" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.appliesToSampling" (ngModelChange)="domain.setEditedNcType('appliesToSampling', domain.ncType.srUseNcTypeStatus);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_APPLIES_TO_SAMPLING, 'Applies_To_Sampling', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:11')" />
+                    <label>{{vari[0].NCTYPE_APPLIES_TO_SAMPLING}}</label>
                 </div>
             </fieldset>
         </div>        
@@ -91,51 +93,51 @@
     <div class="col-xs-12">
         <div>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SUPPLIER_RATING}}">{{vm.vari[0].SUPPLIER_RATING}}</legend>            
+                <legend class="scheduler-border" attr.title="{{vari[0].SUPPLIER_RATING}}">{{vari[0].SUPPLIER_RATING}}</legend>            
                 <div>
-                    <input type="checkbox" id="typeSrRate" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.typeSrRate" ng-change="vm.domain.setEditedNcType('typeSrRate', vm.domain.ncType.typeSrRate);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_TYPE_SR_RATE, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:12')" />
-                    <label>{{vm.vari[0].NCTYPE_TYPE_SR_RATE}}</label>
+                    <input type="checkbox" id="typeSrRate" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.typeSrRate" (ngModelChange)="domain.setEditedNcType('typeSrRate', domain.ncType.typeSrRate);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_TYPE_SR_RATE, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:12')" />
+                    <label>{{vari[0].NCTYPE_TYPE_SR_RATE}}</label>
                 </div>
                 <div>
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NCTYPE_SR_USE_NC_TYPE_STATUS}}">{{vm.vari[0].NCTYPE_SR_USE_NC_TYPE_STATUS}}</legend>            
+                        <legend class="scheduler-border" attr.title="{{vari[0].NCTYPE_SR_USE_NC_TYPE_STATUS}}">{{vari[0].NCTYPE_SR_USE_NC_TYPE_STATUS}}</legend>            
                         <div class="col-xs-12"> 
                             <label class="ng-binding">WA</label>
-                            <input type="radio" value="WA" ng-model="vm.domain.ncType.srUseNcTypeStatus" id="WA" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'"
-                            ng-focus="vm.helpModalListener('WA', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:13')" >
+                            <input type="radio" value="WA" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="WA" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            (focus)="helpModalListener('WA', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:13')" >
                             <label class="ng-binding">WCL</label>
-                            <input type="radio" value="WCL" ng-model="vm.domain.ncType.srUseNcTypeStatus" id="WCL" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'"
-                            ng-focus="vm.helpModalListener('WCL', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:14')">
+                            <input type="radio" value="WCL" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="WCL" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            (focus)="helpModalListener('WCL', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:14')">
                             <label class="ng-binding">CLS</label>
-                            <input type="radio" value="CLS" ng-model="vm.domain.ncType.srUseNcTypeStatus" id="CLS" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'"
-                            ng-focus="vm.helpModalListener('CLS', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:15')" >
+                            <input type="radio" value="CLS" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="CLS" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            (focus)="helpModalListener('CLS', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:15')" >
                         </div>
                     </fieldset>
                 </div>
                 <div>
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB}}">{{vm.vari[0].NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB}}</legend>                    
+                        <legend class="scheduler-border" attr.title="{{vari[0].NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB}}">{{vari[0].NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB}}</legend>                    
                         <div class="col-xs-12">
-                            <label class="ng-binding">{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
-                            <input type="radio" value="C" ng-model="vm.domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabC"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CAUSE_CORRECTIVE_ACTION, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:16')" >
-                            <label class="ng-binding">{{vm.vari[0].DISPOSITION}}</label>
-                            <input type="radio" value="D" ng-model="vm.domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabD"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:17')" >
+                            <label class="ng-binding">{{vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
+                            <input type="radio" value="C" [(ngModel)]="domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabC"
+                            [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            (focus)="helpModalListener(vari[0].CAUSE_CORRECTIVE_ACTION, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:16')" >
+                            <label class="ng-binding">{{vari[0].DISPOSITION}}</label>
+                            <input type="radio" value="D" [(ngModel)]="domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabD"
+                            [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            (focus)="helpModalListener(vari[0].DISPOSITION, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:17')" >
                         </div>
                     </fieldset>
                 </div>
                 <div>
-                    <input type="checkbox" id="alwChargeSupplierCauseCode" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrRate != 'T'"
-                    ng-model="vm.domain.ncType.alwChargeSupplierCauseCode"
-                    ng-change="vm.domain.setEditedNcType('alwChargeSupplierCauseCode', vm.domain.ncType.alwChargeSupplierCauseCode);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALW_CHARGE_SUPPLIER_CAUSE_CODE, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:18')" />
-                    <label>{{vm.vari[0].NCTYPE_ALW_CHARGE_SUPPLIER_CAUSE_CODE}}</label>
+                    <input type="checkbox" id="alwChargeSupplierCauseCode" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                    [(ngModel)]="domain.ncType.alwChargeSupplierCauseCode"
+                    (ngModelChange)="domain.setEditedNcType('alwChargeSupplierCauseCode', domain.ncType.alwChargeSupplierCauseCode);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_ALW_CHARGE_SUPPLIER_CAUSE_CODE, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:18')" />
+                    <label>{{vari[0].NCTYPE_ALW_CHARGE_SUPPLIER_CAUSE_CODE}}</label>
                 </div>
             </fieldset>
         </div>
@@ -143,66 +145,69 @@
     <div class="col-xs-12">
         <div>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NCTYPE_TEST_INSPECT_CONFIG_INTEGRATION}}">{{vm.vari[0].NCTYPE_TEST_INSPECT_CONFIG_INTEGRATION}}</legend>                     
+                <legend class="scheduler-border" attr.title="{{vari[0].NCTYPE_TEST_INSPECT_CONFIG_INTEGRATION}}">{{vari[0].NCTYPE_TEST_INSPECT_CONFIG_INTEGRATION}}</legend>                     
                 <div class="col-xs-12">
                     <div>
                         <fieldset class="scheduler-border">
                             <div>
-                                <input type="checkbox" id="allowConfigUpdateRr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-disabled="vm.screenIsViewOnly"
-                                ng-model="vm.domain.ncType.allowConfigUpdateRr" ng-change="vm.allowConfigUpdateRrEdit(vm.domain.ncType.allowConfigUpdateRr);" 
-                                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_RR, 'Allow_Config_Update_RR', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:19')" />
-                                <label>{{vm.vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_RR}}</label>
+                                <input type="checkbox" id="allowConfigUpdateRr" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [disabled]="screenIsViewOnly"
+                                [(ngModel)]="domain.ncType.allowConfigUpdateRr" (ngModelChange)="allowConfigUpdateRrEdit(domain.ncType.allowConfigUpdateRr);" 
+                                (focus)="helpModalListener(vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_RR, 'Allow_Config_Update_RR', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:19')" />
+                                <label>{{vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_RR}}</label>
                             </div>
                             <div>
-                                <input type="checkbox" id="allowConfigUpdateNew" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-model="vm.domain.ncType.allowConfigUpdateNew" ng-change="vm.domain.setEditedNcType('allowConfigUpdateNew', vm.domain.ncType.allowConfigUpdateNew);"
-                                ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis == 'T' || vm.domain.ncType.allowConfigUpdateRr != 'T'"/>
-                                <label>{{vm.vari[0].DISCREPANCY}}</label>
+                                <input type="checkbox" id="allowConfigUpdateNew" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="domain.ncType.allowConfigUpdateNew" (ngModelChange)="domain.setEditedNcType('allowConfigUpdateNew', domain.ncType.allowConfigUpdateNew);"
+                                [disabled]="screenIsViewOnly || domain.ncType.activateDis == 'T' || domain.ncType.allowConfigUpdateRr != 'T'"/>
+                                <label>{{vari[0].DISCREPANCY}}</label>
                             </div>
                             <div>
-                                <input type="checkbox" id="allowConfigUpdateWd" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-model="vm.domain.ncType.allowConfigUpdateWd" ng-change="vm.domain.setEditedNcType('allowConfigUpdateWd', vm.domain.ncType.allowConfigUpdateWd);"
-                                ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' || vm.domain.ncType.allowConfigUpdateRr != 'T'"
-                                ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:20')" />
-                                <label>{{vm.vari[0].DISPOSITION}}</label>
+                                <input type="checkbox" id="allowConfigUpdateWd" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="domain.ncType.allowConfigUpdateWd" (ngModelChange)="domain.setEditedNcType('allowConfigUpdateWd', domain.ncType.allowConfigUpdateWd);"
+                                [disabled]="screenIsViewOnly || domain.ncType.activateDis != 'T' || domain.ncType.allowConfigUpdateRr != 'T'"
+                                (focus)="helpModalListener(vari[0].DISPOSITION, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:20')" />
+                                <label>{{vari[0].DISPOSITION}}</label>
                             </div>
                             <div>
-                                <input type="checkbox" id="allowConfigUpdateWcl" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateCls == 'F' || vm.domain.ncType.allowConfigUpdateRr != 'T'"
-                                ng-model="vm.domain.ncType.allowConfigUpdateWcl" ng-change="vm.domain.setEditedNcType('allowConfigUpdateWcl', vm.domain.ncType.allowConfigUpdateWcl);" 
-                                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_WCL, 'Allow_Config_Update_WCL', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:21')" />
-                                <label>{{vm.vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_WCL}}</label>
+                                <input type="checkbox" id="allowConfigUpdateWcl" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [disabled]="screenIsViewOnly || domain.ncType.activateCls == 'F' || domain.ncType.allowConfigUpdateRr != 'T'"
+                                [(ngModel)]="domain.ncType.allowConfigUpdateWcl" (ngModelChange)="domain.setEditedNcType('allowConfigUpdateWcl', domain.ncType.allowConfigUpdateWcl);" 
+                                (focus)="helpModalListener(vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_WCL, 'Allow_Config_Update_WCL', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:21')" />
+                                <label>{{vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_WCL}}</label>
                             </div>
                             <div>
-                                <input type="checkbox" id="allowConfigUpdateWo" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowConfigUpdateRr != 'T'"
-                                ng-model="vm.domain.ncType.allowConfigUpdateWo" ng-change="vm.domain.setEditedNcType('allowConfigUpdateWo', vm.domain.ncType.allowConfigUpdateWo);" 
-                                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_WO, 'Allow_Config_Update_WO', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:22')" />
-                                <label>{{vm.vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_WO}}</label>
+                                <input type="checkbox" id="allowConfigUpdateWo" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [disabled]="screenIsViewOnly || domain.ncType.allowConfigUpdateRr != 'T'"
+                                [(ngModel)]="domain.ncType.allowConfigUpdateWo" (ngModelChange)="domain.setEditedNcType('allowConfigUpdateWo', domain.ncType.allowConfigUpdateWo);" 
+                                (focus)="helpModalListener(vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_WO, 'Allow_Config_Update_WO', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:22')" />
+                                <label>{{vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_WO}}</label>
                             </div>
                             <div>
-                                <input type="checkbox" id="useRefdesigCompFromBom" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-model="vm.domain.ncType.useRefdesigCompFromBom" ng-change="vm.domain.setEditedNcType('useRefdesigCompFromBom', vm.domain.ncType.useRefdesigCompFromBom);"
-                                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_USE_REFDESIG_COMP_FROM_BOM, 'Validate_Obtain_CompPN', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:23')" />
-                                <label>{{vm.vari[0].NCTYPE_USE_REFDESIG_COMP_FROM_BOM}}</label>
+                                <input type="checkbox" id="useRefdesigCompFromBom" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="domain.ncType.useRefdesigCompFromBom" (ngModelChange)="domain.setEditedNcType('useRefdesigCompFromBom', domain.ncType.useRefdesigCompFromBom);"
+                                (focus)="helpModalListener(vari[0].NCTYPE_USE_REFDESIG_COMP_FROM_BOM, 'Validate_Obtain_CompPN', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:23')" />
+                                <label>{{vari[0].NCTYPE_USE_REFDESIG_COMP_FROM_BOM}}</label>
                             </div>
                             <div>
-                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}">{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
-                                <select class="form-control" ng-model="vm.domain.ncType.invokeTraceControl" ng-disabled="vm.screenIsViewOnly" style="max-width:140px" ng-options="x.id as x.name for x in vm.nmpOptions"
-                                    ng-change="vm.domain.setEditedNcType('invokeTraceControl', vm.domain.ncType.invokeTraceControl);" ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL, 'Invoke_Trace_Control', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:24')"></select>
+                                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}">{{vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
+                                <select class="form-control" [(ngModel)]="domain.ncType.invokeTraceControl" [disabled]="screenIsViewOnly" style="max-width:140px" 
+                                    (ngModelChange)="domain.setEditedNcType('invokeTraceControl', domain.ncType.invokeTraceControl);" 
+                                    (focus)="helpModalListener(vari[0].NCTYPE_INVOKE_TRACE_CONTROL, 'Invoke_Trace_Control', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:24')">
+                                    <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                                </select>
                             </div>
                             <div>
-                                <input type="checkbox" id="allowMultiIpPopulate" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-model="vm.domain.ncType.allowMultiIpPopulate" ng-change="vm.domain.setEditedNcType('allowMultiIpPopulate', vm.domain.ncType.allowMultiIpPopulate);"
-                                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALLOW_MULTI_IP_POPULATE, 'Allow_Multiple_IP_Insps', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:25')" />
-                                <label>{{vm.vari[0].NCTYPE_ALLOW_MULTI_IP_POPULATE}}</label>
+                                <input type="checkbox" id="allowMultiIpPopulate" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="domain.ncType.allowMultiIpPopulate" (ngModelChange)="domain.setEditedNcType('allowMultiIpPopulate', domain.ncType.allowMultiIpPopulate);"
+                                (focus)="helpModalListener(vari[0].NCTYPE_ALLOW_MULTI_IP_POPULATE, 'Allow_Multiple_IP_Insps', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:25')" />
+                                <label>{{vari[0].NCTYPE_ALLOW_MULTI_IP_POPULATE}}</label>
                             </div>
                             <div>
-                                <input type="checkbox" id="manageNcApprovedDevice" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-model="vm.domain.ncType.manageNcApprovedDevice" ng-change="vm.domain.setEditedNcType('manageNcApprovedDevice', vm.domain.ncType.manageNcApprovedDevice);"
-                                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_MANAGE_NC_APPROVED_DEVICE, 'Manage_NC_Generation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:26')" />
-                                <label>{{vm.vari[0].NCTYPE_MANAGE_NC_APPROVED_DEVICE}}</label>
+                                <input type="checkbox" id="manageNcApprovedDevice" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="domain.ncType.manageNcApprovedDevice" (ngModelChange)="domain.setEditedNcType('manageNcApprovedDevice', domain.ncType.manageNcApprovedDevice);"
+                                (focus)="helpModalListener(vari[0].NCTYPE_MANAGE_NC_APPROVED_DEVICE, 'Manage_NC_Generation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:26')" />
+                                <label>{{vari[0].NCTYPE_MANAGE_NC_APPROVED_DEVICE}}</label>
                             </div>
                         </fieldset>
                     </div>
@@ -213,96 +218,85 @@
     <div class="col-xs-12">
         <div>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">{{vm.vari[0].CA}}</legend>                     
+                <legend class="scheduler-border" attr.title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA}}</legend>                     
                 <div>
-                    <input type="checkbox" id="useTypeToCaTypeRel" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.useTypeToCaTypeRel" ng-disabled="!vm.userData.licenseInfo.ca"
-                    ng-change="vm.domain.setEditedNcType('useTypeToCaTypeRel', vm.domain.ncType.useTypeToCaTypeRel);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_USE_TYPE_TO_CA_TYPE_REL, 'Use_NC_to_CA_Type_Rel', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:27')" />
-                    <label>{{vm.vari[0].NCTYPE_USE_TYPE_TO_CA_TYPE_REL}}</label>
+                    <input type="checkbox" id="useTypeToCaTypeRel" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.useTypeToCaTypeRel" [disabled]="!userData.licenseInfo.ca"
+                    (ngModelChange)="domain.setEditedNcType('useTypeToCaTypeRel', domain.ncType.useTypeToCaTypeRel);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_USE_TYPE_TO_CA_TYPE_REL, 'Use_NC_to_CA_Type_Rel', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:27')" />
+                    <label>{{vari[0].NCTYPE_USE_TYPE_TO_CA_TYPE_REL}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="allowCaAssociation" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.allowCaAssociation" ng-disabled="!vm.userData.licenseInfo.ca"
-                    ng-change="vm.domain.setEditedNcType('allowCaAssociation', vm.domain.ncType.allowCaAssociation);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALLOW_CA_ASSOCIATION, 'Allow_Association_of_Existing_CA', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:28')" />
-                    <label>{{vm.vari[0].NCTYPE_ALLOW_CA_ASSOCIATION}}</label>
+                    <input type="checkbox" id="allowCaAssociation" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.allowCaAssociation" [disabled]="!userData.licenseInfo.ca"
+                    (ngModelChange)="domain.setEditedNcType('allowCaAssociation', domain.ncType.allowCaAssociation);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_ALLOW_CA_ASSOCIATION, 'Allow_Association_of_Existing_CA', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:28')" />
+                    <label>{{vari[0].NCTYPE_ALLOW_CA_ASSOCIATION}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="usingCaTrace" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.usingCaTrace" ng-disabled="!vm.userData.licenseInfo.ca" ng-change="vm.usingCaTraceEdit(vm.domain.ncType.usingCaTrace);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_USING_CA_TRACE, 'Allow_Generation_of_Linked_CAs', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:29')" />
-                    <label>{{vm.vari[0].NCTYPE_USING_CA_TRACE}}</label>
+                    <input type="checkbox" id="usingCaTrace" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [(ngModel)]="domain.ncType.usingCaTrace" [disabled]="!userData.licenseInfo.ca" (ngModelChange)="usingCaTraceEdit(domain.ncType.usingCaTrace);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_USING_CA_TRACE, 'Allow_Generation_of_Linked_CAs', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:29')" />
+                    <label>{{vari[0].NCTYPE_USING_CA_TRACE}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="pventClsWOpnCa" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.usingCaTrace != 'T'"
-                    ng-model="vm.domain.ncType.pventClsWOpnCa" ng-change="vm.domain.setEditedNcType('pventClsWOpnCa', vm.domain.ncType.pventClsWOpnCa);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_PVENT_CLS_W_OPN_CA, 'Require_Linked_CA_Closure', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:30')" />
-                    <label>{{vm.vari[0].NCTYPE_PVENT_CLS_W_OPN_CA}}</label>
+                    <input type="checkbox" id="pventClsWOpnCa" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+                    [disabled]="screenIsViewOnly || domain.ncType.usingCaTrace != 'T'"
+                    [(ngModel)]="domain.ncType.pventClsWOpnCa" (ngModelChange)="domain.setEditedNcType('pventClsWOpnCa', domain.ncType.pventClsWOpnCa);"
+                    (focus)="helpModalListener(vari[0].NCTYPE_PVENT_CLS_W_OPN_CA, 'Require_Linked_CA_Closure', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:30')" />
+                    <label>{{vari[0].NCTYPE_PVENT_CLS_W_OPN_CA}}</label>
                 </div>
                 <div>
                     <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PART_COST_EVALUATION}}">{{vm.vari[0].PART_COST_EVALUATION}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].PART_COST_EVALUATION}}">{{vari[0].PART_COST_EVALUATION}}</legend>
                         <div>
-                            <input type="checkbox" id="enablePartCostEvaluation" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.usingCaTrace != 'T'"
-                            ng-model="vm.domain.ncType.enablePartCostEvaluation" ng-change="vm.enablePartCostEvaluationEdit(vm.domain.ncType.enablePartCostEvaluation)"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ENABLE_PART_COST_EVALUATION, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:31')" />
-                            <label>{{vm.vari[0].NCTYPE_ENABLE_PART_COST_EVALUATION}}</label>
+                            <input type="checkbox" id="enablePartCostEvaluation" class="ng-pristine ng-untouched ng-valid ng-empty" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="screenIsViewOnly || domain.ncType.usingCaTrace != 'T'"
+                            [(ngModel)]="domain.ncType.enablePartCostEvaluation" (ngModelChange)="enablePartCostEvaluationEdit(domain.ncType.enablePartCostEvaluation)"
+                            (focus)="helpModalListener(vari[0].NCTYPE_ENABLE_PART_COST_EVALUATION, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:31')" />
+                            <label>{{vari[0].NCTYPE_ENABLE_PART_COST_EVALUATION}}</label>
+                        </div>
                         <div>
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}">{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}</label>
-                            <select class="form-control" ng-model="vm.domain.ncType.requireScrapCaAtStatus" style="max-width:80px" ng-options="x for x in vm.statusOptions"
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.enablePartCostEvaluation != 'T'"
-                            ng-change="vm.domain.setEditedNcType('requireScrapCaAtStatus', vm.domain.ncType.requireScrapCaAtStatus)" 
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS, 'Require_Scrap_CA_At_Status', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:32')" />
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}">{{vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}</label>
+                            <select class="form-control" [(ngModel)]="domain.ncType.requireScrapCaAtStatus" style="max-width:80px" 
+                            [disabled]="screenIsViewOnly || domain.ncType.enablePartCostEvaluation != 'T'"
+                            (ngModelChange)="domain.setEditedNcType('requireScrapCaAtStatus', domain.ncType.requireScrapCaAtStatus)" 
+                            (focus)="helpModalListener(vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS, 'Require_Scrap_CA_At_Status', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:32')">
+                            <option *ngFor="let x of statusOptions">{{x}}</option>
+                            </select>
                         </div>
                         <div class="equal-margin">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].ASSOCIATED_PART_COST}}</label>
+                            <label class="wrap-lablel" attr.title="{{vari[0].NC_TYPE}}">{{vari[0].ASSOCIATED_PART_COST}}</label>
                             <input type="text" validate-number step=".01" class="form-control" style="max-width:10em"                     
-                            ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.enablePartCostEvaluation != 'T'"
-                            ng-model="vm.domain.ncType.partCost" ng-change="vm.domain.setEditedNcType('partCost', vm.domain.ncType.partCost)"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ASSOCIATED_PART_COST, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:33')" >
+                            [disabled]="screenIsViewOnly || domain.ncType.enablePartCostEvaluation != 'T'"
+                            [(ngModel)]="domain.ncType.partCost" (ngModelChange)="domain.setEditedNcType('partCost', domain.ncType.partCost)"
+                            (focus)="helpModalListener(vari[0].ASSOCIATED_PART_COST, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:33')" >
                         </div>
                         <div>
                             <fieldset class="scheduler-border">
                                 <div class="col-xs-12"> 
-                                    <input type="radio" value="PP" ng-model="vm.domain.ncType.pieceCostUsed" id="WA" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.enablePartCostEvaluation != 'T'"
-                                    ng-change="vm.domain.setEditedNcType('pieceCostUsed', vm.domain.ncType.pieceCostUsed)"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_PIECE_COST_USED_PP, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:34')">
-                                    <label class="ng-binding">{{vm.vari[0].NCTYPE_PIECE_COST_USED_PP}}</label>
-                                    <input type="radio" value="TP" ng-model="vm.domain.ncType.pieceCostUsed" id="WCL" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.enablePartCostEvaluation != 'T'"
-                                    ng-change="vm.domain.setEditedNcType('pieceCostUsed', vm.domain.ncType.pieceCostUsed)"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_PIECE_COST_USED_TP, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:35')" >
-                                    <label class="ng-binding">{{vm.vari[0].NCTYPE_PIECE_COST_USED_TP}}</label>
+                                    <input type="radio" value="PP" [(ngModel)]="domain.ncType.pieceCostUsed" id="WA" [disabled]="screenIsViewOnly || domain.ncType.enablePartCostEvaluation != 'T'"
+                                    (ngModelChange)="domain.setEditedNcType('pieceCostUsed', domain.ncType.pieceCostUsed)"
+                                    (focus)="helpModalListener(vari[0].NCTYPE_PIECE_COST_USED_PP, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:34')">
+                                    <label class="ng-binding">{{vari[0].NCTYPE_PIECE_COST_USED_PP}}</label>
+                                    <input type="radio" value="TP" [(ngModel)]="domain.ncType.pieceCostUsed" id="WCL" [disabled]="screenIsViewOnly || domain.ncType.enablePartCostEvaluation != 'T'"
+                                    (ngModelChange)="domain.setEditedNcType('pieceCostUsed', domain.ncType.pieceCostUsed)"
+                                    (focus)="helpModalListener(vari[0].NCTYPE_PIECE_COST_USED_TP, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:35')" >
+                                    <label class="ng-binding">{{vari[0].NCTYPE_PIECE_COST_USED_TP}}</label>
                                 </div>
                             </fieldset>
                         </div>
                         <div class="equal-margin">
-                            <label class="wrap-lablel">{{vm.vari[0].AUTO_CLOSE_NC_WHEN_PROCESSING_FROM_STATUS_NEW_IF_EXTENDED_COST_BELOW}}</label>
+                            <label class="wrap-lablel">{{vari[0].AUTO_CLOSE_NC_WHEN_PROCESSING_FROM_STATUS_NEW_IF_EXTENDED_COST_BELOW}}</label>
                             <input type="number" class="form-control" style="max-width:10em" 
                                 min="0"
                                 oninput="makeValidFloatingPointData(this,11,4)"
-                                ng-change="vm.domain.setEditedNcType('autoCloseBelowExtendedCost', vm.domain.ncType.autoCloseBelowExtendedCost)"
-                                ng-model="vm.domain.ncType.autoCloseBelowExtendedCost">
+                                (ngModelChange)="domain.setEditedNcType('autoCloseBelowExtendedCost', domain.ncType.autoCloseBelowExtendedCost)"
+                                [(ngModel)]="domain.ncType.autoCloseBelowExtendedCost">
                         </div>
                     </fieldset>
                 </div>
             </fieldset>
-        </div>
-    </div>
-</div>
-
-<!-- Warning Modal -->
-<div class="modal" id="typeIntegrationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" >
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
         </div>
     </div>
 </div>

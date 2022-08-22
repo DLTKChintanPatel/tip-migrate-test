@@ -292,7 +292,7 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
 
     cleanup ( eventType, transitionInfo ) {
         $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
+        let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
