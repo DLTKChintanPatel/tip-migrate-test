@@ -116,7 +116,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     saveAllChanges() {
         let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
         if (this.isLanguageEdited()) {
-            languageUpdatePromise = this.domain.localizationService.saveChanges();
+            languageUpdatePromise = this.domain.localizationService?.saveChanges();
         }
         if (!this.domain.saveDataDisable) {
             languageUpdatePromise.then(moveForward => moveForward && this.saveData());
@@ -241,7 +241,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     cancelData() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.resetNcType(this.userData);
-            this.domain.localizationService.cancelChanges();
+            this.domain.localizationService?.cancelChanges();
             this.domain.dispatchEvent('CANCEL_DATA');
         });
     }
