@@ -1,4 +1,4 @@
-// LINT_TAG EE522A4D1C30337730563DE5F471FF7D615444E0C5FB45D5F8F4D65C6A10A7B0
+// LINT_TAG 1DD24C2E599A3FD2236E686C1102A7E7CD5E6E55E7F5264F1BE98107CBC7C286
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCategory;
@@ -77,7 +77,7 @@ public class GCategoryDAO extends BaseDAO {
         if(useCaToCategory.equalsIgnoreCase("T")){
             sql.append("    LEFT JOIN CA_TYPE_CATEGORY_CD_REL\n");
             sql.append("    ON G_CATEGORY.CATEGORY = CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY\n");
-            sql.append("    AND G_CATEGORY.BUSINESS_UNIT = CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT\n");
+            sql.append("    AND G_CATEGORY.BUSINESS_UNIT = CA_TYPE_CATEGORY_CD_REL.ORIG_BUSINESS_UNIT\n");
             sql.append("    WHERE CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType\n");
             sql.append("    AND G_CATEGORY.BUSINESS_UNIT IN (:businessUnitList)\n");
             sql.append("    AND G_CATEGORY.R_STATUS = 'A'\n");
