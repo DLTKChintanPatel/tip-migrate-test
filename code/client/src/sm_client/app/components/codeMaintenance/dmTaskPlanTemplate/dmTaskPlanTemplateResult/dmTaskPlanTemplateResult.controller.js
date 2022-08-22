@@ -1,4 +1,4 @@
-// LINT_TAG F0881E33161B4D5BDFAD31023CCB62FF68A0C7202E2607C5A712C74160F83A05
+// LINT_TAG B027CF4B2A2A3D6FC6368D2B1826E785C52A77714BCDFCFF04CCAE6CC1550C2B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -150,8 +150,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             "businessUnit":   this.userData.businessUnit,
             "isReactivating": false
         };
-
-        if (!params.taskTemplate.templateName) {
+        
+        if(this.isNullOrEmptyString(params.taskTemplate.templateName)) {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_TASK_PLAN_TEMP;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
