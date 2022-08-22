@@ -1,4 +1,4 @@
-// LINT_TAG BA19B9AAA64E78C4BABF761E59CD405025A2C5087A49F0222A5728DBDB101B41
+// LINT_TAG 41F8C13ACA69E55B0AF992655E979B7FA3DFC8F0FE66F18C140B5A43B07F5611
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -223,14 +223,26 @@ class RITraceabilityController extends ReceivingInspectionController {
     validateQty() {
         let qtySum = 0;
         if (this.riTraceGridData) {
+            //floating numbers causing total be round wrong
+            let decimalPercision = 0;
             for (let rowIndex = 0; rowIndex < this.riTraceGridData.length; rowIndex++) {
                 if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
                     this.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     qtySum += this.riTraceGridData[rowIndex].qtySn;
+                    //floating numbers causing total be round wrong -- checking decimal percision to round out floating point
+                    if (!isFinite(this.riTraceGridData[rowIndex].qtySn)) return 0;
+                    var e = 1, p = 0;
+                    while (Math.round(this.riTraceGridData[rowIndex].qtySn * e) / e !== this.riTraceGridData[rowIndex].qtySn) {
+                        e *= 10; p++;
+                    }
+                    if (p > decimalPercision) {
+                        decimalPercision = p;
+                    }
                 }
             }
+            qtySum = qtySum.toFixed(decimalPercision);
             if (qtySum > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
                 this.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS.replace('%1%', qtySum).replace('%2%', this.domain.modifiedRiIdentRec.riRecord.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
