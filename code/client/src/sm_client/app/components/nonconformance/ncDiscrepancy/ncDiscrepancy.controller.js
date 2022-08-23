@@ -3314,6 +3314,8 @@ class ncDiscrepancyController extends NonconformanceController {
         this.origTraceGridData = angular.copy(this.traceGridData);
         this.traceGridConfig = this.getTraceGridConfig();
         this.assignGridConfig = this.getAssignGridConfig();
+        getGridInstance(this.traceGridContainer).refresh();
+        getGridInstance(this.assignGridContainer).refresh();
     }
 
     clickAllocateDeallocateModalSave() {
