@@ -1,4 +1,4 @@
-// LINT_TAG FB310AB22A83200212374E25E03021243985BE5D01ABCF514C0AB18CA25C5134
+// LINT_TAG A53DDC67E4A75C154D87FFD799359FA7E57E90478BF9DEE1066C3E030A0E53FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5329,7 +5329,7 @@ class ShopFloorExecutionController extends ComponentController {
                             "whoModifiedStep":       this.userData.loginId,
                             "stepOrder":             operationStepObj.stepOrder,
                             "stepOrderSub":          operationStepObj.stepOrderSub,
-                            "businessUnit":          this.userData.businessUnit,
+                            "businessUnit":          operationStepObj.businessUnit,
                             "routeRev":              operationStepObj.routeRev,
                             "mfgQty":                qtyMfg + this.completionQty > operationStepObj.workOrderQty ? operationStepObj.workOrderQty : qtyMfg + this.completionQty,
                             "partNumber":            workOrderObj.partNumber,
