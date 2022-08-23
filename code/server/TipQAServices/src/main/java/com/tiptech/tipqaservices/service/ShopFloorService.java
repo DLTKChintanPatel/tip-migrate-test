@@ -1,4 +1,4 @@
-// LINT_TAG 9B205A73B48C8CE722BBCD44EE3CCCE6D57939C12E867DA4421AC658408B0DAA
+// LINT_TAG 54E884B9697CF2DFDB198483D44F7C42A19D856119C33256259A12B0F4EA478
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3819,6 +3819,13 @@ public class ShopFloorService {
     public WoOperationStepCompletionQtyUpdateResponseDTO updateWoOperationStepBasedOnCompletionQty(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         List<SnAssetCustomData> assetCustomDataList = findSnAssetCustomDataRecordsFromCustomElementDataList(request.getCustomElementsData(), request.getBatchNumber());
+        GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit());
+        //Updating route revision is necessary for the case when the work order or the operation steps get updated elsewhere while current user was working on shop floor
+        //in that case, the client side will send out backdated route revision which will cause issue
+        long latestRouteRev = gWorkOrder != null ? gWorkOrder.getRouteRev().longValue() : request.getRouteRev();
+        logger.error("TCS-2246: Route revision sent from ui: " + request.getRouteRev() + ", latest route revision from api: " + latestRouteRev);
+        request.setRouteRev(latestRouteRev);
+        request.getWorkOrderOperationStep().setRouteRev(latestRouteRev);
         if(request.isSerializedWorkOrder()){
             response= serializedWoCompletionUpdate(request, assetCustomDataList);
         }
@@ -4260,6 +4267,15 @@ public class ShopFloorService {
     private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(Session session, WoOperationStepCompletionQtyUpdateRequestDTO request, WoOperationStepCompletionQtyUpdateResponseDTO response) throws SQLException, Exception{
         logger.debug("QARBON start update mfg qty and status");
         boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep(), session);
+        if(!success) {
+            //As operation update failed, we are not gonna proceed with the followings
+            //throwing exception to rollback all the operations performed before
+            logger.error("TCS-2246: The application could not update the operation step");
+            logger.error("TCS-2246: Work order: " + request.getWorkOrderOperationStep().getWorkOrder() + ", step order: " + request.getWorkOrderOperationStep().getStepOrder()
+                + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub() + ", business unit: " + request.getWorkOrderOperationStep().getBusinessUnit()
+                + ", route_rev: " + request.getWorkOrderOperationStep().getRouteRev());
+            throw new Exception("OPERATION_STEP_UPDATE_FAILED");
+        }
         logger.debug("QARBON end update mfg qty and status");
         UpdateWorkOrderOperationStepsRequestDTO completedParentOpStep = checkUpdateParentOperation(request.getWorkOrderOperationStep(), session);
         boolean isParentOpStepCompleted = !isNullorEmpty(completedParentOpStep.getOperationCode()) && "C".equals(completedParentOpStep.getOperationStatus());
