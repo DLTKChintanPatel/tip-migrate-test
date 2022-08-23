@@ -1,4 +1,4 @@
-// LINT_TAG 1221EDF5096692157CCADC1187927A815617D1C93F6CE8F8B3CD87CA7699B11E
+// LINT_TAG 732CA45E7303431F0BA76D1C187DF0B88DEB5DEB6430EA3FBE509D581575F819
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5913,6 +5913,9 @@ public class ShopFloorService {
         TimeLapseWarningDataResponseDTO response = new TimeLapseWarningDataResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()),  0, "F");
+        if (request.getOperationStepPk() != 0) {
+            operationList = operationList.stream().filter(op -> op.getGWorkOrderOperStepsPk() == request.getOperationStepPk()).collect(Collectors.toList());
+        }
         List<TimeLapseOperationDataForAllBatchesResponseDTO> eventList = new ArrayList<>();
         List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys = new ArrayList<>();
         for(WorkOrderOperationsResponseDTO operation : operationList){
