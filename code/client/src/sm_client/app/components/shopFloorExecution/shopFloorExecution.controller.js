@@ -1,4 +1,4 @@
-// LINT_TAG 5ACC3F6B4B26EC43D4ADCB08733386F76CE562A1B434669BC6B2336EF3E7A34E
+// LINT_TAG 8897435407C2633E8EAA0FCF8454249320CFE2280222D28FC23EC672B0E8BF35
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19628,7 +19628,9 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.domain.showCurrentStepOrderOnlySelected && this.originalViewTimeGridData.length > 0) {
             this.viewTimeGridData = this.originalViewTimeGridData.filter(record =>
                 (record.workOrder == this.domain.currentOperationInfo.woOperationStepRecord.workOrder) &&
-                (record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder));
+                (record.operationCode == this.domain.currentOperationInfo.woOperationStepRecord.operationCode) &&
+                (record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder) &&
+                (record.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub));
         } else {
             this.viewTimeGridData = angular.copy(this.originalViewTimeGridData);
         }
