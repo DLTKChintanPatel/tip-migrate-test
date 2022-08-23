@@ -1,4 +1,4 @@
-// LINT_TAG 224FC811B01B084F0056BC46C249D58499C5068D3AAB61286DB299E3F1A7A7FD
+// LINT_TAG 8897435407C2633E8EAA0FCF8454249320CFE2280222D28FC23EC672B0E8BF35
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2670,6 +2670,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            self.setViewTimeHeader(e.selectedRowKeys.length ? e.selectedRowKeys[0] : null);
         };
         gridConfig.export = {
             "enabled": true
@@ -2814,6 +2815,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setViewTimeHeader(data) {
+        if (this.isNull(data)) {
+            this.ctWoNumber = null;
+            this.ctStepOrder = null;
+            this.ctSubStepOrder = null;
+            this.ctOperationCode = null;
+            return;
+        }
+
         this.ctWoNumber = data.workOrder;
         this.ctStepOrder = data.stepOrder;
         this.ctSubStepOrder = data.stepOrderSub;
