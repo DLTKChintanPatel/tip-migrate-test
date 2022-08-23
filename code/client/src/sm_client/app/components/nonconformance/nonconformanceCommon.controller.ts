@@ -23,8 +23,13 @@ import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
+import { Ncline } from '../../common/dataservice/domain/ncline.model';
+import { NclineD } from '../../common/dataservice/domain/nclineD.model';
+import { NclineC } from '../../common/dataservice/domain/nclineC.model';
+import { NclineCls } from '../../common/dataservice/domain/nclineCls.model';
 
 
+export type NcLineItem = Ncline | NclineD | NclineC | NclineCls;
 export class NonconformanceCommonController extends BaseComponentController {
     siState: string;
     ncRecord: Nonconform;
@@ -37,6 +42,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     goingToStateParam: any;
     alreadyWarnedForClockOn: boolean;
     doExtendChecks: boolean;
+    defaultContacts: any[];
 	constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
 		public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService) {
@@ -135,7 +141,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
-    updateRecordLockWithNewSession(moduleCode: string, lockSn: number): Promise<any> {
+    updateRecordLockWithNewSession(moduleCode: string, lockSn: number): Promise<void> {
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,

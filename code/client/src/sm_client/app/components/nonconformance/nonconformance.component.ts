@@ -9,7 +9,7 @@ import { StateInfoService } from '../../common/stateInfoService/stateInfoService
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
-import { NonconformanceCommonController } from './nonconformanceCommon.controller';
+import { NcLineItem, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import lodash from 'lodash';
@@ -76,12 +76,13 @@ import { SnUpperLevel } from '../../common/dataservice/domain/snUpperLevel.model
 import { UpdateTraceableConfigurationFromNcRequestDTO } from '../../common/dataservice/dto/updateTraceableConfigurationFromNcRequestDTO.model';
 import { NcBaseDTO } from '../../common/dataservice/dto/ncBaseDTO.model';
 import { NcTaskPlanTemplateResponseDTO } from '../../common/dataservice/dto/ncTaskPlanTemplateResponseDTO.model';
-import { CaVoidDataResponseDTO } from '../../common/dataservice/dto/caVoidDataResponseDTO.model';
 import { NonconformanceDTO } from '../../common/dataservice/dto/nonconformanceDTO.model';
 import { NCTypeTaskPLanTemplateRequestDTO } from '../../common/dataservice/dto/nCTypeTaskPLanTemplateRequestDTO.model';
 import { NcTypeTaskPlanTemplate } from '../../common/dataservice/domain/ncTypeTaskPlanTemplate.model';
+import { NcSubscriptionInfoDTO } from '../../common/dataservice/dto/ncSubscriptionInfoDTO.model';
+import { NcProcessReport } from '../../common/dataservice/domain/ncProcessReport.model';
 
-class processReportType implements NcReportRequestDTO {
+class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
 	reportType?: string;
     reportOption?: string;
@@ -98,7 +99,27 @@ class processReportType implements NcReportRequestDTO {
     ncLabelVersion?: number;
     selectedLetters?: string[];
 }
-type ncAuditTrailCustomDataParam = {screenName: string, tableName: string, auditTrailIndex: number, selectedAuditRecord: any}
+type SplitLetterDataType = {
+    lineQty?: number;
+    ncLetter?: string;
+    disposition?: string;
+    causeCode?: string;
+    defectCode?: string;
+    defectLocation?: string;
+    onlyLetter?: string;
+}
+type WorkFlowDataType = {
+    operationCode?: string;
+    stepOrder?: number;
+    stepOrderSub?: number;
+    holdOperationCode?: string;
+    holdStepOrder?: number;
+    holdStepOrderSub?: number;
+    reworkOperationCode?: string;
+    reworkStepOrder?: number;
+    reworkStepOrderSub?: number;
+}
+type NcAuditTrailCustomDataParam = {screenName: string, tableName: string, auditTrailIndex: number, selectedAuditRecord: any}
 @Component({
 	selector: 'nonconformance',
 	templateUrl: './nonconformance.html'
@@ -107,7 +128,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
 	ncTypeListGridContainer: string;
 	ncTypeListGenericName: string;
-    ncTypeListGridConfig: TipGridConfig<any>;
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
     ncTypeListGridHelper: GridHelper;
 	purchasingDetailGridContainer: string;
 	purchasingDetailGenericName: string;
@@ -124,7 +145,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	splitGridContainer: string;
 	splitLetterContainer: string;
 	ncTypeListGridData: NcTypeExtDTO[] = [];
-	ncSubscriptionGridData: any = [];
+	ncSubscriptionGridData: NcSubscriptionInfoDTO[] = [];
 	ncSubscriptionGridConfig: any = null;
 	ncSubscriptionModified: boolean = false;
 	ncSubscriptionModifiedRow: any = null;
@@ -136,7 +157,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	keyDataModified: boolean = false;
 	keyDataModifiedRow: NcKeyDataDTO = null;
 	keyDataSavedRow: NcKeyDataDTO = null;
-	letterDataGridConfig: any = null;
 	auditCustomElementDataObj: any = {};
 	focusId: TipQaUiElementId = null;
 	auditCustomElementDataListByAuditIndex: Map<number, NcCustomData[]> = new Map();
@@ -146,28 +166,27 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	printRelAttachDisable: boolean = false;
 	useSupEmailDisable: boolean = true;
 	partNumberMRUValues: string[];
-	reportTypeList: any = [];
+	reportTypeList: string[] = [];
 	reportTypeDisable: boolean = false;
-	processReport: processReportType;
+	processReport: ProcessReportType;
 	auditCustomElementListByScreenName: Map<string, TipQaUiElement[]> = new Map();
-	auditCustomElementListByAuditIndex: any;
+	auditCustomElementListByAuditIndex: number;
 	isFromNcUIConfig: boolean;
 	customElementData: any;
-    ncProcessReport: any;
+    ncProcessReport: NcProcessReport;
     showSqlDisable: boolean;
     doExtendChecks: boolean;
     isWorkflowManaged: boolean;
     documentReversalAskComments: boolean;
     labelType: string;
-    letterLists: any;
-    filterNcTypeProccessReportListBystatus: any;
+    letterLists: Map<string, number[]>;
+    filterNcTypeProccessReportListBystatus: NcProcessReport[];
     documentReversalNcStatus: string;
     documentReversalCommentModel: string;
     reassignComments: string;
     forceReassignGridData: GApprGroupsToLoginRel[];
     forceReassignGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    ncType: any;
-    defaultContacts: any[];
+    ncType: NcTypeExtDTO;
     thisContext: any;
     canSplitBySerial: boolean;
     canSplitByLot: boolean;
@@ -180,8 +199,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     splitLabel: string;
     splitGridData: TraceableElementDTO[];
     splitGridConfig: TipGridConfig<TraceableElementDTO>;
-    splitLetterConfig: TipGridConfig<any>;
-    splitLetterData: any[];
+    splitLetterConfig: TipGridConfig<SplitLetterDataType>;
+    splitLetterData: SplitLetterDataType[];
     letterValues: string[];
     disabledValues: string[];
     deselecting: boolean;
@@ -199,7 +218,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     validData: boolean;
     saveCustomDataFromOtherModule: boolean;
     isWorkflowReadOnly: boolean;
-    currentWorkflow: any;
+    currentWorkflow: WorkFlowDataType;
     originalNCDrawerView: TipQaUiElement[];
     ncDiscDesc: string;
     ncDispInst: string;
@@ -372,7 +391,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-	populateDataSegmentsForAudit(param: ncAuditTrailCustomDataParam): void {
+	populateDataSegmentsForAudit(param: NcAuditTrailCustomDataParam): void {
         param.screenName = this.getScreenNameByTableNameForAudit(param.tableName);
         let selectedAuditRecord = param.selectedAuditRecord;
         let elementIdList = [];
@@ -451,7 +470,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-    loadAuditCustomElementsData(param: ncAuditTrailCustomDataParam): Promise<boolean> {
+    loadAuditCustomElementsData(param: NcAuditTrailCustomDataParam): Promise<boolean> {
         let elementIdList = [];
         if (this.auditCustomElementListByScreenName && this.auditCustomElementListByScreenName[param.screenName]) {
             elementIdList = this.auditCustomElementListByScreenName[param.screenName].map(element => element.elementId);
@@ -889,7 +908,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let tempNcProcessTypeList = [];
+                    let tempNcProcessTypeList: NcProcessReport[] = [];
                     if (data.processReportList) {
                         tempNcProcessTypeList = data.processReportList.sort((a, b) => a.ncRptTypeOrder - b.ncRptTypeOrder);
                     }
@@ -1231,7 +1250,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
     
-    getNcTypeListGridConfigs(): TipGridConfig<any> {
+    getNcTypeListGridConfigs(): TipGridConfig<NcTypeExtDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTypeListGridContainer);
         gridConfig.columns = this.getNcTypeListGridColumns();
         gridConfig.editing = {
@@ -1829,7 +1848,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-    getTraceableSplitGridConfig(splitLetter: boolean): TipGridConfig<any> {
+    getTraceableSplitGridConfig(splitLetter: boolean): TipGridConfig<SplitLetterDataType|TraceableElementDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(splitLetter ? this.splitLetterContainer : this.splitGridContainer);
         gridConfig.columns = splitLetter ? this.letterSplitColumns() : this.traceableSplitColumns();
         gridConfig.allowColumnReordering = false;
@@ -1975,7 +1994,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         return columns;
     }
 
-    prepareSplitLetterList(): any {
+    prepareSplitLetterList(): SplitLetterDataType[] {
         let response = [];
         if (this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
             response = this.domain.getNcData().nclinesD.map(line => {
@@ -2155,15 +2174,15 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     getLetterLists() {
-        this.letterLists = {};
+        this.letterLists = new Map();
         let nc = this.domain.getNcData();
         if ( nc && nc.serialCreate && nc.serialCreate.length) {
             for (let i = 0; i < nc.serialCreate.length; i++) {
                 let item = nc.serialCreate[i];
-                if (this.letterLists[item.ncLetter]) {
-                    this.letterLists[item.ncLetter].push(item.ncTransactSn);
+                if (this.letterLists.has(item.ncLetter)) {
+                    this.letterLists.get(item.ncLetter).push(item.ncTransactSn);
                 } else {
-                    this.letterLists[item.ncLetter] = [ item.ncTransactSn ];
+                    this.letterLists.set(item.ncLetter, [item.ncTransactSn]);
                 }
             }
         }
@@ -2181,7 +2200,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             let item = selected[i].transactSn;
             for (let j = 0; j < keys.length; j++) {
                 let key = keys[j];
-                let arr = reduceLists[key];
+                let arr = reduceLists.get(key);
                 let ai = arr.findIndex( (val) => {
                     return val == item;
                 });
@@ -2193,7 +2212,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         for (let i = 0; i < keys.length - 1; i++) {
             let key = keys[i];
             if (reduceLists[key].length < 1) {
-                tsn = this.letterLists[key][this.letterLists[key].length - 1];
+                tsn = this.letterLists.get(key)[this.letterLists.get(key).length - 1];
                 letter = key;
                 break;
             }
@@ -2221,7 +2240,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         return message;
     }
 
-    validateSplitByLetter(selectedLetters: any): Promise<number> {
+    validateSplitByLetter(selectedLetters: SplitLetterDataType[]): Promise<number> {
         let splitQty = selectedLetters.map(o=>o.lineQty).reduce((a, b)=>a + b);
         let origNcQty = this.domain.ncData.ncRecord.ncQtyNc;
         let newNcQty = origNcQty - splitQty;
@@ -3802,7 +3821,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-    checkIfSupplierNeeded(currentLineItem: any, causeCodeList: any[], causeCodePopName: string, modalId: string): boolean {
+    checkIfSupplierNeeded(currentLineItem: NcLineItem, causeCodeList: any[], causeCodePopName: string, modalId: string): boolean {
         if (this.ncType.typeSrRate == 'T' && this.ncType.alwChargeSupplierCauseCode == 'F') {
             let causeCodesWithChargeSup = causeCodeList.filter(row => row.causeCode == currentLineItem[causeCodePopName] && row.chargeV == 'T');
             if (causeCodesWithChargeSup.length > 0 && !this.ncRecord.ncSupplier) {
@@ -3976,7 +3995,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     getUserCanViewPage(normalTab: any): boolean {
-        return !objectIsEmpty( normalTab ) && normalTab.accessType != 'N';
+        return !objectIsEmpty(normalTab) && normalTab.accessType != 'N';
     }
 
     openZoomMemoForm(text: string): void {
@@ -4008,7 +4027,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
-    canEditThisRecord(record: any): boolean {
+    canEditThisRecord(record: Nonconform): boolean {
         let setup = this.domain.ncData.ncTypeObject;
         let currentLoginId = this.userData.loginId;
         return !(record && setup && currentLoginId && record.ncStatus == 'WCL'
@@ -4078,7 +4097,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         && lodash.get(this, 'userData.menuAccessMap.SNfrmSnConfiguration5.accessType', null) == 'E';
     }
 
-    isDispositionPromptForConfigUpdate(ncLineItem: any, dispCodeList: any): boolean {
+    isDispositionPromptForConfigUpdate(ncLineItem: NcLineItem, dispCodeList: any): boolean {
         let dispositionCode = lodash.get(ncLineItem, 'disposition');
         let dispCodeObj = dispCodeList.find(item => item.disCode == dispositionCode);
         return dispCodeObj && dispCodeObj.promptForConfigUpdate == 'T';
@@ -4312,7 +4331,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-    getDocRevision(ncLineItem: any, ncLineList: any): any {
+    getDocRevision(ncLineItem: any, ncLineList: any[]): any {
         let docRevision = 0;
         if (ncLineItem && ncLineList) {
             for (let i = 0; i < ncLineList.length; i++) {
@@ -4379,7 +4398,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             });
     }
 
-    checkDispositionCodeTaskPlanRelExists(disposition: any, ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[]) {
+    checkDispositionCodeTaskPlanRelExists(disposition: string, ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[]) {
         let dispCodeRelExist = 'F';
         lodash.forEach(ncTypeTaskPlanTemplates, (property) => {
             if (lodash.get(property, "disposition") === disposition) {
@@ -4389,7 +4408,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         return dispCodeRelExist;
     }
 
-    isNCDescriptionTaskPlanTextRequired(detailTaskPlanReq: string, disposition: any, ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[]) {
+    isNCDescriptionTaskPlanTextRequired(detailTaskPlanReq: string, disposition: string, ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[]) {
         this.ncRecord = this.domain.getNcData().ncRecord;
         return detailTaskPlanReq === 'T' && (!this.domain.getNcType().activateTaskPlanningDis || this.domain.getNcType().activateTaskPlanningDis === 'F')
         && this.checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) === 'T';
