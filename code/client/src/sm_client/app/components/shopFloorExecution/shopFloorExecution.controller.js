@@ -1,4 +1,4 @@
-// LINT_TAG FB3046DC584ECE327D344920AC30EAA8C4735F735447F6F0C477A52F6E108851
+// LINT_TAG EECBCCC3AB3A85A78824515E5096A6EBDCB6A7B1597417914611AB03E31FCC0E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -189,6 +189,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.issuedQuantityMap = new Map();
         this.domain.sfeClockWarningShownOnStateChange = false;
         this.ignoreActionItemValidationWhenCompleting = false;
+        this.domain.completionMemoTextCache = null;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -4506,7 +4507,7 @@ class ShopFloorExecutionController extends ComponentController {
         // if(this.priorStepOrdersIncomplete()) {
         //     return;
         // }
-
+        this.domain.completionMemoTextCache = [];
         if (!this.domain.workOrderSerializable) {
             if (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0) {
                 this.domain.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -7381,8 +7382,17 @@ class ShopFloorExecutionController extends ComponentController {
             "rStatus":      'A',
             "mtsn":         mtsn
         };
+
+        let cacheKey = params.businessUnit + '_' + params.moduleType + '_' + params.rStatus + '_' + params.mtsn;
+        if (this.domain.completionMemoTextCache != null && this.domain.completionMemoTextCache[cacheKey]) {
+            $log.info('completionMemoTextCache-HIT', cacheKey);
+            return Promise.resolve(angular.copy(this.domain.completionMemoTextCache[cacheKey]));
+        }
         return this.dataService.getMemoText(params).then(data => {
             if (data.data) {
+                if (this.domain.completionMemoTextCache != null) {
+                    this.domain.completionMemoTextCache[cacheKey] = angular.copy(data.data);
+                }
                 return data.data;
             }
         });
