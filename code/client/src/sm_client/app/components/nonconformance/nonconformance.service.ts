@@ -51,11 +51,11 @@ export class NonconformanceService {
     constructor ( private dataService: DataService, private angularDataService: AngularDataService ) {
     }
 
-    getNcTypeList (modLinkFrom: string, typeSrClass: string) {
+    getNcTypeList (modLinkFrom?: string, typeSrClass?: string) {
         let userData = this.dataService.getUser().getUserData();
         let request: NcTypeRequestDTO = {
             "businessUnit": userData.businessUnit,
-            "modLinkFrom":  modLinkFrom,
+            "modLinkFrom":  modLinkFrom ? modLinkFrom : "NC",
             "typeSrClass":  typeSrClass ? typeSrClass : "",
         };
         return this.angularDataService.getNcTypeList(request).pipe(map(result => result.body));

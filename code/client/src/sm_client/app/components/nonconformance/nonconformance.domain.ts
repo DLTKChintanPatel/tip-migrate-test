@@ -15,7 +15,7 @@ import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.c
 import { NcProcessReport } from '../../common/dataservice/domain/ncProcessReport.model';
 import { GetNcTypeToNcProcessReportTypeDTO } from '../../common/dataservice/dto/getNcTypeToNcProcessReportTypeDTO.model';
 import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
-import { TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CaPwadmin } from '../../common/dataservice/domain/caPwadmin.model';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
@@ -51,7 +51,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     ncRecord: Nonconform;
     failedLinkedRecMessage: string;
     childNcNotSaved: boolean;
-    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     updateTcModalRecord: any;
     dispositionNeedsToBeSaved: boolean;
     lockedByOther: boolean;
@@ -76,8 +76,8 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     recordLockStatusMessage: string;
     externalDomain: any;
     dispositionManagerDispositionChanged: boolean;
-    sfeWorkOrder: string;
-    sfeOperation: string;
+    sfeWorkOrder: any;
+    sfeOperation: any;
     sfeClockState: SfeClock;
     stateToReturn: string;
     parentncsn: number;
@@ -189,7 +189,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.failedLinkedRecMessage = "";
         this.hasCaNumber = false;
         this.childNcNotSaved = false;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
         this.updateTcModalRecord = {};
         this.currentNcRecordIndex = 0;
         this.currentGridResults = [];

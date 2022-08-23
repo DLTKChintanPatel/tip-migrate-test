@@ -16,15 +16,6 @@ export class NcListService {
     constructor(private angularDataService: AngularDataService, private dataService: DataService) {
     }
 
-    getNcTypeList() {
-        let userData = this.dataService.getUser().getUserData();
-        let request: NcTypeRequestDTO = {
-            "businessUnit": userData.businessUnit,
-            "modLinkFrom":  'NC'
-        };
-        return this.angularDataService.getNcTypeList(request).pipe(map(result => result.body));
-    }
-
     validateApprovedGrp(param: ValidateApprovedGrpRequestDTO) {
         return this.angularDataService.validateApprovedGrp(param).pipe(map(result => result.body));
     }

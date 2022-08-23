@@ -1117,7 +1117,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     cancelChanges(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
                 this.domain.isNcUpdating = false;
                 this.domain.isNcCreating = false;
@@ -1174,13 +1174,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     saveData(): void {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent("NC_RECORD_SAVE");
         });
     }
 
     process(): void {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent("NC_RECORD_PROCESS");
         });
     }

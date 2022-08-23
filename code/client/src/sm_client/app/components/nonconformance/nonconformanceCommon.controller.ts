@@ -64,7 +64,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 			}
 			this.domain.isShopFloorNc = this.stateInfoService.getCurrentState().includes('shopfloorexecution');
 			this.domain.externalCreateFlag = (!this.domain.isShopFloorNc);
-			this.domain.allAttachmentBarSettings = [];
+			this.domain.allAttachmentBarComponents = [];
 			this.domain.updateTcModalRecord = {};
 			this.domain.isNcUpdating = false;
 			this.domain.isNcCreating = false;
@@ -501,7 +501,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     clearSelectedLetterAndLine(): void {
-        this.domain.currentSelectedLine = "";
+        this.domain.currentSelectedLine = -1;
         this.domain.currentSelectedLetter = "";
     }
 

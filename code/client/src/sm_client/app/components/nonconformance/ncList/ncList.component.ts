@@ -259,7 +259,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     getNcTypeKeyList(): void {
-        this.ncListService.getNcTypeList()
+        this.nonconformanceService.getNcTypeList()
             .subscribe(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
