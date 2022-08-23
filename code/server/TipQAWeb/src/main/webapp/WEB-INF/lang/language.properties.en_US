@@ -11443,3 +11443,4 @@ OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE=Open Nonconformance (%1%) exist for the fo
 PART_NUMBER_ON_HOLD = Part Number: %1% on Hold
 SPLIT_CURRENT_RECORD_MULTIPLE_SPLIT_WARNING = Do you wish to split the current record into one or more new records?
 NUMBER_OF_SPLIT_RECORDS_TO_CREATE = Number of Split Records to Create
+OPERATION_STEP_UPDATE_FAILED = Operation Step Update Failed
