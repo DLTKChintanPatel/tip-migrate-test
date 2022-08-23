@@ -2163,7 +2163,7 @@ saml.keystore.alias.password = ${aliasPassword}
 		removeAbandonedOnBorrow="true"
 		removeAbandonedOnMaintenance="true"
 		timeBetweenEvictionRunsMillis="600000"
-		removeAbandonedTimeout="60" 
+		removeAbandonedTimeout="600" 
 		/&gt;
 &lt;/Context&gt;</text>
             <ruleList>
@@ -2212,7 +2212,7 @@ saml.keystore.alias.password = ${aliasPassword}
 		removeAbandonedOnBorrow="true"
 		removeAbandonedOnMaintenance="true"
 		timeBetweenEvictionRunsMillis="600000"
-		removeAbandonedTimeout="60" 
+		removeAbandonedTimeout="600" 
 		/&gt;
 &lt;/Context&gt;
 </text>
