@@ -11441,3 +11441,5 @@ INVALID_EMAIL_ADDRESS = Invalid Email Address
 OPEN_NC_EXIST_FOR_INSPECTION=Open Nonconformance (%1%) exist for the following Serial Numbers (%2%). The Inspection cannot be completed with Open Nonconformance
 OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE=Open Nonconformance (%1%) exist for the following Serial Numbers (%2%). Do you wish to continue to complete the Inspection?
 PART_NUMBER_ON_HOLD = Part Number: %1% on Hold
+SPLIT_CURRENT_RECORD_MULTIPLE_SPLIT_WARNING = Do you wish to split the current record into one or more new records?
+NUMBER_OF_SPLIT_RECORDS_TO_CREATE = Number of Split Records to Create
