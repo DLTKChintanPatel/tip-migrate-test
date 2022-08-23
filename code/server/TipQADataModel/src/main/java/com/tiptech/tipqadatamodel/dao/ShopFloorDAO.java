@@ -1,4 +1,4 @@
-// LINT_TAG AAFB45C902BF10F264EAFCC08C1F79930B7F535597988ABA49C9561AC1BBEB7D
+// LINT_TAG 7ED199DD1F1A9354B27840C96CF9CDE9FC41A43F8FA89E8B857A2095E529F2F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3540,7 +3540,7 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SnCustomData.class, conditions);
     }
 
-    public List<DataSegmentExportDTO> getDataSegmentExportListing(QueryOptionsDTO qOptions, String businessUnit) throws SQLException {
+    public List<DataSegmentExportDTO> getDataSegmentExportListing(QueryOptionsDTO qOptions, String businessUnit, List<String> businessUnitList) throws SQLException {
         StringBuilder sql = new StringBuilder(4096);
         getSelectListForDataSegmentExportQuery(sql);
 
@@ -3572,6 +3572,7 @@ public class ShopFloorDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
 
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
@@ -3659,11 +3660,18 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
         sql.append(" 	AND SN_TRANS_HIST.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
         sql.append(" 	AND SN_TRANS_HIST.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
-        sql.append(" 	AND G_WORK_ORDERS.ROUTE_REV = G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV \n");
         sql.append(" 	AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sql.append("    AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
+        sql.append(" (  SELECT MAX (mxstep.STEP_SN) \n ");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS mxstep \n ");
+        sql.append(" WHERE     mxstep.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n ");
+        sql.append(" AND mxstep.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n ");
+        sql.append(" AND mxstep.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n ");
+        sql.append(" GROUP BY mxstep.GROUP_ID) \n ");
+        sql.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
         sql.append(" JOIN G_OPERATION G_OPERATION ON \n");
         sql.append(" 	G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
-        sql.append(" 	AND G_OPERATION.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sql.append(" 	AND G_OPERATION.BUSINESS_UNIT IN (:businessUnitList) \n");
         sql.append(" 	AND ((G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER \n");
         sql.append(" 	AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n");
         sql.append(" 	OR (G_OPERATION.PLAN_NUMBER = 0 \n");
@@ -3675,7 +3683,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 		G_OPERATION go3 \n");
         sql.append(" 	WHERE \n");
         sql.append(" 		go3.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
-        sql.append(" 		AND go3.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sql.append(" 		AND go3.BUSINESS_UNIT IN (:businessUnitList) \n");
         sql.append(" 		AND go3.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER \n");
         sql.append(" 		AND go3.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION))) \n");
         sql.append(" JOIN G_UI_ELEMENTS G_UI_ELEMENTS ON \n");

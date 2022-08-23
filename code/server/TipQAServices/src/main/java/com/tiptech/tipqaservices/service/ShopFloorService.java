@@ -1,4 +1,4 @@
-// LINT_TAG 54E884B9697CF2DFDB198483D44F7C42A19D856119C33256259A12B0F4EA478
+// LINT_TAG 1221EDF5096692157CCADC1187927A815617D1C93F6CE8F8B3CD87CA7699B11E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7671,7 +7671,8 @@ public class ShopFloorService {
     public DataSegmentExportListResponseDTO getDataSegmentExportListing(QueryRequestDTO request) throws Exception{
         DataSegmentExportListResponseDTO response = new DataSegmentExportListResponseDTO();
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        List<DataSegmentExportDTO> segmentListing = shopFloorDAO.getDataSegmentExportListing(qOptions, userInfo.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<DataSegmentExportDTO> segmentListing = shopFloorDAO.getDataSegmentExportListing(qOptions, userInfo.getBusinessUnit(), businessUnitList);
         deriveDataSegmentSpecificFieldsFromSegmentListing(segmentListing);
         response.setDataSegmentListing(segmentListing);
         return response;
