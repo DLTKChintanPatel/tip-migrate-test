@@ -1,4 +1,4 @@
-// LINT_TAG 2FB6560FAD5727456702D241B8208F14ED62BDC4B26A0FBF50878B90A86C1820
+// LINT_TAG C0BC81D0800EB80FC27D09B92E12EE574459E387074FB981B20CDAE8BCE9F956
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2302,10 +2302,16 @@ public class TrainingManagementService {
     public PersonnelToDeptNumResponseDTO getDeptNumByPersonnelId(PersonnelToDeptNumRequestDTO req) {
         PersonnelToDeptNumResponseDTO response = new PersonnelToDeptNumResponseDTO();
         if (!isNullorEmpty(req.getPersonnelId())) {
-            TmPersonnel personnelId = trainingManagementDAO.getActiveTmPersonnelByPersonnelId(req.getPersonnelId(), userInfo.getLoginId());
-            if(personnelId != null) {
-                TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(personnelId.getPisn(), req.getBusinessUnit());
-                response.setDeptNum(tmPersonnelBum.getDeptNum());
+            List<TmPersonnel> personnelIdList = trainingManagementDAO.getActiveTmPersonnelByPersonnelId(req.getPersonnelId());
+            if(personnelIdList != null && personnelIdList.size() > 0) {
+                List<String> deptNumList = new ArrayList<>();
+                for (TmPersonnel personnelId : personnelIdList) {
+                    TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(personnelId.getPisn(), req.getBusinessUnit());
+                    if ("T".equals(tmPersonnelBum.getInstructor())) {
+                        deptNumList.add(tmPersonnelBum.getDeptNum().toUpperCase());
+                    }
+                }
+                response.setDeptNumList(deptNumList);
             }
         }
         return response;
