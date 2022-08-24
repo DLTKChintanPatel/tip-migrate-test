@@ -1,4 +1,4 @@
-// LINT_TAG C642CB23E8A09531CBFE1E8C22CD30CF500FB369843F3362A1F38169A9A91FA0
+// LINT_TAG CE0A2AFCCB1DAC8F598B2A088665E4C15DE076F33BC19EC5425BA2ECE06AFEBE
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -582,10 +582,10 @@ class IpInspectInspectController extends IpInspectController {
                         }
 
                         if ( e.dataField == "passQty" ) {
-                            self.showWarning(e, args, self, "passQty");
+                            self.showWarningForPassFail(e, args, self, "passQty");
                         }
                         if ( e.dataField == "failQty" ) {
-                            self.showWarning(e, args, self, "failQty");
+                            self.showWarningForPassFail(e, args, self, "failQty");
                         }
                         if ( e.dataField == "operationStatus" ) {
                             $log.info( 'onValueChanged', args );
@@ -3618,7 +3618,7 @@ class IpInspectInspectController extends IpInspectController {
             }
         });
     }
-    showWarning(e, args, self, key) {
+    showWarningForPassFail(e, args, self, key) {
         $log.info( 'onValueChanged', args );
         if (self.ipType.alwPfEdAftMeas == 'P') {
             self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING");
@@ -3638,14 +3638,15 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     updateValue(e, args, self, key) {
-        e.row.data[key] = args.value;
-        self.dataModified();
-        self.setHasChanged();
-        for (let i = 0; i < self.ipInspectInspectionGridData.length; i++) {
-            if (self.ipInspectInspectionGridData[i].pk == e.row.data.pk) {
-                self.ipInspectInspectionGridData[i][key] = args.value;
-                self.criteriaStatusUpdate(self.ipInspectInspectionGridData[i]);
-                self.attributeUpdate(self.ipInspectInspectionGridData[i]);
+        if (self.ipInspectInspectionGridData) {
+            e.row.data[key] = args.value;
+            self.dataModified();
+            self.setHasChanged();
+            let modifiedRow = self.ipInspectInspectionGridData.find(({ pk }) => pk === e.row.data.pk);
+            if (modifiedRow) {
+                modifiedRow.key = args.value;
+                self.criteriaStatusUpdate(modifiedRow);
+                self.attributeUpdate(modifiedRow);
             }
         }
     }

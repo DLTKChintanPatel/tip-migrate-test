@@ -1,4 +1,4 @@
-// LINT_TAG 157BEB59209F939EC2589BAB86E3D0036C0CD7B0D947D36F06FCD77D9DF4785F
+// LINT_TAG 76A0B04530086D883983642CD7DE6D20037B8D095332D6B8CBE06DB85EDB22C3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,7 +16,7 @@ import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPop
 var inputElem = null;
 
 class ReceivingInspectionCriteriaController extends ReceivingInspectionController {
-    constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, $compile, receivingInspectionService, messageDialogBoxService, notificationService, riParametersDomain) {
+    constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, $compile, receivingInspectionService, messageDialogBoxService, notificationService) {
         super("receivingInspectionCriteria", receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, true, notificationService);
         this.scope = $scope;
         this.location = $location;
@@ -57,7 +57,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         let self = this;
         this.firstLoad = true;
-        this.riParametersDomain = riParametersDomain;
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
             this.firstLoad = true;
             self.setEditingStatus();
@@ -839,10 +838,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
 
                             if (e.dataField == "passQty") {
-                                self.showWarning(e, args, self, 'passQty');
+                                self.showWarningForPassFail(e, args, self, 'passQty');
                             }
                             if (e.dataField == "failQty") {
-                                self.showWarning(e, args, self, 'failQty');
+                                self.showWarningForPassFail(e, args, self, 'failQty');
                             }
                             if (e.dataField == "operationStatus") {
                                 $log.info('onValueChanged', args);
@@ -3772,7 +3771,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
         });
     }
-    showWarning(e, args, self, key) {
+    showWarningForPassFail(e, args, self, key) {
         $log.info( 'onValueChanged', args );
         if (self.domain.riSetup.alwPfEdAftMeas == 'P') {
             self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING");
@@ -3791,14 +3790,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         }
     }
     updateValue(e, args, self, key) {
-        $log.info('onValueChanged', args);
-        e.row.data[key] = args.value;
-        self.dataModified();
-        self.processRIResultFields(key, args.value, e);
-        for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
-            if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
-                self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
-                self.attributeUpdate(self.domain.RICriteriaListData[c]);
+        if (self.domain.RICriteriaListData) {
+            $log.info('onValueChanged', args);
+            e.row.data[key] = args.value;
+            self.dataModified();
+            self.processRIResultFields(key, args.value, e);
+            let modifiedRow = self.domain.RICriteriaListData.find(({ riResultPk }) => riResultPk === e.row.data.riResultPk);
+            if (modifiedRow) {
+                self.criteriaStatusUpdate(modifiedRow);
+                self.attributeUpdate(modifiedRow);
             }
         }
     }
