@@ -1,10 +1,11 @@
-// LINT_TAG 2CE5B344BC9F03409BA61049060001AF23549EE85C73065E1A07C49C744114E
+// LINT_TAG E8D477201C723D6BD5F3EC47A4345797BBE67AFE10A6EAF3FA351B32AC43DED0
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
 import GridController, { getGridInstance, gridDeleteRow, gridDoubleClick, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../../grid/grid.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class TmClassSchedulingController extends ComponentController {
     constructor ( name, dataService, tmclassschedulingdomain, tmclassschedulingservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService ) {
@@ -419,7 +420,7 @@ class TmClassSchedulingController extends ComponentController {
     }
 
     getInstructorsDeptNum() {
-        this.domain.deptNum = null;
+        this.domain.deptNumList = [];
         if (this.domain.currentSelectedRecord) {
             let params = {
                 "personnelId":  this.domain.currentSelectedRecord.instructorId,
@@ -429,7 +430,10 @@ class TmClassSchedulingController extends ComponentController {
                 if (data.data.message) {
                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.deptNum = data.data.deptNum;
+                    this.domain.deptNumList = data.data.deptNumList ? data.data.deptNumList : [];
+                    this.domain.deptNumList.forEach(deptNum => {
+                        deptNum = lodash.toUpper(deptNum);
+                    });
                 }
             });
         }
