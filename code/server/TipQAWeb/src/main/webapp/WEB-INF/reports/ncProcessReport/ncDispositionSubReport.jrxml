@@ -256,7 +256,6 @@
 			</textField>
 		</band>
 		<band height="40" splitType="Stretch">
-			<printWhenExpression><![CDATA[new Boolean($F{attachment}!= null && $F{attachment}.isEmpty())]]></printWhenExpression>
 			<staticText>
 				<reportElement mode="Opaque" x="1" y="0" width="555" height="18" backcolor="#A1A1A1" uuid="104a2e65-4e4a-4d8d-a4c8-1022d09c4dc8">
 					<printWhenExpression><![CDATA[new Boolean($F{attachment}!= null)]]></printWhenExpression>
