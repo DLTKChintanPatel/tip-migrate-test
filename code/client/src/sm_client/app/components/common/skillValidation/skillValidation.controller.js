@@ -1,4 +1,4 @@
-// LINT_TAG 6B19E4CE91D44D2865440F06C0E8BF384ABD28B5135586B453225B6AEEA8BFD1
+// LINT_TAG A1E7A694E3636B8D4FE67A1A7BEF82400DC2B0E9392BEE5BD801E7EBE2F8D2F7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -175,13 +175,13 @@ class SkillValidationController {
                 if (lacksSkill) {
                     if (this.userData.samlUser === true) {
                         this.skillLevelOverrideListData = [];
-                        // SAML USER - check skill already override for current user 
+                        // SAML USER - check skill already override for current user
                         let params = {
-                            "modLinkFrom": lookupParams.modLinkFrom,
-                            "modLinkPk": lookupParams.valueSn,
+                            "modLinkFrom":   lookupParams.modLinkFrom,
+                            "modLinkPk":     lookupParams.valueSn,
                             "overriddenFor": this.userData.loginId,
-                            "businessUnit": this.userData.businessUnit,
-                        }
+                            "businessUnit":  this.userData.businessUnit,
+                        };
                         this.dataService.checkSkillOverride(params).then(data => {
                             if (data.data.message) {
                                 self.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
@@ -192,9 +192,9 @@ class SkillValidationController {
                                     console.log("hasbeenOverriden");
                                     let overrideCommentsText;
                                     let params1 = {
-                                        "moduleType": lookupParams.module,
-                                        "rStatus": "A",
-                                        "mtsn": this.skillLevelOverrideListData[0].overrideMtsn,
+                                        "moduleType":   lookupParams.module,
+                                        "rStatus":      "A",
+                                        "mtsn":         this.skillLevelOverrideListData[0].overrideMtsn,
                                         "businessUnit": this.skillLevelOverrideListData[0].businessUnit
                                     };
                                     this.dataService.getMemoText(params1).then(data => {
@@ -208,12 +208,10 @@ class SkillValidationController {
                                     angular.element("#skillLevelModal").modal("show");
                                 }
                             }
-
                         });
                     } else {
                         angular.element("#skillLevelModal").modal("show");
                     }
-
                 } else {
                     parentScope.skillValidationDone(true);
                     angular.element("#skillLevelModal").modal("hide");
