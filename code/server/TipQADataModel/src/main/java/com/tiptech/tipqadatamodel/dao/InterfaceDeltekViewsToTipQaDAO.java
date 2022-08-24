@@ -1,4 +1,4 @@
-// LINT_TAG 70CB34C77A5D47E3B5870DD8EF48CEF10C4B2A5BA7AAA93E8DC2AAE658CD539B
+// LINT_TAG B18E4BD3E1AD647B8686A043F669D8E67CA5738FCC1321BDC5D2066C2E17DE5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1707,6 +1707,35 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             }
         }
         return  hostSnAssign;
+    }
+
+    public List<Object[]> getHostSnAssignExists(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                           String viewName, AgentInfoDTO agentInfo,
+                                           String workOrder, String partNumber) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT 1 FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        sql.append(" AND WORK_ORDER = :workOrder ");
+        sql.append(" AND PART_NUMBER = :partNumber ");
+        addHostOrganizationFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql, agentInfo);
+        Session session = null;
+        List<Object[]> hostLotAssign;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("workOrder", workOrder);
+            query.setParameter("partNumber", partNumber);
+            addHostOrganizationQueryParamValue(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
+            hostLotAssign = query.list();;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostLotAssign;
     }
 
     public List<Object[]> getHostOperationSteps(SessionFactory sessionFactory, String viewName,
