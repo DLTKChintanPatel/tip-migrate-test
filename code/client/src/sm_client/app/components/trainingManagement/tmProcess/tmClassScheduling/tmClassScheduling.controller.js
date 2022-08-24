@@ -1,4 +1,4 @@
-// LINT_TAG E8D477201C723D6BD5F3EC47A4345797BBE67AFE10A6EAF3FA351B32AC43DED0
+// LINT_TAG 8B876146D7B80ED5B3539B6E2D20F5875D42EA7A433A0392E914A56EA161A941
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -130,7 +130,7 @@ class TmClassSchedulingController extends ComponentController {
                             }
                             this.userAcceptedAllWarnings = false;
                             this.domain.saveCancel();
-                            this.segmentScope.$broadcast('RECORD_CHANGED');
+                            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
                         }
                     } );
             });
