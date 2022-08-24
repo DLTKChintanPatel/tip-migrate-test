@@ -1,4 +1,4 @@
-// LINT_TAG 306A2471D045626C2962EC885E63150FD7D85A547A0F66F2A2DA7C708949734F
+// LINT_TAG 1A5682014F46909C555881E16A07B5EF63E229B12279997FCBA32A1C5CD5C84F
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -139,6 +139,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             (this.domain.current.gridData[this.domain.current.recordIndex].manufacturingPlanRequired != "T"
             || (this.domain.current.gridData[this.domain.current.recordIndex].planNumber
                 && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
+            /*There has been another get instruction api call for operation completion process on shopFloorExecution.controller
+            (method name: loadInstCustomElements()), any parameter chagnes made to this request object should be reflected to that
+            method also to keep things consistent */
             let request = {
                 "operationCode":          this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "opcodeRevision":         this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
@@ -152,9 +155,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 "businessUnit":           this.userData.businessUnit,
                 'planNumber':             this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
                 'planRevision':           this.domain.currentOperationInfo.woOperationStepRecord.planRevision,
-                'checkChangeEventNumber': this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(),
-                "changeEventNumber":      this.isCurrentSelectedWorkOrderInProcessOfChangeEvent() ? this.domain.selectedWorkOrderData.changeEventNum - 1 : this.domain.selectedWorkOrderData.changeEventNum,
-                'isFromSFEInstruction':   true
+                'checkChangeEventNumber': this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(this.domain.selectedWorkOrderData),
+                "changeEventNumber":      this.getChangeEventNumberForFetchingSpecInst(this.domain.selectedWorkOrderData),
+                'isFromSFEInstruction':   true,
+                'goperationHistPk':       this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
             };
 
             this.instructionService.getSFEInstructionData( request )
@@ -1303,7 +1307,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             if (this.domain.currentOperationInfo.woOperationStepRecord &&
                 this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
                 let params = {
-                    "businessUnit": this.userData.businessUnit,
+                    "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
                     "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
                 };
                 return this.instructionService.getMinStepSn(params).then(data => {

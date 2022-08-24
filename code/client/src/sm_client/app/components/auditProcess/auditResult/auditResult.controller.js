@@ -1,4 +1,4 @@
-// LINT_TAG 9DE7A4886D06E6B29085E00B4EBF91E641B1AB0472DD56F885AD08FBC8B21983
+// LINT_TAG 7988B7CC67687A3E8C3C5051E1BF62D3547B5C25973020FFC40CD1CD6C27F817
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1306,6 +1306,9 @@ class AuditResultController extends AuditProcessController {
                         this.gridCanEdit = false;
                     }
                     this.auditCriteriaAndDetails = data;
+                    if (!this.objectIsEmpty(data.amType)) {
+                        this.domain.setAmType(data.amType);
+                    }
                     this.isAuditApprReq = this.auditCriteriaAndDetails.amType.reqApprovalBeforeComplete;
                     this.domain.auditCriteriaAndDetails = this.auditCriteriaAndDetails;
                     this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
@@ -2669,7 +2672,7 @@ class AuditResultController extends AuditProcessController {
             angular.element('#warningMess').modal('show');
             return;
         }
-        if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.defaultContacts || this.defaultContacts.length == 0)) {
             this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
             angular.element('#warningMess').modal('show');
             return;

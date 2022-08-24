@@ -1,4 +1,4 @@
-// LINT_TAG 92C41D97E85D29783445655DAED4C5703D7FF646CD323653F241F51DF6A65B31
+// LINT_TAG B7ADE8D238CC2AF15620BEF5C18FE9A93D69DB108478C7DBC454AB2904D996C1
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -374,9 +374,10 @@ class MDWorkOrderController extends MasterDataController {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.domain.selectedListRow.rstatus = "A";
                     let params = {
-                        "businessUnit":    this.userData.businessUnit,
-                        "isNew":           false,
-                        "workOrderRecord": this.convertDatesForServer(this.domain.selectedListRow)
+                        "businessUnit":        this.userData.businessUnit,
+                        "isNew":               false,
+                        "workOrderRecord":     this.convertDatesForServer(this.domain.selectedListRow),
+                        "skipSpecificRouting": true
                     };
                     this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
                         if (data.data.message) {

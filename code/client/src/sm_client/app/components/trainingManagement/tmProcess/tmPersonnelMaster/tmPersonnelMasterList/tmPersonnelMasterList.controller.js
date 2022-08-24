@@ -1,9 +1,10 @@
-// LINT_TAG 5122343D708422B20A2F8334287B7421EDEA00A5413B018F81E104891900B336
+// LINT_TAG 2FA3F0BFBC77A35EE44D1BBA0A529E82546CD0CC62CB98941A66D259D26FE254
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, activatePivotGrid, updatePivotGridConfig, getAllSortOptions } from './../../../../grid/grid.controller';
+import lodash from 'lodash';
 
 class TmPersonnelMasterListController extends TmPersonnelMasterController {
     constructor ( tmPersonnelMasterListService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
@@ -219,6 +220,9 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                 this.pivotGridConfig = {};
                 this.loadPivotGrid = false;
                 this.domain.originalGridData = data.tmPersonnelDTO;
+                this.domain.originalGridData.forEach(item => {
+                    item.deptNum = lodash.toUpper(item.deptNum);
+                });
                 if (this.domain.originalGridData) {
                     for (var i = 0; i < this.domain.originalGridData.length; i++) {
                         this.domain.originalGridData[i].dateHired = this.frmtDateToDate( this.domain.originalGridData[i].dateHired );

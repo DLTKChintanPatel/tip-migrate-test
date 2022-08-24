@@ -1,4 +1,4 @@
-// LINT_TAG 1E0A6F49B1A4D8BD6D722E3162059F5CC5637E7C52F77697ADE5368470CBE29B
+// LINT_TAG 6563CA50D256A2C3A733F3714CC1C755FA20DFC508FBD4DE5BDCD9538B96D747
 /**
  * Base controller class
  */
@@ -479,7 +479,8 @@ class ComponentController {
         $log.info("Component Logout");
         let user = this.getUser();
         if (dologout) {
-            this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
+            // delete logged in users was moved to logout service
+            //this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
             this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
             if (this && this.userData && this.userData.samlUser) {
                 this.samlUserLogout();
@@ -490,8 +491,54 @@ class ComponentController {
 
     samlUserLogout() {
         $log.info("Saml Logout");
-        window.localStorage.clear();
+        this.clearLocalStorage();
         window.location.replace("../saml/logout");
+    }
+
+    clearLocalStorage() {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
+        window.localStorage.removeItem('ncNumber');
+        window.localStorage.removeItem('siteCode');
+        window.localStorage.removeItem('supplierNumber');
+        window.localStorage.removeItem('securityGroups');
+        window.localStorage.removeItem('modLinkFrom');
+        window.localStorage.removeItem('modLinkPk');
+        window.localStorage.removeItem('supervisorLoginId');
+        window.localStorage.removeItem('validateSuperviseOverride');
+        window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+        window.localStorage.removeItem('overConsumptionWarningDetail');
     }
 
     cleanup(eventType) {
@@ -3081,6 +3128,7 @@ class ComponentController {
     }
 
     getSFEUrlFromSFEMenuItem(menuItem) {
+        let sfeLoadUrl = "";
         for (let item of menuItem) {
             if (item.menuName != this.vari[0].SET_UP) {
                 sfeLoadUrl = this.findAndSetSFELoadURL(item.ul, null);
@@ -3236,6 +3284,19 @@ class ComponentController {
             warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
         }
         this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    getServerIpAddress() {
+        if (this.dataService.getServerIpAddress() != "") {
+            return Promise.resolve(this.dataService.getServerIpAddress());
+        } else {
+            return this.dataService.getServerIpInfo().then(data => {
+                let protocol = window.location.href.startsWith("https://") ? "https://" : "http://";
+                let address = protocol + data.data.ipAddress + ":" + data.data.port;
+                this.dataService.setServerIpAddress(address);
+                return address;
+            });
+        }
     }
 }
 

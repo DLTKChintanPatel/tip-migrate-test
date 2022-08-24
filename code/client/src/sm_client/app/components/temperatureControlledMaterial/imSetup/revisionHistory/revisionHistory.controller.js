@@ -1,4 +1,4 @@
-// LINT_TAG 5B823C161B0BDF471D8ABB24253ABD330E9482A52626FE3CD8AFFF8A2F77506A
+// LINT_TAG F472D96068AC0E99B16D77F08765B6DEBF58FB940D1D2DE20893BCF9DC9FC6E7
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -55,6 +55,8 @@ class RevisionHistoryController extends ImSetupController {
                 this.domain.currentSelectedRecord = this.domain.currentImSetupGridResults[0];
                 if (!this.domain.currentSelectedRecord) {
                     this.domain.currentSelectedRecord = {};
+                } else {
+                    this.loadExcludedLoactionList();
                 }
             } else {
                 dataGrid.selectRows([ this.domain.currentSelectedRecord ]);
@@ -66,6 +68,7 @@ class RevisionHistoryController extends ImSetupController {
                     this.$state.go('app.imsetup.validation');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
+                    this.loadExcludedLoactionList();
                 }
             }
         };

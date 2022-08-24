@@ -1,4 +1,4 @@
-// LINT_TAG D138EDD24233EEFCA297E76EA55FC49CC006B5B6E4464E9E66D9B945CD59ABEF
+// LINT_TAG FBD6ED5EB4179777366B7CFAB900CDA4367970E53C8A0BE9A093BC6E214F6848
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -158,6 +158,13 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
             this.domain.currentBuRecord.gBusinessUnitExt.sfeActionItemEmailTemplate = template.description;
             this.dataModified();
         }
+    }
+
+    externalLinkIsEnalbled() {
+        if (this.domain.currentBuRecord.gBusinessUnitExt.enableExternalLink == "T") {
+            this.messageDialogBoxService.show(this.getVariMessage("ALERT_MESSAGE_FOR_ENABLE_EXTERNAL_LINK"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        this.dataModified();
     }
 }
 

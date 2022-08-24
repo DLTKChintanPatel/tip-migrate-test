@@ -1,4 +1,4 @@
-// LINT_TAG DC6E02AE4FBE87A9C6C6A5DDE56DCF7BE63AE0F631ED185964183DACB02326CE
+// LINT_TAG 2B52F73AD0EE91CA12B8408F399C62FE0FE0E11BC2C15F955923A2CF6FD1F98F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -464,7 +464,7 @@ class OperationCodeController extends ComponentController {
                 angular.element( "#operationCodeWarningModal" ).modal( "show" );
             } else if ( data.data.message == "HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING" ) {
                 this.warningMessage = this.getVariMessage(data.data.message);
-                this.warningMessage = this.warningMessage.replace("%1%",  this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode );
+                this.warningMessage = this.warningMessage.replace("%1%",  data.data.concatenatedRouteCode );
                 angular.element( "#operationCodeWarningModal" ).modal( "show" );
             } else {
                 if ( this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0 ) {

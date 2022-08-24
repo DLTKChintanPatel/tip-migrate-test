@@ -1,4 +1,4 @@
-// LINT_TAG 460DEAA68067248D7F0BB4616E20895FC21123615AC9FAF068E157FA219AFA90
+// LINT_TAG 2846544CC96C793E207120761B5C2F837706ADD218B202FE8D4BE5A566A2710D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,7 +12,7 @@ import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import domain from './transfer.domain';
 
 let transferModule = angular.module('transfer', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', 'infodrilldownform', 'attachmentBar'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

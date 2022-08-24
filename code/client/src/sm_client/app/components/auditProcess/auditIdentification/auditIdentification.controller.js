@@ -1,4 +1,4 @@
-// LINT_TAG 2143E3046FB953C128232D56CEDE7B7409302C3EF27B18662F978738904189F3
+// LINT_TAG 722BF3CB057F6232C56AD02A303448039A6F6768F8C2643C6F39B305FB2B0BB3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2396,7 +2396,7 @@ class AuditIdentificationController extends AuditProcessController {
             angular.element('#warningMess').modal('show');
             return;
         }
-        if ( this.defaultContacts.length == 0 ) {
+        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.defaultContacts || this.defaultContacts.length == 0)) {
             this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
             angular.element('#warningMess').modal('show');
             return;

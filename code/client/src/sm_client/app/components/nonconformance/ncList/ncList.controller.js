@@ -1,4 +1,4 @@
-// LINT_TAG 7F83FC76E2733A23A6F55F8D4DFB8073C49AF2828C73F28E733D384DABC26D37
+// LINT_TAG 5C5069688A473966BC2A44F9FB6123EEC473B72ED466C4659624B14FC1AD903D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -880,13 +880,24 @@ class NcListController extends NonconformanceController {
         if (this.domain.sfeWorkOrder != workOrder) {
             this.domain.sfeWorkOrder = workOrder;
             let params = {};
-            let tempCondition = {};
+            let tempCondition = {
+                "relation":   "AND",
+                "conditions": [
+                    {
+                        "columnValue":    121,
+                        "operationValue": "1",
+                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
+                    },
+                    {
+                        "columnValue":    132,
+                        "operationValue": "20",
+                        "criteriaValue":  [ "VD" ]
+                    }
+                ]
+            };
             let crit = [ tempCondition ];
 
             params.queryType = "NC";
-            tempCondition.columnValue = 121;
-            tempCondition.operationValue = "1";
-            tempCondition.criteriaValue = [ this.domain.sfeWorkOrder.workOrder ];
             let q = {
                 "conditions": crit
             };

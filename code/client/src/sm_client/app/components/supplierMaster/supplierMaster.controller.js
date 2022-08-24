@@ -1,4 +1,4 @@
-// LINT_TAG 684766F7019524E4A082FCB488AE61B549F6D1F69D0A20E670902CAEFBBB7B89
+// LINT_TAG 90479231B6AD628FE1196096E004978D7D53BB78C31B070654276310C566E3B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -898,7 +898,9 @@ class SupplierMasterController extends ComponentController {
         } else if (!this.isNullOrEmpty(warningMessage)) {
             return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                    this.doFocus();
+                    setTimeout(() => {
+                        this.doFocus();
+                    }, 0);
                 }
                 return res == this.enums.MESSAGE_DIALOG_BOX.YES;
             });

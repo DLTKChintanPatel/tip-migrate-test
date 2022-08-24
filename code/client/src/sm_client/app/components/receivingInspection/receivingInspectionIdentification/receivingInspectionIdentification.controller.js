@@ -1,4 +1,4 @@
-// LINT_TAG 41D520C2A0B99AAD38FD4B6BCC804C6FB3AB5594A98C61FA2C42E07E837F8F58
+// LINT_TAG CEC2F5FDE4E5A5850531BE63BC1049174CF94FFA001AB65D580CF82B7CEF1B73
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -167,6 +167,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     formatDate(riRecord) {
         riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
         riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+        riRecord.srcDateInserted = riRecord.srcDateInserted ? new Date(riRecord.srcDateInserted) : null;
     }
 
     initializeUILayout() {
@@ -1269,7 +1270,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             },
             {
                 "id":                      "srcDateInserted",
-                "elementType":             "input",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_SOURCE_INSERTED",
                 "isVisible":               true,
                 "isReadOnly":              true,

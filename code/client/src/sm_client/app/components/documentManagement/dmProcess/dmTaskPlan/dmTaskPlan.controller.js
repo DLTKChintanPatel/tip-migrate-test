@@ -1,4 +1,4 @@
-// LINT_TAG A60895D59F0F0D27A0158E5EB93ED87827E96F49DE7B2BF2E94CA51A7C69E353
+// LINT_TAG B325E52F751531EED355142AE1705284D0FE29E7F1E1CDD9129DF1569AA10730
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -1474,9 +1474,7 @@ class DmTaskPlanController extends dmProcessController {
     openPersonApprovalGroupModal(rowIndex) {
         let datagrid = getGridInstance( this.dmTaskPlanGridContainer );
         this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
-        if (this.gridKey.header != 'T') {
-            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
-        }
+        openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
     }
 
     approvalGroupFindFormGridClickOK(selectedRow) {
