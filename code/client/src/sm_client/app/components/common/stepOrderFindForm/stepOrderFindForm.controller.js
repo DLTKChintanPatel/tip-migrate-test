@@ -1,4 +1,4 @@
-// LINT_TAG 313E59C53A9433CFC2166406A901C0EDC3EC21B1FCC270238B8D88F29BBF7150
+// LINT_TAG A347F816555AEFCD4B74845F817D14EF8A15E6F1A99FA37E1ADAF7E11FBF121C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -30,6 +30,9 @@ class StepOrderFindFormController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $(id).on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }
         this.stepOrderListGridConfig = this.getStepOrderListGridConfig();

@@ -1,4 +1,4 @@
-// LINT_TAG 9835E204266967D5D45FE8C072207AACF31E2EA71912FC126549E51BC2A8FAD0
+// LINT_TAG 409200006A3DBF4E2C2F3794FDD49D39FC63051C236A28715997A71472D51C9F
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -266,7 +266,7 @@ class NonconformanceController extends ComponentController {
                     this.processReport && this.processReport.reportOption === "selectedNc" &&
                     this.checkMultipleRecordsWithSameSupplierSelected())  {
                 res = true;
-            /* Current selected TWJ-7703 misread ticket added functionality for "print currently selected nonconformance" */
+            /* Current selected */
             // } else if (this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
             //                 this.processReport && this.processReport.reportOption === 'selectedCurNc' &&
             //                 this.domain.allSelectedListRows.length == 1) {
@@ -1160,6 +1160,7 @@ class NonconformanceController extends ComponentController {
                 lodash.merge(selectedListRowItem, ncRecord);
                 this.domain.setSelectedListRow(selectedListRowItem);
             }
+            this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
         }
     }
 
@@ -1352,7 +1353,7 @@ class NonconformanceController extends ComponentController {
         this.ncRecord = this.domain.getNcData();
         this.ncType = this.domain.getNcType();
         if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
-            if (this.userData.restrictSupplier && (!this.defaultContacts || this.defaultContacts.length == 0)) {
+            if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessNc').modal('show');
             } else {
@@ -1452,9 +1453,9 @@ class NonconformanceController extends ComponentController {
                         }
                     }
                     //Mod linked NC
-                    if (result && !this.canSplitByLetter && nc.modLinkSn) {
-                        result = false;
-                    }
+                    //if (result && !this.canSplitByLetter && nc.modLinkSn) {
+                    //    result = false;
+                    //}
                 } else {
                     result = false;
                 }
@@ -2226,12 +2227,7 @@ class NonconformanceController extends ComponentController {
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     //let stateToGo = 'app.nonconformance.ncidentification';
-                    let stateToGo = null;
-                    if (!this.domain.isShopFloorNc) {
-                        stateToGo = 'app.nonconformance.ncdisposition';
-                    } else {
-                        stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
-                    }
+                    let stateToGo = this.domain.stateToReturn;
                     this.$state.go(stateToGo, params, { "reload": stateToGo });
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
@@ -3970,7 +3966,7 @@ class NonconformanceController extends ComponentController {
 
     loadWoOperationsListIfWorkFlowUpdatedFromSFE() {
         this.ncWorkflowUpdated = false;
-        this.scope.$emit("UPDATE_STEP_NC_STATUS");
+        this.ncscope.$emit("UPDATE_STEP_NC_STATUS");
     }
 
     workFlowActive() {
@@ -5523,6 +5519,23 @@ class NonconformanceController extends ComponentController {
 
     isWebAdminAndFromUiConfig() {
         return (this.userData.isWebAdmin && this.isFromNcUIConfig);
+    }
+
+    setReadOnlyFlagForSupplierRestrictedUser() {
+        this.readOnlyForSupplierRestrictedUser = false;
+        let deferred = this.$q.defer();
+        if (this.userData.restrictSupplier) {
+            this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                if (!isValid) {
+                    this.readOnlyForSupplierRestrictedUser = true;
+                }
+                deferred.resolve();
+            });
+        } else {
+            deferred.resolve();
+        }
+        return deferred.promise;
     }
 }
 

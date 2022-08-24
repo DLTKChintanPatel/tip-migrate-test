@@ -1,4 +1,4 @@
-// LINT_TAG EDE2FCD0E366418847652EBB4EB3C67434D9C2ACC7FA647997D713804BD6367C
+// LINT_TAG BB44F12483DC9EA38A1538BFFBADD44CB60422B9DFA5A8406A29B6DC898351E
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -167,6 +167,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     formatDate(riRecord) {
         riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
         riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+        riRecord.srcDateInserted = riRecord.srcDateInserted ? new Date(riRecord.srcDateInserted) : null;
     }
 
     initializeUILayout() {
@@ -768,7 +769,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "displayLabelID":           "PART_CRITICALITY_CODE",
                 "isVisible":                true,
                 "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockPartCritCodeFld == 'T',
-                "isRequired":               this.domain.riSetup.partCritCodeValidate == 'V',
+                "isRequired":               this.isRequiredFieldBasedOnValidationTypeAndAppliesToSI('partCritCodeValidate', 'appliesToSiPartCritCode'),
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['partCriticalityCode'],
                 "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":                15,
@@ -1269,7 +1270,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             },
             {
                 "id":                      "srcDateInserted",
-                "elementType":             "input",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_SOURCE_INSERTED",
                 "isVisible":               true,
                 "isReadOnly":              true,
@@ -1330,7 +1331,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "displayLabelID":           "PART_GROUP",
                 "isVisible":                true,
                 "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockPartGroupFld == 'T',
-                "isRequired":               this.isPartGroupRequired(),
+                "isRequired":               this.isRequiredFieldBasedOnValidationTypeAndAppliesToSI('partGroupValidate', 'appliesToSiPartGroup'),
                 "drawRedBorder":            false,
                 "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":                20,
@@ -1998,9 +1999,19 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     openProgramFindForm() {
         this.findFormLoaded.tipprogramfindform = true;
+        let params = {};
+        let riRecord = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord');
+
+        if (!this.isNullOrEmpty(riRecord)) {
+            params = {
+                "useProjectToProgram": riRecord.wdsProject ? "T" : "F",
+                "project":             riRecord.wdsProject ? riRecord.wdsProject : null
+            };
+        }
+
         this.timeout(() => {
             angular.element('#programQuery').modal('show');
-            openProgramFindForm(this);
+            openProgramFindForm(this, params);
         }, 0);
     }
     programFindFormGridClickOK(rowData) {
@@ -2324,12 +2335,10 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
     }
 
-    isPartGroupRequired() {
-        if (this.isNullOrEmpty(this.domain.modifiedRiIdentRec) || this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord)) {
-            return this.domain.riSetup.partGroupValidate == 'V';
-        }
-
-        return this.domain.riSetup.partGroupValidate == 'V' && (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == 'R' || (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == 'S' && this.domain.riSetup.appliesToSiPartGroup == 'T'));
+    isRequiredFieldBasedOnValidationTypeAndAppliesToSI(validationTypeName, appliesToSiName) {
+        let inspOrigin = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord.inspOrigin');
+        return this.domain.riSetup[validationTypeName] == 'V'
+            && (inspOrigin == 'R' || (inspOrigin == 'S' && this.domain.riSetup[appliesToSiName] == 'T'));
     }
 }
 

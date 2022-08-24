@@ -1,4 +1,4 @@
-// LINT_TAG B1A573A4964215EE626F0765431CD7856BB6518184CE94DEA3EA365C69B9DA87
+// LINT_TAG C47957E4EB0B439BB0ED059D277B0B7C41A75F5635B1D87AA458DF41C5171895
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -46,6 +46,9 @@ class NonconformanceFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#nonconformanceQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.nonconformanceListGridConfig = this.getNonconformanceListGridConfig();
         this.nonconformanceListGridData = [];

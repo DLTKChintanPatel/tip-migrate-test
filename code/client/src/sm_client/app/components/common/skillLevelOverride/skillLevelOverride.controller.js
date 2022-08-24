@@ -1,4 +1,4 @@
-// LINT_TAG 50A59F0B6C0A1B6376067D0ECE0D1597DC2BA174070F4D4FBF6DC662966929DB
+// LINT_TAG 6AE3E01164839E2DDC5641E555B164670BFE4B08D62683509D24B47C4FD32ADE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,6 +28,9 @@ class SkillLevelOverrideController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#skillLevelOverrideModal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.skillLevelOverrideListGridConfig = this.getSkillLevelOverrideListGridConfig();
         this.skillLevelOverrideListGridData = [];

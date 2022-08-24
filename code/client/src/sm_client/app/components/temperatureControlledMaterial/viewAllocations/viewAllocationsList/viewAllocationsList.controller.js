@@ -1,4 +1,4 @@
-// LINT_TAG 9D691CF860E6E53013F75C3B5D5A441348104508FCA0C7794E1F5D7051798AB2
+// LINT_TAG 67CCFE642C2207292EF7DE9BDA2948D77A1ED71DCAC7593DA0AC40AFC26BDDFF
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -36,7 +36,6 @@ class ViewAllocationsListController extends ViewAllocationsController {
             "loadFunction": this.queryData,
             "autoLoad":     false,
             "ctx":          this,
-            "addCol":       this.domain.addCol,
         };
 
         $scope.$on('SEND_QB_PREP', function () {
@@ -263,7 +262,6 @@ class ViewAllocationsListController extends ViewAllocationsController {
         if (qsource == 'QF') {
             this.domain.qfQuery = angular.copy(params);
         }
-        params.rStatus = this.domain.active == true ? "A" : "I";
         $log.info('queryData: ', params);
         this.domain.lastQuery = angular.copy(params);
         this.viewAllocationsListService.getViewAllocationQueryList(params).then(data => {
@@ -522,6 +520,18 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "dataField": 'remHandlingLifeMinCure',
                 "caption":   lang.REMAINING_HANDLING_LIFE_MINUTES_AT_CURE
             },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "dataType":  'datetime',
+                "caption":   lang.DATE_OF_TRANSACTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'transactionSn',
+                "dataType":  'number',
+                "caption":   lang.TRANSACTION_SN
+            }
         ];
         return columns;
     }

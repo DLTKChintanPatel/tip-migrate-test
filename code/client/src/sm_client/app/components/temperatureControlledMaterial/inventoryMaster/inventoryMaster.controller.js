@@ -1,4 +1,4 @@
-// LINT_TAG AE525797113E5B6BC8A31A4B814C7D9FF7545EAF8E1D0DEE14CD520A1911A585
+// LINT_TAG FEDB8A042AC311CDBF8C6281C86A4974A6C1C734719D4423985DBE3DE85DFB34
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -819,6 +819,7 @@ class InventoryMasterController extends ComponentController {
 
     // Copy Record Code
     copyRecordBtnClicked() {
+        this.domain.copyPRNtoNewRecord = true;
         angular.element('#copyRecordModal').modal('show');
     }
 

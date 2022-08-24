@@ -1,4 +1,4 @@
-// LINT_TAG 7EDB21F2D5CDE6F623D40D6E69A89BE0B23346E2804AD218048F3DB0C487429E
+// LINT_TAG 45809B48118427BDDED1FF2833A6005D462AC1012CCF3EDE828C008239C78080
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -63,18 +63,6 @@ class SfeMultiOpClockController extends ComponentController {
             }
         };
         gridConfig['onSelectionChanged'] = (e) => {
-            if (e.currentDeselectedRowKeys && e.currentDeselectedRowKeys.length > 0 && self.clockPksFromDifferentWo.length > 0) {
-                let needReSelect = false;
-                for (let i = 0; i < e.currentDeselectedRowKeys.length; i++) {
-                    if (self.clockPksFromDifferentWo.includes(e.currentDeselectedRowKeys[i].sfeClockPk)) {
-                        needReSelect = true;
-                        break;
-                    }
-                }
-                if (needReSelect) {
-                    self.selectMultipleOpClockOnWarningGridRows();
-                }
-            }
             self.mutiOpClockWarningSelectedRows = e.selectedRowsData;
         };
         return gridConfig;
@@ -139,7 +127,7 @@ class SfeMultiOpClockController extends ComponentController {
         this.mutiOpClockWarningSelectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
         if (this.mutiOpClockWarningSelectedRows.length > 0) {
             this.clockOffMultipleRecords(this.mutiOpClockWarningSelectedRows).then(() => {
-                parentScope.multiOpClockModalClickYes();
+                parentScope.multiOpClockModalClickYes(this.mutiOpClockWarningSelectedRows);
             });
         } else {
             parentScope.multiOpClockModalClickYes();

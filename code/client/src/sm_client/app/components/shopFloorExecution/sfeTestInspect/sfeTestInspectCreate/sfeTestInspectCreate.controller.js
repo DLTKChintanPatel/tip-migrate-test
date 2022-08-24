@@ -1,4 +1,4 @@
-// LINT_TAG 63C046CE6B911E9D1AA1E6735CB19B2A88A7165F3DA3686DB9A88FE6E46264CA
+// LINT_TAG C1E6F372488A173E34339F10E4C169096BD080A566305525F1047B50AD394316
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -964,43 +964,45 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
 
         // SFE Action Item validation
-        if (!this.ignoreActionItemValidationWhenCompleting) {
-            let actionItem = lodash.find(this.domain.workOrderActionItemList, (record) => {
-                return record.status !== 'CLS' &&
-                    record.stepOrder === this.domain.currentOperationInfo.woOperationStepRecord.stepOrder &&
-                    record.stepOrderSub === this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
-                    record.operationCode === this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
-            });
-            if (actionItem) {
-                if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'P') {
-                    this.messageDialogBoxService.show(this.getVariMessage("PLEASE_CLOSE_ACTION_ITEMS"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return;
-                } else if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'M') {
-                    this.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.ignoreActionItemValidationWhenCompleting = true;
-                            this.okButtonClick();
-                        }
-                    });
-                    return;
+        this.checkSerialsForNcHoldStatusWorkflow().then(() => {
+            if (!this.ignoreActionItemValidationWhenCompleting) {
+                let actionItem = lodash.find(this.domain.workOrderActionItemList, (record) => {
+                    return record.status !== 'CLS' &&
+                        record.stepOrder === this.domain.currentOperationInfo.woOperationStepRecord.stepOrder &&
+                        record.stepOrderSub === this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
+                        record.operationCode === this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+                });
+                if (actionItem) {
+                    if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'P') {
+                        this.messageDialogBoxService.show(this.getVariMessage("PLEASE_CLOSE_ACTION_ITEMS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return;
+                    } else if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'M') {
+                        this.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.ignoreActionItemValidationWhenCompleting = true;
+                                this.okButtonClick();
+                            }
+                        });
+                        return;
+                    }
                 }
+            } else {
+                this.ignoreActionItemValidationWhenCompleting = false;
             }
-        } else {
-            this.ignoreActionItemValidationWhenCompleting = false;
-        }
 
-        if (this.isMissingCompSNPNForFailChain()) {
-            this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
-            angular.element('#warningMess').modal('show');
-        } else if (this.warnAboutMultipleSerialsForFailChain()) {
-            this.warningMessage = 'The defect code selected requires that a fail chain be generated, however, a fail chain transaction cannot be generated on more than one serial number. If a failure chain is needed, then perform this operation on a single serial number.';
-            angular.element('#warningMess').modal('show');
-        } else if (!this.dataObject.inspQty) {
-            this.warningMessage = this.vari[0].INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO;
-            angular.element('#warningMess').modal('show');
-        } else {
-            this.preDoTestInspectComplete();
-        }
+            if (this.isMissingCompSNPNForFailChain()) {
+                this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
+                angular.element('#warningMess').modal('show');
+            } else if (this.warnAboutMultipleSerialsForFailChain()) {
+                this.warningMessage = 'The defect code selected requires that a fail chain be generated, however, a fail chain transaction cannot be generated on more than one serial number. If a failure chain is needed, then perform this operation on a single serial number.';
+                angular.element('#warningMess').modal('show');
+            } else if (!this.dataObject.inspQty) {
+                this.warningMessage = this.vari[0].INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.preDoTestInspectComplete();
+            }
+        });
     }
 
     preDoTestInspectComplete() {

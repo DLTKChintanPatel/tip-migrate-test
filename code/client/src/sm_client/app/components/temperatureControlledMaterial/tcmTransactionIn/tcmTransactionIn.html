@@ -74,7 +74,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <label class="ng-binding">{{vm.vari[0].INVENTORY_STATUS}}</label><span>
+            <label class="ng-binding">{{vm.vari[0].INVENTORY_IN_STATUS}}</label><span>
                 <font color="red">*</font>
             </span>
             <select class="form-control required-field" ng-change="vm.inventoryStatusChanged()"
@@ -147,17 +147,7 @@
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-4">
-            <label class="ng-binding">{{vm.vari[0].ALLOCATION_STATUS}}</label><span>
-                <font ng-hide="vm.currentRecord.transactionType == 'Inventory'" color="red">*</font>
-            </span>
-            <select class="form-control" ng-class="{'required-field': vm.currentRecord.transactionType != 'Inventory'}" ng-change="vm.allocationStatusChanged()"
-                ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory'|| vm.screenReadOnly"
-                ng-options = "type for type in vm.allocationStatusList"
-                ng-focus="vm.helpModalListener(vm.vari[0].ALLOCATION_STATUS, 'Allocation_Status')">
-            </select>
-        </div>
-        <div class = "col-md-4"> 
+        <div class = "col-md-6"> 
             <label>{{vm.vari[0].STORAGE_TYPE}} </label> 
             <span>
                 <select class="form-control" ng-model="vm.currentRecord.storageType" ng-disabled="vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_TYPE, 'STORAGE_TYPE', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:8')">
@@ -165,7 +155,7 @@
                 </select> 
             </span>
         </div>
-        <div class = "col-md-4">
+        <div class = "col-md-6">
             <label>{{vm.vari[0].STOCK_ROOM_LOCATION}} </label>
             <span>
                  <select id="stockRoomLocation" ng-model="vm.currentRecord.stockRoomLocation"
@@ -176,6 +166,18 @@
             </span>
         </div>
 
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4">
+            <label class="ng-binding">{{vm.vari[0].INVENTORY_OUT_STATUS}}</label><span ng-if="vm.allowOutStatus()">
+                <font color="red">*</font>
+            </span>
+            <select ng-class="{'required-field': !vm.inventoryOutStatusDisabled()}" class="form-control"
+                ng-options="type for type in vm.inventoryOutStatusList"
+                ng-model="vm.currentRecord.inventoryOutStatus"
+                ng-disabled="vm.screenReadOnly || vm.inventoryOutStatusDisabled()">
+            </select>
+        </div>
     </div>
     <div class="row" style="margin-top: 20px">
         <div class="col-md-12 col-sm-12">
@@ -195,8 +197,16 @@
     </div>
     <div class="row margin-btn-rows">
         <div class='col-xs-12'>
-            <tipgrid gridcontainer="vm.gridListContainer" gridconfig="vm.gridListConfig"
-                results="vm.transactionGridData" lang="vm.vari[0]" pagescope="vm"></tipgrid>
+            <tipgrid gridcontainer="vm.gridListContainer"
+                     gridconfig="vm.gridListConfig"
+                     stategenericname="vm.gridListGenericName"
+                     selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
+                     results="vm.transactionGridData"
+                     lang="vm.vari[0]"
+                     securitygroups= "vm.securityGroups"
+                     savestate="vm.saveGridConfigOkClick"
+                     deletestate="vm.onGridConfigDeleteClick"
+                    pagescope="vm"></tipgrid>
         </div>
     </div>
 </div>
@@ -205,19 +215,19 @@
     <div class="modal-dialog modal-sm" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                {{vm.vari[0].SPLIT_ITEM}}
+                {{vm.vari[0].SPLIT_CURRENT_RECORD_MULTIPLE_SPLIT_WARNING}}
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12 form-inline">
-                        <label>{{vm.vari[0].SPLIT_QUANTITY}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.splitQuantity"/>
+                        <label>{{vm.vari[0].NUMBER_OF_SPLIT_RECORDS_TO_CREATE}}</label>
+                        <input type="text" validate-number min="0" max="9999" maxlength="4" class="form-control" ng-model="vm.splitQuantity"/>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.splitItemOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.splitItemOk()">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>

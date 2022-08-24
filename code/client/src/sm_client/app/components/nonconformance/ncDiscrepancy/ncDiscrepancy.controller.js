@@ -1,4 +1,4 @@
-// LINT_TAG 2E4FC097140E1FA16F104D8EE924AE572E9ABFC7F28CEE7E58D4B1C82FE69477
+// LINT_TAG 56744A47AECE39519150114059590B9318721897F4B473DC7EC4981309041981
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -73,7 +73,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.oldCaValues = new Map();
         this.userClickedOkayForNcDescWarning = [];
         this.userClickedOkayForNcInvestWarning = [];
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
         this.internalUser = this.userData.restrictSupplier ? false : true;
@@ -179,6 +179,8 @@ class ncDiscrepancyController extends NonconformanceController {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
         this.acceptedWarning = false;
+        this.forceNavigate = false;
+        this.domain.isNcUpdating = false;
     }
 
     setLanguageFromUiConfiguration() {
@@ -353,6 +355,29 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             }
         };
+        this.sortableOptionsChildView = {
+            "connectWith": '#NCDiscrepancyParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "stop": () => {
+                self.updateNcType(self);
+            },
+            "update": () => {
+                if ( this.receiving ) {
+                    this.childView.map( function ( i ) {
+                        if ( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } );
+                    this.receiving = false;
+                }
+            }
+        };
         if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
@@ -367,6 +392,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 "disabled": true
             };
             this.sortableOptionsPopupView = {
+                "disabled": true
+            };
+            this.sortableOptionsChildView = {
                 "disabled": true
             };
         }
@@ -471,12 +499,13 @@ class ncDiscrepancyController extends NonconformanceController {
         this.setupAttachBars( this.ncTaskTemplateCodeAttachSettings );
     }
 
-    assignViewDataSources ( generalView, subAssyView,  standardView, NCDrawerView, popupView ) {
+    assignViewDataSources ( generalView, subAssyView,  standardView, NCDrawerView, popupView, childView) {
         this.assignUILayoutDataSources( generalView );
         this.assignUILayoutDataSources( subAssyView );
         this.assignUILayoutDataSources( standardView );
         this.assignUILayoutDataSources( NCDrawerView );
         this.assignUILayoutDataSources( popupView );
+        this.assignUILayoutDataSources( childView );
     }
 
     dataModified () {
@@ -816,10 +845,48 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         ];
 
+        this.childView = [
+            {
+                "id":             "childNcStatus",
+                "elementType":    "input",
+                "displayLabelID": "STATUS",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "dataSourceName": "ncLineItem.childNc",
+                "bindValue":      "ncStatus",
+                "helpdoc_key":    "NC_STATUS"
+            },
+            {
+                "id":             "ncWhoResp",
+                "elementType":    "input",
+                "displayLabelID": "ASSIGNED_TO",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "dataSourceName": "ncLineItem.childNc",
+                "bindValue":      "ncWhoResp",
+                "helpdoc_key":    "ASSIGNED_TO"
+            },
+            {
+                "id":                    "childNcsn",
+                "elementType":           "input",
+                "displayLabelID":        "CHILD_NC",
+                "isVisible":             true,
+                "isReadOnly":            true,
+                "isRequired":            false,
+                "dataSourceName":        "ncLineItem",
+                "bindValue":             "childDocNcsn",
+                "externalLinkEventName": "navigateToChildNc",
+                "helpdoc_key":           "NC_CHILD_NUMBER"
+            }
+        ];
+
         if (this.isFromNcUIConfig && this.nctypesetupdomain) {
             [ ...this.generalView,
                 ...this.subAssyView,
-                ...this.standardView
+                ...this.standardView,
+                ...this.childView
             ]
                 .forEach(element => {
                     if (element) {
@@ -1014,6 +1081,7 @@ class ncDiscrepancyController extends NonconformanceController {
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
+            this.updateWithNcRecord(this.ncRecord);
             let currentNumber = 0;
             if (this.currentNumber && this.currentNumber > -1) {
                 this.ncLineItem = this.getNCLine( this.currentNumber );
@@ -1028,6 +1096,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             }
             this.checkModifyNcline();
+            this.getChildNc();
             // this.formatDate();
             if ( !this.objectIsEmpty( this.ncLineItem ) ) {
                 if (this.currentNumber && this.currentNumber > -1) {
@@ -1042,6 +1111,26 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         // this.formatDate();
         this.loadUILayout();
+    }
+
+    getChildNc() {
+        if (!this.ncLineItem.childNc && this.ncLineItem.childDocNcsn) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.ncLineItem.businessUnit,
+                "ncsn":         this.ncLineItem.childDocNcsn
+            };
+            this.ncDiscrepancyService.getNcRecord(params).then( data => {
+                $log.info("getNcRecord result: ", data);
+                if (data.message) {
+                    let message = this.getVariMessage(data.message);
+                    this.displayErrorMessage(message);
+                } else {
+                    this.ncLineItem.childNc = data.ncRecord;
+                    this.loadUILayout();
+                }
+            });
+        }
     }
 
     populateCodes () {
@@ -1075,6 +1164,38 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
                 this.ncLineItem.ncDefectLocations.sort();
             }
+
+            //inactive code will not be in the list
+            if (this.ncLineItem.causeCode) {
+                let clauseCodeList = this.ncLineItem.ncCauseCodes.filter(row => row.causeCode === this.ncLineItem.causeCode);
+                if (clauseCodeList.length == 0) {
+                    this.ncLineItem.ncCauseCodes.push({ "causeCode": this.ncLineItem.causeCode });
+                }
+            }
+            if (this.ncLineItem.disposition) {
+                let dispositionList = this.ncLineItem.ncPreDispCodes.filter(row => row.disCode === this.ncLineItem.disposition);
+                if (dispositionList.length == 0) {
+                    this.ncLineItem.ncPreDispCodes.push({ "disCode": this.ncLineItem.disposition });
+                }
+            }
+            if (this.ncLineItem.defectLocation) {
+                let defectLocList = this.ncLineItem.ncDefectLocations.filter(row => row.defectLocation === this.ncLineItem.defectLocation);
+                if (defectLocList.length == 0) {
+                    this.ncLineItem.ncDefectLocations.push(this.ncLineItem.defectLocation );
+                }
+            }
+            if (this.ncLineItem.defectCode) {
+                let defectList = this.ncLineItem.ncDefectCodes.filter(row => row.defectCode === this.ncLineItem.defectCode);
+                if (defectList.length == 0) {
+                    this.ncLineItem.ncDefectCodes.push({ "defectCode": this.ncLineItem.defectCode });
+                }
+            }
+            if (this.ncLineItem.processCode) {
+                let processList = this.ncLineItem.ncProcessCodes.filter(row => row.processCode === this.ncLineItem.processCode);
+                if (processList.length == 0) {
+                    this.ncLineItem.ncProcessCodes.push({ "processCode": this.ncLineItem.processCode });
+                }
+            }
         }
     }
 
@@ -1107,7 +1228,8 @@ class ncDiscrepancyController extends NonconformanceController {
         // this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
         if (readOnlyValue == 'T' || (this.ncRecord && ((this.ncRecord.ncStatus == 'NEW' && !this.screenPermNew)
                 || (this.ncRecord.ncStatus == 'WPD' && !this.screenPermWpd) || (this.ncRecord.ncStatus == 'SPR' && !this.screenPermSpr)
-                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))))) {
+                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))))
+                || this.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             let canEditCaNumber = (element === "canumber" && this.userCanEdit
@@ -1143,6 +1265,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     return el.id != element;
                 });
                 this.standardView = this.standardView.filter(function(el) {
+                    return el.id != element;
+                });
+                this.childView = this.childView.filter(function(el) {
                     return el.id != element;
                 });
                 this.popupView = this.popupView.filter(function(el) {
@@ -1183,11 +1308,11 @@ class ncDiscrepancyController extends NonconformanceController {
                     if (this.ncType.activateDis == 'T' && (this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD')) {
                         this.lookUpUIElementById.detailTaskPlanReq.isVisible = false;
                     } else  if (this.ncLineItem.detailTaskPlanReq === 'T' && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)
-                        && this.lookUpUIElementById.detailTaskPlanReq.isVisible) {
-                        this.ncLineItem.ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+                        && this.isVisibleDetailTaskPlanReq()) {
+                        this.ncLineItem.ncDesc = this.getNcDescText();
                         this.ncLineItem.isTextRevised = 'T';
-                    } else if (this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
-                        this.ncLineItem.ncDesc = "";
+                    } else if (this.ncLineItem.ncDesc && (this.ncLineItem.ncDesc.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN) || this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
+                        this.ncLineItem.ncDesc = this.ncLineItem.ncDesc.replace(this.vari[0].NC_DESCRIPTION_TASK_PLAN, '');
                         this.ncLineItem.isTextRevised = 'T';
                     }
                 }
@@ -1248,7 +1373,9 @@ class ncDiscrepancyController extends NonconformanceController {
             setTimeout(() => this.enableDisableFields());
         }
         if (this.ncRecord) {
-            if ( this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' && this.screenPermWpd ) {
+            if (this.readOnlyForSupplierRestrictedUser) {
+                this.domain.setProcessEnabled(false);
+            } else if ( this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' && this.screenPermWpd ) {
                 this.domain.setProcessEnabled( true );
             } else if ( this.ncPwAdmin.allowProcPre != 'T' && this.ncRecord.ncStatus == 'WPD' ) {
                 this.domain.setProcessEnabled( false );
@@ -1284,13 +1411,13 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView, this.childView ];
         super.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView, this.childView ];
         super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
@@ -1334,9 +1461,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     });
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
@@ -1634,6 +1761,9 @@ class ncDiscrepancyController extends NonconformanceController {
             this.popupView.forEach(function (element) {
                 self.isCustomElementValid(element);
             });
+            this.childView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
             if (!this.validData) {
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.ncLine);
@@ -1691,6 +1821,7 @@ class ncDiscrepancyController extends NonconformanceController {
             // }
             this.checkModifyNcline();
             this.updateViews();
+            this.getChildNc();
             deferred.resolve( [] );
         }
     }
@@ -1756,6 +1887,7 @@ class ncDiscrepancyController extends NonconformanceController {
             for ( let i = 0; i < this.ncData.nclines.length;i++ ) {
                 nclinesQtyTotal = nclinesQtyTotal + this.ncData.nclines[i].lineQty;
             }
+            nclinesQtyTotal = Math.round((nclinesQtyTotal + Number.EPSILON) * 100) / 100;
             if ( nclinesQtyTotal < this.ncRecord.ncQtyNc ) {
                 this.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
                 deferred.reject( "qty not valid" );
@@ -1785,7 +1917,11 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         return deferred.promise;
     }
-
+    setSavedDiscrepancyData() {
+        this.domain.ncRecordSaved = angular.copy(this.ncRecord);
+        this.domain.ncDataSaved = angular.copy(this.ncData);
+        this.domain.ncLineItemSaved = angular.copy(this.ncLineItem);
+    }
     saveData ( cleanup, doValidateBOM = true, notUpdateViews ) {
         var deferred = this.$q.defer();
         let self = this;
@@ -1828,14 +1964,6 @@ class ncDiscrepancyController extends NonconformanceController {
                         if (ncLineList[i].ncDesc) {
                             ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
                         }
-                        if (ncLineList[i].detailTaskPlanReq === 'T' && this.isNCDescriptionTaskPlanTextRequired(ncLineList[i].detailTaskPlanReq, ncLineList[i].disposition, this.ncTypeTaskPlanTemplates)
-                        && self.lookUpUIElementById['detailTaskPlanReq'].validationType != 'D' && self.lookUpUIElementById['detailTaskPlanReq'].isVisible) {
-                            ncLineList[i].ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
-                            ncLineList[i].isTextRevised = 'T';
-                        } else if (this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
-                            this.ncLineItem.ncDesc = "";
-                            this.ncLineItem.isTextRevised = 'T';
-                        }
                         if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
                             ncLineList[i].isLetterUpdating = "T";
                         }
@@ -1852,75 +1980,30 @@ class ncDiscrepancyController extends NonconformanceController {
                         super.saveAndCleanup(params, cleanup);
                         deferred.resolve([]);
                     } else {
-                        this.updateMemosTextForLetter();
-                        this.ncDiscrepancyService.saveNcDiscrepancy(params)
-                            .then(data => {
-                                $log.info('Received: ', data);
-                                let message = data.message;
-                                if (message) {
-                                    if (message.indexOf("exception") >= 0) {
-                                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    } else if (message == "FORCE_TO_CREATE_CHILD_NC") {
+                        this.domain.dispositionNeedsToBeSaved = false;
+                        this.domain.savedOvrWriteTaskPlan = overWriteTaskPlan;
+                        let tempLine = currentLine;
+                        tempLine.ndate = this.dateToFrmtDate(tempLine.ndate);
+                        let currentLineList = [];
+                        currentLineList.push(tempLine);
+                        let paramsForChildNc = {
+                            "ncLineList":        currentLineList,
+                            "ncsn":              this.ncRecord.ncsn,
+                            "businessUnit":      this.userData.businessUnit,
+                            "loginId":           this.userData.loginId,
+                            "overWriteTaskPlan": overWriteTaskPlan
+                        };
+                        this.dataService.getConfirmationChildNcSavingForDiscrepancy(paramsForChildNc)
+                            .then( data => {
+                                if (data.data.message == "FORCE_TO_CREATE_CHILD_NC") {
+                                    this.forceNavigate = true;
+                                    this.setSavedDiscrepancyData();
+                                    this.saveDiscrepancyData(ncLineList, overWriteTaskPlan, currentLine, notUpdateViews).then( () => {
                                         this.processChildNc();
-                                    } else {
-                                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    }
-                                    deferred.resolve([]);
+                                        deferred.resolve([]);
+                                    });
                                 } else {
-                                    if (data.ncLineC) {
-                                        this.ncData.nclinesCaCo = data.ncLineC;
-                                    }
-                                    let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineList);
-
-                                    self.saveCustomElementsData(self.ncLineItem.ncLetter, null, null, docRevision).then(() => {
-                                        self.ncData.nclines = data.ncLineList;
-                                        self.ncLineItem = self.getNCLine(self.scope.currentNumber);
-                                        self.resetMemoTextFlags();
-                                        this.domain.lineItemUpdated = true;
-                                        super.ncDataWasSaved();
-                                        this.checkModifyNcline();
-                                        this.caChanged.forEach(index => {
-                                            if (index < self.ncData.nclines.length) {
-                                                let line = self.ncData.nclines[index];
-                                                let oldCaNumber = this.oldCaValues.get(index) || null;
-                                                let newCaNumber = line.canumber || null;
-                                                if (oldCaNumber != newCaNumber) {
-                                                    let params2 = {
-                                                        "oldCaNumber":  oldCaNumber,
-                                                        "oldCaSn":      null,
-                                                        "caNumber":     newCaNumber,
-                                                        "caSn":         null,
-                                                        "modLinkFrom":  'NC',
-                                                        "modLinkSn":    this.ncRecord.ncsn,
-                                                        "modLinkNum":   this.ncRecord.ncnumber,
-                                                        "isMaster":     'F',
-                                                        "businessUnit": this.userData.businessUnit,
-                                                        "loginId":      this.userData.loginId
-                                                    };
-                                                    this.ncDiscrepancyService.insertCaLinkedDocument(params2);
-                                                }
-                                            }
-                                        });
-                                        this.caChanged.clear();
-                                        this.oldCaValues.clear();
-                                        for (let i = 0; i < this.ncData.nclines.length; i++) {
-                                            this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
-                                        }
-                                        self.dataLoading = true;
-                                        this.textLoadedSet.clear();
-                                        this.investTextLoadedSet.clear();
-                                        if (!notUpdateViews) {
-                                            self.updateViews();
-                                        }
-                                        setTimeout(function () {
-                                            self.dataLoading = false;
-                                        }, 250);
-                                        if (!self.processClick) {
-                                            self.checkFromState();
-                                        }
-                                        if (currentLine && !this.isNullOrEmpty(currentLine.disposition) && this.checkForTaskPlan) {
-                                            return this.checkAddTaskTemplate();
-                                        }
+                                    this.saveDiscrepancyData(ncLineList, overWriteTaskPlan, currentLine, notUpdateViews).then( () => {
                                         deferred.resolve([]);
                                     });
                                 }
@@ -1936,8 +2019,97 @@ class ncDiscrepancyController extends NonconformanceController {
         return deferred.promise;
     }
 
+    saveDiscrepancyData(ncLineList, overWriteTaskPlan, currentLine, notUpdateViews) {
+        return this.$q((resolve, reject) => {
+            let self = this;
+            let params = {
+                "ncLineList":        ncLineList,
+                "ncsn":              this.ncRecord.ncsn,
+                "businessUnit":      this.userData.businessUnit,
+                "loginId":           this.userData.loginId,
+                "overWriteTaskPlan": overWriteTaskPlan
+            };
+            this.updateMemosTextForLetter();
+            this.ncDiscrepancyService.saveNcDiscrepancy(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                        resolve();
+                    } else {
+                        if (data.ncLineC) {
+                            this.ncData.nclinesCaCo = data.ncLineC;
+                        }
+                        let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineList);
+
+                        self.saveCustomElementsData(self.ncLineItem.ncLetter, null, null, docRevision).then(() => {
+                            self.ncData.nclines = data.ncLineList;
+                            self.ncLineItem = self.getNCLine(self.scope.currentNumber);
+                            self.resetMemoTextFlags();
+                            this.domain.lineItemUpdated = true;
+                            super.ncDataWasSaved();
+                            this.checkModifyNcline();
+                            this.caChanged.forEach(index => {
+                                if (index < self.ncData.nclines.length) {
+                                    let line = self.ncData.nclines[index];
+                                    let oldCaNumber = this.oldCaValues.get(index) || null;
+                                    let newCaNumber = line.canumber || null;
+                                    if (oldCaNumber != newCaNumber) {
+                                        let params2 = {
+                                            "oldCaNumber":  oldCaNumber,
+                                            "oldCaSn":      null,
+                                            "caNumber":     newCaNumber,
+                                            "caSn":         null,
+                                            "modLinkFrom":  'NC',
+                                            "modLinkSn":    this.ncRecord.ncsn,
+                                            "modLinkNum":   this.ncRecord.ncnumber,
+                                            "isMaster":     'F',
+                                            "businessUnit": this.userData.businessUnit,
+                                            "loginId":      this.userData.loginId
+                                        };
+                                        this.ncDiscrepancyService.insertCaLinkedDocument(params2);
+                                    }
+                                }
+                            });
+                            this.caChanged.clear();
+                            this.oldCaValues.clear();
+                            for (let i = 0; i < this.ncData.nclines.length; i++) {
+                                this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
+                            }
+                            self.dataLoading = true;
+                            this.textLoadedSet.clear();
+                            this.investTextLoadedSet.clear();
+                            if (!notUpdateViews) {
+                                self.updateViews();
+                            }
+                            setTimeout(function () {
+                                self.dataLoading = false;
+                            }, 250);
+                            if (!self.processClick) {
+                                self.checkFromState();
+                            }
+                            if (currentLine && !this.isNullOrEmpty(currentLine.disposition) && this.checkForTaskPlan) {
+                                this.checkAddTaskTemplate().then( () => {
+                                    resolve();
+                                });
+                            } else {
+                                resolve();
+                            }
+                        });
+                    }
+                });
+        });
+    }
+
     processChildNc() {
-        if (this.ncType.childDocType != null) {
+        let self = this;
+        this.domain.dispositionNeedsToBeSaved = true;
+        if (this.ncType.childDocType != null &&  this.ncType.childDocType != "") {
             let params = {
                 "typeCode":     this.ncType.childDocType,
                 "businessUnit": this.userData.businessUnit,
@@ -1949,34 +2121,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     if ( data.data.message ) {
                         this.$state.go( 'error', { "data": data.data.message } );
                     } else {
-                        let ncsn = this.ncData.ncRecord.ncsn;
-                        let parentSerials = this.ncRecord.ncSerials;
-                        this.ncData = {};
-                        this.ncData.ncRecord = {};
-                        this.ncData.ncRecord.ncsn = ncsn;
-                        this.ncData.ncRecord.ncSerials = parentSerials;
-                        if (this.ncLineItem.dispPn) {
-                            this.ncData.ncPn = this.ncLineItem.dispPn;
-                            this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
-                        }
-                        if (this.ncLineItem.dispPnSn) {
-                            this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
-                            this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
-                        }
-                        this.domain.setNcData(this.ncData);
-                        this.ncType = data.data.ncType;
-                        this.domain.setNcType(  this.ncType );
-                        this.domain.ncTypeObject = this.ncType;
-                        this.dataService.tempNcType = this.ncType;
-                        this.dataService.tempNcData = this.ncData;
-                        this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                        this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                        this.dataService.childNcCreating = true;
-                        this.dataService.priviousState = this.$state.current.name;
-                        this.domain.stateToReturn = this.$state.current.name;
-                        this.navigateToIdentification( null, true);
+                        this.initiateChildNC( data.data.ncType, '', this.ncType.childDocType );
                     }
-                } );
+                });
         } else {
             this.openNcTypeModal();
         }
@@ -2070,43 +2217,135 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     createChildNc () {
+        let self = this;
         $log.info( 'Submit NC type' );
-        let dataGrid = getGridInstance( this.ncTypeListGridContainerFailChain );
+        let dataGrid = getGridInstance( self.ncTypeListGridContainerFailChain );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
         let pass = true;
 
         if ( selectedRows.length > 0 ) {
-            if ( this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn ) {
-                this.unlockNc( this.domain.getNcData().ncRecord.ncsn );
+            if ( self.domain.getNcData().ncRecord && self.domain.getNcData().ncRecord.ncsn ) {
+                self.unlockNc( self.domain.getNcData().ncRecord.ncsn );
             }
             let ncType = selectedRows[0];
-            this.domain.setSelectedListRow( null );
-            this.domain.clear();
+            self.domain.setSelectedListRow( null );
+            self.domain.clear();
             angular.element( '#NcTypeList' ).modal( 'hide' );
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
-            if ( this.domain.isShopFloorNc ) {
-                if ( ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
+            if ( self.domain.isShopFloorNc ) {
+                if ( ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && self.domain.sfeWorkOrder.traceBySerialNumber == 'T' && self.domain.sfeWorkOrder.woSerialCount == 0 ) {
                     pass = false;
-                    this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
+                    self.warningMessage = self.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
                     angular.element ( '#warningMessNc' ).modal ( 'show' );
                 }
             }
             if ( pass ) {
-                this.domain.setNcType( ncType );
-                this.domain.ncTypeObject = ncType;
-                this.dataService.tempNcType = this.ncType;
-                this.dataService.tempNcData = this.ncData;
-                this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                this.dataService.childNcCreating = true;
-                this.dataService.priviousState = this.$state.current.name;
-                this.domain.stateToReturn = this.$state.current.name;
-                this.navigateToIdentification( null, true);
+                this.initiateChildNC(ncType, ncType.typeCode + "-NEW", ncType.typeCode);
             }
         }
     }
+    loadPartNumberDetails(ncRecord) {
+        if (ncRecord.ncPn) {
+            let params = {
+                "partNumber":   ncRecord.ncPn,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.partInfoFromItemMaster(ncRecord, data.data.itemMaster);
+                }
+            });
+        } else {
+            return this.$q.resolve([]);
+        }
+    }
 
+    initiateChildNC( ncType, ncNumber, ncTypeCode) {
+        let self = this;
+        let ncsn = this.ncData.ncRecord.ncsn;
+        let parentSerials = this.ncRecord.ncSerials;
+        this.ncData = {};
+        this.ncData.serialMaster = [];
+        let newNcRecord = {
+            "ncsn":                 0,
+            "ncnumber":             ncNumber,
+            "ncFailChain":          self.ncRecord.ncFailChain,
+            "ncFailChainLvl":       self.ncRecord.ncFailChainLvl,
+            "ncFactoryCode":        self.ncRecord.ncFactoryCode,
+            "ncLocation":           self.ncRecord.ncLocation,
+            "ncProgramcode":        self.ncRecord.ncProgramcode,
+            "customerNumber":       self.ncRecord.customerNumber,
+            "ncProject":            self.ncRecord.ncProject,
+            "ncContract":           self.ncRecord.ncContract,
+            "ncPriority":           self.ncRecord.ncPriority,
+            "ncType":               ncTypeCode,
+            "modLinkFrom":          'NC',
+            "modLinkSn":            self.ncRecord.ncsn,
+            "originatingWorkOrder": self.ncRecord.workOrder
+        };
+        this.ncData.ncRecord = newNcRecord;
+        if (this.ncLineItem.dispPn) {
+            this.ncData.ncPn = this.ncLineItem.dispPn;
+            this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
+        }
+        if (this.ncLineItem.dispPnSn) {
+            this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+            this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+        }
+        this.loadPartNumberDetails(this.ncData.ncRecord).then(() => {
+            this.domain.setNcData(this.ncData);
+            this.ncData.ncTypeObject = ncType;
+            this.ncType = ncType;
+            this.domain.setNcType(this.ncType);
+            this.domain.ncTypeObject = this.ncType;
+            this.domain.isNcCreateInit = true;
+            this.dataService.tempNcType = this.ncType;
+            this.dataService.tempNcData = this.ncData;
+            this.domain.parentNcData = angular.copy(this.ncRecord);
+            this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+            this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+            self.dataService.tempNcData.lineQty = self.ncLineItem.lineQty;
+            this.dataService.childNcCreating = true;
+            this.dataService.priviousState = this.$state.current.name;
+            this.domain.stateToReturn = this.$state.current.name;
+            this.navigateToIdentification(null, true);
+        });
+    }
+    partInfoFromItemMaster (ncRecord, rec) {
+        ncRecord.ncBuyer = rec.partBuyer;
+        ncRecord.ncPn = rec.partNumber;
+        ncRecord.ncPnDesc = rec.partDesc;
+        ncRecord.planner = rec.partPlanner;
+        /**
+         * Only if there is no workorder or receiver number or PO
+         */
+        if (!ncRecord.workOrder && !ncRecord.ncRecNum  && !ncRecord.ncPo) {
+            ncRecord.ncPnRev = rec.partRevision;
+        }
+        ncRecord.ncCommodity = rec.commRefNum;
+        ncRecord.ncModelNumber = rec.modelNumber;
+        ncRecord.ncPartCriticality = rec.partCriticalityCode;
+        ncRecord.partFamily = rec.partFamily;
+        ncRecord.mslLevel = rec.mslLevel;
+        ncRecord.unitOfMeasure = rec.unitOfMeasure;
+        ncRecord.productGroup = rec.prodGroup;
+        ncRecord.productSubgroup = rec.productSubgroup;
+        ncRecord.ncEndItemSn = rec.endingSerialNumber;
+        ncRecord.ncDrawNum = rec.drawingNumber;
+        ncRecord.ncPnCost = rec.partStdCost;
+        if (ncRecord.ncQtyNc && ncRecord.ncPnCost) {
+            ncRecord.partExtendedCost = ncRecord.ncPnCost * ncRecord.ncQtyNc;
+        } else {
+            ncRecord.partExtendedCost = null;
+        }
+        ncRecord.ncSerials = rec.traceBySerialNumber;
+        if (rec.traceByLotCode == 'T' || rec.traceByHeatCode == 'T' || rec.traceByDateCode == 'T') {
+            ncRecord.ncLotControlled = 'T';
+        } else {
+            ncRecord.ncLotControlled = 'F';
+        }
+    }
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
             this.$state.go( 'app.sourceinspection.sourceresults' );
@@ -2238,7 +2477,8 @@ class ncDiscrepancyController extends NonconformanceController {
                                 } else {
                                     self.domain.setNcData( ncData );
                                     self.ncRecord = ncData.ncRecord;
-                                    this.updateWithNcRecord(this.ncRecord);
+                                    self.updateNcLineItem();
+                                    self.updateWithNcRecord(self.ncRecord);
                                     // this.eraseRedBorders();
                                     self.domain.setHighestLetter( self.scope.letterHighest );
                                     if ( self.ncRecord.ncStatus == 'SPR' || self.ncRecord.ncStatus == 'WPD' ) {
@@ -2292,6 +2532,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.loadCustomElementsData(this.ncLineItem.ncLetter);
             this.checkModifyNcline();
             this.getAllocatedBasedOnLetter();
+            this.getChildNc();
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
             //this.validateNclinesData( () => {
@@ -2302,6 +2543,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 this.checkModifyNcline();
                 this.getAllocatedBasedOnLetter();
+                this.getChildNc();
             } ).catch(() => {
             });
             //}, () => {
@@ -2364,7 +2606,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     canDeleteLetter () {
-        return this.canEditThisStatus && this.scope.currentNumber > -1;
+        return this.canEditThisStatus && this.scope.currentNumber > -1 && !this.readOnlyForSupplierRestrictedUser;
     }
 
     handleDefaultDiscrepanyDesc(discrepancyDesc) {
@@ -2545,6 +2787,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.loadCustomElementsData(this.ncLineItem.ncLetter);
         this.checkModifyNcline();
         this.updateViews();
+        this.getChildNc();
         this.disableCaGenerate();
     }
 
@@ -2630,7 +2873,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let memoPromise = this.loadMemosForLine( this.scope.currentNumber );
         Promise.all([ defectPromise, memoPromise ]).then(() => {
-            this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView );
+            this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView, this.childView );
         });
     }
 
@@ -2809,7 +3052,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView, this.childView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
         this.isQtyReadOnly = true;
     }
@@ -2834,7 +3077,8 @@ class ncDiscrepancyController extends NonconformanceController {
     loadUILayout () {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+        let supplierRestrictionReadOnlyPromise = this.setReadOnlyFlagForSupplierRestrictedUser();
+        Promise.all( [ loadCustomElementPromise, supplierRestrictionReadOnlyPromise ] ).then( () => {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
@@ -2847,8 +3091,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     let uiLayoutObj = angular.fromJson( result.layoutObject );
                     if ( uiLayoutObj ) {
                         $log.info( "Loading custom layout from server" );
-                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.popupView ] );
-                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ] );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.popupView, uiLayoutObj.childView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView, this.childView ] );
                         if ( uiLayoutObj.generalView ) {
                             this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
                         }
@@ -2868,6 +3112,9 @@ class ncDiscrepancyController extends NonconformanceController {
                         if ( uiLayoutObj.popupView ) {
                             this.popupView = this.mergeUiLayout( uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements );
                         }
+                        if ( uiLayoutObj.childView ) {
+                            this.childView = this.mergeUiLayout( uiLayoutObj.childView, this.childView, allSavedElements, allDefaultElements );
+                        }
                     }
                 } else {
                     $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + this.ncType.typeCode );
@@ -2875,8 +3122,8 @@ class ncDiscrepancyController extends NonconformanceController {
                         $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView );
-                let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
+                this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView, this.childView );
+                let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView, this.childView ];
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
@@ -2922,15 +3169,8 @@ class ncDiscrepancyController extends NonconformanceController {
                         }
                     }
                     let canEditThisStatus = usrStatEdit && this.canEditWithoutReverse;
-                    if ( !this.userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) ) {
+                    if ( !this.userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) || this.readOnlyForSupplierRestrictedUser ) {
                         this.setScreenViewOnly(canEditThisStatus);
-                    } else if (this.userData.restrictSupplier) {
-                        this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
-                            this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
-                            if (!isValid) {
-                                this.setScreenViewOnly(canEditThisStatus);
-                            }
-                        });
                     }
 
                     this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess || !this.canEditThisStatus || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
@@ -2998,6 +3238,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.subAssyView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.childView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -3034,7 +3275,8 @@ class ncDiscrepancyController extends NonconformanceController {
         let standardView = this.getViewWithoutDataSources( this.standardView );
         let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
         let popupView = this.getViewWithoutDataSources( this.popupView );
-        let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView, "popupView": popupView };
+        let childView = this.getViewWithoutDataSources( this.childView );
+        let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView, "popupView": popupView, "childView": childView };
         let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
         let params = {
@@ -3064,6 +3306,8 @@ class ncDiscrepancyController extends NonconformanceController {
         this.origTraceGridData = angular.copy(this.traceGridData);
         this.traceGridConfig = this.getTraceGridConfig();
         this.assignGridConfig = this.getAssignGridConfig();
+        getGridInstance(this.traceGridContainer).refresh();
+        getGridInstance(this.assignGridContainer).refresh();
     }
 
     clickAllocateDeallocateModalSave() {
@@ -3643,7 +3887,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 case "stateChange": {
                     if (event) {
                         //warn user if data is not saved
-                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
+                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating && !this.forceNavigate) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;
@@ -5196,10 +5440,10 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncLineItem.detailTaskPlanReq = this.detailTaskPlanReqValue(this.ncLineItem.disposition);
         if (this.ncLineItem.detailTaskPlanReq === 'T'
         && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates))  {
-            this.ncLineItem.ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+            this.ncLineItem.ncDesc = this.getNcDescText();
             this.ncLineItem.isTextRevised = 'T';
-        } else if (this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
-            this.ncLineItem.ncDesc = "";
+        } else if (this.ncLineItem.ncDesc && (this.ncLineItem.ncDesc.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN) || this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
+            this.ncLineItem.ncDesc = this.ncLineItem.ncDesc.replace(this.vari[0].NC_DESCRIPTION_TASK_PLAN, '');
             this.ncLineItem.isTextRevised = 'T';
         }
         this.checkForTaskPlan = (this.ncLineItem.detailTaskPlanReq === 'T');
@@ -5562,6 +5806,26 @@ class ncDiscrepancyController extends NonconformanceController {
             return false;
         }
         return true;
+    }
+    navigateToChildNc() {
+        if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
+        } else if (this.ncLineItem.childDocNcsn) {
+            this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
+        }
+    }
+    getNcDescText() {
+        let desc = '';
+        if (this.ncType.activateDis === 'F') {
+            if (this.ncLineItem.ncDesc && this.ncLineItem.ncDesc.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
+                return this.ncLineItem.ncDesc;
+            }
+            desc = (this.ncLineItem.ncDesc) ? (this.ncLineItem.ncDesc +  '<br>') : '';
+            desc += this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+        } else {
+            desc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+        }
+        return desc;
     }
 }
 

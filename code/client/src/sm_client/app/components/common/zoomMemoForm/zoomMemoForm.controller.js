@@ -1,4 +1,4 @@
-// LINT_TAG EE230621882B0AA9A1C7F5E2AD47C665B547CCB6DC0260EA012EFCAF7E4AF00E
+// LINT_TAG 4DE3CF5ACF4331D7B96B2FD83862A666F2868454E46E05175E2CD391492E3D60
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -26,6 +26,9 @@ class ZoomMemoFormController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#zoomMemo').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
     setElement ( element, header ) {

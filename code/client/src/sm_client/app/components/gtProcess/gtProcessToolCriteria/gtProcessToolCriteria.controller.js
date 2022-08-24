@@ -230,7 +230,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         let params = {
                             "value":     this.selectedCriteria.critCode,
                             "valueSn":   this.selectedCriteria.gtCalResultPk,
-                            "valueType": "gtCriteria"
+                            "valueType": "gtCriteria",
+                            "modLinkFrom": "GT_CAL_RESULT",
+                            "module": "GT"
                         };
                         this.validationData = this.selectedCriteria;
                         this.checkSkillValidation(params);
@@ -257,7 +259,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                 let params = {
                                     "value":     this.selectedCriteria.critCode,
                                     "valueSn":   this.selectedCriteria.gtCalResultPk,
-                                    "valueType": "gtCriteria"
+                                    "valueType": "gtCriteria",
+                                    "modLinkFrom": "GT_CAL_RESULT",
+                                    "module": "GT"
                                 };
                                 this.validationData = this.selectedCriteria;
                                 this.checkSkillValidation(params);
@@ -274,7 +278,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         let params = {
                             "value":     this.selectedCriteria.critCode,
                             "valueSn":   this.selectedCriteria.gtCalResultPk,
-                            "valueType": "gtCriteria"
+                            "valueType": "gtCriteria",
+                            "modLinkFrom": "GT_CAL_RESULT",
+                            "module": "GT"
                         };
                         this.validationData = this.selectedCriteria;
                         this.checkSkillValidation(params);
@@ -397,7 +403,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                     let params = {
                                         "value":     e.row.data.critCode,
                                         "valueSn":   e.row.data.gtCalResultPk,
-                                        "valueType": "gtCriteria"
+                                        "valueType": "gtCriteria",
+                                        "modLinkFrom": "GT_CAL_RESULT",
+                                        "module": "GT"
                                     };
                                     self.validationData = e.row.data;
                                     self.checkSkillValidation(params);
@@ -408,6 +416,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         e.editorOptions.onKeyDown = (args) => {
                             if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                                 let measureValue = args.event.target.value;
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
                                 e.setValue(measureValue);
                                 e.component.saveEditData().done(() => {
                                     let index = e.component.getRowIndexByKey(e.row.key);
@@ -517,7 +527,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                 let params = {
                                     "value":     e.row.data.critCode,
                                     "valueSn":   e.row.data.gtCalResultPk,
-                                    "valueType": "gtCriteria"
+                                    "valueType": "gtCriteria",
+                                    "modLinkFrom": "GT_CAL_RESULT",
+                                    "module": "GT"
                                 };
                                 self.validationData = e.row.data;
                                 self.checkSkillValidation(params);

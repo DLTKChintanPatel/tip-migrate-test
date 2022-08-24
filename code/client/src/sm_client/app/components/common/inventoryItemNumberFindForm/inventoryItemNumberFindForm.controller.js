@@ -1,4 +1,4 @@
-// LINT_TAG 3F9BFE1754E433B8B13DE30FB07F689248AFDBDE54400B4418829AA4BF8A205F
+// LINT_TAG D2DB52AEFDECCAA5191ED2EC18D1757656999FB8832922ABC2F436E21666768E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -41,6 +41,9 @@ class InventoryItemNumberFindFormController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#InventoryItemNumberFind').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.lang = this.vari[0];
         this.inventoryItemNumberListGridConfig = this.getInventoryItemNumberListGridConfig();

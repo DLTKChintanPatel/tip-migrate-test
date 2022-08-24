@@ -1,4 +1,4 @@
-// LINT_TAG 7EC5D4A185BF46F7C1E3BE470636FD8DE688AC731EA5F64A0192FD64040E0F3B
+// LINT_TAG 89ED21A22FFF1895AE5AFDA670C15FFD8EAE1D2733A1F0782F62EC662E15984A
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -316,6 +316,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                     }
 
                     this.dataModified();
+                    getGridInstance(this.loginIdSupplierAccessGridContainer).refresh();
                 }
             }
         });

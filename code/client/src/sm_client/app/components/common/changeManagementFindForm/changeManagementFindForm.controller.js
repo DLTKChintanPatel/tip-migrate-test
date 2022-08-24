@@ -1,4 +1,4 @@
-// LINT_TAG FAD27BB6E13CCA2CFB229ED71448F362D8873238C57D8912F7A2202696FCFB1A
+// LINT_TAG D48A001FB17998837A9E4CC44073BBB98F02D8CF4439351D17FE01284FAFD58A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -30,6 +30,9 @@ class ChangeManagementFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#changeManagementQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.changeManagementListGridConfig = this.getChangeManagementListGridConfig();
         this.changeManagementListGridData = [];

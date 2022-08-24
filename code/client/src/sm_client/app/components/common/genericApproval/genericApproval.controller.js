@@ -1,4 +1,4 @@
-// LINT_TAG 7546D818468CC03F9D3632835D7F80E34BF766D0F2C62251FA6472A8E1A2C8CB
+// LINT_TAG E54FF2C9730C08545D0C85AEDBC86B8A14B44BEB438C859D4F511048CF87C1F3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -89,6 +89,9 @@ class GaApprovalsController extends ComponentController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $(id).on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }
         super.activate();
@@ -381,7 +384,7 @@ class GaApprovalsController extends ComponentController {
         let newApproval = {
             "planItem":     this.planItem,
             "itemValue":    this.itemValue,
-            "specInstSn":   this.specInstSn,
+            "specInstSn":   this.specInstSn ? this.specInstSn : 0,
             "planNumber":   this.planNumber,
             "planRevision": this.planRevision,
             "businessUnit": this.businessUnit,

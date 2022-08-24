@@ -1,5 +1,5 @@
 
-// LINT_TAG 85A5FE8B6B88865D2CBF0078375606BD752C7D03D18AF761BD132B000E8D3A5E
+// LINT_TAG B7D83693CF2DDFA24B7E160E8E8BDCF8B238CBD227467F14C59E9252199E6BD9
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
@@ -107,6 +107,7 @@ class ImSetupController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        this.loadExcludedLoactionList();
         this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
     }
 
@@ -139,6 +140,7 @@ class ImSetupController extends ComponentController {
     createNewImSetup() {
         let maxRevision = this.domain.revisionHistoryData[0] ? this.domain.revisionHistoryData[0].revision : 0;
         this.domain.lastSelectedRecord = this.domain.currentSelectedRecord;
+        this.domain.previousExcludedLocationGridData = this.domain.excludedLocationGridData.slice();
         if (maxRevision > 0 && this.domain.currentSelectedRecord.revision < maxRevision) {
             this.messageDialogBoxService.show(this.getVariMessage('SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(res => {
@@ -169,6 +171,8 @@ class ImSetupController extends ComponentController {
     cancelChanges() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = this.domain.lastSelectedRecord;
+            this.domain.excludedLocationGridData = this.domain.previousExcludedLocationGridData.slice();
+            this.domain.isAddingNewLocateCode = false;
             this.domain.recordEdited = false;
             this.domain.actualCommentsText = "";
             this.commentsTextUpdated = false;
@@ -240,6 +244,7 @@ class ImSetupController extends ComponentController {
                 });
             } else {
                 saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    let locationCodeList = this.domain.excludedLocationGridData.map(item => item.locateCode);
                     let params = {
                         "businessUnit": this.userData.businessUnit,
                         "imSetup":      {
@@ -247,7 +252,8 @@ class ImSetupController extends ComponentController {
                             "reqToolNum":                    this.domain.currentSelectedRecord.reqToolNum == true ? 'T' : 'F',
                             "allowShelfLifeExpirationEntry": this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry == true ? 'T' : 'F',
                             "matlAllocProjectValidate":      this.domain.currentSelectedRecord.matlAllocProjectValidate == true ? 'T' : 'F',
-                        }
+                        },
+                        "locateCodeList": locationCodeList
                     };
                     if (this.domain.commentsTextUpdated && this.domain.actualCommentsText != this.domain.currentSelectedRecord.commentText) {
                         params.commentText = this.domain.currentSelectedRecord.commentText;
@@ -268,6 +274,10 @@ class ImSetupController extends ComponentController {
                             this.domain.currentSelectedRecord = data.imSetup;
                             this.domain.recordEdited = false;
                             this.domain.commentsTextUpdated = false;
+                            let excludedLocationCodeList = data.locateCodeList.map(item => {
+                                return { "locateCode": item };
+                            });
+                            this.domain.excludedLocationGridData = excludedLocationCodeList ? excludedLocationCodeList : [];
                             this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
                         }
                     });
@@ -357,6 +367,23 @@ class ImSetupController extends ComponentController {
             } else {
                 this.domain.currentSelectedRecord.gtLocations = data.data.gtLocationList;
                 this.domain.currentSelectedRecord.gtLocations.unshift({});
+            }
+        });
+    }
+
+    loadExcludedLoactionList() {
+        let params = {
+            "revision":     this.domain.currentSelectedRecord.revision,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dataService.getExcludedLocationCodeList(params).then(data => {
+            if (data.data.message) {
+                this.showWarningMessage(data.data.message);
+            } else {
+                let excludedLocationCodeList = data.data.locateCodeList.map(item => {
+                    return { "locateCode": item };
+                });
+                this.domain.excludedLocationGridData = excludedLocationCodeList ? excludedLocationCodeList : [];
             }
         });
     }

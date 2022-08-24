@@ -1,8 +1,9 @@
-// LINT_TAG 83AB4AF40B45C44568E067138299628020CAE0BCB6744E82BB8782437BBECA61
+// LINT_TAG 5BF56D77DFBC87D8AC547046187C40C39DAE05C2E6C79246C65C7D706355F14
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import lodash from 'lodash';
 var parentScope = {};
 var multipleSelect = false;
 var currentScope = {};
@@ -27,6 +28,9 @@ class PersonnelIdFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#personnelIdQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.personnelIdListGridConfig = this.getPersonnelIdListGridConfig();
         this.personnelIdListGridData = [];
@@ -74,6 +78,9 @@ class PersonnelIdFindFormController {
                 angular.element('#warningMess').modal('show');
             } else {
                 this.personnelIdListGridData = data.data.personnelIdList ? data.data.personnelIdList.filter(element => element.personnelId) : [];
+                this.personnelIdListGridData.forEach(element => {
+                    element.deptNum = lodash.toUpper(element.deptNum);
+                });
                 if (currentScope.isInstructor) {
                     this.personnelIdListGridData = this.personnelIdListGridData.filter(row => row.instructor == 'T');
                 }
@@ -231,6 +238,7 @@ export function openPersonnelIdFindForm(pageScope, selectionModeMultiple, isInst
     currentScope.isInstructor = isInstructor ? true : false;
     if (parentScope.domain && parentScope.domain.tmPwadmin.personnelAccess == 1) {
         currentScope.findForm.deptNumber = currentScope.userData.deptResp;
+        document.getElementById('detpNum').setAttribute('readonly', true);
     }
 }
 
