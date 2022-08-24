@@ -1,4 +1,4 @@
-// LINT_TAG 349DEB5A1F50AE365FC8886606DCAF87FFCAC8FB4CF45D3201DA958712C37914
+// LINT_TAG 7A38EC41068EFA97323D1E1AD0173B233B74E53D182791EC4B7203943B9C2383
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -138,7 +138,17 @@ public class ApqTypeDAO extends BaseDAO {
         criteria.multiselect(apqApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.asc(apqApprovalsRoot.get("asmntOrder")));
 
-        return session.createQuery(criteria).getSingleResult();
+        List<ApqTypeApprGroupRelDTO> queryList  = session.createQuery(criteria).getResultList();
+        ApqTypeApprGroupRelDTO response = new ApqTypeApprGroupRelDTO();
+
+        if(!queryList.isEmpty()) {
+            response = queryList.stream().filter(x -> x.getBusinessUnit().equals(businessUnitList.get(0))).findFirst().orElse(null);
+            if(isNull(response)) {
+                response = queryList.get(0);
+            }
+        }
+
+        return response;
     }
 
     public List<ApqTypeRptTypeRel> getApqTypeReportTypeRelList(String apqType, List<String> businessUnitList) {
