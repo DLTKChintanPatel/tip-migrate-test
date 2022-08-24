@@ -1,4 +1,4 @@
-// LINT_TAG 95E8FF3FD9F8E668B162AA26C66B575FC1BB1479106AF1A370A9C33F6566E093
+// LINT_TAG 26C0D3F64BA0D36BAD6F10E82FD4781D8025C9FCC63B7E76599CDDBF50E21504
 'use strict';
 import $log from 'hlog';
 import _ from 'lodash';
@@ -151,6 +151,8 @@ class dmTypeListController extends dmTypeController {
                 } else {
                     if ( lastSelectedRow ) {
                         this.domain.currentRecordIndex = this.domain.dmTypeListGridData.findIndex(x => x.dmTypePk === lastSelectedRow.dmTypeExt.dmTypePk);
+                    } else {
+                        this.domain.currentRecordIndex = -1;
                     }
                 }
             }
