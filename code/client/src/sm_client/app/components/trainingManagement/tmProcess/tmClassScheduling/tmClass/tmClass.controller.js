@@ -1,4 +1,4 @@
-// LINT_TAG D4FDC6D66918BA367145D343AE5834C7CC6BCF24207B8AA42136A6D08B557385
+// LINT_TAG FF0F2AD8FFF7B40733FC61678277CB2B57AB81EACB75D8692917A080D3B27586
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -86,16 +86,18 @@ class TmClassController extends TmClassSchedulingController {
         let readOnly = false;
         if (this.isScreenReadOnly()) {
             readOnly = true;
-        } else if (this.domain.personnelAccess == 0 && !this.domain.newRecord) {
+        } else if (this.domain.tmPwadmin.personnelAccess == 0 && !this.domain.newRecord) {
             if (this.isNullOrEmpty(this.userData.personnelId) || this.isNullOrEmpty(this.domain.currentSelectedRecord.instructorId)) {
                 readOnly = true;
             } else if (this.userData.personnelId.toUpperCase() != this.domain.currentSelectedRecord.instructorId.toUpperCase()) {
                 readOnly = true;
             }
         } else if (this.domain.tmPwadmin.personnelAccess == 1 && !this.domain.newRecord) {
-            if (this.userData.deptResp != this.domain.deptNum) {
-                readOnly = true;
-            }
+            let deptNumMatch = false;
+            this.domain.deptNumList.forEach(deptNum => {
+                deptNumMatch = (deptNum == this.userData.deptResp ? true : deptNumMatch);
+            });
+            readOnly = !deptNumMatch;
         }
         return readOnly;
     }
