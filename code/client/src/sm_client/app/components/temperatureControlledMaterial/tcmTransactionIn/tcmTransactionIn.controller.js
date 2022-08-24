@@ -1,4 +1,4 @@
-// LINT_TAG 87D6A3109909C3263587C2AC4CB467FB444F4541EF408AC626E76100BA7869D
+// LINT_TAG B9C644AAB521946BBE62881A6511362DC3FE356933E255B59E0AB8D8003DA0FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -980,7 +980,7 @@ class TcmTransactionInController extends ComponentController {
     }
 
     splitItemOk() {
-        if (this.splitQuantity > 1) {
+        if (this.splitQuantity > 0) {
             let params = {
                 "inventory":    this.currentSelectedRecord,
                 "splitNumber":  this.splitQuantity,

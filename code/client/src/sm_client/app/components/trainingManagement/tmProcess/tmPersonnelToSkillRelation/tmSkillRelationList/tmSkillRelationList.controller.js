@@ -348,6 +348,10 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 self.selectedSkillRowData = e.data;
                 e.component.selectRows(e.data, false);
             } else {
+                if (e.data && self.tmSkillRelationListGridData.length > 0) {
+                    self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.indexOf(e.data) : self.tmSkillRelationListGridData.indexOf(e.data);
+                    self.newRecIndex = self.selectedRelationIndex;
+                }
                 e.component.selectRowsByIndexes(this.selectedRelationIndex);
             }
         };
@@ -363,26 +367,26 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             // if (!this.domain.dataChanged) {
-            // let promise = this.$q.resolve([]);
-            // if (e.currentDeselectedRowKeys[0]) {
-            //     this.targetRow = e.currentDeselectedRowKeys[0];
-            //     promise = saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            //         this.targetRow = null;
-            //     });
-            // }
-            // promise.then(() => {
-            //     this.timeout(() => {
-            let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
-            if (data) {
-                self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.indexOf(data) : self.tmSkillRelationListGridData.indexOf(data);
-            } else {
-                self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.length - 1 : self.tmSkillRelationListGridData.length - 1;
-            }
-            this.newRecIndex = this.selectedRelationIndex;
-            this.selectedSkillRowData = data;
-            this.loadSkillRelatedData();
-            //     }, 0);
-            // });
+                // let promise = this.$q.resolve([]);
+                // if (e.currentDeselectedRowKeys[0]) {
+                //     this.targetRow = e.currentDeselectedRowKeys[0];
+                //     promise = saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                //         this.targetRow = null;
+                //     });
+                // }
+                // promise.then(() => {
+                //     this.timeout(() => {
+                let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
+                if (data) {
+                    self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.indexOf(data) : self.tmSkillRelationListGridData.indexOf(data);
+                } else {
+                    self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.length - 1 : self.tmSkillRelationListGridData.length - 1;
+                }
+                this.newRecIndex = this.selectedRelationIndex;
+                this.selectedSkillRowData = data;
+                this.loadSkillRelatedData();
+                //     }, 0);
+                // });
             // }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.tmSkillRelationListGridContainer, self.tmSkillRelationListGenericName );
@@ -446,11 +450,11 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             };
             this.timeout(() => {
                 this.tmSkillRelationListGridData.push(row);
+                this.refreshMapSource();
                 this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
                 this.newRecIndex = this.selectedRelationIndex;
                 let dataGrid = getGridInstance(this.tmSkillRelationListGridContainer);
                 dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-                this.refreshMapSource();
                 this.dataChanged();
             }, 0);
         });

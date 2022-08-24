@@ -1,4 +1,4 @@
-// LINT_TAG 706D2183A7D055945D31EE4425094AC8624AB8593EB1EF095B24E4D03865496F
+// LINT_TAG A7BB5940AE6565C6F228307B7D2B257245EFA0C2481A6203AAF186948602FCC8
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1100,14 +1100,14 @@ class dmProcessController extends ComponentController {
     }
 
     forceLoginIdOpen(loginList) {
-        this.defer = this.$q.defer();
+        this.domain.loginIdDefer = this.$q.defer();
         this.loginIdContainer = 'dmProcessLoginIdContainer';
         if (!this.loginIdGridConfig) {
             this.loginIdGridConfig = this.getLoginIdGridConfig();
         }
-        this.loginIdGridData = loginList;
+        this.domain.loginIdGridData = loginList;
         angular.element( '#forceLoginIdModal' ).modal( 'show' );
-        return this.defer.promise;
+        return this.domain.loginIdDefer.promise;
     }
 
     getLoginIdGridConfig () {
@@ -1117,7 +1117,7 @@ class dmProcessController extends ComponentController {
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            if (this.loginIdGridData.length > 0) {
+            if (this.domain.loginIdGridData.length > 0) {
                 $log.info( 'onContentReady', e );
                 superOnContentReady(e);
                 let dataGrid = getGridInstance( this.loginIdContainer );
@@ -1208,7 +1208,7 @@ class dmProcessController extends ComponentController {
         this.assignToTemp = selectedRows[0].loginid;
         angular.element( '#forceLoginIdModal' ).modal( 'hide' );
         console.log("parent", this.assignToTemp);
-        this.defer.resolve(this.assignToTemp);
+        this.domain.loginIdDefer.resolve(this.assignToTemp);
     }
 
     processDisable() {

@@ -1,4 +1,4 @@
-// LINT_TAG FD70A12DEC39FD83FF4DD07B8F267438B4BC740E498927A5AB0AFDFD43EC1661
+// LINT_TAG A4B2D8BEFA0962137F008EE2A2C589DB6B2993014ED4DD0040F51FCF0CB1A57B
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -749,6 +749,7 @@ class CheckInTransactionController extends ComponentController {
     resetScreenData() {
         this.commentsInMemoText = "";
         this.commentsOutMemoText = "";
+        this.$scope.$broadcast('CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA');
         // this.domain.header = {};
     }
 

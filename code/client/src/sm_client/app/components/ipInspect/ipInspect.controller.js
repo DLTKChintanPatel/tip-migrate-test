@@ -1,4 +1,4 @@
-// LINT_TAG 855FA4117F0CCBA71D325FD308C215D16C95EF1D13C1BB061A43E4CDEC3FAE32
+// LINT_TAG DE93084E2DC1EF09C650FFE861C1FCBE992FBB322A031B4B92EC74AE363BE3DF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -64,6 +64,7 @@ class IpInspectController extends ComponentController {
         this.showLimitedRecord = true;
         this.domain.allAttachmentBarSettings = [];
         this.aa = true;
+        this.setFlagOfIpCreationValidation(true);
         $log.info( "IPAccess: ", this.domain.IPAccess );
 
         $scope.$on('UPDATE_LANG', (event, arg) => {
@@ -1006,7 +1007,7 @@ class IpInspectController extends ComponentController {
                 "isVisible":        true,
                 "isReadOnly":       false,
                 "isRequired":       false,
-                "drawRedBorder":    false,
+                "drawRedBorder":    this.preventIpCreationForHoldItemMaster,
                 "dataSourceName":   "newRec",
                 "bindValue":        "partNumber",
                 "ngClickEventName": "openPartFind",
@@ -2341,7 +2342,7 @@ class IpInspectController extends ComponentController {
     }
 
     // User pushed the + button on the IP Inspect nav bar
-    createIPInspect () {
+    async createIPInspect () {
         $log.info( "createIPInspect" );
 
         let woInfo;
@@ -2503,17 +2504,29 @@ class IpInspectController extends ComponentController {
             } else {
                 this.newRec.lotQty = woInfo.orderQty;
             }
+            let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
+            if (preventCreatingIP) {
+                this.setFlagOfIpCreationValidation(false);
+            } else {
+                this.setFlagOfIpCreationValidation(true);
+            }
         } else {
             //TODO figure out standalone version
             this.openCreateIpModalForStandaloneIP();
         }
     }
 
-    partSubLoad() {
-        this.newRec.partDesc = null;
-        this.newRec.partRevision = null;
-        this.autoFillProcessCodes();
-        this.getPartNumberData();
+    async partSubLoad() {
+        let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
+        if (!preventCreatingIP) {
+            this.newRec.partDesc = null;
+            this.newRec.partRevision = null;
+            this.autoFillProcessCodes();
+            this.getPartNumberData();
+            this.setFlagOfIpCreationValidation(true);
+        } else {
+            this.setFlagOfIpCreationValidation(false);
+        }
     }
 
     getPartNumberData() {
@@ -5534,6 +5547,48 @@ class IpInspectController extends ComponentController {
                 element.dataSource[element.bindValue] = "";
                 this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
+        }
+    }
+
+    async isPreventCreatingIpForHeldPart() {
+        let holdItemMasterData = await this.getItemMasterHoldData(this.newRec.partNumber, this.userData.businessUnit);
+        return !this.isNullOrUndefined(holdItemMasterData)
+            && holdItemMasterData.partIsOnHold == 'T'
+            && holdItemMasterData.holdBeginInspect == 'T';
+    }
+
+    async getItemMasterHoldData(partNumber, businessUnit) {
+        let params = {
+            "businessUnit": businessUnit,
+            "partNumber":   partNumber
+        };
+        return this.dataService.getItemMasterHoldList(params).then( data =>{
+            if (data.data.message) {
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return null;
+            } else {
+                return data.data.gItemMasterHoldList ? data.data.gItemMasterHoldList[0] : null;
+            }
+        });
+    }
+
+    setFlagOfIpCreationValidation(isValid) {
+        if (isValid) {
+            this.preventIpCreationForHoldItemMaster = false;
+            this.showIpCreateFormValidateMessage = false;
+            this.createMessage = null;
+            if (this.lookUpCreateElementById && this.lookUpCreateElementById['partNumber']) {
+                this.lookUpCreateElementById['partNumber'].drawRedBorder = false;
+            }
+            this.timeout(() => {}, 0);
+        } else {
+            this.preventIpCreationForHoldItemMaster = true;
+            this.showIpCreateFormValidateMessage = true;
+            this.createMessage = this.getVariMessage("PART_NUMBER_ON_HOLD").replace("%1%", this.newRec.partNumber);
+            if (this.lookUpCreateElementById && this.lookUpCreateElementById['partNumber']) {
+                this.lookUpCreateElementById['partNumber'].drawRedBorder = true;
+            }
+            this.timeout(() => {}, 0);
         }
     }
 }

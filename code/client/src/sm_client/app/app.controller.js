@@ -1352,6 +1352,7 @@ class AppController extends ComponentController {
 
     launchNewTab() {
         window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow);
+        window.localStorage.setItem('isSamlUser', this.userData.samlUser);
         var url = this.$state.href('app.transfer');
         window.open(url, '_blank');
     }
