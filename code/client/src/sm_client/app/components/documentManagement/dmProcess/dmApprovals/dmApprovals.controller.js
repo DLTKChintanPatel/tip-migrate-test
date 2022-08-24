@@ -1,4 +1,4 @@
-// LINT_TAG 1625FE948C23F28CD338A866BC0EF45A60D0E7B49B013995419E8A5E09A3E053
+// LINT_TAG C6EB9434A06871DE6BFCAEECA55BBD28F865F1E03DD590D4124ADE67E093BFE8
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -298,6 +298,9 @@ class DmApprovalsController extends dmProcessController {
                 }
             } else {
                 this.domain.dmData.approvals = data.data.dmApprGroup;
+                if (data.data.dmDocument) {
+                    this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
+                }
                 this.loadDMApprovalsGrid();
                 //reset domain copy
                 this.domain.makeDmCopy();
