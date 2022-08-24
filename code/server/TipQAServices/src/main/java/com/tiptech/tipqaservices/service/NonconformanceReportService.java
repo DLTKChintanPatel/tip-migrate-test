@@ -1,4 +1,4 @@
-// LINT_TAG 1BA05E2F58EB34B1EBB7AF1CBCB851151F958DC8792406E1E70C7EF819938DA5
+// LINT_TAG 9BF724FA61EE09C100645AEE6722A3BC816EF6F5522AF6204FB5514C94A5D767
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -564,7 +564,7 @@ public class NonconformanceReportService {
         
         //NC Task Plan Data        
         ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
-        fillTaskPlanData(ncTaskPlanData, ncRecord, attachmentList);
+        fillTaskPlanData(ncTaskPlanData, ncRecord, "T".equals(ncProcessReport.getPrintTaskPlanEnd()) ? attachmentList : new ArrayList<>());
         JRBeanCollectionDataSource ncTaskPlanDataSource = !ncTaskPlanData.isEmpty() ? new JRBeanCollectionDataSource(ncTaskPlanData) : null;
 
         // get NcHoldRel

@@ -1,4 +1,4 @@
-// LINT_TAG 72760B8B13979A15F83D3DDCA3A05207775634BC4602E96159B662D6631A8B41
+// LINT_TAG 58217246F5240622029A848849C91C4FA50EBC31BF22E6C195CB919B2D363FF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7775,7 +7775,7 @@ public class InterfaceToTipQaDataService {
                     if (businessUnitObject == null || isNullorEmpty(businessUnitObject.getSecurityGroupDefault())) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Unable to add the login record for : " + acIdsIdentifier + " due to " +
-                                        "incorrect setup. The business unit does have a default security group",
+                                        "incorrect setup. The business unit does not have a default security group",
                                 logs);
                         savePersonnelOrAcids = false;
                         savePersonnelOrAcidsBum = false;
