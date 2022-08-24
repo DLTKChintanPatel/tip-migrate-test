@@ -1,4 +1,4 @@
-// LINT_TAG 80A68B07BACF13448BB0DE273F2C45F5D58F0ABB6327B0984DC910BDAC37EFAD
+// LINT_TAG 8100378A5B1EB0690E0CC5949DA697F960423A49EDA4EED75CEB884C5A85CB11
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelationController from '../tmPersonnelToSkillRelation.controller';
@@ -104,6 +104,9 @@ class TmPersonneltoSkillRelationQueryController extends TmPersonnelToSkillRelati
                 this.domain.clear();
                 // this.domain.headerFlagsReset();
                 this.domain.tmPersonnelToSkillRelGridData = data.personnelToSkillRelList;
+                this.domain.tmPersonnelToSkillRelGridData.forEach(element => {
+                    element.deptNum = lodash.toUpper(element.deptNum);
+                });
                 this.domain.currentGridResults = data.personnelToSkillRelList;
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;

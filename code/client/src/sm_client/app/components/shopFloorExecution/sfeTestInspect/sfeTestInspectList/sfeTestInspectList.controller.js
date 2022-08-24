@@ -193,7 +193,9 @@ class SfeTestInspectListController extends SfeTestInspectController {
 
     tiClockOnWarningMessYes () {
         angular.element( "#tiClockMessYesNo" ).modal( "hide" );
-        this.openClockOnModal();
+        // this.openClockOnModal();
+        this.initiateMultiClock();
+        this.createTestInspect();
     }
 
     tiClockOnWarningMessNo () {

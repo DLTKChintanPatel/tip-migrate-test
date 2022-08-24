@@ -1,4 +1,4 @@
-// LINT_TAG 224FC811B01B084F0056BC46C249D58499C5068D3AAB61286DB299E3F1A7A7FD
+// LINT_TAG EECBCCC3AB3A85A78824515E5096A6EBDCB6A7B1597417914611AB03E31FCC0E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -189,6 +189,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.issuedQuantityMap = new Map();
         this.domain.sfeClockWarningShownOnStateChange = false;
         this.ignoreActionItemValidationWhenCompleting = false;
+        this.domain.completionMemoTextCache = null;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -2670,6 +2671,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            self.setViewTimeHeader(e.selectedRowKeys.length ? e.selectedRowKeys[0] : null);
         };
         gridConfig.export = {
             "enabled": true
@@ -2814,6 +2816,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setViewTimeHeader(data) {
+        if (this.isNull(data)) {
+            this.ctWoNumber = null;
+            this.ctStepOrder = null;
+            this.ctSubStepOrder = null;
+            this.ctOperationCode = null;
+            return;
+        }
+
         this.ctWoNumber = data.workOrder;
         this.ctStepOrder = data.stepOrder;
         this.ctSubStepOrder = data.stepOrderSub;
@@ -4516,7 +4526,7 @@ class ShopFloorExecutionController extends ComponentController {
         // if(this.priorStepOrdersIncomplete()) {
         //     return;
         // }
-
+        this.domain.completionMemoTextCache = [];
         if (!this.domain.workOrderSerializable) {
             if (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0) {
                 this.domain.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -5308,7 +5318,7 @@ class ShopFloorExecutionController extends ComponentController {
             let stepSn = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : groupManagementInfo.stepSn;
             if (stepSn) {
                 let params = {
-                    "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
+                    "businessUnit": this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.businessUnit : groupManagementInfo.businessUnit,
                     "stepSn":       stepSn
                 };
                 this.shopFloorExecutionService.getWorkOrderOperationStep(params).then(data => {
@@ -5339,7 +5349,7 @@ class ShopFloorExecutionController extends ComponentController {
                             "whoModifiedStep":       this.userData.loginId,
                             "stepOrder":             operationStepObj.stepOrder,
                             "stepOrderSub":          operationStepObj.stepOrderSub,
-                            "businessUnit":          this.userData.businessUnit,
+                            "businessUnit":          operationStepObj.businessUnit,
                             "routeRev":              operationStepObj.routeRev,
                             "mfgQty":                qtyMfg + this.completionQty > operationStepObj.workOrderQty ? operationStepObj.workOrderQty : qtyMfg + this.completionQty,
                             "partNumber":            workOrderObj.partNumber,
@@ -7388,8 +7398,17 @@ class ShopFloorExecutionController extends ComponentController {
             "rStatus":      'A',
             "mtsn":         mtsn
         };
+
+        let cacheKey = params.businessUnit + '_' + params.moduleType + '_' + params.rStatus + '_' + params.mtsn;
+        if (this.domain.completionMemoTextCache != null && this.domain.completionMemoTextCache[cacheKey]) {
+            $log.info('completionMemoTextCache-HIT', cacheKey);
+            return Promise.resolve(angular.copy(this.domain.completionMemoTextCache[cacheKey]));
+        }
         return this.dataService.getMemoText(params).then(data => {
             if (data.data) {
+                if (this.domain.completionMemoTextCache != null) {
+                    this.domain.completionMemoTextCache[cacheKey] = angular.copy(data.data);
+                }
                 return data.data;
             }
         });
@@ -11365,14 +11384,15 @@ class ShopFloorExecutionController extends ComponentController {
     checkForTimeLapseWarning(isCompletion, fromClockOn, completeAll, groupManagementInfo) {
         var deferred = this.$q.defer();
         let self = this;
-        var params = {
-            "businessUnit": this.userData.businessUnit,
-            "workOrder":    this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
-            "routeRev":     this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.routeRev : groupManagementInfo.routeRev,
-            "moduleName":   "SN"
-        };
-
         let currentStepPk = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord ? this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk : 0 : groupManagementInfo.gworkOrderOperStepsPk;
+
+        var params = {
+            "businessUnit":    this.userData.businessUnit,
+            "workOrder":       this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
+            "routeRev":        this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.routeRev : groupManagementInfo.routeRev,
+            "moduleName":      "SN",
+            "operationStepPk": isCompletion ? currentStepPk : 0
+        };
 
         self.dataService.getTimeLapseWarningData(params).then(data => { //is not a function - Badri
             data = data.data;
@@ -12800,6 +12820,7 @@ class ShopFloorExecutionController extends ComponentController {
             blankLowerRecords
                 .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
         }
+        this.clearTransactionPromptField();
     }
 
     getBlankLowerRecords () {
@@ -13022,7 +13043,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (applyRowChanges) {
             this.savedInventoryItemData = null;
         }
-        this.clearTransactionPromptField();
+        //this.clearTransactionPromptField();
     }
 
     updateLowerRecordTransactionRelatedField(lowerRecord, addCurrentTransaction) {

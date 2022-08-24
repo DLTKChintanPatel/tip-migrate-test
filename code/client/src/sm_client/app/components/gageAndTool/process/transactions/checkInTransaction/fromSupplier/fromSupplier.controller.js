@@ -1,14 +1,14 @@
-// LINT_TAG 205E36FC643B6B6C13B3ADA33781B201723A8AE5B64B4B2382EF14BDF1B448AB
-// LINT_TAG CA0929CE32236A0F752E43BB38E73242035630BD4C6A6E7C2CA5608A080DC3E2
+// LINT_TAG A120D50BB4D32C6BF5499E988EB9BCA3352EF48DF636C4661A63C563811169D5
+// LINT_TAG AE38FFAB1E44D682CB693289E99315C09130B80A4219D52300A738A5794BEF91
 'use strict';
 import moment from 'moment';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import TreeListController from "../../../../../treeList/treeList.controller";
-import {getTreeListInstance} from "../../../../../treeList/treeList.controller";
-import {openStockRoomLocFindForm} from '../../../../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
+import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
+import { openStockRoomLocFindForm } from '../../../../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 class FromSupplierController extends CheckInTransactionController {
     constructor(gtInFromSupplierService, dataService, $state, checkInTransactionDomain, $stateParams, $q, $scope, $timeout, checkInTransactionService, messageDialogBoxService) {
-        super("FromSupplier", checkInTransactionService, dataService, $state, checkInTransactionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("FromSupplier", checkInTransactionService, dataService, $state, checkInTransactionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.fromState = $stateParams.fromState;
         this.gtInFromSupplierService = gtInFromSupplierService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -19,19 +19,22 @@ class FromSupplierController extends CheckInTransactionController {
         this.treeNodesByToolNum = {};
         this.childList = {};
         this.visited = {};
-        this.domain.statusList = ['OS'];
+        this.domain.statusList = [ 'OS' ];
         this.domain.header = {
             ...this.domain.currentUserData
         };
-        this.domain.requestingEmployee = {...this.domain.currentUserData};
+        this.domain.requestingEmployee = { ...this.domain.currentUserData };
         this.currentSelectedRecord = {};
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "FromSupplier";
+        $scope.$on('CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA', ()=> {
+            this.currentSelectedRecord = {};
+        });
         this.loadTreeList();
     }
 
     loadTreeList() {
-        this.convertStringToDateForListData(["shipperDate", "lastCalDate", "dueDate", "outDate", "supplierAuthDate", "calDueDate", "inDateCompleted"]);
+        this.convertStringToDateForListData([ "shipperDate", "lastCalDate", "dueDate", "outDate", "supplierAuthDate", "calDueDate", "inDateCompleted" ]);
         this.generateTree();
         this.treeListConfig = this.getTreeListConfig(this.gtInFromSupplierService.getTreeListColumns(this.vari[0]));
     }
@@ -49,23 +52,23 @@ class FromSupplierController extends CheckInTransactionController {
         gridRow.inDateCompleted = this.currentSelectedRecord.inDateCompleted;
         gridRow.location = this.currentSelectedRecord.location;
         gridRow.maintenanceDetailsUpdated = true;
-        if(this.currentSelectedRecord && this.currentSelectedRecord.frequencyType != 'Uses' && this.currentSelectedRecord.frequency) {
-            if(this.domain.gtSetup.calculateToolUsage && this.domain.gtSetup.calDueConfig == 'D') {
-                if(this.currentSelectedRecord.inDateCompleted) {
+        if (this.currentSelectedRecord && this.currentSelectedRecord.frequencyType != 'Uses' && this.currentSelectedRecord.frequency) {
+            if (this.domain.gtSetup.calculateToolUsage && this.domain.gtSetup.calDueConfig == 'D') {
+                if (this.currentSelectedRecord.inDateCompleted) {
                     gridRow.calDueDate = moment(this.currentSelectedRecord.inDateCompleted).add(this.currentSelectedRecord.frequency, this.currentSelectedRecord.frequencyType).toDate();
                 }
-            } else if(this.domain.gtSetup.calDueConfig && this.domain.gtSetup.calDueConfig == 'T') {
+            } else if (this.domain.gtSetup.calDueConfig && this.domain.gtSetup.calDueConfig == 'T') {
                 this.dataService.getCurrentDBTime().then(result => {
-                    if(result.data.message) {
-
+                    if (result.data.message) {
+                        this.messageDialogBoxService.show(result.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let currentDate = new Date(result.data.currentDate);
                         gridRow.calDueDate = moment(currentDate).add(this.currentSelectedRecord.frequency, this.currentSelectedRecord.frequencyType).toDate();
                         this.currentSelectedRecord.calDueDate = gridRow.calDueDate;
                     }
                 });
-            } else if(this.domain.gtSetup.calDueConfig && this.domain.gtSetup.calDueConfig == 'C') {
-                if(this.currentSelectedRecord.calDueDate) {
+            } else if (this.domain.gtSetup.calDueConfig && this.domain.gtSetup.calDueConfig == 'C') {
+                if (this.currentSelectedRecord.calDueDate) {
                     gridRow.calDueDate = moment(this.currentSelectedRecord.calDueDate).add(this.currentSelectedRecord.frequency, this.currentSelectedRecord.frequencyType).toDate();
                 }
             }
@@ -77,13 +80,12 @@ class FromSupplierController extends CheckInTransactionController {
         this.showModal('stockRoomFamilyQuery');
         openStockRoomLocFindForm(this);
     }
-    
+
     stockRoomLocFindFormGridClickOK(data) {
         this.currentSelectedRecord.location = data[0].location;
         this.valueChanged();
         this.hideModal('stockRoomFamilyQuery');
     }
-
 }
 
 export default FromSupplierController;

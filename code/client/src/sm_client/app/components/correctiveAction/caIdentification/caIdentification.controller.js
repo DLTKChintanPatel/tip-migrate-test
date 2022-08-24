@@ -1928,6 +1928,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
                                         this.caData.subtierSuppliers = data.subtierSuppliers;
                                         this.caData.caCategories = data.caCategories;
+                                        this.caData.gcategories = data.gcategories;
                                         // this.eraseRedBorders();
                                         // this.saveCustomElementsData();
                                         let dataSegmentSaved = this.saveCustomElementsData();
