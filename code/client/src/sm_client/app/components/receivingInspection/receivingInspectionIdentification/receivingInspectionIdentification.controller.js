@@ -59,6 +59,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+
         this.fromState = $stateParams.fromState;
         this.receivingInspectionIdentificationService = receivingInspectionIdentificationService;
         this.parentScope = $scope.$parent.$parent.vm;

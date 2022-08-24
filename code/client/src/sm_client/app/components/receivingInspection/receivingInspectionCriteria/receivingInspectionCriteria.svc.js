@@ -291,7 +291,7 @@ class ReceivingInspectionCriteriaService {
             "alignment":    'center',
             "minWidth":     '100',
             "dataField":    'attribute',
-            "caption":      lang.ATTRIBUTE,
+            "caption":      lang.PASS_FAIL,
             "cellTemplate": function ( container, options ) {
                 container[0].innerText = options.data.attribute;
                 if ( options.data.measurementType != 'A' ) {

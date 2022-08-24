@@ -366,7 +366,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            if (!this.domain.dataChanged) {
+            // if (!this.domain.dataChanged) {
                 // let promise = this.$q.resolve([]);
                 // if (e.currentDeselectedRowKeys[0]) {
                 //     this.targetRow = e.currentDeselectedRowKeys[0];
@@ -387,7 +387,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 this.loadSkillRelatedData();
                 //     }, 0);
                 // });
-            }
+            // }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.tmSkillRelationListGridContainer, self.tmSkillRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
