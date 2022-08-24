@@ -1,4 +1,4 @@
-// LINT_TAG 4FF34A3405DC9F562EE8C010E8D97E5C88B0A7483DBB810E9C334D1FE2C026B0
+// LINT_TAG 8A765AC0EBD005210BCC6B68783DF893C79F3A25B7E5F5A2EB5912F80B731C1A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -537,7 +537,6 @@ class SFEClockController extends ComponentController {
                 } else {
                     angular.element('#sfeClockMultiModal').modal('hide');
                     this.refreshMultiClockState();
-                    this.checkState(parentScope.userData.businessUnitObj.allowClockMultipleOp === 'T' ? true : false);
                     if (this.deferred) {
                         const userId = clockInDataList.length > 0 ? clockInDataList[0].loginid : this.userId;
 
