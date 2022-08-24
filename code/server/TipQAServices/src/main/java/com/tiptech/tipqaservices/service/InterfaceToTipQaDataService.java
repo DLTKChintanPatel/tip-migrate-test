@@ -7775,7 +7775,7 @@ public class InterfaceToTipQaDataService {
                     if (businessUnitObject == null || isNullorEmpty(businessUnitObject.getSecurityGroupDefault())) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Unable to add the login record for : " + acIdsIdentifier + " due to " +
-                                        "incorrect setup. The business unit does have a default security group",
+                                        "incorrect setup. The business unit does not have a default security group",
                                 logs);
                         savePersonnelOrAcids = false;
                         savePersonnelOrAcidsBum = false;
