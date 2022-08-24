@@ -1,4 +1,4 @@
-// LINT_TAG 3E222CFEC131D0E81D28BA7CEBE908F2C09A85206E71E6BE96C21BE55995F5C9
+// LINT_TAG 3A905150AFC8E003075CC3CDA34C4C7CBAE9CE6C2C202C364AA404C25D0257D4
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -758,9 +758,9 @@ class CheckOutTransactionController extends ComponentController {
                             this.domain.toolListForLabelPrinting.push(...tools);
                         }
                         this.removeTransactionFromCheckOut();
-                        if ( data.fromCustomer && data.dateSent && data.dateOfExpectedReturn) {
-                            this.domain.transactionDate = new Date(data.dateSent);
-                            this.domain.dateOfExpectedReturn = new Date(data.dateOfExpectedReturn);
+                        if (data.dateSent && data.dateOfExpectedReturn) {
+                            this.domain.transactionDate = this.frmtDateToDateWithoutTime(data.dateSent);
+                            this.domain.dateOfExpectedReturn = this.frmtDateToDateWithoutTime(data.dateOfExpectedReturn);
                         }
                         this.resetScreenData(this.domain.originalTreeListData.length > 0);
                     }
