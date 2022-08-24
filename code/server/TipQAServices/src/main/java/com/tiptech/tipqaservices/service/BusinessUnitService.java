@@ -1,4 +1,4 @@
-// LINT_TAG C87F1DAD3ED8EB8B9DAB5B68F0A41D295C8F0EDF74AB355D9DD9BCF453764560
+// LINT_TAG ABA932DD7223AB6CDAB77810E04AE4CE6B456231B2AFA0D1E9DFECD778A4473D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,6 +137,9 @@ public class BusinessUnitService {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private UtilService utilService;
+
     /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
     @Transactional
     public List<String> getBusinessUnitList(String childBusinessUnit){
@@ -177,7 +180,7 @@ public class BusinessUnitService {
 
     public List<String> getBusinessUnitList(Session session, String childBusinessUnit){
         
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit);
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit, session);
         if(gBusinessUnit == null) {
             throw new IllegalArgumentException("The provided business unit : "+childBusinessUnit +" does not exist in the system and is invalid.");
         }
@@ -579,7 +582,6 @@ public class BusinessUnitService {
         BeanUtils.copyProperties(currentBusinessUnit, businessUnitExt);
         currentBusinessUnit.setgBusinessUnitExt(businessUnitExt);
         businessUnitExt.setgBusinessUnit(currentBusinessUnit);
-
     }
     
     public getToolForBuCreateRequestDTO getToolForBuCreate(BaseRequestDTO req){
@@ -599,8 +601,9 @@ public class BusinessUnitService {
         businessUnit.setBusinessUnitRev(1);
         businessUnit.setRevisedBy(userInfo.getLoginId());
         addBusinessUnitExtension(request.getBusinessUnitObj(), businessUnit);
-
-
+        if(isNullorEmpty(businessUnit.getgBusinessUnitExt().getAgentServer())) {
+            businessUnit.getgBusinessUnitExt().setAgentServer(utilService.getServerName());
+        }
         if (isNullorEmpty(businessUnit.getParentBu())) {
             businessUnit.setParentBu(businessUnit.getBusinessUnit());
         } else  {

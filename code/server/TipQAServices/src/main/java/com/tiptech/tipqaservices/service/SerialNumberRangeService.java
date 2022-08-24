@@ -1,4 +1,4 @@
-// LINT_TAG 1AE23DA10343201B95EE70840152653A180AD5614B49C4BD585F30AF3A2E18CA
+// LINT_TAG 6464D9A2A142474B95ED7A4BDBDE0D946D7A823DAF364C6C58C2ACDD7B18436B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -441,6 +441,13 @@ public class SerialNumberRangeService {
             
             serials = getSerialNumbers( startingSn, endingSn, quantity, "", patternEnd.toString(), intRange, requestDTO, session );
 
+            if (serials.isEmpty()) {
+                isSuccessful = false;
+                messageCode = 4;
+                errMessage = "SERIAL_ALREADY_EXISTS";
+                return serials;
+            }
+
             String lastSn = serials.get( serials.size() - 1 );
             if (!isNullorEmpty( endingSn ) && !lastSn.equals( endingSn ) ) {
                 isSuccessful = false;
@@ -551,6 +558,13 @@ public class SerialNumberRangeService {
             midstr = startingSn.substring( s, e );
 
             serials = getSerialNumbers( midstr, endingSn, quantity, prefix, suffix, intRange, requestDTO, session );
+
+            if (serials.isEmpty()) {
+                isSuccessful = false;
+                messageCode = 4;
+                errMessage = "SERIAL_ALREADY_EXISTS";
+                return serials;
+            }
 
             String lastSn = serials.get( serials.size() - 1 );
             if ( !isNullorEmpty( endingSn ) && !lastSn.equals( endingSn ) ) {

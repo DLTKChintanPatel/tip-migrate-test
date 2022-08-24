@@ -1,4 +1,4 @@
-// LINT_TAG 4FAAA76FEA2B13D635FFE18C07D82A7709EC856A222BDE00930B4B72B65ACEFC
+// LINT_TAG 3E89AF856E78F54DFD1A24BC9526D5A555B64EE7ADEEA6CBE5878FFE2F3BE245
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -218,6 +218,9 @@ public class AgentLog {
                     break;
                 case AUTOSAMP:
                     logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().autoSampOptions.errorLoggingName);
+                    break;
+                case LABOR_DATA_SYNC:
+                    logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().laborDataSyncOptions.errorLoggingName);
                     break;
                 default: break;
             }

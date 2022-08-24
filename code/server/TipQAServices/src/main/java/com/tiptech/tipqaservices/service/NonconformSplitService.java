@@ -1,4 +1,4 @@
-// LINT_TAG 5140947CEB85C139CAA0BC87A7625EE5FD998C4B04EBD8F9A6B1A20700496848
+// LINT_TAG A7F829B069F1141DE0857955F20068A4A2918C3B7F7BB770182C6A550FBE3793
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -24,24 +24,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-import java.io.InputStream;
-import java.math.BigDecimal;
-import java.sql.Clob;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Collectors;
-import javax.swing.text.Document;
-import javax.swing.text.rtf.RTFEditorKit;
-
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.NcReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
@@ -59,6 +42,23 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.swing.text.Document;
+import javax.swing.text.rtf.RTFEditorKit;
+import java.io.InputStream;
+import java.math.BigDecimal;
+import java.sql.Clob;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 
 /**
  *
@@ -808,19 +808,20 @@ public class NonconformSplitService {
                     memoService.getMemoText(new MemoRequestDTO("NC", "A", nclineD.getDispMtsn()), req.getBusinessUnit()).getText() : "");
             message = getDiscripancyText(message, ncNew, ncOrig);
             long dispMtsn = memoService.saveMemo("NC", req.getBusinessUnit(), message, 0L);
-
-            if (ncNew.size() > 1) {
-                nclineD.setSplitToNcnumber("MULTIPLE");
-            } else {
-                if (nclineD.getSplitToNcnumber() == null) {
-                    nclineD.setSplitToNcnumber(ncNew.get(0).ncRec.getNcnumber());
-                } else {
+            if(nclineD != null) {
+                if (ncNew.size() > 1) {
                     nclineD.setSplitToNcnumber("MULTIPLE");
+                } else {
+                    if (nclineD.getSplitToNcnumber() == null) {
+                        nclineD.setSplitToNcnumber(ncNew.get(0).ncRec.getNcnumber());
+                    } else {
+                        nclineD.setSplitToNcnumber("MULTIPLE");
+                    }
                 }
+                nclineD.setDispMtsn(dispMtsn);
+                nclineD.setRevision(nclineD.getRevision() + 1);
+                nonconformanceDAO.updateNclineD(session, nclineD);
             }
-            nclineD.setDispMtsn(dispMtsn);
-            nclineD.setRevision(nclineD.getRevision() + 1);
-            nonconformanceDAO.updateNclineD(session, nclineD);
         } else {
             Ncline ncline = nonconformanceDAO.getNcline(req.getNcsn(), "A", req.getBusinessUnit());
             String comment = ((ncline != null && ncline.getNclineMtsn() !=null) ?
@@ -828,18 +829,20 @@ public class NonconformSplitService {
             comment = getDiscripancyText(comment, ncNew, ncOrig);
             long mtsn = memoService.saveMemo("NC", req.getBusinessUnit(), comment, 0L);
 
-            if (ncNew.size() > 1) {
-                ncline.setSplitToNcnumber("MULTIPLE");
-            } else {
-                if (ncline.getSplitToNcnumber() == null) {
-                    ncline.setSplitToNcnumber(ncNew.get(0).ncRec.getNcnumber());
-                } else {
+            if(ncline != null) {
+                if (ncNew.size() > 1) {
                     ncline.setSplitToNcnumber("MULTIPLE");
+                } else {
+                    if (ncline.getSplitToNcnumber() == null) {
+                        ncline.setSplitToNcnumber(ncNew.get(0).ncRec.getNcnumber());
+                    } else {
+                        ncline.setSplitToNcnumber("MULTIPLE");
+                    }
                 }
+                ncline.setRevision(ncline.getRevision() + 1);
+                ncline.setNclineMtsn(mtsn);
+                nonconformanceDAO.writeNcLine(session, ncline, false);
             }
-            ncline.setRevision(ncline.getRevision() + 1);
-            ncline.setNclineMtsn(mtsn);
-            nonconformanceDAO.writeNcLine(session, ncline, false);
         }
 
         ncReq = new NonconformanceGetRequestDTO();

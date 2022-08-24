@@ -1,4 +1,4 @@
-// LINT_TAG 94FD54A22DFC9AD40CCD313233595C5B25D53540A0DC6B10D5D8E5835D91A709
+// LINT_TAG CD22CB08EFC1B36DC02897031B0D98E8ABB385E7E33D86FB7472EDAEF57657FD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -197,6 +197,14 @@ public class NotificationTemplateService {
     @Autowired
     private ThreadExecutorService executorService;
 
+    @Autowired
+    private  NotificationService notificationService;
+
+    @Autowired
+    private  NotificationTemplateService notificationTemplateService;
+
+
+
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -390,7 +398,7 @@ public class NotificationTemplateService {
                                               TEmailOptions emailOptions) throws ExecutionException, InterruptedException {
         ExecutorService executor = executorService.getInstance();
         SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailOptions, errorMsgHeader, successMessage, today, true, false, false, false);
-        EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session);
+        EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session, notificationService, notificationTemplateService, emailMsgWebDAO);
         Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
         return emailSendingFuture;
     }
@@ -2665,7 +2673,7 @@ public class NotificationTemplateService {
                         notificationTemplate.getSubject(),
                         notificationTemplate.getContentText(), "", dateUtils.getCurrentUTCDate(), true, 
                         false, true);
-                EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
+                EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
                 ExecutorService executor = executorService.getInstance();
                 executor.submit(emailSendingService);
             } catch (Exception e) {
@@ -5623,16 +5631,19 @@ public class NotificationTemplateService {
 
     public Pair<Boolean,Set<String>> writeEmailRecordForSfeWoOperationSteps(SfeWoOpStepNotificationDTO sfeNotificationDTO, String toId,
                                                        String templateDescription, String businessUnit, String module,
-                                                       String recordType, String recordNumber, boolean escalation) throws Exception {
+                                                       String recordType, String recordNumber, boolean escalation, Session session) throws Exception {
 
-        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(businessUnit, "CRONS", "EMAIL", "CRONS");
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, businessUnit, "CRONS", "EMAIL", "CRONS");
         TEmailOptions emailOptions = new TEmailOptions();
         if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
             emailOptions = agentInfo.getAgentOptions().tEmailOptions;
         }
 
         GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(
-                templateDescription, module, Arrays.asList(businessUnit));
+                session, templateDescription, module, Arrays.asList(businessUnit));
         GNotificationTemplate notificationTemplate = new GNotificationTemplate();
         if (notificationTemplateDb != null) {
             BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
@@ -5648,8 +5659,8 @@ public class NotificationTemplateService {
 
         populateTemplateFieldsForSfeWoOpSteps(notificationTemplate, sfeNotificationDTO, emailOptions);
 
-        return sendEmailRecordForSfeWoOperationSteps(notificationTemplate, businessUnit, toId, MODULE_NAME.SFE,
-                recordType, recordNumber, emailOptions, escalation);
+        return sendEmailRecordForSfeWoOperationSteps( notificationTemplate, businessUnit, toId, MODULE_NAME.SFE,
+                recordType, recordNumber, emailOptions, escalation, session);
     }
 
     public void populateTemplateFieldsForSfeWoOpSteps(GNotificationTemplate template, SfeWoOpStepNotificationDTO sfeNotificationDTO,
@@ -5718,8 +5729,8 @@ public class NotificationTemplateService {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = sendEmailRecordForSfeWoOperationSteps(session, notificationTemplate, businessUnit, toId, moduleName,
-                    recordType, recordNumber, emailOptions, escalation);
+            res = sendEmailRecordForSfeWoOperationSteps( notificationTemplate, businessUnit, toId, moduleName,
+                    recordType, recordNumber, emailOptions, escalation, session);
 
             tx.commit();
         } catch (Exception e) {
@@ -5732,6 +5743,20 @@ public class NotificationTemplateService {
             session.close();
         }
         return res;
+    }
+
+    public Pair<Boolean,Set<String>> sendEmailRecordForSfeWoOperationSteps(GNotificationTemplate notificationTemplate,
+                                                                           String businessUnit,
+                                                                           String toId,
+                                                                           MODULE_NAME moduleName,
+                                                                           String recordType,
+                                                                           String recordNumber,
+                                                                           TEmailOptions emailOptions,
+                                                                           boolean escalation,
+                                                                           Session session) throws  Exception {
+        return sendEmailRecordForSfeWoOperationSteps(session, notificationTemplate, businessUnit, toId, moduleName,
+                recordType, recordNumber, emailOptions, escalation);
+
     }
 
     public Pair<Boolean,Set<String>> sendEmailRecordForSfeWoOperationSteps(Session session,
@@ -5783,7 +5808,7 @@ public class NotificationTemplateService {
                 templateDescription,
                 businessUnitObj.getBusinessUnit(),
                 EnumTypes.MODULE_NAME.SFE.toString(),
-                recordType, recordNumber, false
+                recordType, recordNumber, false, null
         );
     }
 }

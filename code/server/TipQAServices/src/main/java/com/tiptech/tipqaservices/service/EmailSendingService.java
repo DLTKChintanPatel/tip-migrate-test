@@ -1,4 +1,4 @@
-// LINT_TAG E097839AA28F2E7CE848DBF84F4D664577322170BE5B16E4BD98E62631EC95ED
+// LINT_TAG 2547843D942BA09C64D38297167CE22C5495613BFAFB37C8EAD34369D04DEEF0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -33,10 +33,10 @@ public class EmailSendingService implements Callable<Boolean> {
     
     @Autowired
     NotificationService notificationService;
-    
+
     @Autowired
     NotificationTemplateService notificationTemplateService;
-    
+
     @Autowired
     EmailMsgWebDAO emailMsgWebDAO;
 
@@ -52,26 +52,38 @@ public class EmailSendingService implements Callable<Boolean> {
     }
 
     //only hibernate session
-    public EmailSendingService(SendEmailInfoDTO emailInfoDto, Session hibernateSession) {
+    public EmailSendingService(SendEmailInfoDTO emailInfoDto, Session hibernateSession,
+                               NotificationService notificationService, NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO ) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = hibernateSession;
         getEmailSession(this.emailInfoDto.getEmailOptions());
+        initializeEmailSendingServiceOrDao(notificationService, notificationTemplateService, emailMsgWebDAO);
     }
     
     //No hibernate session, no email session
-    public EmailSendingService(SendEmailInfoDTO emailInfoDto) {
+    public EmailSendingService(SendEmailInfoDTO emailInfoDto, NotificationService notificationService,
+                               NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = null;
         getEmailSession(this.emailInfoDto.getEmailOptions());
+        initializeEmailSendingServiceOrDao(notificationService, notificationTemplateService, emailMsgWebDAO);
     }
     
     //Pass already created email session
-    public EmailSendingService(SendEmailInfoDTO emailInfoDto, javax.mail.Session emailSession) {
+    public EmailSendingService(SendEmailInfoDTO emailInfoDto, javax.mail.Session emailSession,
+                               NotificationService notificationService, NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = null;
         this.emailSession = emailSession;
+        initializeEmailSendingServiceOrDao(notificationService, notificationTemplateService, emailMsgWebDAO);
     }
-    
+
+    private void initializeEmailSendingServiceOrDao( NotificationService notificationService, NotificationTemplateService notificationTemplateService,
+                                                    EmailMsgWebDAO emailMsgWebDAO ){
+        this.notificationService = notificationService;
+        this.notificationTemplateService = notificationTemplateService;
+        this.emailMsgWebDAO = emailMsgWebDAO;
+    }
     
     private void getEmailSession(TEmailOptions emailOptions) {
         if(emailOptions != null) {
@@ -247,6 +259,7 @@ public class EmailSendingService implements Callable<Boolean> {
                                           Date currentDate, TEmailOptions emailOptions, String bodyText,
                                           String subject, String fromEmail) throws Exception {
 
+        boolean emailSentSuccessfully = false;
         try {
             Multipart multipart = getMultipartBodyContent(bytearray, title, bodyText);
             fromEmail = !isNullorEmpty(fromEmail) ? fromEmail : emailOptions.smtpUserName;
@@ -270,12 +283,12 @@ public class EmailSendingService implements Callable<Boolean> {
             //msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(emailRecipients, false));
             //msg.setRecipients((Message.RecipientType.CC, emailRecipients);
             Transport.send(msg);
+            emailSentSuccessfully = true;
         } catch (Exception ex) {
-            throw ex;
+            logger.error(ex.getMessage(), ex);
+            emailSentSuccessfully = false;
         }
-
-
-        return true;
+        return emailSentSuccessfully;
     }
     
     private Multipart getMultipartBodyContent(byte[] byteArray, String title, String bodyText) throws Exception {

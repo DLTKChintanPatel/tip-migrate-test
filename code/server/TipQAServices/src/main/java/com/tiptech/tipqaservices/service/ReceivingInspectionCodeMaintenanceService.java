@@ -992,7 +992,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, riSetup, buList, false);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, riSetup, buList, req.isFilterWithFirstRcptKeyRel());
         response.setRiFaiList(riFaiList);
         return response;
     }

@@ -9,13 +9,14 @@
 	   		 Finally delete G_SKILL_LEVEL_OVERRIDE table and rename DM_CUSTOM_DATA_2 table as G_SKILL_LEVEL_OVERRIDE
 			 We needed to do that because old table primary key column was not identity column
 */
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  object_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(object_exists, -955);
-  table_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(table_not_exists, -942);
+  trigger_does_not_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
+
+
 BEGIN
   filename := 'o220601b';
   res := update_begin_step(filename, '10.0.0.17');
@@ -27,6 +28,45 @@ BEGIN
   Else
     Begin
 	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	
+		BEGIN
+		  EXECUTE IMMEDIATE
+			'DROP TRIGGER G_SKILL_LEVEL_OVERRIDE_TRG';
+		  EXCEPTION 
+			WHEN trigger_does_not_exist THEN
+				NULL;
+		END;
+		
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+      commit;
+    end;
+  End If;	 
+END;
+/
+
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
+  table_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(table_not_exists, -942);
+  trigger_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(trigger_exist, -4095);
+  trigger_does_not_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
+  sequence_dose_not_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(sequence_dose_not_exist, -2289);
+BEGIN
+  filename := 'o220601b';
+  res := update_begin_step(filename, '10.0.0.17');
+  if res = 0 then 
+	
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
@@ -62,7 +102,7 @@ BEGIN
 		  Execute Immediate
 			'CREATE OR REPLACE TRIGGER G_SKILL_LEVEL_OVERRIDE_TRG BEFORE INSERT ON G_SKILL_LEVEL_OVERRIDE_2 FOR EACH ROW WHEN ((NEW.SKILL_LEVEL_OVR_PK IS NULL) OR (NEW.SKILL_LEVEL_OVR_PK < 1))  BEGIN :NEW.SKILL_LEVEL_OVR_PK :=  G_SKILL_LEVEL_OVERRIDE_SEQ.NEXTVAL;END;';
 		  EXCEPTION
-			  WHEN object_exists THEN
+			  WHEN trigger_exist OR object_exists THEN
 				NULL;
 		END;
 		
@@ -70,7 +110,6 @@ BEGIN
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
       commit;
-    end;
   End If;	 
 END;
 /

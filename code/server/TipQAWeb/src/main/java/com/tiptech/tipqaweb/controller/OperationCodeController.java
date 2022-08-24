@@ -1,8 +1,9 @@
-// LINT_TAG 95BA55F393847E4F18E0075250EEEE08347913B05D18C26299D52A7A9F3D0340
+// LINT_TAG 1264B00BA6A9966EFDB8ECED719C88F6A9D9870B461688B9879D862496899E62
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
@@ -20,6 +21,7 @@ import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.ParentChileBuListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import com.tiptech.tipqaservices.service.OperationCodeService;
@@ -124,7 +126,24 @@ public class OperationCodeController {
         }
         return response;
     }
-    
+
+    //to do
+    @RequestMapping(value = "/getParentAndChildBuList", method = RequestMethod.PUT)
+    public ParentChileBuListResponseDTO getParentAndChildBuList(@RequestBody BaseRequestDTO request){
+        ParentChileBuListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = operationCodeService.getParentAndChildBuList(request);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new ParentChileBuListResponseDTO();
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/copyOperationCode", method = RequestMethod.PUT)
     public SaveOperationCodeResponseDTO copyOperationCodeData(@RequestBody CopyOperationCodeRequestDTO request){
         SaveOperationCodeResponseDTO response = null;

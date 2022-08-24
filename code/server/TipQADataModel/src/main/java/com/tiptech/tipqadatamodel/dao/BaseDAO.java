@@ -1,4 +1,4 @@
-// LINT_TAG 4F9A771EE23C7BA5EA8C0056835018D6952390B5C9F79CD021C72564BC65C583
+// LINT_TAG 3BBD9AF2B398BE0924023DEEF5409BFDE711EE20D59210F07429FCE8BBE847B7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -280,6 +280,11 @@ public class BaseDAO {
         sql.append(" 1 = 2 \n");   //We need this to handle the OR for last statement in above for loop
         sql.append(" ) \n");
         return sql.toString();
+    }
+
+    public String getPartNumberInnerJoinSQL(String partNumberColOfBaseTable) {
+        return " join G_ITEM_MASTER PART on "  + partNumberColOfBaseTable + " = PART.PART_NUMBER and PART.BUSINESS_UNIT in " +
+                "(:buList) AND PART.SERIAL_NUMBER_UNIQUENESS = 'S' \n";
     }
 
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6966E17BF8E4355B344090BD930B7135CC8625688593FD9075709824250AFF78
+// LINT_TAG FA0A7BA4A106A98B0DD9CA83D0DD627CE25E9FE2A93B50D620581F1D8A85E638
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -22,6 +22,7 @@ public class NcSerialList {
     public void setNcnumber(String ncnumber) {
         this.ncnumber = ncnumber;
     }
+    private Long ncsn;
 
     public String getNcPn() {
         return ncPn;
@@ -52,5 +53,13 @@ public class NcSerialList {
 
     public void setNcDateCreat(Date ncDateCreat) {
         this.ncDateCreat = ncDateCreat;
+    }
+
+    public Long getNcsn() {
+        return ncsn;
+    }
+
+    public void setNcsn(Long ncsn) {
+        this.ncsn = ncsn;
     }
 }

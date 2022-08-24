@@ -1,4 +1,4 @@
-// LINT_TAG 67F558E5297EAD6854F7673F0D95C63C02AE0C9F01617EEB414725295D1FA936
+// LINT_TAG DD38E4F41D801AED192661C003B35D3CE01236442CEDE440F51648B4974AD882
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1474,7 +1474,7 @@ public class CriteriaDAO extends BaseDAO{
             cr.add(Restrictions.eq("operationCode", request.getOperationCode()));
             cr.add(Restrictions.eq("critCode", request.getCriteriaCode()));
             cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-            if(!isNullorEmpty(request.getWarehouse())){
+            if(!isNull(request.getWarehouse())){
                 cr.add(Restrictions.eq("warehouse", request.getWarehouse()));
             }else{
                 cr.add(Restrictions.isNull("warehouse"));
@@ -2209,7 +2209,7 @@ public class CriteriaDAO extends BaseDAO{
             Criteria cr = session.createCriteria(IpProcessToCrit.class);
             cr.add(Restrictions.eq("processCode", request.getProcessCode()));
             cr.add(Restrictions.eq("critCode", request.getCriteriaCode()));
-            if(!isNullorEmpty(request.getWarehouse())){
+            if(!isNull(request.getWarehouse())){
                 cr.add(Restrictions.eq("warehouse", request.getWarehouse()));
             } else {
                 cr.add(Restrictions.isNull("warehouse"));

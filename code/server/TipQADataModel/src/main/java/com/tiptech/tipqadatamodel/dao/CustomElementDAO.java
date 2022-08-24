@@ -1,4 +1,4 @@
-// LINT_TAG 2CA40CDF0D8705F2B3A5B8F6AD0CAAA7CE9C8D6592A72CA3C9FF76F3347580CC
+// LINT_TAG 622991DE664035EA596415DA9C359F517596DB56A36E48E576EE85E3E9148CD1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,13 +86,19 @@ public class CustomElementDAO extends BaseDAO {
         GUiElementsData result = (GUiElementsData) cr.uniqueResult();
         return result;
     }
-    
+
     public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber, Long pieceSequence) {
         Session session = sessionFactory.getCurrentSession();
+        return getAlreadySnSavedDataForElement(session, elementId, snsn, serialNum, businessUnit, screenName, batchNumber, pieceSequence);
+    }
+    
+    public SnCustomData getAlreadySnSavedDataForElement(Session session, long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber, Long pieceSequence) {
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
         maxRevisionQuery.add(Restrictions.eq("snsn", snsn));
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("rStatus", "A"));
         if(!isNullorEmpty(serialNum)) {
             maxRevisionQuery.add(Restrictions.eq("serialNum", serialNum));
         }
@@ -122,16 +128,29 @@ public class CustomElementDAO extends BaseDAO {
             cr.add(Restrictions.eq("screenName", "shopData"));
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("batchNumber", batchNumber));
+        if(!isNullorEmpty(batchNumber)) {
+            cr.add(Restrictions.eq("batchNumber", batchNumber));
+        }
+        cr.add(Restrictions.eq("rStatus", "A"));
         if (pieceSequence != null) {
             cr.add(Restrictions.eq("pieceSequence", pieceSequence));
         } else {
             cr.add(Restrictions.isNull("pieceSequence"));
         }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        SnCustomData result = (SnCustomData) cr.uniqueResult();
-        if(!isNull(result)) {
-           session.evict(result);   //Detach object from hibernate so further updateRelation will not persist in database
+        // TCS-2246 SN_CUSTOM_DATA has no unique constrant atm so this is a fail safe.
+        List<SnCustomData> resultList = cr.list();
+        if(resultList.size() > 1) {
+            //This block is only for further debugging, no real impact on the logic
+            //Logically, there should be only one record with element id, snsn and batch number combination
+            logger.error("TCS-2246: Multipe sn_custom_data found for (elementId, snsn, batchNumber) combination ( " + elementId + ", " + snsn + ", " + batchNumber + " )");
+            logger.error("TCS-2246: SN_CUSTOM_DATA_LIST For same element, batch and snsn: ");
+            logger.error("TCS-2246: Sn custom data list: " + resultList.toString());
+        }
+        SnCustomData result = null;
+        if(resultList != null && resultList.size() > 0) {
+            result = resultList.get(0);
+            session.evict(result);   //Detach object from hibernate so further updateRelation will not persist in database
         }
         return result;
     }
@@ -1320,13 +1339,21 @@ public class CustomElementDAO extends BaseDAO {
         GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
         return result;
     }
-    
+
     public GUiElements getGUiElementOfSpecificRevision(long elementId, Long elementRev) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGUiElementOfSpecificRevision(session, elementId, elementRev);
+    }
+    
+    public GUiElements getGUiElementOfSpecificRevision(Session session, long elementId, Long elementRev) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "elementId", elementId));
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", elementRev == null ? 0 : elementRev));
-        GUiElements response = querySingle(GUiElements.class, conditions);
-        return response;
+        if(session != null) {
+            return querySingle(session, GUiElements.class, conditions);
+        } else {
+            return querySingle(GUiElements.class, conditions);
+        }
     }
 
     public List<OperationTimeLapseData> getOperationTimeLapseList(long gOperationPk, long gUiElementPk, Long modulePk) {
@@ -1438,10 +1465,14 @@ public class CustomElementDAO extends BaseDAO {
         List<GUiElements> result = query.list();
         return result;
     }
-    
+
     public SnCustDataCalcHist getSnCustDataCalcHist(long snsn, long elementId, String businessUnit, long snTransHistSnsn, String batchNumber) {
-        SnCustDataCalcHist response = null;
         Session session = sessionFactory.getCurrentSession();
+        return getSnCustDataCalcHist(session, snsn, elementId, businessUnit, snTransHistSnsn, batchNumber);
+    }
+    
+    public SnCustDataCalcHist getSnCustDataCalcHist(Session session, long snsn, long elementId, String businessUnit, long snTransHistSnsn, String batchNumber) {
+        SnCustDataCalcHist response = null;
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<SnCustDataCalcHist> criteria = builder.createQuery(SnCustDataCalcHist.class);
         Root<SnCustDataCalcHist> root = criteria.from(SnCustDataCalcHist.class);
@@ -1467,8 +1498,12 @@ public class CustomElementDAO extends BaseDAO {
         return response;
     }
     
-    public SnCustDataCalcHist saveSnCustDataCalcHist(SnCustDataCalcHist snCustData, String customDataCalc){
+    public SnCustDataCalcHist saveSnCustDataCalcHist(SnCustDataCalcHist snCustData, String customDataCalc) {
         Session session = sessionFactory.getCurrentSession();
+        return saveSnCustDataCalcHist(session, snCustData, customDataCalc);
+    }
+    
+    public SnCustDataCalcHist saveSnCustDataCalcHist(Session session, SnCustDataCalcHist snCustData, String customDataCalc) {
         Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
         snCustData.setCustomDataCalc(clob);
         boolean success = saveObject(snCustData);

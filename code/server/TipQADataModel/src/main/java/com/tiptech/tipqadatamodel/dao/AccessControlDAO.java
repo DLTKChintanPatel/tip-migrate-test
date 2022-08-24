@@ -167,11 +167,11 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!isNullorEmpty(request.getFirstname())) {
-            sql.append(" AND ((AC_IDS.FIRSTNAME) like :firstname)");
+            sql.append(" AND (UPPER(AC_IDS.FIRSTNAME) like UPPER(:firstname))");
         }
 
         if (!isNullorEmpty(request.getLastname())) {
-            sql.append(" AND ((AC_IDS.LASTNAME) like :lastname)");
+            sql.append(" AND (UPPER(AC_IDS.LASTNAME) like UPPER(:lastname))");
         }
 
         if (request.getDepartmentNumber() != null) {

@@ -34,6 +34,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import static java.util.Objects.isNull;
+
 // processAutoSampling is the main function of this class
 
 @Repository(value = "AutoSamplingDAO")
@@ -432,11 +434,14 @@ public class AutoSamplingDAO extends BaseDAO {
         Execute1916Samp(setupParameters);
 
         Date currentDate = dateUtils.getCurrentUTCDate();
-        riSetup.setAutoSampRunDate(currentDate);
-        saveOrUpdate(riSetup);
-
-        ipSetup.setAutoSampRunDate(currentDate);
-        saveOrUpdate(ipSetup);
+        if(!isNull(riSetup)) {
+            riSetup.setAutoSampRunDate(currentDate);
+            saveOrUpdate(riSetup);
+        }
+        if(!isNull(ipSetup)) {
+            ipSetup.setAutoSampRunDate(currentDate);
+            saveOrUpdate(ipSetup);
+        }
     }
     
     public GBusinessUnit getGBusinessUnit(String businessUnit) {

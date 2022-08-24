@@ -569,6 +569,9 @@
         <comment>If checked, initiate material handling life function on operation completion</comment>
       </column>
     </property>
+    <property name="useAssetStockLocRel" type="string">
+      <column name="USE_ASSET_STOCK_LOC_REL" length="1" default="'F'"/>
+    </property>
   </class>
 
   <database-object>

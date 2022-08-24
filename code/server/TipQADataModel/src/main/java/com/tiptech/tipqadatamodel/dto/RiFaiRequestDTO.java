@@ -48,6 +48,7 @@ public class RiFaiRequestDTO extends BaseDTO{
     private String hardCopy;
      private String businessUnit;
      private boolean includeMbu;
+     private boolean filterWithFirstRcptKeyRel = false;
 
     public String getPartNumber() {
         return partNumber;
@@ -200,6 +201,12 @@ public class RiFaiRequestDTO extends BaseDTO{
     public void setIncludeMbu(boolean includeMbu) {
         this.includeMbu = includeMbu;
     }
-    
-    
+
+    public boolean isFilterWithFirstRcptKeyRel() {
+        return filterWithFirstRcptKeyRel;
+    }
+
+    public void setFilterWithFirstRcptKeyRel(boolean filterWithFirstRcptKeyRel) {
+        this.filterWithFirstRcptKeyRel = filterWithFirstRcptKeyRel;
+    }
 }

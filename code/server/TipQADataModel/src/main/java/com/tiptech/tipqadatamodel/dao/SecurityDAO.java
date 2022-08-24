@@ -134,10 +134,13 @@ public class SecurityDAO extends BaseDAO {
     }
 
     public <T> T getPwadmin(Session session, List securityGroupList, String businessUnit, Class<T> classType) throws Exception {
-        Criteria cr = session.createCriteria(classType);
-        cr.add(Restrictions.in("securityGroup", securityGroupList));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<T> pwAdminObjList = (List<T>) cr.list();
+        List<T> pwAdminObjList = new ArrayList<>();
+        if(securityGroupList != null && !securityGroupList.isEmpty()) {
+            Criteria cr = session.createCriteria(classType);
+            cr.add(Restrictions.in("securityGroup", securityGroupList));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            pwAdminObjList = (List<T>) cr.list();
+        }
         T consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwAdminObjList, classType);
         return consolidatedAdmin;
     }

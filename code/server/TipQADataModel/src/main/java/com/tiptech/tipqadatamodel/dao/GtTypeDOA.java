@@ -1,4 +1,4 @@
-// LINT_TAG F5AC834EAE0C062179D1072C40C749361121578005F977D2B7D7BA1F179F3358
+// LINT_TAG 116A0727B0E248124ABA8B8048CA60B1B9F732AEC83E3801F292D08C67197115
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1135,6 +1135,7 @@ public class GtTypeDOA extends BaseDAO {
         gtType.setCcPrimaryLocationContact("F");
         gtType.setCcSecondaryLocationContact("F");
         gtType.setCcAlternateLocationContact("F");
+        gtType.setMaintScreen(0L);
         
         return gtType;
     }

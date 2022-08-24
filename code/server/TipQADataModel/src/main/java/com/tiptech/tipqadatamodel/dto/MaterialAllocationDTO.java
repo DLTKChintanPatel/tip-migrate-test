@@ -84,7 +84,8 @@ public class MaterialAllocationDTO {
         this.lotCode = (String)element[i++];
         this.container = (String)element[i++];
         this.shelfLifeExpirationDate = (Date)element[i++];
-        this.remainingRoomMinutes = ((Number)element[i++]).longValue();
+        Number remainingRoomMinsNumber = ((Number)element[i++]);
+        this.remainingRoomMinutes = ((remainingRoomMinsNumber != null) ? remainingRoomMinsNumber.longValue() : 0L);
         this.partNumber = (String)element[i++];
         this.partDesc = (String)element[i++];
         this.shelfLifeWarningDays = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;

@@ -1,4 +1,4 @@
-// LINT_TAG A5239E320978F7C6840F9AF2155F32D34D76C5A7F8091F14EFC8A9EF7FDB70A3
+// LINT_TAG 48938DDBBC5F86383167E3F1DD6290CA0CD2829669E72F54448642597E288B1A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -85,10 +85,10 @@ public class NonconformanceListService {
     private ProjectAccess projectAccess;
     
     @Autowired
-    private UserSettingsService userSettingsService;
-
+    private BusinessUnitDAO businessUnitDAO;
+    
     @Autowired
-    private BusinessUnitDAO businessUnitDao;
+    private UserSettingsService userSettingsService;
 
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{
         if(isNull(request)){
@@ -1013,27 +1013,38 @@ public class NonconformanceListService {
             List<NcCauseCodePortableParametersDTO> causeCodeParamsList = nonconformanceListDAO.getCauseCodePortableParametersByNcsnList(
                     ncsnList, userInfo.getBusinessUnit());
 
-            GBusinessUnit userBusinessUnitObj = businessUnitDao.getGBusinessUnit(userInfo.getBusinessUnit());
+            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
 
             for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
                 boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
                 if(!hasSite) {
                     continue;
                 }
-                if(userInfo.getLoginId().equals(ncRecord.getNcWhoResp())) {
+                if(userInfo.getLoginId().equals(ncRecord.getNcWhoResp()) 
+                        || userSettingsService.isSameLoginIdOrValidApprGrpMember(userInfo.getLoginId(), ncRecord.getNcWhoResp(), "NC", userInfo.getBusinessUnit())
+                        || userSettingsService.isValidRecordForSupplierRestrictedUser(ncRecord.getNcSupplier(), ncRecord.getSiteCode(), ncRecord.getNcWhoResp(), 
+                        userInfo.getBusinessUnit(), businessUnitObj.getActivateSupplierBySiteCode())) {
                     ncRecords.add(ncRecord);
                 } else {
-                    //TWJ-4873: If the NC record is not assigned to the currently logged in user 
-                    //then regardless of the parameters, show all the records that are assigned to logins associated to the same supplier/site code
-                    boolean isNcWhoRespHasAssociatedToSameSupplierSiteComb = userSettingsService.isValidRecordForSupplierRestrictedUser(ncRecord.getNcSupplier(), 
-                            ncRecord.getSiteCode(), ncRecord.getNcWhoResp(), userInfo.getBusinessUnit(), userBusinessUnitObj.getActivateSupplierBySiteCode());
-                    if(isNcWhoRespHasAssociatedToSameSupplierSiteComb) {
-                        ncRecords.add(ncRecord);
+                    List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();
+
+                    if (!isNull(causeCodeParamsList) && !causeCodeParamsList.isEmpty()) {
+                        if ("T".equals(ncRecord.getTypeSrRate())) {
+                            causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
+                                    param.getNcsn() == ncRecord.getNcsn() &&
+                                        param.getTabCode().equals(ncRecord.getSrCauseCodeUsedFromTab())
+                            ).collect(Collectors.toList());
+                        } else {
+                            causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
+                                    param.getNcsn() == ncRecord.getNcsn()).collect(Collectors.toList());
+                        }
                     }
 
-                    //TWJ-4873: For now we are overlooking all the cause code parameters if the whoResp is associated to same supplier combination
-//                    addToNcQueryListBasedOnCauseCodeParamsForSupplierRestricted(ncRecords, ncRecord, causeCodeParamsList);
-                    
+                    if ((!causeCodeParamsForNcsn.isEmpty()
+                            && causeCodeParamsForNcsn.stream().noneMatch(param -> "F".equals(param.getAllowPortableView()) && "F".equals(param.getChargeV())))
+                            || (causeCodeParamsForNcsn.isEmpty() && "T".equals(ncRecord.getAllowPortalViewWoCause()))) {
+                        ncRecords.add(ncRecord);
+                    }
                 }
 
             }
@@ -1078,27 +1089,7 @@ public class NonconformanceListService {
         return response;
     }
     
-    private void addToNcQueryListBasedOnCauseCodeParamsForSupplierRestricted(List<NcSQMListDTO> ncRecords, NcSQMListDTO ncRecord,  List<NcCauseCodePortableParametersDTO> causeCodeParamsList) {
-        List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();
-
-        if (!isNull(causeCodeParamsList) && !causeCodeParamsList.isEmpty()) {
-            if ("T".equals(ncRecord.getTypeSrRate())) {
-                causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
-                        param.getNcsn() == ncRecord.getNcsn() &&
-                                param.getTabCode().equals(ncRecord.getSrCauseCodeUsedFromTab())
-                ).collect(Collectors.toList());
-            } else {
-                causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
-                        param.getNcsn() == ncRecord.getNcsn()).collect(Collectors.toList());
-            }
-        }
-
-        if ((!causeCodeParamsForNcsn.isEmpty()
-                && causeCodeParamsForNcsn.stream().noneMatch(param -> "F".equals(param.getAllowPortableView()) && "F".equals(param.getChargeV())))
-                || (causeCodeParamsForNcsn.isEmpty() && "T".equals(ncRecord.getAllowPortalViewWoCause()))) {
-            ncRecords.add(ncRecord);
-        }
-    }
+  
 
     private QueryOptionsDTO getQueryOptionForFailChain(List<String> failChainList, List<Long> excludeNcSnList) {
         QueryOptionsDTO option = new QueryOptionsDTO();
