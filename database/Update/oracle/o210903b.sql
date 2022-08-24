@@ -6497,23 +6497,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903b396';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE G_AGENT_SERVERS_V 
-			SET LAST_ACTIVE_TIME = CAST(LAST_ACTIVE_TIME AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE LAST_ACTIVE_TIME IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903b397';
 	res := update_begin_step(currentfilename, version);
 	IF res = 0 then
