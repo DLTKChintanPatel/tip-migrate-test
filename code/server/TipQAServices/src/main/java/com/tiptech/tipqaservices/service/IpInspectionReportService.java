@@ -1,4 +1,4 @@
-// LINT_TAG 9A0D11EC5659676130F3BC95F1EB8AE17C193A99D3426BE1FFC708E42C47882F
+// LINT_TAG 4162A9F108A2F5EC0953A96E8C37410304B5ADEF6BB11A1746A8E3B957E1C79C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -24,6 +24,7 @@ import com.tiptech.tipqaservices.dto.IpAbbreviatedCriteriaDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -396,7 +397,7 @@ public class IpInspectionReportService {
             JRBeanCollectionDataSource ipLotResultSubReportDataSource = new JRBeanCollectionDataSource(
                     ipLotResultRecords);
             JRBeanCollectionDataSource ipTraceabilityDataSource = new JRBeanCollectionDataSource(
-                    ipRecordDetail.getSerialList());
+                   convertDateTransactToBuTimeZone(ipRecordDetail.getSerialList(), buTimeZoneId));
             JRBeanCollectionDataSource ipMeasurementDetailDataSource = new JRBeanCollectionDataSource(
                     ipMeasurementDetailRecords);
             JRBeanCollectionDataSource ipResultToolUsageDataSource = new JRBeanCollectionDataSource(
@@ -429,6 +430,14 @@ public class IpInspectionReportService {
                 }
             }
         }
+    }
+
+    public  List<SerialDTO> convertDateTransactToBuTimeZone(List<SerialDTO> serialList, String buTimeZoneId) {
+        for(SerialDTO serial: serialList) {
+            serial.setDateTransact(dateUtils.convertToBuTimeZone(serial.getDateTransact(), buTimeZoneId));
+        }
+
+        return  serialList;
     }
 
 

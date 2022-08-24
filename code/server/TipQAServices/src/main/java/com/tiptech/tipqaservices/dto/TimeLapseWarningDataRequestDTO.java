@@ -1,4 +1,4 @@
-// LINT_TAG 33ED2B0AA950C1AB030B3944778D0608A821005CABFC8858FB957F4E9F364098
+// LINT_TAG 46675FEFC436B005384C3330747AB73E29494BE67BE708E612BC72665D303F01
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -8,7 +8,8 @@ public class TimeLapseWarningDataRequestDTO extends BaseRequestDTO {
     private long routeRev;
     private String moduleName;
     private long snsn;
-    
+    private long operationStepPk;
+
     public String getModuleName() {
         return moduleName;
     }
@@ -39,5 +40,13 @@ public class TimeLapseWarningDataRequestDTO extends BaseRequestDTO {
 
     public void setSnsn(long snsn) {
         this.snsn = snsn;
+    }
+
+    public long getOperationStepPk() {
+        return operationStepPk;
+    }
+
+    public void setOperationStepPk(long operationStepPk) {
+        this.operationStepPk = operationStepPk;
     }
 }
