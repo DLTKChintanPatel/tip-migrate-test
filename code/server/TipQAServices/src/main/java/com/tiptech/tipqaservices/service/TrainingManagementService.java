@@ -1,4 +1,4 @@
-// LINT_TAG B95D7D3C0CD9FF21828040D0F429DB6FEF0F5E3DBCA5A0025800FB499286C808
+// LINT_TAG 2FB6560FAD5727456702D241B8208F14ED62BDC4B26A0FBF50878B90A86C1820
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1324,7 +1324,7 @@ public class TrainingManagementService {
         if(isNull(skillLevelRec)){
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(gSkillsToEmpUpdate.getSkillLevel(), busienssUnitList);
         }
-        if(!isNull(gSkillsToEmpUpdate.getDateSkillObtained()) && (isNull( gSkillsToEmpUpdate.getDateSkillExpires()) || ignoreExistingExpiry) && !isNullorEmpty(skillLevelRec.getFrequencyType()) ){
+        if(!isNull(skillLevelRec) && !isNull(gSkillsToEmpUpdate.getDateSkillObtained()) && (isNull( gSkillsToEmpUpdate.getDateSkillExpires()) || ignoreExistingExpiry) && !isNullorEmpty(skillLevelRec.getFrequencyType()) ){
             Long frequency = isNull(skillLevelRec.getFrequency()) ? 0L : skillLevelRec.getFrequency();
             switch(skillLevelRec.getFrequencyType()){
                 case "D":

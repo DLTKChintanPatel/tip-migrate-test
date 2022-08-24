@@ -1,4 +1,4 @@
-// LINT_TAG 3F6090F25A6B339B5F07BDB0EECB37B5A5AA85DBD5729D7C6B1355B6A01B59DE
+// LINT_TAG 70CB34C77A5D47E3B5870DD8EF48CEF10C4B2A5BA7AAA93E8DC2AAE658CD539B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,12 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
+import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -161,7 +166,9 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     private void setOrganizationIdFilterParameter(DeltekToQAOptions agentOptions, NativeQuery query) {
         if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
             List<String> orgList = getOrganizationListForApplyingOrgFilter(agentOptions);
-            query.setParameterList("orgIdFilter", orgList);
+            if(!orgList.isEmpty()) {
+                query.setParameterList("orgIdFilter", orgList);
+            }
         }
     }
 

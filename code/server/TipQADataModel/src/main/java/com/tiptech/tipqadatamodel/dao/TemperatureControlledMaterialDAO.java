@@ -1,4 +1,4 @@
-// LINT_TAG E04A94245AB5C8695C567275C720C773A7D549F2B0489873CFA2F0B59AC4F66A
+// LINT_TAG 7EFB59294C98DF378DF11CDC09EAF73CCD5ED3CEFA0C353A37532D607F95E1E5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -403,9 +403,13 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("        LEFT JOIN TCM_WO_RELATION  ");
         sql.append("               ON ( TCM_WO_RELATION.C_NAME = IM_MATERIAL_ALLOCATION.WORK_ORDER  ");
         sql.append("                    AND TCM_WO_RELATION.BUSINESS_UNIT  IN (:withParentBuList) )  ");
+        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("               ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
+        sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
+                "FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
 //        sql.append("        AND TCM_INV_STAT.PREVENT_CHECK_OUT = 'F'  ");
 //        if("F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
 //            sql.append("        AND TCM_INV_STAT.PRE_RELEASE = 'F'  ");
@@ -448,6 +452,19 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.EQ, "statusType", "OUT"));
         return querySingle(TcmTransaction.class, conditions); // there will be only one active transaction out record for an inventory item number
+    }
+
+    public TcmTransaction getHighestSnTcmTransactionRecord(String inventoryItemNumber, String workOrder, List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        if(!StringHelper.isNullorEmpty(workOrder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        }
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "transactionSn"));
+        List<TcmTransaction> responseList = queryList(TcmTransaction.class, conditions, orderConditions);
+        return responseList != null && !responseList.isEmpty() ? responseList.get(0) : null;
     }
     
     public TcmTransaction getTcmTransactionRecordByTransactionSn(Long transactionSn, List<String> buList) {

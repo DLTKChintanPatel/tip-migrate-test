@@ -1,4 +1,4 @@
-// LINT_TAG B2330A31CC86C1A4D990FE04E08E581E11E1F0E5046902CFA808179FA701EFC0
+// LINT_TAG 694B15A1D6B4FA2421FFF54B134195356195D9AF43848B4C09E7262B4D490173
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1449,12 +1449,12 @@ public class SupplierMasterService {
             }
         }
         if ( temp != null ) {
-            if ( temp.getDefaultInternalContact1() != null ) {
+            if ( !isNullorEmpty(temp.getDefaultInternalContact1()) ) {
                 name = utilService.loginOrGroup( temp.getDefaultInternalContact1(), req.getBusinessUnit() );
                 contact = new SupplierContactDTO( temp.getDefaultInternalContact1(), name );
                 response.getContactList().add( contact );
             }
-            if ( temp.getDefaultInternalContact2() != null ) {
+            if ( !isNullorEmpty(temp.getDefaultInternalContact2()) ) {
                 name = utilService.loginOrGroup( temp.getDefaultInternalContact2(), req.getBusinessUnit() );
                 contact = new SupplierContactDTO( temp.getDefaultInternalContact2(), name );
                 response.getContactList().add( contact );

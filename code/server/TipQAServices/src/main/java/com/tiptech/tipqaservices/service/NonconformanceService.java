@@ -1,4 +1,4 @@
-// LINT_TAG FFC6FDC0FD421E795BF520EB91B14A16E74F7D8E569433775FDA4E2968E9218D
+// LINT_TAG B8E104576A56D5F056F105176F4C1682F8E5A785F8908684194D35BAD6EB43AE
 
 package com.tiptech.tipqaservices.service;
 
@@ -5094,7 +5094,7 @@ public class NonconformanceService {
                 approvalsWithoutDuplicates.add(approvalGroups.getApprovalGroup());
             }
             if(!approvalsWithoutDuplicates.contains(approvalGroups.getApprovalGroup()) &&
-                    (approvalGroups.getLocateCode().equals("") || (aNonconformance.getNcLocation() != null && aNonconformance.getNcLocation().equals(approvalGroups.getLocateCode())))) {
+                    ((approvalGroups.getLocateCode() != null && approvalGroups.getLocateCode().equals("")) || (aNonconformance.getNcLocation() != null && aNonconformance.getNcLocation().equals(approvalGroups.getLocateCode())))) {
                 NcAppr ncAppr = new NcAppr();
                 ncAppr.setNcsn(aNonconformance.getNcsn());
                 ncAppr.setPresp(approvalGroups.getApprovalGroup());
@@ -6222,8 +6222,8 @@ public class NonconformanceService {
         if(isNew) {
             nclineUpdate = updatesNcline;
         }
-        if((isNew && !isNullorEmpty(nclineUpdate.getDisposition())) || (!isNew && !isNullorEmpty(updatesNcline.getDisposition())
-                && !updatesNcline.getDisposition().equals(fetchedNcline.getDisposition()) && "F".equals(ncType.getActivateDis())))
+        if(((isNew && !isNullorEmpty(nclineUpdate.getDisposition())) || (!isNew && !isNullorEmpty(updatesNcline.getDisposition())
+                && !updatesNcline.getDisposition().equals(fetchedNcline.getDisposition()))) && "F".equals(ncType.getActivateDis()))
                 {
             GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(updatesNcline.getDisposition(), businessUnitList);
             if (gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain()) && (null != updatesNcline.getChildDocNcsn() && updatesNcline.getChildDocNcsn() == 0) && "F".equals(ncType.getActivateDis())) {

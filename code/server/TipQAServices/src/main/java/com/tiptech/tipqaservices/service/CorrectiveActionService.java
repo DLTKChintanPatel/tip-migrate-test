@@ -941,6 +941,12 @@ public class CorrectiveActionService extends BaseDAO {
             GCategory caCat = new GCategory(0, "", "", "A", "");
             caCategory.add(caCat);
         }
+        List<CaCategory> caCategories = caCategoryDAO.getCaCategories(businessUnitList, caTypes.getType(), caTypes.getUseCaToCategory());
+        if(!isNull(caCategories) && caCategories.size() > 0){
+            CaCategory caCat2 = new CaCategory(0, "", "", "A", "");
+            caCategories.add(caCat2);
+        }
+
         List<GProcessCodes> caProcessCodes = gProcessCodesDAO.getCaProcessCodes(businessUnitList, caTypes.getType(), caTypes.getUseCaToProcess());
         if(!isNull(caProcessCodes) && caProcessCodes.size() > 0){
             GProcessCodes  gProc = new GProcessCodes(0, "", "");
@@ -1030,6 +1036,7 @@ public class CorrectiveActionService extends BaseDAO {
         response.setCaCauseCodes(caCauseCodes);
         response.setRiskAssessmentLevels(riskAssessmentLevel);
         response.setCaCode(caCode);
+        response.setCaCategories(caCategories);
         response.setCaDefectLocation(caDefectLocation);
         response.setCaProcessCodes(caProcessCodes);
         response.setGCategories(caCategory);
@@ -1491,6 +1498,7 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setCaDefectLocation(caData.getCaDefectLocation());
                     response.setCaProcessCodes(caData.getCaProcessCodes());
                     response.setCaCategories(caData.getCaCategories());
+                    response.setGCategories(caData.getGCategories());
                     response.setSubtierSuppliers(caData.getSubtierSuppliers());
                     response.getCaRecord().setPartDescription(caData.getCaResults().getPartDescription());
                     response.getCaRecord().setMslLevel(caData.getCaResults().getPartDescription());

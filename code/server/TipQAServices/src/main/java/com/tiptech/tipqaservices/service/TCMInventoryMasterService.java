@@ -1,4 +1,4 @@
-// LINT_TAG D495BBBAAF930B11FF179125EA22A5AFDF468DDA269E10D2CA01206F29A73D31
+// LINT_TAG 3BA87D66F6AC6C89B23C2D2D93FF81C7F9A6B79644DE94B6985E7483F13F8649
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2250,6 +2250,14 @@ public class TCMInventoryMasterService {
     }
     public TcmTransaction processTransactionOutForMaterialAllocations(TcmInventory inventory,ImMaterialAllocation materialAllocation, Date curDate) {
         TcmTransaction transactionRecord = new TcmTransaction();
+        //check if already out, no need to make multiple out records
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), businessUnitList);
+        if(isNull(transactionRecord) || !"OUT".equals(transactionRecord.getStatusType())){
+            transactionRecord = new TcmTransaction();
+            transactionRecord.setTcmTransactionPk(0L);
+        }
+
         BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
         transactionRecord.setRevisedBy(userInfo.getLoginId());
         transactionRecord.setDateRevised(curDate);
@@ -2260,8 +2268,8 @@ public class TCMInventoryMasterService {
         }
         transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
         transactionRecord.setStatusType("OUT");
-        transactionRecord.setTcmTransactionPk(0L);
         transactionRecord.setAllocationStatus(materialAllocation.getAllocationStatus());
+        transactionRecord.setWorkOrder(materialAllocation.getWorkOrder());
         transactionRecord.setOutDate(curDate);
         transactionRecord.setRStatus("A");
         transactionRecord.setLifeLimitExpDate(inventory.getLifeLimitExpDate());

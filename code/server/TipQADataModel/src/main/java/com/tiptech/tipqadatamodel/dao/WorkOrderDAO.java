@@ -1,4 +1,4 @@
-// LINT_TAG 5A57DB7DCA7F208CD20AF3DC04EF388CECC83A1FD167C12B504A86DF2F760365
+// LINT_TAG 137587F6397528BF19DB2C09B7A67BB28993290BAF1277FDE7904BAAC1A1F038
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1139,8 +1139,6 @@ public class WorkOrderDAO extends BaseDAO {
              businessUnitList, 
              request.getRouteRev(), 
              request.getAllowQueryLbu().equals("T"),
-             request.getPlanNumber(),
-             request.getPlanRevision(),
              0, showBatchOp,
              (request.isCheckChangeEventNumber() && request.getChangeEventNumber() != null) ? request.getChangeEventNumber(): null);
  }
@@ -1150,8 +1148,6 @@ public class WorkOrderDAO extends BaseDAO {
             List<String> businessUnitList, 
             long routeRev, 
             boolean allowQueryLbu,
-            long planNumber,
-            long planRevision,
             long stepOrder,
             String showBatchOp) {
         return getWorkOrderOperationsItems(
@@ -1160,8 +1156,6 @@ public class WorkOrderDAO extends BaseDAO {
                 businessUnitList,
                 routeRev,
                 allowQueryLbu,
-                planNumber,
-                planRevision,
                 stepOrder, showBatchOp, null);
     }
 
@@ -1171,13 +1165,11 @@ public class WorkOrderDAO extends BaseDAO {
             List<String> businessUnitList,
             long routeRev,
             boolean allowQueryLbu,
-            long planNumber,
-            long planRevision,
             long stepOrder,
             String showBatchOp,
             Long changeEventNumber) {
         Session session = sessionFactory.getCurrentSession();
-        return getWorkOrderOperationsItems(session, workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, planNumber, planRevision, stepOrder, showBatchOp, changeEventNumber);
+        return getWorkOrderOperationsItems(session, workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, stepOrder, showBatchOp, changeEventNumber);
     }
 
         public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems( Session session,
@@ -1186,8 +1178,6 @@ public class WorkOrderDAO extends BaseDAO {
             List<String> businessUnitList,
             long routeRev,
             boolean allowQueryLbu,
-            long planNumber,
-            long planRevision,
             long stepOrder,
             String showBatchOp,
             Long changeEventNumber) {
@@ -1242,8 +1232,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          WHERE G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
         sb.append("          AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("          AND G_WORK_ORDERS.WORK_ORDER = :workOrder \n");
-        sb.append("          AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
-        sb.append("          AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
+//        sb.append("          AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
+//        sb.append("          AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
         sb.append("          ) AS WORK_ORDER_QTY,\n");                          // 44
         sb.append("         (SELECT SUM (QTY_ACCEPTED + QTY_SCRAP) \n");
         sb.append("          FROM IP_RECORD \n");
@@ -1388,8 +1378,8 @@ public class WorkOrderDAO extends BaseDAO {
         //logger.debug(sql);
         logger.debug("TWJ-8149: workOrder: " + workOrder);
         logger.debug("TWJ-8149: routeRev: " + routeRev);
-        logger.debug("TWJ-8149: planNumber: " + planNumber);
-        logger.debug("TWJ-8149: planRevision: " + planRevision);
+//        logger.debug("TWJ-8149: planNumber: " + planNumber);
+//        logger.debug("TWJ-8149: planRevision: " + planRevision);
         logger.debug("TWJ-8149: Step Order: " + stepOrder);
         logger.debug("TWJ-8149: BU: " + businessUnit);
         logger.debug("TWJ-8149: BU List: " + StringUtils.join(businessUnitList, ", "));
@@ -1404,8 +1394,8 @@ public class WorkOrderDAO extends BaseDAO {
         }
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
-        query.setParameter("planNumber", planNumber);
-        query.setParameter("planRevision", planRevision);
+//        query.setParameter("planNumber", planNumber);
+//        query.setParameter("planRevision", planRevision);
         if(stepOrder != 0) {
             query.setParameter("stepOrder", stepOrder);
         }
@@ -1442,7 +1432,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev, boolean allowQueryLbu) {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
-        List<WorkOrderOperationsResponseDTO> resultList = getWorkOrderOperationsItems(workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, 0, 0, 0, "F");
+        List<WorkOrderOperationsResponseDTO> resultList = getWorkOrderOperationsItems(workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu,  0, "F");
         response.setWorkOrderOperationsList(resultList);
         return response;
     }
@@ -1604,10 +1594,15 @@ public class WorkOrderDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         logger.error("TCS-2246: Work order operation step is updating with new mfgQty and status");
-        logger.error("TCS-2246: Work order: " +  request.getWorkOrder() + ", step order: " + request.getStepOrder() +", step order sub: " + request.getStepOrderSub());
+        logger.error("TCS-2246: Work order: " +  request.getWorkOrder() + ", step order: " + request.getStepOrder() +", step order sub: " + request.getStepOrderSub() 
+            + ", record business unit: " + request.getBusinessUnit() + ", route rev: " + request.getRouteRev());
         logger.error("TCS-2246: Updated mfg qty: " + request.getMfgQty() + ", Updated status: " + request.getOperationStatus());
         success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request, session);
-        logger.error("TCS-2246: work order operation step status and quantity updated");
+        if(success) {
+            logger.error("TCS-2246: work order operation step status and quantity updated");
+        } else {
+            logger.error("TCS-2246: Work order operation step update failed");
+        }
         return success;
     }
 
