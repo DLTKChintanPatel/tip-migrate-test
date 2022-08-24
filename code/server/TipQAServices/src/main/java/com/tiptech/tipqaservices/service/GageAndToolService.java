@@ -1,4 +1,4 @@
-// LINT_TAG CEDA831F4F57D872E6FA1C2D6173E659878D83279E0CACE4C43734EA413A7144
+// LINT_TAG 50E5CA56F95809A976306988464D135B1E85C50A03F93516E29A8B68436EA167
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2665,7 +2665,6 @@ public class GageAndToolService {
         }
         response.setFailsList(fails);
         response.setDateSent(request.getCustomerScreenInfo().getDateSent());
-        response.setFromCustomer(true);
         response.setDateOfExpectedReturn(request.getCustomerScreenInfo().getDateOfExpectedReturn());
         return response;
     }

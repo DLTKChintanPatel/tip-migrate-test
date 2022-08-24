@@ -1,4 +1,4 @@
-// LINT_TAG 5770CDEBC7FB8F94FB6FC25B4BB0B43FAB1E8C5D88B9656D6FA84194F7BDCB86
+// LINT_TAG 90B3DD6A479579FCAE6E290E94CB70AC6649B5E1AD9D21449C8D9AB76964C580
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,6 @@ public class GtTransactionOutToCustResponseDTO extends BaseDTO{
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateOfExpectedReturn;
-    private  boolean isFromCustomer;
     public Map<String, String> getFailsList() {
         return failsList;
     }
@@ -69,14 +68,6 @@ public class GtTransactionOutToCustResponseDTO extends BaseDTO{
 
     public void setDateOfExpectedReturn(Date dateOfExpectedReturn) {
         this.dateOfExpectedReturn = dateOfExpectedReturn;
-    }
-
-    public void setFromCustomer(boolean fromCustomer) {
-        isFromCustomer = fromCustomer;
-    }
-
-    public boolean isFromCustomer() {
-        return isFromCustomer;
     }
 
 }
