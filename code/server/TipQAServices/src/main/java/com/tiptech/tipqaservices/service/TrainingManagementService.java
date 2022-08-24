@@ -1,4 +1,4 @@
-// LINT_TAG A49FC72951DFCDC5EC3D92380D765AACCB89C2F2A506628BBB616D2F10177937
+// LINT_TAG C0BC81D0800EB80FC27D09B92E12EE574459E387074FB981B20CDAE8BCE9F956
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1324,7 +1324,7 @@ public class TrainingManagementService {
         if(isNull(skillLevelRec)){
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(gSkillsToEmpUpdate.getSkillLevel(), busienssUnitList);
         }
-        if(!isNull(gSkillsToEmpUpdate.getDateSkillObtained()) && (isNull( gSkillsToEmpUpdate.getDateSkillExpires()) || ignoreExistingExpiry) && !isNullorEmpty(skillLevelRec.getFrequencyType()) ){
+        if(!isNull(skillLevelRec) && !isNull(gSkillsToEmpUpdate.getDateSkillObtained()) && (isNull( gSkillsToEmpUpdate.getDateSkillExpires()) || ignoreExistingExpiry) && !isNullorEmpty(skillLevelRec.getFrequencyType()) ){
             Long frequency = isNull(skillLevelRec.getFrequency()) ? 0L : skillLevelRec.getFrequency();
             switch(skillLevelRec.getFrequencyType()){
                 case "D":
@@ -2302,10 +2302,16 @@ public class TrainingManagementService {
     public PersonnelToDeptNumResponseDTO getDeptNumByPersonnelId(PersonnelToDeptNumRequestDTO req) {
         PersonnelToDeptNumResponseDTO response = new PersonnelToDeptNumResponseDTO();
         if (!isNullorEmpty(req.getPersonnelId())) {
-            TmPersonnel personnelId = trainingManagementDAO.getActiveTmPersonnelByPersonnelId(req.getPersonnelId(), userInfo.getLoginId());
-            if(personnelId != null) {
-                TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(personnelId.getPisn(), req.getBusinessUnit());
-                response.setDeptNum(tmPersonnelBum.getDeptNum());
+            List<TmPersonnel> personnelIdList = trainingManagementDAO.getActiveTmPersonnelByPersonnelId(req.getPersonnelId());
+            if(personnelIdList != null && personnelIdList.size() > 0) {
+                List<String> deptNumList = new ArrayList<>();
+                for (TmPersonnel personnelId : personnelIdList) {
+                    TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(personnelId.getPisn(), req.getBusinessUnit());
+                    if ("T".equals(tmPersonnelBum.getInstructor())) {
+                        deptNumList.add(tmPersonnelBum.getDeptNum().toUpperCase());
+                    }
+                }
+                response.setDeptNumList(deptNumList);
             }
         }
         return response;
