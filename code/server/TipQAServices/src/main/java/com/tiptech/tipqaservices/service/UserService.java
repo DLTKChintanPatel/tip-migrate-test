@@ -1,4 +1,4 @@
-// LINT_TAG 95EA07C321A66FE50F1B2D79FE425A4738EE330273490FAB4518B9BAE71E6824
+// LINT_TAG 38DE1A779C515B1438B66D2668B60D9E2AFB73E5C0D324A888EF989F841C5C9E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -489,6 +489,9 @@ public class UserService {
         // Need to be able to check for site code enabled
         userLoginResponseDTO.setActivateSupplierBySiteCode(gBusinessUnit.getActivateSupplierBySiteCode().equals("T"));
 
+        // set SAML user flag
+        userLoginResponseDTO.setSamlUser(userLoginRequestDTO.isSamlUser());
+
         //Set Skill Level list
         List<GSkillsToEmp> skillToEmpList = getGSkillsToEmpList(userLoginResponseDTO.getLoginId(), userLoginResponseDTO.getBusinessUnit());
         userLoginResponseDTO.setEmpSkillLevel(getListOfSkill(skillToEmpList));
@@ -595,7 +598,7 @@ public class UserService {
         userLoginResponseDTO.setMotdList(accessControlDAO.getMotdQueryResult(businessUnitName, dateUtils.getCurrentUTCDate()));
 
         //get Interface Profiles associated with the current BU
-        userLoginResponseDTO.setInterfaceProfileListForCurrentBU(interfaceService.getInterfaceProfiles(businessUnitName).getInterfaceProfileToBuDTO());
+        userLoginResponseDTO.setInterfaceProfileListForCurrentBU(interfaceService.getInterfaceProfiles(null, businessUnitName).getInterfaceProfileToBuDTO());
 
 //        exportLicenseService.checkAllRestricted();
         return userLoginResponseDTO;
@@ -644,6 +647,7 @@ public class UserService {
         userInfo.setSiteCodesBySupplierNum(userLoginResponseDTO.getSupplierSiteCodeMap());
         userInfo.setReportHeaderImage(userLoginResponseDTO.getBusinessUnitObj().getReportHeaderImage());
         userInfo.setPrimarySecurityGroup(userLoginResponseDTO.getPrimarySecurityGroup());
+        userInfo.setSamlUser(userLoginResponseDTO.isSamlUser());
     }
 
     //mob: Added logout to remove GAudit for a loginId
@@ -1212,7 +1216,7 @@ public class UserService {
                     }
                 }
                 List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(
-                        req.getOperationCode(), req.getBusinessUnit(), req.getLoginid(),
+                        req.getOperationCode(), businessUnitList, req.getLoginid(),
                         planNumber, planRevision);
                 response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
             }
@@ -1281,7 +1285,7 @@ public class UserService {
         MenuAccessDataDTO menuData = securityDAO.getMenuAccess(
                 securityGroupList.stream().map(secGrp -> secGrp.getSecurityGroup()).collect(Collectors.toList()),
                 request.getBusinessUnit(),
-                null,
+                request.getModules(),
                 null
         );
         Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);

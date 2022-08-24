@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.TcmExcludedLocationCode" optimistic-lock="version" table="TCM_EXCLUDED_LOCATION_CODE">
+        <composite-id>
+            <key-property name="locateCode" type="string">
+                <column name="LOCATE_CODE" length="60" not-null="true"/>
+            </key-property>
+            <key-property name="revision" type="long">
+                <column name="REVISION" precision="10" scale="0" not-null="true"/>
+            </key-property>
+            <key-property name="businessUnit" type="string">
+                <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+            </key-property>
+        </composite-id>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "TCM_EXCLUDED_LOCATION_CODE_PK" ON "TCM_EXCLUDED_LOCATION_CODE" ("LOCATE_CODE", "REVISION", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+</hibernate-mapping>

@@ -1,4 +1,4 @@
-// LINT_TAG ED0AC9C5EA9BA28C44AFCBD2A75749C2EFACEAB6A6D2D9BADE473DA199015B82
+// LINT_TAG 5784E153D91A8857F8AE8AC595C941564F060C5935DE895155CE3CD7E849A7A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -782,8 +782,8 @@ public class GRouteCodeDAO extends BaseDAO{
         } else {
             cr.add(Restrictions.isNull("mrpRouteRev"));
         }
-        
-        if (!StringHelper.isNullorEmpty(alternate)) {
+
+        if (alternate != null) {
             cr.add(Restrictions.eq("alternate", alternate));
         } else {
             cr.add(Restrictions.isNull("alternate"));

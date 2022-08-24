@@ -1,4 +1,4 @@
-// LINT_TAG BD10CF52F399A380463F79ADCDF23BCDD1B8D17419759C2A4B41FC5AF698EAA4
+// LINT_TAG FA1BE848D5791302AF17C2182AE7943742E543D67D9D7EED301EFB9580531B34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,9 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.ActiveDirectoryAndDatabaseFieldMap;
 import com.tiptech.tipqadatamodel.domain.ActiveDirectoryConfigurationObj;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
+import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
+import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
@@ -41,7 +43,6 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -83,6 +84,7 @@ import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
 import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnConfig;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
@@ -139,6 +141,7 @@ import com.tiptech.tipqaservices.dto.HostOrganizationMappingDTO;
 import com.tiptech.tipqaservices.dto.ResendErroredEmailRequest;
 import com.tiptech.tipqaservices.dto.SaveAgentGridMaintenanceDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
+import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
 import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
@@ -170,6 +173,7 @@ import javax.naming.directory.Attribute;
 import javax.naming.directory.Attributes;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -182,6 +186,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
 import java.util.stream.Collectors;
 
 import static org.springframework.ldap.query.LdapQueryBuilder.query;
@@ -239,16 +245,27 @@ public class InterfaceService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private ThreadExecutorService executorService;
+
+    @Autowired
+    NotificationService notificationService;
+
+    @Autowired
+    NotificationTemplateService notificationTemplateService;
 
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) throws SQLException {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
     }
     
-    public InterfaceProfileListResponseDTO getInterfaceProfiles(String businessUnit) throws SQLException {
+    public InterfaceProfileListResponseDTO getInterfaceProfiles(Session session, String businessUnit) throws SQLException {
         InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
         
-        List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfiles(businessUnit);
+        List<InterfaceProfileToBuDTO> interfaceProfiles = session != null ?
+                interfaceDAO.getInterfaceProfiles(session, businessUnit)
+                : interfaceDAO.getInterfaceProfiles(businessUnit);
         response.setInterfaceProfileToBuDTO(interfaceProfiles);
         
         return response;
@@ -514,7 +531,7 @@ public class InterfaceService {
             }
             
             if(isChangeStatus){
-                interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus(), nextStartTime, userInfo.getTimeZoneInfo().getTimeZone());
+                interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus(), nextStartTime, businessUnitDAO.getBuTimeZone(request.getBusinessUnit()));
             }          
         }
 
@@ -598,9 +615,6 @@ public class InterfaceService {
             String scheduleType = AgentUtil.getScheduleType(agentInfoDTO);
             String scheduleInterval = AgentUtil.getScheduleInterval(agentInfoDTO);
             interfaceDAO.changeNextStartTimeForActivatedAgent(agentStatus.getAgentOptionsPk(), scheduleType, scheduleInterval,request.getBusinessUnit());
-            if(request.getAgentServer() != null) {
-                interfaceDAO.updateAgentServerForAgent(request.getAgentStatusPk(), request.getAgentServer());
-            }
         }
         if(request.isUpdateOptions()== true && request.getInterfaceOptions()!= null && !request.getInterfaceOptions().isEmpty() && agentStatus.getInterfaceOptionsPk()!= 0) {
             interfaceDAO.updateAgentOptions(
@@ -683,7 +697,7 @@ public class InterfaceService {
         return response;
     }
 
-    public EmailMsgResponseDTO resendErroredEmail(ResendErroredEmailRequest request) throws SQLException, IOException {
+    public EmailMsgResponseDTO resendErroredEmail(ResendErroredEmailRequest request) throws Exception {
         EmailMsgResponseDTO response = new EmailMsgResponseDTO();
         List<GEmailMsgWeb> emailMsgList = emailMsgWebDAO.getEmailMsgWebs(request.getMsgId(), request.getBusinessUnit());
         GEmailMsgWeb emailMsg = null;
@@ -720,42 +734,14 @@ public class InterfaceService {
         
             String successMessage = "Successfully Sent" + commonMessage.replace("Error Processing", "");
             String errorMsgHeader = commonMessage;
-            try {
-                TEmailOptions emailConfig = agentInfo.getAgentOptions().tEmailOptions;
-                NotificationService.sendHTMLEmail(
-                        NotificationService.createEmailSession(
-                                emailConfig.smtpServer,
-                                emailConfig.smtpPort != null ? Long.toString(emailConfig.smtpPort): "",
-                                emailConfig.smtpUserName,
-                                emailConfig.decryptPassword(emailConfig.smtpPwd),
-                                Boolean.parseBoolean(emailConfig.smtpUserAuth),
-                                Boolean.parseBoolean(emailConfig.smtpUseTLS)
-                        ),
-                        emailMsg.getFromEmail(),
-                        emailConfig.smtpUserName,
-                        emailMsg.getRecipntEmailAddr() != null ? emailMsg.getRecipntEmailAddr().replace(";", ",") : "",
-                        ccList,
-                        emailMsg.getSubject(),
-                        emailMsg.getContent(),
-                        today);
-                emailMsg.setrStatus("D");
-                emailMsg.setSentDate(today);
-                emailMsg.setBothMessageText(successMessage);
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                emailMsg.setrStatus("E");
-                emailMsg.setSentDate(today);
-                String errorMessage = "";
-                if ("INVALID_EMAIL_ADDRESS".equals(ex.getMessage())) {
-                    errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>", emailMsg.getRecipientCode() == null ? "": emailMsg.getRecipientCode());
-                } else {
-                    errorMessage = ex.getMessage();
-                }
-                emailMsg.setBothMessageText(errorMsgHeader + errorMessage);
-            }
-            emailMsgWebDAO.updateEmailMsgWebRecord(emailMsg);
+            TEmailOptions emailConfig = agentInfo.getAgentOptions().tEmailOptions;
+            SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailConfig, errorMsgHeader, successMessage, today, true, false, false, true);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
+            ExecutorService executor = executorService.getInstance();
+            Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
+            emailSendingFuture.get();
             List<GEmailMsgWeb> updatedMsgs = new ArrayList<>();
-            updatedMsgs.add(emailMsg);
+            updatedMsgs.add(emailInfoDTO.getEmailMsgWeb());
             response.setgEmailMsg(emailMsgList);
         }
         return response;
@@ -976,6 +962,11 @@ public class InterfaceService {
                 break;
             case "POClause":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgClauseCode.class,"poClause");
+                classes.add(columnsSet1);
+                break;
+            //Cron Scheduler
+            case "LaborDataSync":
+                columnsSet1 = getAgentMaintenanceGridColumns(ExternalClockData.class,"externalClockData");
                 classes.add(columnsSet1);
                 break;
             default:
@@ -1664,6 +1655,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "externalClockData":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("externalClockDataPk");
+                        add("isLocked");
+                        add("errorMsg");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1787,11 +1787,20 @@ public class InterfaceService {
                         || ("BigDecimal").equals(dataType)) {
                     column.setDataType("number");
                 } else if(("Date").equalsIgnoreCase(dataType)) {
-                    column.setDataType("date");
+                    // TCS-2030 - setting Date datatype to datetime for gHostTransMaterialTransactions only for now.
+                    //if (tableType.equals("gHostTransMaterialTransactions")) {
+                    if (("gHostTransMaterialTransactions").equals(tableType)
+                            || "externalClockData".equals(tableType)) {
+                        column.setDataType("datetime");
+                    } else {
+                        column.setDataType("date");
+                    }
                 } else if(("Timestamp").equalsIgnoreCase(dataType)){
                     column.setDataType("datetime");
                 }
-                column.setIsEditable(!nonEditableWorkOrderFields.contains(field.getName()));
+                if (!"externalClockData".equals(tableType)) {
+                    column.setIsEditable(!nonEditableWorkOrderFields.contains(field.getName()));
+                }
                 columns.add(column);
             }
         }
@@ -2385,6 +2394,16 @@ public class InterfaceService {
                     }
                     gridResults.setStgClauseCodeData(stgClauseCodeData);
                     break;
+                //Cron Scheduler
+                case "LaborDataSync":
+                    List<ExternalClockData> externalClockDataList;
+                    AgentMaintenanceGridDataQueryDTO<ExternalClockData> externalClockDataGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(ExternalClockData.class, request, true);
+                    externalClockDataList = interfaceDAO.getStgGridDataByBuAndHostMrpType(externalClockDataGridDataQueryDTO);
+                    if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(externalClockDataGridDataQueryDTO));
+                    }
+                    gridResults.setExternalClockDataList(externalClockDataList);
+                    break;
                 default:
                     break;
             }
@@ -2534,6 +2553,9 @@ public class InterfaceService {
                     break;
                 case "POClause":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgClauseCodeData());
+                    break;
+                case "LaborDataSync":
+                    objects.addAll(req.getSavedOrUpdatedObj().getExternalClockDataList());
                     break;
                 default:
                     break;
@@ -3428,11 +3450,37 @@ public class InterfaceService {
         return response;
     }
 
-    public boolean isMrpTypePresent(String businessUnit, EnumTypes.MRP_TYPE mrpType) throws Exception {
-        InterfaceProfileListResponseDTO interfaceProfiles = getInterfaceProfiles(businessUnit);
+    public boolean isMrpTypePresent(Session session, String businessUnit, EnumTypes.MRP_TYPE mrpType) throws Exception {
+        InterfaceProfileListResponseDTO interfaceProfiles = getInterfaceProfiles(session, businessUnit);
         return interfaceProfiles.getInterfaceProfileToBuDTO()
                 .stream()
                 .anyMatch(profile -> profile.getMrpType().equals(mrpType.getValue()));
     }
 
+    public AgentServersResponseDTO refreshAgentServers() {
+        AgentServersResponseDTO response = new AgentServersResponseDTO();
+        try {
+            String serverName = InetAddress.getLocalHost().getHostName();
+            if (!StringHelper.isNullorEmpty(serverName)) {
+                List<GAgentServers> gAgentServers = interfaceDAO.getGAgentServers(Collections.singletonList(serverName));
+                if(gAgentServers.isEmpty()) {
+                    GAgentServers gAgentServer = new GAgentServers();
+                    gAgentServer.setAgentServer(serverName);
+                    interfaceDAO.saveOrUpdateObjectList(Collections.singletonList(gAgentServer));
+                }
+            }
+            response.setAgentServers(interfaceDAO.getAgentServers());
+        } catch (Exception e) {
+            logger.error(String.format("%s: %s", InterfaceService.class.getName(), e), e);
+        }
+        return response;
+    }
+
+    public AgentServersResponseDTO removeAgentServers(AgentServersResponseDTO request) {
+        AgentServersResponseDTO response = new AgentServersResponseDTO();
+        List<GAgentServers> gAgentServers = interfaceDAO.getGAgentServers(request.getAgentServers());
+        utilDAO.deleteObjects(gAgentServers);
+        response.setAgentServers(interfaceDAO.getAgentServers());
+        return response;
+    }
 }

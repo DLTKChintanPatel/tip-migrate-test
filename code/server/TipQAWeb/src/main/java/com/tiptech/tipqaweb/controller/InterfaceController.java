@@ -1,4 +1,4 @@
-// LINT_TAG 4449AB8A2AA33FCA4D56D17010C1C0F76D506B9BA765CD4FEB45715B2027BAD3
+// LINT_TAG 1CB2608812B73D023ABD5DCCBD9185E57C8AA00AA1D557B256E4EB15B4BE29B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,7 +148,7 @@ public class InterfaceController {
         InterfaceProfileListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = interfaceService.getInterfaceProfiles(request.getBusinessUnit());
+                response = interfaceService.getInterfaceProfiles(null, request.getBusinessUnit());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -775,6 +775,34 @@ public class InterfaceController {
             logger.error(ex.getMessage(), ex);
             response = new ActiveDirectoryStgTableMapRespDTO();
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/refreshAgentServers", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentServersResponseDTO refreshAgentServers() {
+        AgentServersResponseDTO response;
+        try {
+            response = interfaceService.refreshAgentServers();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentServersResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/removeAgentServers", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentServersResponseDTO removeAgentServers(@RequestBody AgentServersResponseDTO request) {
+        AgentServersResponseDTO response;
+        try {
+            response = interfaceService.removeAgentServers(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentServersResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

@@ -25,7 +25,7 @@
 	<field name="startedBy" class="java.lang.String"/>
 	<field name="whoModified" class="java.lang.String"/>
 	<field name="dateModified" class="java.util.Date"/>
-	<field name="calibrationCost" class="java.lang.Long"/>
+	<field name="calibrationCost" class="java.math.BigDecimal"/>
 	<field name="toolStatus" class="java.lang.String"/>
 	<field name="locationCode" class="java.lang.String"/>
 	<field name="inspectorRemarksText" class="java.lang.String"/>

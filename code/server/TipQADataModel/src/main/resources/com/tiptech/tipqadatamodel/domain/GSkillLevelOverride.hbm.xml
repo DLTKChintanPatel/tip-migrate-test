@@ -3,13 +3,17 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GSkillLevelOverride" optimistic-lock="version" table="G_SKILL_LEVEL_OVERRIDE">
         <comment>Table for Skill Overrides</comment>
-        <composite-id>
-          <key-property name="businessUnit" type="string">
+        <id name="skillLevelOvrPk" type="long">
+            <column name="SKILL_LEVEL_OVR_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_SKILL_LEVEL_OVERRIDE_SEQ</param>
+            </generator>
+        </id>
+        <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true">
-              <comment>Business Unit</comment>
+                <comment>Business Unit</comment>
             </column>
-          </key-property>
-        </composite-id>
+        </property>
         <property name="dateApproved" type="timestamp">
           <column length="7" name="DATE_APPROVED" not-null="true">
             <comment>Date Approved</comment>
@@ -64,6 +68,27 @@
             CREATE INDEX "G_SKILL_LEVEL_OVERRIDE002" ON "G_SKILL_LEVEL_OVERRIDE" ("DATE_APPROVED")
         </create>
         <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "G_SKILL_LEVEL_OVERRIDE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "G_SKILL_LEVEL_OVERRIDE_TRG"
+            BEFORE INSERT ON G_SKILL_LEVEL_OVERRIDE
+            FOR EACH ROW
+            WHEN ((NEW.SKILL_LEVEL_OVR_PK IS NULL) OR (NEW.SKILL_LEVEL_OVR_PK &lt; 1)) BEGIN
+            :NEW.SKILL_LEVEL_OVR_PK :=  G_SKILL_LEVEL_OVERRIDE_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
     </database-object>
 
 </hibernate-mapping>

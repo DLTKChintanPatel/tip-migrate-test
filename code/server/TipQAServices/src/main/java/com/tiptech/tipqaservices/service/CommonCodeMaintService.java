@@ -1,4 +1,4 @@
-// LINT_TAG 12E940F4171166541EECDCD502755755CACA7DE84125D7D19022851EAAC1C822
+// LINT_TAG B50CF2EC96BD9EAF4CF08087AC91F3D897421E078070BCBBB6279B2DEF836714
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5127,7 +5127,10 @@ public class CommonCodeMaintService {
             GtCommCrit comCrit = gtCommCritDAO.getCommonCalibration(toCrit.getCritCode(), businessUnits);
             gtCommToCritResponseDTO.setCritCode(toCrit.getCritCode());
             gtCommToCritResponseDTO.setCritCodeOrder(toCrit.getCritCodeOrder());
-            gtCommToCritResponseDTO.setCritCodeDesc(comCrit.getCritDesc());
+            gtCommToCritResponseDTO.setGtCommToCritPk(toCrit.getGtCommToCritPk());
+            if (comCrit != null)  {
+                gtCommToCritResponseDTO.setCritCodeDesc(comCrit.getCritDesc());
+            }
             gtCommToCritResponseDTO.setCommRefNum(toCrit.getCommRefNum());
             gtCommToCritResponseDTO.setBusinessUnit(toCrit.getBusinessUnit());
 
@@ -5166,11 +5169,11 @@ public class CommonCodeMaintService {
                     gtCommCritDAO.deleteObject(gtCommToCrit);
                 } else {
                     // PropertyHelper.copyProperties(gtCommToCritRequest, gtCommToCrit);
-                    gtCommToCrit.setCommRefNum(commRefNum);
-                    gtCommToCrit.setCritCode(gtCommToCritRequest.getCritCode());
-                    gtCommToCrit.setCritCodeOrder(gtCommToCritRequest.getCritCodeOrder());
-                    gtCommToCrit.setBusinessUnit(gtCommToCritRequest.getBusinessUnit());
-
+//                    gtCommToCrit.setCommRefNum(commRefNum);
+//                    gtCommToCrit.setCritCode(gtCommToCritRequest.getCritCode());
+//                    gtCommToCrit.setCritCodeOrder(gtCommToCritRequest.getCritCodeOrder());
+//                    gtCommToCrit.setBusinessUnit(gtCommToCritRequest.getBusinessUnit());
+                    gtCommToCrit = new GtCommToCrit(gtCommToCritRequest.getGtCommToCritPk(), commRefNum, gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCritCodeOrder(), gtCommToCritRequest.getBusinessUnit());
                     gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommToCrit, gtCommToCritRequest.isIsNew());
                 }
                 copyProperties(req, response);
@@ -6676,14 +6679,13 @@ public class CommonCodeMaintService {
 
                 GtTstStation gtTstStation = new GtTstStation();
                 if (gtMaster.getLocation() != req.getLocation()) {
-                    gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                     gtMaster.setLocation(req.getLocation());
-                    gtMaster.setWhoModified(whoModified);
-                    gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
                 }
                 if (req.isIsDeleted()) {
                     gtTstStationDAO.deleteGtTstStation(req.getBusinessUnit(), req.getToolNum(), req.getSubToolNum());
+                    gtMaster.setTestStationNum(null);
                 } else if(isValidSubToolNumber(req)) {
+                    gtMaster.setTestStationNum(toolNum);
                     if (req.isIsNew()) {
                         gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
                         gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
@@ -6703,11 +6705,19 @@ public class CommonCodeMaintService {
                 } else {
                     notSavedSubToolList.add(req.getSubToolNum());
                 }
+                
+                //update sub asset record
+                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                gtMaster.setWhoModified(whoModified);
+                gtMaster.setDateModified(dateModified);
+                gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+                
                 GtTstStationRequestDTO gtTstStationRequest = new GtTstStationRequestDTO();
                 gtTstStationRequest.setToolNum(toolNum);
                 gtTstStationRequest.setBusinessUnit(req.getBusinessUnit());
                 GtTstStationResponseListDTO gtTstStationResponseList = getGtTstStation(gtTstStationRequest);
                 responseList.setGtTstStationList(gtTstStationResponseList.getGtTstStationList());
+                
             } else {
                 responseList.setMessage("SUB_TOOL_NUM_SAME_AS_TOOLNUM_ERROR");
             }

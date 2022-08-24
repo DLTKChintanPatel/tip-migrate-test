@@ -1,4 +1,4 @@
-// LINT_TAG 14F50F817E3C5C38102DEC83679C39A64055451A11EEFCD77D4FADBB116452DB
+// LINT_TAG 28E0C08BD9D7F41CF2F1BD5BE24D5BFE59DF2D96D202B88F9C254F890DE20E18
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -13,6 +13,8 @@ import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.SplitInventoryItemTransactionInRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmExcludedLocationCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmExcludedLocationCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
@@ -225,6 +227,21 @@ public class TemperatureControlledMaterialController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tcm/getExcludedLocationCodeList", method = RequestMethod.PUT)
+    public TcmExcludedLocationCodeResponseDTO getExcludedLocationCodeList(@RequestBody TcmExcludedLocationCodeRequestDTO req) {
+        TcmExcludedLocationCodeResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = temperatureControlledMaterialService.getExcludedLocationCodeList(req);
+            }
+        } catch (Exception ex) {
+            response = new TcmExcludedLocationCodeResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

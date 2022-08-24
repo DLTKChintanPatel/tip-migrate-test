@@ -1,4 +1,4 @@
-// LINT_TAG 485B8DCAE434BB2178147C5183F273406EA015566EAC55351B2E1C2059ED622A
+// LINT_TAG A95C63C5B68A3E0D3F3A866987E6452F6A8D47BA25180CBE937CCD1BBFEDBAA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,9 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
+import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -41,7 +42,13 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.mail.SendFailedException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
 
 import static java.util.Objects.isNull;
 
@@ -77,7 +84,20 @@ public class EmailService {
     @Autowired
     private InterfaceDAO interfaceDAO;
     
-    public void createEmailRecord(Session session, String documentNumber, String module, String whoResp, String status, 
+    @Autowired
+    private ThreadExecutorService executorService;
+
+    @Autowired
+    NotificationService notificationService;
+
+    @Autowired
+    NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    EmailMsgWebDAO emailMsgWebDAO;
+
+
+    public void createEmailRecord(Session session, String documentNumber, String module, String whoResp, String status,
                                   String loginId, String businessUnit, String memoText, List<String> ccUsers, 
                                   String value, long docSn, long mtsn, BigDecimal qtyNc, Date dateResponseDue,
                                   Date dateExtended, Date dateActionDue, boolean canActivateParallelEmails,
@@ -322,17 +342,9 @@ public class EmailService {
         emailRecord.setRecipientType(recType);
         emailRecord.setMessageType(msgType);
         if (!StringHelper.isNullorEmpty(msgText)) {
-            if (msgText.length() > 255) {
-                emailRecord.setMessageText(msgText.substring(0, 255));
-                if (msgText.length() <= 510) {
-                    emailRecord.setMessageText2(msgText.substring(255, msgText.length()));
-                } else {
-                    emailRecord.setMessageText2(msgText.substring(255, 490) + " [Message Too Large]");
-                }
-            } else {
-                emailRecord.setMessageText(msgText);
-            }
+            emailRecord.setContent(msgText);
         }
+
         emailRecord.setRecipntEmailAddr(recipntEmail);
         emailRecord.setPrimaryLogins(primaryLogins);
         emailRecord.setCcLogins(ccLogins);
@@ -357,6 +369,9 @@ public class EmailService {
             baseReportDTO.setMessageType(msgType);
             response = writeEmailRecordForSmLetterDistribution(reportResponse, baseReportDTO);
             if(response) {
+                emailRecord.setrStatus("D");
+                emailRecord.setBothMessageText("Successfully Sent");
+                emailRecord.setSentDate(dateUtils.getCurrentUTCDate());
                 emailDAO.insertEmailMsg(session, emailRecord);
             }
         }
@@ -721,9 +736,15 @@ public class EmailService {
             return false;
         }
         try {
-            InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(),
-                    req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(),
-                    agentInfo.getBusinessUnit(), req.getEmailSubject(), req.getEmailFrom());
+            SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(
+                    emailOptions, dateUtils.getCurrentUTCDate(), reportResponse.getAttachment(), true, reportResponse.getFilename(), req.getEmailTo(), req.getEmailFrom(), null, 
+                    req.getEmailSubject(), req.getEmailBody(), false, req.getEmailCc()
+            );
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService,
+                    notificationTemplateService, emailMsgWebDAO);
+            ExecutorService executor = executorService.getInstance();
+            Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
+            emailSendingFuture.get();
             emailRecord.setrStatus("D");
             emailRecord.setBothMessageText("Successfully Sent");
         } catch (Exception ex) {
@@ -769,8 +790,16 @@ public class EmailService {
             return false;
         }
         try {
-            return InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(),
-                    dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject(), null);
+            SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(
+                    emailOptions, dateUtils.getCurrentUTCDate(), reportResponse.getAttachment(), true, reportResponse.getFilename(), req.getEmailTo(), 
+                    null, null,
+                    req.getEmailSubject(), req.getEmailBody(), false, req.getEmailCc()
+            );
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
+            ExecutorService executor = executorService.getInstance();
+            Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
+            Boolean response = emailSendingFuture.get();
+            return response.booleanValue();
         } catch (Exception ex) {
             if (ex.getClass() == SendFailedException.class) {
                 SendFailedException sendFailedException = (SendFailedException) ex;
@@ -779,7 +808,7 @@ public class EmailService {
                 }
                 return false;
             }
+            return false;
         }
-        return true;
     }
 }

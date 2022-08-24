@@ -1,4 +1,4 @@
-// LINT_TAG 437AB3127578AA1D646C9A1427FA2F54EFCF765DECAA6D2AB7450841B45CFD83
+// LINT_TAG 586479974E66474EEB0EA14C48816E5AE5FB14F1704AC5A4A7DB349B55FC6039
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -708,7 +708,7 @@ public class OperationDAO extends BaseDAO {
         sb.append(" FROM G_OPERATION_TO_SKILL \n");
         sb.append("LEFT JOIN G_INSP_SKILL_LEVEL \n");
         sb.append("ON G_OPERATION_TO_SKILL.SKILL_LEVEL = G_INSP_SKILL_LEVEL.SKILL_LEVEL \n");
-        sb.append("AND G_INSP_SKILL_LEVEL.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sb.append("AND G_OPERATION_TO_SKILL.BUSINESS_UNIT = G_INSP_SKILL_LEVEL.BUSINESS_UNIT \n");
         sb.append("WHERE G_OPERATION_TO_SKILL.OPERATION_CODE = :operationCode \n" ) ;            
         sb.append("AND G_OPERATION_TO_SKILL.BUSINESS_UNIT IN (:businessUnitList) \n");
         if(planNumber == null) {

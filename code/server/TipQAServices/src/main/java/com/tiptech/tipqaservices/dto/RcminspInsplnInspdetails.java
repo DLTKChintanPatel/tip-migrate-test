@@ -1,4 +1,4 @@
-// LINT_TAG 3F3F167FBFEE19EE3DEE30D055E8B13A28E5B1782468F85CD0F2259F1FC227E5
+// LINT_TAG 594F337914ABA2A2CF443F4386487BC86A03046ADA3D14D67AC533798520FEC1
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -18,6 +18,7 @@ public class RcminspInsplnInspdetails {
     private EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE transType;
     private List<MmmsrltInvttrnlnsrltCommon> mmmsrltInvttrnlnsrltCommonList;
     private List<RcminspInsplnrejRejectioninf> rcminspInsplnrejRejectioninfList;
+    private  boolean unitOfMeasure;
 
     public RcminspInsplnInspdetails() {
         mmmsrltInvttrnlnsrltCommonList = new ArrayList<>();
@@ -31,7 +32,11 @@ public class RcminspInsplnInspdetails {
             sb.append(" <ACCPT_LOC_ID>%accptLocId%</ACCPT_LOC_ID>\n");
         }
         if(!StringHelper.isNullorEmpty(accptQtyInsp)) {
-            sb.append(" <ACCPT_QTY_INSP>%accptQtyInsp%</ACCPT_QTY_INSP>\n");
+            if(unitOfMeasure) {
+                sb.append(" <ACCPT_QTY_INSP_INV>%accptQtyInsp%</ACCPT_QTY_INSP_INV>\n");
+            } else {
+                sb.append(" <ACCPT_QTY_INSP>%accptQtyInsp%</ACCPT_QTY_INSP>\n");
+            }
         }
         if(!StringHelper.isNullorEmpty(inspEmplId)) {
             sb.append(" <INSP_EMPL_ID>%inspEmplId%</INSP_EMPL_ID>\n");
@@ -40,7 +45,11 @@ public class RcminspInsplnInspdetails {
             sb.append(" <MRB_LOC_ID>%mrbLocId%</MRB_LOC_ID>\n");
         }
         if(!StringHelper.isNullorEmpty(mrbQtyInsp)) {
-            sb.append(" <MRB_QTY_INSP>%mrbQtyInsp%</MRB_QTY_INSP>\n");
+            if(unitOfMeasure) {
+                sb.append(" <MRB_QTY_INV>%mrbQtyInsp%</MRB_QTY_INV>\n");
+            } else {
+                sb.append(" <MRB_QTY_INSP>%mrbQtyInsp%</MRB_QTY_INSP>\n");
+            }
         }
         if(!StringHelper.isNullorEmpty(poLnNo)) {
             sb.append(" <PO_LN_NO>%poLnNo%</PO_LN_NO>\n");
@@ -162,5 +171,13 @@ public class RcminspInsplnInspdetails {
 
     public void setRcminspInsplnrejRejectioninfList(List<RcminspInsplnrejRejectioninf> rcminspInsplnrejRejectioninfList) {
         this.rcminspInsplnrejRejectioninfList = rcminspInsplnrejRejectioninfList;
+    }
+
+    public void setUnitOfMeasure(boolean unitOfMeasure) {
+        this.unitOfMeasure = unitOfMeasure;
+    }
+
+    public boolean isUnitOfMeasure() {
+        return unitOfMeasure;
     }
 }

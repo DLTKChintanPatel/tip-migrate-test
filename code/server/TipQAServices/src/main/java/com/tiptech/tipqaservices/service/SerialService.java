@@ -1,11 +1,10 @@
-// LINT_TAG AD388D6518E3E3C157DC895AC2DB6002A324BFCBBFE44E5AF73DE9FBE27B6998
+// LINT_TAG 20155477EAEA127B4F203FB80A8E70D9E3F80D68B6DFB91C7DB101E2ED3179CE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
-import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
@@ -18,13 +17,11 @@ import com.tiptech.tipqadatamodel.domain.GCustomerParts;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
@@ -32,7 +29,6 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.GSerialAssignListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
@@ -126,9 +122,6 @@ public class SerialService {
     private MemoService memoService;
 
     @Autowired
-    private GSetupDAO gSetupDAO;
-
-    @Autowired
     private SessionFactory sessionFactory;
     
     public SerialListResponseDTO serialDispositionValidation ( SerialDispositionRequestDTO req ) throws Exception {
@@ -167,22 +160,8 @@ public class SerialService {
         if(isNull(master)) {
             return response;
         }
-        
-        List<GItemMaster> temp;
-        FindPartNumberRequestDTO dto;
-        List<String> partList = new ArrayList<>();
-        if ( "S".equals( master.getSerialNumberUniqueness() ) ) {
-            // get list from itemDAO
-            dto = new FindPartNumberRequestDTO();
-            dto.setSerialNumberUniqueness( "S" );
-            GSetup gSetup = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
-            temp = itemDAO.findPartNumberList( buList, dto, gSetup.getMaxRecordCount(), null, session );
-            for ( int i = 0; i < temp.size(); i++ ) {
-                partList.add( temp.get( i ).getPartNumber() );
-            }
-        } else {
-            partList.add( partNumber );
-        }
+
+        boolean allPartFilter =  "S".equals( master.getSerialNumberUniqueness());
 
         // get disposition codes 
         List<String> mrpList = new ArrayList<>();
@@ -210,20 +189,20 @@ public class SerialService {
             String serialNum = serialList.get( i );
 
             if (isFromInterface) {
-                long cnt = serialDAO.getStgSerialAssignCount(session, buList, partList, serialNum, scrapOpCode);
+                long cnt = serialDAO.getStgSerialAssignCount(session, buList, partNumber, serialNum, scrapOpCode, allPartFilter);
                 if (cnt > 0) {
                     response.add(serialNum);
                     continue;
                 }
             }
             //
-            SnTransCurr stc = serialDAO.getSnTransCurr( session, buList, partList, serialNum );
+            SnTransCurr stc = serialDAO.getSnTransCurr( session, buList, partNumber, serialNum , allPartFilter);
             if ( stc != null && scrapOpCode.equals( stc.getLastOperation() ) ) {
                 response.add( serialNum );
                 continue;
             }
             //
-            NclineD nd = nonconformanceDispositionManagerDAO.getLastNclineD( session, buList, partList, serialNum );
+            NclineD nd = nonconformanceDispositionManagerDAO.getLastNclineD( session, buList, partNumber, serialNum , allPartFilter);
             if ( nd != null ) {
                 String disp = nd.getDisposition();
                 if ( dCodes.contains( disp ) ) {
@@ -232,13 +211,13 @@ public class SerialService {
                 }
             }
             //
-            IpTransact it = inspectionDAO.getLastIpTransact( session, buList, partList, serialNum );
+            IpTransact it = inspectionDAO.getLastIpTransact( session, buList, partNumber, serialNum, allPartFilter );
             if ( it != null && "S".equals( it.getMrpStatus() ) ) {
                 response.add(serialNum);
                 continue;
             }
             //
-            RiTransact rt = riTransactDAO.getLastRiTransact( session, buList, partList, serialNum );
+            RiTransact rt = riTransactDAO.getLastRiTransact( session, buList, partNumber, serialNum, allPartFilter );
             if ( rt != null ) {
                 String rtAction = rt.getAction();
                 if ( "S".equals( rtAction ) || "D".equals( rtAction ) || "R".equals( rtAction ) ) {

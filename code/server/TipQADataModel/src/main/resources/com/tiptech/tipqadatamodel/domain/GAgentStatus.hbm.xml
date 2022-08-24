@@ -15,9 +15,6 @@
     <many-to-one class="com.tiptech.tipqadatamodel.domain.GAgentOptions" fetch="select" name="GAgentOptionsByAgentOptionsPk">
       <column name="AGENT_OPTIONS_PK" precision="10" scale="0"/>
     </many-to-one>
-    <many-to-one class="com.tiptech.tipqadatamodel.domain.GAgentServers" fetch="select" name="GAgentServers">
-      <column name="AGENT_SERVERS_PK" not-null="true" precision="10" scale="0"/>
-    </many-to-one>
     <many-to-one class="com.tiptech.tipqadatamodel.domain.GAgents" fetch="select" name="GAgents">
       <column name="AGENT_PK" not-null="true" precision="10" scale="0" unique="true"/>
     </many-to-one>

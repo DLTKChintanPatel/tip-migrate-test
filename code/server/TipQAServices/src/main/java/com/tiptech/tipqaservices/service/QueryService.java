@@ -1,4 +1,4 @@
-// LINT_TAG DA80868A8E4B465A0148635C04A3200BCEE0AAB134BC29800025FB67910A8D49
+// LINT_TAG 2E8A3CE177778DF10EC82AD2AE4FEB0686F89C2DE945DB0BC744075450451933
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -669,6 +669,14 @@ public class QueryService {
         String template = op.getTemplate();
         String opGroup = op.getqOpGroupName();
         List value = crit.getCriteriaValue();
+
+        // Do for Case insensitive query for summary field
+        if ("SUMMARY".equals(field.getDisplayKey()) && value != null && value.size() > 0) {
+            template = template.replaceAll("col", "LOWER(col)");
+            for (int index = 0; index < value.size(); index++) {
+                value.set(index, value.get(index).toString().toLowerCase());
+            }
+        }
 
         //For checkbox datasegment false check includes both false and null
         if("tfOnly".equals(opGroup) && "E".equals(value.get(0))) {

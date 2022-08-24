@@ -4,6 +4,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.VersionInfoResponse;
 import com.tiptech.tipqadatamodel.util.VersionInfo;
+
+import java.net.InetAddress;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -29,6 +31,7 @@ public class VersionInfoService {
         response.setBuildJDK(info.get("Build-Jdk"));
         response.setClientGitHash(info.get("ClientGitHash"));
         response.setCiBuildNumber(info.get("CIBuildNumber"));
+        response.setCanonicalHostName(InetAddress.getLocalHost().getCanonicalHostName());
         return response;
     }
 }

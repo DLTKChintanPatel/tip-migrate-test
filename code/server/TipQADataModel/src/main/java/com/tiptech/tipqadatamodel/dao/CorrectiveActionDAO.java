@@ -1,4 +1,4 @@
-// LINT_TAG CAC2E7A5696D6D073FCDA727DC53B22C298A06E4BD11409BBC72FBC4B877B698
+// LINT_TAG 20118B9039717D206F5F93C4CD2BEFA1753BE8F587032F37364A89FD25029919
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4560,5 +4560,22 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.NE, "caStatus", "CLS"));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(Correct.class, conditions, session).stream().map(item -> item.getCanumber()).collect(Collectors.toList());
+    }
+
+    public Correct getCaRecordsNative(String businessUnit, Long casn, String projectAccessCondition) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(
+                " SELECT * FROM CORRECT  " +
+                        " WHERE CASN = :casn  AND BUSINESS_UNIT = :businessUnit "
+        );
+        sql.append(projectAccessCondition);
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(Correct.class);
+        query.setParameter("casn", casn);
+        query.setParameter("businessUnit", businessUnit);
+        Correct caRecord = (Correct)query.uniqueResult();
+        return caRecord;
     }
 }

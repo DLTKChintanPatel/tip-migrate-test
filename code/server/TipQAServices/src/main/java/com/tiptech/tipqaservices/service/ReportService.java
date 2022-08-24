@@ -1,4 +1,4 @@
-// LINT_TAG AA23C117FE1C83F4DEB1A79044F224AD65FB733DAC976BCD4359BD52660D1E84
+// LINT_TAG 4DFDF769321BB81B38E678B667E69629733474C241657AB7713F9D14028D5AAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -826,6 +826,9 @@ public class ReportService {
                     }
                     buildCustomResults(busUnit, rec, dto, module);
                     if (!StringHelper.isNullorEmpty(dto.getHtml())) {
+                        if("textarea".equals(rec.getElementType())){
+                            dto.setHtml(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(dto.getHtml())));
+                        }
                         customData.add(dto);
                     }
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG FF8CBE72563C51944939F56747B84D628D7FE23BF99931E7AFAC323BAF6F41FC
+// LINT_TAG 4162A9F108A2F5EC0953A96E8C37410304B5ADEF6BB11A1746A8E3B957E1C79C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -17,12 +17,14 @@ import com.tiptech.tipqadatamodel.dto.IpReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IpAbbreviatedCriteriaDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -248,7 +250,9 @@ public class IpInspectionReportService {
             ipRecord.setDateModified(dateUtils.convertToBuTimeZone(ipRecord.getDateModified(), buTimeZoneId));
             ipRecordDataSource.add(ipRecord);
 
-            IpType ipType = ipRecordDetail.getIpTypeObj();
+            //for the report settings, we need to use the latest IP Type revision instead of the revision used when
+            //the inspection was created.
+            IpType ipType = inspectionDAO.retrieveLatestIpTypeRevision(ipRecord.getTypeCode(), ipRecord.getBusinessUnit());
             if(!isNull(ipType)) {
                 addPageHeader = ipType.getAddPageHeader();
                 addPageFooter = ipType.getAddPageFooter();
@@ -292,7 +296,7 @@ public class IpInspectionReportService {
                         false);
                 if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
                     inspectorRemarks = memoResponseDTO.getText();
-                    ipRecord.setLotResultText(inspectorRemarks);
+                    ipRecord.setLotResultText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(inspectorRemarks)));
                 }
             }
 
@@ -320,7 +324,7 @@ public class IpInspectionReportService {
                     memoTxt = ipCriteria.getInstructions();
                 }
                 if ( StringUtils.isNotBlank(memoTxt)) {
-                    memoTxt = "<html><body>" + memoTxt + "</body></html>";
+                    memoTxt = StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoTxt));
                     ipCriteriaRecord.setInstructions(memoTxt);
                 }
                 // Results
@@ -330,7 +334,7 @@ public class IpInspectionReportService {
                 ipCriteriaRecord.setAttachmentList(attachmentFileNamesForCriteriaSubReport);
                 memoTxt = ipCriteria.getResult();
                 if ( StringUtils.isNotBlank(memoTxt)) {
-                    memoTxt = "<html><body>" + memoTxt + "</body></html>";
+                    memoTxt = StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoTxt));
                     ipCriteriaRecord.setResult(memoTxt);
                 }
                 // num results
@@ -393,7 +397,7 @@ public class IpInspectionReportService {
             JRBeanCollectionDataSource ipLotResultSubReportDataSource = new JRBeanCollectionDataSource(
                     ipLotResultRecords);
             JRBeanCollectionDataSource ipTraceabilityDataSource = new JRBeanCollectionDataSource(
-                    ipRecordDetail.getSerialList());
+                   convertDateTransactToBuTimeZone(ipRecordDetail.getSerialList(), buTimeZoneId));
             JRBeanCollectionDataSource ipMeasurementDetailDataSource = new JRBeanCollectionDataSource(
                     ipMeasurementDetailRecords);
             JRBeanCollectionDataSource ipResultToolUsageDataSource = new JRBeanCollectionDataSource(
@@ -426,6 +430,14 @@ public class IpInspectionReportService {
                 }
             }
         }
+    }
+
+    public  List<SerialDTO> convertDateTransactToBuTimeZone(List<SerialDTO> serialList, String buTimeZoneId) {
+        for(SerialDTO serial: serialList) {
+            serial.setDateTransact(dateUtils.convertToBuTimeZone(serial.getDateTransact(), buTimeZoneId));
+        }
+
+        return  serialList;
     }
 
 

@@ -1,11 +1,13 @@
-// LINT_TAG 5D8153486367AF679CE57283F913AC8CB3F8AFA39D38AD6408144432D14235E7
+// LINT_TAG 48938DDBBC5F86383167E3F1DD6290CA0CD2829669E72F54448642597E288B1A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
@@ -81,6 +83,12 @@ public class NonconformanceListService {
     
     @Autowired
     private ProjectAccess projectAccess;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private UserSettingsService userSettingsService;
 
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{
         if(isNull(request)){
@@ -951,6 +959,7 @@ public class NonconformanceListService {
             List<Long> excludeNcSnList = new ArrayList(tempNcRecords.stream().map(NcSQMListDTO::getNcsn).distinct().toList());
             QueryOptionsDTO includeFailChainRecord = getQueryOptionForFailChain(failChainList, excludeNcSnList);
 
+            List<NcSQMListDTO> tempNcRecordsWithNullFailChain = tempNcRecords.stream().filter(tempNcRecord -> !(Objects.nonNull(tempNcRecord.getNcFailChain()))).toList();
             tempNcRecords.addAll(nonconformanceListDAO.getListNc(supplierSiteCodeMap,
                     userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, includeFailChainRecord,
                     maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit())));
@@ -962,6 +971,9 @@ public class NonconformanceListService {
                         combinedNcRecords.addAll(value);
                     });
             tempNcRecords = combinedNcRecords;
+            if(!tempNcRecordsWithNullFailChain.isEmpty()) {
+                tempNcRecords.addAll(tempNcRecordsWithNullFailChain);
+            }
         }
 
         if (!tempNcRecords.isEmpty() && max > 0 && tempNcRecords.size() > max) {
@@ -1001,12 +1013,17 @@ public class NonconformanceListService {
             List<NcCauseCodePortableParametersDTO> causeCodeParamsList = nonconformanceListDAO.getCauseCodePortableParametersByNcsnList(
                     ncsnList, userInfo.getBusinessUnit());
 
+            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+
             for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
                 boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
                 if(!hasSite) {
                     continue;
                 }
-                if(userInfo.getLoginId().equals(ncRecord.getNcWhoResp())) {
+                if(userInfo.getLoginId().equals(ncRecord.getNcWhoResp()) 
+                        || userSettingsService.isSameLoginIdOrValidApprGrpMember(userInfo.getLoginId(), ncRecord.getNcWhoResp(), "NC", userInfo.getBusinessUnit())
+                        || userSettingsService.isValidRecordForSupplierRestrictedUser(ncRecord.getNcSupplier(), ncRecord.getSiteCode(), ncRecord.getNcWhoResp(), 
+                        userInfo.getBusinessUnit(), businessUnitObj.getActivateSupplierBySiteCode())) {
                     ncRecords.add(ncRecord);
                 } else {
                     List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();
@@ -1071,6 +1088,8 @@ public class NonconformanceListService {
         
         return response;
     }
+    
+  
 
     private QueryOptionsDTO getQueryOptionForFailChain(List<String> failChainList, List<Long> excludeNcSnList) {
         QueryOptionsDTO option = new QueryOptionsDTO();
