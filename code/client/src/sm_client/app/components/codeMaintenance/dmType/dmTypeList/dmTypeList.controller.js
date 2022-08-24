@@ -1,4 +1,4 @@
-// LINT_TAG 95B56702459E8FAAFF59EE185102BF1D2C6CF534133CDA97402814C65B417BC2
+// LINT_TAG 26C0D3F64BA0D36BAD6F10E82FD4781D8025C9FCC63B7E76599CDDBF50E21504
 'use strict';
 import $log from 'hlog';
 import _ from 'lodash';
@@ -20,6 +20,10 @@ class dmTypeListController extends dmTypeController {
         this.dmTypeListGridContainer = this.enums.DM_TYPE_LIST_GRID_CONTAINER;
         this.dmTypeListGenericName = this.enums.DM_TYPE_LIST_GRID_GENERIC_NAME;
         this.dmTypeListGridConfig = this.getDmTypeListGridConfigs();
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData,
+            "paginate": false
+        });
         this.getDMTypeList();
 
         let self1 = this;
@@ -145,7 +149,11 @@ class dmTypeListController extends dmTypeController {
                             this.changeSelectedRow();
                         });
                 } else {
-                    this.domain.currentRecordIndex = this.domain.dmTypeListGridData.findIndex(x => x.dmTypePk === lastSelectedRow.dmTypeExt.dmTypePk);
+                    if ( lastSelectedRow ) {
+                        this.domain.currentRecordIndex = this.domain.dmTypeListGridData.findIndex(x => x.dmTypePk === lastSelectedRow.dmTypeExt.dmTypePk);
+                    } else {
+                        this.domain.currentRecordIndex = -1;
+                    }
                 }
             }
         };
