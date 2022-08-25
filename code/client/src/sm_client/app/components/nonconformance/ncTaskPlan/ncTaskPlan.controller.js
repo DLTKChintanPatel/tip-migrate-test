@@ -1528,12 +1528,14 @@ class NcTaskPlanController extends NonconformanceController {
                 break;
             case "tip:logout":
                 super.cleanup();
-                if ( this.edited && this.ncRecord && this.ncRecord.ncsn > 0 ) {
+                if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
-                    this.saveTaskPlans( true, true );
+                    if( this.edited ) {
+                        this.saveTaskPlans( true, true );
+                    }
                 }
                 doLogout = false;
                 break;
