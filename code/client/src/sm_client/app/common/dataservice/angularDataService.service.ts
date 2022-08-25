@@ -1107,6 +1107,8 @@ import { TraceableConfigurationUpdateLowerLevelResponseDTO } from './dto/traceab
 import { SnPwAdminResponseDTO } from './dto/snPwAdminResponseDTO.model';
 import { NcSQMListResponseDTO } from './dto/ncSQMListResponseDTO.model';
 import { NcMultipleNcsnRequestDTO } from './dto/ncMultipleNcsnRequestDTO.model';
+import { GDllFormsRequestDTO } from './dto/gDllFormsRequestDTO.model';
+import { GDllFormsResponseDTO } from './dto/gDllFormsResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4597,6 +4599,10 @@ export class AngularDataService {
 
     getDispositionCodesForNcType(params: SimpleCodeRequestDTO) {
         return this.doPut<FindFormDispositionResponseDTO>('nc/getDispositionCodesForNcType', params);
+    }
+
+    getPopupListData(params: GDllFormsRequestDTO) {
+        return this.doPut<GDllFormsResponseDTO>('nc/getPopupListData', params);
     }
 }
 
