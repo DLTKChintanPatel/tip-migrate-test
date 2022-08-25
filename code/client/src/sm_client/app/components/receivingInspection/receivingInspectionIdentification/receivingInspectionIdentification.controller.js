@@ -561,7 +561,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     getDefaultUIConfig() {
-        this.RIDrawerView = [];
+        this.RIDrawerView = [
+            
+        ];
         this.revisionView = [
             {
                 "id":                      "whoModified",
@@ -1065,6 +1067,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "maxlength":                255,
                 "bindValue":                "wdsProject",
                 "ngChangeEventName":        "valueChanged",
+                "ngBlurEventName":          "getProjectData",
                 "isLockIconVisible":        true,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      true,
@@ -1073,6 +1076,24 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isAppliesToSiIconVisible": true,
                 "ngClickEventName":         "openProjectFindForm",
                 "helpdoc_key":              "PROJECT_NUMBER"
+            },
+            {
+                "id":                      "wdsProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "bindValue":               "wdsProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
             },
             {
                 "id":                      "autoReceiver",
@@ -1966,10 +1987,38 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
     projectFindFormGridClickOK(rowData) {
         this.domain.modifiedRiIdentRec.riRecord.wdsProject = rowData[0].project;
+        this.domain.modifiedRiIdentRec.riRecord.wdsProjectDesc = rowData[0].projectDesc;
         this.domain.modifiedRiIdentRec.riRecord.contract = rowData[0].contract;
         this.domain.modifiedRiIdentRec.riRecord.priority = rowData[0].priorityRating;
         this.valueChanged();
         angular.element('#projectQuery').modal('hide');
+    }
+
+    getProjectData() {
+        if (!this.isNullOrEmpty(this.domain.modifiedRiIdentRec.wdsProject)) {
+            let params = {
+                "project":      this.domain.modifiedRiIdentRec.wdsProject,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        if (projectList[0].contract) {
+                            this.domain.modifiedRiIdentRec.contract = projectList[0].contract;
+                        }
+                        this.domain.modifiedRiIdentRec.priority = projectList[0].priorityRating;
+                        this.domain.modifiedRiIdentRec.wdsProjectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.domain.modifiedRiIdentRec.priority = '';
+                        this.domain.modifiedRiIdentRec.wdsProjectDesc = '';
+                        this.domain.modifiedRiIdentRec.contract = '';
+                    }
+                }
+            });
+        }
     }
 
     openContractFindForm() {
