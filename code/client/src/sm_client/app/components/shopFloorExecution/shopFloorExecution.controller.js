@@ -17556,7 +17556,7 @@ class ShopFloorExecutionController extends ComponentController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea': {
                                 if (dataFromDb[i].textMtsn) {
-                                    this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    this.customElementData[dataFromDb[i].elementId] = "";
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementData[dataFromDb[i].elementId] = data.text;
                                         this.customDataCaptureInstView[j].memoTextOriginal = angular.copy(this.customElementData[dataFromDb[i].elementId]);
