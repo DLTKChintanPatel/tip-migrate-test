@@ -31,6 +31,7 @@
     (onSelectionChanged)="gridConfig.onSelectionChanged && gridConfig.onSelectionChanged($event)">
     (onRowPrepared)="gridConfig.onRowPrepared && gridConfig.onRowPrepared($event)"
     (onCellPrepared)="gridConfig.onCellPrepared && gridConfig.onCellPrepared($event)"
+    (onRowValidating)="gridConfig.onRowValidating && gridConfig.onRowValidating($event)"
 
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
         [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"

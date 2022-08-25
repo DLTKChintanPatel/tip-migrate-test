@@ -33,6 +33,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/fin
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import moment from "moment";
+import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 
 @Component({
     templateUrl: './ncList.html',
@@ -171,37 +172,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     ngOnInit(): void {
         super.onInit();
-        this.ncListGridData = [];
-        this.activate();
-        if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
-            this.refreshData();
-        } else if (this.passedQuery) {
-            this.loadNcListGrid(this.passedQuery);
-            this.passedQuery = null;
-        } else if (this.domain.getNcList().length > 0) {
-            this.ncListGridData = this.domain.getNcList();
-            this.ncMapSource = new DataSource( {
-                "store":    this.ncListGridData,
-                "paginate": false,
-                "pageSize": 8
-            } );
-            this.updatePivotDataSource();
-            setTimeout(() => {
-                this.buildAdditionalGridColumns();
-            }, 0);
-            this.domain.currentGridResults = this.ncListGridData;
-        } else {
-            var params;
-            if (this.domain.query) {
-                this.queryArg.autoLoad = false;
-                params = this.domain.query;
-                this.loadNcListGrid(params);
-            }
-        }
-        if (!this.ncTypeKeyList) {
-            this.ncTypeKeyList = new Map();
-            this.getNcTypeKeyList();
-        }
 
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             let ncTypeCode = this.domain.ncData.ncType;
@@ -237,6 +207,37 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
         this.pivotGridHelper = new TipPivotGridHelper(this.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         
+        this.ncListGridData = [];
+        this.activate();
+        if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
+            this.refreshData();
+        } else if (this.passedQuery) {
+            this.loadNcListGrid(this.passedQuery);
+            this.passedQuery = null;
+        } else if (this.domain.getNcList().length > 0) {
+            this.ncListGridData = this.domain.getNcList();
+            this.ncMapSource = new DataSource( {
+                "store":    this.ncListGridData,
+                "paginate": false,
+                "pageSize": 8
+            } );
+            this.updatePivotDataSource();
+            setTimeout(() => {
+                this.buildAdditionalGridColumns();
+            }, 0);
+            this.domain.setCurrentGridResults(this.ncListGridData);
+        } else {
+            var params;
+            if (!this.objectIsNullOrEmpty(this.domain.query)) {
+                this.queryArg.autoLoad = false;
+                params = this.domain.query;
+                this.loadNcListGrid(params);
+            }
+        }
+        if (!this.ncTypeKeyList) {
+            this.ncTypeKeyList = new Map();
+            this.getNcTypeKeyList();
+        }
         // TODO MIgration -> after Condition Format
         // $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
         //     setupConditionFormat(self, "NC");
@@ -471,7 +472,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         this.listGridSelect(e.data, true);
                     }
                 } else {
-                    this.clickTimer = setTimeout(function () {
+                    this.clickTimer = setTimeout(() => {
                         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                             this.listGridSelect(e.data, false, true);
                         }
@@ -568,6 +569,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         "paginate": false,
                         "pageSize": 8
                     });
+                    this.domain.setCurrentGridResults(this.ncListGridData);
                     this.domain.pwAdmin = data.ncPwadmin;
                     this.ncPwAdmin = data.ncPwadmin;
                     this.setGridOptions();
@@ -1244,5 +1246,57 @@ export class NcListComponent extends NonconformanceCommonController implements O
     updatePivotDataSource() {
         this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.ncListGridData,
             this.buildAdditionalGridColumns());
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                if (transitionInfo) {
+                    this.goingToStateWithoutSaving = transitionInfo.goingToState;
+                    this.goingToStateParam = transitionInfo.goingToStateParams;
+                    if (this.domain.isShopFloorNc &&
+                        !this.alreadyWarnedForClockOn &&
+                        (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
+                            this.doExtendChecks = true;
+                            this.domain.tipSfeClockComponent.loadComponent().then(element => {
+                                element.runClockOn( this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                                    this.alreadyWarnedForClockOn = true;
+                                    if (result.clockedOn) {
+                                        this.getClockState();
+                                    }
+                                    setTimeout(() => {
+                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                                    }, 100);
+                                });
+                            });
+                            break;
+                    } else {
+                        super.cleanup();
+                        $log.info("goingtostate=", transitionInfo.goingToState);
+                        // this.saveData();
+                        if ((!transitionInfo.goingToState.includes("app.nonconformance"))) {
+                            if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                                this.unlockNc(this.domain.getNcData().ncsn, true);
+                            }
+                        }
+                    }
+                    break;
+                }
+            case "tip:download":
+                break;
+            case "unloadHandler": {
+                break;
+            }
+            case "tip:logout": {
+                $log.info("unloadHandler");
+                super.cleanup();
+                if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                    this.unlockNc(this.domain.getNcData().ncsn, true);
+                }
+                break;
+            }
+        }
+        return true;
     }
 }

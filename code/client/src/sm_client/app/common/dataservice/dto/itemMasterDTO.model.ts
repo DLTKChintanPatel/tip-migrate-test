@@ -26,7 +26,7 @@ export interface ItemMasterDTO {
     traceByDateCode?: string;
     traceByReceiverNumber?: string;
     whoModified?: string;
-    dateModified?: string;
+    dateModified?: string|Date;
     unitOfMeasure?: string;
     modelNumber?: string;
     itemMake?: string;
@@ -72,7 +72,7 @@ export interface ItemMasterDTO {
     softwareType?: string;
     hostMrpType?: string;
     hostOrganization?: string;
-    hostLastImportDate?: string;
+    hostLastImportDate?: string|Date;
     lineReplaceableUnit?: string;
     mslLevel?: string;
     productSubgroup?: string;

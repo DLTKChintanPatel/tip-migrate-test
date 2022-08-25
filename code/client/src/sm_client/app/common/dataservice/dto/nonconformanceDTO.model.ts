@@ -46,7 +46,7 @@ export interface NonconformanceDTO extends BaseNonconformanceDTO {
     ncCaCodes?: GCaCode[];
     ncTaskCodeList?: NcTaskCode[];
     recordAlreadyLocked?: boolean;
-    gFracasIdentifierList?: GFracasIdentifier[];
+    gfracasIdentifierList?: GFracasIdentifier[];
     gPartCriticalityList?: GPartCriticality[];
     validateOnly?: boolean;
     userAcceptedAllWarnings?: boolean;

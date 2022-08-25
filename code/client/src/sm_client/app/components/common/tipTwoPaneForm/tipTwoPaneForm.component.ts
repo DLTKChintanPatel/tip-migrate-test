@@ -15,7 +15,7 @@ import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 })
 export class TipTwoPaneFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any>();
+    @Output() onOkClicked= new EventEmitter();
 	@ViewChild('twoPaneForm', { static: false }) twoPaneForm: ElementRef;
     dataService: DataService;
     angularDataService: AngularDataService;
@@ -147,7 +147,7 @@ export class TipTwoPaneFormComponent implements OnInit {
 
 }
 
-type TipTwoPaneFormParamType = {
+export type TipTwoPaneFormParamType = {
     title: string;
     itemOneTitle: string;
     itemTwoTitle: string;
@@ -157,7 +157,7 @@ type TipTwoPaneFormParamType = {
     rightTitle: string;
     leftItems: any;
     rightItems: any;
-    scrapStatusBySerial?: any[];
+    scrapStatusBySerial?: any;
     hasDestroyedSerial?: boolean;
     minLeft?: number;   // No use case found in the directive, kept for matching legacy code
     minRight?: number;  // No use case found in the directive, kept for matching legacy code

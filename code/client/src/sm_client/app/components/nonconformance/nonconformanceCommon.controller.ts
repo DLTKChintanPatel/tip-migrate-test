@@ -4,7 +4,7 @@ import DataService from "../../common/dataservice/dataService";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { StateInfoService } from "../../common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import NonconformanceDomain from "./nonconformance.domain";
 import NonconformanceService from "./nonconformance.service";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
@@ -14,7 +14,7 @@ import { NonconformanceDTO } from "../../common/dataservice/dto/nonconformanceDT
 import { NonconformanceGetRequestDTO } from "../../common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { Nonconform } from "../../common/dataservice/domain/nonconform.model";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
-import { showModal } from "../../utils/htmlComponentUtils";
+import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { NcCostPopupRequestDTO } from "../../common/dataservice/dto/ncCostPopupRequestDTO.model";
 import { GDllForms } from "../../common/dataservice/domain/gDllForms.model";
 import { NcCostPopup } from "../../common/dataservice/domain/ncCostPopup.model";
@@ -27,22 +27,93 @@ import { Ncline } from '../../common/dataservice/domain/ncline.model';
 import { NclineD } from '../../common/dataservice/domain/nclineD.model';
 import { NclineC } from '../../common/dataservice/domain/nclineC.model';
 import { NclineCls } from '../../common/dataservice/domain/nclineCls.model';
+import { frmtDateDetailedToDate, frmtDateToDate } from "../../utils/dateUtils";
+import { NcCustomDataSaveRequestDTO } from "../../common/dataservice/dto/ncCustomDataSaveRequestDTO.model";
+import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomElementDataDTO.model";
+import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { tfToBoolean } from "../../utils/tipUtils";
+import { TraceableElementDTO } from "../../common/dataservice/dto/traceableElementDTO.model";
+import { isNullOrEmpty } from "../../utils/objectUtils";
+import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { NcTypeExtDTO } from "../../common/dataservice/dto/ncTypeExtDTO.model";
+import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
+import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
+import { NcCustomDataGetRequestDTO } from "../../common/dataservice/dto/ncCustomDataGetRequestDTO.model";
+import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
+import { NcCustomData } from "../../common/dataservice/domain/ncCustomData.model";
+import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { NcSQMListDTO } from "../../common/dataservice/dto/ncSQMListDTO.model";
+import { StepOrderFindFormComponent } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
+import { TipGridColumn, TipGridConfig } from "../tipBasicComponents/grid/grid.types";
+import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
+import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
+import { DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { NcTypeSetupDomain } from "./ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 
 
 export type NcLineItem = Ncline | NclineD | NclineC | NclineCls;
+
+export interface ExtendedNonconform extends Nonconform {
+    siteCodeList?: string[];
+    supplierList?: string[];
+    docPriorityList?: string[];
+    fracasIdentifierList?: string[];
+    partCriticalityList?: {id?:string; name?:string}[];
+    modLinkTransactSn?: number;
+    lotCode?: string;
+    warehouse?: string;
+    ncToolDesc?: string;
+}
+
+export type WorkFlowDataType = {
+    operationCode?: string;
+    stepOrder?: number;
+    stepOrderSub?: number;
+    holdOperationCode?: string;
+    holdStepOrder?: number;
+    holdStepOrderSub?: number;
+    reworkOperationCode?: string;
+    reworkStepOrder?: number;
+    reworkStepOrderSub?: number;
+}
 export class NonconformanceCommonController extends BaseComponentController {
     siState: string;
-    ncRecord: Nonconform;
+    ncRecord: ExtendedNonconform = {};
     ncLineItem: any;
     gDllFormsRec: GDllForms;
     popup67Obj: NcCostPopup;
-    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    tipSfeClockComponent: LazyLoadedChildHelper<TipSfeClockComponent> = new LazyLoadedChildHelper();;
     goingToStateWithoutSaving: string;
     goingToStateParam: any;
     alreadyWarnedForClockOn: boolean;
     doExtendChecks: boolean;
     defaultContacts: any[];
+    currentWorkflow: WorkFlowDataType;
+	ncTypeListGenericName: string;
+	customElementData: any;
+    lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
+    customElementMemoUpdating: boolean;
+    saveCustomDataFromOtherModule: boolean;
+    customDataDivArray: TipQaUiElementId[];
+    ncType: NcTypeExtDTO;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    ncDrawerView: TipQaUiElement[] = [];
+    popupView: TipQaUiElement[] = [];
+	isFromNcUIConfig: boolean;
+    refToMemoText: string;
+	auditCustomElementDataObj: any = {};
+    customElementDataByLetter: Map<string, any>;
+    validData: boolean;
+    focusId: string
+    originalNcDrawerView: TipQaUiElement[];
+	ncTypeListGridContainer: string;
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
+	ncTypeListGridData: NcTypeExtDTO[] = [];
+    ncTypeSetupDomain: NcTypeSetupDomain;
+    hasDestroyedSerial: boolean;
 	constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
 		public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService) {
@@ -298,7 +369,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
-    checkRecordLockStatus(ncsn: number) {
+    checkRecordLockStatus(ncsn: number): Promise<RecordLockStatusDTO> {
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -388,7 +459,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
-    setHeaderInfo(rowData: Nonconform): void {
+    setHeaderInfo(rowData: ExtendedNonconform): void {
         if (rowData) {
             this.domain.headerInfo.revision = rowData.revision;
             this.domain.headerInfo.ncRev = rowData.ncRev;
@@ -402,7 +473,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.domain.headerInfo.siteCode = rowData.siteCode;
             this.domain.headerInfo.businessUnit = rowData.businessUnit;
             this.domain.headerInfo.modLinkFrom = rowData.modLinkFrom ? rowData.modLinkFrom + ' ' + this.getPaddedSn(rowData.modLinkSn) : "";
-            this.domain.headerInfo.ncnumber = (rowData.ncNumber ? rowData.ncNumber : rowData.ncnumber);
+            this.domain.headerInfo.ncnumber = (rowData.ncnumber ? rowData.ncnumber : rowData.ncnumber);
             this.domain.headerInfo.ncsn = rowData.ncsn;
             this.domain.headerInfo.ncSubscriptionNcsn = rowData.ncsn;
             this.domain.headerInfo.keyDataNcsn = rowData.ncsn;
@@ -494,7 +565,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
-        this.infoDrillDown.loadComponent()
+        this.domain.infoDrillDown.loadComponent()
             .then(element => {
                 element.showInfoDrilldown(caption, params);
             })
@@ -517,60 +588,809 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
-        switch (eventType) {
-            case "stateChange":
-                if (transitionInfo) {
-                    this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                    this.goingToStateParam = transitionInfo.goingToStateParams;
-                    if (this.domain.isShopFloorNc &&
-                        !this.alreadyWarnedForClockOn &&
-                        (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
-                            this.doExtendChecks = true;
-                            this.tipSfeClockComponent.loadComponent().then(element => {
-                                element.runClockOn( this.userData.loginId, this.domain.externalDomain, this).then(result => {
-                                    this.alreadyWarnedForClockOn = true;
-                                    if (result.clockedOn) {
-                                        this.getClockState();
-                                    }
-                                    setTimeout(() => {
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
-                                    }, 100);
-                                });
-                            });
-                            break;
-                    } else {
-                        super.cleanup();
-                        $log.info("goingtostate=", transitionInfo.goingToState);
-                        // this.saveData();
-                        if ((!transitionInfo.goingToState.includes("app.nonconformance"))) {
-                            if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
-                                this.unlockNc(this.domain.getNcData().ncsn, true);
-                            }
-                        }
-                        doLogout = false;
-                    }
-                    break;
-                }
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler": {
-                break;
-            }
-            case "tip:logout": {
-                $log.info("unloadHandler");
-                super.cleanup();
-                if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
-                    this.unlockNc(this.domain.getNcData().ncsn, true);
-                }
-                doLogout = false;
-                break;
+    updateWithNcRecord(ncRecord: Nonconform): void {
+        if (ncRecord) {
+            this.setHeaderInfo(ncRecord);
+            let row = this.prepareNcRecord(ncRecord);
+            let ncList = this.domain.getNcList();
+
+            let selectedListRowItem = ncList.find(item => item.ncsn == ncRecord.ncsn
+                && item.businessUnit == ncRecord.businessUnit);
+            if (selectedListRowItem) {
+                lodash.merge(selectedListRowItem, row);
+                this.domain.setSelectedListRow(selectedListRowItem);
             }
         }
-        return doLogout;
+    }
+
+    prepareNcRecord(ncRecord: Nonconform): NcSQMListDTO {
+        let row: NcSQMListDTO = ncRecord as NcSQMListDTO;
+        row.ncDateClosed = ncRecord.ncDateCls ? frmtDateToDate(ncRecord.ncDateCls) : null;
+        row.ncDateCreated = ncRecord.ncDateCreat ? frmtDateToDate(ncRecord.ncDateCreat) : null;
+        row.ncNumber = ncRecord.ncnumber;
+        row.ncPartNumber = ncRecord.ncPn;
+        row.isNcViewOnly = false;
+        return row;
+    }
+
+    /**Save custom element data in DB*/
+    saveCustomElementsData(ncLetter: string, ncLine: number, updatingParentNc: boolean, docRevision?: number): Promise<void> {
+        let dataToSave = this.createCustomElemenetDataDto();
+        for (let i = 0; i < dataToSave.length; ++i) {
+            dataToSave[i].docRevision = docRevision;
+        }
+        let ncsn = updatingParentNc ? this.domain.ncRecordSaved.ncsn : this.ncRecord.ncsn;
+        
+        if (ncsn && this.domain.isCustomDataLoading != true) {
+            let params: NcCustomDataSaveRequestDTO = {
+                "customElementsData": dataToSave,
+                "loginId":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "ncsn":               ncsn,
+                "screenName":         this.name,
+                "ncLetter":           ncLetter,
+                "ncLine":             ncLine
+            };
+            return firstValueFrom(this.nonconformanceService.saveCustomElementDataForNc(params)).then(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    /**Creat custom element data dto for save request*/
+    createCustomElemenetDataDto(): NcCustomElementDataDTO[] {
+        let customElementDataDTO: NcCustomElementDataDTO[] = [];
+        if (this.customElementData) {
+            //TODO: Time duration element for NC
+            for (var key in this.customElementData) {
+                if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
+                    this.customElementData[newKey] = "";
+                }
+                if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
+                    this.customElementData[newKey] = "";
+                }
+            }
+            // eslint-disable-next-line no-redeclare
+            for (var key in this.customElementData) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
+                    let data: NcCustomElementDataDTO = {};
+                    data.elementId =  parseInt(key);
+                    data.carryForwardData =  ((this.lookUpUIElementById &&
+                        this.lookUpUIElementById.has(key)) ? tfToBoolean(this.lookUpUIElementById.get(key).carryForwardData) : null);
+                    //(elementToView.carryForwardData == "T") ? true : false;
+                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
+                    switch (this.lookUpUIElementById.get(key).elementType) {
+                        case 'input':
+                        case 'dropdown':
+                        case 'radiogroup':
+                        case 'receiverInterface':
+                            data.textValue = this.customElementData[key];
+                            break;
+                        case 'checkbox':
+                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.customElementData[key];
+                            if ((data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal && !this.customElementMemoUpdating 
+                                    && (!this.lookUpUIElementById.get(key).textMtsn || 'memoTextOriginal' in this.lookUpUIElementById.get(key))) || this.saveCustomDataFromOtherModule) {
+                                data.isMemoTextChanged = true;
+                            }
+                            if (this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number(this.customElementData[key]);
+                            break;
+                        case 'date':
+                        case 'datetime':
+                        case 'datetimewithstamp':
+                            data.dateValue = this.customElementData[key] ? frmtDateDetailedToDate(this.customElementData[key], true) : null;
+                            break;
+                        case 'timeControlled'://TODO
+                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
+                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            break;
+                        default:
+                            break;
+                    }
+                    customElementDataDTO.push(data);
+                }
+            }
+        }
+        return customElementDataDTO;
+    }
+
+    validateNcWorkFlowHoldStatus(ncRecord: Nonconform, serialMasterList: TraceableElementDTO[]): Promise<void> {
+        if (!serialMasterList || serialMasterList.length == 0
+            || this.domain.ncType.enableNcHold == "F" || !this.domain.isNcCreating) {
+            return Promise.resolve();
+        } else {
+            let serialList = [];
+            serialMasterList.forEach(serial => {
+                if (!isNullOrEmpty(serial.serialNumber)) {
+                    serialList.push(serial.serialNumber);
+                }
+            });
+            let params = {
+                "workOrder":     ncRecord.workOrder,
+                "operationCode": ncRecord.operationCode,
+                "stepOrder":     ncRecord.stepOrder,
+                "stepOrderSub":  ncRecord.stepOrderSub,
+                "serialList":    serialList,
+                "moduleType":    "NC",
+                "businessUnit":  this.userData.businessUnit
+            };
+            // TODO Migration
+            // this.domain.findFormLoaded.ncWorkflow = true;
+            // setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
+            //     openNcWorkflowHoldStatusPrompt(this, params, deferred);
+            // }, 0);
+        }
+        return Promise.resolve();
+    }
+
+    addNewNcRecord(ncRecord: Nonconform): void {
+        if (ncRecord) {
+            this.setHeaderInfo(ncRecord);
+            let row: NcSQMListDTO = this.prepareNcRecord(ncRecord);
+            let ncList = this.domain.getNcList();
+            ncList.push(row);
+            this.domain.setNcList(ncList);
+            if (this.domain.currentGridResults !== this.domain.ncResults) {
+                this.domain.currentGridResults.push(row);
+            }
+            this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
+            this.domain.setSelectedListRow(row);
+        }
+    }
+
+    /**Load custom element in screen */
+    loadCustomElements(isFieldsReadOnly: boolean): Promise<void>  {
+        let params: CustomElementGetRequestDTO = {
+            "moduleFk":     this.ncType.ncTypePk,
+            "moduleRev":    this.ncType.typeRev,
+            "moduleSn":     this.ncRecord ? this.ncRecord.ncsn : 0,
+            "businessUnit": this.ncRecord ? this.ncRecord.businessUnit : "",
+            "moduleName":   "NC",
+            "screenName":   this.name
+        };
+        // this.customDataCaptureView = [];
+        this.customElementData = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return firstValueFrom(this.nonconformanceService.getAllCustomElements(params)).then(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.customDataDivArray = [];
+                    if (data.elements && data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for (let i = 0; i < data.elements.length; i++) {
+                            data.elements[i].isCustomElement = true;
+                            let newElement = this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
+                            if (newElement.carryForwardData) {
+                                this.popupView = this.popupView ? this.popupView : [];
+                                this.popupView.push(newElement);
+                            } else {
+                                this.ncDrawerView.push(newElement);
+                            }
+                            this.customDataDivArray.push(newElement.id);
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay(element: CustomElementDTO, isFieldsReadOnly: boolean, isForAuditTrail?: boolean): TipQaUiElement {
+		let elementToView: TipQaUiElement;
+        elementToView.id = element.elementId;
+        elementToView.carryForwardData = (element.carryForwardData == "T") ? true : false;
+        elementToView.isRequired = element.isRequired === "T" ? true : false;
+
+        if (this.name == "ncIdentification") {
+            elementToView.isLocked = element.isLocked === "T" ? true : false;
+            elementToView.canFlowOver = element.canFlowOver === "T" ? true : false;
+            //copy original value for isLocked and canFlowOver
+            elementToView.orignalIsLocked = element.isLocked === "T" ? true : false;
+            elementToView.orignalCanFlowOver = element.canFlowOver === "T" ? true : false;
+        }
+
+        if (this.isFromNcUIConfig) {
+            elementToView.forceRequired = elementToView.isRequired;
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                // TODO MIGRATION: this.updateNcType(this); 
+            };
+        }
+        elementToView.isRequiredIconVisible = true;
+        if (this.name == "ncIdentification") {
+            elementToView.isFlowOverIconVisible = true;
+            elementToView.isLockIconVisible = true;
+            if (elementToView.elementType === 'receiverInterface') {
+                elementToView.isFlowOverIconVisible = false;
+                elementToView.isRequiredIconVisible = false;
+                elementToView.canFlowOver = false;
+                elementToView.isRequired = false;
+                elementToView.maxlength = 50;
+            }
+        }
+        elementToView.mruCapable = element.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = isFieldsReadOnly;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
+        }
+        //Convert String to JSON object
+        if (element.attributes) {
+            let lData = JSON.parse(element.attributes);
+            for (var key in lData) {
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim().length > 0 ? element.trim() : element;
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
+            }
+        }
+        elementToView.ngChangeEvent = this.dataModified.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
+        elementToView.bindValue = element.elementId;
+        elementToView.bindValue2 = element.elementId + 'ev2';
+        elementToView.bindValue3 = element.elementId + 'ev3';
+        if (elementToView.defaultSelectedOption) {
+            if (isForAuditTrail == true) {
+                this.auditCustomElementDataObj[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            } else {
+                
+                this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            }
+        }
+        if (elementToView.maxLimitTc) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            //TODO MIGRATION elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
+            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+        }
+
+		return elementToView;
+    }
+
+    openZoomMemoForm(text: string): void {
+        this.refToMemoText = text;
+        showModal("#zoomMemoForNcLetterModal");
+    }
+
+    disableIconsForViewOnlyUsers(allElements: TipQaUiElement[][]) {
+        if (this.isFromNcUIConfig && this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+            allElements.forEach(elements => {
+                uiLayoutUtils.disableValidationIcons(elements);
+            });
+        }
+    }
+
+    canEditThisRecord(record: Nonconform): boolean {
+        let setup = this.domain.ncData.ncTypeObject;
+        let currentLoginId = this.userData.loginId;
+        return !(record && setup && currentLoginId && record.ncStatus == 'WCL'
+                && setup.restrictCls == 'T' && !this.isSameLoginIdOrValidApprGrpMember(currentLoginId, record.ncWhoResp, this.enums.MODULE_NAME.NC));
+    }
+
+    /**Get custom element data from DB */
+    loadCustomElementsData(ncLetter?: string, ncLine?: number): Promise<void> {
+        let elementIdList: number[] = [];
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById.get(key).elementId as number);
+                }
+            }
+        }
+        //No need to call if there are no custom elements in screen
+        if (this.ncRecord && this.ncRecord.ncsn && elementIdList.length > 0) {
+            let params: NcCustomDataGetRequestDTO = {
+                "elementId":    elementIdList,
+                "ncsn":         this.ncRecord.ncsn,
+                "screenName":   this.name,
+                "ncLetter":     ncLetter,
+                "ncLine":       ncLine,
+                "businessUnit": this.ncRecord.businessUnit
+            };
+            /** Clear the custom data element values before loading them from DB and setting them. */
+            this.clearCustomDataElementValues(elementIdList);
+            this.domain.isCustomDataLoading = true;
+            return firstValueFrom(this.nonconformanceService.getSavedCustomElementDataForNc(params)).then(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.customElementsData) {
+                        this.assignCustomDataToElement(data.customElementsData);
+                    }
+                }
+                this.domain.isCustomDataLoading = false;
+            });
+        } else {
+            if (this.ncRecord && elementIdList.length > 0) {
+                //if we have an NC record and an elementIdList without an ncsn, we are creating a record
+                //Call clearCustomDataElementValues to populate the custom data elements with their default values.
+                this.clearCustomDataElementValues(elementIdList);
+            }
+        }
+    }
+
+    /** Clears the values for custom data elements */
+    clearCustomDataElementValues(elementIdList: number[]): void {
+        for (let i = 0; i < elementIdList.length; i++) {
+            for (let key in this.lookUpUIElementById) {
+                if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
+                    switch (this.lookUpUIElementById.get(key).elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                        case 'receiverInterface':
+                            this.customElementData[elementIdList[i]] = '';
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+
+                            this.customElementData[elementIdList[i]] = "";
+                            if (this.lookUpUIElementById.get(key).attachmentSettings) {
+                                this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = 0;
+                            }
+                            break;
+                        case 'number':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'date':
+                        case 'datetime':
+                        case 'datetimewithstamp':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'timeControlled':
+                            this.customElementData[elementIdList[i]] = "";
+                            this.customElementData[elementIdList[i] + 'ev2'] = "";
+                            this.customElementData[elementIdList[i] + 'ev3'] = "";
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+    }
+
+    /**Assign database data to element to display on screen */
+    assignCustomDataToElement(dataFromDb: NcCustomData[], validationOnly?: boolean, moduleName?: string, isfromOtherModule?: boolean): any {
+        let customElementData = validationOnly ? new Map() : this.customElementData;
+        if (dataFromDb && dataFromDb.length > 0) {
+            for (let i = 0; i < dataFromDb.length; i++) {
+                for (let key in this.lookUpUIElementById) {
+                    if (dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId) {
+                        switch (this.lookUpUIElementById.get(key).elementType) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                            case 'receiverInterface':
+                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if (dataFromDb[i].textMtsn) {
+                                    if (validationOnly) {
+                                        customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    } else {
+                                        this.customElementMemoUpdating = true;
+                                        if (isfromOtherModule) {
+                                            this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
+                                                this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                                this.customElementMemoUpdating = false;
+                                            });
+                                        } else {
+                                            this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                                this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
+                                                this.customElementMemoUpdating = false;
+                                            });
+                                        }
+                                        this.lookUpUIElementById.get(key).textMtsn = dataFromDb[i].textMtsn;
+                                    }
+                                } else {
+                                    customElementData[dataFromDb[i].elementId] = "";
+                                    this.lookUpUIElementById.get(key).memoTextOriginal = "";
+                                }
+                                if (dataFromDb[i].attachmentGrp && this.lookUpUIElementById.get(key).attachmentSettings) {
+                                    if ( !validationOnly ) {
+                                        if (isfromOtherModule) {
+                                            this.copyAttachmentFromSourceModuleToDestModule(moduleName as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                                "NC", this.userData.businessUnit).then(data => {
+                                                this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = data;
+                                            });
+                                        } else {
+                                            this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        }
+                                    }
+                                }
+                                break;
+                            case 'number':
+                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                            case 'datetimewithstamp':
+                                customElementData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
+                                break;
+                            case 'timeControlled':
+                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
+                                customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+        return customElementData;
+    }
+
+    // Return memotext for mtsn from other modules
+    getMemoTextByMtsnFromOtheModule(mtsn: number, moduleName: string): Promise<MemoResponseDTO> {
+        let ncParams: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   moduleName,
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return firstValueFrom(this.nonconformanceService.getMemoText(ncParams)).then(data => {
+            if (data) {
+                return data;
+            }
+        });
+    }
+
+    /**Return memotext for mtsn*/
+    getMemoTextByMtsn(mtsn: number): Promise<MemoResponseDTO> {
+        let ncParams: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'NC',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return firstValueFrom(this.nonconformanceService.getMemoText(ncParams)).then(data => {
+            return data ? data : null;
+        });
+    }
+
+    getAttachmentSettings(isFieldsReadOnly: boolean): TipAttachmentSettings  {
+        let attachmentSetting: TipAttachmentSettings = {
+            "isViewOnly":          isFieldsReadOnly,
+            "moduleType":          "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
+    loadCustomElementsDataForValidation(ncLines: any[]): Promise<void> {
+        var promiseList = [];
+        let elementIdList = [];
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
+        this.customElementDataByLetter = new Map();
+        for ( let i = 0; i < ncLines.length;i++ ) {
+            let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines, ncLines[i].ncLetter, ncLines[i].lineNumber );
+            promiseList.push(promise);
+        }
+
+        return Promise.all(promiseList).then(() => {
+            return;
+        });
+    }
+
+    loadCustomElementDataForLine(lineIndex: number, elementIdList: number[], ncLines: any[], ncLetter: string, ncLine: number): Promise<void> {
+        if ( lineIndex > -1 && ncLines.length > lineIndex && elementIdList.length > 0 ) {
+            return this.getCustomElementsDataByLetterForValidation(elementIdList, ncLetter, ncLine);
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    /**Get custom element data from DB */
+    getCustomElementsDataByLetterForValidation(elementIdList: number[], ncLetter: string, ncLine: number): Promise<void> {
+        //No need to call if there are no custom elements in screen
+        if (this.ncRecord && this.ncRecord.ncsn && elementIdList.length > 0) {
+            let params: NcCustomDataGetRequestDTO = {
+                "elementId":    elementIdList,
+                "ncsn":         this.ncRecord.ncsn,
+                "screenName":   this.name,
+                "ncLetter":     ncLetter,
+                "ncLine":       ncLine,
+                "businessUnit": this.ncRecord.businessUnit
+            };
+            return firstValueFrom(this.nonconformanceService.getSavedCustomElementDataForNc(params)).then(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.customElementsData) {
+                        let customElementData = this.assignCustomDataToElement(data.customElementsData, true);
+                        let key = ncLetter + (ncLine ? ncLine : '');
+                        this.customElementDataByLetter.set(key, lodash.cloneDeep(customElementData));    //Key will be (ncLetter + ncLine) in Disposition and Closure screen
+                    }
+                }
+            });
+        }
+    }
+
+    isCustomElementValid(element: TipQaUiElement): void {
+        $log.info("isElementValid --> " + element);
+        let key = this.ncLineItem.ncLetter + (this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : '');
+        let customElementData = this.customElementDataByLetter.get(key);
+        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue]))) {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.validData = false;
+            if (this.focusId == "") {
+                if (element.elementType == 'number') {
+                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                }
+                if (element.isCustomElement) {
+                    this.warningMessage = this.warningMessage.replace("%1%", element.label);
+                } else {
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                }
+                this.focusId = element.id as string;
+            }
+        } else {
+            this.lookUpUIElementById[element.id].drawRedBorder = false;
+        }
+    }
+
+    /**Save screen to custom elements relation in database */
+    updateRecordsToElementsRelation(): void {
+        let elementSpecData: ElementSpecificDataDTO[] = [];
+        for (let element in this.lookUpUIElementById) {
+            if (this.lookUpUIElementById[element].isCustomElement) {
+                let spec: ElementSpecificDataDTO = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.isLocked = this.lookUpUIElementById[element].isLocked ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
+                elementSpecData.push(spec);
+            }
+        }
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
+            let params: EnableCustomDataCaptureRequestDTO = {
+                "enableDataCapture": true,
+                "moduleFk":          this.ncType.ncTypePk,
+                "moduleRev":         this.ncType.typeRev,
+                "moduleName":        "NC",
+                "loginId":           this.userData.loginId,
+                "elementSpecData":   elementSpecData,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.nonconformanceService.updateRecordsToElementsRelation(params).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.isCustomElementUpdated = false;
+                }
+            });
+        }
+    }
+
+    updateCustomElementValidations(): void {
+        let tmpNCDrawerView = this.originalNcDrawerView;
+        if (tmpNCDrawerView) {
+            let ncDrawerViewDiff = tmpNCDrawerView.filter(x => !this.ncDrawerView.includes(x));
+            ncDrawerViewDiff.forEach(diffRecord => {
+                if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
+                    this.isCustomElementUpdated = true;
+                }
+            });
+        }
+        this.originalNcDrawerView = [];
+        this.ncDrawerView.forEach(drawerRecord => {
+            this.originalNcDrawerView.push(drawerRecord);
+        });
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById.get(key).isCustomElement) {
+                    if (this.lookUpUIElementById.get(key).isRequired != this.lookUpUIElementById.get(key).forceRequired) {
+                        this.lookUpUIElementById.get(key).isRequired = this.lookUpUIElementById.get(key).forceRequired;
+                        this.isCustomElementUpdated = true;
+                    }
+                    if ( this.name == "ncIdentification") {
+                        if (this.lookUpUIElementById.get(key).orignalIsLocked != this.lookUpUIElementById.get(key).isLocked) {
+                            this.lookUpUIElementById.get(key).orignalIsLocked = this.lookUpUIElementById.get(key).isLocked;
+                            this.isCustomElementUpdated = true;
+                        }
+                        if (this.lookUpUIElementById.get(key).orignalCanFlowOver != this.lookUpUIElementById.get(key).canFlowOver) {
+                            this.lookUpUIElementById.get(key).orignalCanFlowOver = this.lookUpUIElementById.get(key).canFlowOver;
+                            this.isCustomElementUpdated = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    getNcTypeListGridConfigs(container: string, gridComponent: GridComponent, gridHelper: GridHelper): TipGridConfig<NcTypeExtDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(container);
+        gridConfig.columns = this.getNcTypeListGridColumns();
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = e.component;
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                if (this.ncTypeListGridData && this.ncTypeListGridData.length > 0) {
+                    e.component.selectRowsByIndexes([0]);
+                }
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.ncTypeSelectOkClick(gridComponent);
+                }
+            }
+        };
+        gridConfig.onKeyDown = (e) => {
+            $log.info('onKeyDown', e.event.key);
+            if (e.event.key == 'Enter') {
+                e.handled = true;
+                this.ncTypeSelectOkClick(gridComponent);
+            }
+        };
+        gridConfig.stateStoring = gridHelper.initGridStateStoring();
+        gridConfig.toolbar = gridHelper.getToolBarConfig(gridConfig.columns);
+
+        return gridConfig;
+    }
+
+    getNcTypeListGridColumns(): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'typeCode',
+                "caption":   this.vari[0].NC_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   this.vari[0].NC_TYPE_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeSrClass',
+                "caption":   this.vari[0].TYPE_CLASSIFICATION
+            }
+        ];
+        return columns;
+    }
+
+    ncTypeSelectOkClick(gridComponent: GridComponent): void {
+        $log.info('Submit NC type');
+        let dataGrid = gridComponent.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let pass = true;
+
+        if (selectedRows.length > 0) {
+            if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
+                this.unlockNc(this.domain.getNcData().ncsn);
+            }
+            if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
+                $('#ncDisposition').hide();
+            }
+            let ncType = selectedRows[0];
+            this.domain.setSelectedListRow(null);
+            this.domain.clear();
+            hideModal('#NcTypeSelect');
+            // WR-II-35481-0174.04, WR-II-35481-0174.05
+            if (this.domain.isShopFloorNc) {
+                if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
+                    pass = false;
+                    this.domain.isNcCreating = false;
+                    this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_REQUIRES_SERIAL_NUMBERS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+            if (pass) {
+                this.domain.isNcCreateInit = true;
+                this.domain.setNcType(ncType);
+                this.domain.ncTypeObject = ncType;
+                this.clearSelectedLetterAndLine();
+                this.navigateToIdentification(null, true);
+            }
+        }
+    }
+
+    ncTypeSelectCancelClick(): void {
+        this.domain.isNcCreating = false;
+        this.domain.isNcCreateInit = false;
+    }
+
+    typeSelectOkDisabled(gridComponent: GridComponent): boolean {
+        let retval = false;
+        if (!this.ncTypeListGridData || this.ncTypeListGridData.length < 1) {
+            retval = true;
+        } else {
+            let dataGrid = gridComponent.getGridInstance();;
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if (!selectedRows || selectedRows.length < 1) {
+                retval = true;
+            }
+        }
+        return retval;
+    }
+
+    addDataSegment(): void {
+        this.domain.dataSegmentFindForm.loadComponent()
+            .then(element => {
+                let findFormParams = {
+                    "appliesTo": "NC"
+                };
+                element.showFindForm(findFormParams, false, false, false, true);
+            });
+    }
+
+    /**Called when user click on Ok button in data segment find form*/
+    dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent): void {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements) {
+            for (let i = 0; i < selectedElements.length; i++) {
+                let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
+                if (duplicateElement) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let newElement = lodash.cloneDeep(selectedElements[i]);
+                    let newElementToAdd = this.prepareElementToDisplay(newElement, true);
+                    this.ncDrawerView.push(newElementToAdd);
+                    this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                    this.ncTypeSetupDomain.saveDataDisable = false;
+                }
+            }
+        }
     }
 
 }

@@ -178,6 +178,7 @@ export type TipQaUiElement = {
     minLimitTc?: any;
     maxLimitTc?: any;
     textMtsn?: number;
+    isAssociatedAddDeleteEnable?: boolean;
 }
 
 export type TipQaDropDownSelectOptions = {
