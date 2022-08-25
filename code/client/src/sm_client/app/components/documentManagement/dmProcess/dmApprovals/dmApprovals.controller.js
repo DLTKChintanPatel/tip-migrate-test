@@ -1,4 +1,4 @@
-// LINT_TAG 87B0F4BFBB8ECA72FDA82A5EAD2A5FF9CD320FF706D67AC2D4649F0FF530B097
+// LINT_TAG C6EB9434A06871DE6BFCAEECA55BBD28F865F1E03DD590D4124ADE67E093BFE8
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -27,7 +27,7 @@ class DmApprovalsController extends dmProcessController {
         this.dmApprovalsgridCanEdit = false;
         this.changeAppr = {};
         this.domain.sName = $state.current.name;
-
+        this.nextOrder = 0;
         this.yesApprAction = () => {
             angular.element('#warningMessYesNoDmAppr').modal('hide');
         };
@@ -167,6 +167,9 @@ class DmApprovalsController extends dmProcessController {
                     this.selectedRowData = this.domain.dmData.approvals[this.selectedRowIndex];
                 }
             }
+            if ( this.domain.pwAdmin.alwApprGroupAdd == "T" ) {
+                this.initDragging( e.element, this );
+            }
         };
         gridConfig.forceIsoDateParsing = false;
         gridConfig.onRowPrepared = (e) => {
@@ -190,6 +193,7 @@ class DmApprovalsController extends dmProcessController {
 
     //add requirement click ok
     approvalGroupClickOk(newWhoResp) {
+        this.incrementOrd();
         let params = {
             "dmsn":           this.domain.dmData.dmRecord.dmsn,
             "docRev":         this.domain.dmData.dmRecord.docRev,
@@ -197,14 +201,18 @@ class DmApprovalsController extends dmProcessController {
             "businessUnit":   this.userData.businessUnit,
             "datetimeAppr":   null,
             "presp":          newWhoResp,
-            "asmntOrder":     0,
+            "asmntOrder":     this.nextOrder,
             "approvalStatus": "",
             "isNew":          true
 
         };
         this.saveOrUpdateDmAppr(params);
     }
-
+    incrementOrd () {
+        let orders = [];
+        let  lastOrder = Math.max(...this.domain.dmData.approvals.map(item => item.asmntOrder));
+        this.nextOrder = lastOrder + 1;
+    }
     //mark not applicable
     yesMarkNotAppli() {
         let params = {
@@ -293,6 +301,7 @@ class DmApprovalsController extends dmProcessController {
                 if (data.data.dmDocument) {
                     this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
                 }
+                this.loadDMApprovalsGrid();
                 //reset domain copy
                 this.domain.makeDmCopy();
                 if (this.selectedRowIndex + 1 < this.domain.dmData.approvals.length) {
@@ -604,8 +613,17 @@ class DmApprovalsController extends dmProcessController {
         } else {
             this.descriptionText = '';
         }
+        if (this.domain.dmData) {
+            this.assignOrder();
+            this.sortApprovals();
+        }
     }
-
+    assignOrder() {
+        for (let i = 0; i < this.domain.dmData.approvals.length; i++ ) {
+            this.domain.dmData.approvals[i].asmntOrder = this.nextOrder;
+            this.nextOrder++;
+        }
+    }
     addMemoText() {
         this.memoChanged = false;
         this.updatecommentsAttachSettings.attachmentGrp = angular.copy(this.domain.dmData.dmRecord.attachGrpAppr);
@@ -729,6 +747,107 @@ class DmApprovalsController extends dmProcessController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    initDragging ( $gridElement, self ) {
+        $gridElement.find( '.myRow' ).draggable( {
+            "cursor": "move",
+            "helper": 'clone',
+            "start":  function ( event, ui ) {
+                let $originalRow = $( this ),
+                    $clonedRow = ui.helper;
+                let $originalRowCells = $originalRow.children(),
+                    $clonedRowCells = $clonedRow.children();
+                for ( var i = 0; i < $originalRowCells.length; i++ ) {
+                    $( $clonedRowCells.get ( i ) ).width ( $( $originalRowCells.get ( i ) ).width() );
+                }
+                $clonedRow
+                    .width( $originalRow.width() )
+                    .addClass( 'drag-helper' );
+            }
+        } );
+        $gridElement.find( '.myRow' ).droppable( {
+            "drop": function ( event, ui ) {
+                let draggingRowKey = ui.draggable.data( "keyValue" );
+                let targetRowKey = $( event.target ).data( "keyValue" );
+                let draggingIndex = null;
+                let targetIndex = null;
+                if ( ( draggingRowKey.docRev == self.curruntRevision ) && ( targetRowKey.docRev == self.curruntRevision ) ) {
+                    draggingIndex = self.domain.dmData.approvals.indexOf( draggingRowKey );
+                    targetIndex = self.domain.dmData.approvals.indexOf( targetRowKey );
+                    let draggingSequence = null;
+                    let targetSequence = null;
+                    draggingSequence = draggingRowKey.asmntOrder;
+                    targetSequence = targetRowKey.asmntOrder;
+                    let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
+                    let moveTo = angular.copy( self.domain.dmData.approvals[targetIndex] );
+                    for ( let dataIndex = 0; dataIndex < self.domain.dmData.approvals.length; dataIndex++ ) {
+                        if ( ( self.domain.dmData.approvals[dataIndex].asmntOrder > Math.min( targetSequence, draggingSequence ) ) && ( self.domain.dmData.approvals[dataIndex].asmntOrder < Math.max( targetSequence, draggingSequence ) ) ) {
+                            self.domain.dmData.approvals[dataIndex].asmntOrder += draggingDirection;
+                        }
+                    }
+                    self.domain.dmData.approvals[targetIndex].asmntOrder += draggingDirection;
+                    self.domain.dmData.approvals[draggingIndex].asmntOrder = moveTo.asmntOrder;
+                    $gridElement.dxDataGrid( "instance" ).refresh();
+                    $gridElement.dxDataGrid( "instance" ).repaint();
+                    self.sortApprovals();
+                }
+            }
+        } );
+    }
+
+    sortApprovals () {
+        let self = this;
+        let sortApprovalsReqDto = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.userData.businessUnit,
+            "dmApprList":   this.domain.dmData.approvals
+        };
+        this.dmApprovalsService.sortApprovals( sortApprovalsReqDto )
+            .then( () => {
+                self.loadDMApprovalsGrid();
+            } );
+    }
+
+    loadDMApprovalsGrid () {
+        let param = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dmApprovalsService.getDMApprovalsData( param )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.dmData.approvals = data.approvalsResponseDTO;
+                    this.getCurruntRevision( this.domain.dmData.approvals);
+                    this.changeSelection( this.domain.dmData.approvals );
+                }
+            } );
+    }
+
+    getCurruntRevision ( data ) {
+        if (data.length != 0 ) {
+            let max_rev = data[0].docRev;
+            for (let i = 1; i < data.length; i++) {
+                if (data[i].docRev > max_rev) {
+                    max_rev = data[i].docRev;
+                }
+            }
+            this.curruntRevision = max_rev;
+        }
+    }
+
+    changeSelection(dmApprovalsGridData) {
+        for (let record of dmApprovalsGridData) {
+            if (record.approvalStatus == null || record.approvalStatus != 'ACC') {
+                let dataGrid = getGridInstance(this.dmApprovalsGridContainer);
+                dataGrid.selectRows(record, false);
+                dataGrid.refresh();
+                break;
+            }
+        }
     }
 
     saveCommentAttachments (attachmentGrp) {
