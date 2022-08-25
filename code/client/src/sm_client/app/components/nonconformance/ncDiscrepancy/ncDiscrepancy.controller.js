@@ -1,4 +1,4 @@
-// LINT_TAG 22BBC6397B36C1B11FEE4199C798DF4F3B757B102D71873433904535402C876D
+// LINT_TAG 289CBAFFE0E51FF6FEB92A5C18222A1C14C03DF2EE89CD80A953AB367634C522
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1308,11 +1308,11 @@ class ncDiscrepancyController extends NonconformanceController {
                     if (this.ncType.activateDis == 'T' && (this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD')) {
                         this.lookUpUIElementById.detailTaskPlanReq.isVisible = false;
                     } else  if (this.ncLineItem.detailTaskPlanReq === 'T' && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)
-                        && this.lookUpUIElementById.detailTaskPlanReq.isVisible) {
-                        this.ncLineItem.ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+                        && this.isVisibleDetailTaskPlanReq()) {
+                        this.ncLineItem.ncDesc = this.getNcDescText();
                         this.ncLineItem.isTextRevised = 'T';
-                    } else if (this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
-                        this.ncLineItem.ncDesc = "";
+                    } else if (this.ncLineItem.ncDesc && (this.ncLineItem.ncDesc.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN) || this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
+                        this.ncLineItem.ncDesc = this.ncLineItem.ncDesc.replace(this.vari[0].NC_DESCRIPTION_TASK_PLAN, '');
                         this.ncLineItem.isTextRevised = 'T';
                     }
                 }
@@ -1963,14 +1963,6 @@ class ncDiscrepancyController extends NonconformanceController {
                         // ncLineList[i].ncInvestigation = this.removeHeadAndBodyTagsFromHTML(ncLineList[i].ncInvestigation);
                         if (ncLineList[i].ncDesc) {
                             ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
-                        }
-                        if (ncLineList[i].detailTaskPlanReq === 'T' && this.isNCDescriptionTaskPlanTextRequired(ncLineList[i].detailTaskPlanReq, ncLineList[i].disposition, this.ncTypeTaskPlanTemplates)
-                        && self.lookUpUIElementById['detailTaskPlanReq'].validationType != 'D' && self.lookUpUIElementById['detailTaskPlanReq'].isVisible) {
-                            ncLineList[i].ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
-                            ncLineList[i].isTextRevised = 'T';
-                        } else if (this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
-                            this.ncLineItem.ncDesc = "";
-                            this.ncLineItem.isTextRevised = 'T';
                         }
                         if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
                             ncLineList[i].isLetterUpdating = "T";
@@ -5448,10 +5440,10 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncLineItem.detailTaskPlanReq = this.detailTaskPlanReqValue(this.ncLineItem.disposition);
         if (this.ncLineItem.detailTaskPlanReq === 'T'
         && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates))  {
-            this.ncLineItem.ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+            this.ncLineItem.ncDesc = this.getNcDescText();
             this.ncLineItem.isTextRevised = 'T';
-        } else if (this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
-            this.ncLineItem.ncDesc = "";
+        } else if (this.ncLineItem.ncDesc && (this.ncLineItem.ncDesc.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN) || this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
+            this.ncLineItem.ncDesc = this.ncLineItem.ncDesc.replace(this.vari[0].NC_DESCRIPTION_TASK_PLAN, '');
             this.ncLineItem.isTextRevised = 'T';
         }
         this.checkForTaskPlan = (this.ncLineItem.detailTaskPlanReq === 'T');
@@ -5821,6 +5813,19 @@ class ncDiscrepancyController extends NonconformanceController {
         } else if (this.ncLineItem.childDocNcsn) {
             this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
         }
+    }
+    getNcDescText() {
+        let desc = '';
+        if (this.ncType.activateDis === 'F') {
+            if (this.ncLineItem.ncDesc && this.ncLineItem.ncDesc.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
+                return this.ncLineItem.ncDesc;
+            }
+            desc = (this.ncLineItem.ncDesc) ? (this.ncLineItem.ncDesc +  '<br>') : '';
+            desc += this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+        } else {
+            desc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+        }
+        return desc;
     }
 }
 

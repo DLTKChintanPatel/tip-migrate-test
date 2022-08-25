@@ -1,4 +1,4 @@
-// LINT_TAG DD2E0FD25FAA9EA9BEFFE6FD0D83F513000DEB6F270D60B9AF8D994D007BC379
+// LINT_TAG F9FACF53B7456E3ED868409653C0F2936CB76D98EFD964A64A3079E20509251D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4052,6 +4052,14 @@ class DataService {
         return this.doPut('sm/getDmDocument', params);
     }
 
+    sortDmApprovals(params) {
+        return this.doPut('dm/sortDmApprovals', params);
+    }
+
+    getDmApprovals(params) {
+        return this.doPut('dm/ApprovalsList', params);
+    }
+
     addDmDocument(params) {
         return this.doPut('sm/addDmDocument', params);
     }
@@ -4490,7 +4498,6 @@ class DataService {
     checkSkillOverride(params) {
         return this.doPut('skillValidation/checkSkillOverride', params);
     }
-
 
     supervisorAuthenticate(params) {
         return this.doPut('sf/supervisorValidate', params);

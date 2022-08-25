@@ -1,4 +1,4 @@
-// LINT_TAG 1F3DAA69D3ACAB42D3C4F75A08EC3E0A81D8A30034DF7DC424BDF0EACDE27090
+// LINT_TAG A14CDF48FF9334C1E39FC755A904BABCC7CA76BEC59B84A0682FB93665E85782
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -117,6 +117,7 @@ class RskIdentificationController extends RiskManagementController {
 
     initializeUILayout() {
         this.loadUILayout().then(() => {
+            this.disableAllValidationIcons();
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.adminDrawerView);
             this.assignUILayoutDataSources(this.criticalView);
@@ -1564,12 +1565,6 @@ class RskIdentificationController extends RiskManagementController {
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.criticalView);
-            this.disableValidationIcons(this.partView);
-            this.disableValidationIcons(this.standardView);
-        }
         if (this.isFromUIConfig && this.rskTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,
@@ -1581,6 +1576,14 @@ class RskIdentificationController extends RiskManagementController {
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
+        }
+    }
+    disableAllValidationIcons() {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.criticalView);
+            this.disableValidationIcons(this.partView);
+            this.disableValidationIcons(this.standardView);
         }
     }
 }
