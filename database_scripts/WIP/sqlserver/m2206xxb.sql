@@ -212,6 +212,66 @@ Begin
 	-- End Updating for FME --
 	
 	
+	-- Start Updating for RSK --
+	
+	-- Insert into Q_FIELD --
+
+    SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'RSK_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+	IF @cnt < 1
+    BEGIN
+	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
+      INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
+      VALUES (@maxIndex + 1, 'PROJECT_DESCRIPTION', 'RSK_INFO_GROUP', 'text', 'G_PROJECT.PROJECT_DESC', 'F');
+    End;
+	
+	
+	-- Insert into Q_TYPE_FIELDS --
+
+	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'RSK_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+    SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'RSK' AND Q_FIELD_ID = @projectDescID;
+    if @cnt < 1
+    BEGIN
+	  SELECT @projectOrder = qtf.Q_ORDER 
+		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+		ON qtf.Q_FIELD_ID = qf.ID 
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'RSK_INFO_GROUP';
+      INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER)
+      VALUES ('RSK', @projectDescID, @projectOrder + 1);
+    End;
+	
+	-- End Updating for RSK --
+	
+	
+	-- Start Updating for RI --
+	
+	-- Insert into Q_FIELD --
+
+    SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'RI_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+	IF @cnt < 1
+    BEGIN
+	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
+      INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
+      VALUES (@maxIndex + 1, 'PROJECT_DESCRIPTION', 'RI_INFO_GROUP', 'text', 'G_PROJECT.PROJECT_DESC', 'F');
+    End;
+	
+	
+	-- Insert into Q_TYPE_FIELDS --
+
+	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'RI_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+    SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'RI' AND Q_FIELD_ID = @projectDescID;
+    if @cnt < 1
+    BEGIN
+	  SELECT @projectOrder = qtf.Q_ORDER 
+		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+		ON qtf.Q_FIELD_ID = qf.ID 
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'RI_INFO_GROUP';
+      INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER)
+      VALUES ('RI', @projectDescID, @projectOrder + 1);
+    End;
+	
+	-- End Updating for RI --
+	
+	
 	
 	
 	-- ----------------------------------------------------------------------

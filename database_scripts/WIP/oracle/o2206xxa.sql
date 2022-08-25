@@ -145,6 +145,45 @@ BEGIN
 	--End Shifting Q_ORDER of Q_TYPE_FIELDS IF NEEDED(FME) --
 	
 	
+	--Start Shifting Q_ORDER of Q_TYPE_FIELDS IF NEEDED(RSK) --
+	
+	SELECT qtf.Q_ORDER INTO projectOrder
+		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+		ON qtf.Q_FIELD_ID = qf.ID 
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'RSK_INFO_GROUP';
+		
+	SELECT COUNT(1) INTO cnt FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'RSK' AND Q_ORDER = (projectOrder + 1);
+	
+	IF cnt = 1 THEN
+		BEGIN
+			UPDATE Q_TYPE_FIELDS SET Q_ORDER = Q_ORDER + 1
+			WHERE Q_TYPE = 'RSK' AND Q_ORDER > projectOrder;
+		END;
+	END IF;
+	
+	--End Shifting Q_ORDER of Q_TYPE_FIELDS IF NEEDED(RSK) --
+	
+	
+	
+	--Start Shifting Q_ORDER of Q_TYPE_FIELDS IF NEEDED(RI) --
+	
+	SELECT qtf.Q_ORDER INTO projectOrder
+		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+		ON qtf.Q_FIELD_ID = qf.ID 
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'RI_INFO_GROUP';
+		
+	SELECT COUNT(1) INTO cnt FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'RI' AND Q_ORDER = (projectOrder + 1);
+	
+	IF cnt = 1 THEN
+		BEGIN
+			UPDATE Q_TYPE_FIELDS SET Q_ORDER = Q_ORDER + 1
+			WHERE Q_TYPE = 'RI' AND Q_ORDER > projectOrder;
+		END;
+	END IF;
+	
+	--End Shifting Q_ORDER of Q_TYPE_FIELDS IF NEEDED(RI) --
+	
+	
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -133,6 +133,38 @@ Begin
 	--End Shifting Q_ORDER of Q_TYPE_FIELD(FME) --
 	
 	
+	--Start Shifting Q_ORDER of Q_TYPE_FIELDS(RSK) --
+	
+	SELECT @projectOrder = qtf.Q_ORDER 
+		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+		ON qtf.Q_FIELD_ID = qf.ID 
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'RSK_INFO_GROUP';
+		
+	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'RSK' AND Q_ORDER = (@projectOrder + 1);
+	if @cnt = 1
+    BEGIN
+	  UPDATE Q_TYPE_FIELDS SET Q_ORDER = Q_ORDER + 1
+	  WHERE Q_TYPE = 'RSK' AND Q_ORDER > @projectOrder;
+    End; 
+	
+	--End Shifting Q_ORDER of Q_TYPE_FIELD(RSK) --
+	
+	--Start Shifting Q_ORDER of Q_TYPE_FIELDS(RI) --
+	
+	SELECT @projectOrder = qtf.Q_ORDER 
+		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+		ON qtf.Q_FIELD_ID = qf.ID 
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'RI_INFO_GROUP';
+		
+	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'RI' AND Q_ORDER = (@projectOrder + 1);
+	if @cnt = 1
+    BEGIN
+	  UPDATE Q_TYPE_FIELDS SET Q_ORDER = Q_ORDER + 1
+	  WHERE Q_TYPE = 'RI' AND Q_ORDER > @projectOrder;
+    End; 
+	
+	--End Shifting Q_ORDER of Q_TYPE_FIELD(RI) --
+	
     
   
 	-- ----------------------------------------------------------------------
