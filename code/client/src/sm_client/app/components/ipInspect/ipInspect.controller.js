@@ -1503,6 +1503,19 @@ class IpInspectController extends ComponentController {
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openSupPartFindForm"
             },
+            {
+                "id":                      "projectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "newRec",
+                "bindValue":               "projectDesc",
+                "maxlength":               60,
+                "helpdoc_key":             "PROJECT_DESC"
+            },
         ];
         //this.viewlooker = this.createView;
     }
@@ -3604,6 +3617,7 @@ class IpInspectController extends ComponentController {
         angular.element( '#projectQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.newRec.project = rowData[0].project;
+            this.newRec.projectDesc = rowData[0].projectDesc;
             this.newRec.contract = rowData[0].contract;
             this.newRec.priority = rowData[0].priorityRating;
         }
