@@ -2252,7 +2252,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     projectFindFormGridClickOK(rowData) {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].project) {
             this.domain.modifiedRiIdentRec.riRecord.wdsProject = rowData[0].project;
-            this.domain.modifiedRiIdentRec.riRecord.wdsProjectDesc = rowData[0].project;
+            this.domain.modifiedRiIdentRec.riRecord.wdsProjectDesc = rowData[0].projectDesc;
             this.domain.modifiedRiIdentRec.riRecord.contract = rowData[0].contract;
             this.domain.modifiedRiIdentRec.priorityRating = rowData[0].priorityRating;
             this.valueChanged();
