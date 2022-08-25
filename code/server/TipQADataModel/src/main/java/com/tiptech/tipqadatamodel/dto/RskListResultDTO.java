@@ -190,6 +190,7 @@ public class RskListResultDTO extends RskRecord {
         this.setRiskPriorityMedColor((String) item[index++]);
         this.setRiskPriorityHighColor((String) item[index++]);
         this.setRiskPriorityExtrColor((String) item[index++]);
+        this.setRskProjectDesc((String) item[index++]);
 
 
         if ( selects.size() > 0 ) {
