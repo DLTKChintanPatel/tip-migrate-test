@@ -164,6 +164,7 @@ public class RiRecord  extends DomainBase implements Cloneable {
      private Date dateApproved;
     private String riApproved;
     private String locationAccept;
+     private String wdsProjectDesc;
 
     public RiRecord() {
         super();
@@ -1040,6 +1041,14 @@ public class RiRecord  extends DomainBase implements Cloneable {
 
     public void setLocationAccept(String locationAccept) {
         this.locationAccept = locationAccept;
+    }
+
+    public String getWdsProjectDesc() {
+        return wdsProjectDesc;
+    }
+
+    public void setWdsProjectDesc(String wdsProjectDesc) {
+        this.wdsProjectDesc = wdsProjectDesc;
     }
 
     @Override
