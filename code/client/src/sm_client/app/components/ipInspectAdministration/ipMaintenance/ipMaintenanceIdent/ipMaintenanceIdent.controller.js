@@ -1356,6 +1356,10 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                         }
                         this.domain.inspectDetails.ipRec.priority = projectList[0].priorityRating;
                         this.domain.inspectDetails.ipRec.projectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.domain.inspectDetails.ipRec.priority = '';
+                        this.domain.inspectDetails.ipRec.projectDesc = '';
+                        this.domain.inspectDetails.ipRec.contract = '';
                     }
                 }
             });
