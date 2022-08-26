@@ -1,4 +1,4 @@
-// LINT_TAG 48938DDBBC5F86383167E3F1DD6290CA0CD2829669E72F54448642597E288B1A
+// LINT_TAG 6D88F239AA87017DEB7809ADEE9B880D053CE28020F48418A82969D0A04335A8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
+import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -89,6 +90,9 @@ public class NonconformanceListService {
     
     @Autowired
     private UserSettingsService userSettingsService;
+
+    @Autowired
+    private QueryDAO queryDAO;
 
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{
         if(isNull(request)){
@@ -559,7 +563,7 @@ public class NonconformanceListService {
         }
     }
 
-    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+    public void specialHandlingJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
         for(QuerySpecificDTO entry : specs) {
@@ -1201,5 +1205,32 @@ public class NonconformanceListService {
     public NcSQMListResponseDTO getListNc() throws Throwable {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         return queryList(qOptions, false, false, false, null);
+    }
+
+    public String getSpcialHandlingTableAndColumn(String specialFieldName) {
+        String tableAndColumn="";
+        switch (specialFieldName) {
+            case "SHAND_NC_WORK_ORDER":
+                tableAndColumn="NONCONFORM.WORK_ORDER";
+                break;
+            case "SHAND_NC_SERIAL":
+                tableAndColumn="NONCONFORM.NC_SERIALS";
+                break;
+            default:
+                break;
+        }
+        return tableAndColumn;
+    }
+
+    public Map<String,String> specialHandlingTabColNames(String module) {
+        List<String> allSpecialFields = queryDAO.getSpecialFieldsByModule(module);
+        Map<String,String> tabColNameMap = new HashMap<>();
+        for (String fieldName : allSpecialFields) {
+            String tableAndColumn=getSpcialHandlingTableAndColumn(fieldName);
+            if (!isNullorEmpty(tableAndColumn)) {
+                tabColNameMap.put(fieldName,tableAndColumn);
+            }
+        }
+        return tabColNameMap;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D5BBDA72242FBC02BBA93AA39DAE38D19B18C2D1817F9F96739DFAF941C40E50
+// LINT_TAG 65F7379F5DC2C3D97DF9EA75159CB31AE52A84AD01454F9146D89DE079A4FC6B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1071,7 +1071,7 @@ public class ReceivingInspectionService {
         }
     }
 
-    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+    public void specialHandlingJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
         for(QuerySpecificDTO entry : specs) {

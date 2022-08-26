@@ -1,4 +1,4 @@
-// LINT_TAG E68DE41B7F7DBA6CE0C9AA3BA965AAFFE70667A55E514E060C9B4105D92AC15A
+// LINT_TAG 2A6BBA6AC7A50124C1A1292408E219584B7850F06601DADA542A8DDAC9B07565
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -14,11 +14,15 @@ import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.QField;
+import com.tiptech.tipqadatamodel.domain.QJoin;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
+import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -39,7 +43,10 @@ import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -98,6 +105,9 @@ public class SchedulerService {
     @Autowired
     private UtilService utilService;
     private static Long lastAuditRecordTime = 0L;
+
+    @Autowired
+    QueryService queryService;
 
     // ToDo: We'll probably want to make the schedule run time configurable
     //  for customers, and give them a way of disabling it altogether
@@ -391,9 +401,20 @@ public class SchedulerService {
         q.setColumns(q.getColumnList());
 
         query.append("SELECT");
-
+        Map<String,String> specialHandlingMap = dashboardService.getSpecialHandlingTableAndColumnNames(q.getQueryType());
         for (Long columnId : q.getColumns()) {
-            dbField = queryDAO.getFieldById(columnId).getDbField();
+            QField field = queryDAO.getFieldById(columnId);
+            if (field.getId() >= 100000) {
+                continue;
+            }
+            dbField = field.getDbField();
+            if (dbField.contains("SHAND_")) {
+                if (specialHandlingMap.containsKey(dbField)) {
+                    dbField = specialHandlingMap.get(dbField);
+                } else {
+                    continue;
+                }
+            }
             tableName = dbField.split("[.]")[0];
             column = dbField.split("[.]")[1];
             query.append(delim)
@@ -402,6 +423,14 @@ public class SchedulerService {
                     .append(column);
             delim = ", ";
         }
+        List<SelectDTO> selects = queryOptions.getSelects();
+        for(SelectDTO s : selects) {
+            query.append(delim);
+            query.append(s.getDbField());
+            query.append(" AS ");
+            query.append(s.getSelectAs());
+        }
+        query.append(" \n");
         for(String joinClause: queryOptions.getJoins()){
             joinClauses.append(" ").append(joinClause).append("\n");
         }
@@ -463,10 +492,13 @@ public class SchedulerService {
         Long value = 0L;
         try {
             QueryOptionsDTO qOptions = dashboardService.processQuery(q);
+            qOptions = dashboardService.processSpecialConditionByModule(q.getQueryType(), qOptions);
             if (!StringHelper.isNullorEmpty(q.getQueryType()) && q.getColumnList().size() > 0 && q.getConditions().size() > 0) {
                 String query = formatValueQuery(q, qOptions);
+                qOptions = dashboardService.addNecessaryFilterValues(qOptions, q, query);
                 LOGGER.debug("Value Query formed :: \n" + query);
                 value = gDashboardConfigWebDAO.getAggregateValue(query, qOptions);
+                qOptions = processQueryForDrilldown(q,qOptions);
                 query = formatQuery(q, qOptions);
                 LOGGER.debug("Query formed :: \n" + query);
                 response.addAll(gDashboardConfigWebDAO.executeQuery(query, qOptions));
@@ -536,5 +568,68 @@ public class SchedulerService {
         double slope = (s1*sXY - sX*sY)/(s1*sXX - sX*sX);
         BigDecimal result = BigDecimal.valueOf(slope);
         return result.setScale(4, BigDecimal.ROUND_HALF_UP);
+    }
+
+    public QueryOptionsDTO processQueryForDrilldown(GDashboardConfigWebQuery q, QueryOptionsDTO qOptions) throws Throwable {
+        Set<String> aggregateValColumns = new HashSet<>();
+        List<String> joins = new ArrayList();
+        List<SelectDTO> selects = new ArrayList<>();
+        if (!isNull(qOptions.getSelects())) {
+            selects.addAll(qOptions.getSelects());
+        }
+
+        int varCnt = 0;
+        Set<String> tj = new HashSet();
+        for ( QueryCriteria crit : q.getConditions() ) {
+            QField field = queryDAO.getFieldById(new Long(crit.getColumnValue()));
+            String colName = field.getDbField();
+            aggregateValColumns.add(colName);
+        }
+        List<QuerySpecificDTO> specialRequests = new ArrayList<>();
+        for (Long columnId : q.getColumnList()) {
+            QField field = queryDAO.getFieldById(columnId);
+            String dbField = field.getDbField();
+            SelectDTO customSelect = new SelectDTO();
+            if (dbField.contains("SHAND_") && !aggregateValColumns.contains(dbField)) {
+                QuerySpecificDTO specialQuery = new QuerySpecificDTO();
+                specialQuery.setRelation("AND");
+                specialQuery.setFirst(false);
+                specialQuery.setOp(null);
+                specialQuery.setValues(null);
+                specialQuery.setName(dbField);
+                specialRequests.add(specialQuery);
+            } else  {
+                String[] parts = dbField.split("[.]");
+                List<QJoin> jlist = queryDAO.getJoin(q.getQueryType(), parts[0]);
+                if(!jlist.isEmpty()) {
+                    for(QJoin join : jlist) {
+                        String jtext = join.getJoinText();
+                        if(field.getId() >= 100000) {
+                            varCnt++;
+                            String tName = "CTAB" + Integer.toString(varCnt);
+                            jtext = queryService.getCustomJoinText(jtext,tName,varCnt,parts);
+                            if(jtext.contains(tName)) {
+                                customSelect.setDbField(tName + "." + parts[1]);
+                                customSelect.setSelectAs(tName + "_" + parts[1]);
+                                selects.add(customSelect);
+                            }
+                        }
+                        if (!aggregateValColumns.contains(dbField)) {
+                            tj.add(jtext);
+                        }
+                    }
+                }
+            }
+        }
+        qOptions.setSelects(selects);
+        for ( String temp : tj ) {
+            joins.add(temp);
+        }
+        qOptions.getJoins().addAll(joins);
+        if (!specialRequests.isEmpty()) {
+            qOptions.setSpecialRequests(specialRequests);
+            qOptions = dashboardService.processSpecialHandlingJoinsByModule(q.getQueryType(),qOptions);
+        }
+        return qOptions;
     }
 }

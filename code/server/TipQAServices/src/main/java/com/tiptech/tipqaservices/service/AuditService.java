@@ -1,4 +1,4 @@
-// LINT_TAG D9C9656E8A32CB8A6CC01BF795248DA8480D4EFF1E0A02D9037F756AE584C14B
+// LINT_TAG 95F8624AAC8BD44A1ABE63048E66C87190E9E2A9A937B605331389B451CF11B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -808,7 +808,7 @@ public class AuditService {
         return memoResponse;
     }
     
-    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+    public void specialHandlingJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
 

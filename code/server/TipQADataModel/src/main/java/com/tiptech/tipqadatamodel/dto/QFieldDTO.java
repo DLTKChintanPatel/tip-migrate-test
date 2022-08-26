@@ -1,4 +1,4 @@
-// LINT_TAG EA2C6FDA3D2FA9EC44FCB6CFE9190698F3D029AA02296FF8D9D24F7F09934EC8
+// LINT_TAG 4977BA995CFF9E3984329ED3ECA7739B8017ECE14E4A4C27289CF256CEEA1720
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class QFieldDTO {
     private String qOpGroupName;
     private String mruName;
     private String modalName;
+    private String dbField;
     private boolean forceUpper;
 
     public QFieldDTO () {
@@ -77,6 +78,14 @@ public class QFieldDTO {
 
     public void setForceUpper(boolean forceUpper) {
         this.forceUpper = forceUpper;
+    }
+
+    public String getDbField() {
+        return dbField;
+    }
+
+    public void setDbField(String dbField) {
+        this.dbField = dbField;
     }
 
     @Override

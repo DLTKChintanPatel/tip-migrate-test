@@ -1,4 +1,4 @@
-// LINT_TAG A3BE4F5C0D593D50405EDA08E20679E6A348E1E7C6090611284E5C1EB357D1A3
+// LINT_TAG BCBC953066A3D2F0B240D262292E5ACF22E850AD016D1CB35540EB1244CB242
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -214,7 +214,8 @@ public class QueryDAO extends BaseDAO {
             sb.append( "COALESCE(Q_TYPE_FIELDS.Q_OP_GROUP_NAME, Q_FIELD.Q_OP_GROUP_NAME) Q_OP_GROUP_NAME, \n" );
             sb.append( "Q_TYPE_FIELDS.MRU_NAME, \n" );
             sb.append( "Q_TYPE_FIELDS.MODAL_NAME, \n" );
-            sb.append( "Q_FIELD.FORCE_UPPER \n" );
+            sb.append( "Q_FIELD.FORCE_UPPER, \n" );
+            sb.append( "Q_FIELD.DB_FIELD \n" );
             sb.append( "FROM Q_FIELD \n" );
             sb.append( "INNER JOIN Q_TYPE_FIELDS ON Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID \n" );
             sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
@@ -236,7 +237,7 @@ public class QueryDAO extends BaseDAO {
                 dto.setMruName( (String) item[4] );
                 dto.setModalName( (String) item[5] );
                 dto.setForceUpper( "T".equals((String) item[6]) );
-                
+                dto.setDbField((String)item[7]);
                 response.add( dto );
             }
             
@@ -1435,5 +1436,20 @@ public class QueryDAO extends BaseDAO {
         int changeCnt = query.executeUpdate();
         logger.info("Deactivating Query to Ac Id Relation for query ID: " + id);
         return changeCnt;
+    }
+    public List<String> getSpecialFieldsByModule(String module) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder( 2048 );
+        sql.append("SELECT q.DB_FIELD\n");
+        sql.append(" FROM Q_FIELD q\n");
+        sql.append(" LEFT JOIN Q_TYPE_FIELDS qf\n");
+        sql.append(" ON q.ID = qf.Q_FIELD_ID\n");
+        sql.append(" WHERE\n");
+        sql.append(" q.DB_FIELD LIKE ('SHAND_%')\n");
+        sql.append(" AND\n");
+        sql.append(" qf.Q_TYPE = :module\n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("module", module);
+        return query.list();
     }
 }

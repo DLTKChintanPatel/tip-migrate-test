@@ -1,4 +1,4 @@
-// LINT_TAG 2E8A3CE177778DF10EC82AD2AE4FEB0686F89C2DE945DB0BC744075450451933
+// LINT_TAG EAE4A55DF7272CFA5226A45C44BD355C598A5E7B0045DE5A3B8927FFD4587DB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,6 +109,9 @@ public class QueryService {
     SecurityDAO securityDAO;
 
     @Autowired
+    private DashboardService dashboardService;
+
+    @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
 
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
@@ -183,7 +186,7 @@ public class QueryService {
         response.setFields(temp.getFields());
         response.setOperations(temp.getOperations());
         response.setQuickFields(temp.getQuickFields());
-
+        response.setSpecialHandlingMaps(dashboardService.getSpecialHandlingTableAndColumnNames(req.getQueryType()));
         return response;
     }
 
@@ -719,15 +722,7 @@ public class QueryService {
                     String jtext = join.getJoinText();
                     varCnt++;
                     String tName = "CTAB" + Integer.toString(varCnt);
-                    jtext = jtext.replace("%1%", tName);
-                    jtext = jtext.replace("%2%", parts[2]);
-                    jtext = jtext.replace("%3%", parts[3]);
-                    if(jtext.contains("%4%")) {
-                        String tName2 = "CTAB" + Integer.toString(varCnt) + "_2";
-                        String selectQuery = getSelectQueryForCustomData(parts, tName, tName2);
-                        jtext = jtext.replaceAll("%4%", selectQuery);
-                    }
-                    jtext = jtext.replace(" GER", " GER" + varCnt);
+                    jtext = getCustomJoinText(jtext,tName,varCnt,parts);
 
                     join.setJoinText(jtext);
                     if(jtext.contains(tName)) {
@@ -1489,7 +1484,7 @@ public class QueryService {
         }
     }
 
-    private String getSelectQueryForCustomData(String[] parts, String tName, String tName2) {
+    public String getSelectQueryForCustomData(String[] parts, String tName, String tName2) {
         String tableName = parts[0];
         String colName = getModuleSpecificCustomDataColName(tableName);
         List<String> tablesWithoutScreenName = new ArrayList<>();
@@ -1557,5 +1552,17 @@ public class QueryService {
                 break;
         }
         return columnName;
+    }
+    public String getCustomJoinText(String jtext,String tName,int varCnt,String[] parts) {
+        jtext = jtext.replace("%1%", tName);
+        jtext = jtext.replace("%2%", parts[2]);
+        jtext = jtext.replace("%3%", parts[3]);
+        if (jtext.contains("%4%")) {
+            String tName2 = "CTAB" + Integer.toString(varCnt) + "_2";
+            String selectQuery = getSelectQueryForCustomData(parts, tName, tName2);
+            jtext = jtext.replaceAll("%4%", selectQuery);
+        }
+        jtext = jtext.replace(" GER", " GER" + varCnt);
+        return jtext;
     }
 }
