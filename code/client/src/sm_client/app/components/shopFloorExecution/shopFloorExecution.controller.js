@@ -1,4 +1,4 @@
-// LINT_TAG EECBCCC3AB3A85A78824515E5096A6EBDCB6A7B1597417914611AB03E31FCC0E
+// LINT_TAG D4098B05863377C78E8B856489620D1D5F850941E6ED24979543B239DD94D666
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17580,7 +17580,7 @@ class ShopFloorExecutionController extends ComponentController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea': {
                                 if (dataFromDb[i].textMtsn) {
-                                    this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    this.customElementData[dataFromDb[i].elementId] = "";
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementData[dataFromDb[i].elementId] = data.text;
                                         this.customDataCaptureInstView[j].memoTextOriginal = angular.copy(this.customElementData[dataFromDb[i].elementId]);

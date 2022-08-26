@@ -1,4 +1,4 @@
-// LINT_TAG 33398508E4EB22F0F6DC4C0F809D48861F1C6CB660E15F8C16D553AC77248563
+// LINT_TAG 51F52239D9574D1F9A7D016AE4DDD5F64225E4981C10BF9B0DF6B7E1A249A5C7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -598,9 +598,9 @@ class AppController extends ComponentController {
         this.newBUSubmit = (toBusinessUnit, navigateToState, navigateWithStateParams) => {
             this.newBU = toBusinessUnit ? toBusinessUnit : this.newBU;
             if (this.newBU !== this.userData.businessUnit) {
-                let buObj = { 
-                    "businessUnit": this.newBU, 
-                    "samlUser":     this.userData.samlUser 
+                let buObj = {
+                    "businessUnit": this.newBU,
+                    "samlUser":     this.userData.samlUser
                 };
                 this.dataService.deleteLoggedInUsers(this.userData.loginId, this.userData.businessUnit);
                 this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {

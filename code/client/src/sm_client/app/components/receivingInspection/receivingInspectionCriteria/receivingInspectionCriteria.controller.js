@@ -1,4 +1,4 @@
-// LINT_TAG 86BA2E85AEB544AC37FFD90FCBD5E93FD8F67E0672A179FCAC82EB8E5F0B9AD2
+// LINT_TAG 57331C597F99343A6EFE91BFCADECA72E5863AE1A19B3608F4911E7851B70A2C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -57,7 +57,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         let self = this;
         this.firstLoad = true;
-
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
             this.firstLoad = true;
             self.setEditingStatus();
@@ -726,14 +725,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 //     e.cancel = true;
                 //     return;
                 // }
-                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
-                    e.cancel = true;
-                    return;
-                }
-                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
-                    e.cancel = true;
-                    return;
-                }
                 if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                     // e.editorOptions.disabled = true;
                     e.cancel = true;
@@ -847,28 +838,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
 
                             if (e.dataField == "passQty") {
-                                $log.info('onValueChanged', args);
-                                e.row.data.passQty = args.value;
-                                self.dataModified();
-                                self.processRIResultFields('passQty', args.value, e);
-                                for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
-                                    if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
-                                        self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
-                                        self.attributeUpdate(self.domain.RICriteriaListData[c]);
-                                    }
-                                }
+                                self.showWarningForPassFail(e, args, self, 'passQty');
                             }
                             if (e.dataField == "failQty") {
-                                $log.info('onValueChanged', args);
-                                e.row.data.failQty = args.value;
-                                self.dataModified();
-                                self.processRIResultFields('failQty', args.value, e);
-                                for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
-                                    if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
-                                        self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
-                                        self.attributeUpdate(self.domain.RICriteriaListData[c]);
-                                    }
-                                }
+                                self.showWarningForPassFail(e, args, self, 'failQty');
                             }
                             if (e.dataField == "operationStatus") {
                                 $log.info('onValueChanged', args);
@@ -937,9 +910,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (opStatus && opStatus.suppressCriteriaMeasureRi == 'T') {
                         overrideNoEdit = true;
                     }
-                }
-                if (e.data.measurementType === 'V' && !overrideNoEdit) {
-                    e.cancel = true;
                 }
             }
             if (e.column.dataField != 'faiComplete') {
@@ -3800,6 +3770,37 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.findingList.sort();
             }
         });
+    }
+    showWarningForPassFail(e, args, self, key) {
+        $log.info( 'onValueChanged', args );
+        if (self.domain.riSetup.alwPfEdAftMeas == 'P') {
+            self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING");
+            self.warningMessage = self.warningMessage.replace("%1%", e.row.data.critCode);
+            self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (self.domain.riSetup.alwPfEdAftMeas == 'M') {
+            self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE");
+            self.warningMessage = self.warningMessage.replace("%1%", e.row.data.critCode);
+            self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateValue(e, args, self, key);
+                }
+            });
+        } else {
+            this.updateValue(e, args, self, key);
+        }
+    }
+    updateValue(e, args, self, key) {
+        if (self.domain.RICriteriaListData) {
+            $log.info('onValueChanged', args);
+            e.row.data[key] = args.value;
+            self.dataModified();
+            self.processRIResultFields(key, args.value, e);
+            let modifiedRow = self.domain.RICriteriaListData.find(({ riResultPk }) => riResultPk === e.row.data.riResultPk);
+            if (modifiedRow) {
+                self.criteriaStatusUpdate(modifiedRow);
+                self.attributeUpdate(modifiedRow);
+            }
+        }
     }
 }
 
