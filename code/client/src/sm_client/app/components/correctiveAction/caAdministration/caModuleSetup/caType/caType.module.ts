@@ -11,6 +11,7 @@ import { CaTypeCodeUsageModule } from "./codeUsage/codeUsage.module";
 import { CaTypeCaPopUpModule } from "./caPopUp/caPopUp.module";
 import { CaTypeNotificationsModule } from "./caNotifications/caNotifications.module";
 import { CaTypeValidationModule } from "./validation/validation.module";
+import { CaTypeVoidRevisionReassignmentModule } from "./voidRevisionReassignment/voidRevisionReassignment.module";
 
 @NgModule({
   imports: [
@@ -27,7 +28,8 @@ import { CaTypeValidationModule } from "./validation/validation.module";
     CaTypeCodeUsageModule,
     CaTypeCaPopUpModule,
     CaTypeNotificationsModule,
-    CaTypeValidationModule
+    CaTypeValidationModule,
+    CaTypeVoidRevisionReassignmentModule
   ],
   declarations: [ CaType ],
   entryComponents: []

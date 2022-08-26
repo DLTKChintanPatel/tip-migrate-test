@@ -24,7 +24,7 @@ export class CaTypeValidation extends CaTypeCommonController implements OnInit, 
 
     constructor(caTypeValidationService: CaTypeValidationService, 
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("integration", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        super("validation", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.caTypeValidationService = caTypeValidationService;
         this.dataService = tipSharedService.dataService;
         this.domain = caTypeDomain;

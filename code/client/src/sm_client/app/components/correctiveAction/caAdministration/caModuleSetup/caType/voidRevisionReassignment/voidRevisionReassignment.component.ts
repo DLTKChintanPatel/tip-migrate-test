@@ -1,0 +1,47 @@
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import CaTypeCommonController from '../caTypeCommonController';
+import { CaTypeService } from '../caType.service';
+import { CaTypeDomain } from '../caType.domain';
+import { CaTypeVoidRevisionReassignmentService } from './voidRevisionReassignment.service';
+
+
+@Component({
+	selector: 'void-revision-reassignment',
+	templateUrl: './voidrevisionreassignment.html'
+})
+export class CaTypeVoidRevisionReassignment extends CaTypeCommonController implements OnInit, OnDestroy {
+	caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService;
+	caTypeService: CaTypeService;
+	domain: CaTypeDomain;
+	dataService: DataService;
+	nmpOptions: any[];
+	vari: any;
+
+	constructor(caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService,
+		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+		super("voidRevisionReassignment", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+		this.caTypeVoidRevisionReassignmentService = caTypeVoidRevisionReassignmentService;
+		this.dataService = tipSharedService.dataService;
+		this.domain = caTypeDomain;
+	}
+
+	ngOnInit(): void {
+		super.onInit();
+	}
+
+	ngOnDestroy(): void {
+		super.onDestroy();
+	}
+
+
+	reasCmntPrmptValueModified() {
+		this.domain.currentSelectedRecord.forceReassignCommentValue = this.domain.currentSelectedRecord.reasCmntPrmptValue ?
+			this.domain.currentSelectedRecord.forceReassignCommentValue : false;
+		this.dataModified();
+	}
+
+}

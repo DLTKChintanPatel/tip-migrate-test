@@ -2,53 +2,59 @@
     <div class="row">
         <div class="col-sm-4">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].ALLOW_VOID_FROM_STATUS}}</legend>
+                <legend class="scheduler-border">{{vari[0].ALLOW_VOID_FROM_STATUS}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].NEW_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.alwVdFromNewValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:0')" ></div>
+                        <label>{{vari[0].NEW_ONLY}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                            falseValue="F" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.alwVdFromNewValue"
+                            (focus)="helpModalListener(vari[0].NEW_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:0')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].WCA_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.alwVdFromWcaValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WCA_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:1')" ></div>
+                        <label>{{vari[0].WCA_ONLY}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                            falseValue="F" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.alwVdFromWcaValue"
+                            (focus)="helpModalListener(vari[0].WCA_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:1')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].WA_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.alwVdFromWaValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WA_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:2')" ></div>
+                        <label>{{vari[0].WA_ONLY}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                            falseValue="F" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.alwVdFromWaValue"
+                            (focus)="helpModalListener(vari[0].WA_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:2')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].WFL_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.alwVdFromWflValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WFL_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:3')"></div>
+                        <label>{{vari[0].WFL_ONLY}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                            falseValue="F" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.alwVdFromWflValue"
+                            (focus)="helpModalListener(vari[0].WFL_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:3')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].WCL_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.alwVdFromWclValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WCL_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:4')" ></div>
+                        <label>{{vari[0].WCL_ONLY}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                            falseValue="F" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.alwVdFromWclValue"
+                            (focus)="helpModalListener(vari[0].WCL_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:4')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].CLS_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.alwVdFromClsValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CLS_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:5')" ></div>
+                        <label>{{vari[0].CLS_ONLY}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                            falseValue="F" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.alwVdFromClsValue"
+                            (focus)="helpModalListener(vari[0].CLS_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:5')" />
                     </div>
                 </div>
             </fieldset>
@@ -57,37 +63,42 @@
             <div class="row">
                 <div class="col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border">{{vm.vari[0].REVISION}}</legend>
+                        <legend class="scheduler-border">{{vari[0].REVISION}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.restrictClsValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER, 'Restrict_Closure_Editing', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:6')" ></div>
+                                <label>{{vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                    trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.restrictClsValue"
+                                    (focus)="helpModalListener(vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER, 'Restrict_Closure_Editing', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:6')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].ALLOW_REVERSE_FROM_CLOSE}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.alwRvrsFromClsValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_REVERSE_FROM_CLOSE, 'Allow_Reverse_from_Close', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:7')" ></div>
+                                <label>{{vari[0].ALLOW_REVERSE_FROM_CLOSE}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                    trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.alwRvrsFromClsValue"
+                                    (focus)="helpModalListener(vari[0].ALLOW_REVERSE_FROM_CLOSE, 'Allow_Reverse_from_Close', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:7')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.rvrsCmntPrmptValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:8')" ></div>
+                                <label>{{vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                    trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmptValue"
+                                    (focus)="helpModalListener(vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:8')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.rvrsCmntPrmptValue'}}"
-                                ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReverseCommentValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:9')" ></div>
+                                <label>{{vari[0].FORCE_REVERSAL_COMMENT}}</label>
+                                <input type="checkbox"
+                                    [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.rvrsCmntPrmptValue"
+                                    tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.forceReverseCommentValue"
+                                    (focus)="helpModalListener(vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:9')" />
                             </div>
                         </div>
                     </fieldset>
@@ -96,37 +107,42 @@
             <div class="row">
                 <div class="col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border">{{vm.vari[0].REASSIGNMENT}}</legend>
+                        <legend class="scheduler-border">{{vari[0].REASSIGNMENT}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.reasCmntPrmptValueModified()"
-                                ng-model="vm.domain.currentSelectedRecord.reasCmntPrmptValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:10')" ></div>
+                                <label>{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                    trueValue="T" falseValue="F" (ngModelChange)="reasCmntPrmptValueModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.reasCmntPrmptValue"
+                                    (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:10')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.reasCmntPrmptValue'}}"
-                                ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReassignCommentValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REASSIGNMENT_COMMENT, 'Force_Reversal_Reassignment', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:11')" ></div>
+                                <label>{{vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
+                                <input type="checkbox"
+                                    [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.reasCmntPrmptValue"
+                                    tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.forceReassignCommentValue"
+                                    (focus)="helpModalListener(vari[0].FORCE_REASSIGNMENT_COMMENT, 'Force_Reversal_Reassignment', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:11')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.resetEscIfReassignValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_reassigning_doc_Reset_Escalation', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:12')" ></div>
+                                <label>{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                    trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.resetEscIfReassignValue"
+                                    (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_reassigning_doc_Reset_Escalation', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:12')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.limitReassignToAuthorValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY, 'Limit_Ability_Reassign', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:13')" ></div>
+                                <label>{{vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                    trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.limitReassignToAuthorValue"
+                                    (focus)="helpModalListener(vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY, 'Limit_Ability_Reassign', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:13')" />
                             </div>
                         </div>
                     </fieldset>
@@ -137,314 +153,386 @@
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOWS_EDIT_WITHOUT_REVERSING}}</legend>
+                <legend class="scheduler-border">
+                    {{vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOWS_EDIT_WITHOUT_REVERSING}}</legend>
                 <div class="row">
                     <div class="col-sm-5">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vm.vari[0].IDENTIFICATION_TAB}}</legend>
+                            <legend class="scheduler-border">{{vari[0].IDENTIFICATION_TAB}}</legend>
                             <div class="row">
                                 <div class="col-sm-6">
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].SUPPLIER_SITE_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editSupplierWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_SITE_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:14')" ></div>
+                                            <label>{{vari[0].SUPPLIER_SITE_CODE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editSupplierWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].SUPPLIER_SITE_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:14')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].SUMMARY}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editSummaryWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].SUMMARY, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:15')" ></div>
+                                            <label>{{vari[0].SUMMARY}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editSummaryWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].SUMMARY, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:15')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].PART_NUMBER}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editPartWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:16')" ></div>
+                                            <label>{{vari[0].PART_NUMBER}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editPartWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].PART_NUMBER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:16')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].ASSOCIATED_DOCUMENTS}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editAssocDocsWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].ASSOCIATED_DOCUMENTS, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:17')" ></div>
+                                            <label>{{vari[0].ASSOCIATED_DOCUMENTS}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editAssocDocsWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].ASSOCIATED_DOCUMENTS, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:17')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].WORK_ORDER}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editWorkOrderWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:18')" ></div>
+                                            <label>{{vari[0].WORK_ORDER}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editWorkOrderWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].WORK_ORDER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:18')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].FACTORY_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editFactoryWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:19')" ></div>
+                                            <label>{{vari[0].FACTORY_CODE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editFactoryWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:19')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].WORK_CENTER}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editWorkCenterWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:20')" ></div>
+                                            <label>{{vari[0].WORK_CENTER}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editWorkCenterWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].WORK_CENTER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:20')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editFracasWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].FRACAS_IDENTIFIER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:21')" ></div>
+                                            <label>{{vari[0].FRACAS_IDENTIFIER}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editFracasWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].FRACAS_IDENTIFIER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:21')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].DATE_RESPONSE_RECEIVED}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editDateRespRecWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_RESPONSE_RECEIVED, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:22')" ></div>
+                                            <label>{{vari[0].DATE_RESPONSE_RECEIVED}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editDateRespRecWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].DATE_RESPONSE_RECEIVED, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:22')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].DATE_RESPONSE_DUE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editDateRespDueWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_RESPONSE_DUE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:23')" ></div>
+                                            <label>{{vari[0].DATE_RESPONSE_DUE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editDateRespDueWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].DATE_RESPONSE_DUE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:23')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].DATE_EXTENDED}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editDateExtendedWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_EXTENDED, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:24')" ></div>
+                                            <label>{{vari[0].DATE_EXTENDED}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editDateExtendedWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].DATE_EXTENDED, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:24')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editLocationCodeWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:25')" ></div>
+                                            <label>{{vari[0].LOCATION_CODE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editLocationCodeWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:25')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].OWNER}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.caTypeExt.editOwnerWoReverseValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].OWNER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:48')" ></div>
+                                            <label>{{vari[0].OWNER}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.caTypeExt.editOwnerWoReverseValue"
+                                                (focus)="helpModalListener(vari[0].OWNER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:48')" />
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
                                     <fieldset class="scheduler-border">
-                                        <legend class="scheduler-border">{{vm.vari[0].STATUS_WA_WCL_AND_CLS_ONLY}}</legend>
+                                        <legend class="scheduler-border">{{vari[0].STATUS_WA_WCL_AND_CLS_ONLY}}</legend>
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
-                                                <label >{{vm.vari[0].PRIORITY_RATING}}</label>
-                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                                ng-model="vm.domain.currentSelectedRecord.editCaPriorityWoReverseValue"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_RATING, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:26')"></div>
+                                                <label>{{vari[0].PRIORITY_RATING}}</label>
+                                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                    tipTrueFalseValue trueValue="T" falseValue="F"
+                                                    (ngModelChange)="dataModified()"
+                                                    [(ngModel)]="domain.currentSelectedRecord.editCaPriorityWoReverseValue"
+                                                    (focus)="helpModalListener(vari[0].PRIORITY_RATING, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:26')" />
                                             </div>
                                         </div>
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
-                                                <label>{{vm.vari[0].ASSOCIATED_PART_NUMBERS}}</label>
-                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                                ng-model="vm.domain.currentSelectedRecord.editAssocPartsWoReverseValue"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].ASSOCIATED_PART_NUMBERS, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:27')" ></div>
+                                                <label>{{vari[0].ASSOCIATED_PART_NUMBERS}}</label>
+                                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                    tipTrueFalseValue trueValue="T" falseValue="F"
+                                                    (ngModelChange)="dataModified()"
+                                                    [(ngModel)]="domain.currentSelectedRecord.editAssocPartsWoReverseValue"
+                                                    (focus)="helpModalListener(vari[0].ASSOCIATED_PART_NUMBERS, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:27')" />
                                             </div>
                                         </div>
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
-                                                <label>{{vm.vari[0].CUSTOMER_DUE_DATE}}</label>
-                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                                ng-model="vm.domain.currentSelectedRecord.editCustDueDateWoReverseValue"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_DUE_DATE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:28')" ></div>
+                                                <label>{{vari[0].CUSTOMER_DUE_DATE}}</label>
+                                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                    tipTrueFalseValue trueValue="T" falseValue="F"
+                                                    (ngModelChange)="dataModified()"
+                                                    [(ngModel)]="domain.currentSelectedRecord.editCustDueDateWoReverseValue"
+                                                    (focus)="helpModalListener(vari[0].CUSTOMER_DUE_DATE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:28')" />
                                             </div>
                                         </div>
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
-                                                <label>{{vm.vari[0].DATE_SUBMITTED_TO_CUSTOMER}}</label>
-                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                                ng-model="vm.domain.currentSelectedRecord.editDateSubCustWoReverseValue"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_SUBMITTED_TO_CUSTOMER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:29')" ></div>
+                                                <label>{{vari[0].DATE_SUBMITTED_TO_CUSTOMER}}</label>
+                                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                    tipTrueFalseValue trueValue="T" falseValue="F"
+                                                    (ngModelChange)="dataModified()"
+                                                    [(ngModel)]="domain.currentSelectedRecord.editDateSubCustWoReverseValue"
+                                                    (focus)="helpModalListener(vari[0].DATE_SUBMITTED_TO_CUSTOMER, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:29')" />
                                             </div>
                                         </div>
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
-                                                <label>{{vm.vari[0].PROJECT_CONTRACT}}</label>
-                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                                ng-model="vm.domain.currentSelectedRecord.editProjContWoReverseValue"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_CONTRACT, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:30')" ></div>
+                                                <label>{{vari[0].PROJECT_CONTRACT}}</label>
+                                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                    tipTrueFalseValue trueValue="T" falseValue="F"
+                                                    (ngModelChange)="dataModified()"
+                                                    [(ngModel)]="domain.currentSelectedRecord.editProjContWoReverseValue"
+                                                    (focus)="helpModalListener(vari[0].PROJECT_CONTRACT, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:30')" />
                                             </div>
                                         </div>
                                     </fieldset>
                                 </div>
                             </div>
+                        </fieldset>
                     </div>
                     <div class="col-sm-7">
                         <div class="row">
                             <div class="col-sm-4">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border">{{vm.vari[0].DISCREPANCY_TAB}}</legend>
+                                    <legend class="scheduler-border">{{vari[0].DISCREPANCY_TAB}}</legend>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].CATEGORY_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editCatOnDiscrepTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:31')" ></div>
+                                            <label>{{vari[0].CATEGORY_CODE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editCatOnDiscrepTabValue"
+                                                (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:31')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].PROCESS_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editProcessOnDiscrepTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:32')" ></div>
+                                            <label>{{vari[0].PROCESS_CODE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editProcessOnDiscrepTabValue"
+                                                (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:32')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editDefLocOnDiscrepTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_LOCATION, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:33')" ></div>
+                                            <label>{{vari[0].DEFECT_LOCATION}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editDefLocOnDiscrepTabValue"
+                                                (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:33')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].DISCREPANCY_DESCRIPTION}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editDiscDescOnDiscrepTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].DISCREPANCY_DESCRIPTION, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:34')"></div>
+                                            <label>{{vari[0].DISCREPANCY_DESCRIPTION}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editDiscDescOnDiscrepTabValue"
+                                                (focus)="helpModalListener(vari[0].DISCREPANCY_DESCRIPTION, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:34')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].POP_UP}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editPopupWoReverseDiscValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].POP_UP, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:35')" ></div>
-                                        </div>
-                                    </div>
-                                </fieldset>
-                            </div>
-                            <div class="col-sm-4">
-                                <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border">{{vm.vari[0].CAUSE_CORRECTIVE_ACTION_TAB}}</legend>
-                                    <div class="row equal-margin">
-                                        <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].CAUSE_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editCauseOnCauseTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].CAUSE_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:36')" ></div>
-                                        </div>
-                                    </div>
-                                    <div class="row equal-margin">
-                                        <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].ROOT_CAUSE_ANALYSIS}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editCauseDescOnCauseTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].CAUSE_DESCRIPTION, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:37')" ></div>
-                                        </div>
-                                    </div>
-                                    <div class="row equal-margin">
-                                        <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].CORRECTIVE_ACTION_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editCaOnCauseTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].CORRECTIVE_ACTION_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:38')" ></div>
-                                        </div>
-                                    </div>
-                                    <div class="row equal-margin">
-                                        <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].CORRECTIVE_ACTION_DESCRIPTION}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editCaDescOnCauseTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].CORRECTIVE_ACTION_DESCRIPTION, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:39')" ></div>
-                                        </div>
-                                    </div>
-                                    <div class="row equal-margin">
-                                        <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].POP_UP}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editPopupWoReverseWcaValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].POP_UP, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:40')" ></div>
-                                        </div>
-                                    </div>
-                                    <div class="row equal-margin">
-                                        <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].PREVENTATIVE_ACTION_DESCRIPTION}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editPrevDescOnCauseTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].PREVENTATIVE_ACTION_DESCRIPTION, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:41')" ></div>
+                                            <label>{{vari[0].POP_UP}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editPopupWoReverseDiscValue"
+                                                (focus)="helpModalListener(vari[0].POP_UP, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:35')" />
                                         </div>
                                     </div>
                                 </fieldset>
                             </div>
                             <div class="col-sm-4">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border">{{vm.vari[0].FOLLOW_UP_TAB}}</legend>
+                                    <legend class="scheduler-border">{{vari[0].CAUSE_CORRECTIVE_ACTION_TAB}}</legend>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].FOLLOW_UP_COMMENTS}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editFlwCommOnFlwTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].FOLLOW_UP_COMMENTS, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:42')" ></div>
+                                            <label>{{vari[0].CAUSE_CODE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editCauseOnCauseTabValue"
+                                                (focus)="helpModalListener(vari[0].CAUSE_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:36')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].DATE_ACTION_DUE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editDateActDueOnFlwTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_ACTION_DUE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:43')" ></div>
+                                            <label>{{vari[0].ROOT_CAUSE_ANALYSIS}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editCauseDescOnCauseTabValue"
+                                                (focus)="helpModalListener(vari[0].CAUSE_DESCRIPTION, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:37')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].DATE_EFFECTIVE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editDateEffOnFlwTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_EFFECTIVE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:44')" ></div>
+                                            <label>{{vari[0].CORRECTIVE_ACTION_CODE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editCaOnCauseTabValue"
+                                                (focus)="helpModalListener(vari[0].CORRECTIVE_ACTION_CODE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:38')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].QUANTITY_EFFECTIVE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editQtyEffOnFlwTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_EFFECTIVE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:45')" ></div>
+                                            <label>{{vari[0].CORRECTIVE_ACTION_DESCRIPTION}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editCaDescOnCauseTabValue"
+                                                (focus)="helpModalListener(vari[0].CORRECTIVE_ACTION_DESCRIPTION, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:39')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].UNIT_EFFECTIVE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editUnitEffOnFlwTabValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].UNIT_EFFECTIVE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:46')" ></div>
+                                            <label>{{vari[0].POP_UP}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editPopupWoReverseWcaValue"
+                                                (focus)="helpModalListener(vari[0].POP_UP, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:40')" />
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label>{{vm.vari[0].POP_UP}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.editPopupWoReverseFlwValue"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].POP_UP, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:47')" ></div>
+                                            <label>{{vari[0].PREVENTATIVE_ACTION_DESCRIPTION}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editPrevDescOnCauseTabValue"
+                                                (focus)="helpModalListener(vari[0].PREVENTATIVE_ACTION_DESCRIPTION, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:41')" />
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-sm-4">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border">{{vari[0].FOLLOW_UP_TAB}}</legend>
+                                    <div class="row equal-margin">
+                                        <div class="col-sm-12 text-right">
+                                            <label>{{vari[0].FOLLOW_UP_COMMENTS}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editFlwCommOnFlwTabValue"
+                                                (focus)="helpModalListener(vari[0].FOLLOW_UP_COMMENTS, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:42')" />
+                                        </div>
+                                    </div>
+                                    <div class="row equal-margin">
+                                        <div class="col-sm-12 text-right">
+                                            <label>{{vari[0].DATE_ACTION_DUE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editDateActDueOnFlwTabValue"
+                                                (focus)="helpModalListener(vari[0].DATE_ACTION_DUE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:43')" />
+                                        </div>
+                                    </div>
+                                    <div class="row equal-margin">
+                                        <div class="col-sm-12 text-right">
+                                            <label>{{vari[0].DATE_EFFECTIVE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editDateEffOnFlwTabValue"
+                                                (focus)="helpModalListener(vari[0].DATE_EFFECTIVE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:44')" />
+                                        </div>
+                                    </div>
+                                    <div class="row equal-margin">
+                                        <div class="col-sm-12 text-right">
+                                            <label>{{vari[0].QUANTITY_EFFECTIVE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editQtyEffOnFlwTabValue"
+                                                (focus)="helpModalListener(vari[0].QUANTITY_EFFECTIVE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:45')" />
+                                        </div>
+                                    </div>
+                                    <div class="row equal-margin">
+                                        <div class="col-sm-12 text-right">
+                                            <label>{{vari[0].UNIT_EFFECTIVE}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editUnitEffOnFlwTabValue"
+                                                (focus)="helpModalListener(vari[0].UNIT_EFFECTIVE, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:46')" />
+                                        </div>
+                                    </div>
+                                    <div class="row equal-margin">
+                                        <div class="col-sm-12 text-right">
+                                            <label>{{vari[0].POP_UP}}</label>
+                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"
+                                                [(ngModel)]="domain.currentSelectedRecord.editPopupWoReverseFlwValue"
+                                                (focus)="helpModalListener(vari[0].POP_UP, 'Allow_Edit_of_these_fields', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:47')" />
                                         </div>
                                     </div>
                                 </fieldset>
