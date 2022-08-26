@@ -1054,7 +1054,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             boolean ghrStatusExist) {
         RcminspInsplnrejRejectioninf rejectionRecord = new RcminspInsplnrejRejectioninf();
         //Reverting TWJ-171 requirement based on Alex's request for TWJ-8408
-        rejectionRecord.setTransType(ghrStatusExist ? EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.UPDATE : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
+        rejectionRecord.setTransTypeMergeInsert(ghrStatusExist ? EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.MERGE : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
         rejectionRecord.setRcminspInsplnrejRejectioninfRejQty(objectToString(quantity));
         rejectionRecord.setsOpRejDispnCd(paymentDisp);
         rejectionRecord.setsRejDispnCd(type);
