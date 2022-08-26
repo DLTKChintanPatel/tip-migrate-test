@@ -1,4 +1,4 @@
-// LINT_TAG C0BC81D0800EB80FC27D09B92E12EE574459E387074FB981B20CDAE8BCE9F956
+// LINT_TAG EC302517DA17F66E0EDB7345EC18EFC81005070A065740B5E13F28EEA757A4FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2307,7 +2307,7 @@ public class TrainingManagementService {
                 List<String> deptNumList = new ArrayList<>();
                 for (TmPersonnel personnelId : personnelIdList) {
                     TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(personnelId.getPisn(), req.getBusinessUnit());
-                    if ("T".equals(tmPersonnelBum.getInstructor())) {
+                    if (!isNullorEmpty(tmPersonnelBum.getDeptNum())) {
                         deptNumList.add(tmPersonnelBum.getDeptNum().toUpperCase());
                     }
                 }
