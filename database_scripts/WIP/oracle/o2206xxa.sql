@@ -184,6 +184,20 @@ BEGIN
 	--End Shifting Q_ORDER of Q_TYPE_FIELDS IF NEEDED(RI) --
 	
 	
+	
+	--Start Shifting Q_ORDER of Q_TYPE_FIELD IF NEEDED(IP) --
+	
+	SELECT COUNT(1) INTO cnt FROM Q_FIELD WHERE GROUPING_KEY = 'IP_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+	
+	IF cnt <> 1 THEN
+		BEGIN
+			UPDATE Q_TYPE_FIELDS SET Q_ORDER = Q_ORDER + 1
+			WHERE Q_TYPE = 'RI' AND Q_ORDER > 28;
+		END;
+	END IF;
+	
+	--End Shifting Q_ORDER of Q_TYPE_FIELDS IF NEEDED(IP) --
+	
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

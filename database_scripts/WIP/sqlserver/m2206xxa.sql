@@ -149,6 +149,7 @@ Begin
 	
 	--End Shifting Q_ORDER of Q_TYPE_FIELD(RSK) --
 	
+	
 	--Start Shifting Q_ORDER of Q_TYPE_FIELDS(RI) --
 	
 	SELECT @projectOrder = qtf.Q_ORDER 
@@ -165,6 +166,17 @@ Begin
 	
 	--End Shifting Q_ORDER of Q_TYPE_FIELD(RI) --
 	
+	
+	--Start Shifting Q_ORDER of Q_TYPE_FIELDS(IP) --
+	
+	SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'IP_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+	if @cnt <> 1
+    BEGIN
+		UPDATE Q_TYPE_FIELDS SET Q_ORDER = Q_ORDER + 1
+		WHERE Q_TYPE = 'IP' AND Q_ORDER > 28;
+    End; 
+	
+	--End Shifting Q_ORDER of Q_TYPE_FIELD(IP) --
     
   
 	-- ----------------------------------------------------------------------

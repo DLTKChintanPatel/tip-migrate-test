@@ -34,7 +34,7 @@ Begin
 	-- Insert into Q_FIELD --
 
     SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'APQ_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
-	IF @cnt < 1
+	IF @cnt <> 1
     BEGIN
 	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
       INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
@@ -46,7 +46,7 @@ Begin
 
 	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'APQ_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
     SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'APQ' AND Q_FIELD_ID = @projectDescID;
-    if @cnt < 1
+    if @cnt <> 1
     BEGIN
 	  SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
@@ -65,7 +65,7 @@ Begin
 	-- Insert into Q_FIELD --
 
     SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'AUDIT_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
-	IF @cnt < 1
+	IF @cnt <> 1
     BEGIN
 	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
       INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
@@ -77,7 +77,7 @@ Begin
 
 	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'AUDIT_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
     SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'AM' AND Q_FIELD_ID = @projectDescID;
-    if @cnt < 1
+    if @cnt <> 1
     BEGIN
 	  SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
@@ -96,7 +96,7 @@ Begin
 	-- Insert into Q_FIELD --
 
     SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'CM_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
-	IF @cnt < 1
+	IF @cnt <> 1
     BEGIN
 	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
       INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
@@ -108,7 +108,7 @@ Begin
 
 	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'CM_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
     SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'CM' AND Q_FIELD_ID = @projectDescID;
-    if @cnt < 1
+    if @cnt <> 1
     BEGIN
 	  SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
@@ -126,7 +126,7 @@ Begin
 	-- Insert into Q_FIELD --
 
     SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'PROD_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
-	IF @cnt < 1
+	IF @cnt <> 1
     BEGIN
 	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
       INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
@@ -138,7 +138,7 @@ Begin
 
 	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'PROD_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
     SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'CH' AND Q_FIELD_ID = @projectDescID;
-    if @cnt < 1
+    if @cnt <> 1
     BEGIN
 	  SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
@@ -157,7 +157,7 @@ Begin
 	-- Insert into Q_FIELD --
 
     SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'DOC_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
-	IF @cnt < 1
+	IF @cnt <> 1
     BEGIN
 	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
       INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
@@ -169,7 +169,7 @@ Begin
 
 	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'DOC_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
     SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'DM' AND Q_FIELD_ID = @projectDescID;
-    if @cnt < 1
+    if @cnt <> 1
     BEGIN
 	  SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
@@ -187,7 +187,7 @@ Begin
 	-- Insert into Q_FIELD --
 
     SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'FME_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
-	IF @cnt < 1
+	IF @cnt <> 1
     BEGIN
 	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
       INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
@@ -199,7 +199,7 @@ Begin
 
 	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'FME_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
     SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'FME' AND Q_FIELD_ID = @projectDescID;
-    if @cnt < 1
+    if @cnt <> 1
     BEGIN
 	  SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
@@ -217,7 +217,7 @@ Begin
 	-- Insert into Q_FIELD --
 
     SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'RSK_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
-	IF @cnt < 1
+	IF @cnt <> 1
     BEGIN
 	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
       INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
@@ -229,7 +229,7 @@ Begin
 
 	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'RSK_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
     SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'RSK' AND Q_FIELD_ID = @projectDescID;
-    if @cnt < 1
+    if @cnt <> 1
     BEGIN
 	  SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
@@ -247,7 +247,7 @@ Begin
 	-- Insert into Q_FIELD --
 
     SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'RI_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
-	IF @cnt < 1
+	IF @cnt <> 1
     BEGIN
 	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
       INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
@@ -259,7 +259,7 @@ Begin
 
 	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'RI_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
     SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'RI' AND Q_FIELD_ID = @projectDescID;
-    if @cnt < 1
+    if @cnt <> 1
     BEGIN
 	  SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
@@ -270,6 +270,29 @@ Begin
     End;
 	
 	-- End Updating for RI --
+	
+	
+	-- Start Updating for IP --
+	
+	-- Insert into Q_FIELD --
+
+    SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'IP_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+	IF @cnt <> 1
+    BEGIN
+	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
+      INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
+      VALUES (@maxIndex + 1, 'PROJECT_DESCRIPTION', 'IP_GROUP', 'text', 'G_PROJECT.PROJECT_DESC', 'F');
+    End;
+	
+	
+	-- Insert into Q_TYPE_FIELDS --
+
+	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'IP_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+	
+	INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER)
+    VALUES ('IP', @projectDescID, 29);
+	
+	-- End Updating for IP --
 	
 	
 	
