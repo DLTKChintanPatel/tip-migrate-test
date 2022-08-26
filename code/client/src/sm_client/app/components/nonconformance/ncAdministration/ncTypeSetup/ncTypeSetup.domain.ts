@@ -517,9 +517,6 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
         if (this.originalNcType.typeCode != null) {
             this.ncType = lodash.cloneDeep(this.originalNcType);
         } else {
-            this.ncType = {
-                "autoAssignTaskplanWcl": 'F'
-            };
             this.setDefaults(userData);
         }
         this.editedNcType = {};

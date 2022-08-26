@@ -1,6 +1,5 @@
 // LINT_TAG E6C0107ECB9006AC0F507D2F98E05EC6D2847A7EA1BD3D52F13F5A9FFD50EF12
 'use strict';
-'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
