@@ -65,7 +65,7 @@ export class TipQaUiComponent {
     }
 
     getDropDownList(): TipQaDropDownSelectOptions[]{
-        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection as string] : this.element.dropdownselection;
+        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection;
     }
 
     getElementTypesWithTextArea(): string[] {

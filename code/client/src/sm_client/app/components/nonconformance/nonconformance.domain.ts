@@ -186,12 +186,9 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
-    clear(): void {
+    clearSelectedData() {
         this.headerInfo = {};
-        this.ncResults = [];
-        this.ncType = {};
         this.ncData = {};
-        this.siState = null;
         this.ncRecord = {};
         this.ncSerailMasterList = {};
         this.isNcNonTraceble = false;
@@ -200,6 +197,14 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.highestLetter = '';
         this.currentSelectedLetter = "";
         this.currentSelectedLine = -1;
+        this.ncType = {};
+
+    }
+
+    clear(): void {
+        this.clearSelectedData();
+        this.ncResults = [];
+        this.siState = null;
         this.ncTypeObject = null;
         this.failedLinkedRecMessage = "";
         this.hasCaNumber = false;

@@ -452,7 +452,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             if (e.currentDeselectedRowKeys.length > 0) {
                 super.unlockNc(e.currentDeselectedRowKeys[0].ncsn, true);
                 if (this.domain.getNcData().ncsn == e.currentDeselectedRowKeys[0].ncsn) {
-                    this.domain.clear();
+                    this.domain.clearSelectedData ();
                 }
             }
             this.domain.allSelectedListRows = e.selectedRowsData;
