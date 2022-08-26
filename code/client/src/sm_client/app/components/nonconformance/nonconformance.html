@@ -49,8 +49,6 @@
                 <button class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
                 <button class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                <button class="btn" title="Download" [disabled]="!allowPrintReport()" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                <!-- <button class="btn" title="Download" (click)="downloadDailyActivity()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
             </div>
         </h4>
     </div>
@@ -228,8 +226,8 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal" (click)="ncTypeSelectCancelClick()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="typeSelectOkDisabled()" 
-                    [hidden]="domain.pwAdmin.allowDocumentCreation =='F'" (click)="ncTypeSelectOkClick()">{{vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="typeSelectOkDisabled(ncTypeGrid)" 
+                    [hidden]="domain.pwAdmin.allowDocumentCreation =='F'" (click)="ncTypeSelectOkClick(ncTypeGrid)">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -970,10 +968,10 @@
 <tip-sfe-clock [lang]="vari[0]"></tip-sfe-clock>
 
 
-<tip-step-order-find-form [lang]="vari[0]" *ngIf="stepOrderFindForm.componentLoaded" (onOkClicked)="stepOrderFindFormGridClickOK($event)"></tip-step-order-find-form>
+<tip-step-order-find-form [lang]="vari[0]" *ngIf="domain.stepOrderFindForm.componentLoaded" (onOkClicked)="domain.stepOrderOkClick($event)"></tip-step-order-find-form>
 <tip-serial-assign-find-form [lang]="vari[0]" [partNumValue]="" [woValue]="" *ngIf="serialAssignFindForm.componentLoaded" (onOkClicked)="serialAssignFindFormGridClickOK($event)"></tip-serial-assign-find-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="domain.dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"

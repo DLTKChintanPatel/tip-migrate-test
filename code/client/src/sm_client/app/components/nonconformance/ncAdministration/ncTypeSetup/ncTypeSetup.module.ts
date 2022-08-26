@@ -9,7 +9,9 @@ import { NcTypeSetupNcTypeListModule } from './ncTypeSetupNcTypeList/ncTypeSetup
 import { NcTypeSetupActivationModule } from './ncTypeSetupActivation/ncTypeSetupActivation.module';
 import { NcTypeSetupIntegrationModule } from './ncTypeSetupIntegration/ncTypeSetupIntegration.module';
 import { NcTypeSetupCodeUsageModule } from './ncTypeSetupCodeUsage/ncTypeSetupCodeUsage.module';
-// import { NcTypeSetupVoidRevisionReassignmentModule } from './ncTypeSetupVoidRevisionReassignment/ncTypeSetupVoidRevisionReassignment.module';
+import { NcTypeSetupPopupModule } from './ncTypeSetupPopup/ncTypeSetupPopup.module';
+import { NcTypeSetupValidationModule } from './ncTypeSetupValidation/ncTypeSetupValidation.module';
+import { NcTypeSetupVoidRevReassignModule } from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign.module';
 // import { NcTypeSetupNotificationsModule } from './ncTypeSetupNotifications/ncTypeSetupNotifications.module';
 // import { NcTypeSetupCommentsModule } from './ncTypeSetupComments/ncTypeSetupComments.module';
 // import { NcTypeSetupRelationsModule } from './ncTypeSetupRelations/ncTypeSetupRelations.module';
@@ -28,7 +30,9 @@ import { NcTypeSetupCodeUsageModule } from './ncTypeSetupCodeUsage/ncTypeSetupCo
     NcTypeSetupActivationModule,
     NcTypeSetupIntegrationModule,
     NcTypeSetupCodeUsageModule,
-    // NcTypeSetupVoidRevisionReassignmentModule,
+    NcTypeSetupPopupModule,
+    NcTypeSetupValidationModule,
+    NcTypeSetupVoidRevReassignModule,
     // NcTypeSetupNotificationsModule,
     // NcTypeSetupCommentsModule,
     // NcTypeSetupRelationsModule,

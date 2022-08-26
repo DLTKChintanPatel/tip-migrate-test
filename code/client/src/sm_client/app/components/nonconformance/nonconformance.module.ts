@@ -18,6 +18,7 @@ import { StepOrderFindFormModule } from "../common/findFormAngular/stepOrderFind
 import { SerialAssignFindFormModule } from "../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { NcListModule } from "./ncList/ncList.module";
+import { NcIdentificationModule } from "./ncIdentification/ncIdentification.module";
 
 @NgModule({
     imports: [
@@ -37,6 +38,7 @@ import { NcListModule } from "./ncList/ncList.module";
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         NcListModule,
+        NcIdentificationModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

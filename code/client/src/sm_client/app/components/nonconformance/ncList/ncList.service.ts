@@ -2,7 +2,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { NcMultipleNcsnRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncMultipleNcsnRequestDTO.model";
 import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
@@ -13,7 +12,7 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
     providedIn: "root"
 })
 export class NcListService {
-    constructor(private angularDataService: AngularDataService, private dataService: DataService) {
+    constructor(private angularDataService: AngularDataService) {
     }
 
     validateApprovedGrp(param: ValidateApprovedGrpRequestDTO) {

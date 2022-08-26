@@ -619,8 +619,8 @@
 				[disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
 				(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-					<option *ngFor="let temp of getDropDownList()" [value]="temp.id">
-						{{temp.name}}
+					<option *ngFor="let temp of getDropDownList()" [value]="temp.id ? temp.id : temp">
+						{{temp.name ? temp.name : temp}}
 					</option>
 			</select>
 		</div>
@@ -2266,8 +2266,8 @@
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [disabled]="element.isReadOnly" 
 			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-			<option *ngFor="let temp of getDropDownList()" [value]="temp.id">
-				{{temp.name}}
+			<option *ngFor="let temp of getDropDownList()" [value]="temp.id ? temp.id : temp">
+				{{temp.name ? temp.name : temp}}
 			</option>
 		</select>
 	</span>

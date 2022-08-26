@@ -1,0 +1,7345 @@
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { StateParams, UIRouter } from "@uirouter/core";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import $log from 'hlog';
+import NonconformanceDomain from "../nonconformance.domain";
+import { ExtendedNonconform, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import NonconformanceService from "../nonconformance.service";
+import { NcIdentificationService } from "./ncIdentification.service";
+import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
+import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { FactoryFindFormComponent, FactoryFindFormEvent } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
+import { LocationFindFormComponent, LocationFindFormEvent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { OperationFindFormComponent, OperationFindFormEvent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { ProcessFindFormComponent, ProcessFindFormEvent } from "../../common/findFormAngular/processFindForm/processFindForm.component";
+import { ModelNumberFindFormComponent, ModelNumberFindFormEvent } from "../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
+import { BinLocationFindFormComponent, BinLocationFindFormEvent } from "../../common/findFormAngular/binLocationFindForm/binLocationFindForm.component";
+import { CommodityFindFormComponent, CommodityFindFormEvent } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin.model";
+import { Ncline } from "src/sm_client/app/common/dataservice/domain/ncline.model";
+import { GSerialAssign } from "src/sm_client/app/common/dataservice/domain/gSerialAssign.model";
+import { SaveMultipleReceiverForNcRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveMultipleReceiverForNcRequestDTO.model";
+import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
+import { NcAssocWorkOrder } from "src/sm_client/app/common/dataservice/dto/ncAssocWorkOrder.model";
+import { ValidatePartRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartRequestDTO.model";
+import { PartNumberValidationResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberValidationResponseDTO.model";
+import lodash from "lodash";
+import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
+import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
+import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconform.model";
+import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
+import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
+import { NcHoldRel } from "src/sm_client/app/common/dataservice/domain/ncHoldRel.model";
+import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
+import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
+import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
+import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { NcSerialCreateDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialCreateDTO.model";
+import { NcSerialMaster } from "src/sm_client/app/common/dataservice/domain/ncSerialMaster.model";
+import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from "../../common/tipTwoPaneForm/tipTwoPaneForm.component";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
+import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
+import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
+import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import { GtMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model";
+import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
+import { NcCustomData } from "src/sm_client/app/common/dataservice/domain/ncCustomData.model";
+import { OperationCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model";
+import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
+import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { StepOrderFindFormEventType } from "../../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
+import { NcMutipleReceiversResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncMutipleReceiversResponseDTO.model";
+import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
+import { GetReceiverTracebilityRequestDTO } from "src/sm_client/app/common/dataservice/dto/getReceiverTracebilityRequestDTO.model";
+import { NcMultipleReceivers } from "src/sm_client/app/common/dataservice/domain/ncMultipleReceivers.model";
+import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { RIInspectSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIInspectSaveRequestDTO.model";
+import { NclineListDTO } from "src/sm_client/app/common/dataservice/dto/nclineListDTO.model";
+import { FindFormSerialAssignRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSerialAssignRequestDTO.model";
+import { SaveReceiverTracebilityForNcRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveReceiverTracebilityForNcRequestDTO.model";
+import { GetNcMultipleReceiverResponseDTO } from "src/sm_client/app/common/dataservice/dto/getNcMultipleReceiverResponseDTO.model";
+import { SfeWorkOrderDTO } from "src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model";
+import { NcAssocWorkOrdersListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncAssocWorkOrdersListRequestDTO.model";
+import { NcHoldOrReleaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncHoldOrReleaseRequestDTO.model";
+import { WorkCenterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model";
+
+type SerialNumberObjectType = {
+    serialNumber: string;
+    isScrapped?: boolean;
+}
+
+type physAccountabilityDataType = {
+    ncLocation?: string;
+    checkedOutBy?: string;
+    dateCheckedOut?: string;
+    checkedInBy?: string;
+    dateCheckedIn?: string;
+    checkedStatus?: string;
+    releasedBy?: string;
+    dateReleased?: string;
+    paComments?: string;
+
+}
+@Component({
+    selector: 'nc-identification',
+    templateUrl: './ncIdentification.html',
+})
+export class NcIdentificationComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
+    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
+        this.poNumberFindForm.componentSetter(element);
+    }
+    alternateFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
+    @ViewChild(AlternatePartFindFormComponent) set alternateFindFormInit(element: AlternatePartFindFormComponent) {
+        this.alternateFindForm.componentSetter(element);
+    }
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(element);
+    }
+    productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
+    @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(element: ProductGroupFindFormComponent) {
+        this.productGroupFindForm.componentSetter(element);
+    }
+    productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
+    @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(element: ProductSubGroupFindFormComponent) {
+        this.productSubGroupFindForm.componentSetter(element);
+    }
+    contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
+    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
+        this.contractFindForm.componentSetter(element);
+    }
+    projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
+        this.projectFindFormComponent.componentSetter(element);
+    }
+    programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
+    @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
+        this.programFindForm.componentSetter(element);
+    }
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
+        this.customerFindForm.componentSetter(element);
+    }
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
+    }
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
+        this.supplierFindForm.componentSetter(element);
+    }
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
+    factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
+        this.factoryFindForm.componentSetter(element);
+    }
+    locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
+        this.locationFindForm.componentSetter(element);
+    }
+    operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
+        this.operationFindForm.componentSetter(element);
+    }
+    processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
+    @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
+        this.processFindForm.componentSetter(element);
+    }
+    binLocationFindForm = new LazyLoadedChildHelper<BinLocationFindFormComponent>();
+    @ViewChild(BinLocationFindFormComponent) set binLocationFindFormInit(element: BinLocationFindFormComponent) {
+        this.binLocationFindForm.componentSetter(element);
+    }
+    receiverFindForm = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
+    @ViewChild(ReceiverFindFormComponent) set receiverFindFormInit(element: ReceiverFindFormComponent) {
+        this.receiverFindForm.componentSetter(element);
+    }
+    workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
+        this.workCenterFindForm.componentSetter(element);
+    }
+    workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
+        this.workOrderFindForm.componentSetter(element);
+    }
+    manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
+    @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(element: ManufacturerFindFormComponent) {
+        this.manufacturerFindForm.componentSetter(element);
+    }
+    modelNumberFindForm = new LazyLoadedChildHelper<ModelNumberFindFormComponent>();
+    @ViewChild(ModelNumberFindFormComponent) set modelNumberFindFormInit(element: ModelNumberFindFormComponent) {
+        this.modelNumberFindForm.componentSetter(element);
+    }
+    commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
+    @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(element: CommodityFindFormComponent) {
+        this.commodityFindForm.componentSetter(element);
+    }
+    
+    @ViewChild('traceByLotGrid') traceByLotGrid: GridComponent;
+    @ViewChild('traceBySerialGrid') traceBySerialGrid: GridComponent;
+    @ViewChild('associatedReceiversGrid') associatedReceiversGrid: GridComponent;
+    @ViewChild('traceGrid') traceGrid: GridComponent;
+    @ViewChild('assignGrid') assignGrid: GridComponent;
+    @ViewChild('associatedWoListGrid') associatedWoListGrid: GridComponent;
+    @ViewChild('ncTypeUpdateListGrid') ncTypeUpdateListGrid: GridComponent;
+    @ViewChild('ncLetterListGrid') ncLetterListGrid: GridComponent;
+    @ViewChild(TipTwoPaneFormComponent) tipTwoPaneForm: TipTwoPaneFormComponent;
+    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    ncTypeListGridHelper: GridHelper;
+    
+    ncsn: number;
+    goToApprovals: boolean;
+    criticalView: TipQaUiElement[] = [];
+    partView: TipQaUiElement[] = [];
+    standardView: TipQaUiElement[] = [];
+    quantityView: TipQaUiElement[] = [];
+    sortableOptionsNCDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsQuantityView: TipUiSortableOptions;
+    sortableOptionsPartView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    sortableOptionsPopupView: TipUiSortableOptions;
+    ncTypeUpdateListGridContainer: string = "ncTypeUpdateListGridContainer";
+    traceGridContainer: string = "traceGridContainer";
+    assignGridContainer: string = "assignGridContainer";
+    traceByLotGridContainer: string = "traceByLotGridContainer";
+    traceBySerialGridContainer: string = "traceBySerialGridContainer";
+    supplierListGridContainer: string = "supplierListGridContainer";
+    assigneeListGridContainer: string = "assigneeListGridContainer";
+    associatedReceiversGridContainer: string = "associatedReceiversGridContainer";
+    selectNcLetterContainer: string = "selectNcLetterContainer";
+    associatedWoListGridContainer: string = "associatedWoListGridContainer";
+    ncPwAdmin: NcPwadmin;
+    ncLetterListGridData: Ncline[] = [];
+    selectNcLetterGridConfig: TipGridConfig<Ncline>;
+    associatedReceiversGridData: NcMutipleReceiversResponseDTO[] = [];
+    continueWithoutSaving: boolean = false;
+    isQtySectionVisible: boolean = true;
+    traceGridData: GSerialAssign[] = [];
+    traceGridConfig: TipGridConfig<GSerialAssign>;
+    traceGridDataIndexMap: string[] = [];
+    assignGridData: GSerialAssign[] = [];
+    assignGridConfig: TipGridConfig<GSerialAssign>;
+    assignGridDataIndexMap: string[] = [];
+    associatedWoListGridData: NcAssocWorkOrder[] = [];
+    associatedWoListGridConfig: TipGridConfig<NcAssocWorkOrder>;
+    associatedReceiversGridCanEdit: boolean = false;
+    traceByLotGridCanEdit: boolean = true;
+    addNewReceiversFlag: boolean = false;
+    isTraceBySerialDisabled: boolean = false;
+    isTraceByLotDateHeatDisabled: boolean = false;
+    isTraceByNoneDisabled: boolean = false;
+    userAcceptedAllWarnings: boolean = false;
+    defaultContacts: SupplierContactDTO[] = [];
+    savedDataWarningMsgs: string[] = [];
+    partInfo: PartNumberValidationResponseDTO = {};
+    currentPhysAccountability: physAccountabilityDataType = {};
+    physicalAccountLoginIdCaller: string = "";
+    repaintGrid: boolean = false;
+    dataLoading: boolean = false;
+    canEditWithoutReverse: boolean = false;
+    canEditThisStatus: boolean = false;
+    serialsAlreadyAssigned: boolean = false;
+    hasDependency: boolean = true;
+    workOrder: GWorkOrders = null;
+    workOrderSerials: SerialNumberObjectType[] = [];
+    ncIsOnHold: boolean = false;
+    isPoValid: boolean = true;
+    workOrderLotInteg: boolean = false;
+    isOwnerValid: boolean = true;
+    partNumberMRUValues: string[];
+    isWorkflowEnabled: boolean;
+    isPaCommentsUpdating: boolean;
+    paDateCheckedStatus: string;
+    paUpdatedComments: string;
+    isTraceByNone: boolean;
+    isTraceBySerial: boolean;
+    isTraceByLotDateHeat: boolean;
+    serialMasterList: TraceableElementDTO[];
+    stateParams: StateParams;
+    ncData: NonconformanceDTO;
+    ncType: NcTypeExtDTO;
+    ncHoldRel: NcHoldRel = {};
+    receiving: boolean;
+    updating: boolean;
+    ncRecordOrig: ExtendedNonconform;
+    traceBySerialGridData: TraceableElementDTO[];
+    traceBySerialGridConfig: TipGridConfig<TraceableElementDTO>;
+    traceBySerialGridSelectedData: string[];
+    traceBySerialGridSelectedDataByTransSn: number[];
+    traceByLotGridData: TraceableElementDTO[];
+    traceByLotGridConfig: TipGridConfig<TraceableElementDTO>;
+    validData: boolean;
+    disTraceability: boolean;
+    disSerial: boolean;
+    isNcUpdating: boolean;
+    isNcCreating: boolean;
+    isNcCreateInit: boolean;
+    isStatusViewOnly: boolean;
+    clickTraceabilityModal: boolean;
+    ncSerialCreateList: NcSerialCreateDTO[];
+    ncSerialMasterList: NcSerialMaster[];
+    assigned: string[];
+    unassigned: string[];
+    assignedTemp: string[];
+    unassignedTemp: string[];
+    isTraceabilityUpdating: boolean;
+    isSerialUpdating: boolean;
+    disOkRemoveSerialBtn: boolean;
+    ncPn: string;
+    invalidSerialRange: boolean;
+    invalidSerialRangeMessage: string;
+    serialPattern: string;
+    numberOfSn: number;
+    startSerialNum: string;
+    endSerialNum: string;
+    zoomElement: TipQaUiElement;
+    loadCustomDataFromOtherModule: boolean;
+    isWorkflowReadOnly: boolean;
+    selectedRowIndex: number;
+    currentPhysUpdate: boolean;
+    originalPaComments: string;
+    physUnReleaseButton: boolean;
+    assocWoIndex: number;
+    currentAssocWo: NcAssocWorkOrder;
+    assocWo: NcAssocWorkOrder;
+    defaultDateCode: string;
+    defaultHeatCode: string;
+    defaultLotCode: string;
+    loadedPn: string;
+    addingAssociatedWO: boolean;
+    loginIdFormType: string;
+    locationFormFrom: string;
+    operationFindFormParams: {};
+    currentAssocReceiver: NcMutipleReceiversResponseDTO;
+    associatedReceiversGridConfig: TipGridConfig<NcMutipleReceiversResponseDTO>;
+    newlyAddedReceiverRow: RiRecord;
+    selectedSerials: string[];
+    unassignedSerials: string[];
+    inputAssignedSerial: string;
+    tracebilityMode: string;
+    addRecQtyToNcMessage: string;
+    recQty: number;
+    recQtyWarningShow: boolean;
+    moveData: GSerialAssign;
+    assocWoCount: number;
+    woQtyToAdd: number;
+    woQtyMax: number;
+    
+    constructor(public dataService: DataService, public uiRouter: UIRouter,
+        public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
+        public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
+        public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, 
+        private ncIdentificationService: NcIdentificationService) {
+		super('ncIdentification', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
+
+        //if redirected from an nc-link
+        let url = new URL(window.location.href);
+        this.stateParams = uiRouter.globals.params;
+        this.isFromNcUIConfig = false;
+        this.ncTypeSetupDomain = ncTypeSetupDomain;
+        
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        if (this.stateParams.parentncsn != null) {
+            this.domain.parentncsn = this.stateParams.parentncsn;
+        }
+        if (url && url.searchParams && url.searchParams.get("ncsn"))  {
+            let ncsn = url.searchParams.get("ncsn");
+            if (ncsn && !this.domain.ignoreUrl) {
+                this.ncsn = Number.parseInt(ncsn);
+                //need to clear the ncsn from URL
+                this.domain.ignoreUrl = true;
+
+                //None of the approch worked for me. Keeping all code commented for future reference
+                // this.location.search('state', null);
+                // this.location.search('ncsn', null);
+                // this.location.search('businessUnit', null);
+
+                // if ($location.$$search.ncsn) {
+                //     delete $location.$$search.ncsn;
+                //     $location.$$compose();
+                // }
+                // url.searchParams.delete("ncsn");
+                // url.searchParams.delete("state");
+                // url.searchParams.delete("businessUnit");
+                // window.location.href = url;
+
+                // $location.url($location.path());
+
+                // $location.search({});
+            }
+        } else {
+            this.ncsn = this.stateParams.ncsn;
+            this.goToApprovals = this.stateParams.goToApprovals;
+        }
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.setIsStatusViewOnly(false);
+        this.domain.setProcessEnabled(false); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        if (this.stateParams.isCreateFromOtherMod) {
+            this.handleIncomingDataFromOtherModule();
+        }
+        this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
+            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, {"reload": this.stateInfoService.getCurrentState()});
+        });
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, {"reload": this.stateInfoService.getCurrentState()});
+        });
+        this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
+            this.saveData();
+        });
+        this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+            this.saveConfiguration();
+        });
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            $log.info("CANCEL_DATA");
+            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, {"reload": this.stateInfoService.getCurrentState()});
+        });
+        this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
+        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+        
+
+        this.ncPwAdmin = this.domain.getPwAdmin();
+        this.cleanupAssocWO();
+        this.currentWorkflow = {};
+        if (this.stateInfoService.getCurrentState().includes('nctypesetupuiconfig')) {
+            this.isFromNcUIConfig = true;
+            this.domain.clear();
+            this.domain.setNcType(this.ncTypeSetupDomain.ncType);
+            this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
+            this.setLanguageFromUiConfiguration();
+        }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    
+    ngAfterViewInit(): void {
+        this.ncTypeListGridHelper = new GridHelper(this.dataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
+        this.activate();
+        this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);
+    }
+
+    setLanguageFromUiConfiguration(): void {
+        const lang = lodash.get(this, "nctypesetupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+    }
+
+    // updateScrollPos(e) {
+    //     // $('html').css('cursor', 'row-resize');
+    //     $(window).scrollTop($(window).scrollTop() + (this.clickY - e.clientY));
+    // }
+
+    activate(): void {
+        super.activate();
+        this.isWorkflowEnabled = false;
+        //physical Accountability checks
+        this.paDateCheckedStatus = null;
+        this.isPaCommentsUpdating = false;
+        this.paUpdatedComments = null;
+
+        if (this.domain.isNcCreateInit || (this.domain.getNcType().typeCode && !this.domain.getNcData())) {
+            console.log("ncTypeObj: ", this.domain.getNcType());
+            this.isTraceByNone = true;
+            this.domain.isNcCreating = true;
+            this.isTraceByLotDateHeat = false;
+            this.isTraceBySerial = false;
+            super.emptyHeaderInfo();
+            let newNcRecord: ExtendedNonconform = {
+                "revision":     1,
+                "ncStatus":     'NEW',
+                "whoModified":  'NA',
+                "ncWhoResp":    this.userData.loginId,
+                "ncSupplier":   this.userData.restrictSupplier,
+                "siteCode":     this.userData.restrictSupplierSite,
+                "businessUnit": this.userData.businessUnit,
+                "modLinkFrom":  '',
+                "ncnumber":     this.domain.getNcType().typeCode + '-NEW'
+            };
+            this.setHeaderInfo(newNcRecord);
+        }
+        this.ncRecord = {};
+        this.serialMasterList = [];
+
+        if (this.ncsn) {
+            setTimeout(() => {
+                //TDOO Migration Check after migrating sfe non conformance
+                $("#sfeNonconformance").addClass("active");
+            }, 20);
+            let request: NonconformanceGetRequestDTO = {
+                "loginId":        this.userData.loginId,
+                "businessUnit":   this.userData.businessUnit,
+                "ncsn":           this.ncsn,
+                "isNcViewOnly":   false,
+                "securityGroups": this.userData.securityGroups,
+            };
+            this.ncIdentificationService.getNcRecord(request).subscribe(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setNcData(data);
+                    this.ncData = this.domain.getNcData();
+                    this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                    this.domain.setNcType(this.ncType);
+                    this.domain.ncTypeObject = this.ncType;
+                    this.ncRecord = this.ncData.ncRecord;
+                    this.setHoldRelData();
+                    super.setHeaderInfo(this.ncRecord);
+                    this.updateWithNcRecord(this.ncRecord);
+                    if (this.goToApprovals) {
+                        this.uiRouter.stateService.go("app.nonconformance.ncapprovals", {});
+                    } else {
+                        this.setAccess();
+                        this.initUISortingOptions();
+                        this.loadNcIdentificationData();
+                        this.getWorkOrder();
+                        this.getAssociatedWo();
+                        this.serialMasterList = this.ncData.serialMaster;
+                    }
+                }
+            });
+        } else {
+            this.ncData = this.domain.getNcData();
+            this.serialMasterList = this.ncData.serialMaster;
+            this.ncsn = this.ncData.ncsn;
+            this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+            this.setHoldRelData();
+            this.initUISortingOptions();
+            this.loadNcIdentificationData();
+            this.serialsAlreadyAssigned = false;
+            if (this.dataService.childNcCreating) {
+                // Creating new Child NC from Disposition and Discrepancy
+                this.ncRecord = this.ncData.ncRecord;
+                this.serialMasterList = [];
+
+                let request: NonconformanceGetRequestDTO = {
+                    "loginId":        this.userData.loginId,
+                    "businessUnit":   this.userData.businessUnit,
+                    "ncsn":           0,
+                    "isNcViewOnly":   false,
+                    "securityGroups": this.userData.securityGroups,
+                    "ncType":         this.ncRecord.ncType
+                };
+                this.ncIdentificationService.getNcRecord(request).subscribe(data => {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.ncData = data;
+                        this.ncData.ncRecord = this.ncRecord;
+                        this.domain.ncData = this.ncData;
+                    }
+                });
+
+                this.ncRecord.ncsn = 0;
+                this.ncRecord.revision = 1;
+                this.ncRecord.ncStatus = 'NEW';
+                this.ncRecord.whoModified = this.userData.loginId;
+                this.ncRecord.ncnumber = this.ncType.typeCode + '-NEW';
+                this.ncRecord.ncType = this.ncType.typeCode;
+                this.ncRecord.modLinkTransactSn = 0;
+                if (this.dataService.tempNcData.lineQty) {
+                    this.ncRecord.ncLotQty = this.dataService.tempNcData.lineQty;
+                    this.ncRecord.ncQtyInsp = this.dataService.tempNcData.lineQty;
+                    this.ncRecord.ncQtyNc = this.dataService.tempNcData.lineQty;
+                }
+                super.setHeaderInfo(this.ncRecord);
+                this.domain.isNcCreating = true;
+                if (this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum) {
+                    this.isTraceBySerial = true;
+                    this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null, 0);
+                    this.serialsAlreadyAssigned = true;
+                }
+            } else if (this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder) {
+                // Creating new NC from ShopFloor
+                this.ncRecord.ncnumber = '';
+                this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
+                this.ncRecord.lotCode = this.domain.sfeWorkOrder.lotCode;
+                this.ncRecord.ncPn = this.domain.sfeWorkOrder.partNumber;
+                this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
+                this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
+                this.ncRecord.modLinkFrom = 'SFE';
+                this.ncRecord.modLinkTransactSn = 0;
+                this.ncRecord.ncLotQty = this.domain.sfeWorkOrder.orderQty;
+                this.ncRecord.ncQtyInsp = this.domain.sfeWorkOrder.orderQty;
+                if (this.ncRecord.ncLotQty == 1) {
+                    this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+                } else {
+                    this.ncRecord.ncQtyNc = null;
+                }
+
+                this.ncRecord.workCenter = this.domain.sfeOperation.woOperationStepRecord.workCenter;
+                this.ncRecord.operationCode = this.domain.sfeOperation.woOperationStepRecord.operationCode;
+                this.ncRecord.stepOrder = this.domain.sfeOperation.woOperationStepRecord.stepOrder;
+                this.ncRecord.stepOrderSub = this.domain.sfeOperation.woOperationStepRecord.stepOrderSub;
+                this.ncRecord.ncProject = this.domain.sfeWorkOrder.project;
+                this.ncRecord.planner = this.domain.sfeWorkOrder.planner;
+                this.ncRecord.productGroup = this.domain.sfeWorkOrder.productGroup;
+                this.ncRecord.productSubgroup = this.domain.sfeWorkOrder.productSubgroup;
+                this.ncRecord.fracasIdentifier = this.domain.sfeWorkOrder.fracasIdentifier;
+                this.ncRecord.warehouse = this.domain.sfeWorkOrder.warehouse;
+                this.ncRecord.ncFactoryCode = this.domain.sfeWorkOrder.factoryCode;
+                this.ncRecord.ncContract = this.domain.sfeWorkOrder.contract;
+                this.ncRecord.ncCommodity = this.domain.sfeWorkOrder.commodityCode;
+                this.ncRecord.ncPartCriticality = this.domain.sfeWorkOrder.partCriticalityCode;
+                this.ncRecord.partFamily = this.domain.sfeWorkOrder.partFamily;
+                this.ncRecord.mslLevel = this.domain.sfeWorkOrder.moistureSensitivityLevel;
+                this.ncRecord.unitOfMeasure = this.domain.sfeWorkOrder.unitOfMeasure;
+
+                this.getWorkOrder();
+                if (this.isSfeLinkedSerializedNc()) {
+                    this.handleLinkedSerializedAssignment(true);
+                }
+            } else if (this.stateParams.isCreateFromOtherMod) {
+                this.assignDataFromOtherModToNc();
+            }
+            this.getAssociatedWo();
+        }
+        this.loadTraceBySerialGridData();
+        this.loadTraceByLotGrid();
+    }
+
+    setHoldRelData(): void {
+        this.ncHoldRel = this.ncData.ncHoldRel;
+        if (this.ncHoldRel == null || this.ncHoldRel.isOnHold == 'F') {
+            if (this.ncHoldRel == null) {
+                this.ncHoldRel = {};
+            }
+            this.ncHoldRel.whoModified = "";
+            this.ncHoldRel.dateModified = null;
+            this.ncHoldRel.isOnHold == 'F';
+            this.ncIsOnHold = false;
+        } else {
+            this.ncIsOnHold = true;
+            this.ncHoldRel.dateModified = this.ncHoldRel.dateModified ? dateToFrmtDateDetailed(this.ncHoldRel.dateModified) : null;
+        }
+    }
+
+    getWorkOrder(): void {
+        if (this.ncRecord.workOrder) {
+            let params: WorkOrderRequestDTO = {
+                "workOrder":    this.ncRecord.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.ncIdentificationService.getWorkOrder(params).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.workOrder) {
+                    this.workOrder = data.workOrder;
+                } else {
+                    this.workOrder = null;
+                }
+            });
+        }
+    }
+
+    isSfeLinkedSerializedNc(): boolean {
+        return this.domain.isShopFloorNc && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
+    }
+
+    handleLinkedSerializedAssignment(forceUseWoSerial: boolean): void {    //Always use work order serials if NC is created from SFE
+        if (this.ncType.autoAllocateWoSn == "F" || forceUseWoSerial) {
+            this.openAllocateDeallocateWorkOrderModal(this.ncRecord.workOrder, false);
+        }
+    }
+    
+    getSortableOptionsProperties(viewName): TipUiSortableOptions {
+        return {
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this[viewName].map((i)=> {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    this.updateNcType();
+                }
+                this.updating = false;
+            }
+        };
+    }
+
+    /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    initUISortingOptions(): void {
+        let self = this;
+        this.sortableOptionsNCDrawer = {
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "stop": () => {
+                self.updateNcType();
+            },
+            "update": () => {
+                uiLayoutUtils.checkValidationType(this.ncDrawerView, this.receiving, this.updateNcType.bind(this));
+            }
+
+        };
+        this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView");
+        this.sortableOptionsQuantityView = this.getSortableOptionsProperties("quantityView");
+        this.sortableOptionsStandardView = this.getSortableOptionsProperties("standardView");
+        this.sortableOptionsPartView = this.getSortableOptionsProperties("partView");
+        this.sortableOptionsPopupView = this.getSortableOptionsProperties("popupView");
+
+        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+            this.sortableOptionsNCDrawer = {
+                "disabled": true,
+            };
+            this.sortableOptionsCriticalView = {
+                "disabled": true,
+            };
+            this.sortableOptionsQuantityView = {
+                "disabled": true,
+            };
+            this.sortableOptionsStandardView = {
+                "disabled": true,
+            };
+            this.sortableOptionsPartView = {
+                "disabled": true,
+            };
+            this.sortableOptionsPopupView = {
+                "disabled": true
+            };
+        }
+    }
+
+    saveData(): void {
+        this.validateRequiredFields().then(success => {
+            if (success && this.isPoValid ) {
+            // rjw: this was merged from SQM, not sure why we're doing this on save
+                let pprom = null;
+                if (this.ncRecord.ncPn) {
+                    let params: ValidatePartRequestDTO = {
+                        "partNumber":   this.ncRecord.ncPn,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    pprom = this.ncIdentificationService.getPartDetail(params).subscribe(data => {
+                        this.partInfo = data;
+                    });
+                } else {
+                    this.partInfo = null;
+                }
+
+                if (this.domain.isNcCreating && (!this.serialsAlreadyAssigned && (!this.stateParams.isCreateFromOtherMod || this.stateParams.fromModule == "GT_REPAIR")) ) {
+                    if (pprom) {
+                        pprom.then( () => {
+                            if (this.isSfeLinkedSerializedNc()) {
+                                this.handleLinkedSerializedAssignment(true);
+                            } else {
+                                this.popUpTracebilityModal();
+                            }
+                        });
+                    } else {
+                        if (this.isSfeLinkedSerializedNc()) {
+                            this.handleLinkedSerializedAssignment(true);
+                        } else {
+                            this.popUpTracebilityModal();
+                        }
+                    }
+                } else {
+                    this.saveNcDataToDb();
+                }
+            } else if (success) {
+                if (this.ncType.poNumberValidate != 'L') {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].PART_NOT_FOUND + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
+    }
+
+    updateViews(): void {
+        $log.info('updateViews');
+        this.formatDate();
+        this.populateCodes(this.lookUpUIElementById != null && Object.keys(this.lookUpUIElementById).length > 0);
+        this.ncRecordOrig = lodash.cloneDeep(this.ncRecord);
+        this.setEmptyDataSourceIfNullAndDefaultValues();
+    }
+
+    clickWarningYes(): void {
+        let index = this.savedDataWarningMsgs.indexOf(this.focusId);
+        if (index > -1) {
+            this.savedDataWarningMsgs.splice(index, 1);
+        }
+        this.showNextWarningMessage();
+    }
+
+    clickWarningNo(): void {
+        this.doFocus();
+    }
+
+    showNextWarningMessage(): boolean {
+        if (this.savedDataWarningMsgs.length) {
+            let key = this.savedDataWarningMsgs[0];
+            // Have to handle FORCE_MATCHING_PART differently
+            if (key == 'ncRcvrWoPn') {
+                this.warningMessage = this.vari[0].RCVR_WO_PN_WARN;
+                this.focusId = 'ncRcvrWoPn';
+            } else {
+                this.focusId = key;
+                this.warningMessage = this.vari[0].YES_NO_VARIABLE;
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+            }
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.clickWarningYes();
+                } else {
+                    this.clickWarningNo();
+                }
+            });
+            return false;
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveNcDataToDb();
+            return true;
+        }
+    }
+
+    IsJsonString(str: string): boolean {
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
+    }
+
+    handleValidationErrors(message: string): void {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.warningMessage = '';
+            this.focusId = "";
+            this.validData = true;
+            this.savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let str = "";
+            let errorMsg = "";
+
+            Object.keys(errors).forEach(key => {
+                if (errors[key] == 'V' || errors[key] == 'N') {
+                    this.validData = false;
+                    // Have to handle FORCE_MATCHING_PART differently
+                    if (key == 'ncRcvrWoPn') {
+                        errorMsg = this.vari[0].RCVR_WO_PN_ERROR;
+                        this.focusId = 'workOrder';
+                    } else {
+                        this.lookUpUIElementById.get(key).drawRedBorder = true;
+                        str = this.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]) + '\n';
+                        if (this.focusId == "") {
+                            this.focusId = key;
+                        }
+                    }
+                } else {
+                    this.savedDataWarningMsgs.push(key);
+                }
+            });
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.savedDataWarningMsgs = [];
+                this.tipSharedService.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.savedDataWarningMsgs.length > 0) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    updateMemosTextForLetterOfParentNc(): void {
+        if ( this.domain.ncLineItemSaved.isTextRevised == 'T' ) {
+            this.domain.setMemoText( this.domain.ncLineItemSaved.dispMtsn, this.domain.ncLineItemSaved.dispDescription );
+        }
+        if ( this.domain.ncLineItemSaved.isInvestTextRevised == 'T' ) {
+            this.domain.setMemoText( this.domain.ncLineItemSaved.investigationMtsn, this.domain.ncLineItemSaved.ncInvestigation );
+        }
+    }
+
+    onlySaveDispositionDataOfParentNc (): Promise<void> {
+        return new Promise((resolve) => {
+            let ncLineList = lodash.cloneDeep(this.domain.ncDataSaved.nclinesD);
+            for (var i = 0; i < ncLineList.length; i++) {
+                ncLineList[i].ndate = dateToFrmtDate(ncLineList[i].ndate);
+            }
+            let params = {
+                "ncLineDList":       ncLineList,
+                "ncsn":              this.domain.ncRecordSaved.ncsn,
+                "businessUnit":      this.userData.businessUnit,
+                "loginId":           this.userData.loginId,
+                "overWriteTaskPlan": this.domain.savedOvrWriteTaskPlan
+            };
+            let currentLineD = lodash.cloneDeep(this.domain.ncLineItemSaved);
+            this.updateMemosTextForLetterOfParentNc();
+            this.ncIdentificationService.saveNcDisposition(params).subscribe(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                        this.displayErrorMessage(this.warningMessage);
+                    } else {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.displayErrorMessage(this.warningMessage);
+                    }
+                    resolve();
+                } else {
+                    let self = this;
+                    if (data.ncLineCls) {
+                        this.domain.ncDataSaved.nclinesCls = data.ncLineCls;
+                        this.domain.lineItemUpdated = true;
+                    }
+                    this.saveCustomElementsData(this.domain.ncLineItemSaved.ncLetter, this.domain.ncLineItemSaved.lineNumber, true).then(() => {
+                        resolve();
+                    });
+                }
+            });
+        });
+    }
+
+    saveNcDataToDb(cleanup?: boolean): void {
+        this.validateNcWorkFlowHoldStatus(this.ncRecord, this.serialMasterList).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+                if (this.domain.isNcCreating || this.domain.isNcUpdating || cleanup || this.dataService.childNcCreating) {
+                    if (this.ncRecord.ncPo) {
+                        this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
+                    }
+                    this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
+                    this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
+                    this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
+
+                    let ncRecordParams: NcCreateAndUpdateRequestDTO = {};
+                    ncRecordParams.nonconformance = lodash.cloneDeep(this.ncRecord);
+                    if (ncRecordParams.nonconformance.ncDateCreat) {
+                        ncRecordParams.nonconformance.ncDateCreat = frmtDateDetailedToDate(ncRecordParams.nonconformance.ncDateCreat);
+                    } else {
+                        ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? frmtDateDetailedToDate($('#ncDateCreat').val(), true) : null;
+                    }
+                    if (ncRecordParams.nonconformance.dueDate) {
+                        ncRecordParams.nonconformance.dueDate = dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
+                    }
+                    if (ncRecordParams.nonconformance.dateCheckedIn) {
+                        ncRecordParams.nonconformance.dateCheckedIn = frmtDateDetailedToDate(ncRecordParams.nonconformance.dateCheckedIn, true);
+                    }
+                    if (ncRecordParams.nonconformance.dateCheckedOut) {
+                        ncRecordParams.nonconformance.dateCheckedOut = frmtDateDetailedToDate(ncRecordParams.nonconformance.dateCheckedOut, true);
+                    }
+                    if (ncRecordParams.nonconformance.dateReleased) {
+                        ncRecordParams.nonconformance.dateReleased = frmtDateDetailedToDate(ncRecordParams.nonconformance.dateReleased, true);
+                    }
+
+                    ncRecordParams.loginId = this.userData.loginId;
+                    ncRecordParams.businessUnit = this.userData.businessUnit;
+                    ncRecordParams.isNcCreating = this.domain.isNcCreating;
+                    ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
+                    ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
+                    ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
+                    ncRecordParams.paDateCheckedStatus = this.paDateCheckedStatus;
+                    ncRecordParams.isPaCommentsUpdating = this.isPaCommentsUpdating;
+                    if (ncRecordParams.isPaCommentsUpdating) {
+                        ncRecordParams.paComments = this.paUpdatedComments;
+                    }
+                    ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
+                    if (this.domain.isNcCreating || this.domain.isNcUpdating) {
+                        if (this.ncRecord && this.ncRecord.ncLotControlled == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
+                            ncRecordParams.isLotControlled = true;
+                        } else {
+                            ncRecordParams.isLotControlled = false;
+                        }
+
+                        if (this.ncRecord && this.ncRecord.ncSerials == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
+                            ncRecordParams.isSerialized = true;
+                        } else {
+                            ncRecordParams.isSerialized = false;
+                        }
+
+                        if (this.isTraceBySerial == true && this.isTraceByLotDateHeat == true) {
+                            if (this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+                                ncRecordParams.isSerialized = true;
+                                ncRecordParams.isLotControlled = true;
+                            } else {
+                                this.disTraceability = false;
+                            }
+                        } else if (this.isTraceBySerial == true) {
+                            if (this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+                                ncRecordParams.isSerialized = true;
+                            } else {
+                                this.disTraceability = false;
+                            }
+                        } else if (this.isTraceByLotDateHeat == true) {
+                            if (this.traceByLotGridData && this.traceByLotGridData.length > 0) {
+                                ncRecordParams.isLotControlled = true;
+                            }
+                        }
+                        if (ncRecordParams.isSerialized == true) {
+                            this.disSerial = false;
+                        }
+                    }
+                    ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
+                    ncRecordParams.serialMaster = this.serialMasterList;
+                    if (this.serialMasterList && this.serialMasterList.findIndex(item => item.serialNumber) != -1) {
+                        for (let index in this.serialMasterList) {
+                            let snValue = this.serialMasterList[index].serialNumber;
+                            if (snValue) {
+                                snValue = snValue.trim();
+                            }
+
+                            if (snValue && snValue.length > 0) {
+                                ncRecordParams.isSerialized = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (this.dataService.childNcCreating) {
+                        if (this.dataService.previousState == "app.nonconformance.ncdisposition" || this.dataService.previousState == "app.shopfloorexecution.sfenonconformance.sfencdisposition") {
+                            ncRecordParams.createFromDisposition = true;
+                        } else if (this.dataService.previousState == "app.nonconformance.ncdiscrepancy" || this.dataService.previousState == "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy") {
+                            ncRecordParams.createFromDiscrepancy = true;
+                        }
+                        if (this.domain.parentNcData && this.domain.parentNcData.ncsn ) {
+                            ncRecordParams.parentNcsn = this.domain.parentNcData.ncsn;
+                        } else {
+                            ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn;
+                        }
+                        //ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn ? this.dataService.tempNcData.ncRecord.ncsn : this.domain.parentNcData.ncsn;
+                        ncRecordParams.parentNcLetter = this.dataService.tempNcData.ncLetter;
+                        ncRecordParams.parentLineNumber = this.dataService.tempNcData.lineNumber;
+                        ncRecordParams.nonconformance.ncReferenceDoc = this.domain.parentNcData.ncnumber ? this.domain.parentNcData.ncnumber : this.dataService.tempNcData.ncRecord.ncnumber;
+                        ncRecordParams.nonconformance.ncFailChain = this.dataService.tempNcData.ncRecord.ncFailChain ? this.dataService.tempNcData.ncRecord.ncFailChain : this.domain.parentNcData ? this.domain.parentNcData.ncFailChain : null;
+                        //if sends null set this and parent on server side
+                        if (this.dataService.tempNcData.ncRecord.ncFailChainLvl) {
+                            ncRecordParams.nonconformance.ncFailChainLvl = this.dataService.tempNcData.ncRecord.ncFailChainLvl ? this.dataService.tempNcData.ncRecord.ncFailChainLvl + 1 : null;
+                        } else {
+                            if (this.domain.parentNcData) {
+                                ncRecordParams.nonconformance.ncFailChainLvl = this.domain.parentNcData.ncFailChainLvl ? this.domain.parentNcData.ncFailChainLvl + 1 : null;
+                            }
+                        }
+                    }
+                    if (cleanup) {
+                        if (!ncRecordParams.isNcCreating) {
+                            super.saveAndCleanup(ncRecordParams, cleanup);
+                        }
+                    } else {
+                        if (this.domain.dispositionNeedsToBeSaved) {
+                            this.onlySaveDispositionDataOfParentNc().then(()=> {
+                                this.saveNcIdentificationData(ncRecordParams);
+                            });
+                            this.domain.dispositionNeedsToBeSaved = false;
+                        } else {
+                            this.saveNcIdentificationData(ncRecordParams);
+                        }
+                    }
+                }
+            });
+        });
+    }
+
+    saveNcIdentificationData(ncRecordParams: NcCreateAndUpdateRequestDTO): void {
+        if (ncRecordParams.nonconformance.ncPn) {
+            this.dataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
+        }
+        this.ncIdentificationService.saveNcIdentification(ncRecordParams)
+            .subscribe(data => {
+                $log.info('saveNcDataToDb Received: ', data);
+                let message = data.message;
+                if (message) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.getNcRecordInfo(data).then(() => {
+                        //Can not save cutom element data without NCSN
+                        this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
+                            this.dataService.childNcCreating = false;
+                            this.saveCustomDataFromOtherModule = false;
+
+                            super.ncDataWasSaved();
+                            if (this.domain.isShopFloorNc) {
+                                this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                                //TODO Migration find out way to broadCast from root
+                                this.tipSharedService.rootScope.$broadcast('UPDATE_STEP_NC_STATUS');
+                            } else {
+                                if (this.stateParams.isCreateFromOtherMod) {
+                                    this.handleCreatedNcRecordFromOtherMods();
+                                }
+                            }
+                        });
+                    });
+                }
+            });
+    }
+
+    getNcRecordInfo(data: NcCreateAndUpdateRequestDTO): Promise<void> {
+        let reqParams: NonconformanceGetRequestDTO = {
+            "ncnumber":       data && data.nonconformance ? data.nonconformance.ncnumber : this.ncRecord.ncnumber,
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "ncsn":           data && data.nonconformance ? data.nonconformance.ncsn : this.ncRecord.ncsn,
+            "siteCode":       this.ncRecord.siteCode,
+            "supplierNumber": this.ncRecord.ncSupplier,
+            "securityGroups": this.userData.securityGroups
+        };
+        this.isNcUpdating = data ? data.isNcUpdating : this.isNcUpdating;
+        return firstValueFrom(this.ncIdentificationService.getNcRecord(reqParams))
+            .then(ncData => {
+                $log.info("getNcRecord: ", ncData);
+                if (ncData.message) {
+                    this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let self = this;
+                    self.dataLoading = true;
+                    if (this.ncRecord.ncsn) {
+                        this.domain.setNcData(ncData);
+                        this.ncData = this.domain.getNcData();
+                        this.ncRecord = ncData.ncRecord;
+                        this.setHoldRelData();
+
+                        this.updateWithNcRecord(this.ncRecord);
+                        this.formatDate();
+                    } else {
+                        this.domain.setNcData(ncData);
+                        this.ncData = this.domain.getNcData();
+                        this.ncRecord = ncData.ncRecord;
+                        this.addNewNcRecord(this.ncRecord);
+                        this.formatDate();
+                    }
+                    this.setAccess();
+                    this.enableDisableFields();
+                    this.disableNcQtyFld();
+
+                    if (this.isNcUpdating) {
+                        this.updateViews();
+                        this.domain.isNcUpdating = false;
+                        this.isNcUpdating = false;
+                        this.isNcCreating = false;
+                        this.isNcCreateInit = false;
+                        this.paDateCheckedStatus = null;
+                        this.isPaCommentsUpdating = false;
+                        this.paUpdatedComments = null;
+                    } else {
+                        // this.domain.setNcType({});
+                        super.ncDataWasSaved();
+                        if (!this.stateParams.isCreateFromOtherMod) {
+                            super.navigateToPage('ncdiscrepancy');
+                        }
+                    }
+                    if (this.userData.restrictSupplier) {
+                        this.getDefaultContacts();
+                    }
+                    this.userAcceptedAllWarnings = false;
+                    //Updating datasource may fire on change event
+                    setTimeout(() => {
+                        self.dataLoading = false;
+                    }, 250);
+                }
+            });
+    }
+
+    cancelData(): void {
+        this.ncRecord = this.ncData.ncRecord = lodash.cloneDeep(this.ncRecordOrig);
+        this.domain.isNcUpdating = false;
+        this.domain.isNcCreating = false;
+        this.domain.isNcCreateInit = false;
+        this.updateViews();
+        super.navigateToPage('nclist');
+    }
+
+    getDefaultContacts(): void {
+        if (this.ncRecord && this.ncRecord.ncSupplier) {
+            let params: SupplierDefaultContactRequestDTO = {
+                "supplier":     this.ncRecord.ncSupplier,
+                "siteCode":     isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
+                "businessUnit": this.ncRecord.businessUnit
+            };
+
+            this.ncIdentificationService.getSupplierDefaultContacts(params).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.contactList.length > 0) {
+                        this.defaultContacts[0] = data.contactList[0];
+                        if (data.contactList[1]) {
+                            this.defaultContacts[1] = data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly(canEditThisStatus: boolean): void {
+        this.setIsStatusViewOnly(true, canEditThisStatus);
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ];
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        if (this.ncData.message) {
+            this.tipSharedService.messageDialogBoxService.show(this.ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    setIsStatusViewOnly(disabled: boolean, canEditThisStatus: boolean = false): void {
+        if (!canEditThisStatus) {
+            this.isStatusViewOnly = disabled;
+        }
+        if (this.isStatusViewOnly) {
+            if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                super.unlockNc(this.ncRecord.ncsn);
+            }
+        }
+    }
+
+    getIsStatusViewOnly(): boolean {
+        return this.isStatusViewOnly || super.objectIsEmpty(this.ncRecord);
+    }
+
+    doFocus(): void {
+        if (this.focusId) { //set focus for validation.
+            if (this.focusId == 'ncRcvrWoPn') {
+                this.focusId = 'workOrder';
+            }
+            super.doFocus(this.focusId);
+            this.focusId = "";
+        }
+    }
+
+    isElementValid(element: TipQaUiElement): void {
+        $log.info("isElementValid --> " + element);
+
+        if (element.isRequired &&
+            ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
+              (element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') ||
+                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.ncRecord[element.id])) ||
+                (
+                    !element.isCustomElement && element.elementType == 'number' &&
+                    (
+                        ((element.minimum == null || element.minimum == undefined) && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] <= 0)) ||
+                        (typeof element.minimum === 'number' && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] < element.minimum))
+                    )))) {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.validData = false;
+            if (this.focusId == "") {
+                if (element.elementType == 'number') {
+                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                }
+                if (element.isCustomElement) {
+                    this.warningMessage = this.warningMessage.replace("%1%", element.label);
+                } else {
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                }
+                this.focusId = element.id as string;
+            }
+        } else {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
+        }
+    }
+
+    validateRequiredFields(): Promise<boolean> {
+        this.validData = true;
+        this.focusId = "";
+
+        return new Promise((resolve) => {
+            this.criticalView.forEach((element) => {
+                this.isElementValid(element);
+            });
+    
+            this.quantityView.forEach((element) => {
+                this.isElementValid(element);
+            });
+    
+            this.partView.forEach((element) => {
+                this.isElementValid(element);
+            });
+    
+            this.standardView.forEach((element) => {
+                this.isElementValid(element);
+            });
+    
+            this.popupView.forEach((element) => {
+                this.isElementValid(element);
+            });
+    
+            if (!this.validData) {
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
+            }
+    
+            if (this.ncRecord.ncQtyNc > this.ncRecord.ncLotQty) {
+                this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = true;
+                this.lookUpUIElementById.get("ncLotQty").drawRedBorder = true;
+                this.warningMessage = this.vari[0].NC_QTY_GREATER_THAN_LOT_QTY;
+                this.focusId = 'ncQtyNc';
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
+            } else {
+                this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = false;
+            }
+    
+            if (this.ncRecord.ncQtyInsp > this.ncRecord.ncLotQty) {
+                this.lookUpUIElementById.get("ncQtyInsp").drawRedBorder = true;
+                this.lookUpUIElementById.get("ncLotQty").drawRedBorder = true;
+                this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_LOT_QTY;
+                this.focusId = 'ncQtyInsp';
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
+            } else {
+                this.lookUpUIElementById.get("ncQtyInsp").drawRedBorder = false;
+            }
+    
+            // 40756 - If supplier validation type set to "N" and supplier is not null then a site code is required.
+            if ( this.userData && (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') && this.ncType && ('N' == this.ncType.snValidate)) {
+                if (this.ncRecord.ncSupplier != "" && this.ncRecord.ncSupplier != undefined && (this.ncRecord.siteCode == null || this.ncRecord.siteCode == "")) {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    resolve(false);
+                }
+            }
+    
+            if (this.ncRecord.ncSummary && this.ncRecord.ncSummary.length > 255) {
+                this.warningMessage = this.vari[0].NC_SUMMARY_IS_TOO_LONG;
+                this.focusId = 'ncSummary';
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
+            }
+    
+            if (!this.isOwnerValid) {
+                let warningMessage = this.getVariMessage("INVALID_OWNER");
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
+            }
+    
+            if (this.ncType && this.ncType.validateRouting && 'N' != this.ncType.validateRouting) {
+                this.isValidRouting().then(validRouting => {
+                    resolve(validRouting);
+                });
+            } else {
+                resolve(true);
+            }
+
+        });
+
+    }
+
+    isValidRouting(): Promise<boolean> {
+        let params: GetGWorkOrderOperationStepsListRequestDTO = {
+            "workOrder":     this.ncRecord.workOrder,
+            "operationCode": this.ncRecord.operationCode,
+            "stepOrder":     this.ncRecord.stepOrder,
+            "stepOrderSub":  this.ncRecord.stepOrderSub,
+            "businessUnit":  this.userData.businessUnit
+        };
+        return firstValueFrom(this.ncIdentificationService.getWorkOrderOperationStepsListFindForm(params)).then(data => {
+            $log.info("Received for getWorkOrderOperationStepsListFindForm call ", data);
+            if (data.message) {
+                if (data.message == "INVALID_ROUTING_MESSAGE") {
+                    let warningMessage = this.vari[0].INVALID_ROUTING_MESSAGE;
+                    if ('M' == this.ncType.validateRouting) {
+                        warningMessage = warningMessage + this.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE;
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return true;
+                                } else {
+                                    return false;
+                                }
+                            });
+                    } else if ('P' == this.ncType.validateRouting) {
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    }
+                } else {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+            } else {
+                this.ncRecord.operationCode = data.operationCode;
+                this.ncRecord.stepOrder = data.stepOrder;
+                this.ncRecord.stepOrderSub = data.stepOrderSub;
+                return true;
+            }
+        });
+    }
+
+    setTraceableByPart(partObject: PartNumberValidationResponseDTO): void {
+        this.isTraceBySerial = partObject.traceBySerialNumber == 'T';
+        let traceByLot = partObject.traceByLotCode == 'T';
+        let traceByDate = partObject.traceByDateCode == 'T';
+        let traceByHeat = partObject.traceByHeatCode == 'T';
+        this.isTraceByLotDateHeat = traceByLot || traceByDate || traceByHeat;
+        this.isTraceByNone = !(this.isTraceBySerial || this.isTraceByLotDateHeat);
+    }
+
+    popUpTracebilityModal(): void {
+        if (this.partInfo) {
+            this.setTraceabilityDisabled(this.partInfo);
+        }
+        if (!this.domain.isNcCreateInit) {
+            if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T") {
+                this.isTraceBySerial = true;
+                this.isTraceByLotDateHeat = true;
+                this.isTraceByNone = false;
+            } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncSerials == "T") {
+                this.isTraceBySerial = true;
+                this.isTraceByLotDateHeat = false;
+                this.isTraceByNone = false;
+            } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T") {
+                this.isTraceBySerial = false;
+                this.isTraceByLotDateHeat = true;
+                this.isTraceByNone = false;
+            } else {
+                this.isTraceBySerial = false;
+                this.isTraceByLotDateHeat = false;
+                this.isTraceByNone = true;
+            }
+            if (this.ncType && this.ncType.promptForTraceability == 'T') {
+                showModal('#tracebility');
+            } else {
+                this.clickOkOnTraceModal();
+            }
+            return;
+        }
+        this.workOrderSerials = [];
+        let self = this;
+        if (this.ncRecord.workOrder) {
+            let foundSerial = false;
+            let params = {
+                "partNumber":   this.ncRecord.ncPn,
+                "workOrder":    this.ncRecord.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.tipSharedService.angularDataService.findSerialAssignList(params).subscribe(data => {
+                $log.info("getWoSerialNumbers: ", data);
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    for (let entry of data.serialAssignList) {
+                        let serialNumObj: SerialNumberObjectType = {
+                            "serialNumber": entry.serialnum,
+                            "isScrapped":   entry.isScrapped
+                        };
+                        self.workOrderSerials.push(serialNumObj);
+                        foundSerial = true;
+                    }
+                    console.log(`SERIALS: ${JSON.stringify(self.workOrderSerials)}`);
+                    if (foundSerial) {
+                        self.isTraceBySerial = true;
+                        if (self.isTraceByLotDateHeatDisabled) {
+                            self.isTraceByLotDateHeat = true;
+                        } else {
+                            self.isTraceByLotDateHeat = false;
+                        }
+                        self.isTraceByNone = false;
+                    } else if (this.partInfo) {
+                        this.setTraceableByPart(this.partInfo);
+                    } else {
+                        self.isTraceBySerial = false;
+                        self.isTraceByLotDateHeat = false;
+                        this.isTraceByNone = true;
+                        if (self.isTraceByLotDateHeatDisabled) {
+                            self.isTraceByLotDateHeat = true;
+                            self.isTraceByNone = false;
+                        }
+                        if (self.isTraceBySerialDisabled) {
+                            self.isTraceBySerial = true;
+                            self.isTraceByNone = false;
+                        }
+                    }
+                    if (self.ncType && self.ncType.promptForTraceability == 'T') {
+                        showModal('#tracebility');
+                    } else {
+                        self.clickOkOnTraceModal();
+                    }
+                }
+            });
+        } else if (this.partInfo) {
+            this.setTraceableByPart(this.partInfo);
+            if (self.ncType && self.ncType.promptForTraceability == 'T') {
+                showModal('#tracebility');
+            } else {
+                self.clickOkOnTraceModal();
+            }
+        } else if (this.clickTraceabilityModal) {
+            showModal('#traceByLot');
+            this.loadTraceByLotGrid();
+        } else {
+            this.isTraceBySerial = false;
+            this.isTraceByLotDateHeat = false;
+            this.isTraceByNone = true;
+            if (this.isTraceByLotDateHeatDisabled) {
+                this.isTraceByLotDateHeat = true;
+                this.isTraceByNone = false;
+            }
+            if (this.isTraceBySerialDisabled) {
+                this.isTraceBySerial = true;
+                this.isTraceByNone = false;
+            }
+            if (this.ncType && this.ncType.promptForTraceability == 'T') {
+                showModal('#tracebility');
+            } else {
+                this.clickOkOnTraceModal();
+            }
+        }
+    }
+
+    assignSerial(): void {
+        this.assigned = [];
+        this.unassigned = [];
+        if (!this.disSerial) {
+            for (let i = 0; i < this.workOrderSerials.length; i++) {
+                let isAssigned = false;
+                let obj = this.workOrderSerials[i];
+                for (let j = 0; j < this.ncSerialMasterList.length; j++) {
+                    if (obj.serialNumber == this.ncSerialMasterList[j].sn) {
+                        isAssigned = true;
+                        var assignSn = this.ncSerialMasterList[j].sn;
+                        break;
+                    } else {
+                        isAssigned = false;
+                    }
+                }
+                if (isAssigned) {
+                    this.assigned.push(assignSn);
+                } else {
+                    this.unassigned.push(obj.serialNumber);
+                }
+            }
+        } else {
+            for (let i = 0; i < this.workOrderSerials.length; i++) {
+                let obj = this.workOrderSerials[i];
+                this.unassigned.push(obj.serialNumber);
+            }
+        }
+        let minLeft = 0;
+        let minRight = this.ncRecord.ncQtyNc;
+        let scrapStatusBySerial = {};
+        for (let key in this.workOrderSerials) {
+            scrapStatusBySerial[this.workOrderSerials[key].serialNumber] = this.workOrderSerials[key].isScrapped;
+        }
+        if ( this.unassigned.length == 1 && this.assigned.length == 0 ) {   //Auto assign if there is only 1 serial #36941
+            this.assigned.push(this.unassigned[0]);
+            this.unassigned = [];
+            this.twoPaneDone(true, false);
+        } else {
+            this.assignedTemp = lodash.cloneDeep(this.assigned);
+            this.unassignedTemp = lodash.cloneDeep(this.unassigned);
+            let lrparams: TipTwoPaneFormParamType = {
+                "title":               this.vari[0].ALLOCATED_SN_FROM_WO,
+                "itemOneTitle":        this.vari[0].PART_NUMBER,
+                "itemOne":             this.ncRecord.ncPn,
+                "itemTwoTitle":        this.vari[0].WORK_ORDER,
+                "itemTwo":             this.ncRecord.workOrder,
+                "leftTitle":           this.vari[0].UNASSIGNED,
+                "leftItems":           this.unassignedTemp,
+                "rightTitle":          this.vari[0].ASSIGNED,
+                "rightItems":          this.assignedTemp,
+                "minLeft":             minLeft,
+                "minRight":            minRight,
+                "scrapStatusBySerial": scrapStatusBySerial
+            };
+            this.tipTwoPaneForm.openTwoPaneForm(lrparams);
+        }
+    }
+
+    tracebilityModal(): void {
+        this.popUpTracebilityModal();
+    }
+
+    updateSerial(): void {
+        this.isSerialUpdating = true;
+        this.getSerialWo();
+    }
+
+    //should be getting serials from gserialassign not nctransaction
+    getSerialWo(): void {
+        if (this.ncRecord.workOrder && this.ncRecord.ncsn) {
+            let params = {
+                "ncsn":         this.ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.workOrderSerials = [];
+            this.ncIdentificationService.getGSerialAssignRecordsForWos(params).subscribe(data => {
+                $log.info("getWoSerialNumbers: ", data);
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    for (let entry of data.serialList) {
+                        let serialNumObj: SerialNumberObjectType = {
+                            "serialNumber": entry.serialnum
+                        };
+                        this.workOrderSerials.push(serialNumObj);
+                    }
+                    this.getSerialCreate();
+                }
+            });
+        } else {
+            this.getSerialCreate();
+        }
+    }
+
+    createSerial(): void {
+        //Modal for Serial Number generation
+        this.disOkRemoveSerialBtn = true;
+        showModal('#traceBySerial');
+        this.ncPn = this.ncRecord.ncPn;
+        this.loadTraceBySerialGrid();
+    }
+
+    getSerialCreate(): void {
+        let params: NonconformanceGetRequestDTO = {
+            "ncsn":         this.ncRecord.ncsn,
+            "businessUnit": this.ncRecord.businessUnit,
+        };
+
+        this.ncIdentificationService.getNcSerialCreate(params).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.ncSerialCreateList = data.ncSerialCreateList;
+                this.ncSerialMasterList =  data.ncSerialMasterList;
+                if (this.isTraceabilityUpdating) {
+                    if (!this.disTraceability && this.ncSerialCreateList && this.ncSerialCreateList.length > 0 ) {
+                        // this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
+                        // angular.element('#warningMessNcIdent').modal('show');
+                        // this.traceByLotGridCanEdit = false;
+                    } else {
+                        this.clickTraceabilityModal = true;
+                    }
+                    showModal('#traceByLot');
+                    this.loadTraceBySerialGridData();
+                    this.loadTraceByLotGrid();
+                } else if (this.isSerialUpdating) {
+                    if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
+                        this.assignSerial();
+                    } else {
+                        this.createSerial();
+                    }
+                }
+                this.isTraceabilityUpdating = false;
+                this.isSerialUpdating = false;
+            }
+        });
+    }
+
+    assignTracebility(): void {
+        this.setDomainTracebility();
+        if (this.isTraceBySerial == true && this.isTraceByLotDateHeat == false) {
+            if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
+                this.assignSerial();
+            } else {
+                this.createSerial();
+            }
+        } else if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == true) {
+            //Modal for Heat,Lot and Date Code
+            showModal('#traceByLot');
+            this.loadTraceByLotGrid();
+        } else if (this.isTraceBySerial == true && this.isTraceByLotDateHeat == true) {
+            //Modal for both
+            this.ncPn = this.ncRecord.ncPn;
+            if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
+                this.assignSerial();
+            } else {
+                this.createSerial();
+            }
+        } else if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false) {
+            this.serialMasterList = [];
+            this.saveNcDataToDb();
+        }
+    }
+
+    clickOkOnTraceModal(): void {
+        hideModal('#tracebility');
+        this.workOrderLotInteg = false;
+        if (this.domain.isNcCreateInit) {
+            if ((this.domain.isShopFloorNc || !this.stateParams.isCreateFromOtherMod)
+                && this.partInfo && this.partInfo.traceByLotCode === 'T'
+                && this.domain.ncType.invokeTraceControl != 'N'
+                && !isNullOrEmpty(this.ncRecord.workOrder)
+                && !isNullOrEmpty(this.ncRecord.lotCode)) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_NC"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        let element = {
+                            "serialNumber": null,
+                            "lotCode":      this.ncRecord.lotCode,
+                            "dateCode":     null,
+                            "heatCode":     null,
+                            "quantity":     this.ncRecord.ncQtyNc,
+                            "transactSn":   0
+                        };
+                        this.traceByLotGridData = [];
+                        this.traceByLotGridData.push(element);
+                        this.workOrderLotInteg = true;
+                        this.assignTracebility();
+                    } else {
+                        this.assignTracebility();
+                    }
+                });
+            } else {
+                this.assignTracebility();
+            }
+        } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T") {
+            if (this.isTraceByLotDateHeat == true && this.isTraceBySerial == true) {
+                this.isTraceabilityUpdating = true;
+                this.traceByLotGridCanEdit = true;
+                this.getSerialCreate();
+            } else if (this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+                let warningMessage = this.vari[0].PLEASE_REMOVE_SERIAL_OR_TRACEABILITY_ASSIGNED;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        this.popUpTracebilityModal();
+                    }
+                });
+            } else {
+                this.domain.isNcUpdating = true;
+                this.assignTracebility();
+            }
+        } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncSerials == "T") {
+            if (this.isTraceByLotDateHeat == false && this.isTraceBySerial == true) {
+                this.updateSerial();
+            } else if (this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+                let warningMessage = this.vari[0].SERIAL_NUMS_ARE_ASSIGNED;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        this.popUpTracebilityModal();
+                    }
+                });
+            } else {
+                this.domain.isNcUpdating = true;
+                this.assignTracebility();
+            }
+        } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T") {
+            if (this.isTraceByLotDateHeat == true && this.isTraceBySerial == false) {
+                this.isTraceabilityUpdating = true;
+                this.traceByLotGridCanEdit = true;
+                this.getSerialCreate();
+            } else if (this.traceByLotGridData && this.traceByLotGridData.length > 0) {
+                let warningMessage;
+                if (this.isTraceByNone == true) {
+                    warningMessage = this.vari[0].PLEASE_REMOVE_SERIAL_OR_TRACEABILITY_ASSIGNED;
+                } else {
+                    warningMessage = this.vari[0].CANNOT_SERIALIZE_LOT_CONTROLLED_A + '\n' +
+                                    this.vari[0].CANNOT_SERIALIZE_LOT_CONTROLLED_B + '\n' +
+                                    this.vari[0].CANNOT_SERIALIZE_LOT_CONTROLLED_C + '\n' +
+                                    this.vari[0].CANNOT_SERIALIZE_LOT_CONTROLLED_D;
+                }
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        this.popUpTracebilityModal();
+                    }
+                });
+            } else {
+                this.domain.isNcUpdating = true;
+                this.assignTracebility();
+            }
+        } else {
+            this.domain.isNcUpdating = true;
+            this.assignTracebility();
+        }
+    }
+
+    setDomainTracebility(): void {
+        this.domain.setIsNcSerialized(this.isTraceBySerial);
+        this.domain.setIsNcLotControlled(this.isTraceByLotDateHeat);
+        this.domain.setIsNcNonTraceble(this.isTraceByNone);
+    }
+
+    traceByLotCancel(): void {
+        this.workOrderLotInteg = false;
+        if (this.partInfo && this.partInfo.isValid) {
+            if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                if (this.partInfo.traceByLotCode == 'T' || this.partInfo.traceByDateCode == 'T' || this.partInfo.traceByHeatCode == 'T') {
+                    let failures = [];
+                    if (!this.traceByLotGridData || !this.traceByLotGridData.length) {
+                        if (this.partInfo.traceByLotCode == 'T') {
+                            failures.push(this.getVariMessage('LOT_CODE'));
+                        }
+                        if (this.partInfo.traceByDateCode == 'T') {
+                            failures.push(this.getVariMessage('DATE_CODE'));
+                        }
+                        if (this.partInfo.traceByHeatCode == 'T') {
+                            failures.push(this.getVariMessage('HEAT_CODE'));
+                        }
+                    } else {
+                        for (let item of this.traceByLotGridData) {
+                            if (this.partInfo.traceByLotCode == 'T') {
+                                if (!item.lotCode) {
+                                    if (failures.indexOf(this.getVariMessage('LOT_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('LOT_CODE'));
+                                    }
+                                }
+                            }
+                            if (this.partInfo.traceByDateCode == 'T') {
+                                if (!item.dateCode) {
+                                    if (failures.indexOf(this.getVariMessage('DATE_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('DATE_CODE'));
+                                    }
+                                }
+                            }
+                            if (this.partInfo.traceByHeatCode == 'T') {
+                                if (!item.heatCode) {
+                                    if (failures.indexOf(this.getVariMessage('HEAT_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('HEAT_CODE'));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (failures.length > 0) {
+                        let failureString = failures.join(', ');
+                        let template;
+                        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                            template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
+                            this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
+                            this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.traceByLotOk(true);
+                                }
+                            });
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    traceByLotOk(disableValidateLot: boolean = false): void {
+        this.workOrderLotInteg = false;
+        if (!this.traceByLotGridCanEdit) {
+            hideModal('#traceByLot');
+            this.traceByLotGridCanEdit = true;
+            return;
+        }
+        let dataGrid = this.traceByLotGrid.getGridInstance();
+        $log.info('traceByLotOk');
+        dataGrid.saveEditData().then(() => {
+            if (!disableValidateLot) {
+                this.validateTraceByLot().then(success => {
+                    if (success) {
+                        hideModal('#traceByLot');
+                        if (!this.disTraceability) {
+                            this.domain.isNcUpdating = true;
+                            this.isNcUpdating = true;
+                        }
+                        this.populateNcSerialMaster(this.traceByLotGridData);
+                        this.saveNcDataToDb();
+                    }
+                });
+            } else {
+                if (this.miniValidateTraceByLot()) {
+                    hideModal('#traceByLot');
+                    if (!this.disTraceability) {
+                        this.domain.isNcUpdating = true;
+                        this.isNcUpdating = true;
+                    }
+                    this.populateNcSerialMaster(this.traceByLotGridData);
+                    this.saveNcDataToDb();
+                }
+            }
+        });
+    }
+
+    traceBySerialCancel(): void {
+        if (this.partInfo && this.partInfo.isValid) {
+            if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                if (this.partInfo.traceBySerialNumber == 'T') {
+                    if (!this.traceBySerialGridData || !this.traceBySerialGridData.length) {
+                        let failureString = this.getVariMessage('SERIAL_NUMBER');
+                        let template;
+                        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                            template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
+                            this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
+                            this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.traceBySerialOk(true, true);
+                                }
+                            });
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    traceBySerialOk(disableValidateSerial: boolean = false, confirm: boolean = false): void {
+        if (this.traceBySerialGridData.length == 0 && !confirm) {
+            this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.traceBySerialOk(false, true)
+                }
+            });
+        } else {
+            // validation
+            if (!this.disSerial) {
+                this.domain.isNcUpdating = true;
+                this.isNcUpdating = true;
+            }
+            $log.info('traceBySerialOk');
+            if (!disableValidateSerial) {
+                this.validateTraceBySerial().then(success => {
+                    if (success) {
+                        hideModal('#traceBySerial');
+                        this.processNextFromSerialModel();
+                    }
+                });
+            } else {
+                if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                            this.warningMessForSerialClickOk();
+                        } else {
+                            this.warningMessForSerialClickCancel();
+                        }
+                    });
+                    hideModal('#traceBySerial');
+                } else {
+                    if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
+                        this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+                    }
+                    this.processNextFromSerialModel();
+                }
+            }
+        }
+    }
+
+    twoPaneDone(autoAssign?: boolean, confirm?: boolean): void {
+        $log.info("twoPaneDone");
+        let transactSnBySerial = {};
+        let serialByTransactSn = {};
+        if (this.ncSerialMasterList && this.ncSerialMasterList.length > 0) {
+            for ( let i = 0; i < this.ncSerialMasterList.length; i++ ) {
+                serialByTransactSn[this.ncSerialMasterList[i].ncTransactSn] = this.ncSerialMasterList[i].sn;
+                transactSnBySerial[this.ncSerialMasterList[i].sn] = this.ncSerialMasterList[i].ncTransactSn;
+            }
+        }
+        if (this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
+            for ( let k = 0; k < this.ncSerialCreateList.length; k++ ) {
+                if ( this.unassignedTemp.includes(serialByTransactSn[this.ncSerialCreateList[k].ncTransactSn])) {
+                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
+            }
+        }
+        if (!autoAssign) { //If autoAssign then we already have updated assigned and unassigned list
+            this.assigned = lodash.cloneDeep(this.assignedTemp);
+            this.unassigned = lodash.cloneDeep(this.unassignedTemp);
+        }
+        this.traceBySerialGridData = [];
+        for (let i = 0; i < this.assigned.length; i++) {
+            let obj = {
+                "serialNumber": this.assigned[i],
+                "transactSn":   transactSnBySerial[this.assigned[i]]
+            };
+            this.traceBySerialGridData.push(obj);
+        }
+
+        if (this.traceBySerialGridData.length == 0 && !confirm) {
+            this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.twoPaneDone(false, true)
+                }
+            });
+            return;
+        }
+
+        if (!this.disSerial) {
+            this.domain.isNcUpdating = true;
+            this.isNcUpdating = true;
+        }
+        this.processNextFromSerialModel();
+    }
+
+    processNextFromSerialModel(): void {
+        if (this.traceBySerialGridData.length != 0) {
+            this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+        } else {
+            this.isTraceBySerial = false;
+        }
+        this.populateNcSerialMaster(this.traceBySerialGridData);
+        if (this.isTraceByLotDateHeat) {
+            hideModal('#traceBySerial');
+            showModal('#traceByLot');
+            this.loadTraceByLotGrid();
+        } else {
+            this.saveNcDataToDb();
+        }
+    }
+
+    traceBySerialClick(): void {
+        this.isTraceByNone = false;
+        if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false) {
+            this.isTraceByNone = true;
+        }
+    }
+
+    traceByLotClick(): void {
+        this.isTraceByNone = false;
+        if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false) {
+            this.isTraceByNone = true;
+        }
+    }
+
+    noTrace(): void {
+        this.isTraceBySerial = false;
+        this.isTraceByLotDateHeat = false;
+        if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false && this.isTraceByNone == false) {
+            this.isTraceByNone = true;
+        }
+    }
+
+    addSerialsFromFile(): void {
+        this.invalidSerialRange = false;
+        getSerialsFromFile().then((serials: string[]) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": [],
+                    "quantity":              -1,
+                    "serialPattern":         this.serialPattern,
+                    "moduleType":            'NC',
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.ncIdentificationService.validateSerialNumbers(params).subscribe(data => {
+                    if (data.message) {
+                        this.invalidSerialRange = true;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.message);
+                        if (data.message == 'SERIAL_IS_TOO_LONG') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.errorSerial);
+                        } else if (data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.errorSerial);
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
+                        }
+                    } else {
+                        for (let serial of data.serialNumbers) {
+                            this.traceBySerialGridData.push({
+                                "serialNumber": serial
+                            });
+                            this.disOkRemoveSerialBtn = false;
+                        }
+                        this.numberOfSn = this.traceBySerialGridData.length;
+                    }
+                });
+            }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
+        });
+    }
+
+    generateSerialNums(): void {
+        let serialsList = this.traceBySerialGridData;
+        let params: SerialNumberRangeRequestDTO = {
+            "serialPattern":  this.serialPattern,
+            "startingSerial": this.startSerialNum,
+            "endingSerial":   this.endSerialNum,
+            "quantity":       0
+        };
+
+        this.ncIdentificationService.getSerialNumberRange(params).subscribe(data => {
+            this.invalidSerialRange = false;
+            this.invalidSerialRangeMessage = '';
+
+            if (data.message) {
+                this.invalidSerialRange = true;
+                switch (data.messageCode) {
+                    case 1: {
+                        let msg = this.vari[0].SN_END_MATCH_EXPECTED;
+                        this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
+                        break;
+                    }
+                    case 2:
+                        this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
+                        break;
+                    case 3:
+                        this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
+                        break;
+                    case 5:
+                        this.invalidSerialRangeMessage = data.message + " " + data.messageText;
+                        break;
+                    case 6:
+                        this.invalidSerialRangeMessage = this.vari[0][data.message] + " " + data.messageText;
+                        break;
+                    default:
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.message);
+                }
+            } else {
+                let serialNum = '';
+                for (let i = 0; i < data.serialNumbers.length; i++) {
+                    serialNum = data.serialNumbers[i];
+                    let serialNumObj = {
+                        "serialNumber": serialNum
+                    };
+                    serialsList.push(serialNumObj);
+                    this.disOkRemoveSerialBtn = false;
+                }
+
+                this.traceBySerialGridData = serialsList;
+                this.numberOfSn = this.traceBySerialGridData.length;
+            }
+        });
+    }
+
+    removeSerialNum(): void {
+        if (this.traceBySerialGridSelectedData) {
+            if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0 && this.traceBySerialGridSelectedDataByTransSn && this.traceBySerialGridSelectedDataByTransSn.length > 0) {
+                for ( let k = 0; k < this.ncSerialCreateList.length; k++ ) {
+                    if ( this.traceBySerialGridSelectedDataByTransSn.includes(this.ncSerialCreateList[k].ncTransactSn)) {
+                        this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return;
+                    }
+                }
+            }
+            this.traceBySerialGridData = this.traceBySerialGridData.filter(element => !this.traceBySerialGridSelectedData.includes(element.serialNumber));
+            this.numberOfSn = this.traceBySerialGridData.length;
+            this.traceBySerialGrid.getGridInstance().refresh();
+        } else {
+            this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    clearTraceBySerialFields (): void {
+        this.serialPattern = null;
+        this.startSerialNum = null;
+        this.endSerialNum = null;
+    }
+
+    validateTraceBySerial(): Promise<boolean> {
+        if (this.traceBySerialGridData.length == 0) {
+            if (this.domain.ncTypeObject.invokeTraceControl == 'M') {
+                let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
+                return this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", this.getVariMessage('SERIAL_NUMBER')), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                });
+            } else if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
+                return this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", this.getVariMessage('SERIAL_NUMBER')), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    return false;
+                });
+            }
+        }
+        if (this.traceBySerialGridData.length <= this.ncRecord.ncLotQty) {
+            if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
+                this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+            }
+            return Promise.resolve(true);
+        } else {
+            hideModal('#traceBySerial');
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    this.warningMessForSerialClickOk();
+                } else {
+                    this.warningMessForSerialClickCancel();
+                }
+            });
+            return Promise.resolve(false);
+        }
+    }
+
+    miniValidateTraceByLot(): boolean {
+        if (this.traceByLotGridData.length > 0) {
+            let quantity = 0;
+            for (let i = 0; i < this.traceByLotGridData.length; i++) {
+                let warningMessage = null;
+                if (this.traceByLotGridData[i].quantity == null) {
+                    warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
+                }
+                if (warningMessage != null) {
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                            showModal('#traceByLot');
+                        }
+                    });
+                    return false;
+                }
+                quantity = quantity + this.traceByLotGridData[i].quantity;
+            }
+            if (quantity > this.ncRecord.ncQtyNc) {
+                hideModal('#traceByLot');
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        this.warningMessForLotClickOk();
+                    }
+                });
+                return false;
+            }
+            return true;
+        } else {
+            return true;
+        }
+    }
+
+    validateTraceByLot(): Promise<boolean> {
+        let quantity = 0;
+        for (let i = 0; i < this.traceByLotGridData.length; i++) {
+            let warningMessage = null;
+            if (this.traceByLotGridData[i].quantity == null) {
+                warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
+            }
+            if (warningMessage != null) {
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        showModal('#traceByLot');
+                    }
+                });
+                return Promise.resolve(false);
+            }
+            quantity = quantity + this.traceByLotGridData[i].quantity;
+        }
+        if (this.traceByLotGridData.length > 0 && quantity > this.ncRecord.ncQtyNc) {
+            hideModal('#traceByLot');
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    this.warningMessForLotClickOk();
+                }
+            });
+            return Promise.resolve(false);
+        }
+        if (this.partInfo && this.partInfo.isValid) {
+            if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                if (this.partInfo.traceByLotCode == 'T' || this.partInfo.traceByDateCode == 'T' || this.partInfo.traceByHeatCode == 'T') {
+                    let failures = [];
+                    if (!this.traceByLotGridData || !this.traceByLotGridData.length) {
+                        if (this.partInfo.traceByLotCode == 'T') {
+                            failures.push(this.getVariMessage('LOT_CODE'));
+                        }
+                        if (this.partInfo.traceByDateCode == 'T') {
+                            failures.push(this.getVariMessage('DATE_CODE'));
+                        }
+                        if (this.partInfo.traceByHeatCode == 'T') {
+                            failures.push(this.getVariMessage('HEAT_CODE'));
+                        }
+                    } else {
+                        for (let item of this.traceByLotGridData) {
+                            if (this.partInfo.traceByLotCode == 'T') {
+                                if (!item.lotCode) {
+                                    if (failures.indexOf(this.getVariMessage('LOT_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('LOT_CODE'));
+                                    }
+                                }
+                            }
+                            if (this.partInfo.traceByDateCode == 'T') {
+                                if (!item.dateCode) {
+                                    if (failures.indexOf(this.getVariMessage('DATE_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('DATE_CODE'));
+                                    }
+                                }
+                            }
+                            if (this.partInfo.traceByHeatCode == 'T') {
+                                if (!item.heatCode) {
+                                    if (failures.indexOf(this.getVariMessage('HEAT_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('HEAT_CODE'));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (failures.length > 0) {
+                        let failureString = failures.join(', ');
+                        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                            let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
+                            this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            return Promise.resolve(false);
+                        } else {
+                            let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
+                            return this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                            });
+                        }
+                    } else {
+                        return Promise.resolve(true);
+                    }
+                } else {
+                    return Promise.resolve(true);
+                }
+            } else {
+                return Promise.resolve(true);
+            }
+        } else {
+            return Promise.resolve(true);
+        }
+    }
+
+    warningMessForLotClickOk(): void {
+        showModal('#traceByLot');
+    }
+
+    warningMessForSerialClickCancel(): void {
+        showModal('#traceBySerial');
+    }
+
+    warningMessForSerialClickOk(): void {
+        if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
+            showModal('#traceBySerial');
+        } else if (this.traceBySerialGridData.length < this.ncRecord.ncQtyNc) {
+            if (this.traceBySerialGridData.length == 0) {
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].SERIAL_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        this.warningMessForSerialRequiredClickOk();
+                    }
+                });
+            } else {
+                this.processNextFromSerialModel();
+            }
+        }
+    }
+
+    warningMessForSerialRequiredClickOk(): void {
+        showModal('#traceBySerial');
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayoutNc(): void {
+        //let self = this;
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements(this.getIsStatusViewOnly() || this.isFromNcUIConfig);
+        Promise.all([ loadCustomElementPromise ]).then(() => {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     this.ncType.typeCode,
+                "typeRev":      this.ncType.typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout(params).then(result => {
+                if (result && lodash.isString(result.layoutObject)) {
+                    let uiLayoutObj = JSON.parse(result.layoutObject);
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ]);
+                        if (uiLayoutObj.criticalView) {
+                            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.quantityView) {
+                            this.quantityView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.standardView) {
+                            this.standardView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.partView) {
+                            this.partView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.partView, this.partView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView) {
+                            this.ncDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.ncDrawerView, allSavedElements, allDefaultElements);
+                            this.originalNcDrawerView = [];
+                            this.ncDrawerView.forEach(drawerRecord => {
+                                this.originalNcDrawerView.push(drawerRecord);
+                            });
+                        }
+                        if (uiLayoutObj.popupView) {
+                            this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+                        }
+                    }
+                } else {
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.ncType.typeCode);
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
+                    }
+                }
+                this.setEmptyDataSourceIfNullAndDefaultValues();
+                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ];
+                this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
+                this.setAccess();
+                this.enableDisableFields();
+                if (!this.isFromNcUIConfig) {
+                    if (this.userData.restrictCustomer) {
+                        this.lookUpUIElementById.get('customerNumber').showSearch = false;
+                    } else if (this.ncType.lockCustomerNumber != 'T') {
+                        this.lookUpUIElementById.get('customerNumber').isReadOnly = this.isFieldReadOnly('editCustomerWoReverse') || this.readOnlyBasedOnSupplier('customerNumber');
+                    }
+                    if (this.ncType.lockDueDate != 'T') {
+                        this.lookUpUIElementById.get('dueDate').isReadOnly = this.isDueDateReadOnly();
+                    }
+                    this.lookUpUIElementById.get('owner').isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
+                }
+
+                if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
+                    this.setScreenViewOnly(false);
+                }
+
+                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly(false);
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                }
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
+                            }
+                        }
+                    });
+                    super.setHeaderInfo(this.ncRecord);
+                }
+                if (this.isFromNcUIConfig) {
+                    this.uiConfigSetup(); //Only for NcType maintenance
+                }
+                this.loadCustomElementsData();
+                this.updateViews();
+                if (this.loadCustomDataFromOtherModule) {
+                    if (this.stateParams.ncDataInfo && this.stateParams.ncDataInfo.ncRecordParams && this.stateParams.ncDataInfo.ncRecordParams.customElementsData && this.stateParams.ncDataInfo.ncRecordParams.customElementsData.length > 0) {
+                        let moduleNameforMemoText = this.stateParams.ncDataInfo.ncRecordParams.fromModuleName ? this.stateParams.ncDataInfo.ncRecordParams.fromModuleName : "NC";
+                        this.assignCustomDataToElement(this.stateParams.ncDataInfo.ncRecordParams.customElementsData, false, moduleNameforMemoText, this.loadCustomDataFromOtherModule);
+                    }
+                    this.loadCustomDataFromOtherModule = false;
+                }
+                this.showHideQtySection();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            });
+        });
+    }
+
+    setAccess(): void {
+        if (this.isFromNcUIConfig) {
+            this.setIsStatusViewOnly(true);
+        } else {
+            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus &&
+                                    (this.domain.isNcCreating || !this.ncData.recordAlreadyLocked) && this.domain.relatedNcTypeAllowsEdit);
+            this.canEditWithoutReverse = false;
+            this.canEditThisStatus = false;
+            if (userCanEdit) {
+                this.canEditThisStatus = (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
+                if (!this.canEditThisStatus) {
+                    switch (this.ncRecord.ncStatus) {
+                        case "VD":
+                            this.canEditWithoutReverse = false;
+                            break;
+                        case "CLS":
+                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
+                            break;
+                        default:
+                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
+                    }
+                }
+            }
+            this.canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
+            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
+                this.setScreenViewOnly(this.canEditThisStatus);
+            }
+        }
+    }
+
+    /** Set element state based on NC type */
+    setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, editWoRevValue?: string): void {
+        if (readOnlyValue == 'T' || (this.getIsStatusViewOnly() && !(element == "customerNcnumber" || element == "ncSummary"))) {
+            this.lookUpUIElementById.get(element).isReadOnly = true;
+        } else {
+            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T')) || this.readOnlyBasedOnSupplier(element);
+        }
+        this.lookUpUIElementById.get(element).validationType = validateValue;
+        this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessNcType;
+
+        //If field is disabled then move that field to side drawer instead of hiding it completely
+        if (validateValue == 'D' && !(element == "fracasIdentifier" && this.ncPwAdmin.allowFracasReporting != 'T')) {
+            let alreadyHidden = false;
+            for (let i = 0; i < this.ncDrawerView.length; i++) {
+                let hiddenElement = this.ncDrawerView[i];
+                if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
+                    alreadyHidden = true;
+                    this.lookUpUIElementById.get(element).isVisible = true;
+                }
+            }
+            if (!alreadyHidden) {
+                //Field is on screen, then move field to side drawer
+                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                this.lookUpUIElementById.delete(element)
+                elmentToMove.isVisible = true;
+                this.criticalView = this.criticalView.filter((el) => {
+                    return el.id != element;
+                });
+                this.quantityView = this.quantityView.filter((el) => {
+                    return el.id != element;
+                });
+                this.standardView = this.standardView.filter((el) => {
+                    return el.id != element;
+                });
+                this.partView = this.partView.filter((el) => {
+                    return el.id != element;
+                });
+                this.popupView = this.popupView.filter(function(el) {
+                    return el.id != element;
+                });
+                this.ncDrawerView.push(elmentToMove);
+                this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
+            }
+        }
+    }
+
+    readOnlyBasedOnSupplier(element: TipQaUiElementId): boolean {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "ncSupplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "ncContract", "ncProject", "customerNumber" ];
+        if ((supplierFieldId.includes(element as string) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element as string) ) {
+            return true;
+        }
+        return false;
+    }
+
+    enableDisableFields(): void {
+        let lotQtyReadonly = ((this.ncType.lockNcLotQty == 'T') ? 'T' : 'F');
+        let statusList = [ "WA", "WCL", "CLS" ];
+        let allStatusList = [ "WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS" ];
+        this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
+        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F", this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
+        this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditableAccess(this.ncType.editCustomerWoReverse, allStatusList));
+        this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditableAccess(this.ncType.editDateDueWoReverse, allStatusList));
+        this.setElementState("dmDocRev", "T", "O", "F");
+        this.setElementState("fracasIdentifier", "F", this.ncPwAdmin.allowFracasReporting == 'T' ? this.ncType.validateFracasIdentifier : "D", "F", !this.isFromNcUIConfig ? "T" : "F");
+        this.setElementState("manufacturer", this.ncType.lockMfgFld, this.ncType.mfgValidate, "F");
+        this.setElementState("mfgPartNumber", "F", this.ncType.manPartNumValidate, "F");
+        this.setElementState("mslLevel", "T", this.ncType.mslLevelValidate, "F");
+        this.setElementState("ncBuyer", this.ncType.lockBuyerFld, this.ncType.buyerValidate, "F");
+        this.setElementState("ncContract", this.ncType.lockContractFld, this.ncType.contractValidate, "F");
+        this.setElementState("ncDateCreat", this.ncType.lockDateCreFld, "O", "F");
+        this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T" ? 'F' : 'T', "O", "F", this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, allStatusList));
+        this.setElementState("ncDrawNum", "F", this.ncType.drawingNumValidate, this.ncType.forceDrawingNum, "F");
+        this.setElementState("ncDrawRev", "F", this.ncType.drawingRevValidate, this.ncType.forceDrawingRev, "F");
+        this.setElementState("ncEndItemSn", this.ncType.lockNcEndItemSn, this.ncType.enditemSnValidate, "F");
+        this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F", this.checkEditableAccess(this.ncType.editFactoryWoReverse, allStatusList));
+        this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.checkEditableAccess(this.ncType.editLocationCodeWoReverse, allStatusList));
+        this.setElementState("ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T' ? 'F' : 'T');
+        this.setElementState("ncPartCriticality", this.ncType.lockPartCriticality, this.ncType.partCriticalityValidate, "F");
+        this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, []));
+        this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.checkEditableAccess(this.ncType.editProgramCodeWoReverse, allStatusList));
+        this.setElementState("ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F");
+        this.setElementState("ncQtyInsp", "F", "O", this.ncType.forceInspectQty);
+        this.setElementState("ncQtyNc", "F", "O", "T");
+        this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
+        this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
+        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
+        this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditableAccess(this.ncType.editSupplierWoReverse, statusList));
+        this.setElementState("ncSupPn", "F", this.ncType.supplierPartValidate, "F");
+        this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
+        this.setElementState("partFamily", this.ncType.lockPartFam, this.ncType.partFamilyValidate, "F");
+        this.setElementState("planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F");
+        this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F", this.checkEditableAccess(this.ncType.editProcessCodeWoReverse, allStatusList));
+        this.setElementState("productGroup", this.ncType.lockProdGroup, this.ncType.productGroupValidate, "F");
+        this.setElementState("productSubgroup", this.ncType.lockProdSubgroup, this.ncType.productSubGroupValidate, "F");
+        this.setElementState("salesOrderLineNumber", "F", this.ncType.salesOrdLineNumValidate, "F");
+        this.setElementState("salesOrderNumber", "F", this.ncType.salesOrdNumValidate, "F");
+        this.setElementState("stepOrder", this.ncType.lockStepOrder, this.ncType.stepOrderValidate, this.ncType.requireStepOrder);
+        this.setElementState("stepOrderSub", this.ncType.lockSubstepOrder, this.ncType.stepOrderSubValidate, this.ncType.requireStepOrderSub);
+        this.setElementState("unitOfMeasure", "T", this.ncType.unitOfMeasureValidate, "F");
+        this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
+        this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
+        this.lookUpUIElementById.get("ncRecNum").isAddButtonEnable = this.ncType.allowMultipleReceivers == "T" ? true : false;
+        if (this.lookUpUIElementById.get("ncRecNum").isAddButtonEnable) {
+            this.lookUpUIElementById.get("ncRecNum").isAssociatedAddDeleteEnable = true;
+            if (!this.ncRecord || (this.ncRecord && (
+                (this.ncType.moveCcaToCls == "T" && this.ncRecord.ncStatus == "WCA") ||
+                this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
+                this.lookUpUIElementById.get("ncRecNum").isAssociatedAddDeleteEnable = false;
+            }
+        }
+
+        //TODO - Remove this in future once we support all modules not just parent NC
+        if (this.ncRecord && this.ncRecord.modLinkFrom != 'NC') {
+            this.lookUpUIElementById.get("modLinkSn").externalLinkEvent = null;
+        }
+
+        // let canViewCost = this.userData.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
+        this.setElementState("ncPnCost", "T", this.userData.showPartCost == "T" ? "O" : "D", "F");
+        this.setElementState("partExtendedCost", "T", this.userData.showPartCost == "T" ? "O" : "D", "F");
+        // workOrder has extra setting for the Modal Popup of multiple Associated WO
+        this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
+        if (this.associatedWoListGridData.length > 0) {
+            this.lookUpUIElementById.get("workOrder").isReadOnly = true;
+        }
+        this.lookUpUIElementById.get("workOrder").isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
+        if (this.lookUpUIElementById.get("workOrder").isAddButtonEnable) {
+            this.lookUpUIElementById.get("workOrder").isAssociatedAddDeleteEnable = true;
+            if (!this.ncRecord || (this.ncRecord && (
+                (this.ncType.moveCcaToCls == "T" && this.ncRecord.ncStatus == "WCA") ||
+                this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
+                this.lookUpUIElementById.get("workOrder").isAssociatedAddDeleteEnable = false;
+            }
+        }
+        //  Per discussion w/Jim on clarifying the requirements for Site Code:
+        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
+        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
+        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
+        //  siteCode validate is "O" (because it's not D)
+        let siteValidate = (this.ncType.siteCodeValidate == 'D' || this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') ? this.ncType.siteCodeValidate : this.ncType.snValidate;
+        this.setElementState("siteCode", this.ncType.lockSiteCode, siteValidate, "F", this.checkEditableAccess(this.ncType.editSupplierWoReverse, statusList));
+
+        // FailChain related fields use the same Validate rule
+        this.setElementState("ncFailChain", "F", this.ncType.failureChainValidate, "F");
+        this.setElementState("ncFailChainLvl", "F", this.ncType.failureChainValidate, "F");
+
+        this.setElementState("ncPo", this.ncType.lockPoFld, this.ncType.poNumberValidate, "F");
+        this.setElementState("releaseNum", this.ncType.lockNcReleaseNum, this.ncType.poNumberValidate, "F");
+        this.setElementState("ncLn", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
+
+        // Owner related fields
+        this.setElementState("owner", this.ncType.ownerValidate, this.ncType.ownerValidate, "F", this.checkEditableAccess(this.ncType.editOwnerWoReverse, allStatusList));
+
+        // Part number related fields use the same Validate rule, only ncPn can be edited
+        this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
+        this.setElementState("ncPnDesc", "T", this.ncType.pnValidate, "F");
+        this.setElementState("ncPnRev", this.ncType.lockPnRevFldGen, "O", this.ncType.forcePartRevision);
+        this.setElementState("ncModelNumber", "T", this.ncType.pnValidate, "F");
+
+        this.setElementState("ncCommodity", this.ncType.lockCommodity, this.ncType.commodityValidate, "F");
+        this.setElementState("ncModelNumber", "F", this.ncType.endusePartModelValidate, "F");
+
+        // Tool related fields use the same Validate rule
+        this.setElementState("ncToolNum", this.ncType.lockGageCode, this.ncType.gageValidate, "F");
+        this.setElementState("ncToolDesc", "T", this.ncType.activateGtFieldSection == 'T' ? 'O' : 'D', "F");
+
+        this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
+
+        this.disableNcQtyFld();
+
+        //enable disable custom data elements based on isLocked param
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    if (this.lookUpUIElementById.get(key).isLocked == true) {
+                        this.lookUpUIElementById.get(key).isReadOnly = true;
+                        if (this.lookUpUIElementById.get(key).attachmentSettings) {
+                            this.lookUpUIElementById.get(key).attachmentSettings.isViewOnly = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    checkEditableAccess(editAccess: string, statusList: string[]): string {
+        let access = "F";
+        if ((editAccess == "T" && this.canEditWithoutReverse) || (this.ncRecord && statusList.includes(this.ncRecord.ncStatus))) {
+            access = "T";
+        }
+        return access;
+    }
+
+    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    uiConfigSetup(): void {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+    }
+
+    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    updateNcType(): void {
+        this.updateCustomElementValidations();
+        this.ncType.binLocationValidate = this.lookUpUIElementById.get("binLocationCode").validationType;
+        this.ncType.custNcNumberValidate = this.lookUpUIElementById.get("customerNcnumber").validationType;
+        this.ncType.customerNumberValidate = this.lookUpUIElementById.get("customerNumber").validationType;
+        this.ncType.lockCustomerNumber = this.lookUpUIElementById.get("customerNumber").isLocked ? "T" : "F";
+        this.ncType.lockDueDate = this.lookUpUIElementById.get("dueDate").isLocked ? "T" : "F";
+        this.ncType.validateFracasIdentifier = this.lookUpUIElementById.get("fracasIdentifier").validationType;
+        this.ncType.gtCommRefValidate = this.lookUpUIElementById.get("gtCommRefNum").validationType;
+        this.ncType.mfgValidate = this.lookUpUIElementById.get("manufacturer").validationType;
+        this.ncType.lockMfgFld = this.lookUpUIElementById.get("manufacturer").isLocked ? "T" : "F";
+        this.ncType.manPartNumValidate = this.lookUpUIElementById.get("mfgPartNumber").validationType;
+        this.ncType.mslLevelValidate = this.lookUpUIElementById.get("mslLevel").validationType;
+        this.ncType.buyerValidate = this.lookUpUIElementById.get("ncBuyer").validationType;
+        this.ncType.lockBuyerFld = this.lookUpUIElementById.get("ncBuyer").isLocked ? "T" : "F";
+        this.ncType.lockCommodity = this.lookUpUIElementById.get("ncCommodity").isLocked ? "T" : "F";
+        this.ncType.commodityValidate = this.lookUpUIElementById.get("ncCommodity").validationType;
+        this.ncType.contractValidate = this.lookUpUIElementById.get("ncContract").validationType;
+        this.ncType.lockContractFld = this.lookUpUIElementById.get("ncContract").isLocked ? "T" : "F";
+        this.ncType.lockDateCreFld = this.lookUpUIElementById.get("ncDateCreat").isLocked ? "T" : "F";
+        this.ncType.drawingNumValidate = this.lookUpUIElementById.get("ncDrawNum").validationType;
+        this.ncType.forceDrawingNum = this.lookUpUIElementById.get("ncDrawNum").forceRequired ? "T" : "F";
+        this.ncType.drawingRevValidate = this.lookUpUIElementById.get("ncDrawRev").validationType;
+        this.ncType.forceDrawingRev = this.lookUpUIElementById.get("ncDrawRev").forceRequired ? "T" : "F";
+        this.ncType.lockNcEndItemSn = this.lookUpUIElementById.get("ncEndItemSn").isLocked ? "T" : "F";
+        this.ncType.enditemSnValidate = this.lookUpUIElementById.get("ncEndItemSn").validationType;
+        this.ncType.factryCdValidate = this.lookUpUIElementById.get("ncFactoryCode").validationType;
+        this.ncType.locationValidate = this.lookUpUIElementById.get("ncLocation").validationType;
+        this.ncType.lockLocationFld = this.lookUpUIElementById.get("ncLocation").isLocked ? "T" : "F";
+        this.ncType.lockNcLotQty = this.lookUpUIElementById.get("ncLotQty").isLocked ? "T" : "F";
+        this.ncType.endusePartModelValidate = this.lookUpUIElementById.get("ncModelNumber").validationType;
+        this.ncType.partCriticalityValidate = this.lookUpUIElementById.get("ncPartCriticality").validationType;
+        this.ncType.lockPartCriticality = this.lookUpUIElementById.get("ncPartCriticality").isLocked ? "T" : "F";
+        this.ncType.priorityValidate = this.lookUpUIElementById.get("ncPriority").validationType;
+        this.ncType.lockPriorityFld = this.lookUpUIElementById.get("ncPriority").isLocked ? "T" : "F";
+        this.ncType.programValidate = this.lookUpUIElementById.get("ncProgramcode").validationType;
+        this.ncType.lockProgramFld = this.lookUpUIElementById.get("ncProgramcode").isLocked ? "T" : "F";
+        this.ncType.projectValidate = this.lookUpUIElementById.get("ncProject").validationType;
+        this.ncType.lockProjectFld = this.lookUpUIElementById.get("ncProject").isLocked ? "T" : "F";
+        this.ncType.forceInspectQty = this.lookUpUIElementById.get("ncQtyInsp").forceRequired ? "T" : "F";
+        this.ncType.rNmbrValidate = this.lookUpUIElementById.get("ncRecNum").validationType;
+        this.ncType.refDocValidate = this.lookUpUIElementById.get("ncReferenceDoc").validationType;
+        this.ncType.forceReferenceDoc = this.lookUpUIElementById.get("ncReferenceDoc").forceRequired ? "T" : "F";
+        this.ncType.forceNcSummary = this.lookUpUIElementById.get("ncSummary").forceRequired ? "T" : "F";
+        this.ncType.snValidate = this.lookUpUIElementById.get("ncSupplier").validationType;
+        this.ncType.lockSupplierFld = this.lookUpUIElementById.get("ncSupplier").isLocked ? "T" : "F";
+        this.ncType.supplierPartValidate = this.lookUpUIElementById.get("ncSupPn").validationType;
+        this.ncType.lockOperFld = this.lookUpUIElementById.get("operationCode").isLocked ? "T" : "F";
+        this.ncType.operValidate = this.lookUpUIElementById.get("operationCode").validationType;
+        this.ncType.partFamilyValidate = this.lookUpUIElementById.get("partFamily").validationType;
+        this.ncType.lockPartFam = this.lookUpUIElementById.get("partFamily").isLocked ? "T" : "F";
+        this.ncType.plannerValidate = this.lookUpUIElementById.get("planner").validationType;
+        this.ncType.lockPlannerFld = this.lookUpUIElementById.get("planner").isLocked ? "T" : "F";
+        this.ncType.processValidate = this.lookUpUIElementById.get("processCode").validationType;
+        this.ncType.lockProcessFld = this.lookUpUIElementById.get("processCode").isLocked ? "T" : "F";
+        this.ncType.lockProdGroup = this.lookUpUIElementById.get("productGroup").isLocked ? "T" : "F";
+        this.ncType.productGroupValidate = this.lookUpUIElementById.get("productGroup").validationType;
+        this.ncType.lockProdSubgroup = this.lookUpUIElementById.get("productSubgroup").isLocked ? "T" : "F";
+        this.ncType.productSubGroupValidate = this.lookUpUIElementById.get("productSubgroup").validationType;
+        this.ncType.salesOrdLineNumValidate = this.lookUpUIElementById.get("salesOrderLineNumber").validationType;
+        this.ncType.salesOrdNumValidate = this.lookUpUIElementById.get("salesOrderNumber").validationType;
+        this.ncType.lockStepOrder = this.lookUpUIElementById.get("stepOrder").isLocked ? "T" : "F";
+        this.ncType.stepOrderValidate = this.lookUpUIElementById.get("stepOrder").validationType;
+        this.ncType.requireStepOrder = this.lookUpUIElementById.get("stepOrder").forceRequired ? "T" : "F";
+        this.ncType.lockSubstepOrder = this.lookUpUIElementById.get("stepOrderSub").isLocked ? "T" : "F";
+        this.ncType.stepOrderSubValidate = this.lookUpUIElementById.get("stepOrderSub").validationType;
+        this.ncType.requireStepOrderSub = this.lookUpUIElementById.get("stepOrderSub").forceRequired ? "T" : "F";
+        this.ncType.unitOfMeasureValidate = this.lookUpUIElementById.get("unitOfMeasure").validationType;
+        this.ncType.wcValidate = this.lookUpUIElementById.get("workCenter").validationType;
+        this.ncType.lockWorkCntrFld = this.lookUpUIElementById.get("workCenter").isLocked ? "T" : "F";
+        this.ncType.workSupervisorValidate = this.lookUpUIElementById.get("workSupervisor").validationType;
+        this.ncType.lockWorkSupervisorFld = this.lookUpUIElementById.get("workSupervisor").isLocked ? "T" : "F";
+        this.ncType.woValidate = this.lookUpUIElementById.get("workOrder").validationType;
+        this.ncType.lockSiteCode = this.lookUpUIElementById.get("siteCode").isLocked ? "T" : "F";
+        this.ncType.siteCodeValidate = this.lookUpUIElementById.get("siteCode").validationType;
+        this.ncType.failureChainValidate = this.lookUpUIElementById.get("ncFailChain").validationType;
+        this.ncType.poNumberValidate = this.lookUpUIElementById.get("ncPo").validationType;
+        this.ncType.ownerValidate = this.lookUpUIElementById.get("owner").validationType;
+        this.ncType.lockPoFld = this.lookUpUIElementById.get("ncPo").isLocked ? "T" : "F";
+        this.ncType.lockPoLineFld = this.lookUpUIElementById.get("ncLn").isLocked ? "T" : "F";
+        this.ncType.pnValidate = this.lookUpUIElementById.get("ncPn").validationType;
+        this.ncType.lockPnFldGen = this.lookUpUIElementById.get("ncPn").isLocked ? "T" : "F";
+        this.ncType.lockPnRevFldGen = this.lookUpUIElementById.get("ncPnRev").isLocked ? "T" : "F";
+        this.ncType.forcePartRevision = this.lookUpUIElementById.get("ncPnRev").forceRequired ? "T" : "F";
+        this.ncType.gageValidate = this.lookUpUIElementById.get("ncToolNum").validationType;
+        this.ncType.lockGageCode = this.lookUpUIElementById.get("ncToolNum").isLocked ? "T" : "F";
+        this.ncType.lockNcReleaseNum = this.lookUpUIElementById.get("releaseNum").isLocked ? "T" : "F";
+        this.ncTypeSetupDomain.createNewDisable = true;
+        this.ncTypeSetupDomain.deleteDisable = true;
+        this.ncTypeSetupDomain.saveDataDisable = false;
+        if (this.ncType.poNumberValidate === 'V') {
+            this.lookUpUIElementById.get("ncPo").isRequired = true;
+            this.lookUpUIElementById.get("ncLn").isRequired = true;
+            this.lookUpUIElementById.get("releaseNum").isRequired = true;
+        } else {
+            this.lookUpUIElementById.get("ncPo").isRequired = false;
+            this.lookUpUIElementById.get("ncLn").isRequired = false;
+            this.lookUpUIElementById.get("releaseNum").isRequired = false;
+        }
+    }
+
+    /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
+    activateTypeCodeSetup(): void {
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ];
+        uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
+    }
+
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    assignTypeCodeChangeEvent(): void {
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ];
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
+    }
+
+    setEmptyDataSourceIfNullAndDefaultValues() {
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.ncDrawerView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.quantityView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.popupView);
+    }
+
+    dataModified(): void {
+        if (this.ncRecord.ncsn && !this.dataLoading) {
+            this.domain.isNcUpdating = true;
+            if (this.ncRecord && !this.ncRecord.ncWhoResp) {
+                this.ncRecord.ncWhoResp = this.userData.loginId;
+            }
+            //Lock the record
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockNc(this.ncRecord.ncsn);
+            }
+        }
+        if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty == 1) {
+            this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+        } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == "1") {
+            this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
+        }
+    }
+
+    receiverModified(): void {
+        this.loadPartNumberDetails(this.ncRecord.ncPn);
+        this.dataModified();
+    }
+
+    workOrderModified(): void {
+        if (!this.dataLoading && !this.getIsStatusViewOnly()) {
+            if (this.ncRecord.workOrder) {
+                let params = {
+                    "workOrder":    this.ncRecord.workOrder,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.ncIdentificationService.getWorkOrder(params).subscribe(data => {
+                    if (data.message) {
+                        //Do not display message otherwise it will bother the user while typing the workorder manually
+                        // this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        // angular.element('#warningMessNcIdent').modal('show');
+                    } else if (data.workOrder) {
+                        let workOrder = data.workOrder;
+                        this.workOrder = workOrder;
+                        this.ncRecord.ncLotQty = null;
+                        this.checkNcQuantity();
+                        this.dataLoading = true;
+                        this.populateWorkOrderFields(workOrder);
+                        this.ncRecord.ncPn = workOrder.partNumber;
+                        setTimeout(() => {
+                            this.dataLoading = false;
+                            this.dataModified();
+                        }, 600);
+                        this.loadPartNumberDetails(workOrder.partNumber);
+                        this.dataService.changeWorkOrderStatusToWIPIfRel(params).then(response => {
+                            if (!response.message) {
+                                if (this.workOrder.workOrderStatus == 'REL') {
+                                    this.workOrder.workOrderStatus = 'WIP';
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+        }
+    }
+
+    populateWorkOrderFields(woData: GWorkOrders): void {
+        this.ncRecord.workOrder = woData.workOrder;
+        this.ncRecord.ncPn = woData.partNumber;
+        this.ncRecord.ncProject = woData.project;
+        this.ncRecord.ncPnRev = woData.partRevision;
+        this.ncRecord.planner = woData.planner;
+        this.ncRecord.productGroup = woData.productGroup;
+        this.ncRecord.productSubgroup = woData.productSubgroup;
+        this.ncRecord.fracasIdentifier = woData.fracasIdentifier;
+        this.ncRecord.warehouse = woData.warehouse;
+        this.ncRecord.ncFactoryCode = woData.factoryCode;
+        this.ncRecord.ncContract = woData.contract;
+        this.ncRecord.ncPnCost = woData.partStdCost;
+        this.ncRecord.lotCode = woData.lotCode;
+        this.ncRecord.dueDate = (woData.schCompleteDate ? frmtDateToDate(woData.schCompleteDate) : null);
+    }
+
+    loadPartNumberDetails(partNumber: string, modLink?: boolean): void {
+        if (partNumber) {
+            let params: ItemMasterRequestDTO = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.ncIdentificationService.getItemMaster(params).subscribe(data => {
+                if (data.itemMaster) {
+                    this.partInfoFromItemMaster(data.itemMaster, modLink);
+                }
+            });
+        }
+    }
+
+    getGtMasterRecord(ncToolNum): void {
+        let params: GtMasterRequestDTO = {
+            "toolNum":      ncToolNum,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.ncIdentificationService.getGTMasterRecord(params).subscribe(data => {
+            if (data) {
+                this.ncRecord.ncToolDesc = data.toolNumDesc;
+            }
+        });
+    }
+
+    getItemMaster(partNumber): Promise<ItemMasterDTO> {
+        if (partNumber) {
+            let params: ItemMasterRequestDTO = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            return firstValueFrom(this.ncIdentificationService.getItemMaster(params)).then(data => data.itemMaster);
+        } else {
+            return Promise.resolve(null);
+        }
+    }
+
+    checkNcQuantity(): void {
+        if (this.workOrder && this.workOrder.orderQty > 0) {
+            if (!this.ncRecord.ncLotQty) {
+                // default to WO orderQty if not already filled
+                this.ncRecord.ncLotQty = this.workOrder.orderQty;
+            }
+            if (this.ncRecord.ncLotQty == 1) {
+                this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+            }
+            if (this.ncRecord.ncRecNum == "1") {
+                this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
+            }
+            // keep from being bigger than WO OrderQty
+            if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.workOrder.orderQty) {
+                this.ncRecord.ncLotQty = this.workOrder.orderQty;
+            }
+            if (this.ncRecord.ncQtyInsp && this.ncRecord.ncQtyInsp > this.workOrder.orderQty) {
+                this.ncRecord.ncQtyInsp = this.workOrder.orderQty;
+            }
+            if (this.ncRecord.ncQtyNc && this.ncRecord.ncQtyNc > this.workOrder.orderQty) {
+                this.ncRecord.ncQtyNc = this.workOrder.orderQty;
+            }
+        }
+    }
+
+    nullIfNotPos(num: number): number {
+        if (isNaN(num) || num < 0) {
+            return null;
+        }
+        return num;
+    }
+
+    positiveValue(): void {
+        this.ncRecord.ncLotQty = this.nullIfNotPos(this.ncRecord.ncLotQty);
+        this.ncRecord.ncQtyInsp = this.nullIfNotPos(this.ncRecord.ncQtyInsp);
+        this.ncRecord.ncQtyNc = this.nullIfNotPos(this.ncRecord.ncQtyNc);
+        this.checkNcQuantity();
+
+        if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
+            this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+        }
+    }
+
+    poModified(): void {
+        if (this.ncRecord.ncPo == "") {
+            this.ncRecord.ncPn = "";
+            this.ncRecord.ncSummary = "";
+            this.ncRecord.ncSupPn = "";
+            this.ncRecord.ncPnDesc = "";
+            this.ncRecord.mfgPartNumber = "";
+            this.ncRecord.ncCommodity = "";
+            this.ncRecord.ncPnRev = "";
+            this.ncRecord.ncBuyer = "";
+            this.ncRecord.customerNumber = "";
+            this.ncRecord.ncDrawNum = "";
+            this.ncRecord.ncDrawRev = "";
+            this.ncRecord.mslLevel = "";
+            this.ncRecord.ncReferenceDoc = "";
+            this.ncRecord.ncModelNumber = "";
+            this.ncRecord.ncPartCriticality = "";
+        }
+        this.dataModified();
+    }
+
+    defaultUiFields(): void {
+        this.ncDrawerView = [
+            {
+                "id":                      "ncProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSource":              this.ncRecord,
+                "bindValue":               "ncProjectDesc",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            },
+        ];
+        this.popupView = [
+
+        ];
+        this.criticalView = [ {
+            "id":                      "ncSummary",
+            "elementType":             "textareaForTextSummary",
+            "displayLabelID":          "NC_SUMMARY",
+            "isVisible":               true,
+            "isReadOnly":              false,
+            "isRequired":              true,
+            "drawRedBorder":           false,
+            "dataSource":              this.ncRecord,
+            "maxlength":               255,
+            "bindValue":               "ncSummary",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "zoomMemoEvent":           this.openZoomMemoFormIdent.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "isSummaryElement":        true,
+            "helpdoc_key":             "SUMMARY"
+        },
+        {
+            "id":                      "workOrder",
+            "elementType":             "searchableinputwithaddbutton",
+            "displayLabelID":          "WORK_ORDER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "workOrder",
+            "ngClickEvent":            this.openWorkOrderFindForm.bind(this),
+            "ngClickEvent2":           this.openAssociatedWorkOrdersForm.bind(this),
+            "ngBlurEvent":             this.workOrderModified.bind(this),
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               50,
+            "isAddButtonEnable":       false,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "WORK_ORDER"
+        },
+        {
+            "id":                      "ncRecNum",
+            "elementType":             "searchableinputwithaddbutton",
+            "displayLabelID":          "RECEIVER_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncRecNum",
+            "ngChangeEvent":           this.receiverModified.bind(this),
+            "ngBlurEvent":             this.lookUpReceiver.bind(this),
+            "ngClickEvent":            this.openNcReceiverFindForm.bind(this),
+            "ngClickEvent2":           this.openAssociatedReceiverModal.bind(this),
+            "maxlength":               50,
+            "isAddButtonEnable":       false,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "RECEIVER_NUMBER"
+        },
+        {
+            "id":                      "ncPo",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PO_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncPo",
+            "cssClass":                'uppercase',
+            "ngChangeEvent":           this.poModified.bind(this),
+            "ngBlurEvent":             this.lookUpPO.bind(this),
+            "ngClickEvent":            this.insertPoNumber.bind(this),
+            "maxlength":               20,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "PO_NUMBER"
+        },
+        {
+            "id":                      "ncLn",
+            "elementType":             "number",
+            "displayLabelID":          "PO_LINE_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncLn",
+            "ngBlurEvent":             this.lookUpPO.bind(this),
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "PO_LINE_NUMBER",
+            "integerLen":              10,
+            "floatLen":                0
+        },
+        {
+            "id":                      "releaseNum",
+            "elementType":             "number",
+            "displayLabelID":          "RELEASE_NUM",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "releaseNum",
+            "ngBlurEvent":             this.lookUpPO.bind(this),
+            "ngChangeEvent":            this.dataModified.bind(this),
+            "minimum":                 0,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "RELEASE_NUMBER",
+            "integerLen":              10,
+            "floatLen":                0
+        },
+        {
+            "id":                      "ncSupplier",
+            "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
+            "displayLabelID":          "SUPPLIER",
+            "isRequired":              false,
+            "isVisible":               true,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncSupplier",
+            "dropdownselection":       "supplierList",
+            "ngChangeEvent":           this.supplierEditUpdated.bind(this),
+            "ngClickEvent":            this.openNcSupplierFindForm.bind(this),
+            "maxlength":               30,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "isDrilldown":             true,
+            "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this),
+            "helpdoc_key":             "SUPPLIER"
+        },
+        {
+            "id":                      "siteCode",
+            "elementType":             "dropdown",
+            "displayLabelID":          "SITE_CODE",
+            "isVisible":               true,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "siteCode",
+            "dropdownselection":       "siteCodeList",
+            "ngChangeEvent":            this.dataModified.bind(this),
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "SITE_CODE"
+        },
+        {
+            "id":                      "workSupervisor",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "WORK_SUPERVISOR",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "workSupervisor",
+            "ngChangeEvent":            this.dataModified.bind(this),
+            "ngClickEvent":            this.openLoginIdFindForm.bind(this),
+            "isDrilldown":             true,
+            "drilldownClickEvent":     this.drilldownSupervisor.bind(this),
+            "maxlength":               8,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "WORK_SUPERVISOR"
+        },
+        {
+            "id":                      "ncSupPn",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "SUPPLIER_PART_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncSupPn",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openSupPartFindForm.bind(this),
+            "maxlength":               50,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "SUPPLIER_PART_NUMBER"
+        },
+        {
+            "id":                      "mfgPartNumber",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "MFG_PART_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "mfgPartNumber",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openMfgPartFindForm.bind(this),
+            "maxlength":               50,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "MFG_PART_NUMBER"
+        },
+        {
+            "id":                      "operationCode",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "OPERATION_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "operationCode",
+            "ngClickEvent":            this.openOperationFindForm.bind(this),
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngBlurEvent":             this.operationCodeBlurred.bind(this),
+            "maxlength":               15,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "OPERATION_CODE"
+        },
+        {
+            "id":                      "stepOrder",
+            "elementType":             "numbersearchable",
+            "displayLabelID":          "STEP_ORDER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "stepOrder",
+            "ngClickEvent":            this.openStepOrderFindForm.bind(this),
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER",
+            "maxlength":               10
+        },
+        {
+            "id":                      "stepOrderSub",
+            "elementType":             "numbersearchable",
+            "displayLabelID":          "SUB_STEP_ORDER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "stepOrderSub",
+            "ngClickEvent":            this.openStepOrderFindForm.bind(this),
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER",
+            "maxlength":               10
+        },
+        {
+            "id":                      "workCenter",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "WORK_CENTER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "workCenter",
+            "ngChangeEvent":           this.changeWorkCenter.bind(this),
+            "ngClickEvent":            this.openWorkCenterFindForm.bind(this),
+            "maxlength":               30,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "WORK_CENTER"
+        },
+        {
+            "id":                "workCenterDesc",
+            "elementType":       "input",
+            "displayLabelID":    "WORK_CENTER_DESCRIPTION",
+            "isVisible":         true,
+            "drawRedBorder":     false,
+            "isReadOnly":        true,
+            "dataSource":        this.ncRecord,
+            "bindValue":         "workCenterDesc",
+            "ngChangeEvent":     this.dataModified.bind(this),
+            "helpdoc_key":       "WORK_CENTER"
+        },
+        {
+            "id":                      "ncInspector",
+            "elementType":             "input",
+            "displayLabelID":          "AUTHOR",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncInspector",
+            "isDrilldown":             true,
+            "drilldownClickEvent":     this.drilldownAuthor.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "AUTHOR"
+        },
+        {
+            "id":                      "ncDateCreat",
+            "elementType":             "tipDate",
+            "displayLabelID":          "DATE_CREATED",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncDateCreat",
+            "max":                     "9999-12-31",
+            "min":                     "1900-01-01",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "DATE_CREATED"
+        },
+        {
+            "id":                      "dueDate",
+            "elementType":             "tipDate",
+            "displayLabelID":          "DATE_DUE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              this.isDueDateReadOnly(),
+            "dataSource":              this.ncRecord,
+            "bindValue":               "dueDate",
+            "max":                     "9999-12-31",
+            "min":                     "1900-01-01",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "DATE_DUE"
+        },
+        {
+            "id":                      "ncDocumentPriority",
+            "elementType":             "dropdown",
+            "displayLabelID":          "PRIORITY",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncDocumentPriority",
+            "dropdownselection":       "docPriorityList",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "PRIORITY"
+        },
+        ];
+        this.quantityView = [ {
+            "id":                      "ncLotQty",
+            "elementType":             "number",
+            "displayLabelID":          "LOT_QTY",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncLotQty",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "numMinValue":             0,
+            "ngBlurEvent":             this.positiveValue.bind(this),
+            "helpdoc_key":             "LOT_QUANTITY",
+            "integerLen":              10,
+            "floatLen":                4
+        },
+        {
+            "id":                      "ncQtyInsp",
+            "elementType":             "number",
+            "displayLabelID":          "INSPECTED_QTY",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncQtyInsp",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "numMinValue":             0,
+            "ngBlurEvent":             this.positiveValue.bind(this),
+            "helpdoc_key":             "INSPECTION_QUANTITY",
+            "integerLen":              10,
+            "floatLen":                4
+        },
+        {
+            "id":                      "ncQtyNc",
+            "elementType":             "number",
+            "displayLabelID":          "NONCONFORMING_QTY",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncQtyNc",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "numMinValue":             0,
+            "ngBlurEvent":             this.positiveValue.bind(this),
+            "helpdoc_key":             "QUANTITY_NONCONFORMING",
+            "integerLen":              10,
+            "floatLen":                4
+        },
+        {
+            "id":                      "ncPnCost",
+            "elementType":             "number",
+            "displayLabelID":          "PART_STANDARD_COST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true,  // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncPnCost",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "PART_STANDARD_COST"
+        },
+        {
+            "id":                      "partExtendedCost",
+            "elementType":             "number",
+            "displayLabelID":          "PART_EXTENDED_COST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true,  // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "partExtendedCost",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "EXTENDED_COST"
+        }
+
+        ];
+        this.partView = [ {
+            "id":                      "ncPn",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PART_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncPn",
+            "ngClickEvent":            this.insertPartNumber.bind(this),
+            "ngBlurEvent":             this.findPartNumberDetails.bind(this),
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               50,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "isDrilldown":             true,
+            "drilldownClickEvent":     this.partNumberDrillDownOpen.bind(this),
+            "helpdoc_key":             "PART_NUMBER"
+        },
+        {
+            "id":             "ncPnDesc",
+            "elementType":    "input",
+            "displayLabelID": "PART_DESCRIPTION",
+            "isVisible":      true,
+            "drawRedBorder":  false,
+            "isReadOnly":     true, // never editable
+            "dataSource":     this.ncRecord,
+            "bindValue":      "ncPnDesc",
+            "helpdoc_key":    "PART_DESCRIPTION"
+        },
+        {
+            "id":                      "ncPnRev",
+            "elementType":             "input",
+            "displayLabelID":          "PART_REVISION",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncPnRev",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               20,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "PART_REVISION"
+        },
+        {
+            "id":                      "ncCommodity",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "COMMODITY_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncCommodity",
+            "maxlength":               81,
+            "ngClickEvent":            this.openCommodityFindForm.bind(this),
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "COMMODITY_CODE"
+        },
+        {
+            "id":                      "ncModelNumber",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "NC_MODEL_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncModelNumber",
+            "maxlength":               50,
+            "ngClickEvent":            this.openModelNumberFindForm.bind(this),
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "END_USE_PART_MODEL_NUMBER"
+        },
+        {
+            "id":                      "ncPartCriticality",
+            "elementType":             "dropdownOper",
+            "displayLabelID":          "PART_CRITICALITY",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncPartCriticality",
+            "dropdownselection":       "partCriticalityList",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "PART_CRITICALITY"
+        },
+        {
+            "id":                      "partFamily",
+            "elementType":             "input",
+            "displayLabelID":          "PART_FAMILY",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "partFamily",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               50,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "PART_FAMILY"
+        },
+        {
+            "id":                      "mslLevel",
+            "elementType":             "input",
+            "displayLabelID":          "MOISTURE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "mslLevel",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "MOISTURE_SENSITIVITY_LVL"
+        },
+        {
+            "id":                      "unitOfMeasure",
+            "elementType":             "input",
+            "displayLabelID":          "UNIT_OF_MEASURE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "unitOfMeasure",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "UNIT_OF_MEASURE"
+        },
+        {
+            "id":                      "productGroup",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PRODUCT_GROUP",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "productGroup",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openProductGroupFindForm.bind(this),
+            "maxlength":               16,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "PRODUCT_GROUP"
+        },
+        {
+            "id":                      "productSubgroup",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PRODUCT_SUB_GROUP",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "productSubgroup",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openProductSubGroupFindForm.bind(this),
+            "maxlength":               10,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "PRODUCT_SUB_GROUP"
+        },
+        {
+            "id":                      "ncEndItemSn",
+            "elementType":             "input",
+            "displayLabelID":          "END_ITEM_SN",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncEndItemSn",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               40,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "ENDING_SERIAL_NUMBER"
+        },
+        ];
+        this.standardView = [ {
+            "id":                      "ncBuyer",
+            "elementType":             "input",
+            "displayLabelID":          "BUYER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncBuyer",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isDrilldown":             true,
+            "drilldownClickEvent":     this.drilldownBuyer.bind(this),
+            "maxlength":               12,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "BUYER"
+        },
+        {
+            "id":                      "planner",
+            "elementType":             "input",
+            "displayLabelID":          "PLANNER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "planner",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isDrilldown":             true,
+            "drilldownClickEvent":     this.drilldownPlanner.bind(this),
+            "maxlength":               12,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "PLANNER"
+        },
+        {
+            "id":                      "customerNumber",
+            "elementType":             "lowercasesearchableinput",
+            "displayLabelID":          "CUSTOMER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "customerNumber",
+            "ngClickEvent":            this.openCustomerFindForm.bind(this),
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               30,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "CUSTOMER"
+        },
+        {
+            "id":                      "customerNcnumber",
+            "elementType":             "input",
+            "displayLabelID":          "CUSTOMER_NC_NUM",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "customerNcnumber",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               40,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "CUSTOMER_NUM"
+        },
+        {
+            "id":                      "ncDrawNum",
+            "elementType":             "input",
+            "displayLabelID":          "DRAWING_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncDrawNum",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": true,
+            "maxlength":               30,
+            "helpdoc_key":             "DRAWING_NUMBER"
+        },
+        {
+            "id":                      "ncDrawRev",
+            "elementType":             "input",
+            "displayLabelID":          "DRAWING_REVISION",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncDrawRev",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "maxlength":               10,
+            "helpdoc_key":             "DRAWING_REVISION"
+        },
+        {
+            "id":                      "ncReferenceDoc",
+            "elementType":             "input",
+            "displayLabelID":          "REFERENCE_DOCUMENT",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "maxlength":               15,
+            "bindValue":               "ncReferenceDoc",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   true,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "REFERENCE_DOCUMENT"
+        },
+        {
+            "id":                      "manufacturer",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "MANUFACTURER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "manufacturer",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openManufacturerFindForm.bind(this),
+            "maxlength":               25,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "MANUFACTURER"
+        },
+        {
+            "id":                      "ncContract",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "CONTRACT",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncContract",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openContractFindForm.bind(this),
+            "maxlength":               130,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "CONTRACT"
+        },
+        {
+            "id":                      "ncProject",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PROJECT",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncProject",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngBlurEvent":             this.lookUpProject.bind(this),
+            "ngClickEvent":            this.openProjectFindForm.bind(this),
+            "maxlength":               50,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "PROJECT_NUMBER"
+        },
+        {
+            "id":                      "ncPriority",
+            "elementType":             "input",
+            "displayLabelID":          "PRIORITY_RATING",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncPriority",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               30,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "PRIORITY_RATING"
+        },
+        {
+            "id":                      "salesOrderNumber",
+            "elementType":             "input",
+            "displayLabelID":          "SALES_ORDER_NUM",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "salesOrderNumber",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               20,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "SALES_ORDER_NUMBER"
+        },
+        {
+            "id":                      "salesOrderLineNumber",
+            "elementType":             "input",
+            "displayLabelID":          "SALES_ORDER_LINE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "salesOrderLineNumber",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               10,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "SALES_ORDER_LINE_ITEM"
+        },
+        {
+            "id":                      "processCode",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PROCESS_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "processCode",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openProcessCodeFindForm.bind(this),
+            "maxlength":               20,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     this.ncType.activateDispositionManager === 'F',
+            "isNullIconVisible":       this.ncType.activateDispositionManager === 'F',
+            "isValidationIconVisible": this.ncType.activateDispositionManager === 'F',
+            "helpdoc_key":             "PROCESS_CODE"
+        },
+        {
+            "id":                      "fracasIdentifier",
+            "elementType":             "dropdown",
+            "displayLabelID":          "FRACAS_IDENTIFIER",
+            "isVisible":               this.ncPwAdmin.allowFracasReporting == 'T',
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "fracasIdentifier",
+            "dropdownselection":       "fracasIdentifierList",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "FRACAS_IDENTIFIER"
+        },
+        {
+            "id":                      "ncProgramcode",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PROGRAM_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncProgramcode",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openProgramFindForm.bind(this),
+            "maxlength":               20,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "PROGRAM_CODE"
+        },
+        {
+            "id":                      "ncLocation",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "LOCATION_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncLocation",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openLocationFindForm.bind(this),
+            "maxlength":               60,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "LOCATION_CODE"
+        },
+        {
+            "id":                      "ncFactoryCode",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "FACTORY_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncFactoryCode",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openFactoryFindForm.bind(this),
+            "maxlength":               10,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "FACTORY_CODE"
+        },
+        {
+            "id":                      "ncToolNum",
+            "elementType":             "input",
+            "displayLabelID":          "TOOL_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncToolNum",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               32,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "TOOL_NUMBER"
+        },
+        {
+            "id":             "ncToolDesc",
+            "elementType":    "input",
+            "displayLabelID": "ASSET_DESCRIPTION",
+            "isVisible":      true,
+            "drawRedBorder":  false,
+            "isReadOnly":     true, // never editable
+            "dataSource":     this.ncRecord,
+            "bindValue":      "ncToolDesc"
+        },
+        {
+            "id":                      "gtCommRefNum",
+            "elementType":             "input",
+            "displayLabelID":          "PROCEDURE_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "gtCommRefNum",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "PROCEDURE_CODE"
+        },
+        {
+            "id":                      "binLocationCode",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "BIN_LOC_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "binLocationCode",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openBinLocationFindForm.bind(this),
+            "maxlength":               60,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "helpdoc_key":             "BIN_LOCATION_CODE"
+        },
+        {
+            "id":                      "ncFailChain",
+            "elementType":             "input",
+            "displayLabelID":          "FAIL_CHAIN",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSource":              this.ncRecord,
+            "bindValue":               "ncFailChain",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "maxlength":               7,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "FAILURE_CHAIN"
+        },
+        {
+            "id":                "ncFailChainLvl",
+            "elementType":       "number",
+            "displayLabelID":    "FAIL_CHAIN_LEVEL",
+            "isVisible":         true,
+            "drawRedBorder":     false,
+            "isReadOnly":        true,
+            "dataSource":        this.ncRecord,
+            "bindValue":         "ncFailChainLvl",
+            "ngChangeEvent":     this.dataModified.bind(this),
+            "helpdoc_key":       "NC_FAILURE_CHAIN_LVL",
+            "integerLen":        10,
+            "floatLen":          0
+        },
+        {
+            "id":                      "modLinkFrom",
+            "elementType":             "input",
+            "displayLabelID":          "MODULE_CODE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "modLinkFrom",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "MODULE"
+        },
+        {
+            "id":                      "modLinkSn",
+            "elementType":             "input",
+            "displayLabelID":          "SEQUENCE_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "modLinkSn",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "externalLinkEvent":       this.navigateToChildNc.bind(this),
+            "helpdoc_key":             "SEQUENCE_NUMBER"
+        },
+        {
+            "id":                      "dmDocRev",
+            "elementType":             "input",
+            "displayLabelID":          "DM_DOC_REV",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "dmDocRev",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "REVISION"
+        },
+        {
+            "id":                      "originatingWorkOrder",
+            "elementType":             "input",
+            "displayLabelID":          "ORIGINATING_WORK_ORDER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "originatingWorkOrder",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "ORIGINATING_WORK_ORDER"
+        },
+        {
+            "id":                      "splitFromNc",
+            "elementType":             "input",
+            "displayLabelID":          "SPLIT_FROM_NC_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSource":              this.ncRecord,
+            "bindValue":               "splitFromNc",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+            "helpdoc_key":             "SPLIT_FROM_NC_NUMBER"
+        },
+        {
+            "id":                "lotNumber",
+            "elementType":       "input",
+            "displayLabelID":    "LOT_CODE",
+            "isVisible":         true,
+            "drawRedBorder":     false,
+            "isReadOnly":        false,
+            "dataSource":        this.ncRecord,
+            "bindValue":         "lotNumber",
+            "ngChangeEvent":     this.dataModified.bind(this),
+            "maxlength":         50,
+            "helpdoc_key":       "LOT_CODE"
+        },
+        {
+            "id":                      "owner",
+            "elementType":             "lowercasesearchableinput",
+            "displayLabelID":          "OWNER",
+            "isVisible":               true,
+            "isReadOnly":              this.isFieldReadOnly('editOwnerWoReverse'),
+            "dataSource":              this.ncRecord,
+            "bindValue":               "owner",
+            "ngChangeEvent":           this.dataModified.bind(this),
+            "ngClickEvent":            this.openOwnerFindForm.bind(this),
+            "isDrilldown":             true,
+            "maxlength":               8,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true,
+            "drilldownClickEvent":     this.drillDownOwner.bind(this),
+            "helpdoc_key":             "OWNER"
+        }
+        ];
+
+        if (this.isFromNcUIConfig && this.ncTypeSetupDomain) {
+            [   ...this.criticalView,
+                ...this.quantityView,
+                ...this.partView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationService = this.ncTypeSetupDomain.localizationService;
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
+    }
+
+    loadNcIdentificationData(): void {
+        this.bindDataToScreen();
+    }
+
+    /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
+    bindDataToScreen(): void {
+        this.ncRecord = this.ncData.ncRecord ? this.ncData.ncRecord : this.ncRecord;
+        this.populateCodes();
+        // getDefaultContacts
+        if (this.userData.restrictSupplier) {
+            this.ncRecord.businessUnit = this.userData.businessUnit;
+            this.getDefaultContacts();
+        }
+        if (this.domain.isNcCreating || this.dataService.childNcCreating) {
+            this.ncRecord.ncInspector = this.userData.loginId;
+            this.dataService.getCurrentDBTime().then(result => {
+                this.ncRecord.ncDateCreat = result.data.currentDate;
+            });
+            if (this.userData.restrictCustomer) {
+                this.ncRecord.customerNumber = this.userData.restrictCustomer;
+            }
+            this.ncRecord.ncStatus = 'NEW';
+        }
+
+        if (this.ncRecord.ncToolNum) {
+            this.getGtMasterRecord(this.ncRecord.ncToolNum);
+        }
+        this.formatDate();
+        this.loadUILayoutNc();
+        if (this.ncType.lockPoFld == 'F' && this.domain.isNcCreating == true) {
+            this.ncRecord.releaseNum = 0;
+        }
+        this.serialTracebilityBtn();
+        this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T") ? true : false;
+        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess && this.domain.relatedNcTypeAllowsEdit);
+    }
+
+    serialTracebilityBtn(): void {
+        if (this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW") {
+            if ( this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T" ) {
+                this.disTraceability = false;
+                this.disSerial = false;
+                this.isTraceBySerial = true;
+                this.isTraceByLotDateHeat = true;
+            } else if ( this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncSerials == "T" ) {
+                this.disSerial = false;
+                this.disTraceability = true;
+                this.isTraceBySerial = true;
+            } else if ( this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" ) {
+                this.disTraceability = false;
+                this.disSerial = true;
+                this.isTraceByLotDateHeat = true;
+            } else {
+                this.disTraceability = true;
+                this.disSerial = true;
+            }
+            this.disTraceability = false;
+        } else {
+            this.disTraceability = true;
+            this.disSerial = true;
+        }
+    }
+
+    /** Convert all string date into javascript object to display in UI*/
+    formatDate(): void {
+        this.ncRecord.ncDateCreat = this.ncRecord.ncDateCreat ? frmtDateToDate(this.ncRecord.ncDateCreat) : null;
+        this.ncRecord.dueDate = this.ncRecord.dueDate ? frmtDateToDate(this.ncRecord.dueDate) : null;
+    }
+
+    populateCodes(lookUpArrayIsReady?: boolean): void {
+        this.ncRecord.supplierList = [];
+        if (this.userData.suppliers) {
+            for (var i = 0; i < this.userData.suppliers.length; i++) {
+                this.ncRecord.supplierList.push(this.userData.suppliers[i]);
+            }
+            if (lookUpArrayIsReady) {
+                //Auto select the supplier if there is only one to select and then lock the field
+                if (this.ncRecord.supplierList.length == 1 && !this.ncRecord.ncSupplier) {
+                    this.ncRecord.ncSupplier = this.ncRecord.supplierList[0];
+                    this.lookUpUIElementById.get("ncSupplier").isReadOnly = true;
+                } else if (!this.ncRecord.ncSupplier) {
+                    //Auto select default supplier if there is multiple available in list
+                    if (this.ncRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
+                        this.ncRecord.ncSupplier = this.userData.restrictSupplier;
+                    }
+                }
+            }
+        }
+        this.ncRecord.supplierList.sort();
+        this.ncRecord.docPriorityList = [ "", "1", "2", "3", "4", "5", "6", "7", "8", "9" ];
+
+        let self = this;
+        if (this.ncType.validateFracasIdentifier != 'V') {
+            this.ncRecord.fracasIdentifierList = [ "" ];
+        } else {
+            this.ncRecord.fracasIdentifierList = [];
+        }
+
+        this.ncRecord.partCriticalityList = [ {
+            "id":   '',
+            "name": ''
+        } ];
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "rstatus":      'A'
+        };
+        this.dataService.listPartCriticalities(params).then(result => result.data).then(data => {
+            if (data.partCriticalityList) {
+                data.partCriticalityList.forEach(code => {
+                    let item = {
+                        "id":   code.partCriticalityCode,
+                        "name": `${code.partCriticalityCode} - ${code.partCriticalityDesc}`
+                    };
+                    this.ncRecord.partCriticalityList.push(item);
+                });
+                this.ncRecord.partCriticalityList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+            }
+        });
+
+        if (!super.objectIsEmpty(this.ncData)) {
+            if (this.ncData.gfracasIdentifierList) {
+                this.ncData.gfracasIdentifierList.forEach((code) => {
+                    self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
+                });
+                self.ncRecord.fracasIdentifierList.sort();
+            }
+        } else {
+            let params: BaseRequestDTO = {
+                "rStatus":      "A",
+                "businessUnit": this.userData.businessUnit
+            };
+            this.ncIdentificationService.getFracasIdentifierList(params).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.ncRecord.fracasIdentifierList = [];
+                    data.fracasIdentifierStringList.forEach((code) => {
+                        self.ncRecord.fracasIdentifierList.push(code);
+                    });
+                }
+            });
+        }
+        this.updateSiteCode(lookUpArrayIsReady);
+    }
+
+    getCurrentDate(): Date {
+        let currentDate = new Date();
+        return currentDate;
+    }
+
+    lookUpPO(): void {
+        this.isPoValid = true;
+        console.log('ngblur');
+
+        if ((!this.domain.isNcCreating && !this.domain.isNcUpdating)) {
+            return;
+        }
+
+        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && [ "V", "N", "L" ].includes(this.ncType.poNumberValidate)) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
+                "poLine":       this.ncRecord.ncLn,
+                "releaseNum":   this.ncRecord.releaseNum
+            };
+
+            this.ncIdentificationService.validatePO(params)
+                .subscribe(data => {
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.poValidationFailure();
+                        } else {
+                            this.ncRecord.ncPn = "";
+                            this.ncRecord.ncPnDesc = "";
+                            this.ncRecord.mfgPartNumber = "";
+                            this.ncRecord.ncCommodity = "";
+                            this.ncRecord.ncPnRev = "";
+                            this.ncRecord.mslLevel = "";
+                            this.ncRecord.ncBuyer = "";
+                            this.ncRecord.ncModelNumber = "";
+                            this.ncRecord.ncPartCriticality = "";
+
+                            if (this.ncType.poNumberValidate === 'L') {
+                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                    .then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            this.poValidationSuccess(data);
+                                        } else {
+                                            this.poValidationFailure();
+                                            this.isPoValid = true;
+                                        }
+                                    });
+                            } else {
+                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.poValidationFailure();
+                            }
+                        }
+                    } else {
+                        this.poValidationSuccess(data);
+                    }
+                });
+        }
+    }
+
+    poValidationFailure(): void {
+        this.isPoValid = false;
+        this.isTraceByNoneDisabled = false;
+        this.isTraceByLotDateHeatDisabled = false;
+        this.isTraceBySerialDisabled = false;
+        this.isTraceByNone = true;
+        this.isTraceByLotDateHeat = false;
+        this.isTraceBySerial = false;
+        // $("#releaseNum").focus();
+        this.ncRecord.ncSupplier = "";
+        this.ncRecord.siteCode = "";
+        this.lookUpUIElementById.get("ncSupplier").isReadOnly = this.ncType.lockSupplierFld === 'T' ? true : false;
+        this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("ncSupplier").isReadOnly == true ? true : false;
+    }
+
+    poValidationSuccess(data: PartNumberResponseDTO): void {
+        // this.isSaveDisable = false;
+        this.ncRecord.ncPn = data.partNumber;
+        this.ncRecord.ncPnDesc = data.partDesc;
+        this.ncRecord.mfgPartNumber = data.mfgPartNumber;
+        this.ncRecord.ncCommodity = data.commRefNum;
+        this.ncRecord.ncPnRev = data.partRevision;
+        this.ncRecord.mslLevel = data.mslLevel;
+        this.ncRecord.ncBuyer = data.partBuyer;
+        this.ncRecord.ncModelNumber = data.modelNumber;
+        this.ncRecord.ncPartCriticality = data.partCriticalityCode;
+
+        this.setTraceabilityDisabled(data);
+
+        this.ncRecord.ncSupplier = data.supplier;
+        this.ncRecord.siteCode = data.siteCode;
+        this.updateSiteCode();
+        this.lookUpUIElementById.get("ncSupplier").isReadOnly = this.lookUpUIElementById.get("ncSupplier").isVisible == true ? true : this.lookUpUIElementById.get("ncSupplier").isReadOnly;
+        this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isVisible == true ? true : this.lookUpUIElementById.get("siteCode").isReadOnly;
+        this.isPoValid = true;
+    }
+
+    setTraceabilityDisabled(data: PartNumberResponseDTO): void {
+        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+            this.isTraceByLotDateHeatDisabled = (data.traceByLotCode == "T" || data.traceByHeatCode == "T" || data.traceByDateCode == "T") ? true : false;
+            this.isTraceBySerialDisabled = (data.traceBySerialNumber == "T") ? true : false;
+            if (this.isTraceByLotDateHeatDisabled || this.isTraceBySerialDisabled) {
+                this.isTraceByNoneDisabled = true;
+            }
+        } else {
+            this.isTraceByLotDateHeatDisabled = false;
+            this.isTraceBySerialDisabled = false;
+            this.isTraceByNoneDisabled = false;
+        }
+    }
+
+    openZoomMemoFormIdent: TipQaUiEvent = (e, element) => {
+        this.zoomElement = element;
+        this.zoomMemoForm.openZoomMemoForm(element)
+    }
+
+    /** Save UI layout configuration into the database */
+    saveConfiguration(): void {
+        //First save NC Type then use new revision of NC type to go with UI layout
+        //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
+        this.domain.setNcType(this.ncTypeSetupDomain.ncType);
+        this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
+        this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
+        this.updateRecordsToElementsRelation();
+        let ncType = this.ncType.typeCode;
+        let typeRev = this.ncType.typeRev;
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
+        let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
+        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
+        let ncDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.ncDrawerView);
+        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+
+        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": ncDrawerView, "popupView": popupView };
+        let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
+
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     ncType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    loadTraceByLotGrid(): void {
+        this.traceByLotGridData = this.workOrderLotInteg ? this.traceByLotGridData : [];
+        if (this.isTraceBySerial || this.isTraceByLotDateHeat) {
+            for (let i = 0; i < this.traceBySerialGridData.length; i++) {
+                let element = {
+                    "serialNumber": this.traceBySerialGridData[i].serialNumber,
+                    "lotCode":      this.traceBySerialGridData[i].lotCode ? this.traceBySerialGridData[i].lotCode : null,
+                    "dateCode":     this.traceBySerialGridData[i].dateCode ? this.traceBySerialGridData[i].dateCode : null,
+                    "heatCode":     this.traceBySerialGridData[i].heatCode ? this.traceBySerialGridData[i].heatCode : null,
+                    "quantity":     this.isTraceBySerial ? 1 : (this.isTraceByLotDateHeat ? this.traceBySerialGridData[i].quantity : 1),
+                    "transactSn":   this.traceBySerialGridData[i].transactSn ? this.traceBySerialGridData[i].transactSn : 0
+                };
+                this.traceByLotGridData.push(element);
+            }
+        }
+        this.traceByLotGridConfig = this.getTraceByLotGridConfig();
+        let dataGrid = this.traceByLotGrid.getGridInstance();
+        if (dataGrid != null) {
+            dataGrid.columnOption("serialNumber", "visible", this.isTraceBySerial);
+        }
+    }
+
+    lotTraceAdd(): void {
+        //let dataGrid = getGridInstance(this.traceByLotGridContainer);
+        if ((this.traceByLotGridData.length > 0 && this.traceByLotGridData[this.selectedRowIndex].quantity != null) || this.traceByLotGridData.length == 0) {
+            this.traceByLotGridData.push({ "lotCode": null, "dateCode": null, "heatCode": null, "quantity": null });
+            this.selectedRowIndex = this.traceByLotGridData.length - 1;
+        }
+    }
+
+    lotTraceDelete(): void {
+        let dataGrid = this.traceByLotGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if (selectedRows) {
+            let rowKeys = dataGrid.getSelectedRowKeys();
+            let self = this;
+            lodash.forEach(rowKeys, (row) => {
+                $log.info('lotTraceDelete row', row);
+                if (this.ncSerialCreateList && this.ncSerialCreateList.length > 0 && this.isTraceabilityUsed(row)) {
+                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let rIndex = dataGrid.getRowIndexByKey(row);
+                    dataGrid.deleteRow(rIndex);
+                }
+            });
+        }
+        if (this.traceByLotGridData.length > 0) {
+            this.selectedRowIndex = 0;
+        }
+    }
+
+    openPhysicalAccountability(): void {
+        this.currentPhysUpdate = false;
+        this.originalPaComments = null;
+        if (this.ncRecord.physAccountMtsn) {
+            let ncParams = {
+                "businessUnit": this.ncRecord.businessUnit,
+                "moduleType":   'NC',
+                "rStatus":      'A',
+                "mtsn":         this.ncRecord.physAccountMtsn
+            };
+            this.nonconformanceService.getMemoText(ncParams).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data) {
+                        this.currentPhysAccountability.paComments = data.text;
+                        this.originalPaComments = this.currentPhysAccountability.paComments;
+                    }
+                }
+            });
+        }
+
+        this.currentPhysAccountability.dateCheckedOut = dateToFrmtDateDetailed(this.ncRecord.dateCheckedOut);
+        this.currentPhysAccountability.checkedOutBy = this.ncRecord.checkedOutBy;
+
+        this.currentPhysAccountability.dateCheckedIn = dateToFrmtDateDetailed(this.ncRecord.dateCheckedIn);
+        this.currentPhysAccountability.checkedInBy = this.ncRecord.checkedInBy;
+        this.currentPhysAccountability.dateReleased = dateToFrmtDateDetailed(this.ncRecord.dateReleased);
+        this.currentPhysAccountability.releasedBy = this.ncRecord.releasedBy;
+        this.currentPhysAccountability.ncLocation = this.ncRecord.ncLocation;
+        this.currentPhysAccountability.checkedStatus = this.ncRecord.checkedStatus ? ((this.ncRecord.checkedStatus == "o") ? "O" : this.ncRecord.checkedStatus) : "O";
+        showModal('#physicalAccountabilityModal');
+    }
+
+    setCheckedOutStatus(): void {
+        this.currentPhysAccountability.checkedStatus = "O";
+        this.dataService.getCurrentDBTime().then(result => {
+            this.currentPhysAccountability.dateCheckedOut = dateToFrmtDateDetailed(result.data.currentDate);
+        });
+        this.currentPhysAccountability.checkedOutBy = this.userData.loginId;
+        if (this.userData.businessUnitObj.clearDatesOnChkinoutModify == "T") {
+            this.currentPhysAccountability.dateCheckedIn = null;
+            this.currentPhysAccountability.checkedInBy = null;
+        }
+
+        this.paDateCheckedStatus = "O";
+        this.currentPhysUpdate = true;
+    }
+
+    setCheckedInStatus(): void {
+        this.currentPhysAccountability.checkedStatus = "I";
+        this.dataService.getCurrentDBTime().then(result => {
+            this.currentPhysAccountability.dateCheckedIn = dateToFrmtDateDetailed(result.data.currentDate);
+        });
+        this.currentPhysAccountability.checkedInBy = this.userData.loginId;
+        if (this.userData.businessUnitObj.clearDatesOnChkinoutModify == "T") {
+            this.currentPhysAccountability.dateCheckedOut = null;
+            this.currentPhysAccountability.checkedOutBy = null;
+        }
+        this.paDateCheckedStatus = "I";
+        this.currentPhysUpdate = true;
+    }
+    setReleasedStatus(): void {
+        this.currentPhysAccountability.checkedStatus = "R";
+        this.dataService.getCurrentDBTime().then(result => {
+            this.currentPhysAccountability.dateReleased = dateToFrmtDateDetailed(result.data.currentDate);
+        });
+        this.currentPhysAccountability.releasedBy = this.userData.loginId;
+        this.currentPhysAccountability.dateCheckedOut = null;
+        this.currentPhysAccountability.checkedOutBy = null;
+        this.currentPhysAccountability.dateCheckedIn = null;
+
+        this.currentPhysAccountability.checkedInBy = null;
+
+        this.paDateCheckedStatus = "R";
+        this.currentPhysUpdate = true;
+    }
+    setUnRelease(): void {
+        this.currentPhysAccountability.dateReleased = null;
+        this.currentPhysAccountability.releasedBy = null;
+        this.physUnReleaseButton = false;
+        this.setCheckedOutStatus();
+    }
+
+    closePhysicalAccountability(): void {
+        if (this.currentPhysAccountability.ncLocation != this.ncRecord.ncLocation) {
+            this.currentPhysUpdate = true;
+        }
+        if (this.currentPhysAccountability.paComments != this.originalPaComments) {
+            this.paUpdatedComments = this.currentPhysAccountability.paComments;
+            this.isPaCommentsUpdating = true;
+            this.currentPhysUpdate = true;
+        }
+        this.originalPaComments = null;
+
+        this.ncRecord.dateCheckedOut = this.currentPhysAccountability.dateCheckedOut;
+        this.ncRecord.checkedOutBy = this.currentPhysAccountability.checkedOutBy;
+        this.ncRecord.dateCheckedIn = this.currentPhysAccountability.dateCheckedIn;
+        this.ncRecord.checkedInBy = this.currentPhysAccountability.checkedInBy;
+        this.ncRecord.dateReleased = this.currentPhysAccountability.dateReleased;
+        this.ncRecord.releasedBy = this.currentPhysAccountability.releasedBy;
+        this.ncRecord.ncLocation = this.currentPhysAccountability.ncLocation;
+        this.ncRecord.checkedStatus = this.currentPhysAccountability.checkedStatus;
+        this.currentPhysAccountability = {};
+        hideModal('#physicalAccountabilityModal');
+        if (this.currentPhysUpdate == true) {
+            this.domain.isNcUpdating = true;
+        }
+
+        this.saveData();
+    }
+
+    cancelPhysicalAccountability(): void {
+        this.currentPhysAccountability = {};
+        this.currentPhysUpdate == false;
+        this.isPaCommentsUpdating == false;
+        this.paDateCheckedStatus = null;
+        this.originalPaComments = null;
+        this.paUpdatedComments = null;
+        hideModal('#physicalAccountabilityModal');
+    }
+
+    getCurrentDBTime(): Promise<Date> {
+        return firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime()).then(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.currentDate) {
+                    return data.currentDate;
+                }
+            }
+            return null;
+        });
+    }
+    getTraceByLotGridConfig(): TipGridConfig<TraceableElementDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.traceByLotGridContainer);
+        gridConfig.columns = this.ncIdentificationService.getTraceByLotGridColumns(this.vari[0], this.isTraceBySerial);
+        gridConfig.editing = {
+            "mode": 'cell'
+        };
+        gridConfig.height = 200;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            if (this.traceByLotGridData.length > 0 && this.selectedRowIndex != null) {
+                e.component.selectRowsByIndexes([this.selectedRowIndex]);
+            } else if (this.selectedRowIndex == undefined || this.selectedRowIndex == null) {
+                this.selectedRowIndex = 0;
+                e.component.selectRowsByIndexes([this.selectedRowIndex]);
+            }
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            var index = this.traceByLotGridData.indexOf(e.data);
+            if (index != this.selectedRowIndex && this.traceByLotGridData[this.selectedRowIndex].quantity == null) {
+                e.cancel = true;
+                e.component.selectRowsByIndexes([this.selectedRowIndex]);
+            } else {
+                if (this.ncSerialCreateList && this.ncSerialCreateList.length > 0 && this.isTraceabilityUsed(e.data)) {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].TRACEABILITY_ALLOCATED_LETTER, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    e.cancel = true;
+                } else {
+                    let currentRow = e.component.getRowIndexByKey(e.key);
+                    if (this.selectedRowIndex !== currentRow) {
+                        e.component.selectRows(e.key, false);
+                    }
+                }
+            }
+        };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            if (e.parentType === 'dataRow') {
+                if (e.dataField === 'lotCode') {
+                    if (this.ncRecord.lotCode && e.row.data.lotCode == this.ncRecord.lotCode) {
+                        e.editorOptions.readOnly = true;
+                    } else {
+                        e.editorElement.classList.add('uppercase');
+                        this.columnValueChanged(e, 'lotCode');
+                    }
+                } else if (e.dataField === 'heatCode') {
+                    e.editorElement.classList.add('uppercase');
+                    this.columnValueChanged(e, 'heatCode');
+                } else if (e.dataField === 'dateCode') {
+                    e.editorElement.classList.add('uppercase');
+                    this.columnValueChanged(e, 'dateCode');
+                }
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            //On grid data update this event is getting fired with null selected data
+            if (e.selectedRowsData.length > 0) {
+                let currentRow = e.component.getRowIndexByKey(e.selectedRowsData[0]);
+                if (this.selectedRowIndex !== currentRow && this.traceByLotGridData[this.selectedRowIndex].quantity != null) {
+                    this.selectedRowIndex = e.component.getRowIndexByKey(e.selectedRowsData[0]);
+                } else {
+                    e.component.selectRowsByIndexes([this.selectedRowIndex]);
+                }
+            }
+            if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
+                e.component.selectRowsByIndexes([this.selectedRowIndex]);
+            }
+        };
+        gridConfig.onCellClick = (e) => {
+            $log.info('onCellClick', e);
+            var index = this.traceByLotGridData.indexOf(e.data);
+            if (index != this.selectedRowIndex && this.traceByLotGridData[this.selectedRowIndex].quantity == null) {
+                e.component.selectRowsByIndexes([this.selectedRowIndex]);
+            } else {
+                e.component.selectRowsByIndexes([index]);
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+        gridConfig.onInitNewRow = (e) => {
+            $log.info('onInitNewRow', e);
+        };
+        gridConfig.onRowInserted = (e) => {
+            $log.info('onRowInserted', e);
+            e.component.selectRows([ e.key ], true);
+        };
+        gridConfig.onRowUpdating = (e) => {
+            $log.info('onRowUpdating', e);
+        };
+        gridConfig.onRowValidating = (e) => {
+            $log.info('onRowValidating', e);
+            if (e.brokenRules.length > 0) {
+                let currentRow = e.component.getRowIndexByKey(e.key);
+                e.component.selectRowsByIndexes([currentRow]);
+            }
+        };
+        return gridConfig;
+    }
+
+    isTraceabilityUsed(row): boolean {
+        if (!row.transactSn) {
+            return false;
+        }
+        if (this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
+            for (let i = 0; i < this.ncSerialCreateList.length; i++) {
+                if (this.ncSerialCreateList[i].ncTransactSn == row.transactSn) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    loadTraceBySerialGrid(): void {
+        this.traceBySerialGridConfig = this.getTraceBySerialGridConfig();
+        this.loadTraceBySerialGridData();
+    }
+
+    loadTraceBySerialGridData() {
+        if (this.workOrder) {
+            this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : this.workOrderSerials;
+            this.numberOfSn = this.traceBySerialGridData.length;
+        } else if (this.domain.ncData.serialMaster) {
+            this.traceBySerialGridData = this.domain.ncData.serialMaster;
+        } else {
+            this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : [];
+        }
+        if (this.traceBySerialGridData.length == 0) {
+            this.disOkRemoveSerialBtn = true;
+        } else {
+            this.disOkRemoveSerialBtn = false;
+        }
+    }
+
+    getTraceBySerialGridConfig(): TipGridConfig<TraceableElementDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.traceBySerialGridContainer);
+        gridConfig.columns = this.ncIdentificationService.getTraceBySerialGridColumns(this.vari[0]);
+        gridConfig.selection = {
+            "mode":               'multiple',
+            "showCheckBoxesMode": 'none'
+        };
+        gridConfig.height = 300;
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            let currentRow = e.component.getRowIndexByKey(e.key);
+            if (this.selectedRowIndex !== currentRow) {
+                e.component.selectRows(e.key, false);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            //On grid data update this event is getting fired with null selected data
+            if (e.selectedRowsData.length > 0) {
+                let currentRow = e.component.getRowIndexByKey(e.selectedRowsData[0]);
+                if (this.selectedRowIndex !== currentRow) {
+                    e.component.saveEditData();
+                    this.selectedRowIndex = e.component.getRowIndexByKey(e.selectedRowsData[0]);
+                }
+                this.traceBySerialGridSelectedData = e.selectedRowsData ? e.selectedRowsData.map((snElement) => {
+                    return snElement.serialNumber;
+                }) : [];
+                this.traceBySerialGridSelectedDataByTransSn = e.selectedRowsData ? e.selectedRowsData.map((snElement) => {
+                    return snElement.transactSn;
+                }) : [];
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+        return gridConfig;
+    }
+
+    columnValueChanged(e, fieldName): void {
+        e.editorOptions.onValueChanged = (args) => {
+            $log.info('onValueChanged', args);
+            e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
+        };
+    }
+
+    getAssociatedWoGridConfig(): TipGridConfig<NcAssocWorkOrder> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.associatedWoListGridContainer);
+        gridConfig.columns = this.ncIdentificationService.getAssociatedWoGridColumns(this.vari[0]);
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 400;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            if (this.repaintGrid) { // grid isn't always loading showing all data
+                this.repaintGrid = false;
+                e.component.refresh();
+            }
+            this.selectWOGridRow(this.assocWoIndex);
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            if (e.selectedRowsData.length > 0) {
+                this.assocWoIndex = e.component.getRowIndexByKey(e.selectedRowsData[0]);
+                this.currentAssocWo = e.selectedRowsData[0];
+            }
+        };
+        gridConfig.onRowRemoved = (e) => {
+            $log.info('onRowRemoved', e);
+            this.assocWo = e.data;
+            this.updateAssociatedWO(null, null);
+        };
+
+        return gridConfig;
+    }
+
+    populateNcSerialMaster(gridData: TraceableElementDTO[]): void {
+        this.serialMasterList = [];
+        for (let i = 0; i < gridData.length; i++) {
+            this.createAndUpdateNcSerialMasterList(gridData[i].serialNumber,
+                gridData[i].dateCode,
+                gridData[i].heatCode,
+                gridData[i].lotCode,
+                gridData[i].quantity,
+                gridData[i].transactSn);
+        }
+    }
+
+    createAndUpdateNcSerialMasterList(serialNumber: string, dateCode: string, heatCode: string, lotCode: string, quantity: number, transactSn: number): void {
+        let element: TraceableElementDTO = {
+            "businessUnit":      this.userData.businessUnit,
+            "transactSn":        transactSn ? transactSn : 0,
+            "serialNumber":      serialNumber ? serialNumber : null,
+            "dateCode":          dateCode ? dateCode : null,
+            "heatCode":          heatCode ? heatCode : null,
+            "lotCode":           lotCode ? lotCode : null,
+            "quantity":          quantity ? quantity : 1,
+            "modLinkTransactSn": null,
+            "modLinkFrom":       null
+        };
+        if (!this.serialMasterList || this.serialMasterList == null) {
+            this.serialMasterList = [];
+        }
+        this.serialMasterList.push(element);
+    }
+
+    defaultAll(): void {
+        if (this.traceByLotGridData && this.traceByLotGridData.length > 0) {
+            for (let i = 0; i < this.traceByLotGridData.length; i++) {
+                if (this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
+                    for (let j = 0; j < this.ncSerialCreateList.length; j++) {
+                        if (this.ncSerialCreateList[j].ncTransactSn != this.traceByLotGridData[i].transactSn) {
+                            this.traceByLotGridData[i].dateCode = this.defaultDateCode;
+                            this.traceByLotGridData[i].heatCode = this.defaultHeatCode;
+                            this.traceByLotGridData[i].lotCode = this.defaultLotCode;
+                        }
+                    }
+                } else {
+                    this.traceByLotGridData[i].dateCode = this.defaultDateCode;
+                    this.traceByLotGridData[i].heatCode = this.defaultHeatCode;
+                    this.traceByLotGridData[i].lotCode = this.defaultLotCode;
+                }
+            }
+        }
+    }
+
+    warningClickOk(): void {
+        this.doFocus();
+    }
+
+    supplierEditUpdated(): void {
+        this.updateSiteCode();
+        this.dataModified();
+    }
+
+    updateSiteCode(lookUpArrayIsReady:boolean = false): void {
+        this.ncRecord.siteCodeList = [];
+        if (this.userData.restrictSupplier) {
+            let ncSupplier = this.ncRecord.ncSupplier;
+            for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
+                this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
+            }
+            if (lookUpArrayIsReady) {
+                //Auto select the supplier if there is only one to select and then lock the field
+                if (this.ncRecord.supplierList.length == 1 && this.ncRecord.siteCodeList.length == 1) {
+                    this.ncRecord.siteCode = this.ncRecord.siteCodeList[0];
+                    this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+                } else {
+                    //Auto select default site code if there is multiple available in list
+                    if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && this.ncRecord.siteCodeList.indexOf(this.userData.restrictSupplierSite) > -1) {
+                        this.ncRecord.siteCode = this.userData.restrictSupplierSite;
+                    }
+                }
+            }
+            //Clear the sitecode on supplier number change
+            if (this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
+                this.ncRecord.siteCode = "";
+            }
+            this.ncRecord.siteCodeList.sort();
+        } else {
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes(): void {
+        if (this.ncRecord && this.ncRecord.ncSupplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.ncRecord.ncSupplier
+            };
+            let tempSiteCode = this.ncRecord.siteCode;
+            this.ncIdentificationService.validateSupplier(params).subscribe(data => {
+                this.ncRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.ncRecord.siteCode = tempSiteCode;
+                if (this.ncRecord.siteCodeList && tempSiteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
+                    this.ncRecord.siteCode = "";
+                }
+                this.ncRecord.siteCodeList.sort();
+            });
+        }
+    }
+
+    openNcSupplierFindForm(): void {
+        this.supplierFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent): void {
+        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.dataModified();
+        this.ncRecord.ncSupplier = supplierRowData[0].supplierNumber;
+        if (supplierRowData[0] && supplierRowData[0].siteCode) {
+            this.ncRecord.siteCode = supplierRowData[0].siteCode;
+        }
+    }
+
+    changeState(): void {
+        this.continueWithoutSaving = true;
+        if (this.goingToStateWithoutSaving) {
+            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+                if (this.ncRecord.ncsn == null) {
+                    this.domain.clear();
+                }
+                this.domain.isNcUpdating = false;
+                this.domain.isNcCreating = false;
+                this.domain.isNcCreateInit = false;
+                if (this.ncRecord.ncsn) {
+                    super.unlockNc(this.ncRecord.ncsn, true);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
+                }
+                setTimeout(() => {
+                    this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                }, 100);
+                this.ncRecord = this.ncData.ncRecord = lodash.cloneDeep(this.ncRecordOrig);
+            });
+        }
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        if (this.ncRecord) {
+            switch (eventType) {
+                case "stateChange": {
+                    if (event) {
+                        //Need to show warning when user wants to navigate to different screen without creating a NC
+                        if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
+                            this.goingToStateWithoutSaving = transitionInfo.goingToState;
+                            if (this.goingToStateWithoutSaving == "app.nonconformance.ncdiscrepancy" && this.ncRecord.ncStatus && this.ncRecord.ncStatus == "NEW") {
+                                let self = this;
+                                this.validateRequiredFields().then( () => {
+                                    self.saveData();
+                                });
+                                //keeps from having duplicate warning messages.
+                                return false;
+                            }
+                            this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.changeState();
+                                }
+                            });
+                            return false;
+                            break;
+                        }
+                    }
+                    this.dataService.childNcCreating = false;
+                    super.cleanup();
+                    $log.info("goingtostate=", transitionInfo.goingToState);
+                    let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
+                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
+                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                        && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
+                        super.unlockNc(this.ncRecord.ncsn, true);
+                        this.domain.stateToReturn = null;
+                        this.domain.previousState = null;
+                    }
+                    this.domain.lockedByOther = false;
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
+                    break;
+                }
+                case "tip:download":
+                    break;
+                case "unloadHandler": {
+                    super.cleanup("unloadHandler");
+                    break;
+                }
+                case "tip:logout":
+                    $log.info("unloadHandler");
+                    super.cleanup();
+                    if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                        this.saveNcDataToDb(true);
+                        super.unlockNc(this.ncRecord.ncsn, true);
+                        if (this.ncRecord) {
+                            this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        }
+                    }
+                    break;
+            }
+        }
+        return true;
+    }
+
+    insertPartNumber(): void {
+        this.partNumberFindForm.loadComponent().then(element => {
+            element.showFindForm(true);
+        });
+    }
+
+    partInfoFromItemMaster(rec: ItemMasterDTO, modlink: boolean = false, flowableCustomElements?: NcCustomData[]): void {
+        //dont fill buyer if coming from RI and buyer is already entered
+        if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
+            this.ncRecord.ncBuyer = rec.partBuyer;
+        }
+        this.ncRecord.ncPn = rec.partNumber;
+        this.ncRecord.ncPnDesc = rec.partDesc;
+        this.ncRecord.planner = rec.partPlanner;
+        /**
+         * Only if there is no workorder or receiver number or PO
+         */
+        if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum  && !this.ncRecord.ncPo) {
+            this.ncRecord.ncPnRev = rec.partRevision;
+        }
+        this.ncRecord.ncCommodity = rec.commRefNum;
+        this.ncRecord.ncModelNumber = rec.modelNumber;
+        this.ncRecord.ncPartCriticality = rec.partCriticalityCode;
+        this.ncRecord.partFamily = rec.partFamily;
+        this.ncRecord.mslLevel = rec.mslLevel;
+        this.ncRecord.unitOfMeasure = rec.unitOfMeasure;
+        this.ncRecord.productGroup = rec.prodGroup;
+        this.ncRecord.productSubgroup = rec.productSubgroup;
+        this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
+        this.loadedPn = this.ncRecord.ncPn;
+        this.ncRecord.ncDrawNum = rec.drawingNumber;
+        this.ncRecord.ncPnCost = rec.partStdCost;
+        if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
+            this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+        } else {
+            this.ncRecord.partExtendedCost = null;
+        }
+        this.serialPattern = rec.patternNumber ? rec.patternNumber : "";
+        if (flowableCustomElements && flowableCustomElements.length > 0) {
+            this.flowItemMasterCustomDataToNcRec(flowableCustomElements);
+        }
+        this.setFactoryCode(rec.factoryCode);
+    }
+
+    setFactoryCode(factoryCode): void {
+        if (!this.isNcPopulatedFromRI() && !this.isNcPopulatedFromIP() && this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
+            this.ncRecord.ncFactoryCode = factoryCode;
+        }
+    }
+
+    flowItemMasterCustomDataToNcRec(flowableCustomElementsData: NcCustomData[]): void {
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, false, "G", true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
+            this.partInfoFromItemMaster(selectedRow[0] as ItemMasterDTO);
+        }
+        this.dataModified();
+    }
+
+    insertPoNumber(): void {
+        this.poNumberFindForm.loadComponent().then(element => {
+            element.showFindForm(this, true);
+        });
+    }
+
+    poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent): void {
+        this.ncRecord.ncPo = selectedRow[0].poNumber;
+        this.ncRecord.ncLn = selectedRow[0].poLine;
+        this.ncRecord.releaseNum = selectedRow[0].releaseNum;
+        this.lookUpPO();
+        this.ncRecord.ncPn = selectedRow[0].partNumber;
+        this.ncRecord.ncSupplier = selectedRow[0].supplier;
+        this.dataModified();
+        this.loadPartNumberDetails(this.ncRecord.ncPn);
+    }
+
+    openCommodityFindForm(): void {
+        this.commodityFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    commodityFindFormGridClickOK(rows: CommodityFindFormEvent): void {
+        this.ncRecord.ncCommodity = rows[0].commRefNum;
+        this.dataModified();
+    }
+
+    openModelNumberFindForm(): void {
+        this.modelNumberFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    modelNumberFindFormGridClickOK(row: ModelNumberFindFormEvent): void {
+        this.ncRecord.ncModelNumber = row[0].modelNumber;
+        this.dataModified();
+    }
+
+    openCustomerFindForm(): void {
+        this.customerFindForm.loadComponent().then(element => {
+            element.showFindForm(null, false);
+        });
+    }
+
+    customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
+        this.ncRecord.customerNumber = selectedRow[0].customer;
+        this.dataModified();
+    }
+
+    openNcReceiverFindForm(): void {
+        this.receiverFindForm.loadComponent().then(element => {
+            element.showFindForm(this);
+        });
+    }
+
+    receiverFindFormGridClickOK(row: ReceiverFindFormEvent): void {
+        let selectedRow = row[0];
+        if (!this.addNewReceiversFlag) {
+            this.ncRecord.ncRecNum = selectedRow.receiverNum;
+            this.ncRecord.ncLotQty = selectedRow.lotQty;
+            this.ncRecord.ncPn = selectedRow.partNumber;
+            this.ncRecord.ncPnRev = selectedRow.partRevision;
+            this.ncRecord.ncLn = selectedRow.lineNumber;
+            this.ncRecord.ncPo = selectedRow.poNumber ? selectedRow.poNumber.toUpperCase() : selectedRow.poNumber;
+            this.ncRecord.releaseNum = selectedRow.releaseNum;
+            this.ncRecord.ncProject = selectedRow.wdsProject;
+            this.ncRecord.ncCommodity = selectedRow.commRefNum;
+            this.ncRecord.ncSupplier = selectedRow.supplier;
+            this.ncRecord.siteCode = selectedRow.siteCode;
+            this.ncRecord.ncModelNumber = selectedRow.modelNumber;
+            this.ncRecord.ncPartCriticality = selectedRow.partCriticalityCode;
+            this.ncRecord.ncBuyer = selectedRow.partBuyer;
+            this.ncRecord.planner = selectedRow.planner;
+            this.ncRecord.ncPnDesc = selectedRow.partDesc;
+            this.ncRecord.customerNumber = selectedRow.customerNumber;
+            if (this.ncRecord.ncFactoryCode != selectedRow.factoryCode) {
+                this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
+            }
+            this.updateSiteCode();
+            this.loadPartNumberDetails(this.ncRecord.ncPn);
+            this.dataModified();
+        } else {
+            this.addNewAssociatedReceivers(selectedRow);
+        }
+    }
+
+    lookUpReceiver(): void {
+        if (this.ncRecord && this.ncRecord.ncRecNum) {
+            let params = {
+                "receiverNumber":  this.ncRecord.ncRecNum,
+                "businessUnit":    this.ncRecord.businessUnit || this.userData.businessUnit,
+                "isNotTraceble":   false,
+                "isSerialized":    false,
+                "isLotControlled": false
+            };
+
+            this.tipSharedService.angularDataService.findReceiverList( params ).subscribe( data =>{
+                if ( data.message ) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let receiverData = data.receiverList ? data.receiverList[0] : {};
+                    this.ncRecord.ncRecNum = receiverData.receiverNum;
+                    this.ncRecord.ncLotQty = receiverData.lotQty;
+                    this.ncRecord.ncPn = receiverData.partNumber;
+                    this.ncRecord.ncPnRev = receiverData.partRevision;
+                    this.ncRecord.ncLn = receiverData.lineNumber;
+                    this.ncRecord.ncPo = receiverData.poNumber ? receiverData.poNumber.toUpperCase() : receiverData.poNumber;
+                    this.ncRecord.releaseNum = receiverData.releaseNum;
+                    this.ncRecord.ncProject = receiverData.wdsProject;
+                    this.ncRecord.ncCommodity = receiverData.commRefNum;
+                    this.ncRecord.ncSupplier = receiverData.supplier;
+                    this.ncRecord.siteCode = receiverData.siteCode;
+                    this.ncRecord.ncModelNumber = receiverData.modelNumber;
+                    this.ncRecord.ncPartCriticality = receiverData.partCriticalityCode;
+                    this.ncRecord.ncBuyer = receiverData.partBuyer;
+                    this.ncRecord.planner = receiverData.planner;
+                    this.ncRecord.ncPnDesc = receiverData.partDesc;
+                    this.ncRecord.customerNumber = receiverData.customerNumber;
+                    if (this.ncRecord.ncFactoryCode != receiverData.factoryCode) {
+                        this.ncRecord.ncFactoryCode = receiverData.factoryCode;
+                    }
+                    this.updateSiteCode();
+                    this.loadPartNumberDetails(this.ncRecord.ncPn);
+                }
+            } );
+        }
+    }
+
+    openLocationForm(): void {
+        this.locationFormFrom = "currentPhysAccountability";
+        this.locationFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    openWorkOrderFindForm(): void {
+        this.addingAssociatedWO = false;
+        this.workOrderFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    selectWorkOrderFind(selectedRow: WorkOrderFindFormEvent): void {
+        if (this.addingAssociatedWO) {
+            this.addNewAssociatedWO(selectedRow[0]);
+        } else {
+            this.ncRecord.workOrder = selectedRow[0].workOrder;
+            this.ncRecord.ncPriority = selectedRow[0].priorityRating;
+            this.ncRecord.dueDate = (selectedRow[0].schCompleteDate ? frmtDateToDate(selectedRow[0].schCompleteDate) : null);
+            this.workOrderModified();
+        }
+    }
+
+    openLoginIdFindForm(): void {
+        this.loginIdFormType = "workSuperVisor";
+        this.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
+        if (this.loginIdFormType == "workSuperVisor") {
+            this.ncRecord.workSupervisor = rows[0].loginId;
+        } else if (this.loginIdFormType == "owner") {
+            this.ncRecord.owner = rows[0].loginId;
+            this.isOwnerValid = true;
+        }
+        this.dataModified();
+    }
+
+    openLocationFindForm(): void {
+        this.locationFormFrom = "iden";
+        this.locationFindForm.loadComponent().then(element => {
+            let findFormParams = {
+                "moduleType":               "NC",
+                "contract":                 this.ncRecord.ncContract,
+                "useContractToLocation":    this.ncType.useContractToLocation
+            };
+            element.showFindForm(findFormParams);
+        });
+    }
+
+    locationFindFormGridClickOK(selectedRow: LocationFindFormEvent): void {
+        if (this.locationFormFrom == "iden") {
+            this.ncRecord.ncLocation = selectedRow[0].locateCode;
+            this.dataModified();
+        } else if (this.locationFormFrom == "currentPhysAccountability") {
+            this.currentPhysAccountability.ncLocation = selectedRow[0].locateCode;
+        }
+        this.locationFormFrom = "";
+    }
+
+    openBinLocationFindForm(): void {
+        this.binLocationFindForm.loadComponent().then(element => {
+            // NO way to send location in migrated implementation.
+            // openBinLocationFindForm(this, this.ncRecord.ncLocation);
+            element.showFindForm();
+        });
+    }
+
+    binLocFindFormGridClickOK(selectedRows: BinLocationFindFormEvent): void {
+        if (selectedRows && selectedRows[0]) {
+            this.ncRecord.binLocationCode = selectedRows[0].binLocationCode;
+            this.dataModified();
+        }
+    }
+
+    openProcessCodeFindForm(): void {
+        this.processFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    processCodeFindFormGridClickOK(selectedRow: ProcessFindFormEvent): void {
+        this.ncRecord.processCode = selectedRow[0].processCode;
+        this.dataModified();
+    }
+
+    openProgramFindForm(): void {
+        this.programFindForm.loadComponent().then(element => {
+            let findFormParams = {
+                "moduleType":           "NC",
+                "useContractToProgram": this.ncType.useContractToProgram,
+                "contract":             this.ncRecord.ncContract,
+                "useProjectToProgram":  this.ncType.useProjectToProgram,
+                "project":              this.ncRecord.ncProject,
+            };
+            element.showFindForm(findFormParams);
+        });
+    }
+
+    programFindFormGridClickOK(selectedRow: ProgramFindFormEvent): void {
+        this.ncRecord.ncProgramcode = selectedRow[0].programCode;
+        this.dataModified();
+    }
+
+    openOperationFindForm(): void {
+        this.operationFindFormParams = {
+            "appliesTo":                ["APPLIES_TO_NC"],
+            "unsetAll":                 true,
+            "useFactoryToOperation":    this.ncType.useFactoryToOperation,
+            "filterOpcodeFindForm":     this.ncType.filterOpcodeFindForm,
+            "factory":                  this.ncRecord.ncFactoryCode,
+            "workOrder":                 this.ncRecord.workOrder
+        };
+        this.operationFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    selectOperationFind(selectedRow: OperationFindFormEvent): void {
+        if (selectedRow && selectedRow[0]) {
+            if (selectedRow[0].appliesToNc == 'T') {
+                this.ncRecord.operationCode = selectedRow[0].operationCode;
+                this.dataModified();
+            } else {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_NC'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        }
+    }
+
+    operationCodeBlurred(): void {
+        if (this.ncRecord.operationCode && this.ncType.operValidate && this.ncType.operValidate != 'O') {
+            let params: OperationCodeRequestDTO = {
+                "operation":    this.ncRecord.operationCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.ncIdentificationService.getOperation(params).subscribe(data => {
+                if (data && data.operationCode && data.appliesToNc != 'T') {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_NC'), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        super.doFocus("operationCode");
+                    });
+                }
+            });
+        }
+    }
+
+    openSupPartFindForm(): void {
+        this.focusId = 'ncSupPn';
+        this.alternateFindForm.loadComponent().then(element => {
+            element.showFindForm(false, this.ncRecord.ncPn);
+        });
+    }
+
+    openMfgPartFindForm(): void {
+        this.focusId = 'mfgPartNumber';
+        this.alternateFindForm.loadComponent().then(element => {
+            element.showFindForm(false, this.ncRecord.ncPn);
+        });
+    }
+
+    alternatePartGridClickOK(selectedRow: AlternatePartFindFormEvent): void {
+        if (this.focusId == 'ncSupPn') {
+            this.ncRecord.ncSupPn = selectedRow[0].supplierPartNumber;
+            this.dataModified();
+        } else if (this.focusId == 'mfgPartNumber') {
+            this.ncRecord.mfgPartNumber = selectedRow[0].mfgPartNumber;
+            this.dataModified();
+        }
+    }
+
+    openFactoryFindForm(): void {
+        this.factoryFindForm.loadComponent().then(element => {
+            element.showFindForm("NC", false);
+        });
+    }
+
+    factoryFindFormGridClickOK(selectedRow: FactoryFindFormEvent): void {
+        this.ncRecord.ncFactoryCode = selectedRow[0].factoryCode;
+        this.dataModified();
+    }
+
+    openProductGroupFindForm(): void {
+        this.productGroupFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent): void {
+        this.ncRecord.productGroup = selectedRow[0].productGroup;
+        this.dataModified();
+    }
+
+    openProductSubGroupFindForm(): void {
+        this.productSubGroupFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    productSubGroupFindFormGridClickOK(selectedRow: ProductSubGroupFindFormEvent): void {
+        this.ncRecord.productSubgroup = selectedRow[0].productSubgroup;
+        this.dataModified();
+    }
+
+    openWorkCenterFindForm(): void {
+        this.workCenterFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    workCenterFindFormGridClickOK(selectedRow: WorkCenterFindFormEvent): void {
+        this.ncRecord.workCenter = selectedRow[0].workCenter;
+        this.ncRecord.workCenterDesc = selectedRow[0].wcDesc;
+        this.dataModified();
+    }
+
+    openProjectFindForm(): void {
+        let findFormParams = {
+            "useProgramToProject":  this.ncType.useProgramToProject,
+            "programCode":          this.ncRecord.ncProgramcode
+        }
+        this.projectFindFormComponent.loadComponent().then(element => {
+            element.showFindForm(findFormParams, false);
+        });
+    }
+
+    projectFindFormGridClickOK(selectedRow: ProjectFindFormEvent): void {
+        this.populateProjectRelatedFields(selectedRow[0]);
+    }
+
+    lookUpProject(): void {
+        let project = lodash.get(this, "ncRecord.ncProject", null);
+        if (!this.isNullOrEmpty(project)) {
+            let params: FindFormProjectListRequestDTO = {
+                "project":      project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.tipSharedService.angularDataService.getProjectList(params).subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.projectList && data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.projectList[0]);
+                } else {
+                    this.populateProjectRelatedFields({});
+                }
+            });
+        } else {
+            this.populateProjectRelatedFields({});
+        }
+    }
+
+    populateProjectRelatedFields(projectRecord: GProject): void {
+        if (this.ncRecord) {
+            this.ncRecord.ncProject = projectRecord.project;
+            this.ncRecord.ncProjectDesc = projectRecord.projectDesc;
+            if (projectRecord.contract) {
+                this.ncRecord.ncContract = projectRecord.contract;
+                this.ncRecord.ncPriority = projectRecord.priorityRating;
+            }
+            this.dataModified();
+        }
+    }
+
+    openContractFindForm(): void {
+        this.contractFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    contractFindFormGridClickOK(selectedRow: ContractFindFormEvent): void {
+        this.ncRecord.ncContract = selectedRow[0].contract;
+        if (selectedRow[0].project) {
+            this.ncRecord.ncProject = selectedRow[0].project;
+        }
+        this.dataModified();
+    }
+
+    openStepOrderFindForm(): void {
+        this.domain.stepOrderOkClick = this.stepOrderFindFormGridClickOK.bind(this);
+        this.domain.stepOrderFindForm.loadComponent().then(element => {
+            element.showFindForm(this.ncRecord.workOrder, this.ncRecord.operationCode);
+        });
+    }
+
+    stepOrderFindFormGridClickOK(selectedRow: StepOrderFindFormEventType): void {
+        if (selectedRow.length > 0 && selectedRow[0].workOrder) {
+            this.ncRecord.stepOrder = selectedRow[0].stepOrder;
+            this.ncRecord.operationCode = selectedRow[0].operationCode;
+            this.ncRecord.stepOrderSub = selectedRow[0].stepOrderSub;
+            this.dataModified();
+        }
+    }
+
+    drilldownAuthor(): void {
+        this.showInfoDrillDown(this.vari[0].AUTHOR, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.ncRecord.ncInspector,
+                businessUnit: this.ncRecord.businessUnit
+            });
+    }
+
+    drilldownSupervisor(): void {
+        this.showInfoDrillDown(this.vari[0].WORK_SUPERVISOR, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.ncRecord.workSupervisor,
+                businessUnit: this.ncRecord.businessUnit
+            });
+    }
+
+    drilldownBuyer(): void {
+        this.showInfoDrillDown(this.vari[0].PART_BUYER, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
+                drilldownValue: this.ncRecord.ncBuyer,
+                businessUnit: this.ncRecord.businessUnit
+            });
+    }
+
+    drilldownPlanner(): void {
+        this.showInfoDrillDown(this.vari[0].PART_PLANNER, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PLANNER,
+                drilldownValue: this.ncRecord.planner,
+                businessUnit: this.ncRecord.businessUnit
+            });
+    }
+
+    phyAccDrilldownCheckedInBy(): void {
+        this.showInfoDrillDown(this.vari[0].CHECKED_OUT_BY, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.currentPhysAccountability.checkedOutBy,
+                businessUnit: this.ncRecord.businessUnit
+            });
+    }
+
+    phyAccDrilldownCheckOutBy(): void {
+        this.showInfoDrillDown(this.vari[0].CHECKED_IN_BY, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.currentPhysAccountability.checkedInBy,
+                businessUnit: this.ncRecord.businessUnit
+            });
+    }
+
+    phyAccDrilldownReleaseBy(): void {
+        this.showInfoDrillDown(this.vari[0].RELEASED_BY, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.currentPhysAccountability.releasedBy,
+                businessUnit: this.ncRecord.businessUnit
+            });
+    }
+
+    openAssociatedReceiverModal(): void {
+        if (this.lookUpUIElementById.get("ncRecNum").isAddButtonEnable) {
+            if (this.ncRecord && this.ncRecord.ncsn > 0 && this.ncRecord.businessUnit && this.ncRecord.ncRecNum) {
+                this.currentAssocReceiver = {};
+                showModal("#associatedReceiverModal");
+                this.associatedReceiversGridConfig = this.getAssociatedReceiversGridConfig();
+                this.getAssociatedReceivers();
+            }
+        }
+    }
+
+    getAssociatedReceivers(): void {
+        let params: SaveMultipleReceiverForNcRequestDTO = {
+            "ncsn":         this.ncRecord.ncsn,
+            "businessUnit": this.ncRecord.businessUnit
+        };
+        this.ncIdentificationService.getNcMutipleReceivers(params).subscribe(data => {
+            if (data.message) {
+                hideModal("#associatedReceiverModal");
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.ncMutipleReceiversList) {
+                    this.associatedReceiversGridData = data.ncMutipleReceiversList;
+                } else {
+                    this.associatedReceiversGridData = [];
+                }
+            }
+        });
+    }
+
+    getAssociatedReceiversGridConfig(): TipGridConfig<SaveMultipleReceiverForNcRequestDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.associatedReceiversGridContainer);
+        gridConfig.columns = this.ncIdentificationService.getAssociatedReceiversGridColumns(this.vari[0]);
+        gridConfig.height = 400;
+        gridConfig.scrolling = {
+            "mode": 'virtual',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            this.selectReceiverRowFromList(e);
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            //On grid data update this event is getting fired with null selected data
+        };
+        gridConfig.onRowRemoved = (e) => {
+            $log.info('onRowRemoved', e);
+            this.saveReceiversData();
+            this.selectReceiverRowFromList(e);
+            //On grid data update this event is getting fired with null selected data
+        };
+
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            this.currentAssocReceiver = e.data;
+        };
+
+        return gridConfig;
+    }
+
+    selectReceiverRowFromList(e): void {
+        let dataGrid = this.associatedReceiversGrid.getGridInstance();
+        let keys = dataGrid.getSelectedRowKeys();
+        if (keys.length == 0) {
+            e.component.selectRowsByIndexes(0);
+            this.currentAssocReceiver = e.component.getSelectedRowsData(0)[0];
+        }
+    }
+
+    addNewReceivers(): void {
+        hideModal("#associatedReceiverModal");
+        this.receiverFindForm.loadComponent().then(element => {
+            element.showFindForm(this);
+        });
+    }
+
+    addNewAssociatedReceivers(selectedRowReceiver: RiRecord): void {
+        if (selectedRowReceiver) {
+            if (!this.checkForDuplicateReceiverData(selectedRowReceiver)) {
+                this.addNewReceiversFlag = false;
+                hideModal("#receiverQuery");
+                showModal("#associatedReceiverModal");
+                let associatedGridRow: RiRecord = {};
+                associatedGridRow.ncMultipleReceiversPk = 0;
+                associatedGridRow.ncsn = this.ncRecord.ncsn;
+                associatedGridRow.addedReceiverQty = null;
+                associatedGridRow.receiverNum = selectedRowReceiver.receiverNum;
+                associatedGridRow.partNumber = selectedRowReceiver.partNumber;
+                associatedGridRow.poNumber = selectedRowReceiver.poNumber;
+                associatedGridRow.lineNumber = selectedRowReceiver.lineNumber;
+                associatedGridRow.businessUnit = selectedRowReceiver.businessUnit;
+                associatedGridRow.releaseNum = selectedRowReceiver.releaseNum;
+                associatedGridRow.wdsProject = selectedRowReceiver.wdsProject;
+                associatedGridRow.supplier = selectedRowReceiver.supplier;
+                associatedGridRow.inspBy = selectedRowReceiver.inspBy;
+                associatedGridRow.dateRec = selectedRowReceiver.dateRec;
+                associatedGridRow.dateInsp = selectedRowReceiver.dateInsp;
+                associatedGridRow.dueDate = selectedRowReceiver.dueDate;
+                associatedGridRow.dateCompleted = selectedRowReceiver.dateCompleted;
+                associatedGridRow.lotQty = selectedRowReceiver.lotQty;
+                associatedGridRow.isSerialized = selectedRowReceiver.isSerialized;
+                associatedGridRow.isLotControlled = selectedRowReceiver.isLotControlled;
+                associatedGridRow.isLotAndSerialized = selectedRowReceiver.isLotSerial == "T";
+
+                this.newlyAddedReceiverRow = associatedGridRow;
+                this.associatedReceiversGridData.push(associatedGridRow);
+
+                if (this.ncRecord.ncSerials == "F" && this.ncRecord.ncLotControlled == "F") {
+                    if (this.ncType.adjustNcQtyToRiQty == "F") {
+                        this.addRecQtyToNcMessage = this.vari[0].ADD_QTY_TO_NC;
+                        this.recQty = 0;
+                        showModal("#addRecQtyModal");
+                    } else {
+                        associatedGridRow.addedReceiverQty = associatedGridRow.lotQty;
+                        this.saveReceiversData();
+                    }
+                } else {
+                    if (this.ncType.autoAllocateRiSnTrace == "F") {
+                        this.openAllocateDeallocateReceiverModal();
+                    } else {
+                        this.autoAllocateReceiverTracebility();
+                    }
+                }
+            } else {
+                showModal("#associatedReceiverModal");
+            }
+        }
+    }
+
+    checkForDuplicateReceiverData(selectedRowReceiver: RiRecord): boolean {
+        let duplicateReceiverExist = false;
+        for (let i = 0; i < this.associatedReceiversGridData.length; i++) {
+            if (this.associatedReceiversGridData[i].receiverNum == selectedRowReceiver.receiverNum) {
+                duplicateReceiverExist = true;
+                break;
+            }
+        }
+        return duplicateReceiverExist;
+    }
+
+    deleteReceiver(): void {
+        let dataGrid = this.associatedReceiversGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if (selectedRows) {
+            $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+            let rowKeys = dataGrid.getSelectedRowKeys();
+            lodash.forEach(rowKeys, (row) => {
+                $log.info('clickDelete row', row);
+                let rIndex = dataGrid.getRowIndexByKey(row);
+                dataGrid.deleteRow(rIndex);
+            });
+        }
+    }
+
+    saveReceiversData(): void {
+        let nonconform = lodash.cloneDeep(this.ncRecord);
+        this.changeDatesToDbCompatibleFormat(nonconform);
+        let ncMultipleReceiverList = [];
+        for (let i = 0; i < this.associatedReceiversGridData.length; i++) {
+            let ncMutipleReceivers: NcMultipleReceivers = {
+                "ncMultipleReceiversPk": this.associatedReceiversGridData[i].ncMultipleReceiversPk,
+                "ncsn":                  this.associatedReceiversGridData[i].ncsn,
+                "receiverNum":           this.associatedReceiversGridData[i].receiverNum,
+                "poNumber":              this.associatedReceiversGridData[i].poNumber,
+                "lineNumber":            this.associatedReceiversGridData[i].lineNumber,
+                "businessUnit":          this.associatedReceiversGridData[i].businessUnit,
+                "addedReceiverQty":      this.associatedReceiversGridData[i].addedReceiverQty,
+                "releaseNum":            this.associatedReceiversGridData[i].releaseNum,
+                "lotQty":                this.associatedReceiversGridData[i].lotQty
+            };
+            ncMultipleReceiverList.push(ncMutipleReceivers);
+        }
+        let params: SaveMultipleReceiverForNcRequestDTO = {
+            "ncMultipleReceiverList": ncMultipleReceiverList,
+            "ncsn":                   this.ncRecord.ncsn,
+            "businessUnit":           this.ncRecord.businessUnit,
+            "ncRecord":               nonconform
+        };
+        this.ncIdentificationService.saveNcMutipleReceivers(params).subscribe(data => {
+            this.refreshAssociatedReceiverGridData(data);
+        });
+    }
+
+    addReceiverQtyToNcClickOk(): void {
+        this.recQtyWarningShow = false;
+        let dataGrid = this.associatedReceiversGrid.getGridInstance();
+        dataGrid.selectRows([this.newlyAddedReceiverRow], false);
+        let selectedRowData = dataGrid.getSelectedRowsData()[0];
+        if (this.recQty > 0 && selectedRowData.lotQty >= this.recQty) {
+            selectedRowData.addedReceiverQty = this.recQty;
+            hideModal("#addRecQtyModal");
+            this.saveReceiversData();
+        } else {
+            this.recQtyWarningShow = true;
+        }
+    }
+
+    openAllocateDeallocateReceiverModal(): void {
+        if (this.newlyAddedReceiverRow.isLotControlled == "T" || this.newlyAddedReceiverRow.isSerialized == "T" || this.newlyAddedReceiverRow.isLotAndSerialized) {
+            this.tracebilityMode = 'RI';
+            let params: GetReceiverTracebilityRequestDTO = {
+                "businessUnit":       this.newlyAddedReceiverRow.businessUnit,
+                "receiverNum":        this.newlyAddedReceiverRow.receiverNum,
+                "isLotControlled":    this.newlyAddedReceiverRow.isLotControlled == "T",
+                "isSerialized":       this.newlyAddedReceiverRow.isSerialized == "T",
+                "isLotAndSerialized": this.newlyAddedReceiverRow.isLotAndSerialized
+            };
+            this.ncIdentificationService.getReceiverTracebility(params).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.receiverTraceabilityList && data.receiverTraceabilityList.length > 0) {
+                        showModal("#allocateDeallocateTraceableGridModal");
+                        this.traceGridConfig = this.getTraceableGridConfig(this.tracebilityMode, this.traceGridContainer);
+                        this.assignGridConfig = this.getTraceableGridConfig(this.tracebilityMode, this.assignGridContainer);
+                        this.assignGridData = data.receiverTraceabilityList;
+                        this.traceGridData = [];
+                    } else {
+                        this.assignGridData = [];
+                        this.traceGridData = [];
+                    }
+                }
+            });
+        }
+    }
+    // for WO serial number modal
+    inputSerial(): void {
+        var found = false;
+        let foundOpts = [];
+        for (var i = 0; i < this.selectedSerials.length; i++) {
+            if (this.selectedSerials[i] == this.inputAssignedSerial) {
+                found = true;
+                foundOpts.push(this.selectedSerials[i]);
+                this.manageAssignedUnassignedSerials(this.assignGridData, this.assignGridDataIndexMap, this.traceGridData, this.traceGridDataIndexMap, foundOpts);
+                this.inputAssignedSerial = "";
+                break;
+            }
+        }
+        if (found == false) {
+            // console.log($('#inputAssignedSerial').val());
+            for (i = 0; i < this.unassignedSerials.length; i++) {
+                if (this.unassignedSerials[i] == $('#inputAssignedSerial').val()) {
+                    found = true;
+                    foundOpts.push(this.unassignedSerials[i]);
+                    this.manageAssignedUnassignedSerials(this.traceGridData, this.traceGridDataIndexMap, this.assignGridData, this.assignGridDataIndexMap, foundOpts);
+                    this.inputAssignedSerial = "";
+                    break;
+                }
+            }
+        }
+    }
+
+    manageAssignedUnassignedSerials(arrayFrom: GSerialAssign[], arrayFromIndexMap: string[], arrayTo: GSerialAssign[], 
+            arrayToIndexMap: string[], selectedOpts: string[]): void {
+        //var x = "STAHP HERE";
+        if (selectedOpts) {
+            for (let i = 0; i < selectedOpts.length; i++) {
+                let elementIndex = arrayFromIndexMap.indexOf(selectedOpts[i]);
+                if (elementIndex > -1) {
+                    arrayTo.push(arrayFrom[elementIndex]);
+                    arrayFrom.splice(elementIndex, 1);
+                    arrayToIndexMap.push(arrayFromIndexMap[elementIndex]);
+                    arrayFromIndexMap.splice(elementIndex, 1);
+                }
+            }
+        }
+    }
+
+    snTraceMoveRight(): void {
+        this.manageAssignedUnassignedSerials(this.traceGridData, this.traceGridDataIndexMap, this.assignGridData, this.assignGridDataIndexMap, this.unassignedSerials);
+    }
+
+    snTraceMoveRightAll(): void {
+        let selectedOpts = this.traceGridData.filter(serial => !serial.isScrapped).map(serial => serial.serialnum);
+        this.manageAssignedUnassignedSerials(this.traceGridData, this.traceGridDataIndexMap, this.assignGridData, this.assignGridDataIndexMap, selectedOpts);
+    }
+
+    snTraceMoveLeft(): void {
+        this.manageAssignedUnassignedSerials(this.assignGridData, this.assignGridDataIndexMap, this.traceGridData, this.traceGridDataIndexMap, this.selectedSerials);
+    }
+
+    snTraceMoveLeftAll(): void {
+        let selectedOpts = this.assignGridData.map(serial => serial.serialnum);
+        this.manageAssignedUnassignedSerials(this.assignGridData, this.assignGridDataIndexMap, this.traceGridData, this.traceGridDataIndexMap, selectedOpts);
+    }
+    //for WO serial modal
+
+    //for RI modal
+    moveTraceToAssign(): void {
+        this.moveGridData(this.moveData, this.traceGridData, this.assignGridData);
+    }
+
+    moveAssignToTrace(): void {
+        this.moveGridData(this.moveData, this.assignGridData, this.traceGridData);
+    }
+
+    moveGridData(moveData: GSerialAssign, fromGridData: GSerialAssign[], toGridData: GSerialAssign[]): void {
+        if (moveData) {
+            for (let i = 0; i < moveData.length; i++) {
+                toGridData.push(moveData[i]);
+                for (let j = 0; j < fromGridData.length; j++) {
+                    if (moveData[i] == fromGridData[j]) {
+                        fromGridData.splice(j, 1);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    //for RI modal
+
+    getTraceableGridConfig(tracebilityMode: string, gridcontainer: string): TipGridConfig<GSerialAssign> {
+        let gridConfig = GridComponent.getGridDefaultConfig(gridcontainer);
+        if (tracebilityMode == 'RI') {
+            gridConfig.columns = this.ncIdentificationService.getTraceGridColumnsRI(this.vari[0]);
+        } else {
+            gridConfig.columns = this.ncIdentificationService.getTraceGridColumnsWO(this.vari[0]);
+        }
+
+        gridConfig.height = 200;
+        gridConfig.scrolling = {
+            "mode": 'infinte'
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClickForTrace', e);
+            this.setDataToGlobalVar(e);
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.setDataToGlobalVar(e);
+            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+            //     this.getStandardTextMemo(e.selectedRowsData[0]);
+            // }
+        };
+
+        gridConfig.showBorders = true;
+
+        return gridConfig;
+    }
+
+    setDataToGlobalVar(e) {
+        this.moveData = e.component.getSelectedRowsData();
+    }
+
+    getSelectNcLetterGridConfig(): TipGridConfig<Ncline> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.selectNcLetterContainer);
+        gridConfig.columns = this.ncIdentificationService.getSelectNcLetterGridColumns(this.vari[0]);
+        gridConfig.height = 200;
+        gridConfig.scrolling = {
+            "mode": 'infinte'
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+
+        gridConfig.showBorders = true;
+
+        return gridConfig;
+    }
+
+    saveAllocateDeallocateTraceable(): void {
+        if (this.assignGridData && this.assignGridData.length > 0) {
+            if (this.ncData.nclines && this.ncData.nclines.length > 0) {
+                showModal("#selectNcLetterModalIdentification");
+                this.selectNcLetterGridConfig = this.getSelectNcLetterGridConfig();
+                this.ncLetterListGridData = this.ncData.nclines;
+            } else {
+                this.saveAssociatedTracebility();
+            }
+        } else {
+            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_SN;
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    saveAssociatedTracebility(): void {
+        if (this.tracebilityMode == 'RI') {
+            this.saveReceiverTracebility();
+        } else {
+            this.saveWorkOrderTracebility();
+        }
+    }
+
+    saveReceiverTracebility(): void {
+        let nonconform = lodash.cloneDeep(this.ncRecord);
+        this.changeDatesToDbCompatibleFormat(nonconform);
+        let selectedNcLetterLines = [];
+        let dataGrid = this.ncLetterListGrid.getGridInstance();
+        let selectedNcLineRows = dataGrid.getSelectedRowsData();
+        if (selectedNcLineRows && selectedNcLineRows.length > 0) {
+            for (let i = 0; i < selectedNcLineRows.length; i++) {
+                selectedNcLetterLines.push(selectedNcLineRows[i].ncLetter);
+            }
+        }
+        let ncMultipleReceiverList: NcMultipleReceivers[] = [];
+        for (let i = 0; i < this.associatedReceiversGridData.length; i++) {
+            let addedReceiverQty = null;
+            if (this.newlyAddedReceiverRow.receiverNum == this.associatedReceiversGridData[i].receiverNum) {
+                addedReceiverQty = this.assignGridData.length;
+            }
+            let ncMutipleReceivers: NcMultipleReceivers = {
+                "ncMultipleReceiversPk": this.associatedReceiversGridData[i].ncMultipleReceiversPk,
+                "ncsn":                  this.associatedReceiversGridData[i].ncsn,
+                "receiverNum":           this.associatedReceiversGridData[i].receiverNum,
+                "poNumber":              this.associatedReceiversGridData[i].poNumber,
+                "lineNumber":            this.associatedReceiversGridData[i].lineNumber,
+                "businessUnit":          this.associatedReceiversGridData[i].businessUnit,
+                "addedReceiverQty":      this.associatedReceiversGridData[i].addedReceiverQty ? this.associatedReceiversGridData[i].addedReceiverQty : addedReceiverQty,
+                "releaseNum":            this.associatedReceiversGridData[i].releaseNum,
+                "lotQty":                this.associatedReceiversGridData[i].lotQty
+            };
+            ncMultipleReceiverList.push(ncMutipleReceivers);
+        }
+        let params: SaveReceiverTracebilityForNcRequestDTO = {
+            "isAutoAllocate":           false,
+            "ncsn":                     this.ncRecord.ncsn,
+            "modLinkFrom":              this.ncRecord.modLinkFrom,
+            "businessUnit":             this.ncRecord.businessUnit,
+            "ncMultipleReceiverList":   ncMultipleReceiverList,
+            "receiverTraceabilityList": this.assignGridData,
+            "selectedNcLetterLines":    selectedNcLetterLines,
+            "ncRecord":                 nonconform
+        };
+        this.ncIdentificationService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params).subscribe(data => {
+            this.refreshAssociatedReceiverGridData(data);
+        });
+    }
+
+    autoAllocateReceiverTracebility(): void {
+        if (this.newlyAddedReceiverRow.isLotControlled == "T" || this.newlyAddedReceiverRow.isSerialized == "T" || this.newlyAddedReceiverRow.isLotAndSerialized) {
+            let nonconform = lodash.cloneDeep(this.ncRecord);
+            this.changeDatesToDbCompatibleFormat(nonconform);
+            let ncMultipleReceiverList: NcMultipleReceivers[] = [];
+            for (let i = 0; i < this.associatedReceiversGridData.length; i++) {
+                let ncMutipleReceivers: NcMultipleReceivers = {
+                    "ncMultipleReceiversPk": this.associatedReceiversGridData[i].ncMultipleReceiversPk,
+                    "ncsn":                  this.associatedReceiversGridData[i].ncsn,
+                    "receiverNum":           this.associatedReceiversGridData[i].receiverNum,
+                    "poNumber":              this.associatedReceiversGridData[i].poNumber,
+                    "lineNumber":            this.associatedReceiversGridData[i].lineNumber,
+                    "businessUnit":          this.associatedReceiversGridData[i].businessUnit,
+                    "addedReceiverQty":      this.associatedReceiversGridData[i].addedReceiverQty,
+                    "releaseNum":            this.associatedReceiversGridData[i].releaseNum,
+                    "lotQty":                this.associatedReceiversGridData[i].lotQty
+                };
+                ncMultipleReceiverList.push(ncMutipleReceivers);
+            }
+            let params: GetReceiverTracebilityRequestDTO = {
+                "businessUnit":           this.newlyAddedReceiverRow.businessUnit,
+                "receiverNum":            this.newlyAddedReceiverRow.receiverNum,
+                "isLotControlled":        this.newlyAddedReceiverRow.isLotControlled == "T",
+                "isSerialized":           this.newlyAddedReceiverRow.isSerialized == "T",
+                "isLotAndSerialized":     this.newlyAddedReceiverRow.isLotAndSerialized == "T",
+                "ncsn":                   this.ncRecord.ncsn,
+                "modLinkFrom":            this.ncRecord.modLinkFrom,
+                "ncMultipleReceiverList": ncMultipleReceiverList,
+                "ncRecord":               nonconform
+            };
+            this.ncIdentificationService.autoAllocateReceiverTracebility(params).subscribe(data => {
+                this.refreshAssociatedReceiverGridData(data);
+            });
+        }
+    }
+
+    refreshAssociatedReceiverGridData(data: GetNcMultipleReceiverResponseDTO): void {
+        if (data.message) {
+            this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            if (data.ncMutipleReceiversList) {
+                this.associatedReceiversGridData = data.ncMutipleReceiversList;
+            } else {
+                this.associatedReceiversGridData = [];
+            }
+            this.isNcUpdating = true;
+            this.getNcRecordInfo(data.ncRecord);
+        }
+    }
+
+    // Multiple WorkOrders
+    openAssociatedWorkOrdersForm(): void {
+        //let self = this;
+        if (!isNullOrEmpty(this.ncRecord.workOrder) && !this.domain.isNcCreating) {
+            this.cleanupAssocWO();
+            showModal('#associatedWorkOrders');
+            this.getAssociatedWo();
+        }
+    }
+
+    getAssociatedWo(): void {
+        if (this.ncRecord && this.ncRecord.ncsn) {
+            let params = {
+                "ncsn":         this.ncRecord.ncsn,
+                "businessUnit": this.ncRecord.businessUnit
+            };
+            this.ncIdentificationService.getAssociatedWorkOrders(params).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
+                    this.addingAssociatedWO = true;
+                    this.associatedWoListGridData = data.workOrderList ? data.workOrderList : [];
+                    this.assocWoCount = this.associatedWoListGridData.length;
+                    this.assocWoIndex = 0;
+                    this.repaintGrid = true;
+                    // lock workorder field
+                    if (this.lookUpUIElementById) {
+                        if (this.associatedWoListGridData.length > 0) {
+                            this.lookUpUIElementById.get("workOrder").isReadOnly = true;
+                        } else {
+                            if (!this.isStatusViewOnly) {
+                                this.lookUpUIElementById.get("workOrder").isReadOnly = false;
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    navigateAssocWo(indexMove: number): void {
+        if (indexMove == 0) {
+            this.selectWOGridRow(0);
+        } else if (indexMove >= this.assocWoCount - 1) {
+            this.selectWOGridRow(this.assocWoCount - 1);
+        } else {
+            this.assocWoIndex = this.assocWoIndex + indexMove;
+            this.selectWOGridRow(this.assocWoIndex);
+        }
+    }
+
+    selectWOGridRow(index: number) {
+        if (index > -1) {
+            this.assocWoIndex = index;
+            this.associatedWoListGrid.getGridInstance().selectRowsByIndexes([ this.assocWoIndex ]);
+            this.currentAssocWo = this.associatedWoListGrid.getGridInstance().getSelectedRowsData()[0];
+        }
+    }
+
+    allowPrevAssocWO(): boolean {
+        return (this.assocWoCount > 0 && this.assocWoIndex > 0);
+    }
+    allowNextAssocWO() {
+        return (this.assocWoCount > 0 && this.assocWoIndex < (this.assocWoCount - 1));
+    }
+
+    addAssocWO() {
+        this.workOrderFindForm.loadComponent().then(element => {
+            //TODO Migration: work order find form need to be fixed.
+            element.showFindForm();
+        });
+    }
+
+    addNewAssociatedWO(workOrder: SfeWorkOrderDTO): void {
+        let alreadyExists = (workOrder.workOrder == this.ncRecord.workOrder);
+        this.associatedWoListGridData.forEach((element) => {
+            $log.info(element.workOrder);
+            if (element.workOrder == workOrder.workOrder) {
+                alreadyExists = true;
+            }
+        });
+
+        if (!alreadyExists) {
+            this.assocWo = workOrder;
+            this.woQtyToAdd = workOrder.orderQty;
+
+            if (this.ncRecord.ncSerials == "F") {
+                if (this.ncType.adjustNcQtyToWoQty == "T") {
+                    this.appendAssocWO(this.assocWo);
+                    this.updateAssociatedWO(null, null);
+                } else {
+                    this.woQtyMax = workOrder.orderQty;
+                    showModal('#assocWoQty');
+                }
+            } else {
+                if (this.ncType.autoAllocateWoSn == "F") {
+                    this.openAllocateDeallocateWorkOrderModal(this.assocWo.workOrder, true);
+                } else {
+                    this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
+                }
+            }
+        }
+    }
+
+    assocWoQtyAccept(): void {
+        showModal('#assocWoQty');
+        this.appendAssocWO(this.assocWo);
+        this.updateAssociatedWO(null, null);
+    }
+
+    appendAssocWO(workOrder: NcAssocWorkOrder): void {
+        let element: NcAssocWorkOrder = {
+            "workOrder":      workOrder.workOrder,
+            "partNumber":     workOrder.partNumber,
+            "partRevision":   workOrder.partRevision,
+            "orderQty":       workOrder.orderQty,
+            "project":        workOrder.project,
+            "planner":        workOrder.planner,
+            "subjobNum":      workOrder.subjobNum,
+            "customerId":     workOrder.customerId,
+            "acctClassCode":  workOrder.acctClassCode,
+            "workOrderType":  workOrder.workOrderType,
+            "woOffset":       workOrder.woOffset,
+            "woPriority":     workOrder.woPriority,
+            "workSupervisor": workOrder.workSupervisor,
+            "businessUnit":   workOrder.businessUnit,
+            "addedWoQty":     this.woQtyToAdd,
+        };
+
+        if (workOrder.adddate) {
+            element.adddate = dateToFrmtDateDetailedWithoutAmPm(workOrder.adddate);
+        } else {
+            element.adddate = null;
+        }
+        if (workOrder.jobdate) {
+            element.jobdate = dateToFrmtDateDetailedWithoutAmPm(workOrder.jobdate);
+        } else {
+            element.jobdate = null;
+        }
+        if (workOrder.schCompleteDate) {
+            element.schCompleteDate = dateToFrmtDateDetailedWithoutAmPm(workOrder.schCompleteDate);
+        } else {
+            element.schCompleteDate = null;
+        }
+
+        this.associatedWoListGridData.push(element);
+        this.assocWoCount = this.associatedWoListGridData.length;
+        this.navigateAssocWo(this.assocWoCount);
+    }
+
+    deleteAssocWO(): void {
+        let dataGrid = this.associatedWoListGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if (selectedRows) {
+            let rowKeys = dataGrid.getSelectedRowKeys();
+            let self = this;
+            lodash.forEach(rowKeys, (row) => {
+                $log.info('clickDelete row', row);
+                let rIndex = dataGrid.getRowIndexByKey(row);
+                dataGrid.deleteRow(rIndex);
+            });
+        }
+    }
+
+    cleanupAssocWO(): void {
+        this.associatedWoListGridData = [];
+        this.addingAssociatedWO = false;
+        this.focusId = "";
+        this.assocWoIndex = -1;
+        this.assocWoCount = 0;
+        this.currentAssocWo = null;
+    }
+
+    changeDatesToDbCompatibleFormat(ncRecord: Nonconform): void {
+        if (ncRecord.ncDateCreat) {
+            ncRecord.ncDateCreat = dateToFrmtDateDetailed(ncRecord.ncDateCreat);
+        } else {
+            ncRecord.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() as string : null;
+        }
+        if (ncRecord.dueDate) {
+            ncRecord.dueDate = dateToFrmtDate(ncRecord.dueDate);
+        } else {
+            ncRecord.dueDate = $('#dueDate').val() ? $('#dueDate').val() as string : null;
+        }
+    }
+
+    openAllocateDeallocateWorkOrderModal(workOrder: string, defaultAssigned: boolean): void {
+        this.tracebilityMode = 'WO';
+
+        let params: FindFormSerialAssignRequestDTO = {
+            "partNumber":   this.ncRecord.ncPn,
+            "workOrder":    workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.tipSharedService.angularDataService.findSerialAssignList(params).subscribe(data => {
+            $log.info("findSerialAssignList: ", data);
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.traceGridConfig = this.getTraceableGridConfig(this.tracebilityMode, this.traceGridContainer);
+                this.assignGridConfig = this.getTraceableGridConfig(this.tracebilityMode, this.assignGridContainer);
+                if (defaultAssigned) {
+                    //Keep scrapped serial at left side
+                    this.traceGridData = [];
+                    this.traceGridData = data.serialAssignList.filter((x) => {
+                        return x.isScrapped == true;
+                    });
+                    this.traceGridDataIndexMap = this.traceGridData.map((x) => {
+                        return x.serialnum;
+                    });
+                    //Keep rest serials to the right
+                    this.assignGridData = data.serialAssignList.filter((x) => {
+                        return x.isScrapped == false;
+                    });
+                    this.assignGridDataIndexMap = this.assignGridData.map((x) => {
+                        return x.serialnum;
+                    });
+                    showModal("#allocateDeallocateTraceableModal");
+                } else {
+                    this.traceGridData = data.serialAssignList;
+                    this.traceGridDataIndexMap = this.traceGridData.map((x) => {
+                        return x.serialnum;
+                    });
+                    this.assignGridData = [];
+                    //Autoselect serial if only 1 is available
+                    if (this.traceGridData && this.traceGridData.length == 1 && this.traceGridData[0].isScrapped == false && this.assignGridData.length == 0) {
+                        this.assignGridData = data.serialAssignList;
+                        this.assignGridDataIndexMap = this.assignGridData.map((x) => {
+                            return x.serialnum;
+                        });
+                        this.traceGridData = [];
+                        this.traceGridDataIndexMap = [];
+                        this.saveAllocateDeallocateTraceable();
+                    } else {
+                        showModal("#allocateDeallocateTraceableModal");
+                    }
+                }
+            }
+        });
+    }
+
+    saveWorkOrderTracebility(): void {
+        $log.info("saveWorkOrderTracebility");
+        let selectedNcLetterLines = [];
+        let dataGrid = this.ncLetterListGrid.getGridInstance();
+        let selectedNcLineRows = dataGrid.getSelectedRowsData();
+        if (selectedNcLineRows && selectedNcLineRows.length > 0) {
+            for (let i = 0; i < selectedNcLineRows.length; i++) {
+                selectedNcLetterLines.push(selectedNcLineRows[i].ncLetter);
+            }
+        }
+
+        let serialNumbers = [];
+        if (this.assignGridData && this.assignGridData.length > 0) {
+            for (let i = 0; i < this.assignGridData.length; i++) {
+                serialNumbers.push(this.assignGridData[i].serialnum);
+            }
+        }
+
+        if (this.domain.isNcCreating && this.isSfeLinkedSerializedNc()) {
+            this.addLinkedSerials(serialNumbers);
+        } else {
+            this.woQtyToAdd = this.assignGridData.length;
+            if ( this.assocWo ) {
+                this.assocWo.addedWoQty = this.woQtyToAdd;
+                this.appendAssocWO(this.assocWo);
+            }
+            this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
+        }
+    }
+
+    autoAllocateWorkOrderTracebility(workOrder: string): void {
+        $log.info("autoAllocateWorkOrderTracebility");
+        let params: FindFormSerialAssignRequestDTO = {
+            "partNumber":   this.ncRecord.ncPn,
+            "workOrder":    workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.tipSharedService.angularDataService.findSerialAssignList(params).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let serials = data.serialAssignList;
+                let serialNumbers = [];
+                for (let i = 0; i < serials.length; i++) {
+                    serialNumbers.push(serials[i].serialnum);
+                }
+                if (this.isSfeLinkedSerializedNc()) {
+                    this.addLinkedSerials(serialNumbers);
+                } else {
+                    let selectedNcLetterLines = [];
+                    if (this.ncData.nclines && this.ncData.nclines.length > 0) {
+                        selectedNcLetterLines.push(this.ncData.nclines[0].ncLetter);
+                    }
+                    this.appendAssocWO(this.assocWo);
+                    this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
+                }
+            }
+        });
+    }
+
+    addLinkedSerials(serialNumbers: string[]): void {
+        let qty = serialNumbers.length;
+        this.ncRecord.ncQtyNc = qty;
+        this.serialsAlreadyAssigned = (qty > 0);
+        this.isTraceBySerial = true;
+        for (let i = 0; i < serialNumbers.length; i++) {
+            this.createAndUpdateNcSerialMasterList(serialNumbers[i], null, null, null, 1, 0);
+        }
+    }
+
+    updateAssociatedWO(selectedNcLetterLines: string[], serialNumbers: string[]): void {
+        let params: NcAssocWorkOrdersListRequestDTO = {
+            "ncsn":                  this.ncRecord.ncsn,
+            "businessUnit":          this.userData.businessUnit,
+            "workOrder":             this.assocWo.workOrder,
+            "workOrderList":         this.associatedWoListGridData,
+            "selectedNcLetterLines": selectedNcLetterLines,
+            "traceabilityList":      serialNumbers,
+            "isSerialized":          (this.ncRecord.ncSerials == 'T')
+        };
+
+        this.ncIdentificationService.updateAssociatedWorkOrders(params).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.associatedWoListGridData = data.workOrderList ? data.workOrderList : [];
+
+                if (this.lookUpUIElementById) {
+                    if (this.associatedWoListGridData.length > 0) {
+                        this.lookUpUIElementById.get("workOrder").isReadOnly = true;
+                    } else {
+                        if (!this.isStatusViewOnly) {
+                            this.lookUpUIElementById.get("workOrder").isReadOnly = false;
+                        }
+                    }
+                }
+
+                let reqParams: NonconformanceGetRequestDTO = {
+                    "ncnumber":       this.ncRecord.ncnumber,
+                    "loginId":        this.userData.loginId,
+                    "businessUnit":   this.userData.businessUnit,
+                    "ncsn":           this.ncRecord.ncsn,
+                    "siteCode":       this.ncRecord.siteCode,
+                    "supplierNumber": this.ncRecord.ncSupplier,
+                    "securityGroups": this.userData.securityGroups
+                };
+                this.ncIdentificationService.getNcRecord(reqParams).subscribe(ncData => {
+                    if (ncData.message) {
+                        this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.dataLoading = true;
+                        if (ncData) {
+                            this.domain.setNcData(ncData);
+                            this.ncData = this.domain.getNcData();
+                            this.ncRecord = ncData.ncRecord;
+                            this.setHoldRelData();
+                            this.updateWithNcRecord(this.ncRecord);
+                            this.updateViews();
+                        }
+                        setTimeout(() => {
+                            this.dataLoading = false;
+                        }, 250);
+                    }
+                });
+            }
+        });
+    }
+
+    disableNcQtyFld(): void {
+        if (this.ncRecord && this.ncRecord.ncsn > 0 &&
+                (this.ncRecord.ncSerials == "T" ||
+                    (this.ncRecord.ncStatus == "NEW"
+                    && this.ncRecord.modLinkFrom
+                    && this.ncRecord.modLinkFrom != "INT"
+                    && this.ncRecord.modLinkFrom != "NC")
+                )
+        ) {
+            this.lookUpUIElementById.get("ncQtyNc").isReadOnly = true;
+        }
+    }
+
+    openManufacturerFindForm(): void {
+        this.manufacturerFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    manufacturerFindFormGridClickOK(selectedRow: ManufacturerFindFormEvent): void {
+        this.ncRecord.manufacturer = selectedRow[0].manufacturer;
+    }
+
+    displayErrorMessage(message: string): void {
+        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    openNcTypeChangeModal(): void {
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeUpdateListGridContainer, this.ncTypeUpdateListGrid, this.ncTypeListGridHelper);
+        this.ncTypeListGridConfig.onRowClick = ( e ) => {
+            if ( gridDoubleClick( e ) ) {
+                this.changeDocumentType();
+            }
+        };
+        let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
+        let modLinkFrom = (this.ncRecord.modLinkFrom && this.ncRecord.modLinkFrom.length > 0) ? this.ncRecord.modLinkFrom : "NC";
+
+        this.nonconformanceService.getNcTypeList(modLinkFrom, typeSrClass)
+            .subscribe(data => {
+                $log.info( 'Received: ', data );
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.ncTypeListGridData = data.ncTypeList;
+                    for (let i = 0; i < this.ncTypeListGridData.length; i++) {
+                        if (this.ncTypeListGridData[i].typeCode == this.ncRecord.ncType) {
+                            this.ncTypeListGridData.splice(i, 1);
+                            break;
+                        }
+                    }
+                    showModal('#NcTypeChange');
+                    // this.updateNcType = true;
+                }
+            } );
+    }
+
+    changeDocumentType(confirm?:boolean): void {
+        hideModal('#NcTypeChange');
+        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.changeDocumentType(true);
+                } 
+            });
+        if ( confirm ) {
+            let dataGrid = this.ncTypeUpdateListGrid.getGridInstance();
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if (selectedRows.length > 0) {
+                let ncType = selectedRows[0];
+                this.domain.setNcType( ncType );
+                this.domain.ncTypeObject = ncType;
+                this.domain.ncTypeModified = true;
+                this.ncRecord.ncnumber = this.ncRecord.ncnumber.replace(this.ncRecord.ncType, ncType.typeCode);
+                this.ncRecord.ncType = ncType.typeCode;
+                this.ncRecord.ncTypeRev = ncType.typeRev;
+                this.ncType = this.domain.getNcType();
+                super.setHeaderInfo(this.ncRecord);
+                this.dataModified();
+                this.loadUILayoutNc();
+            }
+        } else {
+            this.warningMessage = this.vari[0].NC_TYPE_CHANGE_WARNING;
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.changeDocumentType(true);
+                    } 
+                });
+        }
+    }
+
+    findPartNumberDetails(): void {
+        //angular.element( '#fpnumResult' ).trigger( 'click' );
+        if (this.loadedPn !== this.ncRecord.ncPn) {
+            if (this.ncRecord.ncPn) {
+                let params: ItemMasterRequestDTO = {
+                    "partNumber":                  this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
+                    "businessUnit":                this.userData.businessUnit,
+                    "fetchFlowableCustomElements": true
+                };
+                this.ncIdentificationService.getItemMaster(params).subscribe(data =>{
+                    if (data.itemMaster) {
+                        this.partInfoFromItemMaster(data.itemMaster, null, data.flowableCustomElements);
+                    }
+                } );
+            } else {
+                this.partInfoFromItemMaster({});
+            }
+        }
+    }
+
+    holdNc(): void {
+        this.warningMessage = this.vari[0].YES_NO_SELECTED_NC_HOLD;
+        this.showHoldWarning();
+    }
+
+    showHoldWarning(release: boolean = false): void {
+        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (release) {
+                        this.yesReleaseHoldNc();
+                    } else {
+                        this.yesHoldNc();
+                    }
+                } 
+            });
+    }
+
+    yesHoldNc(): void {
+        let ncHoldRelParams: NcHoldRel = {};
+        ncHoldRelParams.ncsn = this.ncRecord.ncsn;
+        ncHoldRelParams.isOnHold = 'T';
+        ncHoldRelParams.whoModified = this.userData.loginId;
+        ncHoldRelParams.businessUnit = this.userData.businessUnit;
+        this.getCurrentDBTime().then(result => {
+            let currentDate = new Date(result);
+            ncHoldRelParams.dateModified = dateToFrmtDateDetailed(currentDate);
+            this.holdOrrelNc(ncHoldRelParams);
+            this.showHoldWarning();
+        });
+    }
+
+    releaseHoldNc(): void {
+        this.warningMessage = this.vari[0].YES_NO_SELECTED_RELEASE_NC_HOLD;
+        this.showHoldWarning(true);
+    }
+
+    yesReleaseHoldNc(): void {
+        let ncHoldRelParams: NcHoldRel = {};
+        ncHoldRelParams.ncsn = this.ncRecord.ncsn;
+        ncHoldRelParams.isOnHold = 'F';
+        ncHoldRelParams.whoModified = this.userData.loginId;
+        ncHoldRelParams.businessUnit = this.userData.businessUnit;
+        this.getCurrentDBTime().then(result => {
+            let currentDate = new Date(result);
+            ncHoldRelParams.dateModified = dateToFrmtDateDetailed(currentDate);
+            this.holdOrrelNc(ncHoldRelParams);
+            this.showHoldWarning(true);
+        });
+    }
+
+    holdOrrelNc(req: NcHoldRel): void {
+        let params: NcHoldOrReleaseRequestDTO = {};
+        params.ncHoldRel = req;
+        this.ncIdentificationService.holdOrRelNc(params)
+            .subscribe(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.isNcUpdating = true;
+                    this.domain.isNcUpdating = true;
+                    this.domain.isNcHoldOrRelUpdating = true;
+                    this.saveNcDataToDb();
+                }
+            });
+    }
+
+    changeWorkCenter(): void {
+        this.dataModified();
+        if (this.ncRecord.workCenter && this.ncRecord.workCenter != "" && this.ncRecord.workCenter != null) {
+            let params: WorkCenterListRequestDTO = {
+                "workCenter":   this.ncRecord.workCenter,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.ncIdentificationService.findWorkCenterList(params).subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.workCenterList && data.workCenterList.length > 0) {
+                        this.ncRecord.workCenterDesc = data.workCenterList[0].wcDesc;
+                    } else {
+                        this.ncRecord.workCenterDesc = "";
+                    }
+                }
+            });
+        } else {
+            this.ncRecord.workCenterDesc = "";
+        }
+    }
+
+    // Handle creating NC from other mods
+
+    handleIncomingDataFromOtherModule(): void {
+        switch (this.stateParams.fromModule) {
+            case "RI":
+            case "SN":
+            case "GT_PROCESS":
+            case "GT_REPAIR":
+            case "DM":
+                this.initializeDataToCreateNcFromRI();
+                break;
+            default:
+                break;
+        }
+    }
+
+    handleCreatedNcRecordFromOtherMods(): void {
+        switch (this.stateParams.fromModule) {
+            case "RI":
+                this.handleCreatedNcRecordFromRI(this.ncRecord);
+                break;
+            case "GT_PROCESS":
+            case "GT_REPAIR":
+                this.handleCreatedNcRecordFromGTRepair(this.ncRecord);
+                break;
+            case "DM":
+                this.handleCreatedNcRecordFromRI(this.ncRecord, true);
+                break;
+            case "SN":
+                this.handleCreatedNcRecordFromSNTraceableElemTrans(this.ncRecord);
+                break;
+            default:
+                break;
+        }
+    }
+
+    initializeDataToCreateNcFromRI(): void {
+        this.domain.isNcCreating = true;
+        this.domain.isNcCreateInit = true;
+        this.domain.isNcUpdating = false;
+        this.domain.ncTypeModified = false;
+        if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
+            this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
+        }
+        if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
+            $('#ncDisposition').hide();
+        }
+        this.domain.setSelectedListRow(null);
+        this.domain.clear();
+        this.domain.setNcType(this.stateParams.ncType);
+        this.domain.ncTypeObject = this.stateParams.ncType;
+    }
+
+    assignDataFromOtherModToNc(): void {
+        switch (this.stateParams.fromModule) {
+            case "RI":
+            case "GT_PROCESS":
+            case "GT_REPAIR":
+            case "SN":
+            case "DM":
+                this.setRiDataToNc();
+                break;
+            default:
+                break;
+        }
+    }
+
+    setRiDataToNc(): void {
+        this.ncRecord = this.stateParams.ncDataInfo.ncRecordParams.nonconformance;
+        this.isTraceBySerial = this.stateParams.ncDataInfo.ncRecordParams.isSerialized;
+        this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
+        this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
+        this.loadCustomDataFromOtherModule = true;
+        this.saveCustomDataFromOtherModule = true;
+        this.loadPartNumberDetails(this.ncRecord.ncPn, true);
+
+        if (this.stateParams.fromModule == "GT_REPAIR" && this.ncRecord.ncToolNum ) {
+            this.getGtMasterRecord(this.ncRecord.ncToolNum);
+        }
+
+        if (this.stateParams.fromModule == "RI" && (this.isTraceBySerial || this.isTraceByLotDateHeat)) {
+            this.traceByLotGridData = [];
+            this.traceBySerialGridData = [];
+            for (let i = 0; i < this.serialMasterList.length; i++) {
+                let element: TraceableElementDTO = {
+                    "serialNumber": this.serialMasterList[i].serialNumber,
+                    "lotCode":      this.serialMasterList[i].lotCode  || null,
+                    "dateCode":     this.serialMasterList[i].dateCode || null,
+                    "heatCode":     this.serialMasterList[i].heatCode || null,
+                    "quantity":     this.serialMasterList[i].quantity || 1,
+                    "transactSn":   0
+                };
+                this.traceByLotGridData.push(element);
+                this.traceBySerialGridData.push(element);
+            }
+        }
+
+        if (this.stateParams.fromModule == "SN" && (this.isTraceBySerial)) {
+            this.traceBySerialGridData = [];
+            for (let i = 0; i < this.serialMasterList.length; i++) {
+                let element: TraceableElementDTO = {
+                    "serialNumber": this.serialMasterList[i].serialNumber,
+                    "lotCode":      this.serialMasterList[i].lotCode  || null,
+                    "dateCode":     this.serialMasterList[i].dateCode || null,
+                    "heatCode":     this.serialMasterList[i].heatCode || null,
+                    "quantity":     this.serialMasterList[i].quantity || 1,
+                    "transactSn":   0
+                };
+                this.traceBySerialGridData.push(element);
+            }
+        }
+    }
+
+    handleCreatedNcRecordFromRI(ncRecord: Nonconform, isFromDM: boolean = false): void {
+        let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
+        let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
+        let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
+        let parentLines = this.stateParams.ncDataInfo.parentLines;
+        let ncLineList = [];
+        for (let j = 0; j < parentLines.length; j++) {
+            if (selectLinesNotSerialNumbers ||
+               (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
+                ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
+                    parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
+            }
+        }
+        if (ncLineList.length > 0) {
+            let param_B = {
+                "ncLineList":   ncLineList,
+                "ncsn":         ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            return this.dataService.saveNcDiscrepancy(param_B)
+                .then(data1 => {
+                    data1 = data1.data;
+                    $log.info('Received: ', data1);
+                    let message = data1.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        }
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (!isFromDM) {
+                            this.createLinkedNcFromRICallback(ncRecord);
+                        }
+                    }
+                });
+        } else {
+            if (!isFromDM) {
+                this.createLinkedNcFromRICallback(ncRecord);
+            }
+        }
+    }
+
+    handleCreatedNcRecordFromGTRepair(ncRecord: Nonconform): Promise<void> {
+        let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
+        let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
+        let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
+        let parentLines = this.stateParams.ncDataInfo.parentLines;
+        let ncLineList = [];
+        for (let j = 0; j < parentLines.length; j++) {
+            if (selectLinesNotSerialNumbers ||
+               (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
+                ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
+                    parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
+            }
+        }
+        if (ncLineList.length > 0) {
+            let param_B: NclineListDTO = {
+                "ncLineList":   ncLineList,
+                "ncsn":         ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            return firstValueFrom(this.nonconformanceService.saveNcDiscrepancy(param_B))
+                .then(data1 => {
+                    $log.info('Received: ', data1);
+                    let message = data1.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        }
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.createLinkedNcFromGTRepairCallback();
+                    }
+                });
+        } else {
+            this.createLinkedNcFromGTRepairCallback();
+        }
+    }
+
+    handleCreatedNcRecordFromSNTraceableElemTrans(ncRecord: Nonconform): Promise<void> {
+        let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
+        let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
+        let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
+        let parentLines = this.stateParams.ncDataInfo.parentLines;
+        let ncLineList = [];
+        for (let j = 0; j < parentLines.length; j++) {
+            if (selectLinesNotSerialNumbers ||
+               (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
+                ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
+                    parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
+            }
+        }
+        if (ncLineList.length > 0) {
+            let param_B: NclineListDTO = {
+                "ncLineList":   ncLineList,
+                "ncsn":         ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            return firstValueFrom(this.nonconformanceService.saveNcDiscrepancy(param_B))
+                .then(data1 => {
+                    $log.info('Received: ', data1);
+                    let message = data1.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        }
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.createLinkedNcFromSNTraceableElemTransCallback();
+                        // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
+                    }
+                });
+        } else {
+            this.createLinkedNcFromSNTraceableElemTransCallback();
+        }
+    }
+
+    getNcLineItem(ncsn: number, currentNumber: number, businessUnit: string, processCode: string,
+            defectLocation: string, defectCode: string, ncDesc: string, ncInvestigation: string, attachmentGrp: number): Ncline {
+        let ncLineItem: Ncline = {
+            "attachmentGrp":              attachmentGrp ? attachmentGrp : 0,
+            "attachmentGrpInvestigation": 0,
+            "businessUnit":               businessUnit,
+            "canumber":                   "",
+            "causeCode":                  "",
+            "childDocNcsn":               0,
+            "defectCode":                 defectCode ? defectCode : '',
+            "defectLocation":             defectLocation ? defectLocation : '',
+            "defectQty":                  0,
+            "detailTaskPlanReq":          "F",
+            "dispPn":                     "",
+            "dispPnSn":                   "",
+            "disposition":                "",
+            "investigationMtsn":          0,
+            "isAttachmentRevised":        "F",
+            "isInvestAttachmentRevised":  "F",
+            "isInvestTextRevised":        ncInvestigation ? 'T' : 'F',
+            "isLetterDeleted":            "F",
+            "isPopupRevised":             "F",
+            "isTextRevised":              ncDesc ? 'T' : 'F',
+            "lineQty":                    0,
+            "loginid":                    null,
+            "modLinkFrom":                null,
+            "modLinkSn":                  0,
+            "ncDesc":                     ncDesc ? ncDesc : '',
+            "ncInvestigation":            ncInvestigation ? ncInvestigation : '',
+            "ncLetter":                   this.getLetterFromNumber(currentNumber),
+            "ncLetterOrd":                0,
+            "nclineMtsn":                 0,
+            "ncsn":                       ncsn,
+            "ndate":                      null,
+            "popupComplete":              "F",
+            "processCode":                processCode ? processCode : '',
+            "referenceDesignator":        null,
+            "revision":                   1
+        };
+        return ncLineItem;
+    }
+
+    getLetterFromNumber(currentNumber: number): string {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    createLinkedNcFromRICallback(ncRecord: Nonconform): void {
+        let selectedFailedCriteria = this.stateParams.ncDataInfo.selectedFailedCriteria;
+        for (let criterion of selectedFailedCriteria) {
+            criterion.childNcsn = ncRecord.ncsn;
+        }
+        this.saveMultiRow(selectedFailedCriteria);
+        this.saveRiTransactForTraceable();
+        this.getNcRecordInfoAfterDescrpCreation();
+    }
+
+    createLinkedNcFromSNTraceableElemTransCallback(): void {
+        this.getNcRecordInfoAfterDescrpCreation();
+    }
+
+    createLinkedNcFromGTRepairCallback(): void {
+        this.getNcRecordInfoAfterDescrpCreation();
+    }
+
+    navigateToParentDoc(): void {
+        if (this.ncRecord && this.ncRecord.modLinkSn && this.ncRecord.modLinkFrom) {
+            switch (this.ncRecord.modLinkFrom) {
+                case "NC":
+                    this.navigateToChildNc();
+                    break;
+                case "RI"://Or any other module
+                    //TODO
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    navigateToChildNc(): void {
+        if (this.ncRecord.modLinkSn) {
+            this.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": this.ncRecord.modLinkSn, "stateToReturn": this.stateInfoService.getCurrentState() });
+        }
+    }
+
+    saveRiTransactForTraceable(): void {
+        // let serialNumberArray = this.stateParams.ncDataInfo.ncRecordParams.serialMaster.map(row=> row.serialNumber);
+        let tranactList = this.stateParams.ncDataInfo.transactionList;
+        if (tranactList && tranactList.length > 0 ) {
+            for (let transRec of  tranactList) {
+                transRec.riNcsn = this.ncRecord.ncsn;
+            }
+            let parentRecord = this.stateParams.ncDataInfo.parentRecord;
+            let updateRiTransactList = {
+                "transactList": tranactList,
+                "businessUnit": parentRecord.businessUnit,
+                "risn":         parentRecord.risn
+            };
+            this.ncIdentificationService.saveRiTransactListFromNC(updateRiTransactList);
+        }
+    }
+
+    saveMultiRow(rowData: any): Promise<boolean> {
+        let parentRecord = this.stateParams.ncDataInfo.parentRecord;
+
+        if (!rowData || rowData.length == 0) {
+            return Promise.resolve(false);
+        }
+
+        let saveInspectionRowRequestDTO: RIInspectSaveRequestDTO = {
+            "risn":                 parentRecord.risn,
+            "businessUnit":         parentRecord.businessUnit,
+            "riCriteriaRecords":    [],
+            "userAcceptedWarnings": []
+        };
+        let saveChecks = {
+            "isNewCriteriaRow":             false,
+            "isNewMeasurement":             false,
+            "isTextRevised":                false,
+            "isBlankInstRevised":           false,
+            "isSuppressedCriteriaClearing": false
+        };
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
+                if (!rowData[i].isNewCriteriaRow) {
+                    rowData[i].isNewCriteriaRow = false;
+                }
+                if (!rowData[i].isNewMeasurement) {
+                    rowData[i].isNewMeasurement = false;
+                }
+                if (!rowData[i].isTextRevised) {
+                    rowData[i].isTextRevised = false;
+                }
+                if (!rowData[i].isBlankInstRevised) {
+                    rowData[i].isBlankInstRevised = false;
+                }
+                if (!rowData[i].isSuppressedCriteriaClearing) {
+                    rowData[i].isSuppressedCriteriaClearing = false;
+                }
+            }
+        }
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
+
+                // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
+                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
+            }
+            $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+            //$log.info('this.rowDelta', this.rowDelta); //could be useful
+        }
+
+        return firstValueFrom(this.ncIdentificationService.riSaveRiCriteriaList(saveInspectionRowRequestDTO)).then(data => {
+            let result = data;
+            if (!result.message) {
+                return true;
+            }
+        });
+    }
+
+    getNcRecordInfoAfterDescrpCreation(): Promise<void> {
+        let reqParams: NonconformanceGetRequestDTO = {
+            "ncnumber":       this.ncRecord.ncnumber,
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "ncsn":           this.ncRecord.ncsn,
+            "siteCode":       this.ncRecord.siteCode,
+            "supplierNumber": this.ncRecord.ncSupplier,
+            "securityGroups": this.userData.securityGroups
+        };
+
+        return firstValueFrom(this.ncIdentificationService.getNcRecord(reqParams))
+            .then(ncData => {
+                $log.info("getNcRecord: ", ncData);
+                if (ncData.message) {
+                    this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    //let self = this;
+                    if (this.ncRecord.ncsn) {
+                        this.domain.setNcData(ncData);
+                        this.ncData = this.domain.getNcData();
+                    }
+                    super.navigateToPage('ncdiscrepancy');
+                }
+            });
+    }
+
+    supplierDrillDownOpen(): void {
+        this.showInfoDrilldownFrom(this.ncRecord.ncSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.ncRecord.siteCode);
+    }
+
+    partNumberDrillDownOpen(): void {
+        this.showInfoDrilldownFrom(this.ncRecord.ncPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+    }
+
+    drillDownOwner(): void {
+        this.showInfoDrilldownFrom(this.ncRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    showInfoDrilldownFrom(fieldData: string, caption: string, type: InfoDrillDownType, fieldData2?: string): void {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            let params: InfoDrilldownRequestDTO = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.showInfoDrillDown(caption, params);
+        }
+    }
+
+    showHideQtySection(): void {
+        setTimeout(()=>{
+            this.isQtySectionVisible = this.quantityView && this.quantityView.length > 0;
+        });
+    }
+
+    isPriorityReadOnly(): boolean {
+        let result = false;
+        if (this.isShopFloorNcViewOnly() || this.getIsStatusViewOnly()) {
+            result = true;
+        } else if (this.ncRecord && this.ncType) {
+            if (this.ncPwAdmin && this.ncPwAdmin.allowMaintainPriority == "T" ) {
+                result = true;
+            }
+            let allStatusList = ["WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS"];
+            if (this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, allStatusList) == "T") {
+                result = true;
+            }
+        } else {
+            result = true;
+        }
+        return result;
+    }
+
+    isDueDateReadOnly(): boolean {
+        if (this.isShopFloorNcViewOnly() || this.getIsStatusViewOnly()) {
+            return true;
+        } else if (this.ncRecord && this.ncType) {
+            if (this.ncType.editDateDueWoReverse == "F" && this.ncRecord.ncStatus != "NEW" && this.ncRecord.ncStatus != "SPR" && this.ncRecord.ncStatus != "WPD") {
+                return true;
+            } else if (this.ncType.editDateDueWoReverse == "T" && this.ncRecord.ncStatus != "CLS" && this.ncRecord.ncStatus != "NEW" && this.ncPwAdmin.alwEditWoRev == "F") {
+                return true;
+            } else if (this.ncType.editDateDueWoReverse == "T" && this.ncRecord.ncStatus == "CLS" && this.ncPwAdmin.alwEditWoRevCls == "F") {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
+
+    isFieldReadOnly(field: string): boolean {
+        if (this.isShopFloorNcViewOnly() || this.getIsStatusViewOnly()) {
+            return true;
+        } else if (this.ncRecord && this.ncType && this.ncPwAdmin) {
+            let pwadminFlag = this.ncRecord.ncStatus == 'CLS' ? this.ncPwAdmin.alwEditWoRevCls : this.ncPwAdmin.alwEditWoRev;
+            return this.domain.isNcCreating ? false : !(pwadminFlag == 'T' && this.ncType[field] == 'T');
+        } else {
+            return true;
+        }
+    }
+
+    openOwnerFindForm(): void {
+        this.loginIdFormType = "owner";
+        this.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    isNcPopulatedFromRI(): boolean {
+        return this.ncRecord.modLinkFrom == "RI" && !this.isNullOrEmpty(this.ncRecord.modLinkSn);
+    }
+
+    isNcPopulatedFromIP(): boolean {
+        return this.ncRecord.modLinkFrom == "IP" && !this.isNullOrEmpty(this.ncRecord.modLinkSn);
+    }
+}

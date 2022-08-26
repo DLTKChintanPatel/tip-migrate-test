@@ -5,8 +5,8 @@ export class NcSQMListDTO {
     ncType?: string;
     ncStatus?: string;
     ncPartNumber?: string;
-    ncDateCreated?: string;
-    ncDateClosed?: string;
+    ncDateCreated?: string|Date;
+    ncDateClosed?: string|Date;
     ncSummary?: string;
     ncPo?: string;
     ncLn?: number;

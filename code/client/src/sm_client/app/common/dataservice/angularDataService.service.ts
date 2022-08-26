@@ -1107,6 +1107,21 @@ import { TraceableConfigurationUpdateLowerLevelResponseDTO } from './dto/traceab
 import { SnPwAdminResponseDTO } from './dto/snPwAdminResponseDTO.model';
 import { NcSQMListResponseDTO } from './dto/ncSQMListResponseDTO.model';
 import { NcMultipleNcsnRequestDTO } from './dto/ncMultipleNcsnRequestDTO.model';
+import { SupplierDefaultContactResponseDTO } from './dto/supplierDefaultContactResponseDTO.model';
+import { SupplierDefaultContactRequestDTO } from './dto/supplierDefaultContactRequestDTO.model';
+import { WorkOrderOperationResponseDTO } from './dto/workOrderOperationResponseDTO.model';
+import { NcSerialCreateListResponseDTO } from './dto/ncSerialCreateListResponseDTO.model';
+import { ValidateSerialNumbersResponseDTO } from './dto/validateSerialNumbersResponseDTO.model';
+import { ValidateSerialNumbersRequestDTO } from './dto/validateSerialNumbersRequestDTO.model';
+import { SerialNumberRangeResponseDTO } from './dto/serialNumberRangeResponseDTO.model';
+import { SerialNumberRangeRequestDTO } from './dto/serialNumberRangeRequestDTO.model';
+import { OperationCodeResponseDTO } from './dto/operationCodeResponseDTO.model';
+import { OperationCodeRequestDTO } from './dto/operationCodeRequestDTO.model';
+import { RICriteriaListResponseDTO } from './dto/rICriteriaListResponseDTO.model';
+import { RIInspectSaveRequestDTO } from './dto/rIInspectSaveRequestDTO.model';
+import { RITransactListRequestDTO } from './dto/rITransactListRequestDTO.model';
+import { GDllFormsRequestDTO } from './dto/gDllFormsRequestDTO.model';
+import { GDllFormsResponseDTO } from './dto/gDllFormsResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2331,6 +2346,7 @@ export class AngularDataService {
     saveAmPassFailCode(params: AmPassFailCodeSaveRequestDTO) {
         return this.doPut<AmPassFailCodeSaveResponseDTO>('audit/saveAmPassFailCode', params);
     }
+
     findAssigneeList(params: FindAssigneeRequestDTO) {
         return this.doPut<FindAssigneeResponseDTO>('find/Assignee', params).pipe(map(response => response.body));
     }
@@ -4196,8 +4212,8 @@ export class AngularDataService {
         return this.doPut<GetReceiverTracebilityResponseDTO>('getReceiverTracebility', params);
     }
 
-    autoAllocateReceiverTracebility(params) {
-        return this.doPut('nc/autoAllocateReceiverTracebility', params);
+    autoAllocateReceiverTracebility(params: GetReceiverTracebilityRequestDTO) {
+        return this.doPut<GetNcMultipleReceiverResponseDTO>('nc/autoAllocateReceiverTracebility', params);
     }
 
     saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params: SaveReceiverTracebilityForNcRequestDTO) {
@@ -4597,6 +4613,46 @@ export class AngularDataService {
 
     getDispositionCodesForNcType(params: SimpleCodeRequestDTO) {
         return this.doPut<FindFormDispositionResponseDTO>('nc/getDispositionCodesForNcType', params);
+    }
+
+    getPopupListData(params: GDllFormsRequestDTO) {
+        return this.doPut<GDllFormsResponseDTO>('nc/getPopupListData', params);
+    }
+
+    getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
+        return this.doPut<SupplierDefaultContactResponseDTO>('sm/getDefaultInternalContacts', params);
+    }
+
+    getWorkOrderOperationStepsListFindForm(params: GetGWorkOrderOperationStepsListRequestDTO) {
+        return this.doPut<WorkOrderOperationResponseDTO>('wo/getMatchingWorkOrderOperationStepsRecord', params);
+    }
+
+    getNcSerialCreate(params: NonconformanceGetRequestDTO) {
+        return this.doPut<NcSerialCreateListResponseDTO>('nc/getSerialCreate', params);
+    }
+
+    validateSerialNumbers(params: ValidateSerialNumbersRequestDTO) {
+        return this.doPut<ValidateSerialNumbersResponseDTO>('validateSerialNumbers', params);
+    }
+
+    getSerialNumberRange(params: SerialNumberRangeRequestDTO) {
+        return this.doPut<SerialNumberRangeResponseDTO>('getSerialNumberRange', params);
+    }
+
+    getFracasIdentifierList(params: BaseRequestDTO) {
+        return this.doPut<FracasIdentifierListResponseDTO>('find/getActiveorDeactiveFracasIdentifierList', params);
+    }
+
+    getOperation(qryParms: OperationCodeRequestDTO) {
+        return this.doPut<OperationCodeResponseDTO>('getOperationCode', qryParms);
+    }
+
+    riSaveRiCriteriaList(params: RIInspectSaveRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/saveRiCriteriaList", params);
+    }
+
+    saveRiTransactListFromNC(params: RITransactListRequestDTO) {
+        return this.doPut<BaseDTO>('ri/saveRiTransactListFromNC', params);
     }
 }
 

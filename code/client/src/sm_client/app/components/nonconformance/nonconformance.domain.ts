@@ -17,9 +17,15 @@ import { GetNcTypeToNcProcessReportTypeDTO } from '../../common/dataservice/dto/
 import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CaPwadmin } from '../../common/dataservice/domain/caPwadmin.model';
+import { NclineD } from '../../common/dataservice/domain/nclineD.model';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { StepOrderFindFormComponent } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
-    | "CUSTOM_DATE_TIME_MODIFIED";
+    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS";
 
 @Injectable({
     providedIn: "root"
@@ -70,7 +76,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     isCustomDataLoading: boolean;
     userHasViewAccessNcType: boolean;
     relatedNcTypeAllowsEdit: boolean;
-    supplierRestrictionObj: boolean;
+    supplierRestrictionObj: any;
     isNcCreateInit: boolean;
     ncTypeModified: boolean;
     recordLockStatusMessage: string;
@@ -102,7 +108,15 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     lastQuery: QueryBuilderQueryType;
     qfQuery: QueryBuilderQueryType;
     ncDispositionHidden: boolean;
-    tipSfeClockComponent: TipSfeClockComponent;
+    tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
+    ncLineItemSaved: NclineD;
+    ncDataSaved: NonconformanceDTO;
+    savedOvrWriteTaskPlan: boolean;
+    parentNcData: Nonconform;
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    stepOrderOkClick: Function;
     displayLabelID: {
         "supplier":     string;
         "siteCode":     string;
@@ -136,6 +150,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         ncRev?: string;
     };
     lineItemUpdated: boolean;
+    ignoreUrl: boolean;
 
 
     constructor () {
@@ -171,12 +186,9 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
-    clear(): void {
+    clearSelectedData() {
         this.headerInfo = {};
-        this.ncResults = [];
-        this.ncType = {};
         this.ncData = {};
-        this.siState = null;
         this.ncRecord = {};
         this.ncSerailMasterList = {};
         this.isNcNonTraceble = false;
@@ -185,6 +197,14 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.highestLetter = '';
         this.currentSelectedLetter = "";
         this.currentSelectedLine = -1;
+        this.ncType = {};
+
+    }
+
+    clear(): void {
+        this.clearSelectedData();
+        this.ncResults = [];
+        this.siState = null;
         this.ncTypeObject = null;
         this.failedLinkedRecMessage = "";
         this.hasCaNumber = false;
@@ -322,13 +342,13 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return retval;
     }
 
-    setMemoText(keyString: string, keyValue: string): void {
+    setMemoText(keyString: string|number, keyValue: string): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
             $log.info("new memoMap");
         }
         $log.info("setMemoText: ", keyString, keyValue);
-        this.memoMap.set( keyString, keyValue );
+        this.memoMap.set( keyString.toString(), keyValue );
         $log.info("setMemoText: ", this.memoMap);
     }
 

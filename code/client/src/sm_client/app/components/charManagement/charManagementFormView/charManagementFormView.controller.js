@@ -713,7 +713,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.domain.tesseractWorker.recognize(bufferCanvas.toDataURL())
             .then(({ "data": { text } }) => {
                 if (text && self.detectingHighestSegments) {
-                    self.updateHigestSeg(self, text);
+                    self.updateHighestSeg(self, text);
                 } else if (text && (!self.autoScanOngoing || text.length > 2) && this.detectionParams.x) {
                     self.postDetection(text);
                 } else {
@@ -2814,7 +2814,7 @@ class CharManagementFormViewController extends CharManagementController {
         }
     }
 
-    updateHigestSeg(self, text) {
+    updateHighestSeg(self, text) {
         text = text.replace("|", "").replace("\n", "").replace(" ", "");
         if (text.length == 1) {
             let val = text[0];

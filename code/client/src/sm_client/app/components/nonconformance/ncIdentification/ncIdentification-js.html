@@ -1,0 +1,1159 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="NCIdentificationParentId" class="white-bk">
+        <div class="row" style="margin-left: 0px;margin-right: 0px">
+            <div class="col-sm-8">
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="!vm.domain.userHasEditAccess || vm.isStatusViewOnly || vm.disSerial || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.updateSerial()">{{vm.vari[0].ADDREMOVE_SN}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="!vm.domain.userHasEditAccess || vm.isStatusViewOnly || vm.disTraceability || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.tracebilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button> 
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.isFromNcUIConfig || vm.ncRecord.ncRev != 'A' || !vm.canEditThisStatus || vm.assocWoCount > 1 || vm.assocaitedReceiversGridData.length > 1 " ng-click="vm.openNcTypeChangeModal()">{{vm.vari[0].CHANGE_TYPE}}</button>
+                <button class="btn btn-sm btn-primary" ng-click="vm.releaseHoldNc()"  ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (vm.ncIsOnHold )">{{vm.vari[0].RELEASE_HOLD}}</button>
+                <button class="btn btn-sm btn-primary" ng-click="vm.holdNc()" ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (!vm.ncIsOnHold)" ng-disabled="!vm.domain.userHasEditAccess || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit || !vm.ncRecord.ncsn > 0">{{vm.vari[0].HOLD_NC}}</button>
+                <label ng-attr-title="{{vm.vari[0].ON_HOLD}}">{{vm.vari[0].ON_HOLD}}</label>
+                <input type="checkbox" class="sqm-checkbox" ng-model="vm.ncIsOnHold" ng-disabled="true"
+                ng-focus="vm.helpModalListener(vm.vari[0].ON_HOLD, 'On_Hold_chkbx', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:0')" />
+                <label ng-attr-title="{{vm.vari[0].HELD_BY}}">{{vm.vari[0].HELD_BY}}</label> <input class="input-sm" type="text" ng-model="vm.ncHoldRel.whoModified" ng-disabled="true"  name="none" autocomplete="off"/>
+                <label ng-attr-title="{{vm.vari[0].DATE_HELD}}">{{vm.vari[0].DATE_HELD}}</label> <input class="input-sm" type="text" ng-model="vm.ncHoldRel.dateModified"  ng-disabled="true"  name="none" autocomplete="off"/>
+            </div>
+            <div class="col-sm-4">
+                <div class="pull-right">
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig || !vm.userData.isWebAdmin" ng-disabled = "vm.nctypesetupdomain.screenIsViewOnly"
+                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                    <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isWorkflowEnabled"
+                        ng-click="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button> -->
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')"
+                        ng-click="vm.openPhysicalAccountability()" ng-disabled="!vm.domain.userHasEditAccess || vm.ncRecord.nStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
+                    <!-- ng-disabled="physical accountability button: !(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')" -->
+                </div>
+            </div>
+        </div>
+
+        <tipadminuidrawer ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer"
+            elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView" ng-if="vm.isFromNcUIConfig || (vm.criticalView && vm.criticalView.length > 0)">
+                <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.criticalView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView" ng-if="vm.isFromNcUIConfig || vm.isQtySectionVisible">
+                <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.quantityView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPartView" ng-model="vm.partView" ng-if="vm.isFromNcUIConfig || (vm.partView && vm.partView.length > 0)">
+                <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.partView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" ng-if="vm.isFromNcUIConfig || (vm.standardView && vm.standardView.length > 0)">
+                <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.standardView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ng-if="vm.popupView.length > 0" ui-sortable="vm.sortableOptionsPopupView" ng-model="vm.popupView">
+                <div ng-class="{'form-group col-xs-6 col-sm-3 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.popupView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin"></div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal2" id="warningMessNcIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoNcIdent" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()">
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- workflow data modal -->
+<!-- <div class="modal" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].NC_WORKFLOW}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="tipitem margin-betn-divs">
+                    <div class="row">
+                        <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vm.vari[0].FOUND}}</label>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.operationCode"
+                                    ng-disabled="true"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.stepOrder"
+                                    ng-disabled="true"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class=" col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.stepOrderSub"
+                                    ng-disabled="true"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            <label style="font-weight: bold; margin-top:20px; margin-left:10px;">{{vm.vari[0].HOLD}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input id="holdOperationCode" class="no-padding form-control input-sm uppercase" type="text"
+                                    ng-model="vm.currentWorkflow.holdOperationCode" ng-disabled="vm.isWorkflowReadOnly"  name="holdOperationCode" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class=" col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrder"
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrderSub"
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vm.vari[0].REWORK_OR_REPAIR_BEFORE}}</label>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input id="reworkOperationCode" class="no-padding form-control input-sm uppercase" type="text"
+                                    ng-model="vm.currentWorkflow.reworkOperationCode" ng-disabled="vm.isWorkflowReadOnly"  name="reworkOperationCode" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkStepOrder"
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkStepOrderSub"
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-mousedown="vm.cancelWorkflow()">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.saveWorkflow()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- Physical Accountability data modal -->
+<div class="modal" id="physicalAccountabilityModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="tipitem margin-betn-divs">
+                    <div class="text-center">
+                        <div class="row center-block" style="width:75%;" aria-label="...">
+                            <div class="col-sm-3 col-xs-12">
+                                <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkedStatus=='I')"
+                                    ng-click="vm.setCheckedOutStatus()">{{vm.vari[0].CHECK_OUT}}</button>
+                            </div>
+                            <div class="col-sm-3 col-xs-12">
+                                <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkedStatus=='O')"
+                                    ng-click="vm.setCheckedInStatus()">{{vm.vari[0].CHECK_IN}}</button>
+                            </div>
+                            <div class="col-sm-3 col-xs-12">
+                                <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkedStatus=='O')"
+                                    ng-click="vm.setReleasedStatus()">{{vm.vari[0].RELEASE}}</button>
+                            </div>
+                            <div class="col-sm-3 col-xs-12">
+                                <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkedStatus=='R')"
+                                    ng-click="vm.setUnRelease()">{{vm.vari[0].UNRELEASE}}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px; margin-left:0px">
+                        <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
+                        <div class="col-sm-4 col-md-3 col-xs-6">
+                            <input class="form-control" id="checkoutDate" type="text" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateCheckedOut" name="checkoutDate"
+                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CHECKED_OUT, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:1')" >
+                        </div>
+                        <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_OUT_BY}}</label>
+                        <div class="col-sm-4 col-xs-6">
+                            <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedOutBy" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CHECKED_OUT_BY, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:2')" >
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                ng-click="!(vm.currentPhysAccountability.checkedStatus=='O') || vm.phyAccDrilldownCheckedInBy()"><i
+                                    class="fa fa-ellipsis-v" /></span>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px; margin-left:0px">
+                        <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_CHECKED_IN}}</label>
+                        <div class="col-sm-4 col-md-3 col-xs-6">
+                            <input class="col-sm-3 col-xs-6 form-control" id="checkinDate" type="text" ng-disabled="true"
+                                ng-model="vm.currentPhysAccountability.dateCheckedIn" name="checkinDate" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_CHECKED_IN, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:3')" >
+                        </div>
+                        <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_IN_BY}}</label>
+                        <div class="col-sm-4 col-xs-6">
+                            <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedInBy" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CHECKED_IN_BY, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:4')" >
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                ng-click="!(vm.currentPhysAccountability.checkedStatus=='I') || vm.phyAccDrilldownCheckOutBy()"><i
+                                    class="fa fa-ellipsis-v" /></span>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px; margin-left:0px">
+                        <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_RELEASED}}</label>
+                        <div class="col-sm-4 col-md-3 col-xs-6">
+                            <input class="form-control" id="releasedDate" type="text" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateReleased" name="releasedDate"
+                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_RELEASED, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:5')">
+                        </div>
+                        <label class="col-sm-2 col-xs-12">{{vm.vari[0].RELEASED_BY}}</label>
+                        <div class="col-sm-4 col-xs-6">
+                            <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.releasedBy" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].RELEASED_BY, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:6')" >
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                ng-click="!(vm.currentPhysAccountability.checkedStatus=='R') || vm.phyAccDrilldownReleaseBy()"><i
+                                    class="fa fa-ellipsis-v" /></span>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px; margin-left:0px">
+                        <label class="col-sm-3 col-xs-12">{{vm.vari[0].LOCATION_CODE}}</label>
+                        <div class=" col-xs-6">
+                            <input type="text" class="form-control" ng-model="vm.currentPhysAccountability.ncLocation" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:7')" >
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                ng-click="vm.openLocationForm()"><i class="fa fa-ellipsis-v" /></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-6 col-xs-offset-3 panel panel-default" style="text-align:center; margin-top:10px;">
+                            <label class="row">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_STATUS}}</label>
+                            <div class="form-inline">
+                                <input type="radio" name="status" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedStatus"
+                                    value="O" ng-focus="vm.helpModalListener(vm.vari[0].PHYSICAL_ACCOUNTABILITY_STATUS, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:8')">
+                                    Out</input>
+                                <input type="radio" name="status" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedStatus"
+                                    value="I" ng-focus="vm.helpModalListener(vm.vari[0].PHYSICAL_ACCOUNTABILITY_STATUS, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:9')">
+                                    In</input>
+                                <input type="radio" name="status" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedStatus"
+                                    value="R" ng-focus="vm.helpModalListener(vm.vari[0].PHYSICAL_ACCOUNTABILITY_STATUS, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:10')">
+                                    Rel</input>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tipitem margin-betn-divs ng-pristine ng-untouched ng-valid ng-isolate-scope ng-not-empty">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <label>{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS}}</label>
+                                <textarea id="paComments" name="paComments" maxlength="255" class="form-control form-control-static ng-pristine ng-valid ng-touched ng-valid-maxlength"
+                                    ng-model="vm.currentPhysAccountability.paComments"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:11')" ></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-mousedown="vm.cancelPhysicalAccountability()">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.closePhysicalAccountability()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+<!-- For Serial warning model -->
+<div class="modal" id="warningMessForSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessForSerial}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.warningMessForSerialClickCancel()">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForSerialClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- For Serial warning model -->
+<div class="modal" id="warningMessForSerialRequired" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessForSerialRequired}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForSerialRequiredClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- For Lot warning model -->
+<div class="modal" id="warningMessForLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessForLot}}
+            </div>
+            <div class="modal-footer">
+                <!-- <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.warningMessForLotClickCancel()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>                     -->
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForLotClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- <div class="modal" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.workflowWarningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+<!-- Tracebility model -->
+<div class="modal" id="tracebility" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content" style="min-width: 300px;">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].ASSIGN_TRACEABILITY}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12 ">
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceBySerial" ng-disabled="vm.isTraceBySerialDisabled"
+                            ng-change="vm.traceBySerialClick()" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUM_TRACE, 'SERIAL_NUM_TRACE', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:12')">
+                            <label ng-attr-title="{{vm.vari[0].SERIAL_NUM_TRACE}}">{{vm.vari[0].SERIAL_NUM_TRACE}}</label>
+                    </div>
+                    <div class="col-sm-12 ">
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByLotDateHeat" ng-disabled="vm.isTraceByLotDateHeatDisabled"
+                            ng-change="vm.traceByLotClick()" ng-focus="vm.helpModalListener(vm.vari[0].LOT_DATE_HEAT_TRACE, 'LOT_DATE_HEAT_TRACE', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:13')">
+                            <label ng-attr-title="{{vm.vari[0].LOT_DATE_HEAT_TRACE}}">{{vm.vari[0].LOT_DATE_HEAT_TRACE}}</label>
+                    </div>
+                    <div class="col-sm-12 ">
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByNone" ng-disabled="vm.isTraceByNoneDisabled"
+                            ng-change="vm.noTrace()" ng-focus="vm.helpModalListener(vm.vari[0].NOT_TRACE, 'NOT_TRACE', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:14')">
+                            <label ng-attr-title="{{vm.vari[0].NOT_TRACE}}">{{vm.vari[0].NOT_TRACE}}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].SAVE }}"
+                    ng-click="vm.clickOkOnTraceModal()">
+                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].SAVE }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Trace by Lot model -->
+<div class="modal" id="traceByLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 50px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4 col-sm-4">
+                        <!-- <div class="row">
+                            <div class="col-sm-12"> -->
+                        <label ng-attr-title="{{vm.vari[0].LOT_CODE}}" style="float:left">{{vm.vari[0].LOT_CODE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.defaultLotCode" capitalize="true" name="none" ng-disabled="!vm.traceByLotGridCanEdit" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:15')" >
+                        <!-- </div>
+                        </div> -->
+                    </div>
+                    <div class="col-md-4 col-sm-4">
+                        <!-- <div class="row">
+                            <div class="col-sm-12"> -->
+                        <label ng-attr-title="{{vm.vari[0].HEAT_CODE}}" style="float:left">{{vm.vari[0].HEAT_CODE}}</label>
+                        <input type="text" class="form-control input-width" ng-model="vm.defaultHeatCode" capitalize="true" ng-disabled="!vm.traceByLotGridCanEdit" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:16')" >
+                        <!-- </div>
+                        </div> -->
+                    </div>
+                    <div class="col-md-4 col-sm-4">
+                        <!-- <div class="row">
+                            <div class="col-sm-12"> -->
+                        <label ng-attr-title="{{vm.vari[0].DATE_CODE}}" style="float:left">{{vm.vari[0].DATE_CODE}}</label>
+                        <input type="text" class="form-control input-width" ng-model="vm.defaultDateCode" capitalize="true" ng-disabled="!vm.traceByLotGridCanEdit" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:17')" >
+                        <!-- </div>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 20px; margin-bottom: 20px">
+                    <div class="col-sm-8">
+                        <button type="button" class="btn btn-default" ng-disabled="!vm.traceByLotGridCanEdit" ng-attr-title="{{vm.vari[0].DEFAULT_ALL }}"
+                            ng-click="vm.defaultAll()">
+                            <div class="fixed-length" style="width: 75px;">{{vm.vari[0].DEFAULT_ALL}}</div>
+                        </button>
+                    </div>
+                    <div class="col-sm-4 pull-right">
+                        <button class="btn" title="New" ng-disabled="!vm.traceByLotGridCanEdit || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.lotTraceAdd()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
+                                class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-disabled="!vm.traceByLotGridCanEdit || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.lotTraceDelete()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
+                                class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <!-- <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button> -->
+                        <!-- <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-mousedown="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
+                        <!-- <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createNc()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-mousedown="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.traceByLotGridContainer" gridconfig="vm.traceByLotGridConfig"
+                            results="vm.traceByLotGridData" gridcanedit="vm.traceByLotGridCanEdit"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.gridcanedit = true; vm.traceByLotCancel();" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.traceByLotOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Trace by Serial modal -->
+<div class="modal" id="traceBySerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].ADD_SERIAL_NUMBERS_NC}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8 col-sm-8">
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" id="partNumberInput" list="partNumberMRUList"  class="form-control input-width" ng-model="vm.ncPn" readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:18')" >
+                                <datalist id="partNumberMRUList">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].QTY_NC}}">{{vm.vari[0].QTY_NC}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.ncRecord.ncQtyNc" name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].QTY_NC, 'Quantity_Nonconforming', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:19')" >
+                            </div>
+                            <div class="col-md-2 text-right">
+                                <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}">{{vm.vari[0].TOTAL_SNS}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.numberOfSn" name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SNS, 'TOTAL_SNS', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:20')" >
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control input-width" ng-model="vm.serialPattern"
+                                    capitalize="true" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:21')" >
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control input-width" ng-model="vm.startSerialNum"
+                                    capitalize="true" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:22')">
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control input-width" ng-model="vm.endSerialNum"
+                                    capitalize="true" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:23')" >
+                            </div>
+                        </div>
+                        <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
+                            <strong>{{vm.invalidSerialRangeMessage}}</strong>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR }}"
+                                    ng-click="vm.clearTraceBySerialFields()">
+                                    <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].CLEAR }}</div>
+                                </button>
+                            </div>
+                            <div class="col-sm-3">
+                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD }}"
+                                    ng-click="vm.generateSerialNums()">
+                                    <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].ADD }}</div>
+                                </button>
+                            </div>
+                            <div class="col-sm-3">
+                                <button type="button" class="btn btn-default" ng-disabled="vm.disOkRemoveSerialBtn"
+                                    ng-attr-title="{{vm.vari[0].REMOVE }}" ng-click="vm.removeSerialNum()">{{ vm.vari[0].REMOVE }} </button>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top: 5px;">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
+                                    <div class="fixed-length" style="width: 160px;">{{vm.vari[0].ADD_SERIALS_FROM_FILE}}</div>
+                                </button>
+                                <label class="smallText" ng-attr-title="{{vm.vari[0].TXT_FILES_ONLY}}">{{vm.vari[0].TXT_FILES_ONLY}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-4">
+                        <tipgrid gridcontainer="vm.traceBySerialGridContainer" gridconfig="vm.traceBySerialGridConfig"
+                            results="vm.traceBySerialGridData" gridcanedit="vm.traceBySerialGridCanEdit"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.traceBySerialCancel()">
+                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-disabled="false" ng-click="vm.traceBySerialOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--Associated Receiver Numbers model -->
+<div class="modal" id="associatedReceiverModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].ASSOCIATE_RECEIVERS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-betn-divs">
+                    <div class="col-xs-12 col-md-4">
+                        <label for="ncNumber">{{vm.vari[0].NC_NUMBER}}</label>
+                        <input type="text" class="form-control" id="ncNumber" ng-disabled="true" ng-value="vm.ncRecord.ncnumber" name="ncNumber" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].NC_NUMBER, 'NC_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:24')" >
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <label for="ncPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control" id="ncPartNumber" ng-disabled="true" ng-value="vm.ncRecord.ncPn" name="ncPartNumber" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:25')" >
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <label for="assocRecNum">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <input type="text" class="form-control" id="assocRecNum" ng-disabled="true" ng-value="vm.currentAssocReceiver.receiverNum" name="assocRecNum" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:26')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <button class="btn" title="New" ng-disabled="!vm.lookUpUIElementById.ncRecNum.isAssociatedAddDeleteEnable" ng-click="vm.addNewReceivers()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-disabled="!vm.lookUpUIElementById.ncRecNum.isAssociatedAddDeleteEnable" ng-click="vm.deleteReceiver()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <tipgrid gridcontainer="vm.assocaitedReceiversGridContainer" gridconfig="vm.assocaitedReceiversGridConfig"
+                            results="vm.assocaitedReceiversGridData" gridcanedit="vm.assocaitedReceiversGridCanEdit"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Associated Receiver Numbers model -->
+<div class="modal" id="addRecQtyModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="z-index:1200;margin-top: 250px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].RECEIVER_QUANTITY_TO_NONCONFORMANCE}}</h5>
+            </div>
+            <div class="modal-body">
+                <span ng-hide="!vm.recQtyWarningShow" style="color: red">{{
+                    vm.vari[0].RECEIVER_QTY_MUST_BE_GREATER_THAN_ZERO_AND_LESS_THAN_OR_EQUAL_TO_RECEIVER_LOT_QTY }}</span>
+                <label>{{ vm.addRecQtyToNcMessage }} </label> <input type="text" validate-number class="form-control" ng-model="vm.recQty">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.addReceiverQtyToNcClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Saving Confirmation-->
+<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
+                {{vm.warningMessage}}
+                <br />
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.changeState()"
+                    ng-attr-title="{{vm.vari[0].YES}}">
+                    <div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div>
+                </button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}">
+                    <div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- General warning model -->
+<!-- <div class="modal" id="warningMessageForAssociatedRecNumAndWO" tabindex="-1" role="dialog" data-backdrop="static" style="z-index:1200" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessageForAssociatedRecNumAndWO}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- Alllocate/Deallocate Modal for Receiver -->
+<div class="modal2" id="allocateDeallocateTraceableGridModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog model-md" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span>{{vm.vari[0].UNASSIGNED}}</span>
+                                <tipgrid gridcontainer="vm.traceGridContainer" gridconfig="vm.traceGridConfig" results="vm.traceGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2" style="padding:40px;text-align: center">
+                        <div class="row" style="margin-bottom:40%">
+                            <div class="col-sm-12">
+                                <button class="btn btn-default" ng-click="vm.moveTraceToAssign()">
+                                    <span class="glyphicon glyphicon-chevron-right"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button class="btn btn-default" ng-click="vm.moveAssignToTrace()">
+                                    <span class="glyphicon glyphicon-chevron-left"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span>{{vm.vari[0].ASSIGNED}}</span>
+                                <tipgrid gridcontainer="vm.assignGridContainer" gridconfig="vm.assignGridConfig"
+                                    results="vm.assignGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveAllocateDeallocateTraceable()">{{vm.vari[0].SAVE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- allocate or deallocate -->
+<div class="modal2" id="allocateDeallocateTraceableModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="padding-top:10px">
+                    <div class="col-sm-5">
+                        <label>{{vm.vari[0].UNASSIGNED}}</label>
+                        <select style="width:100%" id="unassignedSerial" size="15" multiple>
+                            <option ng-repeat="options in vm.traceGridData" value="{{options.serialnum}}" ng-class="{ 'red-bg' : options.isScrapped }" ng-disabled="options.isScrapped">{{options.serialnum}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2 text-center" style="margin-top: 100px">
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snTraceMoveLeft()">
+                                <i class="fa fa-angle-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snTraceMoveLeftAll()">
+                                <i class="fa fa-angle-double-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snTraceMoveRight()"
+                                ng-disabled=""> <i class="fa fa-angle-right"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snTraceMoveRightAll()">
+                                <i class="fa fa-angle-double-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <label>{{vm.vari[0].ASSIGNED}}</label>
+                        <select style="width:100%" id="assignedSerial" size="15" multiple
+                        ng-focus="vm.helpModalListener(vm.vari[0].ASSIGNED, 'ASSIGNED_SERIAL_NUMBER', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:27')">
+                            <option ng-repeat="options in vm.assignGridData" value="{{options.serialnum}}">{{options.serialnum}}</option>
+                        </select>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div style="padding-top:10px">
+                        <input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()"
+                            style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm"
+                            type="text"  name="inputAssignedSerial" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].RED_DENOTES_SCRAP_DESTROYED_SERIAL, 'RED_DENOTES_SCRAP_DESTROYED_SERIAL', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:28')"/>
+                    </div>
+                </div>
+                <div class="red-color" ng-if="vm.hasDestroyedSerial">
+                    <label>{{vm.vari[0].RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" ng-disabled="vm.assignGridData.length < 1" class="btn btn-sm btn-primary"
+                    data-dismiss="modal" ng-click="vm.saveAllocateDeallocateTraceable()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--NC Letter Select Modal model -->
+<div class="modal2" id="selectNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <!-- <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].RECEIVER_QUANTITY_TO_NONCONFORMANCE}}</h5>
+            </div> -->
+            <div class="modal-body">
+                <label> {{vm.vari[0].SELECT_A_LETTER_TO_APPY_QTY_ANDASSOCIATED_TRACEABILITY}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.selectNcLetterContainer" gridconfig="vm.selectNcLetterGridConfig"
+                            results="vm.ncLetterListGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" data-dismiss="modal"
+                    ng-click="vm.saveAssociatedTracebility()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="associatedWorkOrders" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 10px;">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].ASSOCIATED_WORK_ORDERS}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-betn-divs">
+                    <div class="col-sm-12">
+                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrevAssocWO()" ng-click="vm.navigateAssocWo(0)"><i
+                                class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" ng-disabled="!vm.allowPrevAssocWO()" ng-click="vm.navigateAssocWo(-1)"><i
+                                class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" ng-disabled="!vm.allowNextAssocWO()" ng-click="vm.navigateAssocWo(1)"><i
+                                class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" ng-disabled="!vm.allowNextAssocWO()" ng-click="vm.navigateAssocWo(vm.assocWoCount)"><i
+                                class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="New" ng-disabled="!vm.lookUpUIElementById.workOrder.isAssociatedAddDeleteEnable" ng-click="vm.addAssocWO()"><i
+                                class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-disabled="!vm.lookUpUIElementById.workOrder.isAssociatedAddDeleteEnable" ng-click="vm.deleteAssocWO()"><i
+                                class="glyphicon glyphicon-minus noMargin"></i></button>
+                    </div>
+                    <!--                     <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideSaveAssocWO()" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideCancelAssocWO()" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
+                </div>
+
+                <div class="row margin-betn-divs">
+                    <div class="col-xs-12 col-md-4">
+                        <label for="ncNumber">{{vm.vari[0].NC_NUMBER}}</label>
+                        <input type="text" class="form-control" id="ncNumber" ng-disabled="true" ng-value="vm.ncRecord.ncnumber" name="ncNumber" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].NC_NUMBER, 'NC_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:29')" >
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control" id="partNumber" ng-disabled="true" ng-value="vm.ncRecord.ncPn" name="partNumber" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:30')" >
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <label for="workOrder">{{vm.vari[0].WORK_ORDER}}</label>
+                        <input type="text" class="form-control" id="workOrder" ng-disabled="true" ng-value="vm.currentAssocWo.workOrder" name="workOrder" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:31')" >
+                    </div>
+                </div>
+
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.associatedWoListGridContainer" gridconfig="vm.associatedWoListGridConfig"
+                            results="vm.associatedWoListGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <!-- rjw: there really is only 1 button option, as there is no cancel. Any changes made
+                to assoc WO happen live -->
+                <!-- <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-mousedown="vm.cancelAssociatedWO()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL}}</div></button> -->
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal2" id="assocWoQty" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].WO_QTY_TO_NC_HEADER}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-betn-divs">
+                    <div class="col-sm-9" style="text-align:right; margin-top:10px;">
+                        <label>{{vm.vari[0].WO_QTY_TO_ADD}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="text" validate-number class="form-control" ng-model="vm.woQtyToAdd" min="1" max="{{vm.woQtyMax}}" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal">
+                    <div class="fixed-length" style="width: 55px;">{{vm.vari[0].CANCEL}}</div>
+                </button>
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.assocWoQtyAccept()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoNcTypeChangeWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.changeDocumentType(true)">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" >
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Serial Number  Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoSerialNumber" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.traceBySerialOk(false,true)">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" >
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Two Pane Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoTwoPaneModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.twoPaneDone(false,true)">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" >
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Nc Hold Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoNcHoldWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.yesHoldNc()">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" >
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Release Nc hold  Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoReleaseNcHoldWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.yesReleaseHoldNc()">
+                        <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                    </button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" >
+                        <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- NC Type Select -->
+<div class="modal" id="NcTypeChange" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_ANOTHER_NC_TYPE_TO_APPLY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid 
+                                    gridcontainer="vm.ncTypeUpdateListGridContainer" 
+                                    gridconfig="vm.ncTypeListGridConfig" 
+                                    results="vm.ncTypeListGridData"
+                                    stategenericname="vm.ncTypeListGenericName"
+                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTypeUpdateListGridContainer]"
+                                    lang="vm.vari[0]"
+                                    securitygroups= "vm.securityGroups"
+                                    savestate="vm.saveGridConfigOkClick"
+                                    deletestate="vm.onGridConfigDeleteClick"
+                                    pagescope="vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.ncTypeSelectCancelClick()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.changeDocumentType()">{{vm.vari[0].APPLY}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+
+<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.alternatePart"></tipalternatepartfindform>
+
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.contract"></tipcontractfindform>
+
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.customer"></tipcustomerfindform>
+
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.factory"></tipfactoryfindform>
+
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.location"></tiplocationfindform>
+
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.operation"></tipoperationfindform>
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.partNumber"></tippartnumberfindform>
+
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.poNumber"></tipponumberfindform>
+
+<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.productGroup"></tipproductgroupfindform>
+
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.productSubGroup"></tipproductsubgroupfindform>
+
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.processCode"></tipprocesscodefindform>
+
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.program"></tipprogramfindform>
+
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.project"></tipprojectfindform>
+
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.receiver"></tipreceiverfindform>
+
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.supplier"></tipsupplierfindform>
+ 
+<tipworkcenterfind lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.workCenter"></tipworkcenterfind>
+
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.workOrder"></tipworkorderfindform>
+
+<tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>
+
+<tiptwopaneform lang='vm.vari[0]' pagescope='vm' ng-if="!vm.domain.isShopFloorNc"></tiptwopaneform>
+
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.dataSegment"></tipdatasegmentfindform>
+
+<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.manufacturer"></tipmanufacturerfindform>
+
+<tipbinlocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.binLocation"></tipbinlocationfindform>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.workSupervisor || vm.domain.findFormLoaded.owner"></tiploginidfindform>
+
+<tipcommodityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.commodity"></tipcommodityfindform>
+
+<tipmodelnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.model"></tipmodelnumberfindform>
