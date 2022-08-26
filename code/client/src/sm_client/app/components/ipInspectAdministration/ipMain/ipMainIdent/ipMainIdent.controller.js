@@ -2,27 +2,27 @@
 'use strict';
 
 import $log from 'hlog';
-import IpMainController from '../ipMain.controller';
-import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openCommodityFindForm } from '../../../common/commodityFindForm/commodityFindForm.controller';
-import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
-import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
-import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
-import { openProgramFindForm } from '../../../common/programFindForm/programFindForm.controller';
-import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
-import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
-import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
-import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
-import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
-import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
-import { openFracasIdentifierFindForm } from '../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
-import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
-import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-import GridController from '../../../grid/grid.controller';
-import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
+import IpMainController from './ipMain.controller';
+import { openPartNumberFindForm } from './././common/partNumberFindForm/partNumberFindForm.controller';
+import { openCommodityFindForm } from './././common/commodityFindForm/commodityFindForm.controller';
+import { openPartGroupFindForm } from './././common/partGroupFindForm/partGroupFindForm.controller';
+import { openProductGroupFindForm } from './././common/productGroupFindForm/productGroupFindForm.controller';
+import { openProductSubGroupFindForm } from './././common/productSubGroupFindForm/productSubGroupFindForm.controller';
+import { openProgramFindForm } from './././common/programFindForm/programFindForm.controller';
+import { openLoginIdFindForm } from './././common/loginIdFindForm/loginIdFindForm.controller';
+import { openProjectFindForm } from './././common/projectFindForm/projectFindForm.controller';
+import { openWorkOrderFindForm } from './././common/workOrderFindForm/workOrderFindForm.controller';
+import { openContractFindForm } from './././common/contractFindForm/contractFindForm.controller';
+import { openWorkCenterFindForm } from './././common/workCenterFind/workCenterFind.controller';
+import { openCustomerFindForm } from './././common/customerFindForm/customerFindForm.controller';
+import { openProcessCodeFindForm } from './././common/processCodeFindForm/processCodeFindForm.controller';
+import { openSupplierFindForm } from './././common/supplierFindForm/supplierFindForm.controller';
+import { openFracasIdentifierFindForm } from './././common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
+import { openPartCriticalityFindForm } from './././common/partCriticalityFindForm/partCriticalityFindForm.controller';
+import { openOperationFindForm } from './././common/operationFindForm/operationFindForm.controller';
+import GridController from './././grid/grid.controller';
+import { openZoomMemoForm } from './././common/zoomMemoForm/zoomMemoForm.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from './././grid/grid.controller';
 
 class IpMainIdentController extends IpMainController {
     constructor(ipMainIdentService, dataService, $state, ipMainDomain, $stateParams, $q, $scope, $timeout, iptypeparamsdomain, $compile, messageDialogBoxService) {
@@ -358,6 +358,33 @@ class IpMainIdentController extends IpMainController {
         this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
         this.domain.inspectDetails.ipRec.priority = rowData[0].priorityRating;
         this.valChanged();
+    }
+
+    getProjectData() {
+        if (!this.isNullOrEmpty(this.domain.inspectDetails.ipRec.project)) {
+            let params = {
+                "project":      this.domain.inspectDetails.ipRec.project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        if (projectList[0].contract) {
+                            this.domain.inspectDetails.ipRec.contract = projectList[0].contract;
+                        }
+                        this.domain.inspectDetails.ipRec.priority = projectList[0].priorityRating;
+                        this.domain.inspectDetails.ipRec.projectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.domain.inspectDetails.ipRec.priority = '';
+                        this.domain.inspectDetails.ipRec.projectDesc = '';
+                        this.domain.inspectDetails.ipRec.contract = '';
+                    }
+                }
+            });
+        }
     }
 
     openWorkCenterFind() {
@@ -1223,7 +1250,26 @@ class IpMainIdentController extends IpMainController {
                 "bindValue":         "project",
                 "ngClickEventName":  "openProjectFind",
                 "ngChangeEventName": "valChanged",
+                "ngBlurEventName":   "getProjectData",
                 "helpdoc_key":       "PROJECT_NUMBER"
+            },
+            {
+                "id":                      "projectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "bindValue":               "projectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
             },
             {
                 "id":                "operationCode",
