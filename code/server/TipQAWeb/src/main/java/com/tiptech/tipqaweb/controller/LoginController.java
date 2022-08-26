@@ -329,7 +329,7 @@ public class LoginController {
             requestDTO.setLoginId(authentication.getName());
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
                 applicationId = userLoginRequestDTO.getModuleId();
-            } else {
+            } else if (!isNull(userInfo) && userInfo.getApplicationId() != null){
                 applicationId = userInfo.getApplicationId().toString();
             }
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())){
