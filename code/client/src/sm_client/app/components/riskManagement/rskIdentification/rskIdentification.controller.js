@@ -748,14 +748,14 @@ class RskIdentificationController extends RiskManagementController {
                     let projectList = data.data.projectList;
                     if (projectList && projectList.length > 0) {
                         if (projectList[0].contract) {
-                            this.rskRecord.contract = projectList[0].contract;
+                            this.rskRecord.rskContract = projectList[0].contract;
                         }
-                        this.rskRecord.projectDesc = projectList[0].projectDesc;
-                        this.rskRecord.priority = projectList[0].priorityRating;
+                        this.rskRecord.rskProjectDesc = projectList[0].projectDesc;
+                        this.rskRecord.rskPriority = projectList[0].priorityRating;
                     } else {
-                        this.rskRecord.contract = '';
-                        this.rskRecord.projectDesc = '';
-                        this.rskRecord.priority = '';
+                        this.rskRecord.rskContract = '';
+                        this.rskRecord.rskProjectDesc = '';
+                        this.rskRecord.rskPriority = '';
                     }
                 }
             });
