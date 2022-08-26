@@ -89,7 +89,6 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     }
 
     getNcTypeList ( refresh? ) {
-        //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
         if (!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.uiRouter.globals.current.name.includes("app.nctypesetup") || refresh) {
             this.ncTypeSetupNcTypeListService.getNcTypeList()
@@ -105,13 +104,9 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                             return obj.appliesToNc == 'T';
                         }).map(x => x.typeCode);
                         this.domain.childNcTypeNameList.unshift(""); 
-                        this.domain.ncType = {};
+                        this.domain.ncType = this.ncTypeListGridData[0];
+                        this.domain.originalNcType = lodash.cloneDeep(this.domain.ncType);
                         this.domain.createMapSource();
-                        // this.domain.firstLoad = true;
-                        // this.mapSource = new DevExpress.data.DataSource({
-                        //     "store":    this.domain.ncTypeListGridData,
-                        //     "paginate": false
-                        // });
                     }
                 } );
         } else {
