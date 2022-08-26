@@ -1,4 +1,4 @@
-// LINT_TAG 59B9B2E72C23D9BED1546B0926F202FC6D8048254093CE87D43640B13F5B5191
+// LINT_TAG 6AB08259EA4DECC060BA5F0E205F5BF62C6C2E305F78569424EC60CAF36BE991
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.beust.jcommander.internal.Lists;
 import com.beust.jcommander.internal.Maps;
 import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
@@ -38,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.QField;
+import com.tiptech.tipqadatamodel.domain.QJoin;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
@@ -108,12 +110,12 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqaservices.service.QueryService.logger;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -450,7 +452,6 @@ public class DashboardService {
     public List<String> getQueryTypes() {
         return gDashboardChartDAO.getQueryTypes();
     }
-
     public Map<String, List<FieldOperatorDTO>> getFieldOperators() {
         //get Qoperation List
         List<QOperation> qOperationList = gDashboardChartDAO.getFieldOperators();
@@ -505,8 +506,9 @@ public class DashboardService {
         try {
             String clob = record.getDrilldownValue().getSubString(1, (int)record.getDrilldownValue().length());
             LOGGER.info("Clob : " + clob);
-            DrillDownData drillDownDataInfo = new ObjectMapper().readerFor(DrillDownData.class).readValue(clob);
-            response.setHeaders(drillDownDataInfo.getColumnList());
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
+            DrillDownData drillDownDataInfo = mapper.readerFor(DrillDownData.class).readValue(clob);
             List<Map<String, Object>> entries = Lists.newArrayList();
             List<List<Object>> data = drillDownDataInfo.getValues();
             
@@ -538,7 +540,7 @@ public class DashboardService {
             String query = queryClob.getSubString(1, (int) queryClob.length());
             response.setQueryData(query);
             response.setData(entries);
-            response.setHeaders(displayKeys);
+            response.setHeaders(new ArrayList<>(columNames.values()));
             response.setDisplayKeys(drillDownDataInfo.getColumnList());
             response.setDataTypes(dataTypes);
         } catch (Exception e) {
@@ -568,7 +570,7 @@ public class DashboardService {
                 String template = op.getTemplate();
                 String opGroup = op.getqOpGroupName();
                 List value = null;
-                SelectDTO customSelect = null;
+                SelectDTO customSelect = new SelectDTO();
                 if ( op.getId().contains("-") ) {
                     Set<String> opNeeded = new HashSet<>();
                     opNeeded.add(opGroup);
@@ -598,22 +600,21 @@ public class DashboardService {
 
                 // add join if needed
                 String[] parts = colName.split("[.]");
-                List<String> jlist = queryDAO.getJoinText(q.getQueryType(), parts[0]);
-                if ( !jlist.isEmpty() ) {
-                    if(field.getId() >= 100000) {
-                        String jtext = jlist.get(0);
-                        varCnt++;
-                        String tName = "CTAB" + Integer.toString(varCnt);
-                        jtext = jtext.replace("%1%", tName);
-                        jtext = jtext.replace("%2%", parts[2]);
-                        jtext = jtext.replace("%3%", parts[3]);
-                        joins.add(jtext);
-                        customSelect.setDbField(tName + "." + parts[1]);
-                        customSelect.setSelectAs(tName + "_" + parts[1]);
+                List<QJoin> jlist = queryDAO.getJoin(q.getQueryType(), parts[0]);
+                if(!jlist.isEmpty()) {
+                    for(QJoin join : jlist) {
+                        String jtext = join.getJoinText();
+                        if(field.getId() >= 100000) {
+                            varCnt++;
+                            String tName = "CTAB" + Integer.toString(varCnt);
+                            jtext = queryService.getCustomJoinText(jtext,tName,varCnt,parts);
+                            if(jtext.contains(tName)) {
+                                customSelect.setDbField(tName + "." + parts[1]);
+                                customSelect.setSelectAs(tName + "_" + parts[1]);
+                            }
+                        }
+                        tj.add(jtext);
                     }
-                    else{
-                    tj.addAll(jlist);
-                }
                 }
 
                 // add variables
@@ -628,10 +629,17 @@ public class DashboardService {
                 // build criteria string
                 StringBuilder newCrit = new StringBuilder(200);
                 newCrit.append(" AND ");
-                if(customSelect == null){
-                template = template.replace("col", colName);
-                }else{
-                    template = template.replace("col", customSelect.getDbField());
+                if (!StringHelper.isNullorEmpty(template)) {
+                    if(customSelect.getDbField() == null){
+                        if (colName != null) {
+                            template = template.replace("col", colName);
+                        }
+
+                    }else{
+                        if (customSelect.getDbField() != null) {
+                            template = template.replace("col", customSelect.getDbField());
+                        }
+                    }
                 }
 
                 String temp = "";
@@ -671,8 +679,14 @@ public class DashboardService {
                                 break;
                         } // end of switch on opGroup
                     }
-                    template = template.replace("snip2", temp2);
-                    template = template.replace("snip", temp);
+                    if (template != null) {
+                        if (temp2 != null) {
+                            template = template.replace("snip2", temp2);
+                        }
+                        if (temp != null) {
+                            template = template.replace("snip", temp);
+                        }
+                    }
                 }
                 newCrit.append(template);
                 newCrit.append(" ");
@@ -705,8 +719,8 @@ public class DashboardService {
         startMonth = startMonth + 2;  //Calendar.MONTH is 1 less from current so add 1. getSupplierRatesForBlendRating sql query doesn't return current result if startMonth = ratingMonth so add another 1. So add total 2.
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         SrVendorLetter letterSetupDef = supplierCommunicationDao.getLetterSetupPortalDefaultRecord(businessUnitList);
-        long targetMonthsDeliveryChart = Objects.isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsDelvryChart() - 1;
-        long targetMonthsQualityChart = Objects.isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsQualityChart() - 1;
+        long targetMonthsDeliveryChart = isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsDelvryChart() - 1;
+        long targetMonthsQualityChart = isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsQualityChart() - 1;
         Date activityDateLimitDeliveryChart = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsDeliveryChart));
         Date activityDateLimitQualityChart = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsQualityChart));
         //endYear and endMonth are in the past
@@ -730,8 +744,8 @@ public class DashboardService {
         response.setEndMonthDeliveryChart(endMonthDeliveryChart);
         response.setEndYearQualityChart(endYearQualityChart);
         response.setEndMonthQualityChart(endMonthQualityChart);
-        response.setShowDeliveryChart(Objects.isNull(letterSetupDef) ? "F" : letterSetupDef.getShowDelvryChart());
-        response.setShowQualityChart(Objects.isNull(letterSetupDef) ? "F" : letterSetupDef.getShowQualityChart());
+        response.setShowDeliveryChart(isNull(letterSetupDef) ? "F" : letterSetupDef.getShowDelvryChart());
+        response.setShowQualityChart(isNull(letterSetupDef) ? "F" : letterSetupDef.getShowQualityChart());
         boolean bySiteCode = (request.isActivateSupplierBySiteCode());
             
         //Get all supplier sitecode code combination
@@ -1868,7 +1882,7 @@ public class DashboardService {
                 EnumTypes.DASHBO_NOTIFICATION_TYPE.LOW.getValue()));
         List<GNotificationTemplate> defaultTemplateList = notificationTemplateDAO.getNotificationTemplatesByDescriptionList(
                 "DASHBO", request.getBusinessUnit(), defaultNotificationDescriptions);
-        if (!Objects.isNull(defaultTemplateList) && !defaultNotificationDescriptions.isEmpty()) {
+        if (!isNull(defaultTemplateList) && !defaultNotificationDescriptions.isEmpty()) {
             for (GNotificationTemplate defaultTemplate : defaultTemplateList) {
                 if (defaultTemplate.getDescription().contains(EnumTypes.DASHBO_NOTIFICATION_TYPE.HIGH.getValue())) {
                     response.setHighAlertNotiTemplate(defaultTemplate.getDescription());
@@ -1924,5 +1938,43 @@ public class DashboardService {
                 gDashboardUserWebDAO.saveOrUpdateObjects(gDashboardUserWebs);
             }
         }
+    }
+
+    public QueryOptionsDTO processSpecialHandlingJoinsByModule(String module, QueryOptionsDTO source) throws Throwable {
+        switch (module){
+            case "NC":
+                nonconformanceListService.specialHandlingJoins(source);
+                break;
+            case "RI":
+                receivingInspectionService.specialHandlingJoins(source);
+                break;
+            case "CA":
+                correctiveActionService.specialHandlingJoins(source);
+                break;
+            case "IP":
+                inspectionListingService.specialHandlingJoins(source);
+                break;
+            case "AM":
+                auditService.specialHandlingJoins(source);
+                break;
+            default:
+                break;
+        }
+        return source;
+    }
+
+    public Map<String,String> getSpecialHandlingTableAndColumnNames(String module) {
+        Map<String,String > spcHandlingTabAndColName = new HashMap<>();
+        switch (module){
+            case "NC":
+                spcHandlingTabAndColName = nonconformanceListService.specialHandlingTabColNames(module);
+                break;
+            case "CA":
+                spcHandlingTabAndColName = correctiveActionService.specialHandlingTabColNames(module);
+                break;
+            default:
+                break;
+        }
+        return spcHandlingTabAndColName;
     }
 }
