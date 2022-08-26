@@ -59,7 +59,7 @@
                                     <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input id="tInventoryItemNumber" type="text" ng-disabled="vm.hostInventoryItemNumber || vm.isViewOnly" class="form-control input-sm uppercase" autocomplete="off"
+                                    <input id="tInventoryItemNumber" type="text" ng-disabled="vm.hostInventoryItemNumber || vm.isViewOnly || vm.disableInventoryItemNumberField" class="form-control input-sm uppercase" autocomplete="off"
                                         ng-model="vm.inventoryItemNumber" />
                                 </div>
                             </div>
