@@ -1,4 +1,4 @@
-// LINT_TAG 4162A9F108A2F5EC0953A96E8C37410304B5ADEF6BB11A1746A8E3B957E1C79C
+// LINT_TAG B6F8D265DA2D0A1C7B5A5406099533412B1B46239A23032AA55FEEFD64B37818
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -373,7 +373,7 @@ public class IpInspectionReportService {
             ipLotResultrecord.setQtyScrap(ipRecord.getQtyScrap());
             ipLotResultrecord.setQtyMrb(ipRecord.getQtyMrb());
             ipLotResultrecord.setDateCompleted(ipRecord.getDateCompleted());
-            ipLotResultrecord.setDateInsp(dateUtils.convertToBuTimeZone(ipLotResultrecord.getDateInsp(), buTimeZoneId));
+            ipLotResultrecord.setDateInsp(ipRecord.getDateInsp());
             ipLotResultrecord.setInspBy(ipRecord.getInspBy());
             ipLotResultrecord.setCountry(ipRecord.getCountry());
             ipLotResultrecord.setAdditionalChanges(ipRecord.getAdditionalChanges());
