@@ -1,0 +1,28 @@
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { FormsModule } from '@angular/forms';
+import { UIRouterModule } from "@uirouter/angular";
+
+import { NcTypeSetupEscalation }  from './ncTypeSetupEscalation.component';
+import { ncTypeSetupEscalationState } from './ncTypeSetupEscalation.state';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    UIRouterModule.forChild({
+      states: [
+        ncTypeSetupEscalationState
+      ]
+    }),
+    NotificationTemplateFindFormModule
+  ],
+  declarations: [ NcTypeSetupEscalation ],
+  entryComponents: []
+})
+class NcTypeSetupEscalationModule { }
+
+export { NcTypeSetupEscalationModule };
