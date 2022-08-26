@@ -1,4 +1,4 @@
-// LINT_TAG 486417A8A6A59C4F5B1D5C85D5AACD43C47C2D0DEDCFA61118AF47257904E0E
+// LINT_TAG 4CE4768F277747063A70012771EC5124AF18BCA2BAD2B397D2A0FA2BAF7E0AB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6121,7 +6121,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV AND nct.BUSINESS_UNIT = non.BUSINESS_UNIT \n");
         sql.append("WHERE \n");
         if (!isNull(serialList) && serialList.size() > 0) {
-            sql.append("	nsm.SN IN :serialList \n");
+            sql.append("	nsm.SN IN ( :serialList ) \n");
         } else {
             sql.append("    1 = 0 \n");
         }
@@ -6132,27 +6132,41 @@ public class NonconformanceDAO extends BaseDAO {
         }
 
         sql.append("    AND ( \n");
-        sql.append("	      (non.STEP_ORDER = :stepOrder \n");
-        sql.append("	      AND non.STEP_ORDER_SUB <= :stepOrderSub) \n");
-        sql.append("         OR \n");
-        sql.append("	      (non.HOLD_STEP_ORDER < :stepOrder) \n");
+        if (isNull(stepOrder)) {
+            sql.append("	      (non.STEP_ORDER is null \n");
+        } else {
+            sql.append("	      (non.STEP_ORDER = :stepOrder \n");
+        }
+        if (isNull(stepOrderSub)) {
+            sql.append("	      AND non.STEP_ORDER_SUB is null) \n");
+        } else {
+            sql.append("	      AND non.STEP_ORDER_SUB <= :stepOrderSub) \n");
+        }
+        if (!isNull(stepOrder)) {
+            sql.append("         OR \n");
+            sql.append("	      (non.HOLD_STEP_ORDER < :stepOrder) \n");
+        }
         sql.append("        ) \n");
 
         if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
-            sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
+            sql.append("	AND non.NC_STATUS NOT IN ( :ncStatusList ) \n");
         } else {
             sql.append("    AND 1 = 0 \n");
         }
         if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
-            sql.append("	AND nsm.BUSINESS_UNIT IN :businessUnitList \n");
+            sql.append("	AND nsm.BUSINESS_UNIT IN ( :businessUnitList ) \n");
         } else {
             sql.append("    AND 1 = 0 \n");
         }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("stepOrder", stepOrder);
-        query.setParameter("stepOrderSub", stepOrderSub);
+        if (!isNull(stepOrder)) {
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if (!isNull(stepOrderSub)) {
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
         if (!isNull(serialList) && serialList.size() > 0) {
             query.setParameterList("serialList", serialList);
         }

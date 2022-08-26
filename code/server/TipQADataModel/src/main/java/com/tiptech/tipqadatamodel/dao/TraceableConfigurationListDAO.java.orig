@@ -1,10 +1,16 @@
-// LINT_TAG 381A20939ECF8A95EBF86AEFFC2D4007EFB2B8B680CAE34E6623211E56AD190F
+<<<<<<< HEAD
+// LINT_TAG D3F01A7E4B9F6182EFCD07CB8658AC27F2899A4B2AC986C8E4BD6BBD7C9A2BE0
+=======
+// LINT_TAG 2D33EC0CE6700715932CF69BE947FA65ED670D80C5C51C65B9E83627FB3D6C48
+>>>>>>> feature/gd_ots
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -12,18 +18,23 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -143,6 +154,11 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     
     public void saveOrUpdateSnLowerLevel(SnLowerLevel snLowerLevel)throws Exception{
         Transaction tx = null;
+        if(snLowerLevel.getComponentId() == 0) {
+            ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "COMPONENT_ID");
+            snLowerLevel.setComponentId(zNextIdSnUpperLevel.getNextId());
+            snLowerLevel.setComponentRev(1);
+        }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
@@ -293,7 +309,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return results;
     }
 
-    public List<SnUpperLevelDTO> queryTraceableConfigurationList(String busUnit, List<String> buList, QueryOptionsDTO qOptions) {
+    public List<SnUpperLevelDTO> queryTraceableConfigurationList(String busUnit, List<String> buList, QueryOptionsDTO qOptions, int limit,
+                                                                 String projectAccessCondition, QueryRequestDTO req) {
         List<SelectDTO> selects = qOptions.getSelects();
 
         StringBuilder sql = new StringBuilder(1024);
@@ -329,7 +346,15 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             }
             sql.append("\n");
         }
-        sql.append("WHERE SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        sql.append("LEFT JOIN G_WORK_ORDERS \n");
+        sql.append("ON G_WORK_ORDERS.WORK_ORDER = SN_UPPER_LEVEL.WORK_ORDER \n");
+        sql.append("AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
+        if(isNullorEmpty(req.getrStatus())){
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        } else {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = :rStatus ");
+        }
 
         for(String crit : qOptions.getCriteria()) {
             String critWithoutTrailingWhiteSpace = crit.trim();
@@ -365,6 +390,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             }
             sql.append("\n");
         }
+        sql.append(projectAccessCondition);
+        sql.append("\n");
 
         logger.debug("queryTcList: " + sql.toString());
 
@@ -373,6 +400,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         
         query.setParameter("businessUnit", busUnit);
         query.setParameterList("buList", buList);
+        if(!isNullorEmpty(req.getrStatus())){
+            query.setParameter("rStatus", req.getrStatus());
+        }
         
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
@@ -440,16 +470,75 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
             
-    public SnUpperLevelDTO getTraceableConfigurationByUlsn(long ulsn, String businessUnit, List<String> businessUnitList) throws Exception{
+    public SnUpperLevelDTO getTraceableConfigurationByUlsn(long ulsn, String businessUnit, List<String> businessUnitList, String rStatus) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
         sql.append(" AND SN_UPPER_LEVEL.ULSN = :ulsn ");
-        sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        if(isNullorEmpty(rStatus)) {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        } else {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = :rStatus ");
+        }
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("ulsn", ulsn);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        SnUpperLevelDTO response = null;
+        if(queryResponse != null){
+            response = new SnUpperLevelDTO(queryResponse);
+        }
+        return response;
+    }
+
+    public SnUpperLevelDTO getTraceableConfigurationByWorkOrderAndPartNumber(String workOrder, String ulPartNumber, String businessUnit, List<String> businessUnitList, String rStatus) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+        sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
+        sql.append(" AND SN_UPPER_LEVEL.UL_PART_NUMBER = :ulPartNumber ");
+        if(isNullorEmpty(rStatus)) {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        } else {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = :rStatus ");
+        }
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("ulPartNumber", ulPartNumber);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        SnUpperLevelDTO response = null;
+        if(queryResponse != null){
+            response = new SnUpperLevelDTO(queryResponse);
+        }
+        return response;
+    }
+
+    public SnUpperLevelDTO getTraceableConfigurationByReceiverNumber(String ulReceiverNumber, String businessUnit, List<String> businessUnitList, String rStatus) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+        sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :ulReceiverNumber ");
+        if(isNullorEmpty(rStatus)) {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        } else {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = :rStatus ");
+        }
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("ulReceiverNumber", ulReceiverNumber);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
         Object[] queryResponse = (Object[]) query.uniqueResult();
         SnUpperLevelDTO response = null;
         if(queryResponse != null){
@@ -458,18 +547,27 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
     
-    public SnUpperLevelDTO getTraceableConfigurationBySerialNumberAndPartNumber(String ulSerialNumber, String ulPartNumber, String businessUnit, List<String> businessUnitList) throws Exception{
+    public SnUpperLevelDTO getTraceableConfigurationBySerialNumberAndPartNumber(String ulSerialNumber, String ulPartNumber, String businessUnit, List<String> businessUnitList, String rStatus) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
         sql.append(" AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = :ulSerialNumber ");
         sql.append(" AND SN_UPPER_LEVEL.UL_PART_NUMBER = :ulPartNumber ");
-        sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+
+        if(isNullorEmpty(rStatus)) {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        } else {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = :rStatus ");
+        }
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("ulSerialNumber", ulSerialNumber);
         query.setParameter("ulPartNumber", ulPartNumber);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
         Object[] queryResponse = (Object[]) query.uniqueResult();
         SnUpperLevelDTO response = null;
         if(queryResponse != null){
@@ -557,7 +655,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
     
-    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
+    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO, boolean isFromInterface, String substWO, AgentInfoDTO agentInfo) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(requestDTO.getBusinessUnit());
         List<String> buList = new ArrayList();
@@ -568,10 +666,10 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         
         SnBomUpper bomUpperLevel = null;
         responseDTO.setAskToContinue(false);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
 
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
-        String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : "N/A";
+        String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : substWO;
 
         //Validate Traceable Configuration
         if(!requestDTO.isIsLotCode()){
@@ -592,7 +690,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             if(!bomUpperLevels.isEmpty()) {
                 bomUpperLevel = bomUpperLevels.get(0);
             } else {
-                bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), "N/A", requestDTO.getPartRevision(), requestDTO.getBusinessUnit());
+                bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), substWO, requestDTO.getPartRevision(), requestDTO.getBusinessUnit());
                 if(!bomUpperLevels.isEmpty()) {
                     bomUpperLevel = bomUpperLevels.get(0);
                 } else {
@@ -600,7 +698,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                 if(!bomUpperLevels.isEmpty()) {
                     bomUpperLevel = bomUpperLevels.get(0);
                     } else {
-                        bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), "N/A", snSetup.getSubstPartRev(), requestDTO.getBusinessUnit());
+                        bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), substWO, snSetup.getSubstPartRev(), requestDTO.getBusinessUnit());
                         if (!bomUpperLevels.isEmpty()) {
                             bomUpperLevel = bomUpperLevels.get(0);
 //                            bomUpperLevel.setUlPartNumber(requestDTO.getPartRevision());
@@ -631,9 +729,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         if(serialNumberList != null && !serialNumberList.isEmpty()) {
             for(int i = 0; i < serialNumberList.size(); i++) {
-                boolean success = false;
                 SnUpperLevel snUpperLevel = new SnUpperLevel();
-                this.initSnUpperLevel(requestDTO, snUpperLevel, serialNumberList.get(i));
+                this.initSnUpperLevel(requestDTO, snUpperLevel, serialNumberList.get(i), substWO);
                 snUpperLevel.setDateModified(now);
                 snUpperLevel.setWhoModified(requestDTO.getLoginId());
                 if(bomUpperLevel != null) {
@@ -644,64 +741,51 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                     snUpperLevel.setUlPartRev(requestDTO.getPartRevision());
                 }
 
-                success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
-                if(success && !requestDTO.isOnlyCreateSNUpper()) {
-                    //Create SnLowerLevel if BOMLover exist
-                    if(bomLowerList.size() > 0) {
-                        SnLowerLevel snLowerLevel = null;
-                        SnBomLowerExt snBomLowerExt = null;
-                        List<GItemMasterExt> itemMasterExtList = null;
-                        GItemMasterExt itemMasterExt = null;
-                        for(SnBomLower bomLower : bomLowerList) {
-                            snLowerLevel = new SnLowerLevel();
-                            BeanUtils.copyProperties(snLowerLevel, bomLower);
-                            snLowerLevel.setLlsn(0);
-                            snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
-                            snLowerLevel.setUlRev(snUpperLevel.getUlRev());
-                            snLowerLevel.setLlDesignRevision(bomLower.getLlPnRev());
-                            snLowerLevel.setLlPartRevision(null); //TWJ-2031, as per JMW: The Build Revision should be blank when a Traceable Configuration is being initially created.
-                            snLowerLevel.setUidConfirmed("F");
-                            snLowerLevel.setAllowRevDifference("F");
-                            snLowerLevel.setWhoModified(requestDTO.getLoginId());
-                            snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
-                            snLowerLevel.setQaConfirmed("F");
-                            if (snLowerLevel.getLlQuantity() != null && snUpperLevel.getUlQuantity() != null) {
-                                snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
-                            } else if(snLowerLevel.getLlQuantity() != null){
-                                snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity());
-                            } else {
-                                snLowerLevel.setTotalQuantity(BigDecimal.ZERO);
-                            }
-                            snLowerLevel.setWorkOrder(null);
-                            SnLowerLevelExt snLowerLevelExt = new SnLowerLevelExt();
-                            snBomLowerExt = bomLower.getSnBomLowerExt();
-                            if(snBomLowerExt != null) {
-                                snLowerLevelExt.setTraceByInventoryItemNumber(snBomLowerExt.getTraceByInventoryItemNumber()!= null ? snBomLowerExt.getTraceByInventoryItemNumber() : "F");
-                                snLowerLevelExt.setCureStepOrder(snBomLowerExt.getCureStepOrder());
-                                snLowerLevelExt.setCureSubStepOrder(snBomLowerExt.getCureSubStepOrder());
-                            } else {
-                                itemMasterExtList = itemDAO.getItemMasterExtList(snLowerLevel.getLlPartNumber(), buList);
-                                if(itemMasterExtList != null && itemMasterExtList.size() >= 1) {
-                                itemMasterExt = itemMasterExtList.get(0); //Expectation is you should get only 1 here.
-                                snLowerLevelExt.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber() != null ? itemMasterExt.getTraceByInventoryItemNumber() : "F");
-                                } else {
-                                    snLowerLevelExt.setTraceByInventoryItemNumber("F");
-                                }
-                            }
-                            snLowerLevel.setSnLowerLevelExt(snLowerLevelExt);
-                            snLowerLevelExt.setSnLowerLevel(snLowerLevel);
-                            itemDAO.saveSnLowerLevel(snLowerLevel);
-                        }
-                    }
-                    snUpperLevelList.add(snUpperLevel);
-                }
+                saveOrUpdateSnUpperAndLowerLevelSesssion(requestDTO, snUpperLevel, snUpperLevelList, bomLowerList, workOrder, buList, isFromInterface, agentInfo);
             }
-            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder());
+            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder(), isFromInterface);
             if(!isNullorEmpty(requestDTO.getReceiverNum())) {
                 List<String> singleBuList = new ArrayList();
                 singleBuList.add(requestDTO.getBusinessUnit());
                 riTransacts = receivingDAO.getRiTransactList(requestDTO.getReceiverNum(), singleBuList);
             }
+        } else {
+            // create tc record for non serialize IP or RI
+            SnUpperLevel snUpperLevel = new SnUpperLevel();
+            snUpperLevel.setWorkOrder(!isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : substWO);
+            snUpperLevel.setUlPartNumber(requestDTO.getPartNumber());
+            snUpperLevel.setUlPartRev(requestDTO.getPartRevision());
+            snUpperLevel.setUlReceiverNumber(requestDTO.getReceiverNum());
+            snUpperLevel.setUlQuantity(requestDTO.getQuantity());
+            snUpperLevel.setUlQuantity(requestDTO.getQuantity());
+            snUpperLevel.setUlLotCode(requestDTO.getLotCode());
+            snUpperLevel.setUlDateCode(requestDTO.getDateCode());
+            snUpperLevel.setUlTraceCode(requestDTO.getTraceCode());
+            snUpperLevel.setUlOperation(requestDTO.getOperationCode());
+            snUpperLevel.setBusinessUnit(requestDTO.getBusinessUnit());
+            snUpperLevel.setInventoryItemNumber(requestDTO.getInventoryItemNumber());
+            snUpperLevel.setUlRev(new BigDecimal("1.001"));
+            snUpperLevel.setRStatus("A");
+            snUpperLevel.setAttachmentGrp(0);
+            snUpperLevel.setDeviceApproved("F");
+            snUpperLevel.setIsConfigComplete("F");
+            snUpperLevel.setUidConfirmed("F");
+            snUpperLevel.setLineReplaceableUnit("F");
+            snUpperLevel.setCustomerReportable("F");
+
+            Long uiConfigMtsn = snUpperLevel.getUlConfigMtsn();
+
+            snUpperLevel.setUlConfigMtsn(memosDAO.updateMemo("SN", requestDTO.getUlComments(), requestDTO.getBusinessUnit(), (uiConfigMtsn != null) ? uiConfigMtsn : 0L));
+            snUpperLevel.setDateModified(now);
+            snUpperLevel.setWhoModified(requestDTO.getLoginId());
+            if (bomUpperLevel != null) {
+                snUpperLevel.setUlBomRev(bomUpperLevel.getUlRev());
+                snUpperLevel.setUlPartRev(bomUpperLevel.getUlPartRev());
+            } else {
+                snUpperLevel.setUlBomRev(BigDecimal.ZERO);
+                snUpperLevel.setUlPartRev(requestDTO.getPartRevision());
+            }
+            saveOrUpdateSnUpperAndLowerLevelSesssion(requestDTO, snUpperLevel, snUpperLevelList, bomLowerList, workOrder, buList, isFromInterface, agentInfo);
         }
 
         responseDTO.setSnUpperLevelList(snUpperLevelList);
@@ -709,6 +793,99 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         responseDTO.setReceiverSerialNumberList(riTransacts);
         return responseDTO;
 
+    }
+
+    public void saveOrUpdateSnUpperAndLowerLevelSesssion(TcCreateRequestDTO requestDTO, SnUpperLevel snUpperLevel, List<SnUpperLevel> snUpperLevelList,
+                                                 List<SnBomLower> bomLowerList, String workOrder, List<String> buList, boolean isFromInterface, AgentInfoDTO agentInfo) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            saveOrUpdateSnUpperAndLowerLevel(session, requestDTO, snUpperLevel, snUpperLevelList, bomLowerList, workOrder, buList, isFromInterface, agentInfo);
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+    }
+
+    public void saveOrUpdateSnUpperAndLowerLevel(Session session, TcCreateRequestDTO requestDTO, SnUpperLevel snUpperLevel, List<SnUpperLevel> snUpperLevelList,
+                                                 List<SnBomLower> bomLowerList, String workOrder, List<String> buList, boolean isFromInterface, AgentInfoDTO agentInfo) throws Exception {
+        boolean success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(session, snUpperLevel);
+        if (success && !requestDTO.isOnlyCreateSNUpper()) {
+            //Create SnLowerLevel if BOMLover exist
+            if (bomLowerList.size() > 0) {
+                SnLowerLevel snLowerLevel = null;
+                SnBomLowerExt snBomLowerExt = null;
+                List<GItemMasterExt> itemMasterExtList = null;
+                GItemMasterExt itemMasterExt = null;
+                for (SnBomLower bomLower : bomLowerList) {
+                    snLowerLevel = new SnLowerLevel();
+                    BeanUtils.copyProperties(snLowerLevel, bomLower);
+                    snLowerLevel.setLlsn(0);
+                    snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
+                    snLowerLevel.setUlRev(snUpperLevel.getUlRev());
+                    snLowerLevel.setLlDesignRevision(bomLower.getLlPnRev());
+                    snLowerLevel.setLlPartRevision(null); //TWJ-2031, as per JMW: The Build Revision should be blank when a Traceable Configuration is being initially created.
+                    snLowerLevel.setUidConfirmed("F");
+                    snLowerLevel.setAllowRevDifference("F");
+                    snLowerLevel.setWhoModified(requestDTO.getLoginId());
+                    snLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
+                    snLowerLevel.setQaConfirmed("F");
+                    if (snLowerLevel.getLlQuantity() != null && snUpperLevel.getUlQuantity() != null) {
+                        snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
+                    } else if (snLowerLevel.getLlQuantity() != null) {
+                        snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity());
+                    } else {
+                        snLowerLevel.setTotalQuantity(BigDecimal.ZERO);
+                    }
+                    snLowerLevel.setWorkOrder(null);
+
+                    //TCS-1470 OR TWJ-6751
+                    if ("T".equals(requestDTO.getUsePickList())) {
+                        List<GWorkOrdersPickList> pickList = itemDAO.getPickListValues(session, workOrder, bomLower.getLlPartNumber(), bomLower.getLlComponentBomConfigId(), buList);
+                        if (pickList != null && pickList.size() > 0) {
+                            snLowerLevel.setHeatCode(pickList.get(0).getHeatCode());
+                            snLowerLevel.setDateCode(pickList.get(0).getDateCode());
+                            snLowerLevel.setLotCode(pickList.get(0).getBatchLotCode());
+                            snLowerLevel.setReceiverNumber(pickList.get(0).getReceiverNumber());
+                            snLowerLevel.setLlSerialNumber(pickList.get(0).getSerialNumber());
+                        }
+                    }
+
+                    GItemMaster itemMaster = itemDAO.getItemMaster(snLowerLevel.getLlPartNumber(), buList, session);
+                    if (itemMaster != null && isFromInterface && agentInfo != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
+                            && itemMaster.getShelfLife() > 0) {
+                        snLowerLevel.setTraceByShelfLife("T");
+                    }
+
+                    SnLowerLevelExt snLowerLevelExt = new SnLowerLevelExt();
+                    snBomLowerExt = bomLower.getSnBomLowerExt();
+                    if (snBomLowerExt != null) {
+                        snLowerLevelExt.setTraceByInventoryItemNumber(snBomLowerExt.getTraceByInventoryItemNumber() != null ? snBomLowerExt.getTraceByInventoryItemNumber() : "F");
+                        snLowerLevelExt.setCureStepOrder(snBomLowerExt.getCureStepOrder());
+                        snLowerLevelExt.setCureSubStepOrder(snBomLowerExt.getCureSubStepOrder());
+                    } else {
+                        itemMasterExtList = itemDAO.getItemMasterExtList(session, snLowerLevel.getLlPartNumber(), buList);
+                        if (itemMasterExtList != null && itemMasterExtList.size() >= 1) {
+                            itemMasterExt = itemMasterExtList.get(0); //Expectation is you should get only 1 here.
+                            snLowerLevelExt.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber() != null ? itemMasterExt.getTraceByInventoryItemNumber() : "F");
+                        } else {
+                            snLowerLevelExt.setTraceByInventoryItemNumber("F");
+                        }
+                    }
+                    snLowerLevel.setSnLowerLevelExt(snLowerLevelExt);
+                    snLowerLevelExt.setSnLowerLevel(snLowerLevel);
+                    itemDAO.saveSnLowerLevel(session, snLowerLevel);
+                }
+            }
+            snUpperLevelList.add(snUpperLevel);
+        }
     }
     
     private boolean validateTcCreate(TcCreateRequestDTO requestDTO, TcCreateResponseDTO response, SnSetupDTO snSetup, List<String> buList) throws SQLException {
@@ -748,8 +925,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return isSuccessful;
     }
     
-    private void initSnUpperLevel(TcCreateRequestDTO request, SnUpperLevel snUpperLevel, String serialNumber) {
-        snUpperLevel.setWorkOrder(!isNullorEmpty(request.getWorkOrder()) ? request.getWorkOrder() : "N/A");
+    private void initSnUpperLevel(TcCreateRequestDTO request, SnUpperLevel snUpperLevel, String serialNumber, String substWO) {
+        snUpperLevel.setWorkOrder(!isNullorEmpty(request.getWorkOrder()) ? request.getWorkOrder() : substWO);
         snUpperLevel.setUlPartNumber(request.getPartNumber());
         //snUpperLevel.setWorkOrder(request.getWorkOrder());
         snUpperLevel.setUlPartRev(request.getPartRevision());
@@ -759,12 +936,14 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         snUpperLevel.setUlSerialNumber(serialNumber);
         snUpperLevel.setUlQuantity(request.getQuantity());
+        snUpperLevel.setUlReceiverNumber(request.getReceiverNum());
         snUpperLevel.setUlLotCode(request.getLotCode());
         snUpperLevel.setUlDateCode(request.getDateCode());
         snUpperLevel.setUlHeatCode(request.getHeatCode());
         snUpperLevel.setUlTraceCode(request.getTraceCode());
         snUpperLevel.setUlOperation(request.getOperationCode());
         snUpperLevel.setBusinessUnit(request.getBusinessUnit());
+        snUpperLevel.setInventoryItemNumber(request.getInventoryItemNumber());
         snUpperLevel.setUlRev(new BigDecimal("1.001"));
         snUpperLevel.setRStatus("A");
         snUpperLevel.setAttachmentGrp(0);
@@ -802,7 +981,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         query.setParameter("businessUnitList", businessUnitList);
         return query.list();
     }
-    
+
     public List<SnBomUpper> getSnBomUpperrList(String workOrder, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_BOM_UPPER A\n");
@@ -816,11 +995,220 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append(" AND A.WORK_ORDER = B.WORK_ORDER\n");
         sql.append(" WHERE A.WORK_ORDER = :workOrder\n");
         sql.append(" AND A.BUSINESS_UNIT IN ( :businessUnitList )");
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnBomUpper.class);
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnitList", businessUnitList);
         return query.list();
+    }
+
+    public SnUpperLevelDTO getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(String workOrder, String inventoryItemNumber, String lotCode, String businessUnit, List<String> businessUnitList, String rStatus) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+        sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
+        sql.append(" AND SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+        sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+        if(isNullorEmpty(rStatus)) {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        } else {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = :rStatus ");
+        }
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameter("lotCode", lotCode);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
+        List<Object[]> queryResponse = query.list();
+        SnUpperLevelDTO response = null;
+        if(queryResponse != null && !queryResponse.isEmpty()){
+            response = new SnUpperLevelDTO(queryResponse.get(0));
+        }
+
+        return response;
+    }
+
+    public SnUpperLevelDTO getTraceableConfigurationByTraceability(TcGetLowerRequestDTO request, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+
+
+
+        if (isNullorEmpty(request.getSerialNumber())) {
+
+            if (!isNullorEmpty(request.getWorkOrder())) {
+                sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
+            }
+            if (!isNullorEmpty(request.getInventoryItemNumber())) {
+                sql.append(" AND SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+            }
+
+            if (!isNullorEmpty(request.getLotCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+            }
+            if (!isNullorEmpty(request.getDateCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE = :dateCode ");
+            }
+            if (!isNullorEmpty(request.getTraceCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE = :traceCode ");
+            }
+            if (!isNullorEmpty(request.getHeatCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :heatCode ");
+            }
+            if (!isNullorEmpty(request.getReceiverNumber())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :receiverNumber ");
+            }
+        }
+        if(!isNullorEmpty(request.getSerialNumber())) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = :ulSerialNumber ");
+        }
+        if(!isNullorEmpty(request.getPartNumber())) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_PART_NUMBER = :ulPartNumber ");
+        }
+
+        sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+
+
+        if (isNullorEmpty(request.getSerialNumber())) {
+
+            if (!isNullorEmpty(request.getWorkOrder())) {
+                query.setParameter("workOrder", request.getWorkOrder());
+            }
+            if (!isNullorEmpty(request.getInventoryItemNumber())) {
+                query.setParameter("inventoryItemNumber", request.getInventoryItemNumber());
+            }
+            if (!isNullorEmpty(request.getLotCode())) {
+                query.setParameter("lotCode", request.getLotCode());
+            }
+            if (!isNullorEmpty(request.getDateCode())) {
+                query.setParameter("dateCode", request.getDateCode());
+            }
+            if (!isNullorEmpty(request.getTraceCode())) {
+                query.setParameter("traceCode", request.getTraceCode());
+            }
+            if (!isNullorEmpty(request.getHeatCode())) {
+                query.setParameter("heatCode", request.getHeatCode());
+            }
+            if(!isNullorEmpty(request.getReceiverNumber())) {
+                query.setParameter("receiverNumber", request.getReceiverNumber());
+            }
+        }
+        if(!isNullorEmpty(request.getSerialNumber())) {
+            query.setParameter("ulSerialNumber", request.getSerialNumber());
+        }
+        if(!isNullorEmpty(request.getPartNumber())) {
+            query.setParameter("ulPartNumber", request.getPartNumber());
+        }
+
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> queryResponse = query.list();
+        SnUpperLevelDTO response = null;
+        if(queryResponse != null && !queryResponse.isEmpty()){
+            response = new SnUpperLevelDTO(queryResponse.get(0));
+        }
+
+        return response;
+    }
+
+    @Transactional
+    public List<DuplicateInventoryForSingleUseItemNumberResultDTO> getDuplicateInventoryForLowerTCWarning(List<String> businessUnitList, String inventoryItemNumber, String partNumber) {
+        StringBuilder sql = new StringBuilder(6144);
+
+        sql.append("SELECT SN_UPPER_LEVEL.UL_PART_NUMBER, \n");
+        sql.append("       SN_UPPER_LEVEL.UL_SERIAL_NUMBER, \n");
+        sql.append("       SN_UPPER_LEVEL.WORK_ORDER, \n");
+        sql.append("       SN_LOWER_LEVEL.LOT_CODE, \n");
+        sql.append("       SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER \n");
+        sql.append("FROM SN_LOWER_LEVEL \n");
+        sql.append("LEFT JOIN SN_UPPER_LEVEL \n");
+        sql.append("    ON SN_UPPER_LEVEL.ULSN = SN_LOWER_LEVEL.LL_ULSN \n");
+        sql.append("    AND SN_UPPER_LEVEL.UL_REV = SN_LOWER_LEVEL.UL_REV \n");
+        sql.append("    AND SN_UPPER_LEVEL.BUSINESS_UNIT = SN_LOWER_LEVEL.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN SN_LOWER_LEVEL_EXT \n");
+        sql.append("    ON SN_LOWER_LEVEL_EXT.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK \n");
+        sql.append("WHERE SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER = :inventoryItemNumber \n");
+        sql.append("AND SN_LOWER_LEVEL.LL_PART_NUMBER = :partNumber \n");
+        sql.append("AND SN_LOWER_LEVEL.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append("AND SN_UPPER_LEVEL.R_STATUS = 'A' \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<DuplicateInventoryForSingleUseItemNumberResultDTO> result = new ArrayList<>();
+
+        for(Object item[]: queryResponse) {
+            DuplicateInventoryForSingleUseItemNumberResultDTO addItem = new DuplicateInventoryForSingleUseItemNumberResultDTO();
+            int index = 0;
+            addItem.setUlPartNumber((String) item[index++]);
+            addItem.setUlSerialNumber((String) item[index++]);
+            addItem.setWorkOrder((String) item[index++]);
+            addItem.setLotCode((String) item[index++]);
+            addItem.setInventoryItemNumber((String) item[index++]);
+
+            result.add(addItem);
+        }
+
+        return result;
+    }
+
+    public List<SnUpperLevel> getNonCompletedOrNonApprovedTraceableConfigurationList(String businessUnit, List<String> snUpperLevelPkList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_UPPER_LEVEL A\n");
+        sql.append(" INNER JOIN\n");
+        sql.append(" ( SELECT ULSN, MAX(UL_REV) UL_REV, BUSINESS_UNIT, WORK_ORDER \n");
+        sql.append(" FROM SN_UPPER_LEVEL \n");
+        sql.append(" GROUP BY ULSN, BUSINESS_UNIT, WORK_ORDER ) B\n");
+        sql.append(" ON A.ULSN = B.ULSN\n");
+        sql.append(" AND A.UL_REV = B.UL_REV\n");
+        sql.append(" AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n");
+        sql.append(" AND A.WORK_ORDER = B.WORK_ORDER\n");
+        sql.append(" WHERE  A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND (A.IS_CONFIG_COMPLETE <> 'T' \n");
+        sql.append("    OR A.DEVICE_APPROVED <> 'T') \n");
+        sql.append(" AND A.R_STATUS = 'A' AND \n");
+        sql.append(getInClause("A.SN_UPPER_LEVEL_PK", snUpperLevelPkList));
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnUpperLevel.class);
+        query.setParameter("businessUnit", businessUnit);
+        return query.list();
+    }
+
+    public List<SnUpperLevel> getUpperLevelListForUpdateFromNc(List<String> serialNumList, String partNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "ulSerialNumber", serialNumList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "isConfigComplete", "F"));
+        List <SnUpperLevel> response = queryList(SnUpperLevel.class, conditions);
+        return response;
+    }
+
+    public List<SnLowerLevel> getLowerLevelForUpdateTcFromNc(long ulsn, BigDecimal ulRev, String serialNumber, String partNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", ulsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llSerialNumber", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List <SnLowerLevel> response = queryList(SnLowerLevel.class, conditions);
+        return response;
     }
 }
