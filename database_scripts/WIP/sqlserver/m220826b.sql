@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 06/xx/2022
+       date: 08/26/2022
    versions: 10.0.0.17
       issue: TWJ-7728
        desc: Add new row in Q_FIELD and Q_TYPE_FIELDS for project description
@@ -14,7 +14,7 @@ DECLARE @cnt int
 DECLARE @projectOrder int
 DECLARE @maxIndex int
 DECLARE @projectDescID int
-select @filename = 'm2206xxb'
+select @filename = 'm220826b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1

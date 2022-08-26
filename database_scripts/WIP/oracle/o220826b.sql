@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 06/xx/2022
+       date: 08/26/2022
    versions: 10.0.0.17
       issue: TWJ-7728
-       desc: Add new Q_FIELD and Q_TYPE_FIELDS for project description in APQ, AM
+       desc: Add new Q_FIELD and Q_TYPE_FIELDS for project description
 */
 
 DECLARE 
@@ -16,7 +16,7 @@ DECLARE
   maxIndex NUMBER;
   projectDescID NUMBER;
 BEGIN
-  filename := 'o2206xxb';
+  filename := 'o220826b';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
