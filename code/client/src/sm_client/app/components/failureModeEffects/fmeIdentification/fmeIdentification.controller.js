@@ -1610,6 +1610,10 @@ class FmeIdentificationController extends FailureModeEffectsController {
                         }
                         this.fmeRecord.fmePriority = projectList[0].priorityRating;
                         this.fmeRecord.fmeProjectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.fmeRecord.fmeContract = '';
+                        this.fmeRecord.fmePriority = '';
+                        this.fmeRecord.fmeProjectDesc = '';
                     }
                 }
             });
