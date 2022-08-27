@@ -1,4 +1,4 @@
-// LINT_TAG 19F45A72DC3C6DAB215389D14BCAC22BBB75BF6ECC81898AA78F84084F252EC0
+// LINT_TAG 51ED72F71873571A3569132949728263C1A108E0FE24B1130E5AA5160D158C34
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2505,11 +2505,7 @@ class IpInspectController extends ComponentController {
                 this.newRec.lotQty = woInfo.orderQty;
             }
             let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
-            if (preventCreatingIP) {
-                this.setFlagOfIpCreationValidation(false);
-            } else {
-                this.setFlagOfIpCreationValidation(true);
-            }
+            this.setFlagOfIpCreationValidation(!preventCreatingIP);
         } else {
             //TODO figure out standalone version
             this.openCreateIpModalForStandaloneIP();
@@ -2640,7 +2636,7 @@ class IpInspectController extends ComponentController {
         //$('#operationCode').focus();
     }
 
-    setWorkOrderRelatedData(woRec) {
+    async setWorkOrderRelatedData(woRec) {
         this.newRec.partNumber = woRec.partNumber;
         this.newRec.partRevision = woRec.partRevision;
         this.newRec.lotQty = woRec.orderQty;
@@ -2653,6 +2649,8 @@ class IpInspectController extends ComponentController {
         // } else {
         // this.newRec.lotQty = rowData.orderQty;
         // }
+        let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
+        this.setFlagOfIpCreationValidation(!preventCreatingIP);
         this.getPartNumberData().then( () => {
             this.newRec.partDesc = this.domain.part.partDesc;
             if (!this.newRec.partRevision) {
