@@ -1,4 +1,4 @@
-// LINT_TAG 5129E0EF009E9847353E75C707D872E3EE12F41AE5627CB09A4321D9241A99D1
+// LINT_TAG D96DC9F3C841B7F660B6EB663820262B448431BD89AD27F4924D498463BB65F1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1755,7 +1755,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    populateStepsToColorForGroups() { 
+    populateStepsToColorForGroups() {
         if (this.domain.completeGroupListingData && this.domain.completeGroupListingData.length > 0) {
             let mappedOpListGroupedNotCompleted = this.domain.completeGroupListingData.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
             this.domain.stepsToColor.push(...mappedOpListGroupedNotCompleted);
@@ -2666,6 +2666,8 @@ class ShopFloorExecutionController extends ComponentController {
                     // this.domain.setSelectedClockedListRow(self.timeClockedRowData);
                     if (self.timeClockedRowData) {
                         this.setViewTimeHeader(self.timeClockedRowData);
+                    } else {
+                        self.setViewTimeHeader(self.domain.currentOperationInfo.woOperationStepRecord);
                     }
                 }
             }
@@ -2684,7 +2686,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.setViewTimeHeader(e.selectedRowKeys.length ? e.selectedRowKeys[0] : null);
+            self.setViewTimeHeader(e.selectedRowKeys.length ? e.selectedRowKeys[0] : this.domain.currentOperationInfo.woOperationStepRecord);
         };
         gridConfig.export = {
             "enabled": true
@@ -2829,14 +2831,6 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setViewTimeHeader(data) {
-        if (this.isNull(data)) {
-            this.ctWoNumber = null;
-            this.ctStepOrder = null;
-            this.ctSubStepOrder = null;
-            this.ctOperationCode = null;
-            return;
-        }
-
         this.ctWoNumber = data.workOrder;
         this.ctStepOrder = data.stepOrder;
         this.ctSubStepOrder = data.stepOrderSub;
