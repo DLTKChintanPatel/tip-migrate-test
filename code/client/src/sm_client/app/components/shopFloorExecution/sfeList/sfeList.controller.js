@@ -1,4 +1,4 @@
-// LINT_TAG 20D954AD3072B9DF4D3D38D3570A5247989326BFA8F677028F6F5D67C334E8CD
+// LINT_TAG 70846F98C212E483E42EA697605C8932CDCD0F1003E0FB4D79DBC029AB263B70
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -428,6 +428,8 @@ class SfeListController extends ShopFloorExecutionController {
                                     if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
                                         self.domain.selectedWoRows = e.selectedRowsData;
                                         self.scope.$emit('LAUNCH_GROUP_MANAGEMENT');
+                                    } else {
+                                        self.dontViewGroupRecords(e.selectedRowsData[0]);
                                     }
                                 });
                             }
@@ -555,6 +557,16 @@ class SfeListController extends ShopFloorExecutionController {
 
     openQueryPopup() {
         openSFEQueryPopup(this);
+    }
+
+    dontViewGroupRecords(workOrderListRow) {
+        if (!this.domain.completeGroupListingData || this.domain.completeGroupListingData.length == 0) {
+            this.doesWorkOrderHaveBatch(workOrderListRow).then(res => {
+                this.populateStepsToColorForGroups();
+            });
+        } else {
+            this.populateStepsToColorForGroups();
+        }
     }
 
     async doesWorkOrderHaveBatch(workOrderListRow) {

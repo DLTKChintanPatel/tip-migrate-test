@@ -1,4 +1,4 @@
-// LINT_TAG D4098B05863377C78E8B856489620D1D5F850941E6ED24979543B239DD94D666
+// LINT_TAG 5129E0EF009E9847353E75C707D872E3EE12F41AE5627CB09A4321D9241A99D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1121,7 +1121,8 @@ class ShopFloorExecutionController extends ComponentController {
         let selectedRow = selectedRowList[0];
 
         this.domain.readonlyOpSteps = this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && (this.domain.selectedWorkOrderData.holdStepOrder < selectedRow.stepOrder
-            || (this.domain.selectedWorkOrderData.holdStepOrder == selectedRow.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub <= selectedRow.stepOrderSub));
+            || (this.domain.selectedWorkOrderData.holdStepOrder == selectedRow.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub <= selectedRow.stepOrderSub))
+            || (this.domain.stepsToDisable && this.domain.stepsToDisable.includes(selectedRow.stepSn));
 
         if (this.isNull(selectedRow.alternateGrp) || selectedRow.operationStatus == 'C' || selectedRow.operationStatus == 'S' || this.domain.readonlyOpSteps) {
             return;
@@ -1486,6 +1487,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
+        self.domain.stepsToDisable = [];
 
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         self.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(rowData.holdStepOrder) && this.isNullOrEmpty(rowData.holdStepOrderSub)) ||
@@ -1750,6 +1752,17 @@ class ShopFloorExecutionController extends ComponentController {
         if (stepsThatAreChangedInApprovedChangeEvent && stepsThatAreChangedInApprovedChangeEvent.length > 0) {
             let mappedOpListModifiedNotApproved = stepsThatAreChangedInApprovedChangeEvent.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
             this.domain.stepsToColor.push(...mappedOpListModifiedNotApproved);
+        }
+    }
+
+    populateStepsToColorForGroups() { 
+        if (this.domain.completeGroupListingData && this.domain.completeGroupListingData.length > 0) {
+            let mappedOpListGroupedNotCompleted = this.domain.completeGroupListingData.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
+            this.domain.stepsToColor.push(...mappedOpListGroupedNotCompleted);
+            for (let i = 0; i < this.domain.completeGroupListingData.length; i++) {
+                this.domain.stepsToDisable.push(this.domain.completeGroupListingData[i].stepSn);
+            }
+            this.refreshSfeOperationQuickGrid();
         }
     }
 
