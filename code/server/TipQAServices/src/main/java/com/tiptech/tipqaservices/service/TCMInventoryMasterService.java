@@ -1,4 +1,4 @@
-// LINT_TAG F7107F42070A18336EEF310D3BF3D0D78EB9FF1509ED596FA000C85D2BF7DA8B
+// LINT_TAG 5A5FEDF0154A02FE284C990ECBDBF3CEFFDED5CAE721206957768169935159EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -309,6 +309,9 @@ public class TCMInventoryMasterService {
     
     @Autowired
     private TemperatureControlledMaterialService temperatureControlledMaterialService;
+
+    @Autowired
+    private ShopFloorService shopFloorService;
 
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -1476,6 +1479,8 @@ public class TCMInventoryMasterService {
         List<Object> saveObjectList = new ArrayList<>();
         Date currentDate = dateUtils.getCurrentUTCDate();
         List<MaterialExpirSupOverrideDTO> materialExpirSupOverrideList = request.getMaterialExpirSupOverrides();
+        List<MaterialAllocationDTO> materialAllocationDetailList = tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
+                materialAllocationList.stream().map(MaterialAllocationDTO::getImMaterialAllocationPk).toList());
         for(MaterialAllocationDTO record: materialAllocationList) {
             ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
             if(allocationRecord == null) {
@@ -1484,9 +1489,7 @@ public class TCMInventoryMasterService {
             if(allocationRecord.getIsCured() != null && !allocationRecord.getIsCured().isEmpty()) {
                 continue;
             }
-            allocationRecord.setIsCured("T");
-            allocationRecord.setCureLoginId(userInfo.getLoginId());
-            allocationRecord.setDateCured(currentDate);
+            shopFloorService.setMaterialAllocCuredFields(allocationRecord, currentDate, userInfo.getLoginId(), materialAllocationDetailList);
             allocationRecord.setElementId(request.getElementId());
             allocationRecord.setOvenAutoclave(request.getOvenAutoclave());
             saveObjectList.add(allocationRecord);

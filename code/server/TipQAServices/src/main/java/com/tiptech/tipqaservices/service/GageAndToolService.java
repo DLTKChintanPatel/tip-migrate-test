@@ -1,4 +1,4 @@
-// LINT_TAG 50E5CA56F95809A976306988464D135B1E85C50A03F93516E29A8B68436EA167
+// LINT_TAG E46ACFCAFF095CF32B4DA8EEC0EAE1366DD5C4A308628BA05C971882E5BE64B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2612,7 +2612,7 @@ public class GageAndToolService {
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToCustomer(gtTypeMain, request.getWarningAccepted(), request.getCustomerScreenInfo(), request.getBusinessUnit(), businessUnitList);
-        updateSentDateAndDateOfExpectedReturnWithCurrentDateAndTime(request);
+        updateSentDateAndDateOfExpectedReturnWithCurrDateTime(request);
         if(fails.isEmpty()){
             fillInStati();
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
@@ -6270,11 +6270,17 @@ public class GageAndToolService {
         }
     }
 
-    void updateSentDateAndDateOfExpectedReturnWithCurrentDateAndTime(SaveGtTransactionOutRequestDTO request){
+    void updateSentDateAndDateOfExpectedReturnWithCurrDateTime(SaveGtTransactionOutRequestDTO request){
         Date currentDate = dateUtils.getCurrentUTCDate();
-        Long dateDifference = dateUtils.differenceInDays(currentDate, request.getCustomerScreenInfo().getDateSent());
-        request.getCustomerScreenInfo().setDateSent( dateUtils.addDay(currentDate, dateDifference.intValue()) );
-        dateDifference = dateUtils.differenceInDays(currentDate, request.getCustomerScreenInfo().getDateOfExpectedReturn());
-        request.getCustomerScreenInfo().setDateOfExpectedReturn( dateUtils.addDay(currentDate, dateDifference.intValue()));
+        if(!isNull((request.getCustomerScreenInfo().getDateSent())) ) {
+            Long dateDifference = dateUtils.differenceInDays(currentDate, request.getCustomerScreenInfo().getDateSent());
+            request.getCustomerScreenInfo().setDateSent( dateUtils.addDay(currentDate, dateDifference.intValue()) );
+        }
+
+        if(!isNull((request.getCustomerScreenInfo().getDateOfExpectedReturn()))) {
+           Long dateDifference = dateUtils.differenceInDays(currentDate, request.getCustomerScreenInfo().getDateOfExpectedReturn());
+            request.getCustomerScreenInfo().setDateOfExpectedReturn( dateUtils.addDay(currentDate, dateDifference.intValue()));
+        }
+
     }
 }

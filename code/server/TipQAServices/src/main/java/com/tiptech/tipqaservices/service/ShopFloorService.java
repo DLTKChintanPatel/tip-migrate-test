@@ -1,4 +1,4 @@
-// LINT_TAG 732CA45E7303431F0BA76D1C187DF0B88DEB5DEB6430EA3FBE509D581575F819
+// LINT_TAG F25034ADD241CB385089D7487680484E477B2157C6715D9E44D73CBE4455620E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,6 +142,7 @@ import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpCodeSpecificSerializedGroupCreateInfoDTO;
@@ -6768,6 +6769,8 @@ public class ShopFloorService {
                 : tcmInventoryDAO.getMaterialAllocationByWorkOrder(workOrder, businessUnit);
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
+        List<MaterialAllocationDTO> materialAllocationDetailList = tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
+                materialAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList());
         for(ImMaterialAllocation matAllocRecord : materialAllocations) {
             if("T".equals(matAllocRecord.getIsCured())) {
                 //if the material is already cured, then do nothing
@@ -6778,7 +6781,7 @@ public class ShopFloorService {
                 needToUpdate = performMatHandlingLifeFunc(session, matAllocRecord, now);
             }
             if(initiateMarkAsCuredFunc) {
-                needToUpdate = performMarkAsCuredFuncBasedOnAssetDataUponOpComp(matAllocRecord, now, whoModified);
+                needToUpdate = performMarkAsCuredFuncBasedOnAssetDataUponOpComp(matAllocRecord, now, whoModified, materialAllocationDetailList);
             }
             if(needToUpdate) {
                 matAllocRecord.setDateModified(now);
@@ -6788,8 +6791,9 @@ public class ShopFloorService {
         }
     }
 
-    public boolean performMarkAsCuredFuncBasedOnAssetDataUponOpComp(ImMaterialAllocation matAllocRecToUpdate, Date now, String whoModified) {
-        setMaterialAllocCuredFields(matAllocRecToUpdate, now, whoModified);
+    public boolean performMarkAsCuredFuncBasedOnAssetDataUponOpComp(ImMaterialAllocation matAllocRecToUpdate, Date now, String whoModified,
+                                                                    List<MaterialAllocationDTO> materialAllocationDetailList) {
+        setMaterialAllocCuredFields(matAllocRecToUpdate, now, whoModified, materialAllocationDetailList);
         Date matHandlingLifeExpDate = matAllocRecToUpdate.getMatHandlingExpLifeDate();
         if(matHandlingLifeExpDate != null) {
             matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matHandlingLifeExpDate));
@@ -6850,23 +6854,33 @@ public class ShopFloorService {
         if(request.getAllocationToCure() != null && request.getAllocationToCure().size() > 0) {
             associatedAllocations.addAll(request.getAllocationToCure());
         }
+        List<MaterialAllocationDTO> materialAllocationDetailList = tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
+                associatedAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList());
         if(associatedAllocations != null && associatedAllocations.size() > 0) {
             for(ImMaterialAllocation material : associatedAllocations) {
                 ImMaterialAllocation matAllocRecordFromUpdateQueue = matAllocsToBeUpdated.stream().filter(matAlloc -> matAlloc.getImMaterialAllocationPk() == material.getImMaterialAllocationPk())
                         .findAny().orElse(null);
                 if(matAllocRecordFromUpdateQueue != null) {
-                    setMaterialAllocCuredFields(matAllocRecordFromUpdateQueue, now, whoModified);
+                    setMaterialAllocCuredFields(matAllocRecordFromUpdateQueue, now, whoModified, materialAllocationDetailList);
                 } else {
-                    setMaterialAllocCuredFields(material, now, whoModified);
+                    setMaterialAllocCuredFields(material, now, whoModified, materialAllocationDetailList);
                     matAllocsToBeUpdated.add(material);
                 }
             }
         }
     }
 
-    public void setMaterialAllocCuredFields(ImMaterialAllocation materialAllocation, Date now, String whoModified) {
+    public void setMaterialAllocCuredFields(ImMaterialAllocation materialAllocation, Date now, String whoModified,
+                                            List<MaterialAllocationDTO> materialAllocationDetailList) {
         materialAllocation.setIsCured("T");
         materialAllocation.setDateCured(now);
+        MaterialAllocationDTO recordDetails = materialAllocationDetailList.stream().filter(item ->
+                item.getImMaterialAllocationPk() == materialAllocation.getImMaterialAllocationPk())
+                .findAny().orElse(null);
+        if (recordDetails != null && recordDetails.getRoomTemperatureExpirationDate() != null) {
+            long remRoomMin = com.tiptech.tipqadatamodel.util.DateUtils.getDifferenceBetweenDatesInMinutes(materialAllocation.getDateCured(), recordDetails.getRoomTemperatureExpirationDate());
+            materialAllocation.setRemRoomMinAtCure(remRoomMin);
+        }
         materialAllocation.setCureLoginId(whoModified);
     }
 
