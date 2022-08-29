@@ -1,4 +1,4 @@
-// LINT_TAG 744B2346D099AD80C0AA161C607380E680EBED02348880CFE8D6048FF9981C2E
+// LINT_TAG C204A76A3E7109F9DD37EC4E4DD7FA1C19D264F8FAA08DABC041C58B3546039B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -2126,6 +2126,11 @@ public class TcmInventoryDAO extends BaseDAO{
 
     @Transactional
     public List<MaterialAllocationDTO> getMaterialAllocationsWithDetailByPkList(List<Long> materialAllocationPkList) {
+        List<MaterialAllocationDTO> response = new ArrayList<>();
+        if (materialAllocationPkList.isEmpty()) {
+            return response;
+        }
+
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, \n");
         sql.append("    TCM_TRANSACTION.ROOM_TEMP_EXPIRATION \n");
@@ -2139,12 +2144,9 @@ public class TcmInventoryDAO extends BaseDAO{
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        if (materialAllocationPkList.size() > 0) {
-            query.setParameterList("materialAllocationPkList", materialAllocationPkList);
-        }
+        query.setParameterList("materialAllocationPkList", materialAllocationPkList);
 
         List<Object[]> queryResponse = query.list();
-        List<MaterialAllocationDTO> response = new ArrayList<>();
         for(Object[] element: queryResponse){
             MaterialAllocationDTO newRecord = new MaterialAllocationDTO();
             int i = 0;

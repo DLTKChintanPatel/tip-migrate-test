@@ -1,4 +1,4 @@
-// LINT_TAG E963F7CF61A7FC136120A66D007C0952978B670A7F18A23A0F750AC4D52AC56E
+// LINT_TAG F25034ADD241CB385089D7487680484E477B2157C6715D9E44D73CBE4455620E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6878,8 +6878,7 @@ public class ShopFloorService {
                 item.getImMaterialAllocationPk() == materialAllocation.getImMaterialAllocationPk())
                 .findAny().orElse(null);
         if (recordDetails != null && recordDetails.getRoomTemperatureExpirationDate() != null) {
-            Long remRoomMin = TimeUnit.MILLISECONDS.toMinutes(recordDetails.getRoomTemperatureExpirationDate().getTime()
-                    - materialAllocation.getDateCured().getTime());
+            long remRoomMin = com.tiptech.tipqadatamodel.util.DateUtils.getDifferenceBetweenDatesInMinutes(materialAllocation.getDateCured(), recordDetails.getRoomTemperatureExpirationDate());
             materialAllocation.setRemRoomMinAtCure(remRoomMin);
         }
         materialAllocation.setCureLoginId(whoModified);
