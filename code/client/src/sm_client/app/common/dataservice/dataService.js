@@ -50,6 +50,8 @@ class DataService {
         this.childNcCreating = false;
         this.tempNcData = {};
         this.previousState = null;
+        this.tempNcType = null;
+        this.priviousState = "";
     }
 
     deleteFilesFromDirectory () {

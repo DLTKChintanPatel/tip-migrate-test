@@ -3491,19 +3491,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-    getDocRevision(ncLineItem: any, ncLineList: any[]): any {
-        let docRevision = 0;
-        if (ncLineItem && ncLineList) {
-            for (let i = 0; i < ncLineList.length; i++) {
-                if (ncLineItem.ncLetter == ncLineList[i].ncLetter && (ncLineList[i].lineNumber ? ncLineItem.lineNumber == ncLineList[i].lineNumber : true)) {
-                    docRevision = ncLineList[i].revision;
-                    break;
-                }
-            }
-        }
-        return docRevision;
-    }
-
     setCustomElementsReadOnlyLogic(isReadOnly: boolean): void {
         if (this.lookUpUIElementById) {
             for (var key in this.lookUpUIElementById) {
@@ -3534,43 +3521,5 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     return data.taskPlanTemplates;
                 }
             });
-    }
-
-    getNcTypeTaskPlanTemplates(): Promise<NcTypeTaskPlanTemplate[]> {
-        this.ncData = this.domain.getNcData();
-        let request: NCTypeTaskPLanTemplateRequestDTO = {
-            "ncType":           this.ncData.ncType,
-            "dispositionCodes": [],
-            "businessUnit":     this.userData.businessUnit
-        };
-        lodash.forEach(this.ncData.ncPreDispCodes, (dispCodes) => {
-            request.dispositionCodes.push(dispCodes.disCode);
-        });
-        return firstValueFrom(this.nonconformanceService.getNcTypeTaskPlanTemplates(request))
-            .then(data => {
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return [];
-                } else {
-                    return data.ncTypeTaskPlanTemplates;
-                }
-            });
-    }
-
-    checkDispositionCodeTaskPlanRelExists(disposition: string, ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[]) {
-        let dispCodeRelExist = 'F';
-        lodash.forEach(ncTypeTaskPlanTemplates, (property) => {
-            if (lodash.get(property, "disposition") === disposition) {
-                dispCodeRelExist =  'T';
-            }
-        });
-        return dispCodeRelExist;
-    }
-
-    isNCDescriptionTaskPlanTextRequired(detailTaskPlanReq: string, disposition: string, ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[]) {
-        this.ncRecord = this.domain.getNcData().ncRecord;
-        return detailTaskPlanReq === 'T' && (!this.domain.getNcType().activateTaskPlanningDis || this.domain.getNcType().activateTaskPlanningDis === 'F')
-        && this.checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) === 'T';
     }
 }

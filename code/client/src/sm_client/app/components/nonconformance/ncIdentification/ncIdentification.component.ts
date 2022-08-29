@@ -236,7 +236,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
     quantityView: TipQaUiElement[] = [];
-    sortableOptionsNCDrawer: TipUiSortableOptions;
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsQuantityView: TipUiSortableOptions;
     sortableOptionsPartView: TipUiSortableOptions;
@@ -252,7 +251,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     associatedReceiversGridContainer: string = "associatedReceiversGridContainer";
     selectNcLetterContainer: string = "selectNcLetterContainer";
     associatedWoListGridContainer: string = "associatedWoListGridContainer";
-    ncPwAdmin: NcPwadmin;
     ncLetterListGridData: Ncline[] = [];
     selectNcLetterGridConfig: TipGridConfig<Ncline>;
     associatedReceiversGridData: NcMutipleReceiversResponseDTO[] = [];
@@ -303,8 +301,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     ncData: NonconformanceDTO;
     ncType: NcTypeExtDTO;
     ncHoldRel: NcHoldRel = {};
-    receiving: boolean;
-    updating: boolean;
     ncRecordOrig: ExtendedNonconform;
     traceBySerialGridData: TraceableElementDTO[];
     traceBySerialGridConfig: TipGridConfig<TraceableElementDTO>;
@@ -693,31 +689,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.openAllocateDeallocateWorkOrderModal(this.ncRecord.workOrder, false);
         }
     }
-    
-    getSortableOptionsProperties(viewName): TipUiSortableOptions {
-        return {
-            "receive":     () => {
-                this.receiving = true;
-            },
-            "update": () => {
-                if (this.receiving) {
-                    this[viewName].map((i)=> {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                        }
-                    });
-                    this.receiving = false;
-                }
-                this.updating = true;
-            },
-            "stop": () => {
-                if (this.updating) {
-                    this.updateNcType();
-                }
-                this.updating = false;
-            }
-        };
-    }
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions(): void {
@@ -734,11 +705,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
 
         };
-        this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView");
-        this.sortableOptionsQuantityView = this.getSortableOptionsProperties("quantityView");
-        this.sortableOptionsStandardView = this.getSortableOptionsProperties("standardView");
-        this.sortableOptionsPartView = this.getSortableOptionsProperties("partView");
-        this.sortableOptionsPopupView = this.getSortableOptionsProperties("popupView");
+        this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView", this.updateNcType.bind(this));
+        this.sortableOptionsQuantityView = this.getSortableOptionsProperties("quantityView", this.updateNcType.bind(this));
+        this.sortableOptionsStandardView = this.getSortableOptionsProperties("standardView", this.updateNcType.bind(this));
+        this.sortableOptionsPartView = this.getSortableOptionsProperties("partView", this.updateNcType.bind(this));
+        this.sortableOptionsPopupView = this.getSortableOptionsProperties("popupView", this.updateNcType.bind(this));
 
         if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
@@ -2819,10 +2790,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
         let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType.bind(this));
     }
 
-    setEmptyDataSourceIfNullAndDefaultValues() {
+    setEmptyDataSourceIfNullAndDefaultValues(): void {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.ncDrawerView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
@@ -6639,7 +6610,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     openNcTypeChangeModal(): void {
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeUpdateListGridContainer, this.ncTypeUpdateListGrid, this.ncTypeListGridHelper);
         this.ncTypeListGridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
+            if (gridDoubleClick(e)) {
                 this.changeDocumentType();
             }
         };

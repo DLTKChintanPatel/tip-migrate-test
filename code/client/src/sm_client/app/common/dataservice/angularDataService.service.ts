@@ -1122,6 +1122,7 @@ import { RIInspectSaveRequestDTO } from './dto/rIInspectSaveRequestDTO.model';
 import { RITransactListRequestDTO } from './dto/rITransactListRequestDTO.model';
 import { GDllFormsRequestDTO } from './dto/gDllFormsRequestDTO.model';
 import { GDllFormsResponseDTO } from './dto/gDllFormsResponseDTO.model';
+import { NclineListDTO } from './dto/nclineListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4132,8 +4133,8 @@ export class AngularDataService {
         return this.doPut<CalineDListDTO>('ca/saveDiscrepancy', params);
     }
 
-    saveNcDiscrepancy(params: NclineDListDTO) {
-        return this.doPut<NclineDListDTO>('nc/saveDiscrepancy', params);
+    saveNcDiscrepancy(params: NclineListDTO) {
+        return this.doPut<NclineListDTO>('nc/saveDiscrepancy', params);
     }
 
     saveLabelData(params: SaveLabelDataRequestDTO) {
@@ -4145,11 +4146,12 @@ export class AngularDataService {
     }
 
     saveNcTaskPlans(params: NcTaskPlanUpdateDTO, hideLoadPanel?: boolean, sync?: boolean) {
-        if (sync) {
-            return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
-        } else {
+        //TODO Migration
+        // if (sync) {
+        //     return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+        // } else {
             return this.doPut<NcTaskPlanListDTO>('nc/saveNcTaskPlans', params, hideLoadPanel);
-        }
+        // }
     }
 
     nonconformanceTaskLoad(nonconformanceTaskLoadRequestDto: NonconformanceTaskLoadRequestDTO) {
@@ -4653,6 +4655,10 @@ export class AngularDataService {
 
     saveRiTransactListFromNC(params: RITransactListRequestDTO) {
         return this.doPut<BaseDTO>('ri/saveRiTransactListFromNC', params);
+    }
+
+    getDefectCodeBasedOnType(params: SimpleCodeRequestDTO) {
+        return this.doPut<GDefectCodesListDTO>('nc/getDefectCodes', params);
     }
 }
 

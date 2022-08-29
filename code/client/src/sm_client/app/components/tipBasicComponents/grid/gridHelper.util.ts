@@ -4,6 +4,7 @@ import dxDataGrid, { Column } from 'devextreme/ui/data_grid';
 import { TipDxListHelper } from "../abstracts/tip-dx-list-helper";
 import lodash from "lodash";
 import { TipGridColumn } from "./grid.types";
+import { GridComponent } from "./grid.component";
 
 export class GridHelper extends TipDxListHelper{
     constructor(dataService: DataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
@@ -101,5 +102,16 @@ export class GridHelper extends TipDxListHelper{
             }
         }
         return gridColumns;
+    }
+
+    static updateGridColumns(gridComponent: GridComponent, columns: TipGridColumn[]) {
+        let dataGrid = gridComponent.getGridInstance();
+        if (dataGrid) {
+            dataGrid.beginUpdate();
+            dataGrid.option('columns', columns as Column[]);
+            dataGrid.endUpdate();
+            dataGrid.refresh();
+            dataGrid.repaint();
+        }
     }
 }

@@ -52,10 +52,30 @@ import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { NcTypeSetupDomain } from "./ncAdministration/ncTypeSetup/ncTypeSetup.domain";
+import { NcTypeTaskPlanTemplate } from "../../common/dataservice/domain/ncTypeTaskPlanTemplate.model";
+import { NCTypeTaskPLanTemplateRequestDTO } from "../../common/dataservice/dto/nCTypeTaskPLanTemplateRequestDTO.model";
+import { NcPwadmin } from "../../common/dataservice/domain/ncPwadmin.model";
+import { TipUiSortableOptions } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 
 
 export type NcLineItem = Ncline | NclineD | NclineC | NclineCls;
 
+export interface ExtendedNonconform extends Nonconform {
+    siteCodeList?: string[];
+    supplierList?: string[];
+    docPriorityList?: string[];
+    fracasIdentifierList?: string[];
+    partCriticalityList?: {id?:string; name?:string}[];
+    modLinkTransactSn?: number;
+    lotCode?: string;
+    warehouse?: string;
+    ncToolDesc?: string;
+    ncLineDCompSerialNum?: string;
+}
+export interface ExtendedNonconformanceDTO extends NonconformanceDTO {
+    ncLineDCompSerialNum?: string;
+    ncRecord?: ExtendedNonconform;
+}
 export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];
     supplierList?: string[];
@@ -114,6 +134,11 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncTypeListGridData: NcTypeExtDTO[] = [];
     ncTypeSetupDomain: NcTypeSetupDomain;
     hasDestroyedSerial: boolean;
+    ncData: ExtendedNonconformanceDTO;
+    ncPwAdmin: NcPwadmin;
+    sortableOptionsNCDrawer: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
 	constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
 		public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService) {
@@ -434,6 +459,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     saveAndCleanup(request, cleanup) {
+        //TODO Migration do sync put
         this.ncDataWasSaved();
         return this.dataService.saveAndCleanupNc(request, cleanup);
     }
@@ -1391,6 +1417,82 @@ export class NonconformanceCommonController extends BaseComponentController {
                 }
             }
         }
+    }
+
+    getNcTypeTaskPlanTemplates(): Promise<NcTypeTaskPlanTemplate[]> {
+        this.ncData = this.domain.getNcData();
+        let request: NCTypeTaskPLanTemplateRequestDTO = {
+            "ncType":           this.ncData.ncType,
+            "dispositionCodes": [],
+            "businessUnit":     this.userData.businessUnit
+        };
+        lodash.forEach(this.ncData.ncPreDispCodes, (dispCodes) => {
+            request.dispositionCodes.push(dispCodes.disCode);
+        });
+        return firstValueFrom(this.nonconformanceService.getNcTypeTaskPlanTemplates(request))
+            .then(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return [];
+                } else {
+                    return data.ncTypeTaskPlanTemplates;
+                }
+            });
+    }
+
+    getSortableOptionsProperties(viewName: string, updateTypeFunc: Function): TipUiSortableOptions {
+        return {
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this[viewName].map((i)=> {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    updateTypeFunc();
+                }
+                this.updating = false;
+            }
+        };
+    }
+
+    isNCDescriptionTaskPlanTextRequired(detailTaskPlanReq: string, disposition: string, ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[]) {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        return detailTaskPlanReq === 'T' && (!this.domain.getNcType().activateTaskPlanningDis || this.domain.getNcType().activateTaskPlanningDis === 'F')
+        && this.checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) === 'T';
+    }
+
+    checkDispositionCodeTaskPlanRelExists(disposition: string, ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[]) {
+        let dispCodeRelExist = 'F';
+        lodash.forEach(ncTypeTaskPlanTemplates, (property) => {
+            if (lodash.get(property, "disposition") === disposition) {
+                dispCodeRelExist =  'T';
+            }
+        });
+        return dispCodeRelExist;
+    }
+
+    getDocRevision(ncLineItem: any, ncLineList: any[]): any {
+        let docRevision = 0;
+        if (ncLineItem && ncLineList) {
+            for (let i = 0; i < ncLineList.length; i++) {
+                if (ncLineItem.ncLetter == ncLineList[i].ncLetter && (ncLineList[i].lineNumber ? ncLineItem.lineNumber == ncLineList[i].lineNumber : true)) {
+                    docRevision = ncLineList[i].revision;
+                    break;
+                }
+            }
+        }
+        return docRevision;
     }
 
 }

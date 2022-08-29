@@ -1,6 +1,7 @@
 import { DomainBase } from '../domain/domainBase.model';
 import { NcSerialCreateDTO } from '../dto/ncSerialCreateDTO.model';
-export interface Ncline extends DomainBase {
+import { BaseInterface } from './baseInterface.model';
+export interface Ncline extends BaseInterface {
     nclinePk?: number;
     ncsn?: number;
     ncLetter?: string;
