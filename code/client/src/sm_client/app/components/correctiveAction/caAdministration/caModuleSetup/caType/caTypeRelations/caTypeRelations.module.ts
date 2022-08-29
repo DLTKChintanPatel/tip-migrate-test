@@ -6,6 +6,7 @@ import { caTypeRelationsState } from "./caTypeRelations.state";
 import { CaTypeRelations } from "./caTypeRelations.component";
 import { CaTypeRelApprovalGroupModule } from "./caTypeRelApprovalGroup/caTypeRelApprovalGroup.module";
 import { CaTypeRelCategoryCodeModule } from "./caTypeRelCategoryCode/caTypeRelCategoryCode.module";
+import { CaTypeRelCauseCodeModule } from "./caTypeRelCauseCode/caTypeRelCauseCode.module";
 
 @NgModule({
   imports: [
@@ -13,6 +14,7 @@ import { CaTypeRelCategoryCodeModule } from "./caTypeRelCategoryCode/caTypeRelCa
     FormsModule,
     CaTypeRelApprovalGroupModule,
     CaTypeRelCategoryCodeModule,
+    CaTypeRelCauseCodeModule,
     UIRouterModule.forChild({
       states: [
         caTypeRelationsState

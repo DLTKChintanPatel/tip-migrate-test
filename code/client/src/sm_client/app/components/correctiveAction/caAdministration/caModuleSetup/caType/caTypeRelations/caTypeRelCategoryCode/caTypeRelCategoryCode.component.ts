@@ -122,12 +122,6 @@ export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnI
 
 	getGridConfig() {
 		let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-		if (!this.domain.currentSelectedRecord.enableApprovalRelationValue) {
-			let locationCodeColumnIndex = gridColumns.findIndex(item => item["dataField"] == 'locateCode');
-			if (locationCodeColumnIndex != -1) {
-				gridColumns.splice(locationCodeColumnIndex, 1);
-			}
-		}
 		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeCategoryCdRelDTO,
 			CaTypeDomain, CaTypeRelCategoryCodeService>(this, gridColumns, this.domain);
 
