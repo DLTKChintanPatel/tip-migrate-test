@@ -5,12 +5,14 @@ import { UIRouterModule } from "@uirouter/angular";
 import { caTypeRelationsState } from "./caTypeRelations.state";
 import { CaTypeRelations } from "./caTypeRelations.component";
 import { CaTypeRelApprovalGroupModule } from "./caTypeRelApprovalGroup/caTypeRelApprovalGroup.module";
+import { CaTypeRelCategoryCodeModule } from "./caTypeRelCategoryCode/caTypeRelCategoryCode.module";
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     CaTypeRelApprovalGroupModule,
+    CaTypeRelCategoryCodeModule,
     UIRouterModule.forChild({
       states: [
         caTypeRelationsState

@@ -1126,6 +1126,10 @@ import { CaTypeApprGroupRelListResponseDTO } from './dto/caTypeApprGroupRelListR
 import { CaTypeApprGroupRelUpdateSaveRequestDTO } from './dto/caTypeApprGroupRelUpdateSaveRequestDTO.model'
 import { CaTypeApprGroupRelUpdateSaveResponseDTO } from './dto/caTypeApprGroupRelUpdateSaveResponseDTO.model'
 import { CaTypeApprGroupRelRequestDTO } from './dto/caTypeApprGroupRelRequestDTO.model'
+import { CaTypeCategoryCdRelListResponseDTO } from './dto/caTypeCategoryCdRelListResponseDTO.model';
+import { CaTypeCategoryCdRelUpdateSaveRequestDTO } from './dto/caTypeCategoryCdRelUpdateSaveRequestDTO.model'
+import { CaTypeCategoryCdRelUpdateSaveResponseDTO } from './dto/caTypeCategoryCdRelUpdateSaveResponseDTO.model'
+import { CaTypeCategoryCdRelRequestDTO } from './dto/caTypeCategoryCdRelRequestDTO.model'
 
 @Injectable({
     providedIn: 'root',
@@ -4669,6 +4673,18 @@ export class AngularDataService {
 
     deleteCaTypeApprGroupRelRecord(params: CaTypeApprGroupRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeApprGroupRelRecord', params);
+    }
+
+    getCaTypeCategoryCdRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeCategoryCdRelListResponseDTO>('ca/getCaTypeCategoryCdRelList', params);
+    }
+
+    updateSaveCaTypeCategoryCdRelRecord(params: CaTypeCategoryCdRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeCategoryCdRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeCategoryCdRelRecord', params);
+    }
+
+    deleteCaTypeCategoryCdRelRecord(params: CaTypeCategoryCdRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeCategoryCdRelRecord', params);
     }
 }
 
