@@ -2261,19 +2261,13 @@ public class TCMInventoryMasterService {
         TcmTransaction transactionRecordInv = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList);
         if(isNull(transactionRecord) || !"OUT".equals(transactionRecord.getStatusType())){
             transactionRecord = new TcmTransaction();
-            transactionRecord.setTcmTransactionPk(0L);
         }
 
         BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
 
         if(transactionRecordInv != null && !isNull(transactionRecordInv)) {
             BeanUtils.copyProperties(transactionRecordInv, transactionRecord, "transactionSn", "tcmTransactionPk");
-        }
-
-        transactionRecord.setRevisedBy(userInfo.getLoginId());
-        transactionRecord.setDateRevised(curDate);
-
-        if(transactionRecordInv != null && !isNull(transactionRecordInv)) {
+        } else {
             Calendar roomTemperatureExpirationDate = Calendar.getInstance();
             roomTemperatureExpirationDate.setTime(curDate);
             if (inventory.getRemainingRoomMinutes() != null) {
@@ -2286,6 +2280,10 @@ public class TCMInventoryMasterService {
             transactionRecord.setRStatus("A");
             transactionRecord.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
         }
+
+        transactionRecord.setRevisedBy(userInfo.getLoginId());
+        transactionRecord.setDateRevised(curDate);
+
 
         transactionRecord.setWorkOrder(materialAllocation.getWorkOrder());
 
