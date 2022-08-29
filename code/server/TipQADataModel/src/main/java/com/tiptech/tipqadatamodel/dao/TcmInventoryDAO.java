@@ -1,4 +1,4 @@
-// LINT_TAG 975AF1C1E5FB5A2FA009F31E15796253B0ADC202785B29686D13DC50A2DF8071
+// LINT_TAG A3E6B7F253676D1DB6732F2C3B02AAD13045776BE6FF9DFBBD6D25BB1EF38935
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -991,7 +991,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER ");
         sql.append("        AND G_VENDOR.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY");
-        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
+        //TWJ-8298 View transaction screen is not loading data from item master
+        sql.append("        ON TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
+        sql.append("        AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
         sql.append("        LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
         sql.append("        ON G_ITEM_MASTER.PART_NUMBER =  TCM_TRANSACTION.PART_NUMBER ");
@@ -1112,9 +1114,12 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" \n");
         
         sql.append("        FROM IM_MATERIAL_ALLOCATION ");
+        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("        ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
         sql.append("        LEFT JOIN TCM_INVENTORY ");
         sql.append("        ON TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        AND TCM_INVENTORY.PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER  ");
         sql.append("        LEFT JOIN RI_PO_LINE_ITEM RI_PO_LINE_ITEM ");
         sql.append("        ON RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER ");
         sql.append("        AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
@@ -1136,8 +1141,6 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN TCM_TRANSACTION ");
         sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = IM_MATERIAL_ALLOCATION.TRANSACTION_SN ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ");
-        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
-        sql.append("        ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
 
         for (String join : qOptions.getJoins()) {
             sql.append(join);
