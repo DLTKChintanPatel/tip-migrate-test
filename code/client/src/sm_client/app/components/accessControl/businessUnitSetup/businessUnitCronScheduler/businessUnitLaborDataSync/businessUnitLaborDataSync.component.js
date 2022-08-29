@@ -1,4 +1,4 @@
-// LINT_TAG DA5FD76204C779EAF3D56539E9C8C7009E4D4589531E7295A4E5CC219B2822E
+// LINT_TAG 68CF584B203BC832273A395B1B918C6A389C0535F5FD442DFF8903E6A29EF766
 'use strict';
 import template from './businessUnitLaborDataSync.html!text';
 import controller from './businessUnitLaborDataSyncState.controller';

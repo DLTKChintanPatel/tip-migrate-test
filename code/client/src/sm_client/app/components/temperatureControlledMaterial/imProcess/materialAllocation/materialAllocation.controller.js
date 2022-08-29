@@ -1,4 +1,4 @@
-// LINT_TAG 70DDC3C710DD0ADE559E3E9A1E5C81E33C86FC823DF7F5E8EEB134F13D74B835
+// LINT_TAG DA2FAAE1446EE1FF4DAE6FD2D8D581ECAAB25109E5E5EE0B32867EB59A50AE12
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -564,7 +564,6 @@ class MaterialAllocationController extends ComponentController {
                     } else {
                         this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, [ result.materialAllocation ]);
                     }
-                 
                 } else if (!this.isNullOrEmpty(result.materialAllocation.shelfLifeWipExpirationDate) && new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeWipExpirationDate)) {
                     this.tempInventoryGridData = result.materialAllocation;
                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
@@ -603,16 +602,16 @@ class MaterialAllocationController extends ComponentController {
 
         if (window.localStorage.getItem('inventoryItemNumberTcmMatAlloc') != null && window.localStorage.getItem('overriddenFor') == this.userData.loginId
             && this.tempInventoryGridData && this.tempInventoryGridData.inventoryItemNumber == inventoruItemNumberFromOverride && overrideComments) {
-            saveAttachmentBars([this.resultsAttachSettings]).then(() => {
+            saveAttachmentBars([ this.resultsAttachSettings ]).then(() => {
                 let params = {
-                    "modLinkFrom": "TCM_MAT_ALLOC",
+                    "modLinkFrom":           "TCM_MAT_ALLOC",
                     "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
-                    "whoApproved": window.localStorage.getItem("whoApproved") ? window.localStorage.getItem("whoApproved") : this.userData.supervisor,
-                    "overriddenFor": this.userData.loginId,
-                    "businessUnit": this.userData.businessUnit,
-                    "comments": this.overrideComments,
-                    "workOrder": this.tempInventoryGridData.workOrder,
-                    "inventoryItemNumber": this.tempInventoryGridData.inventoryItemNumber
+                    "whoApproved":           window.localStorage.getItem("whoApproved") ? window.localStorage.getItem("whoApproved") : this.userData.supervisor,
+                    "overriddenFor":         this.userData.loginId,
+                    "businessUnit":          this.userData.businessUnit,
+                    "comments":              this.overrideComments,
+                    "workOrder":             this.tempInventoryGridData.workOrder,
+                    "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber
                 };
                 this.materialExpirSupOverrides.push(params);
                 let item = {
@@ -948,7 +947,7 @@ class MaterialAllocationController extends ComponentController {
             window.localStorage.setItem('businessUnit', this.userData.businessUnit);
             window.localStorage.setItem('validateSuperviseOverride', false);
             window.localStorage.setItem('moduleName', 'TCM_MAT_ALLOC_OVERRIDE');
-            if (this.tempInventoryGridData) { 
+            if (this.tempInventoryGridData) {
                 window.localStorage.setItem('inventoryItemNumberTcmMatAlloc', this.tempInventoryGridData.inventoryItemNumber);
             }
             window.open("../saml/login", '_blank');
@@ -1199,6 +1198,5 @@ class MaterialAllocationController extends ComponentController {
         window.localStorage.removeItem('overriddenFor');
         window.localStorage.removeItem('whoApproved');
     }
-
 }
 export default MaterialAllocationController;
