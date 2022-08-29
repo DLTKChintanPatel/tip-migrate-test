@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiLotCertificationLetterReportResponseDTO;
@@ -605,5 +606,11 @@ public class TimeZoneConvertService {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String[] fields = {"dateValue"};
         dateUtils.convertToBuTimeZoneForObject(snCustomData, fields, targetTimeZone);
+    }
+
+    public void convertTimeZoneForDataSegmentExport(DataSegmentExportDTO dataSegmentExport)  throws Exception{
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"opDateTime", "dateVal", "timeLapseDateTimeRowCompletionDate", "startTime", "endTime"};
+        dateUtils.convertToBuTimeZoneForObject(dataSegmentExport, fields, targetTimeZone);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F25034ADD241CB385089D7487680484E477B2157C6715D9E44D73CBE4455620E
+// LINT_TAG 16554AB880FAA02E8964E914F7A0D824647E0A480D2A103C941C04D3DA6DCB82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7690,6 +7690,9 @@ public class ShopFloorService {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<DataSegmentExportDTO> segmentListing = shopFloorDAO.getDataSegmentExportListing(qOptions, userInfo.getBusinessUnit(), businessUnitList);
+        for(DataSegmentExportDTO segment : segmentListing) {
+           timeZoneConvertService.convertTimeZoneForDataSegmentExport(segment);
+        }
         deriveDataSegmentSpecificFieldsFromSegmentListing(segmentListing);
         response.setDataSegmentListing(segmentListing);
         return response;
