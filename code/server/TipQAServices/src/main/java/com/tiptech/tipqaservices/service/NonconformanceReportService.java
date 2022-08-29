@@ -1,4 +1,4 @@
-// LINT_TAG 9BF724FA61EE09C100645AEE6722A3BC816EF6F5522AF6204FB5514C94A5D767
+// LINT_TAG 536AA1BBB1C9C6D842839ACD5EC52A2344E089604D8DE1E0A44D2E85483AAE52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -595,9 +595,7 @@ public class NonconformanceReportService {
                 parameters.put("supplierState", site.getCity() + ", " + site.getState() + " " + site.getZip()); 
             } 
         }
-//        parameters.put("assignedToName", "Niraj Patel");
         parameters.put("initiatedBy", ncRecord.getNcInspector());
-//        parameters.put("initiatedByName", "Niraj Patel");
         parameters.put("status", getConvertedNcStatus(ncRecord.getNcStatus()));
         parameters.put("businessUnit", ncRecord.getBusinessUnit());
         parameters.put("ncQty", ncRecord.getNcQtyNc());
@@ -2652,7 +2650,6 @@ public class NonconformanceReportService {
 
     private NcProcessreportHeaderContentDTO getHeaderContents(Nonconform ncRecord) {//NOPMD
         NcProcessreportHeaderContentDTO headerContent = new NcProcessreportHeaderContentDTO();
-
         if(!isNullorEmpty(ncRecord.getNcnumber())){
             headerContent.setNcNumber(ncRecord.getNcnumber());
         }
@@ -2667,9 +2664,30 @@ public class NonconformanceReportService {
         }
         if(!isNullorEmpty(ncRecord.getNcWhoResp())){
             headerContent.setNcWhoResp(ncRecord.getNcWhoResp());
+            AcIds author = accessConterolDAO.getLoginId(ncRecord.getNcWhoResp());
+            String authorName = "";
+            if(!isNullorEmpty(author.getFirstname())){
+                authorName += author.getFirstname();
+            }
+            if(!isNullorEmpty(author.getLastname())) {
+                authorName += " " + author.getLastname();
+            }
+            headerContent.setNcWhoRespName(authorName);
         }
         if(!isNullorEmpty(ncRecord.getNcInspector())){
             headerContent.setNcInspector(ncRecord.getNcInspector());
+            AcIds inspector = accessConterolDAO.getLoginId(ncRecord.getNcInspector());
+            String inspectorName = "";
+            if(!isNullorEmpty(inspector.getFirstname())) {
+                inspectorName += inspector.getFirstname();
+            }
+            if(!isNullorEmpty(inspector.getLastname())) {
+                inspectorName += " " + inspector.getLastname();
+            }
+            headerContent.setNcWhoInspName(inspectorName);
+        }
+        if(!isNullorEmpty(ncRecord.getBusinessUnit())) {
+            headerContent.setBusinessUnit(ncRecord.getBusinessUnit());
         }
         return headerContent;
     }

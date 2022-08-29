@@ -6507,6 +6507,7 @@ HOUR_ABBREV=hrs
 PREVENT_CALIBRATION=Prevent Calibration
 CURRENT=Current
 PLEASE_ENTER_AUTO_LEVEL=Please enter an Automatic Level before continuing
+RI_INVENTORY_ITEM_NUMBER_DUPLICATE=Duplicate inventory item number not allowed, please enter a non-duplicate value.
 TIME_FRAME__IN_DAYS_IN_WHICH_RI_RECEIPTS_MUST_OCCUR_BLANK_FOR_DONT_CARE=Time Frame  (In Days) in Which RI Receipts Must Occur (Blank for Don't Care)
 ROOM_TEMP_EXPIRATION=Room Temperature Expiration Date
 GT_MASATER=GT Master
