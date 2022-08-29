@@ -6,3 +6,16 @@ export function stripTagsAndWhitespaceFromHTML(memoText: string): string {
         return memoText;
     }
 }
+
+/** Convert C300000454 into 454 */
+export function getSnFromNumber(documentNumber: string): number {
+    if (documentNumber) {
+        //Remove the type
+        var snWithoutType = documentNumber.substring(2);
+        //Remove the zeros
+        let documentSn = parseInt(snWithoutType);
+        return documentSn;
+    } else {
+        return null;
+    }
+}

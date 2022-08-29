@@ -5124,7 +5124,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
-                    if (event) {
+                    if (transitionInfo) {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
                         if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;

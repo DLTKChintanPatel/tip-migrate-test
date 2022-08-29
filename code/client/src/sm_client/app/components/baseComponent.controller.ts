@@ -23,6 +23,7 @@ import { isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app
 import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUtils';
 import { firstValueFrom } from '../utils/observableUtils';
 import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutRequestDTO.model';
+import { SaveLayoutRequestDTO } from '../common/dataservice/dto/saveLayoutRequestDTO.model';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -821,18 +822,10 @@ class BaseComponentController {
     /** Convert C300000454 into 454 */
     /**
      *
-     * @deprecated move to a util or own component
+     * @deprecated Use StringUtils.getSnFromNumber() instead.
      */
     getSnFromNumber( documentNumber ) {
-        if (documentNumber) {
-            //Remove the type
-            var snWithoutType = documentNumber.substring(2);
-            //Remove the zeros
-            let documentSn = parseInt(snWithoutType);
-            return documentSn;
-        } else {
-            return null;
-        }
+        throw Error("This is a deprecated Method. Use StringUtils.getSnFromNumber() instead.");
     }
 
     parseValueFromBarcodeString(barCodeString) {

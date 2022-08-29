@@ -1123,6 +1123,8 @@ import { RITransactListRequestDTO } from './dto/rITransactListRequestDTO.model';
 import { GDllFormsRequestDTO } from './dto/gDllFormsRequestDTO.model';
 import { GDllFormsResponseDTO } from './dto/gDllFormsResponseDTO.model';
 import { NclineListDTO } from './dto/nclineListDTO.model';
+import { StandardDispRequestDTO } from './dto/standardDispRequestDTO.model';
+import { StandardDispResponseDTO } from './dto/standardDispResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4384,7 +4386,7 @@ export class AngularDataService {
         return this.doPut<GDefectCodesListDTO>('nc/getDefectCodeBasedOnFactoryForNc', params);
     }
 
-    saveNcSerialCreatePerLetterPerTracebility(params: NcSerialCreateListDTO) {
+    saveNcSerialCreatePerLetterPerTraceability(params: NcSerialCreateListDTO) {
         return this.doPut<BaseDTO>('nc/saveNcSerialCreate', params);
     }
 
@@ -4659,6 +4661,16 @@ export class AngularDataService {
 
     getDefectCodeBasedOnType(params: SimpleCodeRequestDTO) {
         return this.doPut<GDefectCodesListDTO>('nc/getDefectCodes', params);
+    }
+
+    getStandardDispData(useNcFactoryRelationship: boolean, factoryCode: string) {
+        const params: StandardDispRequestDTO = {
+            "businessUnit":             this.dataService.getUser().getUserData().businessUnit,
+            "masterBusinessUnit":       this.dataService.getUser().getUserData().masterBusinessUnit,
+            "useNcFactoryRelationship": useNcFactoryRelationship,
+            "factoryCode":              factoryCode
+        };
+        return this.doPut<StandardDispResponseDTO>('getStandardDisp', params, true);
     }
 }
 

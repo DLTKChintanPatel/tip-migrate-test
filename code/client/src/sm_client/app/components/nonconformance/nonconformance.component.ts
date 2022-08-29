@@ -3195,10 +3195,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         return columns;
     }
 
-    getUserCanViewPage(normalTab: any): boolean {
-        return !objectIsEmpty(normalTab) && normalTab.accessType != 'N';
-    }
-
     updateLockStatus(lockSn: number, lockByOther: boolean): void {
         this.domain.lockedNcsn = lockSn;
         this.domain.lockedByOther = lockByOther;

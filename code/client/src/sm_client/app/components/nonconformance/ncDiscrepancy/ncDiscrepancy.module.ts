@@ -7,6 +7,7 @@ import { AlternatePartFindFormModule } from "../../common/findFormAngular/altern
 import { BinLocationFindFormModule } from "../../common/findFormAngular/binLocationFindForm/binLocationFindForm.module";
 import { CommodityFindFormModule } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import { ContractFindFormModule } from "../../common/findFormAngular/contractFindForm/contractFindForm.module";
+import { CorrectiveActionFindFormComponent } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
 import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { FactoryFindFormModule } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
@@ -48,30 +49,9 @@ import { NcDiscrepancyState } from "./ncDiscrepancy.state";
         DxCheckBoxModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
-        // AlternatePartFindFormModule,
-        // ContractFindFormModule,
-        // CustomerFindFormModule,
-        // FactoryFindFormModule,
-        // LocationFindFormModule,
-        // PartNumberFindFormModule,
-        // ProductGroupFindFormModule,
-        // ProductSubGroupFindFormModule,
-        // ProgramFindFormModule,
-        // PoNumberFindFormModule,
-        // ProcessFindFormModule,
-        // ProjectFindFormModule,
-        // ReceiverFindFormModule,
-        // SupplierFindFormModule,
-        // WorkCenterFindFormModule,
-        // WorkOrderFindFormModule,
-        // DataSegmentFindFormModule,
-        // ManufacturerFindFormModule,
-        // LoginIdFindFormModule,
-        // CommodityFindFormModule,
-        // ModelNumberFindFormModule,
-        // BinLocationFindFormModule,
-        // TipZoomMemoFormModule,
-        // TipTwoPaneFormModule,
+        TipZoomMemoFormModule,
+        PartNumberFindFormModule,
+        CorrectiveActionFindFormComponent,
         UIRouterModule.forChild({
           states: [
             NcDiscrepancyState

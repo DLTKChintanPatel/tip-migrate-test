@@ -76,7 +76,7 @@ export class NcDiscrepancyService {
     }
 
     saveNcSerialCreatePerLetterPerTraceability(request: NcSerialCreateListDTO) {
-        return this.angularDataService.saveNcSerialCreatePerLetterPerTracebility(request).pipe(map(result => result.body));
+        return this.angularDataService.saveNcSerialCreatePerLetterPerTraceability(request).pipe(map(result => result.body));
     }
 
     deleteNcSerialCreate(request: NcSerialCreateListDTO) {
@@ -168,6 +168,10 @@ export class NcDiscrepancyService {
 
     nonconformanceGetNcType(request: NcTypeRequestDTO) {
         return this.angularDataService.nonconformanceGetNcType(request).pipe(map(result => result.body));
+    }
+
+    getStandardDispData(useNcFactoryRelationship: boolean, factoryCode: string) {
+        return this.angularDataService.getStandardDispData(useNcFactoryRelationship, factoryCode).pipe(map(result => result.body));
     }
 
     saveNcTaskPlans(request: NcTaskPlanUpdateDTO, hideLoadPanel: boolean) {

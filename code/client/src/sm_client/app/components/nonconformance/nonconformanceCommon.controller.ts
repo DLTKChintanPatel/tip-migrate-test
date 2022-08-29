@@ -33,7 +33,7 @@ import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomEle
 import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { tfToBoolean } from "../../utils/tipUtils";
 import { TraceableElementDTO } from "../../common/dataservice/dto/traceableElementDTO.model";
-import { isNullOrEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { NcTypeExtDTO } from "../../common/dataservice/dto/ncTypeExtDTO.model";
 import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
@@ -86,6 +86,7 @@ export interface ExtendedNonconform extends Nonconform {
     lotCode?: string;
     warehouse?: string;
     ncToolDesc?: string;
+    notUpdateViews?: boolean;
 }
 
 export type WorkFlowDataType = {
@@ -1493,6 +1494,10 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
         }
         return docRevision;
+    }
+
+    getUserCanViewPage(normalTab: any): boolean {
+        return !objectIsEmpty(normalTab) && normalTab.accessType != 'N';
     }
 
 }
