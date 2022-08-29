@@ -1,4 +1,4 @@
-// LINT_TAG 3BA87D66F6AC6C89B23C2D2D93FF81C7F9A6B79644DE94B6985E7483F13F8649
+// LINT_TAG B45447EA358FC0FD4267757C6959DA5D04C6CAD60A88A2658019D545D37220C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -174,6 +174,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static java.lang.Long.max;
@@ -1476,6 +1477,8 @@ public class TCMInventoryMasterService {
         List<Object> saveObjectList = new ArrayList<>();
         Date currentDate = dateUtils.getCurrentUTCDate();
         List<MaterialExpirSupOverrideDTO> materialExpirSupOverrideList = request.getMaterialExpirSupOverrides();
+        List<MaterialAllocationDTO> materialAllocationDetailList = tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
+                materialAllocationList.stream().map(MaterialAllocationDTO::getImMaterialAllocationPk).toList());
         for(MaterialAllocationDTO record: materialAllocationList) {
             ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
             if(allocationRecord == null) {
@@ -1487,6 +1490,14 @@ public class TCMInventoryMasterService {
             allocationRecord.setIsCured("T");
             allocationRecord.setCureLoginId(userInfo.getLoginId());
             allocationRecord.setDateCured(currentDate);
+            MaterialAllocationDTO recordDetails = materialAllocationDetailList.stream().filter(item ->
+                    item.getImMaterialAllocationPk() == record.getImMaterialAllocationPk())
+                    .findAny().orElse(null);
+            if (recordDetails != null && recordDetails.getRoomTemperatureExpirationDate() != null) {
+                Long remRoomMin = TimeUnit.MILLISECONDS.toMinutes(recordDetails.getRoomTemperatureExpirationDate().getTime()
+                        - allocationRecord.getDateCured().getTime());
+                allocationRecord.setRemRoomMinAtCure(remRoomMin);
+            }
             allocationRecord.setElementId(request.getElementId());
             allocationRecord.setOvenAutoclave(request.getOvenAutoclave());
             saveObjectList.add(allocationRecord);
