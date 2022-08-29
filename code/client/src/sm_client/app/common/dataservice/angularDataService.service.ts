@@ -1122,6 +1122,10 @@ import { RIInspectSaveRequestDTO } from './dto/rIInspectSaveRequestDTO.model';
 import { RITransactListRequestDTO } from './dto/rITransactListRequestDTO.model';
 import { GDllFormsRequestDTO } from './dto/gDllFormsRequestDTO.model';
 import { GDllFormsResponseDTO } from './dto/gDllFormsResponseDTO.model';
+import { CaTypeApprGroupRelListResponseDTO } from './dto/caTypeApprGroupRelListResponseDTO.model';
+import { CaTypeApprGroupRelUpdateSaveRequestDTO } from './dto/caTypeApprGroupRelUpdateSaveRequestDTO.model'
+import { CaTypeApprGroupRelUpdateSaveResponseDTO } from './dto/caTypeApprGroupRelUpdateSaveResponseDTO.model'
+import { CaTypeApprGroupRelRequestDTO } from './dto/caTypeApprGroupRelRequestDTO.model'
 
 @Injectable({
     providedIn: 'root',
@@ -4653,6 +4657,18 @@ export class AngularDataService {
 
     saveRiTransactListFromNC(params: RITransactListRequestDTO) {
         return this.doPut<BaseDTO>('ri/saveRiTransactListFromNC', params);
+    }
+
+    getCaTypeApprGroupRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeApprGroupRelListResponseDTO>('ca/getCaTypeApprGroupRelList', params);
+    }
+
+    updateSaveCaApprGroupRelRecord(params: CaTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeApprGroupRelUpdateSaveResponseDTO>('ca/updateSaveCaApprGroupRelRecord', params);
+    }
+
+    deleteCaTypeApprGroupRelRecord(params: CaTypeApprGroupRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeApprGroupRelRecord', params);
     }
 }
 

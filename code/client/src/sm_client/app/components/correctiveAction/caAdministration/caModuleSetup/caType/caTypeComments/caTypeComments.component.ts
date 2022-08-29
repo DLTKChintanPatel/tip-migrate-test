@@ -8,7 +8,7 @@ import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeCommentsService } from './caTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 
 
@@ -23,7 +23,6 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 	dataService: DataService;
 
 	@ViewChild("caTypeCommentsEditor") caTypeCommentsEditorComponent: DxHtmlEditorComponent;
-    @ViewChild("caTypeCommentsAttachments") caTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
 	caTypeAttachmentSettings: TipAttachmentSettings;
     loading: boolean;
 	suppressSave: any;
