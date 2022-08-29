@@ -1,4 +1,4 @@
-// LINT_TAG 9BF724FA61EE09C100645AEE6722A3BC816EF6F5522AF6204FB5514C94A5D767
+// LINT_TAG F0AC539166A563045BFC7E5F3486A5CFB8726E369118F0F354EA715F8F833C45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,9 @@ import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.CSVField;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmRepository;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -248,6 +251,9 @@ public class NonconformanceReportService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -2489,16 +2495,27 @@ public class NonconformanceReportService {
             
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
-                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
-                
-                    tempRequest.setAtSn(response.getAtSn());
-                    tempRequest.setAtRev(response.getAtRev());
-                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+                    if (response.getDmsn() != null && response.getDmsn() > 0) {
+                        DmDocument doc = dmDocumentDAO.getDmDocument(response.getDmsnBusinessUnit(), response.getDmsn());
+                        if (doc.getDmrsn() > 0) {
+                            DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
+                            if (rep != null && rep.getDocument() != null) {
+                                response.setAttachment(rep.getDocument());
+                                responseList.add(response);
+                            }
+                        }
+                    } else {
+                        AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
 
-                    tempRequest.setModuleType(aRequest.getModuleType());
-                    tempRequest.setrStatus(aRequest.getrStatus());
-                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                        tempRequest.setAtSn(response.getAtSn());
+                        tempRequest.setAtRev(response.getAtRev());
+                        tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+                        tempRequest.setBusinessUnit(response.getBusinessUnit());
+
+                        tempRequest.setModuleType(aRequest.getModuleType());
+                        tempRequest.setrStatus(aRequest.getrStatus());
+                        responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                    }
                 }
                 
             } 
