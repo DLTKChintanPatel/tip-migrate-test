@@ -2,27 +2,27 @@
 'use strict';
 
 import $log from 'hlog';
-import IpMainController from './ipMain.controller';
-import { openPartNumberFindForm } from './././common/partNumberFindForm/partNumberFindForm.controller';
-import { openCommodityFindForm } from './././common/commodityFindForm/commodityFindForm.controller';
-import { openPartGroupFindForm } from './././common/partGroupFindForm/partGroupFindForm.controller';
-import { openProductGroupFindForm } from './././common/productGroupFindForm/productGroupFindForm.controller';
-import { openProductSubGroupFindForm } from './././common/productSubGroupFindForm/productSubGroupFindForm.controller';
-import { openProgramFindForm } from './././common/programFindForm/programFindForm.controller';
-import { openLoginIdFindForm } from './././common/loginIdFindForm/loginIdFindForm.controller';
-import { openProjectFindForm } from './././common/projectFindForm/projectFindForm.controller';
-import { openWorkOrderFindForm } from './././common/workOrderFindForm/workOrderFindForm.controller';
-import { openContractFindForm } from './././common/contractFindForm/contractFindForm.controller';
-import { openWorkCenterFindForm } from './././common/workCenterFind/workCenterFind.controller';
-import { openCustomerFindForm } from './././common/customerFindForm/customerFindForm.controller';
-import { openProcessCodeFindForm } from './././common/processCodeFindForm/processCodeFindForm.controller';
-import { openSupplierFindForm } from './././common/supplierFindForm/supplierFindForm.controller';
-import { openFracasIdentifierFindForm } from './././common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
-import { openPartCriticalityFindForm } from './././common/partCriticalityFindForm/partCriticalityFindForm.controller';
-import { openOperationFindForm } from './././common/operationFindForm/operationFindForm.controller';
-import GridController from './././grid/grid.controller';
-import { openZoomMemoForm } from './././common/zoomMemoForm/zoomMemoForm.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from './././grid/grid.controller';
+import IpMainController from '../ipMain.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openCommodityFindForm } from '../../../common/commodityFindForm/commodityFindForm.controller';
+import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
+import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
+import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
+import { openProgramFindForm } from '../../../common/programFindForm/programFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
+import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
+import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { openFracasIdentifierFindForm } from '../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
+import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import GridController from '../../../grid/grid.controller';
+import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
 
 class IpMainIdentController extends IpMainController {
     constructor(ipMainIdentService, dataService, $state, ipMainDomain, $stateParams, $q, $scope, $timeout, iptypeparamsdomain, $compile, messageDialogBoxService) {
