@@ -1,0 +1,402 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <div class="row">
+        <div class="col-md-10 col-xs-12 col-sm-10">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].GENERAL}}">{{vari[0].GENERAL}}</legend>
+                <label>{{vari[0].ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION}}</label>
+                <div class="row">
+                    <div class="col-md-6 col-xs-12 col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].WARN_USER}}">{{vari[0].WARN_USER}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].NEW_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                             [disabled]="screenIsViewOnly"  [(ngModel)]="domain.ncType.escNotifyNew" (ngModelChange)="dataModified()"
+                                             (focus)="helpModalListener(vari[0].NEW_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:0')"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].WD_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activateDis == 'F'" [(ngModel)]="domain.ncType.escNotifyWd" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].WD_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:1')"/>
+                                        </div>
+                                    </div>
+                               </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].SPR_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activateSpr == 'F'"  [(ngModel)]="domain.ncType.escNotifySpr" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].SPR_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:2')" />
+                                        </div>
+                                    </div>
+                               </div>
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].WA_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activateApp == 'F'" [(ngModel)]="domain.ncType.escNotifyWa" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].WA_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:3')" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].WCA_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activateNca == 'F'"  [(ngModel)]="domain.ncType.escNotifyWca" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].WCA_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:4')" />
+                                        </div>
+                                    </div>
+                               </div>
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].WCL_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activateCls == 'F'"  [(ngModel)]="domain.ncType.escNotifyWcl" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].WCL_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:5')"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].WPD_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activatePre == 'F'"  [(ngModel)]="domain.ncType.escNotifyWpd" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].WPD_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:6')" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-sm-12 has-feedback">
+                                    <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                    <input id="notiTempltWarnUser" type="text" class="form-control"
+                                        [(ngModel)]="domain.ncType.notiTempltWarnUser" (ngModelChange)="dataModified()"
+                                        [disabled]="screenIsViewOnly" (blur)="validateNotificationTemplate('notiTempltWarnUser')"
+                                        (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:7')" />
+                                    <span (click)="openNotificationTemplateFindForm('notiTempltWarnUser')"
+                                        *ngIf="!screenIsViewOnly"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-md-6 col-xs-12 col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].ESCALATION}}">{{vari[0].ESCALATION}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].NEW_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly"  [(ngModel)]="domain.ncType.escOverdueNew" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].NEW_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:8')" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].WD_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activateDis == 'F'"  [(ngModel)]="domain.ncType.escOverdueWd" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].WD_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:9')" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].SPR_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activateSpr == 'F'"  [(ngModel)]="domain.ncType.escOverdueSpr" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].SPR_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:10')" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].WA_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activateApp == 'F'"  [(ngModel)]="domain.ncType.escOverdueWa" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].WA_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:11')" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].WCA_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activateNca == 'F'"  [(ngModel)]="domain.ncType.escOverdueWca" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].WCA_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:12')" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].WCL_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activateCls == 'F'"  [(ngModel)]="domain.ncType.escOverdueWcl" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].WCL_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:13')" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-4 col-sm-6">
+                                            <label>{{vari[0].WPD_ONLY}}</label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            [disabled]="screenIsViewOnly || domain.ncType.activatePre == 'F'" [(ngModel)]="domain.ncType.escOverdueWpd" (ngModelChange)="dataModified()"
+                                            (focus)="helpModalListener(vari[0].WPD_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:14')" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-sm-12 has-feedback">
+                                    <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                    <input id="notiTempltEscalation" type="text" class="form-control"
+                                        [(ngModel)]="domain.ncType.notiTempltEscalation" (ngModelChange)="dataModified()"
+                                        [disabled]="screenIsViewOnly" (blur)="validateNotificationTemplate('notiTempltEscalation')"
+                                        (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:15')" />
+                                    <span (click)="openNotificationTemplateFindForm('notiTempltEscalation')"
+                                        *ngIf="!screenIsViewOnly"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-9 col-xs-12 col-sm-9">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].TASK_PLANNING}}">{{vari[0].TASK_PLANNING}}</legend>
+                <label>{{vari[0].ESCALATION_FOR_OVERDUE_TASK_PLAN_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12 col-xs-12 col-sm-12">
+                        <fieldset class="scheduler-border">
+                            <div class="row">
+                                <div class="col-md-12 col-xs-12 col-sm-12">
+                                    <div>
+                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.reqTaskActionDueDate"
+                                        (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID, 'Require_Action_Due_Date_for', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:16')" />
+                                        <label>{{vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID}}</label>
+                                    </div>
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border" attr.title="{{vari[0].WARN_USER}}">{{vari[0].NC_STATUS_FOR_ASSIGNEE_EMAIL_NOTIFICATION}}</legend>
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-md-6 col-sm-12">
+                                                <label>{{vari[0].PRIOR_TO_WAITING_CLOSURE}}</label>
+                                                <input type="radio" [disabled]="screenIsViewOnly" value="P" [(ngModel)]="domain.ncType.statusForTaskEmail"
+                                                (ngModelChange)="dataModified(); domain.ncType.sendTaskEmailPrior = 'F'; domain.ncType.sendTaskEmailApproved = 'F' "
+                                                (focus)="helpModalListener(vari[0].PRIOR_TO_WAITING_CLOSURE, 'NC_Status_Email_Notf', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:17')" />
+                                            </div>
+                                            <div class="col-md-6 col-sm-12">
+                                                <label>{{vari[0].WAITING_CLOSURE}}</label>
+                                                <input type="radio" [disabled]="screenIsViewOnly" value="W"  [(ngModel)]="domain.ncType.statusForTaskEmail"
+                                                (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].WAITING_CLOSURE, 'NC_Status_Email_Notf', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:18')" />
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-xs-12 col-sm-12">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border" attr.title="{{vari[0].ASSIGNEE_EMAIL_NOTIFICATION}}">{{vari[0].ASSIGNEE_EMAIL_NOTIFICATION}}</legend>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12 col-sm-12">
+                                                <div class="row margin-btn-rows">
+                                                    <div class="col-md-6 col-sm-6">
+                                                        <input type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"  [(ngModel)]="domain.ncType.sendTaskEmailAssigned"
+                                                        (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_ASSIGNED, 'Assignee_Email_Notification_GB', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:19')" />
+                                                        <label>{{vari[0].SEND_EMAIL_WHEN_ASSIGNED}}</label>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-6"
+                                                        *ngIf="domain.ncType.sendTaskEmailAssigned == 'T'">
+                                                        <div class="row margin-btn-rows">
+                                                            <div class="col-md-4 col-sm-4">
+                                                                <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                                            </div>
+                                                            <div class="col-md-8 col-sm-8">
+                                                                <input id="notiTempltAssigned" type="text" class="form-control"
+                                                                    [(ngModel)]="domain.ncType.notiTempltAssigned"
+                                                                    (ngModelChange)="dataModified()"
+                                                                    [disabled]="screenIsViewOnly"
+                                                                    (blur)="validateNotificationTemplate('notiTempltAssigned')"
+                                                                    (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:20')" />
+                                                                <span
+                                                                    (click)="openNotificationTemplateFindForm('notiTempltAssigned')"
+                                                                    *ngIf="!screenIsViewOnly"
+                                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                    class="form-control-feedback"><i
+                                                                        class="fa fa-ellipsis-v"></i></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row margin-btn-rows">
+                                                    <div class="col-md-6 col-sm-6">
+                                                        <input type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F"
+                                                        [disabled]="screenIsViewOnly || !domain.ncType || !(domain.ncType.ncTypePk > 0) || (domain.ncType.statusForTaskEmail == 'P')"
+                                                        [(ngModel)]="domain.ncType.sendTaskEmailApproved" (ngModelChange)="dataModified()"
+                                                        (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_NC_APPROVED, 'Assignee_Email_Notification_GB', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:21')" />
+                                                        <label>{{vari[0].SEND_EMAIL_WHEN_NC_APPROVED}}</label>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-6"
+                                                        *ngIf="domain.ncType.sendTaskEmailApproved == 'T'">
+                                                        <div class="row margin-btn-rows">
+                                                            <div class="col-md-4 col-sm-4">
+                                                                <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                                            </div>
+                                                            <div class="col-md-8 col-sm-8">
+                                                                <input id="notiTempltApproved" type="text" class="form-control"
+                                                                    [(ngModel)]="domain.ncType.notiTempltApproved"
+                                                                    (ngModelChange)="dataModified()"
+                                                                    [disabled]="screenIsViewOnly"
+                                                                    (blur)="validateNotificationTemplate('notiTempltApproved')"
+                                                                    (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:22')" />
+                                                                <span
+                                                                    (click)="openNotificationTemplateFindForm('notiTempltApproved')"
+                                                                    *ngIf="!screenIsViewOnly"
+                                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                    class="form-control-feedback"><i
+                                                                        class="fa fa-ellipsis-v"></i></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row margin-btn-rows">
+                                                    <div class="col-md-6 col-sm-6">
+                                                        <input type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F"
+                                                        [disabled]="screenIsViewOnly || !domain.ncType || !(domain.ncType.ncTypePk > 0) || (domain.ncType.statusForTaskEmail == 'P')" 
+                                                        [(ngModel)]="domain.ncType.sendTaskEmailPrior" (ngModelChange)="dataModified()"
+                                                        (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED, 'Assignee_Email_Notification_GB', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:23')"/>
+                                                        <label>{{vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED}}</label>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-6"
+                                                        *ngIf="domain.ncType.sendTaskEmailPrior == 'T'">
+                                                        <div class="row margin-btn-rows">
+                                                            <div class="col-md-4 col-sm-4">
+                                                                <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                                            </div>
+                                                            <div class="col-md-8 col-sm-8">
+                                                                <input id="notiTempltTaskCompleted" type="text" class="form-control"
+                                                                    [(ngModel)]="domain.ncType.notiTempltTaskCompleted"
+                                                                    (ngModelChange)="dataModified()"
+                                                                    [disabled]="screenIsViewOnly"
+                                                                    (blur)="validateNotificationTemplate('notiTempltTaskCompleted')"
+                                                                    (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:24')" />
+                                                                <span
+                                                                    (click)="openNotificationTemplateFindForm('notiTempltTaskCompleted')"
+                                                                    *ngIf="!screenIsViewOnly"
+                                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                    class="form-control-feedback"><i
+                                                                        class="fa fa-ellipsis-v"></i></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label>{{vari[0].WARN_USER}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;" [disabled]="screenIsViewOnly"
+                                [(ngModel)]="domain.ncType.taskEscNotify" (ngModelChange)="dataModified()"
+                                (focus)="helpModalListener(vari[0].WARN_USER, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:25')"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label>{{vari[0].ESCALATION}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input type="text" validateNumber class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;" [disabled]="screenIsViewOnly"
+                                [(ngModel)]="domain.ncType.taskEscOverdue" (ngModelChange)="dataModified()"
+                                (focus)="helpModalListener(vari[0].ESCALATION, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:26')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form>

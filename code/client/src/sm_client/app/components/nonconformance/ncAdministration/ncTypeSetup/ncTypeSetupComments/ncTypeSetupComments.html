@@ -1,29 +1,21 @@
+<!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk">
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                    <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global')"></div>
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
-                        </div>
-                    </div> 
+                <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                    <div (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global')">
+                        <dx-html-editor #ncTypeCommentsEditor
+                            [(value)]="commentsForType"
+                            [readOnly]="screenIsViewOnly"
+                        ></dx-html-editor>
+                    </div>
+                    <tip-attachment-bar #ncTypeCommentsAttachments
+                        [vari]="vari"
+                        [(settings)]="commentAttachmentSetting"
+                        (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
+                    </tip-attachment-bar>
             </fieldset>
-        </div>
-    </div>
-</div>
-
-<!-- Warning Modal -->
-<div class="modal" id="commentWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" >
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
         </div>
     </div>
 </div>

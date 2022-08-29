@@ -59,7 +59,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     causeCodeList = [];
     defectCodeList = [];
     disCodeList = [];
-    allAttachmentBarSettings: any[];
+    allAttachmentBars: any[];
     accessType: string;
     
 
@@ -97,7 +97,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
         this.disCodeList = [];
         this.ncTypeGridResults = [];
         this.ncTypeListGridData = [];
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBars = [];
         this.saveDataWarningModalActive = false;
     }
  

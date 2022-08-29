@@ -124,8 +124,9 @@
                     aria-controls="" role="tab">
                     {{vari[0].DISP_CODE_RELATION}}
                 </a>
-            </li>
-            <li id="notifications" role="presentation" uiSrefActive="{'active': 'app.nctypesetup.nctypesetupnotifications.**'}">
+            </li> -->
+            <li id="notifications" role="presentation" uiSrefActive="active">
+                <span uiSref="app.nctypesetup.nctypesetupnotifications" style="display: none"></span>
                 <a id="tab_0" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-lablel"
                     uiSref="app.nctypesetup.nctypesetupnotifications.notification"
                     aria-controls="" role="tab">
@@ -138,7 +139,7 @@
                     {{vari[0].COMMENTS}}
                 </a>
             </li>
-            <li id="history" role="presentation" uiSrefActive="active">
+            <!-- <li id="history" role="presentation" uiSrefActive="active">
                 <a id="tab_0" attr.title="{{vari[0].HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetuphistory"
                     aria-controls="" role="tab">
                     {{vari[0].HISTORY}}
