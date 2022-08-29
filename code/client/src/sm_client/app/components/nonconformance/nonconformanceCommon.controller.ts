@@ -780,7 +780,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     /**Load custom element in screen */
-    loadCustomElements(isFieldsReadOnly: boolean): Promise<void>  {
+    loadCustomElements(isFieldsReadOnly: boolean = false): Promise<void>  {
         let params: CustomElementGetRequestDTO = {
             "moduleFk":     this.ncType.ncTypePk,
             "moduleRev":    this.ncType.typeRev,

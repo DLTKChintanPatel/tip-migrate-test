@@ -22,6 +22,7 @@ import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/t
 import { isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUtils';
 import { firstValueFrom } from '../utils/observableUtils';
+import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutRequestDTO.model';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -425,11 +426,11 @@ class BaseComponentController {
         this.removeOrAddListeners(true);
     }
 
-    loadUILayout(params, disableCache?) {
+    loadUILayout(params: LoadLayoutRequestDTO) {
         return firstValueFrom(this.tipSharedService.angularDataService.loadUILayout(params)).then(result => result.body);
     }
 
-    saveUILayout(params) {
+    saveUILayout(params: SaveLayoutRequestDTO) {
         return firstValueFrom(this.tipSharedService.angularDataService.saveUILayout(params)).then(result => result.body);
     }
 

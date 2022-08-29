@@ -99,6 +99,7 @@ import { SfeWorkOrderDTO } from "src/sm_client/app/common/dataservice/dto/sfeWor
 import { NcAssocWorkOrdersListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncAssocWorkOrdersListRequestDTO.model";
 import { NcHoldOrReleaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncHoldOrReleaseRequestDTO.model";
 import { WorkCenterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model";
+import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -2332,12 +2333,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayoutNc(): void {
+    loadUILayoutIdentification(): void {
         //let self = this;
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements(this.getIsStatusViewOnly() || this.isFromNcUIConfig);
         Promise.all([ loadCustomElementPromise ]).then(() => {
-            let params = {
+            let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
                 "typeCode":     this.ncType.typeCode,
@@ -4302,7 +4303,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.getGtMasterRecord(this.ncRecord.ncToolNum);
         }
         this.formatDate();
-        this.loadUILayoutNc();
+        this.loadUILayoutIdentification();
         if (this.ncType.lockPoFld == 'F' && this.domain.isNcCreating == true) {
             this.ncRecord.releaseNum = 0;
         }
@@ -6658,7 +6659,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncType = this.domain.getNcType();
                 super.setHeaderInfo(this.ncRecord);
                 this.dataModified();
-                this.loadUILayoutNc();
+                this.loadUILayoutIdentification();
             }
         } else {
             this.warningMessage = this.vari[0].NC_TYPE_CHANGE_WARNING;

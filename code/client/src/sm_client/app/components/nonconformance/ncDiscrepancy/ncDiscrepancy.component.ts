@@ -9,7 +9,7 @@ import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stat
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import { NcDiscrepancyService } from "./ncDiscrepancy.service";
-import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
+import { getGridInstance, GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -47,6 +47,10 @@ import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservic
 import { StandardDispositionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardDispositionListRequestDTO.model";
 import { NcLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncLetterRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
+import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 
 @Component({
     selector: 'nc-discrepancy',
@@ -54,6 +58,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 })
 export class NcDiscrepancyComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
     @ViewChild('llBomListGrid') llBomListGrid: GridComponent;
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
@@ -80,9 +85,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     @ViewChild("standardDispComments") standardDispCommentsComponent: DxHtmlEditorComponent;
 	
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    autoAssignSerial: any;
-    causeCommentsModel: string;
-    caCommentsModel: string;
 	@ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
     }
@@ -179,6 +181,20 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     loginIdGridData: GApprGroupsToLoginRel[];
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     assignToTemp: string;
+    autoAssignSerial: any;
+    causeCommentsModel: string;
+    caCommentsModel: string;
+    originalNCDrawerView: any;
+    traceGridConfig: TipGridConfig<any>;
+    assignGridConfig: TipGridConfig<any>;
+    isPopup75ModalReadOnly: boolean;
+    serialsMovedToAssignedList: any[];
+    serialsMovedToUnAssignedList: any[];
+    origAssignGridData: any[];
+    origTraceGridData: any[];
+    qtyError: boolean;
+    saveCancelQtyDisable: boolean;
+    moveData: any[];
 
 	constructor(public dataService: DataService, public uiRouter: UIRouter,
         public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -1042,7 +1058,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
         }
         // this.formatDate();
-        this.loadUILayout();
+        this.loadUILayoutDiscrepancy();
     }
 
     populateCodes(): void {
@@ -2677,22 +2693,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     /**Set screen in view only mode */
-    setScreenViewOnly (canEditThisStatus) {
+    setScreenViewOnly(canEditThisStatus: boolean): void {
         this.setIsStatusViewOnly(true, canEditThisStatus);
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
-        $('#ncDesc').attr('contenteditable', false);
-        $('#ncInvestigation').attr('contenteditable', false);
-        setTimeout(()=>{
-            if (this.customDataDivArray) {
-                this.customDataDivArray.map(e =>{
-                    $("#" + e).attr('contenteditable', false);
-                });
-            }
-        });
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView ];
-        super.setScreenViewOnly(combinedArrayOfAllSection);
+        let combinedArrayOfAllSection = [this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView];
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
         this.isQtyReadOnly = true;
     }
 
@@ -2708,16 +2715,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
     }
 
-    getIsStatusViewOnly () {
+    getIsStatusViewOnly(): boolean {
         return this.isStatusViewOnly;
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayout () {
+    loadUILayoutDiscrepancy(): void {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
-            let params = {
+            let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
                 "typeCode":     this.ncType.typeCode,
@@ -2725,30 +2732,30 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result =>{
-                if (result && angular.isString(result.layoutObject)) {
-                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if (result && lodash.isString(result.layoutObject)) {
+                    let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.ncDrawerView, uiLayoutObj.popupView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView ]);
+                        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.ncDrawerView, uiLayoutObj.popupView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView ]);
                         if (uiLayoutObj.generalView) {
-                            this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
+                            this.generalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.subAssyView) {
-                            this.subAssyView = this.mergeUiLayout(uiLayoutObj.subAssyView, this.subAssyView, allSavedElements, allDefaultElements);
+                            this.subAssyView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.subAssyView, this.subAssyView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.standardView) {
-                            this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
+                            this.standardView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.ncDrawerView) {
-                            this.ncDrawerView = this.mergeUiLayout(uiLayoutObj.ncDrawerView, this.ncDrawerView, allSavedElements, allDefaultElements);
+                            this.ncDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.ncDrawerView, this.ncDrawerView, allSavedElements, allDefaultElements);
                             this.originalNCDrawerView = [];
                             this.ncDrawerView.forEach(drawerRecord => {
                                 this.originalNCDrawerView.push(drawerRecord);
                             });
                         }
                         if (uiLayoutObj.popupView) {
-                            this.popupView = this.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+                            this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
                         }
                     }
                 } else {
@@ -2760,9 +2767,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView);
                 let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView ];
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
-                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.resetMemoTextFlags();
-                super.setHeaderInfo(this.ncRecord, this.parentScope);
+                super.setHeaderInfo(this.ncRecord);
                 if (this.isFromNcUIConfig) {
                     this.setScreenViewOnly(true);
                     this.currentLetterScope.letterHighest = '';
@@ -2813,7 +2820,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     || (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WCA" || this.ncRecord.ncStatus == "CLS"
                     || ((this.ncRecord.ncStatus == "WD" || this.ncRecord.ncStatus == "WA" || this.ncRecord.ncStatus == "WCL") && (this.ncPwAdmin.alwEditWoRev == 'F' || this.ncType.editPopupWoReverseWpd == 'F'))
                     || !this.domain.relatedNcTypeAllowsEdit);
-                    if (this.$stateParams.autoDisplayPopup75) {
+                    if (this.stateParams.autoDisplayPopup75) {
                         this.openPopup75();
                     }
                 }
@@ -2844,7 +2851,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             } else if (data.isLocked && this.domain.lockedByOther) {
                                 this.setScreenViewOnly(false);
                                 if (data.lockedBy != this.userData.loginId) {
-                                    let warningMessage = this.generateRecordLockInfoMessage(data);
+                                    let warningMessage = generateRecordLockInfoMessage(this.vari, data);
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
@@ -2860,22 +2867,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 } else if (this.ncLineItem) {
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
                 this.expendOrHideSubAssyPanel();
             });
         });
     }
 
-    getAllAttachmentBarSettings () {
-        let attachmentSettingsArray = [];
-        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.subAssyView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        return attachmentSettingsArray.filter(settings => settings);
-    }
-
-    validatePartNum () {
+    validatePartNum(): void {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         if (ncType.dispPnValidate == "V") {
             let params = {
@@ -2884,9 +2882,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "partNumber":         this.ncLineItem.dispPn
             };
             this.ncDiscrepancyService.validatePartNum(params)
-                .then(data =>{
+                .subscribe(data =>{
                     if (data.message) {
-                        this.lookUpUIElementById.dispPn.drawRedBorder = true;
+                        this.lookUpUIElementById.get("dispPn").drawRedBorder = true;
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
@@ -2894,24 +2892,22 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     /** Save UI layout configuration into the database */
-    saveConfiguration () {
-        // this.saveNcType().then(success => {
-        //     if (success) {
+    saveConfiguration(): void {
         this.domain.setNcType(this.ncTypeSetupDomain.ncType);
         this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
         this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
-        let generalView = this.getViewWithoutDataSources(this.generalView);
-        let subAssyView = this.getViewWithoutDataSources(this.subAssyView);
-        let standardView = this.getViewWithoutDataSources(this.standardView);
-        let ncDrawerView = this.getViewWithoutDataSources(this.ncDrawerView);
-        let popupView = this.getViewWithoutDataSources(this.popupView);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
+        let subAssyView = uiLayoutUtils.getViewWithoutDataSources(this.subAssyView);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
+        let ncDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.ncDrawerView);
+        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
         let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "ncDrawerView": ncDrawerView, "popupView": popupView };
-        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
-        let params = {
+        let params: SaveLayoutRequestDTO = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     ncType,
@@ -2926,12 +2922,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
-        //     }
-        // });
     }
 
-    allocatedDeallocate () {
-        angular.element("#allocateDeallocate").modal('show');
+    allocatedDeallocate(): void {
+        showModal("#allocateDeallocate");
         this.serialsMovedToAssignedList = [];
         this.serialsMovedToUnAssignedList = [];
         this.origAssignGridData = lodash.cloneDeep(this.assignGridData);
@@ -2940,18 +2934,18 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.assignGridConfig = this.getAssignGridConfig();
     }
 
-    clickAllocateDeallocateModalSave() {
+    clickAllocateDeallocateModalSave(): void {
         this.deleteNcSerialCreate(this.serialsMovedToUnAssignedList).then(() => {
             this.insertNcSerialCreate(this.serialsMovedToAssignedList, true);
         });
     }
 
-    closeAllocateDeallocate () {
+    closeAllocateDeallocate(): void {
         this.saveData(false, false);
     }
 
-    getSerialAssignGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+    getSerialAssignGridConfig(): TipGridConfig<any> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.serialAssignGridContainer);
         gridConfig.columns = this.ncDiscrepancyService.getSerialAssignGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -2963,10 +2957,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            var dataGrid = getGridInstance(this.serialAssignGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
+            var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
+                e.component.selectRowsByIndexes([0]);
             }
         };
         gridConfig.onCellClick = (e) => {
@@ -2983,7 +2976,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             e.component.columnOption("dateCode", "allowEditing", false);
 
             let recIndex = this.serialAssignGridData.indexOf(e.data);
-            e.component.selectRowsByIndexes(recIndex);
+            e.component.selectRowsByIndexes([recIndex]);
         };
 
         gridConfig.onRowUpdating = (e) => {
@@ -3007,25 +3000,18 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             this.saveCancelQtyDisable = false;
-            // this.dataModified();
         };
-        // gridConfig['paging'] = {
-        //     pageSize: 5
-        // }
         gridConfig.height = 300;
         gridConfig.scrolling = {
             "mode": "virtual"
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-            //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }
         };
         return gridConfig;
     }
 
-    loadSerialAssignGridWithData () {
+    loadSerialAssignGridWithData(): void {
         this.saveCancelQtyDisable = true;
         this.qtyError = false;
         this.serialAssignGridConfig = this.getSerialAssignGridConfig();
@@ -3033,8 +3019,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     /* Trace grid */
-    getTraceGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+    getTraceGridConfig(): TipGridConfig<any> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.traceGridContainer);
         gridConfig.columns = this.ncDiscrepancyService.getTraceGridColumns(this.vari[0]);
         gridConfig.height = 400;
         gridConfig.selection = {
@@ -3043,18 +3029,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClickForTrace', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.setDataToGlobalVar(e);
+                this.setDataToGlobalVar(e.component.getSelectedRowsData());
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.setDataToGlobalVar(e);
-            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-            //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }
+            this.setDataToGlobalVar(e.component.getSelectedRowsData());
         };
         gridConfig.columnChooser = {
-            "visible": false,
             "enabled": false
         };
 
@@ -3064,8 +3046,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     /* Assign grid */
-    getAssignGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+    getAssignGridConfig(): TipGridConfig<any> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.assignGridContainer);
         gridConfig.columns = this.ncDiscrepancyService.getAssignGridColumns(this.vari[0]);
         gridConfig.height = 400;
         gridConfig.selection = {
@@ -3074,18 +3056,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClickForAssign', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.setDataToGlobalVar(e);
+                this.setDataToGlobalVar(e.component.getSelectedRowsData());
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.setDataToGlobalVar(e);
-            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-            //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }
+            this.setDataToGlobalVar(e.component.getSelectedRowsData());
         };
         gridConfig.columnChooser = {
-            "visible": false,
             "enabled": false
         };
 
@@ -3094,9 +3072,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         return gridConfig;
     }
 
-    setDataToGlobalVar (e) {
-        this.moveData = e.component.getSelectedRowsData();
-        this.eventObjFor = e;
+    setDataToGlobalVar(data: any[]) {
+        this.moveData = data;
     }
 
     moveTraceToAssign () {
@@ -4131,12 +4108,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.tipSharedService.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.serialAssignGridData = lodash.cloneDeep(this.originalSerialAssignGridData);
                 this.saveCancelQtyDisable = true;
-                // super.ncDataWasSaved();
                 return false;
             } else if (this.qtyError) {
-                // this.serialAssignGridData = lodash.cloneDeep(this.originalSerialAssignGridData);
                 this.saveCancelQtyDisable = true;
-                // super.ncDataWasSaved();
                 return false;
             }
         }
