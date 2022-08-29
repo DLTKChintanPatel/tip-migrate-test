@@ -28,6 +28,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.domain = receivingInspectionDomain;
         this.riDomain = receivingInspectionDomain;
         this.isViewOnly = false;
+        this.disableInventoryItemNumberField = false;
         if (this.domain && this.domain.isScreenReadOnly) {
             this.isViewOnly = true;
         }
@@ -254,6 +255,16 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     defaultTraceable() {
+        let inventoryItemNumberCount = this.riTraceGridData.filter((f) => f.inventoryItemNumber == this.inventoryItemNumber);
+        if( inventoryItemNumberCount.length > 0 ) {
+            let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+            let row = dataGrid.getSelectedRowsData();
+            if(row[0].inventoryItemNumber != this.inventoryItemNumber) {
+                this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+        }
         if (this.riTraceGridData) {
             let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
             let rows = dataGrid.getSelectedRowsData();
@@ -378,6 +389,15 @@ class RITraceabilityController extends ReceivingInspectionController {
             if ( e.newData.heatCode ) {
                 e.newData.heatCode = e.newData.heatCode ? e.newData.heatCode.toUpperCase() : null;
             }
+            if(e.newData.inventoryItemNumber) {
+                let gridCountInventoryItemNumber = this.riTraceGridData.filter((f) => f.inventoryItemNumber == e.newData.inventoryItemNumber);
+                if(gridCountInventoryItemNumber.length > 0) {
+                    e.newData.inventoryItemNumber = null;
+                    // Going to need to create a custom warning modal for this.
+                    this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
         };
 
         gridConfig.onRowInserting = ( e ) => {
@@ -391,12 +411,24 @@ class RITraceabilityController extends ReceivingInspectionController {
                 e.data.heatCode = e.data.heatCode ? e.data.heatCode.toUpperCase() : null;
             }
         };
+
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.currentSelectedTrace = e.data;
                 this.changeSelectedRow();
             }
         };
+
+        gridConfig.onSelectionChanged= (e) => {
+            $log.info('onSelectionChanged', e);
+            if(e.selectedRowsData.length > 1) {
+                this.inventoryItemNumber = null;
+                this.disableInventoryItemNumberField = true;
+            } else {
+                this.disableInventoryItemNumberField = false;
+            }
+        };
+
         gridConfig.onEditingStart = (row) => {
             this.currentSelectedTrace = row.data;
             this.changeSelectedRow();
