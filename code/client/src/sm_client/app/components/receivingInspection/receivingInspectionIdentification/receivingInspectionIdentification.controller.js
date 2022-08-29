@@ -1,4 +1,4 @@
-// LINT_TAG BB44F12483DC9EA38A1538BFFBADD44CB60422B9DFA5A8406A29B6DC898351E
+// LINT_TAG CEC2F5FDE4E5A5850531BE63BC1049174CF94FFA001AB65D580CF82B7CEF1B73
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -59,6 +59,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+
         this.fromState = $stateParams.fromState;
         this.receivingInspectionIdentificationService = receivingInspectionIdentificationService;
         this.parentScope = $scope.$parent.$parent.vm;

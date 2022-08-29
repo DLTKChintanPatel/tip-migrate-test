@@ -215,19 +215,19 @@
     <div class="modal-dialog modal-sm" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                {{vm.vari[0].SPLIT_ITEM}}
+                {{vm.vari[0].SPLIT_CURRENT_RECORD_MULTIPLE_SPLIT_WARNING}}
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12 form-inline">
-                        <label>{{vm.vari[0].SPLIT_QUANTITY}}</label>
+                        <label>{{vm.vari[0].NUMBER_OF_SPLIT_RECORDS_TO_CREATE}}</label>
                         <input type="text" validate-number min="0" max="9999" maxlength="4" class="form-control" ng-model="vm.splitQuantity"/>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.splitItemOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.splitItemOk()">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>

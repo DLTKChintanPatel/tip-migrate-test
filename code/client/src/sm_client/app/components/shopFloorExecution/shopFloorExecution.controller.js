@@ -1,4 +1,4 @@
-// LINT_TAG 224FC811B01B084F0056BC46C249D58499C5068D3AAB61286DB299E3F1A7A7FD
+// LINT_TAG 5129E0EF009E9847353E75C707D872E3EE12F41AE5627CB09A4321D9241A99D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -189,6 +189,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.issuedQuantityMap = new Map();
         this.domain.sfeClockWarningShownOnStateChange = false;
         this.ignoreActionItemValidationWhenCompleting = false;
+        this.domain.completionMemoTextCache = null;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -1120,7 +1121,8 @@ class ShopFloorExecutionController extends ComponentController {
         let selectedRow = selectedRowList[0];
 
         this.domain.readonlyOpSteps = this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && (this.domain.selectedWorkOrderData.holdStepOrder < selectedRow.stepOrder
-            || (this.domain.selectedWorkOrderData.holdStepOrder == selectedRow.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub <= selectedRow.stepOrderSub));
+            || (this.domain.selectedWorkOrderData.holdStepOrder == selectedRow.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub <= selectedRow.stepOrderSub))
+            || (this.domain.stepsToDisable && this.domain.stepsToDisable.includes(selectedRow.stepSn));
 
         if (this.isNull(selectedRow.alternateGrp) || selectedRow.operationStatus == 'C' || selectedRow.operationStatus == 'S' || this.domain.readonlyOpSteps) {
             return;
@@ -1485,6 +1487,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
+        self.domain.stepsToDisable = [];
 
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         self.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(rowData.holdStepOrder) && this.isNullOrEmpty(rowData.holdStepOrderSub)) ||
@@ -1749,6 +1752,17 @@ class ShopFloorExecutionController extends ComponentController {
         if (stepsThatAreChangedInApprovedChangeEvent && stepsThatAreChangedInApprovedChangeEvent.length > 0) {
             let mappedOpListModifiedNotApproved = stepsThatAreChangedInApprovedChangeEvent.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
             this.domain.stepsToColor.push(...mappedOpListModifiedNotApproved);
+        }
+    }
+
+    populateStepsToColorForGroups() { 
+        if (this.domain.completeGroupListingData && this.domain.completeGroupListingData.length > 0) {
+            let mappedOpListGroupedNotCompleted = this.domain.completeGroupListingData.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
+            this.domain.stepsToColor.push(...mappedOpListGroupedNotCompleted);
+            for (let i = 0; i < this.domain.completeGroupListingData.length; i++) {
+                this.domain.stepsToDisable.push(this.domain.completeGroupListingData[i].stepSn);
+            }
+            this.refreshSfeOperationQuickGrid();
         }
     }
 
@@ -2670,6 +2684,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            self.setViewTimeHeader(e.selectedRowKeys.length ? e.selectedRowKeys[0] : null);
         };
         gridConfig.export = {
             "enabled": true
@@ -2814,6 +2829,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setViewTimeHeader(data) {
+        if (this.isNull(data)) {
+            this.ctWoNumber = null;
+            this.ctStepOrder = null;
+            this.ctSubStepOrder = null;
+            this.ctOperationCode = null;
+            return;
+        }
+
         this.ctWoNumber = data.workOrder;
         this.ctStepOrder = data.stepOrder;
         this.ctSubStepOrder = data.stepOrderSub;
@@ -4516,7 +4539,7 @@ class ShopFloorExecutionController extends ComponentController {
         // if(this.priorStepOrdersIncomplete()) {
         //     return;
         // }
-
+        this.domain.completionMemoTextCache = [];
         if (!this.domain.workOrderSerializable) {
             if (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0) {
                 this.domain.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -5339,7 +5362,7 @@ class ShopFloorExecutionController extends ComponentController {
                             "whoModifiedStep":       this.userData.loginId,
                             "stepOrder":             operationStepObj.stepOrder,
                             "stepOrderSub":          operationStepObj.stepOrderSub,
-                            "businessUnit":          this.userData.businessUnit,
+                            "businessUnit":          operationStepObj.businessUnit,
                             "routeRev":              operationStepObj.routeRev,
                             "mfgQty":                qtyMfg + this.completionQty > operationStepObj.workOrderQty ? operationStepObj.workOrderQty : qtyMfg + this.completionQty,
                             "partNumber":            workOrderObj.partNumber,
@@ -7388,8 +7411,17 @@ class ShopFloorExecutionController extends ComponentController {
             "rStatus":      'A',
             "mtsn":         mtsn
         };
+
+        let cacheKey = params.businessUnit + '_' + params.moduleType + '_' + params.rStatus + '_' + params.mtsn;
+        if (this.domain.completionMemoTextCache != null && this.domain.completionMemoTextCache[cacheKey]) {
+            $log.info('completionMemoTextCache-HIT', cacheKey);
+            return Promise.resolve(angular.copy(this.domain.completionMemoTextCache[cacheKey]));
+        }
         return this.dataService.getMemoText(params).then(data => {
             if (data.data) {
+                if (this.domain.completionMemoTextCache != null) {
+                    this.domain.completionMemoTextCache[cacheKey] = angular.copy(data.data);
+                }
                 return data.data;
             }
         });
@@ -11365,14 +11397,15 @@ class ShopFloorExecutionController extends ComponentController {
     checkForTimeLapseWarning(isCompletion, fromClockOn, completeAll, groupManagementInfo) {
         var deferred = this.$q.defer();
         let self = this;
-        var params = {
-            "businessUnit": this.userData.businessUnit,
-            "workOrder":    this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
-            "routeRev":     this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.routeRev : groupManagementInfo.routeRev,
-            "moduleName":   "SN"
-        };
-
         let currentStepPk = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord ? this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk : 0 : groupManagementInfo.gworkOrderOperStepsPk;
+
+        var params = {
+            "businessUnit":    this.userData.businessUnit,
+            "workOrder":       this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
+            "routeRev":        this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.routeRev : groupManagementInfo.routeRev,
+            "moduleName":      "SN",
+            "operationStepPk": isCompletion ? currentStepPk : 0
+        };
 
         self.dataService.getTimeLapseWarningData(params).then(data => { //is not a function - Badri
             data = data.data;
@@ -17560,7 +17593,7 @@ class ShopFloorExecutionController extends ComponentController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea': {
                                 if (dataFromDb[i].textMtsn) {
-                                    this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    this.customElementData[dataFromDb[i].elementId] = "";
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementData[dataFromDb[i].elementId] = data.text;
                                         this.customDataCaptureInstView[j].memoTextOriginal = angular.copy(this.customElementData[dataFromDb[i].elementId]);

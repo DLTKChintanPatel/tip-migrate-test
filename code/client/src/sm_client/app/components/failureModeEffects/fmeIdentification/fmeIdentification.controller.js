@@ -1,4 +1,4 @@
-// LINT_TAG B0DB2268FF8DFAB3A776ED0D824E524F0C158CD7579D8CA442EB31CC552BC564
+// LINT_TAG 12C3CB9FACB50EA46F914A11677C921C0EEB9F1217872D6A360E7CA7E9AF5014
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -106,6 +106,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     initializeUILayout() {
         this.loadUILayout().then(() => {
+            this.disableAllValidationIcons();
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.adminDrawerView);
             this.assignUILayoutDataSources(this.criticalView);
@@ -1568,12 +1569,6 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.criticalView);
-            this.disableValidationIcons(this.partView);
-            this.disableValidationIcons(this.standardView);
-        }
         if (this.isFromUIConfig && this.fmeTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,
@@ -1639,6 +1634,14 @@ class FmeIdentificationController extends FailureModeEffectsController {
                     }
                 }
             });
+        }
+    }
+    disableAllValidationIcons() {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.criticalView);
+            this.disableValidationIcons(this.partView);
+            this.disableValidationIcons(this.standardView);
         }
     }
 }

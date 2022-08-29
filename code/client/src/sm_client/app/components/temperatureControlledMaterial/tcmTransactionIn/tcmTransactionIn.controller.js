@@ -1,4 +1,4 @@
-// LINT_TAG 7BCD50CA416ACEFAAFD2115EE351957AF810B371D781588906B96BF193405544
+// LINT_TAG C08085074185CB810FD0EAEAFAF845759DF820D9C681343343556D58A2DF5CDE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -774,7 +774,7 @@ class TcmTransactionInController extends ComponentController {
         let override = false;
         let overrideComments = null;
         let inventoruItemNumberFromOverride;
-        if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0 && this.tempInventoryGridData && 
+        if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0 && this.tempInventoryGridData &&
             this.tempInventoryGridData.length > 0) {
             for (let i = 0; i < storedOverrideInventoryNumber.length; i++) {
                 if (storedOverrideInventoryNumber[i].inventoryItemNumber == this.tempInventoryGridData[0].inventoryItemNumber) {
@@ -791,15 +791,15 @@ class TcmTransactionInController extends ComponentController {
         if (override == true && window.localStorage.getItem('overriddenFor') == this.userData.loginId && this.tempInventoryGridData &&
             this.tempInventoryGridData.length > 0 && this.tempInventoryGridData[0].inventoryItemNumber == inventoruItemNumberFromOverride &&
             overrideComments) {
-            saveAttachmentBars([this.resultsAttachSettings]).then(() => {
+            saveAttachmentBars([ this.resultsAttachSettings ]).then(() => {
                 let params = {
-                    "modLinkFrom": "TCM_INVENTORY",
+                    "modLinkFrom":           "TCM_INVENTORY",
                     "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
-                    "whoApproved": window.localStorage.getItem("whoApproved") ? window.localStorage.getItem("whoApproved") : this.userData.supervisor,
-                    "overriddenFor": this.userData.loginId,
-                    "businessUnit": this.userData.businessUnit,
-                    "comments": overrideComments,
-                    "inventoryItemNumber": this.tempInventoryGridData[0].inventoryItemNumber
+                    "whoApproved":           window.localStorage.getItem("whoApproved") ? window.localStorage.getItem("whoApproved") : this.userData.supervisor,
+                    "overriddenFor":         this.userData.loginId,
+                    "businessUnit":          this.userData.businessUnit,
+                    "comments":              overrideComments,
+                    "inventoryItemNumber":   this.tempInventoryGridData[0].inventoryItemNumber
                 };
                 let flag = true;
                 for (let i in this.materialExpirSupOverrides) {
@@ -980,7 +980,7 @@ class TcmTransactionInController extends ComponentController {
     }
 
     splitItemOk() {
-        if (this.splitQuantity > 1) {
+        if (this.splitQuantity > 0) {
             let params = {
                 "inventory":    this.currentSelectedRecord,
                 "splitNumber":  this.splitQuantity,
