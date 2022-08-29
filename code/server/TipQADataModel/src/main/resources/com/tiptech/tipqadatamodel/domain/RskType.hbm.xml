@@ -1322,6 +1322,27 @@
                 <comment>Allow generation of CA documents from within RSK Task Plan.</comment>
             </column>
         </property>
+
+        <property name="riskPriorityLowReEvalReq" type="string">
+            <column length="1" name="RISK_PRIORITY_LOW_RE_EVAL_REQ" not-null="true" default="'F'">
+                <comment>The parameter indicates whether a Re-Evaluation is required for Risk Priority Low.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityMedReEvalReq" type="string">
+            <column length="1" name="RISK_PRIORITY_MED_RE_EVAL_REQ" not-null="true" default="'F'">
+                <comment>The parameter indicates whether a Re-Evaluation is required for Risk Priority Medium.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityHighReEvalReq" type="string">
+            <column length="1" name="RISK_PRIORITY_HIGH_RE_EVAL_REQ" not-null="true" default="'F'">
+                <comment>The parameter indicates whether a Re-Evaluation is required for Risk Priority High.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityExtrReEvalReq" type="string">
+            <column length="1" name="RISK_PRIORITY_EXTR_RE_EVAL_REQ" not-null="true" default="'F'">
+                <comment>The parameter indicates whether a Re-Evaluation is required for Risk Priority Extra.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

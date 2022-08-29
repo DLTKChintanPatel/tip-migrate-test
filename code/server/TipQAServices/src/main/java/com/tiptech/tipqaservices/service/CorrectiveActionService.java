@@ -1,4 +1,4 @@
-// LINT_TAG 357827DC917430F115E735B588E6E51364AA3FF2F3FF10B766592F62BA9C3190
+// LINT_TAG 9FD28592A1920262098AD2BE89F47CDB690D408C591691CDF12FC1C6BA0CF8F0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
+import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
@@ -447,6 +448,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private UserSettingsService userSettingsService;
+
+    @Autowired
+    private QueryDAO queryDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -630,7 +634,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
     }
 
-    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+    public void specialHandlingJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
 
@@ -4584,5 +4588,31 @@ public class CorrectiveActionService extends BaseDAO {
         correctiveActionDAO.saveOrUpdate(caAging);
         response.setCaAging(caAging);
         return response;
+    }
+    public String getSpcialHandlingTableAndColumn(String specialFieldName) {
+        String tableAndColumn="";
+        switch (specialFieldName) {
+            case "SHAND_REVISED_BY":
+                tableAndColumn="CORRECT.WHO_MODIFIED";
+                break;
+            case "SHAND_DATE_REVISED":
+                tableAndColumn="CORRECT.DATE_MODIFIED";
+                break;
+            default:
+                break;
+        }
+        return tableAndColumn;
+    }
+
+    public Map<String,String> specialHandlingTabColNames(String module) {
+        List<String> allSpecialFields = queryDAO.getSpecialFieldsByModule(module);
+        Map<String,String> tabColNameMap = new HashMap<>();
+        for (String fieldName : allSpecialFields) {
+            String tableAndColumn=getSpcialHandlingTableAndColumn(fieldName);
+            if (!isNullorEmpty(tableAndColumn)) {
+                tabColNameMap.put(fieldName,tableAndColumn);
+            }
+        }
+        return tabColNameMap;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F698AB1E02DF4D35618C3DEFDAC56FC6581C000E592D74FD71602F36D7234EBA
+// LINT_TAG 3B25E3F0E589C8F974BB14704B3B199740E727D84CA90FA7B87BBEDFD6638531
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -758,7 +758,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         logger.trace("About to save the WO record in STG WORK_ORDER Table : "+ stgWorkOrder);
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logs);
                         logger.trace("About to process WO Subagent as lot code. And the STG WO Save response is : "+ response);
-                        processSubAgentWoAsLotCode(snSetup, stgWorkOrder, interfaceAgentLogDTO);
+                        processSubAgentWoAsLotCode(snSetup, stgWorkOrder, interfaceAgentLogDTO, agentOptions);
                         logger.trace("Done reviewing and processing WO Subagent as lot code and about to review and process WOSNAssign");
                         // WO SN Assign
                         if (agentOptions != null && agentOptions.activateWorkOrderSNAssign != null && agentOptions.activateWorkOrderSNAssign && isNull(subAgentWorkOrder)) {
@@ -1301,7 +1301,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgSerialAssign.setHostLastImportDate(dateUtils.getCurrentUTCDate());
     }
 
-    public Boolean processSubAgentWoAsLotCode(SnSetup snSetup, StgWorkOrder workOrder, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    public Boolean processSubAgentWoAsLotCode(SnSetup snSetup, StgWorkOrder workOrder, InterfaceAgentLogDTO interfaceAgentLogDTO,
+                                              DeltekToQAOptions agentOptions) throws Exception {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
@@ -1317,6 +1318,18 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     (itemMaster != null) && "T".equals(itemMaster.getConfigurationRequired()) &&
                     "T".equals(itemMaster.getTraceByLotCode()) &&
                     "F".equals(itemMaster.getTraceBySerialNumber());
+
+            //if the parameters are set to run the lot code agent, we need to check to make sure we are not bringing the
+            //traceability from the host.  If traceability is coming from the host, we should use that and not run the
+            //lot code agent logic
+            if (shouldRunLotCodeAgent) {
+                SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+                String viewStr = "TIPQA_WO_TRANSACT_ASSIGN_V";
+                String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
+                List<Object[]> hostSnAssignExists = interfaceDeltekToTipQaDAO.getHostSnAssignExists(sessionFactoryDeltek, agentOptions,
+                        viewName, agentInfo, workOrder.getWorkOrder(), workOrder.getPartNumber());
+                shouldRunLotCodeAgent = hostSnAssignExists == null || hostSnAssignExists.isEmpty();
+            }
 
             if (shouldRunLotCodeAgent) {
                 StgSerialAssign stgSerialAssign = new StgSerialAssign();

@@ -1,4 +1,4 @@
-// LINT_TAG 7EFB59294C98DF378DF11CDC09EAF73CCD5ED3CEFA0C353A37532D607F95E1E5
+// LINT_TAG 1261D61040ED10986AEA6DF1CDBE44816B25CCE9A2083AA8C53BD835E349A56A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -454,14 +454,17 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return querySingle(TcmTransaction.class, conditions); // there will be only one active transaction out record for an inventory item number
     }
 
-    public TcmTransaction getHighestSnTcmTransactionRecord(String inventoryItemNumber, String workOrder, List<String> buList) {
+    public TcmTransaction getHighestSnTcmTransactionRecord(String inventoryItemNumber, String workOrder, String partNumber, List<String> buList) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
         if(!StringHelper.isNullorEmpty(workOrder)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, "workOrder", null));
         }
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "transactionSn"));
         List<TcmTransaction> responseList = queryList(TcmTransaction.class, conditions, orderConditions);
         return responseList != null && !responseList.isEmpty() ? responseList.get(0) : null;

@@ -1,4 +1,4 @@
-// LINT_TAG 95215864CB4ACF5890057970A8126E1BD6F9455A4F76A3948758D99FEF08CFDF
+// LINT_TAG 2CD78A6E587258A4149449A3979047AE3D694AB9D8450A921F8D8A43BFE23217
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -290,6 +290,12 @@ public class TemperatureControlledMaterialService {
                         success = false;
                         response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_IN");
                         response.setErrorValue(invStatus.getTitle());
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if(!"WorkOrder".equals(req.getTransactionType()) && isNull(record.getShelfLifeExpirationDate()) && isNullorEmpty(record.getPreReleaseNumber())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEM_NUMBER_CANNOT_BE_TRANSACTED_WITH_NO_SHELF_LIFE_EXPIRATION_DATE_WITH_A_PRE_RELEASE_NUMBER_ENTERED_AUTHORIZING_THE_USE");
                         response.setTakeConfirmation(false);
                         break;
                     }
@@ -627,6 +633,12 @@ public class TemperatureControlledMaterialService {
                         response.setTakeConfirmation(false);
                         break;
                     }
+                    if(!"WorkOrder".equals(req.getTransactionType()) && isNull(record.getShelfLifeExpirationDate()) && isNullorEmpty(record.getPreReleaseNumber())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEM_NUMBER_CANNOT_BE_TRANSACTED_WITH_NO_SHELF_LIFE_EXPIRATION_DATE_WITH_A_PRE_RELEASE_NUMBER_ENTERED_AUTHORIZING_THE_USE");
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
                 }
                 responseInventoryRecordList.add(record);
 
@@ -917,10 +929,10 @@ public class TemperatureControlledMaterialService {
             }
         }
 
-        if (req.getSplitNumber() > 1) {
+        if (req.getSplitNumber() > 0) {
             long alreadyUsedAlphabet = tcmInventoryDAO.getLatestAlphabetForInventorySplit(req.getInventory().getBusinessUnit()
                                                                                         ,req.getInventory().getInventoryItemNumber());
-            for (long i = 1; i < req.getSplitNumber(); i++) {
+            for (long i = 1; i <= req.getSplitNumber(); i++) {
                 TcmInventory newInventoryRecord = new TcmInventory();
                 IMInventoryTransactionRecordDTO iMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
                 BeanUtils.copyProperties(inventoryRecord, newInventoryRecord);

@@ -1,4 +1,4 @@
-// LINT_TAG 4DFDF769321BB81B38E678B667E69629733474C241657AB7713F9D14028D5AAF
+// LINT_TAG D1111C969B9252E1EECC095A5816281D6BD9D89B37D6A5AAFA266DD1029B43EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1208,7 +1208,7 @@ public class ReportService {
 
         if (!isNull(customData) && customData.getTextMtsn() > 0L) {
             MemoRequestDTO memoReq = memoService.createMemoRequestDTO("SN", customData.getTextMtsn(), customData.getBusinessUnit());
-            textBoxAndAttachmentTypeDTO.setTextBoxValue(memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml());
+            textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml()));
         }
 
         textBoxAndAttachmentTypeDTOList.add(textBoxAndAttachmentTypeDTO);

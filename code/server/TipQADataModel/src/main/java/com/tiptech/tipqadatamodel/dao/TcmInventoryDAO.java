@@ -1,4 +1,4 @@
-// LINT_TAG 975AF1C1E5FB5A2FA009F31E15796253B0ADC202785B29686D13DC50A2DF8071
+// LINT_TAG C204A76A3E7109F9DD37EC4E4DD7FA1C19D264F8FAA08DABC041C58B3546039B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -721,7 +721,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, ");
         sql.append("       IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST, ");
         sql.append("       SN_BOM_LOWER.LL_QUANTITY, ");
-        sql.append("       TCM_INVENTORY.LIFE_LIMIT_EXP_DATE ");
+        sql.append("       TCM_INVENTORY.LIFE_LIMIT_EXP_DATE, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.REM_ROOM_MIN_AT_CURE ");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
@@ -991,7 +992,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER ");
         sql.append("        AND G_VENDOR.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY");
-        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
+        //TWJ-8298 View transaction screen is not loading data from item master
+        sql.append("        ON TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
+        sql.append("        AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
         sql.append("        LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
         sql.append("        ON G_ITEM_MASTER.PART_NUMBER =  TCM_TRANSACTION.PART_NUMBER ");
@@ -1101,7 +1104,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ");
         sql.append("        IM_MATERIAL_ALLOCATION.REM_HANDLING_LIFE_MIN_CURE, ");
         sql.append("        IM_MATERIAL_ALLOCATION.TRANSACTION_SN, ");
-        sql.append("        TCM_TRANSACTION.DATE_REVISED ");
+        sql.append("        TCM_TRANSACTION.DATE_REVISED, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REM_ROOM_MIN_AT_CURE ");
 
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
@@ -1112,9 +1116,12 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" \n");
         
         sql.append("        FROM IM_MATERIAL_ALLOCATION ");
+        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("        ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
         sql.append("        LEFT JOIN TCM_INVENTORY ");
         sql.append("        ON TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        AND TCM_INVENTORY.PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER  ");
         sql.append("        LEFT JOIN RI_PO_LINE_ITEM RI_PO_LINE_ITEM ");
         sql.append("        ON RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER ");
         sql.append("        AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
@@ -1136,8 +1143,6 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN TCM_TRANSACTION ");
         sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = IM_MATERIAL_ALLOCATION.TRANSACTION_SN ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ");
-        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
-        sql.append("        ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
 
         for (String join : qOptions.getJoins()) {
             sql.append(join);
@@ -2120,5 +2125,39 @@ public class TcmInventoryDAO extends BaseDAO{
         }
 
         return results;
+    }
+
+    @Transactional
+    public List<MaterialAllocationDTO> getMaterialAllocationsWithDetailByPkList(List<Long> materialAllocationPkList) {
+        List<MaterialAllocationDTO> response = new ArrayList<>();
+        if (materialAllocationPkList.isEmpty()) {
+            return response;
+        }
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, \n");
+        sql.append("    TCM_TRANSACTION.ROOM_TEMP_EXPIRATION \n");
+        sql.append("FROM IM_MATERIAL_ALLOCATION \n");
+        sql.append("LEFT JOIN TCM_TRANSACTION \n");
+        sql.append("    ON TCM_TRANSACTION.TRANSACTION_SN = IM_MATERIAL_ALLOCATION.TRANSACTION_SN \n");
+        sql.append("    AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT \n");
+        sql.append("    AND TCM_TRANSACTION.R_STATUS = 'A' \n");
+        sql.append("WHERE IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK IN ( :materialAllocationPkList ) \n");
+        sql.append("ORDER BY IM_MATERIAL_ALLOCATION_PK ASC ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("materialAllocationPkList", materialAllocationPkList);
+
+        List<Object[]> queryResponse = query.list();
+        for(Object[] element: queryResponse){
+            MaterialAllocationDTO newRecord = new MaterialAllocationDTO();
+            int i = 0;
+            newRecord.setImMaterialAllocationPk(((Number)element[i++]).longValue());
+            newRecord.setRoomTemperatureExpirationDate((Date) element[i++]);
+            response.add(newRecord);
+        };
+
+        return response;
     }
 }

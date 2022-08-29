@@ -1,4 +1,4 @@
-// LINT_TAG 9B205A73B48C8CE722BBCD44EE3CCCE6D57939C12E867DA4421AC658408B0DAA
+// LINT_TAG 16554AB880FAA02E8964E914F7A0D824647E0A480D2A103C941C04D3DA6DCB82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,6 +142,7 @@ import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpCodeSpecificSerializedGroupCreateInfoDTO;
@@ -3819,6 +3820,13 @@ public class ShopFloorService {
     public WoOperationStepCompletionQtyUpdateResponseDTO updateWoOperationStepBasedOnCompletionQty(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         List<SnAssetCustomData> assetCustomDataList = findSnAssetCustomDataRecordsFromCustomElementDataList(request.getCustomElementsData(), request.getBatchNumber());
+        GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit());
+        //Updating route revision is necessary for the case when the work order or the operation steps get updated elsewhere while current user was working on shop floor
+        //in that case, the client side will send out backdated route revision which will cause issue
+        long latestRouteRev = gWorkOrder != null ? gWorkOrder.getRouteRev().longValue() : request.getRouteRev();
+        logger.error("TCS-2246: Route revision sent from ui: " + request.getRouteRev() + ", latest route revision from api: " + latestRouteRev);
+        request.setRouteRev(latestRouteRev);
+        request.getWorkOrderOperationStep().setRouteRev(latestRouteRev);
         if(request.isSerializedWorkOrder()){
             response= serializedWoCompletionUpdate(request, assetCustomDataList);
         }
@@ -4260,6 +4268,15 @@ public class ShopFloorService {
     private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(Session session, WoOperationStepCompletionQtyUpdateRequestDTO request, WoOperationStepCompletionQtyUpdateResponseDTO response) throws SQLException, Exception{
         logger.debug("QARBON start update mfg qty and status");
         boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep(), session);
+        if(!success) {
+            //As operation update failed, we are not gonna proceed with the followings
+            //throwing exception to rollback all the operations performed before
+            logger.error("TCS-2246: The application could not update the operation step");
+            logger.error("TCS-2246: Work order: " + request.getWorkOrderOperationStep().getWorkOrder() + ", step order: " + request.getWorkOrderOperationStep().getStepOrder()
+                + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub() + ", business unit: " + request.getWorkOrderOperationStep().getBusinessUnit()
+                + ", route_rev: " + request.getWorkOrderOperationStep().getRouteRev());
+            throw new Exception("OPERATION_STEP_UPDATE_FAILED");
+        }
         logger.debug("QARBON end update mfg qty and status");
         UpdateWorkOrderOperationStepsRequestDTO completedParentOpStep = checkUpdateParentOperation(request.getWorkOrderOperationStep(), session);
         boolean isParentOpStepCompleted = !isNullorEmpty(completedParentOpStep.getOperationCode()) && "C".equals(completedParentOpStep.getOperationStatus());
@@ -5897,6 +5914,9 @@ public class ShopFloorService {
         TimeLapseWarningDataResponseDTO response = new TimeLapseWarningDataResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()),  0, "F");
+        if (request.getOperationStepPk() != 0) {
+            operationList = operationList.stream().filter(op -> op.getGWorkOrderOperStepsPk() == request.getOperationStepPk()).collect(Collectors.toList());
+        }
         List<TimeLapseOperationDataForAllBatchesResponseDTO> eventList = new ArrayList<>();
         List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys = new ArrayList<>();
         for(WorkOrderOperationsResponseDTO operation : operationList){
@@ -6749,6 +6769,8 @@ public class ShopFloorService {
                 : tcmInventoryDAO.getMaterialAllocationByWorkOrder(workOrder, businessUnit);
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
+        List<MaterialAllocationDTO> materialAllocationDetailList = tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
+                materialAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList());
         for(ImMaterialAllocation matAllocRecord : materialAllocations) {
             if("T".equals(matAllocRecord.getIsCured())) {
                 //if the material is already cured, then do nothing
@@ -6759,7 +6781,7 @@ public class ShopFloorService {
                 needToUpdate = performMatHandlingLifeFunc(session, matAllocRecord, now);
             }
             if(initiateMarkAsCuredFunc) {
-                needToUpdate = performMarkAsCuredFuncBasedOnAssetDataUponOpComp(matAllocRecord, now, whoModified);
+                needToUpdate = performMarkAsCuredFuncBasedOnAssetDataUponOpComp(matAllocRecord, now, whoModified, materialAllocationDetailList);
             }
             if(needToUpdate) {
                 matAllocRecord.setDateModified(now);
@@ -6769,8 +6791,9 @@ public class ShopFloorService {
         }
     }
 
-    public boolean performMarkAsCuredFuncBasedOnAssetDataUponOpComp(ImMaterialAllocation matAllocRecToUpdate, Date now, String whoModified) {
-        setMaterialAllocCuredFields(matAllocRecToUpdate, now, whoModified);
+    public boolean performMarkAsCuredFuncBasedOnAssetDataUponOpComp(ImMaterialAllocation matAllocRecToUpdate, Date now, String whoModified,
+                                                                    List<MaterialAllocationDTO> materialAllocationDetailList) {
+        setMaterialAllocCuredFields(matAllocRecToUpdate, now, whoModified, materialAllocationDetailList);
         Date matHandlingLifeExpDate = matAllocRecToUpdate.getMatHandlingExpLifeDate();
         if(matHandlingLifeExpDate != null) {
             matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matHandlingLifeExpDate));
@@ -6831,23 +6854,33 @@ public class ShopFloorService {
         if(request.getAllocationToCure() != null && request.getAllocationToCure().size() > 0) {
             associatedAllocations.addAll(request.getAllocationToCure());
         }
+        List<MaterialAllocationDTO> materialAllocationDetailList = tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
+                associatedAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList());
         if(associatedAllocations != null && associatedAllocations.size() > 0) {
             for(ImMaterialAllocation material : associatedAllocations) {
                 ImMaterialAllocation matAllocRecordFromUpdateQueue = matAllocsToBeUpdated.stream().filter(matAlloc -> matAlloc.getImMaterialAllocationPk() == material.getImMaterialAllocationPk())
                         .findAny().orElse(null);
                 if(matAllocRecordFromUpdateQueue != null) {
-                    setMaterialAllocCuredFields(matAllocRecordFromUpdateQueue, now, whoModified);
+                    setMaterialAllocCuredFields(matAllocRecordFromUpdateQueue, now, whoModified, materialAllocationDetailList);
                 } else {
-                    setMaterialAllocCuredFields(material, now, whoModified);
+                    setMaterialAllocCuredFields(material, now, whoModified, materialAllocationDetailList);
                     matAllocsToBeUpdated.add(material);
                 }
             }
         }
     }
 
-    public void setMaterialAllocCuredFields(ImMaterialAllocation materialAllocation, Date now, String whoModified) {
+    public void setMaterialAllocCuredFields(ImMaterialAllocation materialAllocation, Date now, String whoModified,
+                                            List<MaterialAllocationDTO> materialAllocationDetailList) {
         materialAllocation.setIsCured("T");
         materialAllocation.setDateCured(now);
+        MaterialAllocationDTO recordDetails = materialAllocationDetailList.stream().filter(item ->
+                item.getImMaterialAllocationPk() == materialAllocation.getImMaterialAllocationPk())
+                .findAny().orElse(null);
+        if (recordDetails != null && recordDetails.getRoomTemperatureExpirationDate() != null) {
+            long remRoomMin = com.tiptech.tipqadatamodel.util.DateUtils.getDifferenceBetweenDatesInMinutes(materialAllocation.getDateCured(), recordDetails.getRoomTemperatureExpirationDate());
+            materialAllocation.setRemRoomMinAtCure(remRoomMin);
+        }
         materialAllocation.setCureLoginId(whoModified);
     }
 
@@ -7655,7 +7688,11 @@ public class ShopFloorService {
     public DataSegmentExportListResponseDTO getDataSegmentExportListing(QueryRequestDTO request) throws Exception{
         DataSegmentExportListResponseDTO response = new DataSegmentExportListResponseDTO();
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        List<DataSegmentExportDTO> segmentListing = shopFloorDAO.getDataSegmentExportListing(qOptions, userInfo.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<DataSegmentExportDTO> segmentListing = shopFloorDAO.getDataSegmentExportListing(qOptions, userInfo.getBusinessUnit(), businessUnitList);
+        for(DataSegmentExportDTO segment : segmentListing) {
+           timeZoneConvertService.convertTimeZoneForDataSegmentExport(segment);
+        }
         deriveDataSegmentSpecificFieldsFromSegmentListing(segmentListing);
         response.setDataSegmentListing(segmentListing);
         return response;

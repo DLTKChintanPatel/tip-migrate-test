@@ -1,4 +1,4 @@
-// LINT_TAG 1C355376AC341EF0659CF4D4DDDC64786576FAD0C4857D756883A2F65A2259D2
+// LINT_TAG A26773F003C10F018592EC41544DFA38EECAD0F41F0870A497038D838B296D28
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -37,7 +37,7 @@ public class ImMaterialAllocation {
     private Long remHandlingLifeMinCure;
     private Long transactionSn;
     private String partNumber;
-
+    private Long remRoomMinAtCure;
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
@@ -213,7 +213,13 @@ public class ImMaterialAllocation {
         this.partNumber = partNumber;
     }
 
+    public Long getRemRoomMinAtCure() {
+        return remRoomMinAtCure;
+    }
 
+    public void setRemRoomMinAtCure(Long remRoomMinAtCure) {
+        this.remRoomMinAtCure = remRoomMinAtCure;
+    }
 
     @Override
     public String toString() {
@@ -238,6 +244,7 @@ public class ImMaterialAllocation {
                 ", matHandlingExpLifeDate=" + matHandlingExpLifeDate +
                 ", remHandlingLifeMinCure=" + remHandlingLifeMinCure +
                 ", transactionSn=" + transactionSn +
+                ", remRoomMinAtCure=" + remRoomMinAtCure +
                 '}';
     }
 }

@@ -13,12 +13,13 @@ public class RcminspInsplnrejRejectioninf {
     private String rejLocId;
     private String rejRsnCd;
     private String scrpRsnCd;
-    private EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE transType;
+    private EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE transTypeMergeInsert;
     private BigDecimal quantity;
 
     public String getXmlString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"%transType%\">\n");
+        //sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"MERGE\">\n");
+        sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"%transTypeMergeInsert%\">\n");
         sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>%rcminspInsplnrejRejectioninfRejQty%</RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>\n");
 
         if(!StringHelper.isNullorEmpty(sOpRejDispnCd)){
@@ -38,7 +39,7 @@ public class RcminspInsplnrejRejectioninf {
         }
         sb.append(" </RCMINSP_INSPLNREJ_REJECTIONINF>\n");
         String xmlString  = sb.toString();
-        xmlString = xmlString.replaceAll("%transType%", transType.getValue());
+        xmlString = xmlString.replaceAll("%transTypeMergeInsert%", transTypeMergeInsert.getValue());
         if(!StringHelper.isNullorEmpty(rcminspInsplnrejRejectioninfRejQty)) {
             xmlString = xmlString.replaceAll("%rcminspInsplnrejRejectioninfRejQty%", rcminspInsplnrejRejectioninfRejQty);
         }
@@ -108,12 +109,12 @@ public class RcminspInsplnrejRejectioninf {
         this.scrpRsnCd = scrpRsnCd;
     }
 
-    public EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE getTransType() {
-        return transType;
+    public EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE getTransTypeMergeInsert() {
+        return transTypeMergeInsert;
     }
 
-    public void setTransType(EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE transType) {
-        this.transType = transType;
+    public void setTransTypeMergeInsert(EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE transType) {
+        this.transTypeMergeInsert = transType;
     }
 
     public BigDecimal getQuantity() {

@@ -1,4 +1,4 @@
-// LINT_TAG B0C0468ADF4AFFBF32FDD41791D2D118E0AD025E379BFC312E606B311080EB7
+// LINT_TAG 63FDFD1085AB3BDCD9872645A05F79168F8EEF95DED2C7705B39360CD01B5987
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -1576,12 +1576,11 @@ public class TrainingManagementDAO extends BaseDAO {
         return queryList(TmPersonnel.class, conditions);
     }
 
-    public TmPersonnel getActiveTmPersonnelByPersonnelId(String personnelId, String loginId) {
+    public List<TmPersonnel> getActiveTmPersonnelByPersonnelId(String personnelId) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
-        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        return querySingle(TmPersonnel.class, conditions);
+        return queryList(TmPersonnel.class, conditions);
     }
 
     public GSkillsToEmp getGSkillsToEmpByPk(long gSkillsToEmpPk) {
