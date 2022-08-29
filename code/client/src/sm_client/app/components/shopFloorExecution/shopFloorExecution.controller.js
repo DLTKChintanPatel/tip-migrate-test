@@ -1,4 +1,4 @@
-// LINT_TAG D96DC9F3C841B7F660B6EB663820262B448431BD89AD27F4924D498463BB65F1
+// LINT_TAG 708CF07B9377C46703EF4EB952B3C70951810845EE7BEBE2627CE68B65FE8B9C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2831,6 +2831,13 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setViewTimeHeader(data) {
+        if (this.isNull(data)) {
+            this.ctWoNumber = null;
+            this.ctStepOrder = null;
+            this.ctSubStepOrder = null;
+            this.ctOperationCode = null;
+            return;
+        }
         this.ctWoNumber = data.workOrder;
         this.ctStepOrder = data.stepOrder;
         this.ctSubStepOrder = data.stepOrderSub;
