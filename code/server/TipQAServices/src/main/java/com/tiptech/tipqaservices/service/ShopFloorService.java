@@ -1,4 +1,4 @@
-// LINT_TAG C57459E1BB121A094C92EA2A506F877D9E7FF85C7F0E50348B5ED0449AE1E7F2
+// LINT_TAG 3CC7BE35CFACBAC01A114B4B24FB25A26FDC8B82B42C709CA9CB58109913157C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3820,6 +3820,7 @@ public class ShopFloorService {
     public WoOperationStepCompletionQtyUpdateResponseDTO updateWoOperationStepBasedOnCompletionQty(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         List<SnAssetCustomData> assetCustomDataList = findSnAssetCustomDataRecordsFromCustomElementDataList(request.getCustomElementsData(), request.getBatchNumber());
+        List<SnCustomData> undefinedAssetCustomDataList = findUndefinedAssetCustomDataRecordsFromCustomElementDataList(request.getCustomElementsData(), request.getBatchNumber());
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit());
         //Updating route revision is necessary for the case when the work order or the operation steps get updated elsewhere while current user was working on shop floor
         //in that case, the client side will send out backdated route revision which will cause issue
@@ -3828,10 +3829,10 @@ public class ShopFloorService {
         request.setRouteRev(latestRouteRev);
         request.getWorkOrderOperationStep().setRouteRev(latestRouteRev);
         if(request.isSerializedWorkOrder()){
-            response= serializedWoCompletionUpdate(request, assetCustomDataList);
+            response= serializedWoCompletionUpdate(request, assetCustomDataList, undefinedAssetCustomDataList);
         }
         else {//non-serialized WO
-            response = nonSNWoCompletionUpdate(request, assetCustomDataList);
+            response = nonSNWoCompletionUpdate(request, assetCustomDataList, undefinedAssetCustomDataList);
         }
         return response;
     }
@@ -3872,7 +3873,7 @@ public class ShopFloorService {
         return totalIncompleteSteps > 1 ? false : true ;
     }
 
-    private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList) throws Exception{
+    private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList, List<SnCustomData> undefinedAssetCustomDataList) throws Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         logger.debug("QARBON start serializedWoCompletionUpdate");
         WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(request.getWorkOrderOperationStep().getWorkOrder(),
@@ -3892,7 +3893,7 @@ public class ShopFloorService {
                 logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
                 this.updateSnTransToSpecificInstructionRelation(request, session);
                 logger.debug("QARBON end updateSnTransToSpecificInstructionRelation start updateMaterialAllocationOnOpcompletion");
-                updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, true, session);
+                updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, true, session, undefinedAssetCustomDataList);
                 logger.debug("QARBON end updateMaterialAllocationOnOpcompletion");
                 logger.debug("QARBON end 2026 catch block");
                 
@@ -4111,11 +4112,11 @@ public class ShopFloorService {
         return null;
     }
 
-    public void updateMaterialAllocationOnOpcompletion(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList, boolean performMarkCured, Session session) {
+    public void updateMaterialAllocationOnOpcompletion(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList, boolean performMarkCured, Session session, List<SnCustomData> undefinedAssetCustomDataList) {
         //TODO: need to discuss
         List<ImMaterialAllocation> materialAllocationsToBeUpdated = new ArrayList<>();
         boolean markAsCuredPerformed = initiateMateAllocUpdateBasedOnAssocaitedAssetDataSegments(request.getWorkOrderOperationStep().getWorkOrder(),
-                request.getWorkOrderOperationStep().getBusinessUnit(), assetCustomDataList, materialAllocationsToBeUpdated, session);
+                request.getWorkOrderOperationStep().getBusinessUnit(), assetCustomDataList, materialAllocationsToBeUpdated, session, undefinedAssetCustomDataList);
         if(!markAsCuredPerformed && performMarkCured) {
             this.markMaterialAllocationAsCured(session, request, materialAllocationsToBeUpdated);
         }
@@ -4135,7 +4136,7 @@ public class ShopFloorService {
         return response;
     }
 
-    private WoOperationStepCompletionQtyUpdateResponseDTO nonSNWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList) throws SQLException, Exception{
+    private WoOperationStepCompletionQtyUpdateResponseDTO nonSNWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList, List<SnCustomData> undefinedAssetCustomDataList) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         logger.debug("QARBON start nonWoCompletionUpdate");
         WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(request.getWorkOrderOperationStep().getWorkOrder(),
@@ -4154,7 +4155,7 @@ public class ShopFloorService {
                 logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
                 this.updateSnTransToSpecificInstructionRelation(request, session);
                 logger.debug("QARBON end updateSnTransToSpecificInstructionRelation start updateMaterialAllocationOnOpcompletion");
-                updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, false, session);
+                updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, false, session, undefinedAssetCustomDataList);
                 logger.debug("QARBON end updateMaterialAllocationOnOpcompletion");
                 logger.debug("QARBON end 2026 catch block");
                 SnTransHist snTransHistRecord = new SnTransHist();
@@ -6720,6 +6721,16 @@ public class ShopFloorService {
         return assetCustomDataList;
     }
 
+    public List<SnCustomData> findUndefinedAssetCustomDataRecordsFromCustomElementDataList(List <SnCustomData> customElementsData, String batchNumber) {
+        List<SnCustomData> undefinedAssetCustomDataList = new ArrayList<>();
+        customElementsData = customElementsData.stream().filter(record -> (batchNumber == null || batchNumber.equals(record.getBatchNumber()))).collect(Collectors.toList());
+        List<Long> customElementPks = customElementsData.stream().map(SnCustomData :: getSnCustomDataPk).collect(Collectors.toList());
+        if(!customElementPks.isEmpty()) {
+            undefinedAssetCustomDataList.addAll(shopFloorDAO.getUndefinedAssetCustomDataListBySnCustomPkList(customElementPks));
+        }
+        return undefinedAssetCustomDataList;
+    }
+
     public void updateToolUsageForAssetNumber(WoOperationStepCompletionQtyUpdateRequestDTO request, Session session) throws Exception {
         for (SnCustomData elementData : request.getCustomElementsData()) {
             GUiElements element = customElementDao.getGUiElementOfSpecificRevision(session, elementData.getElementId(), elementData.getRevision());
@@ -6765,9 +6776,10 @@ public class ShopFloorService {
 
 
     public boolean initiateMateAllocUpdateBasedOnAssocaitedAssetDataSegments(String workOrder, String businessUnit, List<SnAssetCustomData> assetCustomDataList, 
-                                                                             List<ImMaterialAllocation> materialAllocationToUpdate, Session session) {
+                                                                             List<ImMaterialAllocation> materialAllocationToUpdate, Session session,
+                                                                             List<SnCustomData> undefinedAssetCustomDataList) {
 
-        Map<String, Boolean> matAllocUpdateFuncDecisionMap = decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(session, assetCustomDataList, businessUnit);
+        Map<String, Boolean> matAllocUpdateFuncDecisionMap = decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(session, assetCustomDataList, businessUnit, undefinedAssetCustomDataList);
 
         boolean initiateMaterialHandlingLifeFunc = matAllocUpdateFuncDecisionMap.get(EnumTypes.MAT_ALLOC_FUNC_ON_OP_COMPLETION.MAT_HANDLE_LIFE_FUNC.getValue());
         boolean initiateMarkAsCuredFunc = matAllocUpdateFuncDecisionMap.get(EnumTypes.MAT_ALLOC_FUNC_ON_OP_COMPLETION.MARK_AS_CURED_FUNC.getValue());
@@ -6826,20 +6838,24 @@ public class ShopFloorService {
         GItemMasterExt itemMasterExtRecord = session != null ? 
                 shopFloorDAO.getItemMasterExtAssociatedWithInventory(session, matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList)
                 : shopFloorDAO.getItemMasterExtAssociatedWithInventory(matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList);
-        if(itemMasterExtRecord.getMatHandlingLifeMinutes() != null) {
+        if(itemMasterExtRecord != null && itemMasterExtRecord.getMatHandlingLifeMinutes() != null) {
             matAllocRecToUpdate.setMatHandlingExpLifeDate(dateUtils.addOrSubtractMinutes(now, itemMasterExtRecord.getMatHandlingLifeMinutes().intValue()));
             return true;
         }
         return false;
     }
 
-    public Map<String, Boolean> decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(Session session, List<SnAssetCustomData> assetCustomDataList, String businessUnit) {
+    public Map<String, Boolean> decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(Session session, List<SnAssetCustomData> assetCustomDataList, String businessUnit, List<SnCustomData> undefinedAssetCustomDataList) {
         Map<String, Boolean> matAllocUpdateFuncDecisionMap = new HashMap<String, Boolean>();
         boolean initiateMaterialHandlingLifeFunc = false;
         boolean initiateMarkAsCuredFunc = false;
         List<SnAssetCustomData> assetCustomDataWithAssetValue = assetCustomDataList.stream().filter(assetCustomData -> !isNullorEmpty(assetCustomData.getAssetValue()))
                 .collect(Collectors.toList());
         List<String> assetValues = assetCustomDataWithAssetValue.stream().map(SnAssetCustomData :: getAssetValue).collect(Collectors.toList());
+        List<SnCustomData> undefinedAssetCustomDataWithAssetValue = undefinedAssetCustomDataList.stream().filter(undefinedAssetCustomData -> !isNullorEmpty(undefinedAssetCustomData.getTextValue()))
+                .collect(Collectors.toList());
+        List<String> undefinedAssetValues = undefinedAssetCustomDataWithAssetValue.stream().map(SnCustomData :: getTextValue).collect(Collectors.toList());
+        assetValues.addAll(undefinedAssetValues);
         if(!assetValues.isEmpty()) {
             List<GtMaster> gtMasterRecords = session != null ?  
                     gtMasterDAO.getGtMasterByToolNumList(session, assetValues, businessUnit)

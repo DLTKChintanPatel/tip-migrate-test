@@ -1,4 +1,4 @@
-// LINT_TAG 7ED199DD1F1A9354B27840C96CF9CDE9FC41A43F8FA89E8B857A2095E529F2F3
+// LINT_TAG 3DCF427E68FDE61F26A49A13689E6D6A53DCDFD2E0843F4C4FFC2BF28D0DDE2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,13 +84,7 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -3450,6 +3444,26 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SnAssetCustomData.class, conditions);
     }
 
+    public List<SnCustomData> getUndefinedAssetCustomDataListBySnCustomPkList(List<Long> snCustomDataPkList) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" Select SNCD.* \n");
+        sb.append(" From SN_CUSTOM_DATA SNCD \n");
+        sb.append(" Join G_UI_ELEMENTS GUE On SNCD.G_UI_ELEMENTS_FK = GUE.G_UI_ELEMENTS_PK \n");
+        sb.append(" WHERE SNCD.SN_CUSTOM_DATA_PK In (:snCustomDataPkList) \n");
+        sb.append(" AND GUE.ELEMENT_TYPE = :elementType \n");
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.addEntity(SnCustomData.class);
+
+        query.setParameterList("snCustomDataPkList", snCustomDataPkList);
+        query.setParameter("elementType", "recordAsset");
+
+        List<SnCustomData> undefinedAssetList = query.getResultList();
+        return undefinedAssetList;
+    }
+
     public SnAssetCustomData getSnAssetCustomDataBySnCustomDataPkAndGroupNo(long snCustomDataPk, long groupNo) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
@@ -3943,14 +3957,17 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" FROM G_ITEM_MASTER_EXT gime\n");
         sql.append(" JOIN G_ITEM_MASTER gim ON gim.G_ITEM_MASTER_PK  = gime.G_ITEM_MASTER_PK\n");
         sql.append(" JOIN TCM_INVENTORY ti ON gim.PART_NUMBER  = ti.PART_NUMBER\n");
-        sql.append(" AND gim.BUSINESS_UNIT  = ti.BUSINESS_UNIT\n");
-        sql.append(" WHERE ti.INVENTORY_ITEM_NUMBER = :invItemNumber\n");
         sql.append(" AND ti.BUSINESS_UNIT in (:businessUnitList)\n");
+        sql.append(" WHERE ti.INVENTORY_ITEM_NUMBER = :invItemNumber\n");
+        sql.append(" AND gim.BUSINESS_UNIT in (:businessUnitList)\n");
+        sql.append(" AND gim.R_STATUS = :rStatus\n");
+
 
         NativeQuery query = session.createNativeQuery(sql.toString(), GItemMasterExt.class);
 
         query.setParameter("invItemNumber", inventoryItemNumber);
         query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("rStatus",  "A");
 
         List<GItemMasterExt> itemMasterExtList = query.list();
 
