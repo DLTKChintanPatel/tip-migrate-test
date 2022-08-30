@@ -1,4 +1,4 @@
-// LINT_TAG 536AA1BBB1C9C6D842839ACD5EC52A2344E089604D8DE1E0A44D2E85483AAE52
+// LINT_TAG B1BA0794AF13A1EEC81728A5D62142F374FF058C7F6805E1F23DC9CEEE6E9A5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,9 @@ import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.CSVField;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmRepository;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -248,6 +251,9 @@ public class NonconformanceReportService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -2487,21 +2493,35 @@ public class NonconformanceReportService {
             
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
-                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
-                
-                    tempRequest.setAtSn(response.getAtSn());
-                    tempRequest.setAtRev(response.getAtRev());
-                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+                    if (response.getDmsn() != null && response.getDmsn() > 0) {
+                        populateAttachmentForDmLinkDoc(responseList, response);
+                    } else {
+                        AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
 
-                    tempRequest.setModuleType(aRequest.getModuleType());
-                    tempRequest.setrStatus(aRequest.getrStatus());
-                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                        tempRequest.setAtSn(response.getAtSn());
+                        tempRequest.setAtRev(response.getAtRev());
+                        tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+                        tempRequest.setBusinessUnit(response.getBusinessUnit());
+
+                        tempRequest.setModuleType(aRequest.getModuleType());
+                        tempRequest.setrStatus(aRequest.getrStatus());
+                        responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                    }
                 }
-                
             } 
         }        
         return responseList;
+    }
+
+    public void populateAttachmentForDmLinkDoc(List <AttachmentResponseDTO> responseList, AttachmentResponseDTO response) throws SQLException {
+        DmDocument doc = dmDocumentDAO.getDmDocument(response.getDmsnBusinessUnit(), response.getDmsn());
+        if (doc.getDmrsn() > 0) {
+            DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
+            if (rep != null && rep.getDocument() != null) {
+                response.setAttachment(rep.getDocument());
+                responseList.add(response);
+            }
+        }
     }
 
     private List<DataSegmentForReportDTO> fillDataSegmentData(List<CustomElementDTO> customElements, List<NcCustomData> customElementsData, List <Long> attachmentList) throws SQLException {
