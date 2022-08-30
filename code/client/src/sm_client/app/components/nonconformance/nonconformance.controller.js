@@ -1,4 +1,4 @@
-// LINT_TAG 6656A4654383D25972E9E67EDE8214CA4BA5A97309C4C3A12032732C1172884E
+// LINT_TAG 18281CFC544763DFCC3DCB05CFFE00582C9C29E5FFEA9282F9EB52DFD4F98BFA
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -956,9 +956,38 @@ class NonconformanceController extends ComponentController {
         }
     }
 
+    priorStepOrdersIncomplete(row, gridData) {
+        let response = null;
+        this.failedOpCodeList = [];
+        if (row && gridData && gridData.length > 1) {
+            let selectedRowIndex = gridData.indexOf(row);
+            for (let i = 0; i < selectedRowIndex; i++) {
+                if (gridData[i].operationStatus != "C") {
+                    response = gridData[i].operationCode;
+                    this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
+                }
+            }
+        }
+        return response;
+    }
+
     createNc() {
         if (this.domain.isShopFloorNc) {
-            this.checkClockOn();
+            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            if ( this.domain.externalDomain.currentOperationInfo.operation && this.domain.externalDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null ) {
+                this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE ;
+                this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
+                $("#incompOpGridContainer").dxDataGrid({
+                    "dataSource": {
+                        "store": {
+                            "data": this.failedOpCodeList
+                        }
+                    }
+                });
+                angular.element( '#ncWarningMessWithGrid' ).modal( 'show' );
+            } else {
+                this.checkClockOn();
+            }
         } else {
             this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer);
             let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.

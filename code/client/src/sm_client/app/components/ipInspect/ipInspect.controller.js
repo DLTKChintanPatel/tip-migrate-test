@@ -1,4 +1,4 @@
-// LINT_TAG 51ED72F71873571A3569132949728263C1A108E0FE24B1130E5AA5160D158C34
+// LINT_TAG CE9AA5113D9831D5984E0E91C8D4C643B201830EF51216707FA81D23DB2F6661
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2320,7 +2320,6 @@ class IpInspectController extends ComponentController {
                 && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
                     response = gridData[i].operationCode;
                     this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
-                    // break;
                 }
             }
         }
@@ -2342,7 +2341,7 @@ class IpInspectController extends ComponentController {
     }
 
     // User pushed the + button on the IP Inspect nav bar
-    async createIPInspect () {
+    async createIPInspect (isPriorStepOrdersIncompleteChecked) {
         $log.info( "createIPInspect" );
 
         let woInfo;
@@ -2354,19 +2353,21 @@ class IpInspectController extends ComponentController {
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
             step = this.domain.step;
-            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
-            if ( priorOpCompleted ) {
-                this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
-                this.getOpCodeFailiedDataGridConfig("incompOpGridContainerIpInspect");
-                $("#incompOpGridContainerIpInspect").dxDataGrid({
-                    "dataSource": {
-                        "store": {
-                            "data": this.failedOpCodeList
+            if (!isPriorStepOrdersIncompleteChecked) {
+                let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+                if ( priorOpCompleted ) {
+                    this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
+                    this.getOpCodeFailiedDataGridConfig("incompOpGridContainerIpInspect");
+                    $("#incompOpGridContainerIpInspect").dxDataGrid({
+                        "dataSource": {
+                            "store": {
+                                "data": this.failedOpCodeList
+                            }
                         }
-                    }
-                });
-                angular.element( '#ipInspectWarnWithGrid' ).modal( 'show' );
-                return;
+                    });
+                    angular.element( '#ipInspectWarnWithGrid' ).modal( 'show' );
+                    return;
+                }
             }
 
             var self = this;
@@ -3781,13 +3782,29 @@ class IpInspectController extends ComponentController {
     }
 
     ipCreateSfeClockOnCheck () {
+        if ( this.domain.locus == 'SFE' ) {
+            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            if ( priorOpCompleted ) {
+                this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
+                this.getOpCodeFailiedDataGridConfig("incompOpGridContainerIpInspect");
+                $("#incompOpGridContainerIpInspect").dxDataGrid({
+                    "dataSource": {
+                        "store": {
+                            "data": this.failedOpCodeList
+                        }
+                    }
+                });
+                angular.element( '#ipInspectWarnWithGrid' ).modal( 'show' );
+                return;
+            }
+        }
         this.doExtendChecks = true;
         runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
             $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
             if ( result.clockedOn ) {
                 this.getClockState();
             }
-            this.createIPInspect();
+            this.createIPInspect(true);
         });
     }
 

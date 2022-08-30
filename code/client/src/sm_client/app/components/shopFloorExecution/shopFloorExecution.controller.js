@@ -1,4 +1,4 @@
-// LINT_TAG 5129E0EF009E9847353E75C707D872E3EE12F41AE5627CB09A4321D9241A99D1
+// LINT_TAG 4832B77C0733FA69FFE81317185B2D4405BE66BC35585C1D8B21945C58D4F190
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3836,7 +3836,9 @@ class ShopFloorExecutionController extends ComponentController {
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
             this.toolNumEntry.toolNum = lodash.toUpper(this.toolNumEntry.toolNum);
-            this.validateAndSaveToolNumberEntry();
+            if (!this.priorStepOrdersIncomplete()) {
+                this.validateAndSaveToolNumberEntry();
+            }
         }
     }
 
@@ -9395,7 +9397,10 @@ class ShopFloorExecutionController extends ComponentController {
                         this.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
                         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
-                        this.startOperationIfNotStarted(groupManagementInfo);
+                        let failedOpList = this.getIncompleteOperationsList(groupManagementInfo, true);
+                        if (!(failedOpList && failedOpList.length > 0)) {
+                            this.startOperationIfNotStarted(groupManagementInfo);
+                        }
                         this.domain.savedAttachmentGroupForCurrentOpStep = operationStepObj.stepOrderAttachmentGrp;
                         this.isOperationNotesEdited = false;
                         this.addRedBorderToShopDataButton();
