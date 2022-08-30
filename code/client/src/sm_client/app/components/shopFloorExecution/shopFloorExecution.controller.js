@@ -1,4 +1,4 @@
-// LINT_TAG 4832B77C0733FA69FFE81317185B2D4405BE66BC35585C1D8B21945C58D4F190
+// LINT_TAG 708CF07B9377C46703EF4EB952B3C70951810845EE7BEBE2627CE68B65FE8B9C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1755,7 +1755,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    populateStepsToColorForGroups() { 
+    populateStepsToColorForGroups() {
         if (this.domain.completeGroupListingData && this.domain.completeGroupListingData.length > 0) {
             let mappedOpListGroupedNotCompleted = this.domain.completeGroupListingData.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
             this.domain.stepsToColor.push(...mappedOpListGroupedNotCompleted);
@@ -2666,6 +2666,8 @@ class ShopFloorExecutionController extends ComponentController {
                     // this.domain.setSelectedClockedListRow(self.timeClockedRowData);
                     if (self.timeClockedRowData) {
                         this.setViewTimeHeader(self.timeClockedRowData);
+                    } else {
+                        self.setViewTimeHeader(self.domain.currentOperationInfo.woOperationStepRecord);
                     }
                 }
             }
@@ -2684,7 +2686,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.setViewTimeHeader(e.selectedRowKeys.length ? e.selectedRowKeys[0] : null);
+            self.setViewTimeHeader(e.selectedRowKeys.length ? e.selectedRowKeys[0] : this.domain.currentOperationInfo.woOperationStepRecord);
         };
         gridConfig.export = {
             "enabled": true
@@ -2836,7 +2838,6 @@ class ShopFloorExecutionController extends ComponentController {
             this.ctOperationCode = null;
             return;
         }
-
         this.ctWoNumber = data.workOrder;
         this.ctStepOrder = data.stepOrder;
         this.ctSubStepOrder = data.stepOrderSub;

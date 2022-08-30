@@ -1,4 +1,4 @@
-// LINT_TAG 8103CE093EB124974EF64F42AE83B0C507FFAAF242B5D27E97FC013FE94B32B1
+// LINT_TAG 5EDD85D227EBC43751F59380AB1820BA23C5B9D48DCC247C6E29F247F8696395
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -531,7 +531,12 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "dataField": 'transactionSn',
                 "dataType":  'number',
                 "caption":   lang.TRANSACTION_SN
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remRoomMinAtCure',
+                "caption":   lang.REMAINING_ROOM_MINUTES_AT_CURE
+            },
         ];
         return columns;
     }
