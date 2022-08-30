@@ -1,4 +1,4 @@
-// LINT_TAG 5A5FEDF0154A02FE284C990ECBDBF3CEFFDED5CAE721206957768169935159EC
+// LINT_TAG F5CB7BAF1B6ECA6FAD44C2440F1934FE038EF7B1ADA2CDD95C09A3E7993024F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2256,16 +2256,16 @@ public class TCMInventoryMasterService {
         //check if already out, no need to make multiple out records
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         //Finding Transaction out by work order
-        transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+        transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList, null);
         //Finding original transaction out record to copy propertys to WO
-        TcmTransaction transactionRecordInv = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList);
+        TcmTransaction transactionRecordInv = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, null);
         if(isNull(transactionRecord) || !"OUT".equals(transactionRecord.getStatusType())){
             transactionRecord = new TcmTransaction();
         }
 
         BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
 
-        if(transactionRecordInv != null && !isNull(transactionRecordInv)) {
+        if(transactionRecordInv != null && !isNull(transactionRecordInv) && "OUT".equals(transactionRecordInv.getStatusType())) {
             BeanUtils.copyProperties(transactionRecordInv, transactionRecord, "transactionSn", "tcmTransactionPk");
         } else {
             Calendar roomTemperatureExpirationDate = Calendar.getInstance();
@@ -2279,6 +2279,11 @@ public class TCMInventoryMasterService {
             transactionRecord.setOutDate(curDate);
             transactionRecord.setRStatus("A");
             transactionRecord.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
+            //TWJ-8298 - no default out record so we are attempting to find out status based on previous records
+            TcmTransaction transactionRecordOut = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, "OUT");
+            if(transactionRecordOut != null && !isNull(transactionRecordOut)) {
+                transactionRecord.setInventoryStatus(transactionRecordOut.getInventoryStatus());
+            }
         }
 
         transactionRecord.setRevisedBy(userInfo.getLoginId());
