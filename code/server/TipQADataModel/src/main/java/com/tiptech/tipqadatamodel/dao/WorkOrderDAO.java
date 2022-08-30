@@ -1,4 +1,4 @@
-// LINT_TAG 137587F6397528BF19DB2C09B7A67BB28993290BAF1277FDE7904BAAC1A1F038
+// LINT_TAG 635BEF4C9BAFEFF22345649D0FC4A1C3081C788D22D2B10DB22CCA0139BCA914
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1133,12 +1133,12 @@ public class WorkOrderDAO extends BaseDAO {
         return groupIds;
     }
  public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(WorkOrderOperationRequestDTO request, String businessUnit, List<String> businessUnitList, String showBatchOp) {
-     return getWorkOrderOperationsItems(
+        boolean allowQueryLbu = "T".equals(request.getAllowQueryLbu());
+        return getWorkOrderOperationsItems(
              request.getWorkOrder(), 
              businessUnit, 
              businessUnitList, 
-             request.getRouteRev(), 
-             request.getAllowQueryLbu().equals("T"),
+             request.getRouteRev(), allowQueryLbu,
              0, showBatchOp,
              (request.isCheckChangeEventNumber() && request.getChangeEventNumber() != null) ? request.getChangeEventNumber(): null);
  }
@@ -1230,7 +1230,13 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("         (SELECT ORDER_QTY\n");
         sb.append("          FROM G_WORK_ORDERS\n");
         sb.append("          WHERE G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
-        sb.append("          AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList) \n");
+        if (allowQueryLbu) {
+            sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
+            sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+        } else {
+            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        }
         sb.append("          AND G_WORK_ORDERS.WORK_ORDER = :workOrder \n");
 //        sb.append("          AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
 //        sb.append("          AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
