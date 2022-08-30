@@ -1,4 +1,4 @@
-// LINT_TAG 16554AB880FAA02E8964E914F7A0D824647E0A480D2A103C941C04D3DA6DCB82
+// LINT_TAG C57459E1BB121A094C92EA2A506F877D9E7FF85C7F0E50348B5ED0449AE1E7F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4826,7 +4826,25 @@ public class ShopFloorService {
 
         req.setModule("SN");
         req.setDateUsed(dateUtils.getCurrentUTCDate());
-        GtMaster toolRecord = toolUsageService.update(ToolUpdateType.Tool, req, session);
+        Transaction tx = null;
+        GtMaster toolRecord = new GtMaster();
+        session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            toolRecord = toolUsageService.update(ToolUpdateType.Tool, req, session);
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+
         return toolRecord;
     }
 
