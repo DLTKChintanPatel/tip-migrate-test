@@ -3837,7 +3837,9 @@ class ShopFloorExecutionController extends ComponentController {
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
             this.toolNumEntry.toolNum = lodash.toUpper(this.toolNumEntry.toolNum);
-            this.validateAndSaveToolNumberEntry();
+            if (!this.priorStepOrdersIncomplete()) {
+                this.validateAndSaveToolNumberEntry();
+            }
         }
     }
 
@@ -9396,7 +9398,10 @@ class ShopFloorExecutionController extends ComponentController {
                         this.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
                         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
-                        this.startOperationIfNotStarted(groupManagementInfo);
+                        let failedOpList = this.getIncompleteOperationsList(groupManagementInfo, true);
+                        if (!(failedOpList && failedOpList.length > 0)) {
+                            this.startOperationIfNotStarted(groupManagementInfo);
+                        }
                         this.domain.savedAttachmentGroupForCurrentOpStep = operationStepObj.stepOrderAttachmentGrp;
                         this.isOperationNotesEdited = false;
                         this.addRedBorderToShopDataButton();

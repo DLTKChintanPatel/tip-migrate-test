@@ -479,6 +479,26 @@
     </div>
 </div>
 
+<!-- Prior step incomplete warning -->
+<div class="modal3" id="testInspectWarningMessWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+                <label><u>{{vm.vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid id="incompOpGridContainer"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>		
+
 <!-- upper level audit modal -->
 <div class="modal" id="upperLevelAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 0px">
