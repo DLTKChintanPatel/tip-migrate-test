@@ -1,4 +1,4 @@
-// LINT_TAG F0AC539166A563045BFC7E5F3486A5CFB8726E369118F0F354EA715F8F833C45
+// LINT_TAG B1BA0794AF13A1EEC81728A5D62142F374FF058C7F6805E1F23DC9CEEE6E9A5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2496,14 +2496,7 @@ public class NonconformanceReportService {
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
                     if (response.getDmsn() != null && response.getDmsn() > 0) {
-                        DmDocument doc = dmDocumentDAO.getDmDocument(response.getDmsnBusinessUnit(), response.getDmsn());
-                        if (doc.getDmrsn() > 0) {
-                            DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
-                            if (rep != null && rep.getDocument() != null) {
-                                response.setAttachment(rep.getDocument());
-                                responseList.add(response);
-                            }
-                        }
+                        populateAttachmentForDmLinkDoc(responseList, response);
                     } else {
                         AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
 
@@ -2517,10 +2510,20 @@ public class NonconformanceReportService {
                         responseList.add(attachmentsDAO.getAttachment(tempRequest));
                     }
                 }
-                
             } 
         }        
         return responseList;
+    }
+
+    public void populateAttachmentForDmLinkDoc(List <AttachmentResponseDTO> responseList, AttachmentResponseDTO response) throws SQLException {
+        DmDocument doc = dmDocumentDAO.getDmDocument(response.getDmsnBusinessUnit(), response.getDmsn());
+        if (doc.getDmrsn() > 0) {
+            DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
+            if (rep != null && rep.getDocument() != null) {
+                response.setAttachment(rep.getDocument());
+                responseList.add(response);
+            }
+        }
     }
 
     private List<DataSegmentForReportDTO> fillDataSegmentData(List<CustomElementDTO> customElements, List<NcCustomData> customElementsData, List <Long> attachmentList) throws SQLException {
