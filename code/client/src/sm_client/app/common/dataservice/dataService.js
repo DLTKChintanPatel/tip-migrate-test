@@ -50,6 +50,8 @@ class DataService {
         this.childNcCreating = false;
         this.tempNcData = {};
         this.previousState = null;
+        this.tempNcType = null;
+        this.priviousState = "";
     }
 
     deleteFilesFromDirectory () {
@@ -9545,10 +9547,6 @@ class DataService {
 
     validateAssetNumberOrFamily(params) {
         return this.doPut('sn/dataCapture/validateAssetNumberOrFamily', params);
-    }
-
-    getNcTraceableHistory(params) {
-        return this.doPut('nc/getTraceableHistory', params);
     }
 
     emailReport(params) {

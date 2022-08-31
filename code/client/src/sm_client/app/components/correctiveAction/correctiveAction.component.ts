@@ -1482,7 +1482,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     openLoginIdFindForm (rowIndex: number) {
         if (!this.caSubscriptionModified || this.getFilteredCaSubscriptionData()[rowIndex].caSubscriptionRelationPk == this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
             this.loginIdRowIndex = rowIndex;
-            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain?.caData?.caResults?.caSupplier, this.domain?.caData?.caResults?.siteCode, this.domain.supplierRestrictionObj?.supplierRestricted, true, true);
+            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain?.caData?.caResults?.caSupplier, this.domain?.caData?.caResults?.siteCode, this.domain.supplierRestrictionObj?.supplierRestricted, true, true);
             this.loginFindForm.loadComponent()
                 .then( component => {
                     component.showFindForm(supplierRestObj, false)

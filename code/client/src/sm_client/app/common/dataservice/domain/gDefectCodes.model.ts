@@ -1,5 +1,6 @@
+import { BaseInterface } from "./baseInterface.model";
 
-export class GDefectCodes {
+export interface GDefectCodes extends BaseInterface {
     gdefectCodesPk?: number;
     defectCode?: string;
     defLongDesc?: string;

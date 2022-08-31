@@ -22,6 +22,8 @@ import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/t
 import { isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUtils';
 import { firstValueFrom } from '../utils/observableUtils';
+import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutRequestDTO.model';
+import { SaveLayoutRequestDTO } from '../common/dataservice/dto/saveLayoutRequestDTO.model';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -425,11 +427,11 @@ class BaseComponentController {
         this.removeOrAddListeners(true);
     }
 
-    loadUILayout(params, disableCache?) {
+    loadUILayout(params: LoadLayoutRequestDTO) {
         return firstValueFrom(this.tipSharedService.angularDataService.loadUILayout(params)).then(result => result.body);
     }
 
-    saveUILayout(params) {
+    saveUILayout(params: SaveLayoutRequestDTO) {
         return firstValueFrom(this.tipSharedService.angularDataService.saveUILayout(params)).then(result => result.body);
     }
 
@@ -820,18 +822,10 @@ class BaseComponentController {
     /** Convert C300000454 into 454 */
     /**
      *
-     * @deprecated move to a util or own component
+     * @deprecated Use StringUtils.getSnFromNumber() instead.
      */
     getSnFromNumber( documentNumber ) {
-        if (documentNumber) {
-            //Remove the type
-            var snWithoutType = documentNumber.substring(2);
-            //Remove the zeros
-            let documentSn = parseInt(snWithoutType);
-            return documentSn;
-        } else {
-            return null;
-        }
+        throw Error("This is a deprecated Method. Use StringUtils.getSnFromNumber() instead.");
     }
 
     parseValueFromBarcodeString(barCodeString) {
@@ -1158,11 +1152,8 @@ class BaseComponentController {
             (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
     }
 
-    getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
-        if(!self) {
-            self = this;
-        }
-        return getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData)
+    getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
+        return getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData)
     }
 
     isMessageTypeInfo(message, messageType) {
@@ -1258,6 +1249,30 @@ class BaseComponentController {
      */
     setFocusOnAParticularCellOfGrid() {
         throw Error("The method should not be used. Instead use setFocusOnAParticularCellOfGrid api of GridComponent.")
+    }
+
+    getCollapsiblePanelState(collapsibleDivId: string, genericName: string) {
+        this.tipSharedService.angularDataService.getCollapsiblePanelStateSettings(this.userData.loginId, genericName).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let ldata = JSON.parse(data.ldata);
+                if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
+                    ($(collapsibleDivId) as any).collapse('show');
+                } else {
+                    ($(collapsibleDivId) as any).collapse('hide');
+                }
+            }
+        });
+    }
+
+    collapsiblePanelStateChanged(collapsibleDivId: string, genericName: string) {
+        let panelLastStateWasExpanded = ($(collapsibleDivId) as any).is(":visible");
+        if ( panelLastStateWasExpanded ) {
+            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
+        } else {
+            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
+        }
     }
 }
 

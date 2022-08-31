@@ -147,19 +147,6 @@ export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnI
 				this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
 			}
 		};
-
-		gridConfig.onEditorPreparing = (e) => {
-			if (e.dataField == 'asmntOrder') {
-				e.editorOptions.onValueChanged = (args) => {
-					$log.info('onValueChanged', args);
-					if (e.row) {
-						e.row.data.asmntOrder = args.value;
-						this.domain.relationDataEdited = true;
-					}
-				};
-			}
-		};
-
 		return gridConfig;
 	}
 

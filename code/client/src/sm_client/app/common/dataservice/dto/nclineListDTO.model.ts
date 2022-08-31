@@ -7,5 +7,5 @@ export interface NclineListDTO extends NcBaseDTO {
     serialCreate?: NcSerialCreateDTO[];
     ncLineC?: NclineC[];
     fromInterface?: boolean;
-    false?: boolean;
+    overWriteTaskPlan?: boolean;
 }

@@ -1134,6 +1134,18 @@ import { CaTypeCauseCdRelListResponseDTO } from './dto/caTypeCauseCdRelListRespo
 import { CaTypeCauseCdRelUpdateSaveRequestDTO } from './dto/caTypeCauseCdRelUpdateSaveRequestDTO.model';
 import { CaTypeCauseCdRelUpdateSaveResponseDTO } from './dto/caTypeCauseCdRelUpdateSaveResponseDTO.model';
 import { CaTypeCauseCdRelRequestDTO } from './dto/caTypeCauseCdRelRequestDTO.model';
+import { CaTypeCorrectCdRelListResponseDTO } from './dto/caTypeCorrectCdRelListResponseDTO.model';
+import { CaTypeCorrectCdRelUpdateSaveRequestDTO } from './dto/caTypeCorrectCdRelUpdateSaveRequestDTO.model';
+import { CaTypeCorrectCdRelUpdateSaveResponseDTO } from './dto/caTypeCorrectCdRelUpdateSaveResponseDTO.model';
+import { CaTypeCorrectCdRelRequestDTO } from './dto/caTypeCorrectCdRelRequestDTO.model'
+import { NclineListDTO } from './dto/nclineListDTO.model';
+import { StandardDispRequestDTO } from './dto/standardDispRequestDTO.model';
+import { StandardDispResponseDTO } from './dto/standardDispResponseDTO.model';
+import { UpdateTraceableQtyRequestDTO } from './dto/updateTraceableQtyRequestDTO.model';
+import { NcTraceableHistoryResponseDTO } from './dto/ncTraceableHistoryResponseDTO.model';
+import { NcTraceableHistoryRequestDTO } from './dto/ncTraceableHistoryRequestDTO.model';
+import { CollapsiblePanelStateSettingsDTO } from './dto/collapsiblePanelStateSettingsDTO.model';
+import { GetCollapsibleStateRequestDTO } from './dto/getCollapsibleStateRequestDTO.model';
 import { NcTypeHistoryListResponseDTO } from './dto/ncTypeHistoryListResponseDTO.model';
 
 @Injectable({
@@ -4145,8 +4157,8 @@ export class AngularDataService {
         return this.doPut<CalineDListDTO>('ca/saveDiscrepancy', params);
     }
 
-    saveNcDiscrepancy(params: NclineDListDTO) {
-        return this.doPut<NclineDListDTO>('nc/saveDiscrepancy', params);
+    saveNcDiscrepancy(params: NclineListDTO) {
+        return this.doPut<NclineListDTO>('nc/saveDiscrepancy', params);
     }
 
     saveLabelData(params: SaveLabelDataRequestDTO) {
@@ -4158,11 +4170,12 @@ export class AngularDataService {
     }
 
     saveNcTaskPlans(params: NcTaskPlanUpdateDTO, hideLoadPanel?: boolean, sync?: boolean) {
-        if (sync) {
-            return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
-        } else {
+        //TODO Migration
+        // if (sync) {
+        //     return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+        // } else {
             return this.doPut<NcTaskPlanListDTO>('nc/saveNcTaskPlans', params, hideLoadPanel);
-        }
+        // }
     }
 
     nonconformanceTaskLoad(nonconformanceTaskLoadRequestDto: NonconformanceTaskLoadRequestDTO) {
@@ -4395,7 +4408,7 @@ export class AngularDataService {
         return this.doPut<GDefectCodesListDTO>('nc/getDefectCodeBasedOnFactoryForNc', params);
     }
 
-    saveNcSerialCreatePerLetterPerTracebility(params: NcSerialCreateListDTO) {
+    saveNcSerialCreatePerLetterPerTraceability(params: NcSerialCreateListDTO) {
         return this.doPut<BaseDTO>('nc/saveNcSerialCreate', params);
     }
 
@@ -4702,6 +4715,63 @@ export class AngularDataService {
 
     deleteCaTypeCauseCdRelRecord(params: CaTypeCauseCdRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeCauseCdRelRecord', params);
+    }
+
+    getCaTypeCorrectCdRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeCorrectCdRelListResponseDTO>('ca/getCaTypeCorrectCdRelList', params);
+    }
+
+    updateSaveCaTypeCorrectCdRelRecord(params: CaTypeCorrectCdRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeCorrectCdRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeCorrectCdRelRecord', params);
+    }
+
+    deleteCaTypeCorrectCdRelRecord(params: CaTypeCorrectCdRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeCorrectCdRelRecord', params);
+    }
+
+    getDefectCodeBasedOnType(params: SimpleCodeRequestDTO) {
+        return this.doPut<GDefectCodesListDTO>('nc/getDefectCodes', params);
+    }
+
+    getStandardDispData(useNcFactoryRelationship: boolean, factoryCode: string) {
+        const params: StandardDispRequestDTO = {
+            "businessUnit":             this.dataService.getUser().getUserData().businessUnit,
+            "masterBusinessUnit":       this.dataService.getUser().getUserData().masterBusinessUnit,
+            "useNcFactoryRelationship": useNcFactoryRelationship,
+            "factoryCode":              factoryCode
+        };
+        return this.doPut<StandardDispResponseDTO>('getStandardDisp', params, true);
+    }
+
+    updateNcTraceQty(params: UpdateTraceableQtyRequestDTO) {
+        return this.doPut<BaseDto>("nc/updateNcTraceQty", params);
+    }
+
+    getNcTraceableHistory(params: NcTraceableHistoryRequestDTO) {
+        return this.doPut<NcTraceableHistoryResponseDTO>('nc/getTraceableHistory', params);
+    }
+
+    getCollapsiblePanelStateSettings(loginId: string, genericName: string) {
+        const params: GetCollapsibleStateRequestDTO = {
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName
+        };
+
+        return this.doPut<CollapsiblePanelStateSettingsDTO>('getCollapsiblePanelStateSettings', params, true).pipe(map(response => response.body));
+    }
+
+    setCollapsiblePanelStateSettings(loginId: string, genericName: string, panelState: {panelState: string}, configName?: string) {
+        let settings = JSON.stringify(panelState);
+        const params: CollapsiblePanelStateSettingsDTO = {
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName,
+            "configName":  configName,
+            "ldata":       settings
+        };
+
+        return this.doPut<SuccessDTO>('setCollapsiblePanelStateSettings', params, true).pipe(map(response => response.body));
     }
 
     ncTypeHistoryList(params: NcTypeRequestDTO) {

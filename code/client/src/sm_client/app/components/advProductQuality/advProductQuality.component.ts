@@ -593,7 +593,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.handleProcessValidationErrors(data.message);
                 } else if (data.approvalOrLoginIdRequired) {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                     this.reassignFindFormSettings = {
                         fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
                         approvalOnly: false,

@@ -48,10 +48,10 @@ import { NCTypeTaskPLanTemplateRequestDTO } from "../../common/dataservice/dto/n
     providedIn: "root"
 })
 export class NonconformanceService {
-    constructor ( private dataService: DataService, private angularDataService: AngularDataService ) {
+    constructor(private dataService: DataService, private angularDataService: AngularDataService) {
     }
 
-    getNcTypeList (modLinkFrom?: string, typeSrClass?: string) {
+    getNcTypeList(modLinkFrom?: string, typeSrClass?: string) {
         let userData = this.dataService.getUser().getUserData();
         let request: NcTypeRequestDTO = {
             "businessUnit": userData.businessUnit,
