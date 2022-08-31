@@ -380,9 +380,12 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS,  ");
         sql.append("                 TCM_WO_RELATION.P_NAME  ");
         sql.append(" FROM   IM_MATERIAL_ALLOCATION  ");
+        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("               ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
         sql.append("        JOIN TCM_INVENTORY  ");
         sql.append("          ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER  ");
         sql.append("             AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT  ");
+        sql.append("             AND SN_LOWER_LEVEL.LL_PART_NUMBER = TCM_INVENTORY.PART_NUMBER  ");
         sql.append("        LEFT JOIN TCM_TRANSACTION  ");
         sql.append("          ON IM_MATERIAL_ALLOCATION.TRANSACTION_SN = TCM_TRANSACTION.TRANSACTION_SN  ");
         sql.append("             AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT  ");
@@ -403,8 +406,6 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("        LEFT JOIN TCM_WO_RELATION  ");
         sql.append("               ON ( TCM_WO_RELATION.C_NAME = IM_MATERIAL_ALLOCATION.WORK_ORDER  ");
         sql.append("                    AND TCM_WO_RELATION.BUSINESS_UNIT  IN (:withParentBuList) )  ");
-        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
-        sql.append("               ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");

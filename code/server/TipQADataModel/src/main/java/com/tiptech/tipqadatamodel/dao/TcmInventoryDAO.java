@@ -652,6 +652,22 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
+    public List<ImMaterialAllocation> getMaterialAllocationByWorkOrderTransactionSn(String workOrder, Long transactionSn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<ImMaterialAllocation> inventory = new ArrayList<>();
+        if(session != null) {
+            inventory =  queryList(ImMaterialAllocation.class, conditions, session);
+        } else {
+            inventory =  queryList(ImMaterialAllocation.class, conditions);
+        }
+        return inventory;
+    }
+
+    @Transactional
     public List<ImMaterialAllocation> getMaterialAllocationByInventory(String inventoryItemNumber, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
