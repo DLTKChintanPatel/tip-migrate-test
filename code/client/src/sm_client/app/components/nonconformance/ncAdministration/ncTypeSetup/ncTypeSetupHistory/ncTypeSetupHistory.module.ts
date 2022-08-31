@@ -5,19 +5,13 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { NcTypeSetupHistory }  from './ncTypeSetupHistory.component';
 import { ncTypeSetupHistoryState } from '././ncTypeSetupHistory.state';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { DxHtmlEditorModule } from 'devextreme-angular';
-import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GenericHistoryModule } from "src/sm_client/app/components/tipTypeParameterComponents/genericHistory/genericHistory.module";
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    TipAttributeDirectivesModule,
-    GridModule,
-    DxHtmlEditorModule,
-    TipAttachmentBarModule,
+    GenericHistoryModule,
     UIRouterModule.forChild({
       states: [
         ncTypeSetupHistoryState

@@ -1,31 +1,14 @@
 <!-- --ignore-html-conversion -->
-<div class="container-fluid white-bk">
-    <div class="row margin-btn-rows">   
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <tip-grid-angular #ncTypeHistoryListGrid
-                [gridContainer]="ncTypeHistoryListGridContainer" 
-                [gridConfig]="ncTypeHistoryListGridConfig"
-                [results]="ncTypeHistoryList" 
-                [stateGenericName]="ncTypeHistoryListGenericName" 
-                [lang]="vari[0]">
-            </tip-grid-angular> 
-        </div>
-    </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-12 col-sm-12">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
-                    <div>
-                        <dx-html-editor #ncTypeHistoryCommentsEditor
-                            [(value)]="commentsForType"
-                            [readOnly]="true"
-                        ></dx-html-editor>
-                    </div>
-                    <tip-attachment-bar #ncTypeCommentsAttachments
-                        [vari]="vari"
-                        [(settings)]="commentAttachmentSetting">
-                    </tip-attachment-bar>
-            </fieldset>
-        </div>
-    </div>
-</div>
+<generic-history
+    [gridContainer]="ncTypeHistoryListGridContainer"
+    [results]="ncTypeHistoryList" 
+    [stateGenericName]="ncTypeHistoryListGenericName" 
+    [gridColumns]="gridColumns"
+    [gridScrollingMode]=""
+    [vari]="vari"
+    [moduleType]="moduleType"
+    [commentMtsnFieldName]="commentMtsnFieldName"
+    (loadGridData)="loadNcTypeHistory()"
+    (setupAttachBars)="setupAttachBars($event)"
+    >
+</generic-history>
