@@ -1,4 +1,4 @@
-// LINT_TAG CE9AA5113D9831D5984E0E91C8D4C643B201830EF51216707FA81D23DB2F6661
+// LINT_TAG CCB8C7259F80ED5F769B7827A7085AB0A6D3402E51E8E30A81C5D4EBC80E7706
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3520,6 +3520,9 @@ class IpInspectController extends ComponentController {
         if (rowData && rowData.length > 0) {
             this.newRec.partNumber = rowData[0].partNumber;
             this.newRec.partDesc = rowData[0].partDesc;
+            this.isPreventCreatingIpForHeldPart().then(preventCreatingIP => {
+                this.setFlagOfIpCreationValidation(!preventCreatingIP);
+            });
             this.getPartNumberData().then( () => {
                 this.newRec.partRevision = this.domain.part.partRevision;
             });
