@@ -2836,30 +2836,6 @@ class ComponentController {
         }, 0);
     }
 
-    getCollapsiblePanelState(messageDialogBoxService, collapsibleDivId, genericName) {
-        this.dataService.getCollapsiblePanelStateSettings(this.userData.loginId, genericName).then(data => {
-            if (data.message) {
-                messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let ldata = JSON.parse(data.ldata);
-                if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
-                    $(collapsibleDivId).collapse('show');
-                } else {
-                    $(collapsibleDivId).collapse('hide');
-                }
-            }
-        });
-    }
-
-    collapsiblePanelStateChanged(collapsibleDivId, genericName) {
-        let panelLastStateWasExpanded = $(collapsibleDivId).is(":visible");
-        if ( panelLastStateWasExpanded ) {
-            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
-        } else {
-            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
-        }
-    }
-
     commonLogoutEventListener() {
         $log.info("tip:logout");
         this.removeOrAddListeners(false);

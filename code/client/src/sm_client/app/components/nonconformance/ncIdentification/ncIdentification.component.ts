@@ -466,7 +466,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     ngAfterViewInit(): void {
         this.ncTypeListGridHelper = new GridHelper(this.dataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
         this.activate();
-        this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);
+        if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);
+        }
     }
 
     setLanguageFromUiConfiguration(): void {

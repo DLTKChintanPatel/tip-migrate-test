@@ -380,7 +380,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
     openLoginIdFindForm (rowIndex: number) {
         if (!this.modified || this.dataSource.areSameRecord(this.currentGridResults[rowIndex], this.modifiedRow)) {
             this.loginIdRowIndex = rowIndex;
-            let supplierRestObj = getRestrictSupplierParamInfoObj(this, this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
+            let supplierRestObj = getRestrictSupplierParamInfoObj(this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
             this.loginFindForm.loadComponent()
                 .then( component => {
                     component.showFindForm(supplierRestObj, false)

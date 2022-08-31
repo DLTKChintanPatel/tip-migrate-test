@@ -1,4 +1,4 @@
-<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+<div role="tabpanel" class="tab-pane active" id="tab_discrepancy" style="margin-bottom: 100px">
     <div id="NCDiscrepancyParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
@@ -31,7 +31,7 @@
             <div class="col-sm-8">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "nctypesetupdomain.screenIsViewOnly"
+                        <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly"
                             (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                             <button class="btn btn-sm btn-primary" [hidden]="isFromNcUIConfig" [disabled]="disableTraceHist()" type="button" name="button" (click)="traceableHistoryClick()">{{vari[0].TRACEABLE_HISTORY}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()"
@@ -39,25 +39,18 @@
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="showStandardDispo()"
                             [disabled]="!canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()"
-                            [hidden]="ncLineItem.detailTaskPlanReq == 'F' || (ncRecord?.ncStatus == 'WPD' && ncType.activateDis == 'T') || (ncRecord?.ncStatus == 'SPR' && ncType.activateDis == 'T')"
+                            [hidden]="ncLineItem.detailTaskPlanReq == 'F' || (ncRecord?.ncStatus == 'WPD' && ncType?.activateDis == 'T') || (ncRecord?.ncStatus == 'SPR' && ncType?.activateDis == 'T')"
                             [disabled]="isStatusViewOnly || !taskPlanEnable || isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openPopup75()"
-                            [hidden]="ncType.typePrePopup != 75"
+                            [hidden]="ncType?.typePrePopup != 75"
                             [disabled]="isFromNcUIConfig || isPopup75ModalReadOnly || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
-                            <button class="btn btn-primary btn-md" [disabled] = "!domain.relatedNcTypeAllowsEdit" type="button" name="button" (click)="openWcaComments()" *ngIf="!isStatusViewOnly && ncPwAdmin.allowEarlyEditWclComments == 'T' &&(ncRecord.ncStatus =='NEW' || ncRecord.ncStatus =='SPR' ) ">{{vari[0].PRE_FILL_WCA_COMMENTS}}</button>
+                            <button class="btn btn-primary btn-md" [disabled] = "!domain.relatedNcTypeAllowsEdit" type="button" name="button" (click)="openWcaComments()" *ngIf="!isStatusViewOnly && ncPwAdmin?.allowEarlyEditWclComments == 'T' &&(ncRecord?.ncStatus =='NEW' || ncRecord?.ncStatus =='SPR' ) ">{{vari[0].PRE_FILL_WCA_COMMENTS}}</button>
                     </div>
                 </div>
             </div>
-
-            <!--             <div class="col-sm-3">
-                <label>{{vari[0].REVISED_BY}}</label><input type="text" class="form-control" [(ngModel)]="ncLineItem.loginid" readonly name="none" autocomplete="off">
-            </div>
-            <div class="col-sm-3">
-                <label>{{vari[0].DATE_REVISED}}</label><input type="text" class="form-control" [(ngModel)]="ncLineItem.ndate" readonly name="none" autocomplete="off">
-            </div> -->
         </div>
         <tip-admin-ui-drawer 
-            connectWith="#NCIdentificationParentId .tipitem"
+            connectWith="#NCDiscrepancyParentId .tipitem"
             [elementsArray]="ncDrawerView"
             [isVisible]="true"
             [lang]="vari[0]"
@@ -66,7 +59,7 @@
         </tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
-                connectWith="#NCIdentificationParentId .tipitem" 
+                connectWith="#NCDiscrepancyParentId .tipitem" 
                 className="row tipitem margin-betn-divs"
                 [(list)]="generalView"
                 [options]="sortableOptionsGeneralView"
@@ -78,16 +71,16 @@
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
-            <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1" *ngIf="vm.isFromNcUIConfig || (vm.subAssyView && vm.subAssyView.length > 0)">
+            <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1" *ngIf="isFromNcUIConfig || (subAssyView && subAssyView.length > 0)">
                 <div class="panel-heading">
                     <h4 class="panel-title">
-                        <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed" (click)="vm.collapsiblePanelStateChanged('#subAssayCollapse', vm.enums.NC_DISCREPANCY_SUBASSY_PANEL)">{{vm.vari[0].SUBASSY_COMPONENT_PN_INFO}}</a>
+                        <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed" (click)="collapsiblePanelStateChanged('#subAssayCollapse', enums.NC_DISCREPANCY_SUBASSY_PANEL)">{{vari[0].SUBASSY_COMPONENT_PN_INFO}}</a>
                     </h4>
                 </div>
                 <div id="subAssayCollapse" class="panel-collapse collapse">
                     <div class="panel-body">
                         <tip-ui-sortable
-                            connectWith="#NCIdentificationParentId .tipitem" 
+                            connectWith="#NCDiscrepancyParentId .tipitem" 
                             className="row tipitem margin-betn-divs"
                             [(list)]="subAssyView"
                             [options]="sortableOptionsSubAssyView"
@@ -103,7 +96,7 @@
                 </div>
             </div>
             <tip-ui-sortable
-                connectWith="#NCIdentificationParentId .tipitem" 
+                connectWith="#NCDiscrepancyParentId .tipitem" 
                 className="row tipitem margin-betn-divs"
                 [(list)]="standardView"
                 [options]="sortableOptionsStandardView"
@@ -125,7 +118,7 @@
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <tip-ui-sortable
-                connectWith="#NCIdentificationParentId .tipitem" 
+                connectWith="#NCDiscrepancyParentId .tipitem" 
                 className="row tipitem margin-betn-divs"
                 [(list)]="popupView"
                 [options]="sortableOptionsPopupView"
@@ -146,26 +139,6 @@
             <i class="fa fa-shield"></i>&nbsp;<label>{{vari[0].V_TYPE_VALIDATE}}</label><br/>
             &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
             &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
-        </div>
-    </div>
-</div>
-
-<!-- Yes/No Warning Model -->
-<div class="modal" id="warningMessYesNoNcDiscrep" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-                {{vari[0].DO_YOU_WISH_TO_CONTINUE}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYes()">
-                    <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
-                </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()">
-                    <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
-                </button>
-            </div>
         </div>
     </div>
 </div>
@@ -225,6 +198,7 @@
                                     [lang]="vari[0]"
                                     [results]="ncTypeListGridData"
                                 ></tip-grid-angular>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -288,7 +262,7 @@
 </div>
 
 <!-- Standard Dispo Modal -->
-<div class="modal" id="standardDispoSelect" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="standardDispoSelect" tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -323,7 +297,7 @@
                         <div attr.title="{{vari[0].CONTENT}}">
                             <span>
                                 <label class="wrap-lablel" style="width:95px">{{vari[0].CONTENT}}</label>
-                                <label (click)="openZoomMemoForm(ncStdDisElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
+                                <label (click)="openZoomMemoForm(standardDispoModalValue)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                                     class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
                             <dx-html-editor #standardDispComments
@@ -414,34 +388,13 @@
     </div>
 </div>
 
-<!--Saving Confirmation-->
-<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" style="margin-top: 200px;width:700px;height:500px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" attr.title="{{vari[0].SERIAL_SELECT_WARNING }} {{vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
-                {{warningMessage}}
-                <br />
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="contWithoutSave()"
-                    attr.title="{{vari[0].YES}}">
-                    <div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div>
-                </button>
-                <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="" attr.title="{{vari[0].NO}}">
-                    <div class="fixed-length" style="width: 35px;">{{vari[0].NO}}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!--NC POP UP 75 model -->
 <div class="modal" id="popUp75Modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
+        <div class="modal-content" *ngIf="popup75ObjHeader && popup75Obj">
             <div class="modal-header">
-                <h5 class="modal-title" style="font-weight: bold">{{vari[0].POP_UP_75}} - {{ gDllFormsRec.formDesc }}</h5>
+                <h5 class="modal-title" style="font-weight: bold">{{vari[0].POP_UP_75}} - {{ gDllFormsRec?.formDesc }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
@@ -542,10 +495,6 @@
                         <fieldset>
                             <legend>
                                 <div class="pull-left">
-                                    <!-- <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> -->
                                     <button class="btn" title="New" [disabled]="(!ncLineItem.nclinePk || isPopup75ModalReadOnly || relationDataEdited == true )" (click)="addPopup75Relation()" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                     <button class="btn" title="Delete" [disabled]="(!ncLineItem.nclinePk || isPopup75ModalReadOnly || relationDataEdited == true  || disableDeleteButton)" (click)="deleteNcPopup75PnRelation()" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                                     <button class="btn" title="Save" [disabled]="!ncLineItem.nclinePk || isPopup75ModalReadOnly || relationDataEdited == false " (click)="saveUpdateNcPopup75PnRelation()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -566,6 +515,10 @@
                                     [lang]="vari[0]"
                                     [stateGenericName]="popUp75PnGenericName"
                                     [gridHelper]="popUp75PnGridHelper"
+                                    [templates]="[
+                                        {templateName: 'partNumberViewTemplate', template: partNumberViewTemplate},
+                                        {templateName: 'partNumberEditTemplate', template: partNumberEditTemplate},
+                                    ]"
                                     [results]="popUp75PnList">
                                 </tip-grid-angular>
                             </legend>
@@ -648,7 +601,10 @@
                                     [lang]="vari[0]"
                                     [stateGenericName]="ncTraceableHistoryGenericName"
                                     [gridHelper]="ncTraceableHistoryGridHelper"
-                                    [results]="ncTraceableHistoryData">
+                                    [results]="ncTraceableHistoryData"
+                                    [templates]="[
+                                        {templateName: 'ncNumberTraceableHistory', template: ncNumberTraceableHistory},
+                                    ]">
                                 </tip-grid-angular>
                             </div>
                         </div>
@@ -739,4 +695,42 @@
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 
-<!-- <tipreassigneefindform lang='vari[0]' pagescope='vm' *ngIf="domain.findFormLoaded.reassign"></tipreassigneefindform> -->
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
+    [fromModuleScreen]="reassignFindFormSettings.fromModule"
+    [approvalOnly]="reassignFindFormSettings.approvalOnly"
+    [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
+    [parentType]="reassignFindFormSettings.parentType"
+    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
+    (onReassign)="reassignNc($event)"
+    [parentScope]="thisContext"></tip-reassignee-find-form>
+
+<ng-template #ncNumberTraceableHistory let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.ncnumber}}
+        <i *ngIf="options.data.ncnumber != ncRecord?.ncnumber" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="openNonconformance(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #partNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.partNumber}}
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !isPopup75ModalReadOnly" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPnFindFormForPopup75(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #partNumberEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.partNumber"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onLoginIdValueChanged($event)"> 
+            <dx-validator>
+                <dxi-validation-rule 
+                    type="required" 
+                    message="{{vari[0].PLEASE_ENTER_VALID_PART_NUMBER}}">
+                </dxi-validation-rule>
+            </dx-validator>
+        </dx-text-box>
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !isPopup75ModalReadOnly" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPnFindFormForPopup75(options.rowIndex)"></i>
+    </div>
+</ng-template>

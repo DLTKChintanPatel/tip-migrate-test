@@ -12,7 +12,7 @@ export function getVariMessage(vari, keyFori18nTranslation) {
     return translatedi18nPropertyValue;
 }
 
-export function getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
+export function getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
     let supplierParamObj: any = {};
     if (!supplierRestricted) {
         return supplierParamObj;
@@ -48,15 +48,15 @@ export function booleanToTf(value: string|boolean): string {
 // Sort objects by letter, such that A-Z come before AA-ZZ
 export function sortByLetter (objects: any[], func: Function) {
     let compareLetterLines = (a: any, b: any) => {
-        let letterA = this.letterOfLetterLine(func(a));
-        let letterB = this.letterOfLetterLine(func(b));
+        let letterA = letterOfLetterLine(func(a));
+        let letterB = letterOfLetterLine(func(b));
         if (letterA < letterB) {
             return -1;
         } else if (letterA > letterB) {
             return 1;
         } else {
-            let lineA = this.lineOfLetterLine(func(a));
-            let lineB = this.lineOfLetterLine(func(b));
+            let lineA = lineOfLetterLine(func(a));
+            let lineB = lineOfLetterLine(func(b));
             if (lineA && lineB) {
                 if (parseInt(lineA, 10) < parseInt(lineB, 10)) {
                     return -1;
@@ -72,7 +72,7 @@ export function sortByLetter (objects: any[], func: Function) {
     let longLetters = [];
     if (objects) {
         objects.forEach(item => {
-            if (func(item) && this.letterOfLetterLine(func(item)).length > 1) {
+            if (func(item) && letterOfLetterLine(func(item)).length > 1) {
                 longLetters.push(item);
             } else {
                 shortLetters.push(item);
@@ -82,4 +82,20 @@ export function sortByLetter (objects: any[], func: Function) {
     shortLetters.sort(compareLetterLines);
     longLetters.sort(compareLetterLines);
     return shortLetters.concat(longLetters);
+}
+
+// Get the letter of a letter/line
+function letterOfLetterLine (letterLine: string) {
+    let letter = '';
+    for (let i = 0; i < letterLine.length; i++) {
+        if (letterLine[i] >= 'A' && letterLine[i] <= 'Z') {
+            letter = letter + letterLine[i];
+        }
+    }
+    return letter;
+}
+
+// Get the line of a letter/line
+function lineOfLetterLine (letterLine: string) {
+    return letterLine.substring(letterOfLetterLine(letterLine).length, letterLine.length);
 }

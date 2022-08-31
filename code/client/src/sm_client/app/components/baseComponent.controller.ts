@@ -1152,11 +1152,8 @@ class BaseComponentController {
             (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
     }
 
-    getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
-        if(!self) {
-            self = this;
-        }
-        return getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData)
+    getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
+        return getRestrictSupplierParamInfoObj(supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData)
     }
 
     isMessageTypeInfo(message, messageType) {
@@ -1252,6 +1249,30 @@ class BaseComponentController {
      */
     setFocusOnAParticularCellOfGrid() {
         throw Error("The method should not be used. Instead use setFocusOnAParticularCellOfGrid api of GridComponent.")
+    }
+
+    getCollapsiblePanelState(collapsibleDivId: string, genericName: string) {
+        this.tipSharedService.angularDataService.getCollapsiblePanelStateSettings(this.userData.loginId, genericName).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let ldata = JSON.parse(data.ldata);
+                if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
+                    ($(collapsibleDivId) as any).collapse('show');
+                } else {
+                    ($(collapsibleDivId) as any).collapse('hide');
+                }
+            }
+        });
+    }
+
+    collapsiblePanelStateChanged(collapsibleDivId: string, genericName: string) {
+        let panelLastStateWasExpanded = ($(collapsibleDivId) as any).is(":visible");
+        if ( panelLastStateWasExpanded ) {
+            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
+        } else {
+            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
+        }
     }
 }
 

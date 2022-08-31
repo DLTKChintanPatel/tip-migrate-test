@@ -9549,10 +9549,6 @@ class DataService {
         return this.doPut('sn/dataCapture/validateAssetNumberOrFamily', params);
     }
 
-    getNcTraceableHistory(params) {
-        return this.doPut('nc/getTraceableHistory', params);
-    }
-
     emailReport(params) {
         return this.doPut('emailReport', params);
     }

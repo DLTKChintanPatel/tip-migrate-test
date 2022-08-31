@@ -1125,6 +1125,11 @@ import { GDllFormsResponseDTO } from './dto/gDllFormsResponseDTO.model';
 import { NclineListDTO } from './dto/nclineListDTO.model';
 import { StandardDispRequestDTO } from './dto/standardDispRequestDTO.model';
 import { StandardDispResponseDTO } from './dto/standardDispResponseDTO.model';
+import { UpdateTraceableQtyRequestDTO } from './dto/updateTraceableQtyRequestDTO.model';
+import { NcTraceableHistoryResponseDTO } from './dto/ncTraceableHistoryResponseDTO.model';
+import { NcTraceableHistoryRequestDTO } from './dto/ncTraceableHistoryRequestDTO.model';
+import { CollapsiblePanelStateSettingsDTO } from './dto/collapsiblePanelStateSettingsDTO.model';
+import { GetCollapsibleStateRequestDTO } from './dto/getCollapsibleStateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4671,6 +4676,37 @@ export class AngularDataService {
             "factoryCode":              factoryCode
         };
         return this.doPut<StandardDispResponseDTO>('getStandardDisp', params, true);
+    }
+
+    updateNcTraceQty(params: UpdateTraceableQtyRequestDTO) {
+        return this.doPut<BaseDto>("nc/updateNcTraceQty", params);
+    }
+
+    getNcTraceableHistory(params: NcTraceableHistoryRequestDTO) {
+        return this.doPut<NcTraceableHistoryResponseDTO>('nc/getTraceableHistory', params);
+    }
+
+    getCollapsiblePanelStateSettings(loginId: string, genericName: string) {
+        const params: GetCollapsibleStateRequestDTO = {
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName
+        };
+
+        return this.doPut<CollapsiblePanelStateSettingsDTO>('getCollapsiblePanelStateSettings', params, true).pipe(map(response => response.body));
+    }
+
+    setCollapsiblePanelStateSettings(loginId: string, genericName: string, panelState: {panelState: string}, configName?: string) {
+        let settings = JSON.stringify(panelState);
+        const params: CollapsiblePanelStateSettingsDTO = {
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName,
+            "configName":  configName,
+            "ldata":       settings
+        };
+
+        return this.doPut<SuccessDTO>('setCollapsiblePanelStateSettings', params, true).pipe(map(response => response.body));
     }
 }
 

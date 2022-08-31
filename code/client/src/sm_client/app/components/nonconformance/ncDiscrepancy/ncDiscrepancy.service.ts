@@ -31,6 +31,8 @@ import { SimpleCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { NclineListDTO } from "src/sm_client/app/common/dataservice/dto/nclineListDTO.model";
 import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model";
+import { UpdateTraceableQtyRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateTraceableQtyRequestDTO.model";
+import { NcTraceableHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistoryRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -118,6 +120,7 @@ export class NcDiscrepancyService {
     getTaskPlanTemplate(request: NcBaseDTO) {
         return this.angularDataService.getNcTaskPlanTemplate(request).pipe(map(result => result.body));
     }
+
     getNcTypeTaskPlanTemplates(request: NCTypeTaskPLanTemplateRequestDTO) {
         return this.angularDataService.getNcTypeTaskPlanTemplates(request).pipe(map(result => result.body));
     }
@@ -170,56 +173,20 @@ export class NcDiscrepancyService {
         return this.angularDataService.nonconformanceGetNcType(request).pipe(map(result => result.body));
     }
 
+    updateNcTraceQty(request: UpdateTraceableQtyRequestDTO) {
+        return this.angularDataService.updateNcTraceQty(request).pipe(map(result => result.body));
+    }
+
+    getNcTraceableHistory(request: NcTraceableHistoryRequestDTO) {
+        return this.angularDataService.getNcTraceableHistory(request).pipe(map(result => result.body));
+    }
+
     getStandardDispData(useNcFactoryRelationship: boolean, factoryCode: string) {
         return this.angularDataService.getStandardDispData(useNcFactoryRelationship, factoryCode).pipe(map(result => result.body));
     }
 
-    saveNcTaskPlans(request: NcTaskPlanUpdateDTO, hideLoadPanel: boolean) {
-        return this.angularDataService.saveNcTaskPlans(request, hideLoadPanel, false).pipe(map(result => result.body)).subscribe(result => {
-            for (let i = 0; i < result.ncTaskPlans.length; i++) {
-                let taskPlan =  result.ncTaskPlans[i];
-                // MOVE TO COmponent
-                //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
-                taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType, request);
-
-                taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType);
-            }
-            return result;
-        });
-    }
-    isTaskCompleteEditable(taskPlanType, request) {
-        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wca' || request.ncStatus.toLowerCase() == 'wcl') ) {//&& request.ncPwadmin.allowMarkTaskComplete == 'T') {
-            switch (taskPlanType.toLowerCase()) {
-                case 't':
-                    return true;
-                case 'i':
-                    return false;
-                case 'b':
-                    return true;
-                default:
-                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
-                    return false;
-            }
-        } else {
-            return false;
-        }
-    }
-    isInspectionCompleteEditable(taskCode) {
-        if (taskCode != null) {
-            switch (taskCode.toLowerCase()) {
-                case 'a':
-                    return false;
-                case 'i':
-                    return true;
-                case 'b':
-                    return true;
-                default:
-                    $log.error('isInspectionCompleteEditable - invalid case: ', taskCode);
-                    return false;
-            }
-        } else {
-            return false;
-        }
+    saveNcTaskPlans(request: NcTaskPlanUpdateDTO) {
+        return this.angularDataService.saveNcTaskPlans(request).pipe(map(result => result.body));
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
