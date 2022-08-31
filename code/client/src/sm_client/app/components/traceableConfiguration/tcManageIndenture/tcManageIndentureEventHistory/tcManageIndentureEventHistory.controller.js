@@ -1,4 +1,4 @@
-// LINT_TAG EEAA40D2F26C3227BD14D36165C31CAB5DB429BA6A28A47171F0541586FBCE99
+// LINT_TAG ABF5D89B9DE7477E8B4FE69750B3A4B843375A9A29E916E11EB0C2F563666317
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, getAllSortOptions } from '../../../grid/grid.controller';
 
 class TcManageIndentureEventHistoryController extends TcManageIndentureController {
-    constructor (tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super(tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout);
+    constructor (tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super(tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService);
 
         this.tcManageIndentureEventHistoryService = tcManageIndentureEventHistoryService;
         this.traceableconfigurationdomain = traceableconfigurationdomain;

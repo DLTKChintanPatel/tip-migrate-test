@@ -1,3 +1,4 @@
+// LINT_TAG A2F60AAE12B2B800D0A7C571FD06903A18D2C8C24CC6CF0DE1CF32A04768CF2
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -5,10 +6,10 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class TcManageIndentureTiController extends TcManageIndentureController {
-    constructor (tcManageIndentureTiService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super(tcManageIndentureTiService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout );
-        
-        this.tcManageIndentureIpService = tcManageIndentureTiService; 
+    constructor (tcManageIndentureTiService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super(tcManageIndentureTiService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
+
+        this.tcManageIndentureIpService = tcManageIndentureTiService;
 
         this.tcTiListGridContainer = "tcTiListGridContainer";
         this.tcTiListGridConfig = this.getTiListGridConfig(this.vari);

@@ -1,4 +1,4 @@
-// LINT_TAG 3C4294AA428A400266C8A2D0F08833F1FE646BC4824E1E589AABBCE84E4091CC
+// LINT_TAG 531D71DBC2BC174E797981594C54DD83981901D899AEC67DD72D20149F3EE0F0
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -6,15 +6,14 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class TcManageIndentureDmController extends TcManageIndentureController {
-    constructor (tcManageIndentureDmService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super(tcManageIndentureDmService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout );
-        
-        this.tcManageIndentureDmService = tcManageIndentureDmService; 
+    constructor (tcManageIndentureDmService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super(tcManageIndentureDmService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
+
+        this.tcManageIndentureDmService = tcManageIndentureDmService;
 
         this.tcDmListGridContainer = "tcDmListGridContainer";
         this.tcDmListGridConfig = this.getDmListGridConfig(this.vari);
         this.traceableConfigDmList = [];
-
     }
 
     getDmListGridConfig ( vari ) {

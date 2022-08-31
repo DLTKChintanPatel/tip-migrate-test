@@ -1,3 +1,4 @@
+// LINT_TAG AB168E9AE47D36B93A3012D786795753100D687E159DDE3F3796F426CA58D05A
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -5,10 +6,10 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class TcManageIndentureRoutingController extends TcManageIndentureController {
-    constructor (tcManageIndentureRoutingService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super(tcManageIndentureRoutingService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout );
-        
-        this.tcManageIndentureRoutingService = tcManageIndentureRoutingService; 
+    constructor (tcManageIndentureRoutingService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super(tcManageIndentureRoutingService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
+
+        this.tcManageIndentureRoutingService = tcManageIndentureRoutingService;
 
         this.tcRoutingListGridContainer = "tcRoutingListGridContainer";
         this.tcRoutingListGridConfig = this.getRoutingListGridConfig(this.vari[0]);

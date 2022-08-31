@@ -1,4 +1,4 @@
-// LINT_TAG E13F30160C01C63395DD757AAE1D8507C697E92B921E4D8E94AB5BFCFBEC99EC
+// LINT_TAG 5CEDFA84C9DB3C31FB0FCF072FE40C038A5A75AC1A407BF44E12158ABDE5DF8D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12,7 +12,7 @@ import { setupConditionFormat, openConditionFormat, formatGridRows } from "../..
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class TcManageIndentureController extends TraceableConfigurationController {
-    constructor (tcManageIndentureService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
+    constructor (tcManageIndentureService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService) {
         super( 'tcManageIndenture', dataService, traceableconfigurationdomain, tcManageIndentureService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.state = $state;
@@ -24,6 +24,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.traceableconfigurationdomain = traceableconfigurationdomain;
         this.tcManageIndentureContainer = this.enums.TC_MANAGE_INDENTURE_CONTAINER;
         this.tcManageIndentureGenericName = this.enums.TC_MANAGE_INDENTURE_GENERIC_NAME;
+        this.messageDialogBoxService = messageDialogBoxService;
         var self = this;
 
         //dynamic setting of column width
@@ -100,8 +101,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         };
         this.dataService.getTcManageIndentureList(params).then(result => result.data).then(data => {
             if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#warningMessageTcDetail').modal('show');
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.traceableconfigurationdomain.manageIndenturedList = data;
                 this.tcIndenturedGridList = this.traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
@@ -118,8 +118,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
             .then(data => {
                 $log.info('get snSetup: ', data.data);
                 if (data.data.message) {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element("#warningMessageTcDetail").modal("show");
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.snSetup = data.data.snSetup;
                 }
@@ -333,8 +332,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.tcManageIndentureService.getTraceableIndenturedLists(params)
             .then(data1 => {
                 if (data1.message) {
-                    this.warningMessage = data1.message;
-                    angular.element('#warningMessageTcDetail').modal('show');
+                    this.messageDialogBoxService.show(this.getVariMessage(data1.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.traceableconfigurationdomain.manageIndenturedListsData = data1;
 
@@ -358,8 +356,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.tcManageIndentureService.getMemoText(params)
             .then(data => {
                 if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element('#warningMessageTcDetail').modal('show');
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.traceableconfigurationdomain.manageIndenturedMemoText = data;
                     this.scope.$broadcast('tcManageIndentureRowChange');
