@@ -1,4 +1,4 @@
-// LINT_TAG B857758E7C4723FF88106ACD2750B398BA623779184EBCA937FD342BB312B34A
+// LINT_TAG 5124C0F158E19FD39C23845C9D9017F0BDF2D52008D93E30FF533AEA5D5BBC5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2170,7 +2170,7 @@ public class BusinessUnitHelperDAO {
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "POLine",
             "Receiver", "ReceiverStock", "SNConfig", "Routing", "Customer", "NC", "Gage",
-            "GtCalibration", "Personnel", "SpecificCriteria", "POClause", "BOM", "Inventory"};
+            "GtCalibration", "Personnel", "SpecificCriteria", "POClause", "BOM", "Inventory", "WorkCenter", "ASL"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
