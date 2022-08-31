@@ -1,8 +1,15 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-12">
-            <div id="commentsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
-            <attachmentbar class="dropup" settings="vm.caTypeAttachmentSettings" save-parent="vm.saveCaTypeAttachment(attachmentGrp)"></attachmentbar>
+            <dx-html-editor #caTypeCommentsEditor
+                    [(value)]="domain.currentSelectedRecord.caTypeCommentsText"
+            ></dx-html-editor>
+            <tip-attachment-bar #caTypeCommentsAttachments
+                [vari]="vari"
+                [(settings)]="caTypeAttachmentSettings"
+                (saveAttachmentGrp)="saveCaTypeAttachment($event)">
+            </tip-attachment-bar>
         </div>
     </div>
 </div>

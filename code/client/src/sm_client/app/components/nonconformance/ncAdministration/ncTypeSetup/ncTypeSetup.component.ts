@@ -14,6 +14,7 @@ import { NcTypeSetupDomain } from './ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from './ncTypeSetupCommonController';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
 import { NcTypeHistDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeHistDTO.model';
+import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 // import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../utils/dateUtils';
 // import { isObjectNullOrEmpty, isNullOrEmpty } from '../../../../../utils/objectUtils';
@@ -52,7 +53,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.useHistory = false;
-        this.domain.allAttachmentBarSettings = [];
+        this.domain.allAttachmentBars = [];
         this.domain.accessType = this.userData.menuAccessMap?.NCfrmNcType372?.accessType;
 
         // if ( !this.vari ) {
@@ -80,7 +81,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 //         this.userData = this.dataService.getUser().getUserData();
 //         this.vari = this.dataService.returnLanguage();
 //         this.useHistory = false;
-//         this.domain.allAttachmentBarSettings = [];
+//         this.domain.allAttachmentBars = [];
 
 //         if ( !this.vari ) {
 //             this.initLanguage( $timeout );
@@ -180,7 +181,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
         this.setCommentTextInReqObj(ncTypeReq);
 
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             // TWJ-3786
             // ncTypeReq.productSubGroupValidate = ncTypeReq.productSubGroupValidate;
 
@@ -239,7 +240,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     cancelData() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.resetNcType(this.userData);
             this.domain.localizationService?.cancelChanges();
             this.domain.dispatchEvent('CANCEL_DATA');

@@ -1122,6 +1122,22 @@ import { RIInspectSaveRequestDTO } from './dto/rIInspectSaveRequestDTO.model';
 import { RITransactListRequestDTO } from './dto/rITransactListRequestDTO.model';
 import { GDllFormsRequestDTO } from './dto/gDllFormsRequestDTO.model';
 import { GDllFormsResponseDTO } from './dto/gDllFormsResponseDTO.model';
+import { CaTypeApprGroupRelListResponseDTO } from './dto/caTypeApprGroupRelListResponseDTO.model';
+import { CaTypeApprGroupRelUpdateSaveRequestDTO } from './dto/caTypeApprGroupRelUpdateSaveRequestDTO.model';
+import { CaTypeApprGroupRelUpdateSaveResponseDTO } from './dto/caTypeApprGroupRelUpdateSaveResponseDTO.model';
+import { CaTypeApprGroupRelRequestDTO } from './dto/caTypeApprGroupRelRequestDTO.model';
+import { CaTypeCategoryCdRelListResponseDTO } from './dto/caTypeCategoryCdRelListResponseDTO.model';
+import { CaTypeCategoryCdRelUpdateSaveRequestDTO } from './dto/caTypeCategoryCdRelUpdateSaveRequestDTO.model';
+import { CaTypeCategoryCdRelUpdateSaveResponseDTO } from './dto/caTypeCategoryCdRelUpdateSaveResponseDTO.model';
+import { CaTypeCategoryCdRelRequestDTO } from './dto/caTypeCategoryCdRelRequestDTO.model';
+import { CaTypeCauseCdRelListResponseDTO } from './dto/caTypeCauseCdRelListResponseDTO.model';
+import { CaTypeCauseCdRelUpdateSaveRequestDTO } from './dto/caTypeCauseCdRelUpdateSaveRequestDTO.model';
+import { CaTypeCauseCdRelUpdateSaveResponseDTO } from './dto/caTypeCauseCdRelUpdateSaveResponseDTO.model';
+import { CaTypeCauseCdRelRequestDTO } from './dto/caTypeCauseCdRelRequestDTO.model'
+import { CaTypeCorrectCdRelListResponseDTO } from './dto/caTypeCorrectCdRelListResponseDTO.model';
+import { CaTypeCorrectCdRelUpdateSaveRequestDTO } from './dto/caTypeCorrectCdRelUpdateSaveRequestDTO.model';
+import { CaTypeCorrectCdRelUpdateSaveResponseDTO } from './dto/caTypeCorrectCdRelUpdateSaveResponseDTO.model';
+import { CaTypeCorrectCdRelRequestDTO } from './dto/caTypeCorrectCdRelRequestDTO.model'
 import { NclineListDTO } from './dto/nclineListDTO.model';
 import { StandardDispRequestDTO } from './dto/standardDispRequestDTO.model';
 import { StandardDispResponseDTO } from './dto/standardDispResponseDTO.model';
@@ -4662,6 +4678,54 @@ export class AngularDataService {
 
     saveRiTransactListFromNC(params: RITransactListRequestDTO) {
         return this.doPut<BaseDTO>('ri/saveRiTransactListFromNC', params);
+    }
+
+    getCaTypeApprGroupRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeApprGroupRelListResponseDTO>('ca/getCaTypeApprGroupRelList', params);
+    }
+
+    updateSaveCaApprGroupRelRecord(params: CaTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeApprGroupRelUpdateSaveResponseDTO>('ca/updateSaveCaApprGroupRelRecord', params);
+    }
+
+    deleteCaTypeApprGroupRelRecord(params: CaTypeApprGroupRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeApprGroupRelRecord', params);
+    }
+
+    getCaTypeCategoryCdRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeCategoryCdRelListResponseDTO>('ca/getCaTypeCategoryCdRelList', params);
+    }
+
+    updateSaveCaTypeCategoryCdRelRecord(params: CaTypeCategoryCdRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeCategoryCdRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeCategoryCdRelRecord', params);
+    }
+
+    deleteCaTypeCategoryCdRelRecord(params: CaTypeCategoryCdRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeCategoryCdRelRecord', params);
+    }
+
+    getCaTypeCauseCdRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeCauseCdRelListResponseDTO>('ca/getCaTypeCauseCdRelList', params);
+    }
+
+    updateSaveCaTypeCauseCdRelRecord(params: CaTypeCauseCdRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeCauseCdRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeCauseCdRelRecord', params);
+    }
+
+    deleteCaTypeCauseCdRelRecord(params: CaTypeCauseCdRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeCauseCdRelRecord', params);
+    }
+
+    getCaTypeCorrectCdRelList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeCorrectCdRelListResponseDTO>('ca/getCaTypeCorrectCdRelList', params);
+    }
+
+    updateSaveCaTypeCorrectCdRelRecord(params: CaTypeCorrectCdRelUpdateSaveRequestDTO) {
+        return this.doPut<CaTypeCorrectCdRelUpdateSaveResponseDTO>('ca/updateSaveCaTypeCorrectCdRelRecord', params);
+    }
+
+    deleteCaTypeCorrectCdRelRecord(params: CaTypeCorrectCdRelRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaTypeCorrectCdRelRecord', params);
     }
 
     getDefectCodeBasedOnType(params: SimpleCodeRequestDTO) {

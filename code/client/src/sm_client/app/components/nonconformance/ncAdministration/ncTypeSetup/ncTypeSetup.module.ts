@@ -13,7 +13,7 @@ import { NcTypeSetupPopupModule } from './ncTypeSetupPopup/ncTypeSetupPopup.modu
 import { NcTypeSetupValidationModule } from './ncTypeSetupValidation/ncTypeSetupValidation.module';
 import { NcTypeSetupVoidRevReassignModule } from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign.module';
 import { NcTypeSetupNotificationsModule } from './ncTypeSetupNotifications/ncTypeSetupNotifications.module';
-// import { NcTypeSetupCommentsModule } from './ncTypeSetupComments/ncTypeSetupComments.module';
+import { NcTypeSetupCommentsModule } from './ncTypeSetupComments/ncTypeSetupComments.module';
 // import { NcTypeSetupRelationsModule } from './ncTypeSetupRelations/ncTypeSetupRelations.module';
 // import { NcTypeSetupUiConfigModule } from './uiConfig/uiConfig.module';
 
@@ -34,7 +34,7 @@ import { NcTypeSetupNotificationsModule } from './ncTypeSetupNotifications/ncTyp
     NcTypeSetupValidationModule,
     NcTypeSetupVoidRevReassignModule,
     NcTypeSetupNotificationsModule,
-    // NcTypeSetupCommentsModule,
+    NcTypeSetupCommentsModule,
     // NcTypeSetupRelationsModule,
     // NcTypeSetupUiConfigModule,
   ],
