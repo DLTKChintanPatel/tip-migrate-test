@@ -1,4 +1,4 @@
-// LINT_TAG 635BEF4C9BAFEFF22345649D0FC4A1C3081C788D22D2B10DB22CCA0139BCA914
+// LINT_TAG 60064CCFD3DBE4C8D01D49D3DB8572C99E0E344A4C54C1BEAA3E70B86B6E54BA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1181,7 +1181,6 @@ public class WorkOrderDAO extends BaseDAO {
             long stepOrder,
             String showBatchOp,
             Long changeEventNumber) {
-    
         StringBuffer sb = new StringBuffer(11000);
         sb.append("SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, \n");  //0
         sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_SN, \n");
@@ -1234,8 +1233,12 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
             sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+            sb.append("            AND ((G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit) OR \n");
+            sb.append("                 (G_WORK_ORDERS.BUSINESS_UNIT IN \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
         } else {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
+            sb.append("AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) \n");
         }
         sb.append("          AND G_WORK_ORDERS.WORK_ORDER = :workOrder \n");
 //        sb.append("          AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
