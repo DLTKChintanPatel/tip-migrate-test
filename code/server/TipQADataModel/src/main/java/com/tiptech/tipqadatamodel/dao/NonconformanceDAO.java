@@ -1,4 +1,4 @@
-// LINT_TAG 4CE4768F277747063A70012771EC5124AF18BCA2BAD2B397D2A0FA2BAF7E0AB2
+// LINT_TAG B0026CA7003FFB67F221824FBDFF9B8E478E17DC4D1EC2F57353237BE98EE8A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2245,13 +2245,21 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("select * ");  //HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP
-        sql.append(" from G_WORK_ORDER_OPERATION_STEPS ");
-        sql.append(" where WORK_ORDER = :WORK_ORDER ");
-        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
-        sql.append(" and OPERATION_CODE = :OPERATION_CODE ");
-        sql.append(" and STEP_ORDER = :STEP_ORDER ");
-        sql.append(" and STEP_ORDER_SUB = :STEP_ORDER_SUB ");
-        sql.append(" and ROUTE_REV = (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sql.append(" from G_WORK_ORDER_OPERATION_STEPS gwoos ");
+        sql.append(" where gwoos.WORK_ORDER = :WORK_ORDER ");
+        sql.append(" and gwoos.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" and gwoos.OPERATION_CODE = :OPERATION_CODE ");
+        sql.append(" and gwoos.STEP_ORDER = :STEP_ORDER ");
+        sql.append(" and gwoos.STEP_ORDER_SUB = :STEP_ORDER_SUB ");
+        sql.append(" and gwoos.STEP_SN in ( \n");
+        sql.append(" SELECT MAX(STEP_SN) \n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
+        sql.append(" WHERE gwoos2.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" AND gwoos2.STEP_ORDER = gwoos.STEP_ORDER \n");
+        sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
+        sql.append(" AND gwoos2.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
+        sql.append(" AND gwoos2.ROUTE_REV  <= (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+        sql.append(" GROUP BY GROUP_ID) \n");
 
         SQLQuery query = session.createSQLQuery(sql.toString());
 

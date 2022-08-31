@@ -1,4 +1,4 @@
-// LINT_TAG 4E5EAEA718F0AD4EE7C8A9B035C3C768DEC83C4268F258EDD8172BADFA4A4F5A
+// LINT_TAG FB441446EDD0CD16F93460C0C7601CA1FE0BBAE8F8674695E44394E50090670B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,16 +14,15 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -97,25 +96,45 @@ public class StgWorkOrderOperationStepsDAO {
                                                          String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         
-        //DetachedCriteria maxSn = DetachedCriteria.forClass(GWorkOrderOperationSteps.class);
-        //maxSn.setProjection(Projections.max("stepSn"));
-        
-        Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("stepOrder", stepOrder));
-        cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
-        cr.add(Restrictions.eq("hostItemid", hostItemid));
-        if (routeRev != null) {
-            cr.add(Restrictions.eq("routeRev", routeRev));
+        StringBuilder sql = new StringBuilder(1024);
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" SELECT * \n");
+        } else {
+            sql.append(" SELECT TOP 1 * \n");
         }
-        //cr.add(Property.forName("stepSn").eq(maxSn));
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos \n");
+        sql.append(" WHERE gwoos.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND gwoos.R_STATUS = 'A' \n");
+        sql.append(" AND gwoos.WORK_ORDER = :workOrder \n");
+        sql.append(" AND gwoos.STEP_ORDER = :stepOrder \n");
+        sql.append(" AND gwoos.STEP_ORDER_SUB = :stepOrderSub \n");
+        sql.append(" AND gwoos.HOST_ITEMID = :hostItemId \n");
+        sql.append(" AND gwoos.STEP_SN in (SELECT MAX(STEP_SN) \n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
+        sql.append(" WHERE gwoos2.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" AND gwoos2.STEP_ORDER = gwoos.STEP_ORDER \n");
+        sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
+        sql.append(" AND gwoos2.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
+        if(routeRev != null) {
+            sql.append(" AND gwoos2.ROUTE_REV <= :routeRev \n");
+        }
+        sql.append(" GROUP BY GROUP_ID) \n");
+        sql.append(" ORDER BY STEP_SN DESC \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" AND ROWNUM = 1");
+        }
         
-        cr.addOrder(Order.desc("stepSn"));
-        cr.setMaxResults(1);
+        NativeQuery query = session.createNativeQuery(sql.toString(), GWorkOrderOperationSteps.class);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+        query.setParameter("hostItemId", hostItemid);
+        query.setParameter("businessUnit", businessUnit);
+        if(routeRev != null) {
+            query.setParameter("routeRev", routeRev);
+        }
         
-        GWorkOrderOperationSteps response = (GWorkOrderOperationSteps) cr.uniqueResult();
+        GWorkOrderOperationSteps response = (GWorkOrderOperationSteps) query.uniqueResult();
         if (Objects.isNull(response)) {
             response = new GWorkOrderOperationSteps();
             response.setBusinessUnit(businessUnit);
