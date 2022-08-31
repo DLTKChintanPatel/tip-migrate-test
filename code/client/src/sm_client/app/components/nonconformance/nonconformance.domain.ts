@@ -21,8 +21,8 @@ import { NclineD } from '../../common/dataservice/domain/nclineD.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { StepOrderFindFormComponent } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { ExtendedNonconformanceDTO } from './nonconformanceCommon.controller';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS";
@@ -32,7 +32,7 @@ export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DA
 })
 export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any> implements DomainInterface {
     ncResults: NcSQMListDTO[]; 
-    ncData: NonconformanceDTO;
+    ncData: ExtendedNonconformanceDTO;
     siState: any;
     ncType: NcTypeExtDTO; 
     ncSerailMasterList: any; 
@@ -256,11 +256,11 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return this.ncResults;
     }
 
-    setNcData (result: NonconformanceDTO): void {
+    setNcData (result: ExtendedNonconformanceDTO): void {
         this.ncData = result;
     }
 
-    getNcData(): NonconformanceDTO {
+    getNcData(): ExtendedNonconformanceDTO {
         return this.ncData;
     }
 
@@ -328,15 +328,15 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return this.highestLetter;
     }
 
-    getMemoText(keyString: string): string {
+    getMemoText(keyString: string|number): string {
         if (!this.memoMap) {
             this.memoMap = new Map();
             $log.info("new memoMap");
         }
         let retval = null;
-        if (this.memoMap.has(keyString)) {
+        if (this.memoMap.has(keyString.toString())) {
             $log.info("getMemoText: ", this.memoMap);
-            retval = this.memoMap.get(keyString);
+            retval = this.memoMap.get(keyString.toString());
         }
         $log.info("getMemoText retval: ", retval);
         return retval;

@@ -99,6 +99,7 @@ import { SfeWorkOrderDTO } from "src/sm_client/app/common/dataservice/dto/sfeWor
 import { NcAssocWorkOrdersListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncAssocWorkOrdersListRequestDTO.model";
 import { NcHoldOrReleaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncHoldOrReleaseRequestDTO.model";
 import { WorkCenterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model";
+import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -236,7 +237,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
     quantityView: TipQaUiElement[] = [];
-    sortableOptionsNCDrawer: TipUiSortableOptions;
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsQuantityView: TipUiSortableOptions;
     sortableOptionsPartView: TipUiSortableOptions;
@@ -252,7 +252,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     associatedReceiversGridContainer: string = "associatedReceiversGridContainer";
     selectNcLetterContainer: string = "selectNcLetterContainer";
     associatedWoListGridContainer: string = "associatedWoListGridContainer";
-    ncPwAdmin: NcPwadmin;
     ncLetterListGridData: Ncline[] = [];
     selectNcLetterGridConfig: TipGridConfig<Ncline>;
     associatedReceiversGridData: NcMutipleReceiversResponseDTO[] = [];
@@ -303,8 +302,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     ncData: NonconformanceDTO;
     ncType: NcTypeExtDTO;
     ncHoldRel: NcHoldRel = {};
-    receiving: boolean;
-    updating: boolean;
     ncRecordOrig: ExtendedNonconform;
     traceBySerialGridData: TraceableElementDTO[];
     traceBySerialGridConfig: TipGridConfig<TraceableElementDTO>;
@@ -469,7 +466,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     ngAfterViewInit(): void {
         this.ncTypeListGridHelper = new GridHelper(this.dataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
         this.activate();
-        this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);
+        if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);
+        }
     }
 
     setLanguageFromUiConfiguration(): void {
@@ -693,31 +692,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.openAllocateDeallocateWorkOrderModal(this.ncRecord.workOrder, false);
         }
     }
-    
-    getSortableOptionsProperties(viewName): TipUiSortableOptions {
-        return {
-            "receive":     () => {
-                this.receiving = true;
-            },
-            "update": () => {
-                if (this.receiving) {
-                    this[viewName].map((i)=> {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                        }
-                    });
-                    this.receiving = false;
-                }
-                this.updating = true;
-            },
-            "stop": () => {
-                if (this.updating) {
-                    this.updateNcType();
-                }
-                this.updating = false;
-            }
-        };
-    }
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions(): void {
@@ -734,11 +708,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
 
         };
-        this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView");
-        this.sortableOptionsQuantityView = this.getSortableOptionsProperties("quantityView");
-        this.sortableOptionsStandardView = this.getSortableOptionsProperties("standardView");
-        this.sortableOptionsPartView = this.getSortableOptionsProperties("partView");
-        this.sortableOptionsPopupView = this.getSortableOptionsProperties("popupView");
+        this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView", this.updateNcType.bind(this));
+        this.sortableOptionsQuantityView = this.getSortableOptionsProperties("quantityView", this.updateNcType.bind(this));
+        this.sortableOptionsStandardView = this.getSortableOptionsProperties("standardView", this.updateNcType.bind(this));
+        this.sortableOptionsPartView = this.getSortableOptionsProperties("partView", this.updateNcType.bind(this));
+        this.sortableOptionsPopupView = this.getSortableOptionsProperties("popupView", this.updateNcType.bind(this));
 
         if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
@@ -2361,12 +2335,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayoutNc(): void {
+    loadUILayoutIdentification(): void {
         //let self = this;
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements(this.getIsStatusViewOnly() || this.isFromNcUIConfig);
         Promise.all([ loadCustomElementPromise ]).then(() => {
-            let params = {
+            let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
                 "typeCode":     this.ncType.typeCode,
@@ -2819,10 +2793,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
         let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType.bind(this));
     }
 
-    setEmptyDataSourceIfNullAndDefaultValues() {
+    setEmptyDataSourceIfNullAndDefaultValues(): void {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.ncDrawerView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
@@ -4331,7 +4305,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.getGtMasterRecord(this.ncRecord.ncToolNum);
         }
         this.formatDate();
-        this.loadUILayoutNc();
+        this.loadUILayoutIdentification();
         if (this.ncType.lockPoFld == 'F' && this.domain.isNcCreating == true) {
             this.ncRecord.releaseNum = 0;
         }
@@ -5152,7 +5126,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
-                    if (event) {
+                    if (transitionInfo) {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
                         if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
@@ -6639,7 +6613,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     openNcTypeChangeModal(): void {
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeUpdateListGridContainer, this.ncTypeUpdateListGrid, this.ncTypeListGridHelper);
         this.ncTypeListGridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
+            if (gridDoubleClick(e)) {
                 this.changeDocumentType();
             }
         };
@@ -6687,7 +6661,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncType = this.domain.getNcType();
                 super.setHeaderInfo(this.ncRecord);
                 this.dataModified();
-                this.loadUILayoutNc();
+                this.loadUILayoutIdentification();
             }
         } else {
             this.warningMessage = this.vari[0].NC_TYPE_CHANGE_WARNING;

@@ -33,7 +33,7 @@ import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomEle
 import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { tfToBoolean } from "../../utils/tipUtils";
 import { TraceableElementDTO } from "../../common/dataservice/dto/traceableElementDTO.model";
-import { isNullOrEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "../../utils/objectUtils";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { NcTypeExtDTO } from "../../common/dataservice/dto/ncTypeExtDTO.model";
 import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
@@ -52,10 +52,27 @@ import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { NcTypeSetupDomain } from "./ncAdministration/ncTypeSetup/ncTypeSetup.domain";
+import { NcTypeTaskPlanTemplate } from "../../common/dataservice/domain/ncTypeTaskPlanTemplate.model";
+import { NCTypeTaskPLanTemplateRequestDTO } from "../../common/dataservice/dto/nCTypeTaskPLanTemplateRequestDTO.model";
+import { NcPwadmin } from "../../common/dataservice/domain/ncPwadmin.model";
+import { TipUiSortableOptions } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { GetUpperLevelForUpdateFromNcRequestDTO } from "../../common/dataservice/dto/getUpperLevelForUpdateFromNcRequestDTO.model";
+import { SnUpperLevel } from "../../common/dataservice/domain/snUpperLevel.model";
+import { UpdateTraceableConfigurationFromNcRequestDTO } from "../../common/dataservice/dto/updateTraceableConfigurationFromNcRequestDTO.model";
+import { NcTaskPlanDTO } from "../../common/dataservice/dto/ncTaskPlanDTO.model";
+import { NcTaskPlanTemplateResponseDTO } from "../../common/dataservice/dto/ncTaskPlanTemplateResponseDTO.model";
+import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 
 
 export type NcLineItem = Ncline | NclineD | NclineC | NclineCls;
 
+export interface NcTaskPlanExtended extends NcTaskPlanDTO {
+    inspectCompleteBool?: boolean;
+    taskCompleteBool?: boolean;
+    isEditable?: boolean;
+    taskCompleteIsEditable?: boolean;
+    inspectCompleteIsEditable?: boolean;
+}
 export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];
     supplierList?: string[];
@@ -66,6 +83,23 @@ export interface ExtendedNonconform extends Nonconform {
     lotCode?: string;
     warehouse?: string;
     ncToolDesc?: string;
+    ncLineDCompSerialNum?: string;
+}
+export interface ExtendedNonconformanceDTO extends NonconformanceDTO {
+    ncLineDCompSerialNum?: string;
+    ncRecord?: ExtendedNonconform;
+}
+export interface ExtendedNonconform extends Nonconform {
+    siteCodeList?: string[];
+    supplierList?: string[];
+    docPriorityList?: string[];
+    fracasIdentifierList?: string[];
+    partCriticalityList?: {id?:string; name?:string}[];
+    modLinkTransactSn?: number;
+    lotCode?: string;
+    warehouse?: string;
+    ncToolDesc?: string;
+    notUpdateViews?: boolean;
 }
 
 export type WorkFlowDataType = {
@@ -114,6 +148,19 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncTypeListGridData: NcTypeExtDTO[] = [];
     ncTypeSetupDomain: NcTypeSetupDomain;
     hasDestroyedSerial: boolean;
+    ncData: ExtendedNonconformanceDTO;
+    ncPwAdmin: NcPwadmin;
+    sortableOptionsNCDrawer: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
+    reassignFindFormSettings: {
+        fromModule?: string,
+        approvalOnly?:boolean,
+        selectionModeMultiple?: boolean,
+        supplierRestObj?: any,
+        showCCLoginFld?: boolean,
+        parentType?: any;
+    } = {}
 	constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
 		public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService) {
@@ -434,6 +481,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     saveAndCleanup(request, cleanup) {
+        //TODO Migration do sync put
         this.ncDataWasSaved();
         return this.dataService.saveAndCleanupNc(request, cleanup);
     }
@@ -754,7 +802,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     /**Load custom element in screen */
-    loadCustomElements(isFieldsReadOnly: boolean): Promise<void>  {
+    loadCustomElements(isFieldsReadOnly: boolean = false): Promise<void>  {
         let params: CustomElementGetRequestDTO = {
             "moduleFk":     this.ncType.ncTypePk,
             "moduleRev":    this.ncType.typeRev,
@@ -1391,6 +1439,316 @@ export class NonconformanceCommonController extends BaseComponentController {
                 }
             }
         }
+    }
+
+    getNcTypeTaskPlanTemplates(): Promise<NcTypeTaskPlanTemplate[]> {
+        this.ncData = this.domain.getNcData();
+        let request: NCTypeTaskPLanTemplateRequestDTO = {
+            "ncType":           this.ncData.ncType,
+            "dispositionCodes": [],
+            "businessUnit":     this.userData.businessUnit
+        };
+        lodash.forEach(this.ncData.ncPreDispCodes, (dispCodes) => {
+            request.dispositionCodes.push(dispCodes.disCode);
+        });
+        return firstValueFrom(this.nonconformanceService.getNcTypeTaskPlanTemplates(request))
+            .then(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return [];
+                } else {
+                    return data.ncTypeTaskPlanTemplates;
+                }
+            });
+    }
+
+    getSortableOptionsProperties(viewName: string, updateTypeFunc: Function): TipUiSortableOptions {
+        return {
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this[viewName].map((i)=> {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    updateTypeFunc();
+                }
+                this.updating = false;
+            }
+        };
+    }
+
+    isNCDescriptionTaskPlanTextRequired(detailTaskPlanReq: string, disposition: string, ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[]) {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        return detailTaskPlanReq === 'T' && (!this.domain.getNcType().activateTaskPlanningDis || this.domain.getNcType().activateTaskPlanningDis === 'F')
+        && this.checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) === 'T';
+    }
+
+    checkDispositionCodeTaskPlanRelExists(disposition: string, ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[]) {
+        let dispCodeRelExist = 'F';
+        lodash.forEach(ncTypeTaskPlanTemplates, (property) => {
+            if (lodash.get(property, "disposition") === disposition) {
+                dispCodeRelExist =  'T';
+            }
+        });
+        return dispCodeRelExist;
+    }
+
+    getDocRevision(ncLineItem: any, ncLineList: any[]): any {
+        let docRevision = 0;
+        if (ncLineItem && ncLineList) {
+            for (let i = 0; i < ncLineList.length; i++) {
+                if (ncLineItem.ncLetter == ncLineList[i].ncLetter && (ncLineList[i].lineNumber ? ncLineItem.lineNumber == ncLineList[i].lineNumber : true)) {
+                    docRevision = ncLineList[i].revision;
+                    break;
+                }
+            }
+        }
+        return docRevision;
+    }
+
+    getUserCanViewPage(normalTab: any): boolean {
+        return !objectIsEmpty(normalTab) && normalTab.accessType != 'N';
+    }
+
+    checkCommonEligibilityToUpdateConfig(): boolean {
+        return lodash.get(this, 'domain.ncTypeObject.allowConfigUpdateRr', null) == 'T'
+        && lodash.get(this, 'userData.businessUnitObj.materialTransaction') != 'T'
+        && lodash.get(this, 'domain.ncData.seralized', null) == true
+        && lodash.get(this, 'userData.menuAccessMap.SNfrmSnConfiguration5.accessType', null) == 'E';
+    }
+
+    isDispositionPromptForConfigUpdate(ncLineItem: NcLineItem, dispCodeList: any): boolean {
+        let dispositionCode = lodash.get(ncLineItem, 'disposition');
+        let dispCodeObj = dispCodeList.find(item => item.disCode == dispositionCode);
+        return dispCodeObj && dispCodeObj.promptForConfigUpdate == 'T';
+    }
+
+    isEligibleToInitUpdateTC(ncLineItem: any, dispCodeList: any): boolean  {
+        return this.checkCommonEligibilityToUpdateConfig()
+        && ncLineItem && ncLineItem.dispPn && ncLineItem.dispPnSn
+        && this.isDispositionPromptForConfigUpdate(ncLineItem, dispCodeList);
+    }
+
+    async initiateUpdateConfiguration(serialList: string[], ncPartNumber: string, subAssyPartNumber: string, subAssySerialNumber: string): Promise<void> {
+        let response = await this.getUpperLevelsForUpdate(serialList, ncPartNumber, subAssyPartNumber, subAssySerialNumber);
+        let upperLevels = response.upperLevels;
+        let isSuccess = response.isSuccess;
+        if (isSuccess) {
+            if (upperLevels && upperLevels.length > 0) {
+                this.setFieldsForPopulatingUpdateTcModal(upperLevels, serialList, subAssyPartNumber, subAssySerialNumber);
+            } else {
+                this.domain.updateConfigFromModalPromise();
+            }
+        }
+    }
+
+    getUpperLevelsForUpdate(serialList: string[], ncPartNumber: string, subAssyPartNumber: string, subAssySerialNumber: string): Promise<{upperLevels: SnUpperLevel[]; isSuccess: boolean}> {
+        let upperLevels = [];
+        let isSuccess = false;
+        let params: GetUpperLevelForUpdateFromNcRequestDTO = {
+            "serialNumberList":    serialList,
+            "partNumber":          ncPartNumber,
+            "subAssyPartNumber":   subAssyPartNumber,
+            "subAssySerialNumber": subAssySerialNumber,
+            "businessUnit":        this.userData.businessUnit
+        };
+        return firstValueFrom(this.nonconformanceService.getUpperLevelListForUpdateFromNc(params)).then(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                isSuccess = false;
+            } else {
+                upperLevels = data.snUpperLevelList;
+                isSuccess = true;
+            }
+            return {
+                "upperLevels": upperLevels,
+                "isSuccess":   isSuccess
+            };
+        });
+    }
+
+    async setFieldsForPopulatingUpdateTcModal(upperLevels: SnUpperLevel[], serialList: string[], subAssyPartNumber: string, subAssySerialNumber: string): Promise<void> {
+        let isSuccess = await this.getSnPwAdmin();
+        if (isSuccess) {
+            this.domain.upperLevelsForTcUpdate = upperLevels;
+            this.domain.assignedSerialListForTcUpdate = serialList;
+            this.domain.subAssyPartNumberForTcUpdate = subAssyPartNumber;
+            this.domain.subAssySerialNumberForTcUpdate = subAssySerialNumber;
+            this.domain.currentIndexOfSerialForTcUpdate = 0;
+            this.domain.updateTcModalOpened = false;
+            this.setSubAssyPartAndSerialInMessage();
+            this.populateUpdateTcModal();
+        }
+    }
+
+    //get SN PwAdmin Data
+    getSnPwAdmin(): Promise<boolean> {
+        let isSuccess = false;
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return firstValueFrom(this.nonconformanceService.getSnPwAdmin(params)).then(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.snPwAdmin = data.snPwadmin;
+                isSuccess = true;
+            }
+            return isSuccess;
+        });
+    }
+
+    setSubAssyPartAndSerialInMessage(): void {
+        this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL = this.vari[0].TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION;
+        this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL = this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL.replace('%1%', this.domain.subAssyPartNumberForTcUpdate).replace('%2%', this.domain.subAssySerialNumberForTcUpdate);
+        this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssySerialNumberForTcUpdate);
+        this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssySerialNumberForTcUpdate);
+        this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssyPartNumberForTcUpdate).replace('%2%', this.domain.subAssySerialNumberForTcUpdate);
+    }
+
+    populateUpdateTcModal(): void {
+        if (this.domain.currentIndexOfSerialForTcUpdate == this.domain.assignedSerialListForTcUpdate.length) {
+            hideModal('#updateTraceableConfigModal');
+            this.domain.updateConfigFromModalPromise();
+        } else {
+            let assignSerialNumber = this.domain.assignedSerialListForTcUpdate[this.domain.currentIndexOfSerialForTcUpdate];
+            this.domain.currentUpperLevelForTcUpdate = this.domain.upperLevelsForTcUpdate.find(item => item.ulSerialNumber == assignSerialNumber);
+            if (this.domain.currentUpperLevelForTcUpdate) {
+                this.refreshUpdateTraceableConfigurationModal();
+                if (!this.domain.updateTcModalOpened) {
+                    this.openUpdateTcModal();
+                    this.domain.updateTcModalOpened = true;
+                }
+            } else {
+                this.domain.currentIndexOfSerialForTcUpdate++;
+                this.populateUpdateTcModal();
+            }
+        }
+    }
+
+    async okClickedOnUpdateTcModal(): Promise<void> {
+        if (this.isFieldsArePopulatedForAssociatedUpdateOptions()) {
+            if (this.domain.updateTcModalRecord.replacePartNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.updateTcModalRecord.replacePartNumber);
+            }
+            let isSuccess = true;
+            if (this.domain.updateTcModalRecord.updateOption != "doNotUpdate") {
+                isSuccess = await this.updateTraceableConfiguration(this.domain.currentUpperLevelForTcUpdate);
+            }
+            if (isSuccess) {
+                this.domain.currentIndexOfSerialForTcUpdate++;
+                this.populateUpdateTcModal();
+            }
+        }
+    }
+
+    async updateTraceableConfiguration(upperLevel: SnUpperLevel): Promise<boolean> {
+        let isSuccess = true;
+        let params: UpdateTraceableConfigurationFromNcRequestDTO = {
+            "ulsn":                upperLevel.ulsn,
+            "ulRev":               upperLevel.ulRev,
+            "subAssyPartNumber":   this.domain.subAssyPartNumberForTcUpdate,
+            "subAssySerialNumber": this.domain.subAssySerialNumberForTcUpdate,
+            "replacePartNumber":   lodash.get(this, 'domain.updateTcModalRecord.replacePartNumber'),
+            "replaceSerialNumber": lodash.get(this, 'domain.updateTcModalRecord.replaceSerialNumber'),
+            "ncsn":                lodash.get(this, 'domain.ncData.ncsn'),
+            "ncType":              lodash.get(this, 'domain.ncData.ncType'),
+            "ncTypeRev":           lodash.get(this, 'domain.ncData.ncTypeRev'),
+            "ncBusinessUnit":      lodash.get(this, 'domain.ncData.businessUnit'),
+            "updateOption":        lodash.get(this, 'domain.updateTcModalRecord.updateOption'),
+            "businessUnit":        this.userData.businessUnit
+        };
+        let data = await firstValueFrom(this.nonconformanceService.updateTraceableConfigurationFromNc(params)).then(res => res);
+        if (data.message) {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (data.message == "ASSOCIATED_UPPER_LEVEL_TRACEABLE_CONFIGURATION_IS_LOCKED_AND_CANNOT_BE_UPDATED") {
+                isSuccess = true;
+            } else {
+                isSuccess = false;
+            }
+        }
+        return isSuccess;
+    }
+
+    refreshUpdateTraceableConfigurationModal(): void {
+        this.domain.updateTcModalRecord = {};
+        this.domain.updateTcModalRecord.updateOption = "removeLlSerialNumber";
+    }
+
+    isFieldsArePopulatedForAssociatedUpdateOptions(): boolean {
+        let isPopulated = true;
+        if (isNullOrEmptyString(this.domain.updateTcModalRecord.replaceSerialNumber) && this.isReplaceSerialNumEnabled()) {
+            isPopulated = false;
+            this.tipSharedService.messageDialogBoxService
+                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_SERIAL_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => $('#replaceSerialId').trigger('focus'));
+        } else if (isNullOrEmptyString(this.domain.updateTcModalRecord.replacePartNumber) && this.isReplacePartNumEnabled()) {
+            isPopulated = false;
+            this.tipSharedService.messageDialogBoxService
+                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_PART_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => $('#replacePartId').trigger('focus'));
+        }
+        return isPopulated;
+    }
+
+    isReplaceSerialNumEnabled(): boolean {
+        return this.domain.updateTcModalRecord.updateOption == "removeAndReplaceLlSerialNumber" || this.domain.updateTcModalRecord.updateOption == "removeAndReplaceLlPartAndSerialNumber";
+    }
+
+    isReplacePartNumEnabled(): boolean {
+        return this.domain.updateTcModalRecord.updateOption == "removeAndReplaceLlPartAndSerialNumber" && this.domain.snPwAdmin && this.domain.snPwAdmin.allowChangeNontraceFields == 'T';
+    }
+
+    updateConfigOptionChanged(): void {
+        this.domain.updateTcModalRecord.replaceSerialNumber = null;
+        if (this.isReplacePartNumEnabled()) {
+            this.domain.updateTcModalRecord.replacePartNumber = this.domain.subAssyPartNumberForTcUpdate;
+        } else {
+            this.domain.updateTcModalRecord.replacePartNumber = null;
+        }
+    }
+
+    openUpdateTcModal(): void {
+        showModal('#updateTraceableConfigModal');
+    }
+
+    cancelClickedOnUpdateTcModal(): void {
+        this.domain.currentIndexOfSerialForTcUpdate++;
+        this.populateUpdateTcModal();
+    }
+    
+    getTaskPlanTemplates(disposition: string): Promise<NcTaskPlanTemplateResponseDTO[]> {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        let request: NcBaseDTO = {
+            "ncType":       this.ncRecord.ncType,
+            "disposition":  disposition,
+            "businessUnit": this.userData.businessUnit
+        };
+        return firstValueFrom(this.nonconformanceService.getTaskPlanTemplate(request))
+            .then(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return [];
+                } else {
+                    return data.taskPlanTemplates;
+                }
+            });
     }
 
 }

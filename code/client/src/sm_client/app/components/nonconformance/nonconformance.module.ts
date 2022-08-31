@@ -19,6 +19,7 @@ import { SerialAssignFindFormModule } from "../common/findFormAngular/serialAssi
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { NcListModule } from "./ncList/ncList.module";
 import { NcIdentificationModule } from "./ncIdentification/ncIdentification.module";
+import { NcDiscrepancyModule } from "./ncDiscrepancy/ncDiscrepancy.module";
 
 @NgModule({
     imports: [
@@ -39,6 +40,7 @@ import { NcIdentificationModule } from "./ncIdentification/ncIdentification.modu
         DxHtmlEditorModule,
         NcListModule,
         NcIdentificationModule,
+        NcDiscrepancyModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState
