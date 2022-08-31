@@ -1133,7 +1133,8 @@ import { CaTypeCategoryCdRelRequestDTO } from './dto/caTypeCategoryCdRelRequestD
 import { CaTypeCauseCdRelListResponseDTO } from './dto/caTypeCauseCdRelListResponseDTO.model';
 import { CaTypeCauseCdRelUpdateSaveRequestDTO } from './dto/caTypeCauseCdRelUpdateSaveRequestDTO.model';
 import { CaTypeCauseCdRelUpdateSaveResponseDTO } from './dto/caTypeCauseCdRelUpdateSaveResponseDTO.model';
-import { CaTypeCauseCdRelRequestDTO } from './dto/caTypeCauseCdRelRequestDTO.model'
+import { CaTypeCauseCdRelRequestDTO } from './dto/caTypeCauseCdRelRequestDTO.model';
+import { NcTypeHistoryListResponseDTO } from './dto/ncTypeHistoryListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4701,6 +4702,10 @@ export class AngularDataService {
 
     deleteCaTypeCauseCdRelRecord(params: CaTypeCauseCdRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeCauseCdRelRecord', params);
+    }
+
+    ncTypeHistoryList(params: NcTypeRequestDTO) {
+        return this.doPut<NcTypeHistoryListResponseDTO>('nc/getNcTypeHistList', params);
     }
 }
 
