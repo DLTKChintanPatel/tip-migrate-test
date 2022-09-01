@@ -12,7 +12,7 @@ import { GStandardText } from "../../../../common/dataservice/domain/gStandardTe
 import { TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { Properties } from "devextreme/ui/html_editor";
-import { FindFormTextAttachmentUtils } from "../FindForm/findFormTextAttachment/findFormTextAttachment.utils";
+import { FindFormTextAttachmentUtils } from "../findForm/findFormTextAttachment/findFormTextAttachment.utils";
 
 @Component({
   selector: 'tip-ca-std-texts-find-form',

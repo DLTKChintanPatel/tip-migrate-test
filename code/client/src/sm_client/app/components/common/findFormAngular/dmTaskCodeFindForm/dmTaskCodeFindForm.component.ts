@@ -9,7 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { FindFormTextAttachmentUtils } from '../FindForm/findFormTextAttachment/findFormTextAttachment.utils';
+import { FindFormTextAttachmentUtils } from '../findForm/findFormTextAttachment/findFormTextAttachment.utils';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
 import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
