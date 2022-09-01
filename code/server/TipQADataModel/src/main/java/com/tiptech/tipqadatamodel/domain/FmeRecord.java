@@ -107,7 +107,6 @@ public class FmeRecord extends DomainBase {
     private String businessUnit;
     private long revision;
     private long fmeRecordPk;
-    private String fmeProjectDesc; //Non-DB field
 
   public long getFmesn() {
     return fmesn;
@@ -715,13 +714,5 @@ public class FmeRecord extends DomainBase {
 
   public void setFmeRecordPk(long fmeRecordPk) {
     this.fmeRecordPk = fmeRecordPk;
-  }
-
-  public String getFmeProjectDesc() {
-    return fmeProjectDesc;
-  }
-
-  public void setFmeProjectDesc(String fmeProjectDesc) {
-    this.fmeProjectDesc = fmeProjectDesc;
   }
 }

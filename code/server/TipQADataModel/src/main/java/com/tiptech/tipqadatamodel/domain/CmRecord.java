@@ -115,7 +115,6 @@ public class CmRecord extends DomainBase {
     private String businessUnit;
     private long revision;
     private long cmRecordPk;
-    private String cmProjectDesc;
 
     public long getCmsn() {
         return cmsn;
@@ -819,13 +818,5 @@ public class CmRecord extends DomainBase {
 
     public void setCmRecordPk(long cmRecordPk) {
         this.cmRecordPk = cmRecordPk;
-    }
-
-    public String getCmProjectDesc() {
-        return cmProjectDesc;
-    }
-
-    public void setCmProjectDesc(String cmProjectDesc) {
-        this.cmProjectDesc = cmProjectDesc;
     }
 }

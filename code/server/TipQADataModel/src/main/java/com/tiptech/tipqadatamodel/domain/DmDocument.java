@@ -138,6 +138,8 @@ public class DmDocument extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date cmDateClosed;
+    
+    //Non DB field
     private String projectDesc;
     
     public DmDocument () {

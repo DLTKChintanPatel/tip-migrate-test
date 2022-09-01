@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
@@ -79,6 +80,7 @@ import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -395,6 +397,9 @@ public class ComplaintHandlingService {
     
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+    
+    @Autowired
+    private ProjectDAO projectDAO;
     
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
@@ -903,6 +908,13 @@ public class ComplaintHandlingService {
                 GItemMaster gItemMaster = itemDAO.getItemMaster(chProductDto.getPartNumber(), buList);
                 if(gItemMaster != null && !isNullorEmpty(gItemMaster.getPartDesc())){
                     chProductDto.setPartDescription(gItemMaster.getPartDesc());
+                }
+            }
+
+            if (!isNullorEmpty(chProductDto.getProject())) {
+                GProject gProject = projectDAO.getProject(chProductDto.getProject(), buList);
+                if(gProject != null) {
+                    chProductDto.setProjectDesc(gProject.getProjectDesc());
                 }
             }
 

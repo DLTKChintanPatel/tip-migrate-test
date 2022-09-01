@@ -1416,7 +1416,6 @@ public class ReceivingInspectionService {
             List<LinkedNcDTO> linkedNcRecords = nonconformanceDAO.getLinkedNcRecords(req.getBusinessUnit(), "RI", riRecord.getRisn());
             response.setLinkedNcRecords(linkedNcRecords);
         }
-        riRecord.setWdsProjectDesc(aux.getProjectDesc());
         response.setRiRecord(riRecord);
 
         response.setContractHeader(aux.getContractHeader());

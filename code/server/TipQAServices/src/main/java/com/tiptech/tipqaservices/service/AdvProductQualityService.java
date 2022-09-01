@@ -586,13 +586,6 @@ public class AdvProductQualityService extends BaseDAO {
             apqType = typeHist;
             additionalInfoDTO = getApqAdditionalInfo(session, apqRecord, businessUnitList);
             isApqViewOnly = isApqTypeViewOnly(apqType);
-
-            if (!isNull(apqRecord.getApqProject())) {
-                GProject gProject = projectDAO.getProject(apqRecord.getApqProject(), businessUnitList);
-                if(gProject != null) {
-                    apqRecord.setApqProjectDesc(gProject.getProjectDesc());
-                }
-            }
         }
 
         response.setApqRecord(apqRecord);
@@ -681,6 +674,13 @@ public class AdvProductQualityService extends BaseDAO {
                     : itemDAO.getItemMaster(apqRecord.getApqPn(), businessUnitList, session);
             if (gItem != null) {
                 additionalInfoDTO.setPartDescription(gItem.getPartDesc());
+            }
+        }
+
+        if (!isNull(apqRecord.getApqProject())) {
+            GProject gProject = projectDAO.getProject(apqRecord.getApqProject(), businessUnitList);
+            if(gProject != null) {
+                additionalInfoDTO.setApqProjectDesc(gProject.getProjectDesc());
             }
         }
         return additionalInfoDTO;

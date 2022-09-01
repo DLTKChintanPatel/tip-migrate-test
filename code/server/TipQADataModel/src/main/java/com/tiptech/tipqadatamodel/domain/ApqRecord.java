@@ -109,7 +109,6 @@ public class ApqRecord extends DomainBase {
     private String businessUnit;
     private long revision;
     private long apqRecordPk;
-    private String apqProjectDesc;
 
   public long getApqsn() {
     return apqsn;
@@ -717,13 +716,5 @@ public class ApqRecord extends DomainBase {
 
   public void setApqRecordPk(long apqRecordPk) {
     this.apqRecordPk = apqRecordPk;
-  }
-
-  public String getApqProjectDesc() {
-    return apqProjectDesc;
-  }
-
-  public void setApqProjectDesc(String apqProjectDesc) {
-    this.apqProjectDesc = apqProjectDesc;
   }
 }

@@ -107,8 +107,7 @@ public class RskRecord extends DomainBase {
     private String businessUnit;
     private long revision;
     private long rskRecordPk;
-    private String rskProjectDesc;
-
+    
   public long getRsksn() {
     return rsksn;
   }
@@ -715,13 +714,5 @@ public class RskRecord extends DomainBase {
 
   public void setRskRecordPk(long rskRecordPk) {
     this.rskRecordPk = rskRecordPk;
-  }
-
-  public String getRskProjectDesc() {
-    return rskProjectDesc;
-  }
-
-  public void setRskProjectDesc(String rskProjectDesc) {
-    this.rskProjectDesc = rskProjectDesc;
   }
 }

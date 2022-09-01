@@ -603,13 +603,6 @@ public class RiskManagementService extends BaseDAO {
             rskType = typeHist;
             additionalInfoDTO = getRskAdditionalInfo(session, rskRecord, businessUnitList);
             isRskViewOnly = isRskTypeViewOnly(rskType);
-            
-            if (!isNullorEmpty(rskRecord.getRskProject())) {
-                GProject gProject = projectDAO.getProject(rskRecord.getRskProject(), businessUnitList);
-                if(gProject != null) {
-                    rskRecord.setRskProjectDesc(gProject.getProjectDesc());
-                }
-            }
         }
 
         response.setRskRecord(rskRecord);
@@ -698,6 +691,14 @@ public class RiskManagementService extends BaseDAO {
                 additionalInfoDTO.setPartDescription(gItem.getPartDesc());
             }
         }
+
+        if (!isNullorEmpty(rskRecord.getRskProject())) {
+            GProject gProject = projectDAO.getProject(rskRecord.getRskProject(), businessUnitList);
+            if(gProject != null) {
+                additionalInfoDTO.setRskProjectDesc(gProject.getProjectDesc());
+            }
+        }
+        
         return additionalInfoDTO;
     }
 

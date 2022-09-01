@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.dto;
 
 public class ApqAdditionalInfoDTO {
     private String partDescription;
+    private String apqProjectDesc;
 
     public String getPartDescription() {
         return partDescription;
@@ -10,5 +11,13 @@ public class ApqAdditionalInfoDTO {
 
     public void setPartDescription(String partDescription) {
         this.partDescription = partDescription;
+    }
+
+    public String getApqProjectDesc() {
+        return apqProjectDesc;
+    }
+
+    public void setApqProjectDesc(String apqProjectDesc) {
+        this.apqProjectDesc = apqProjectDesc;
     }
 }

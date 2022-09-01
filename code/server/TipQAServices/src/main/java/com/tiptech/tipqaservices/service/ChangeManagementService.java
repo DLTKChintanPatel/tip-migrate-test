@@ -676,13 +676,6 @@ public class ChangeManagementService {
             isCmViewOnly = isCmTypeViewOnly(cmType);
         }
 
-        if (!isNullorEmpty(cmRecord.getCmProject())) {
-            GProject gProject = projectDAO.getProject(cmRecord.getCmProject(), businessUnitList);
-            if(gProject != null) {
-                cmRecord.setCmProjectDesc(gProject.getProjectDesc());
-            }
-        }
-
         response.setCmRecord(cmRecord);
         response.setCmType(cmType);
         response.setAdditionalInfo(additionalInfoDTO);
@@ -775,6 +768,13 @@ public class ChangeManagementService {
                     : itemDAO.getItemMaster(cmRecord.getCmPn(), businessUnitList, session);
             if (gItem != null) {
                 additionalInfoDTO.setPartDescription(gItem.getPartDesc());
+            }
+        }
+
+        if (!isNullorEmpty(cmRecord.getCmProject())) {
+            GProject gProject = projectDAO.getProject(cmRecord.getCmProject(), businessUnitList);
+            if(gProject != null) {
+                additionalInfoDTO.setCmProjectDesc(gProject.getProjectDesc());
             }
         }
         return additionalInfoDTO;

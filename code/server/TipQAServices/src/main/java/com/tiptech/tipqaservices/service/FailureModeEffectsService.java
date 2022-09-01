@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -594,10 +595,6 @@ public class FailureModeEffectsService extends BaseDAO {
             fmeType = typeHist;
             additionalInfoDTO = getFmeAdditionalInfo(session, fmeRecord, businessUnitList);
             isFmeViewOnly = isFmeTypeViewOnly(fmeType);
-            
-            if (!isNullorEmpty(fmeRecord.getFmeProject())) {
-                fmeRecord.setFmeProjectDesc(projectDAO.getProject(fmeRecord.getFmeProject(), businessUnitList).getProjectDesc());
-            }
         }
 
         response.setFmeRecord(fmeRecord);
@@ -686,6 +683,14 @@ public class FailureModeEffectsService extends BaseDAO {
                 additionalInfoDTO.setPartDescription(gItem.getPartDesc());
             }
         }
+
+        if (!isNullorEmpty(fmeRecord.getFmeProject())) {
+            GProject gProject = projectDAO.getProject(fmeRecord.getFmeProject(), businessUnitList);
+            if(gProject != null) {
+                additionalInfoDTO.setFmeProjectDesc(gProject.getProjectDesc());
+            }
+        }
+        
         return additionalInfoDTO;
     }
 

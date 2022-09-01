@@ -22,6 +22,7 @@ public class RskListResultDTO extends RskRecord {
     private String supplierName;
     private Boolean isRskViewOnly;
     private List<CustomDataDTO> additionalFields;
+    private String rskProjectDesc;
 
     //@JsonSerialize(using= JsonDateSerializer.class)
     //@JsonDeserialize(using= JsonDateDeserializer.class)
@@ -571,5 +572,13 @@ public class RskListResultDTO extends RskRecord {
 
     public void setReEvalRiskRatio(Long reEvalRiskRatio) {
         this.reEvalRiskRatio = reEvalRiskRatio;
+    }
+
+    public String getRskProjectDesc() {
+        return rskProjectDesc;
+    }
+
+    public void setRskProjectDesc(String rskProjectDesc) {
+        this.rskProjectDesc = rskProjectDesc;
     }
 }
