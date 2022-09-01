@@ -33,7 +33,7 @@ Begin
 	SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
 		ON qtf.Q_FIELD_ID = qf.ID 
-		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'APQ_INFO_GROUP';
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'APQ_INFO_GROUP' AND qtf.Q_TYPE = 'APQ';
 		
 	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'APQ' AND Q_ORDER = (@projectOrder + 1);
 	if @cnt = 1
@@ -51,7 +51,7 @@ Begin
 	SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
 		ON qtf.Q_FIELD_ID = qf.ID 
-		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'AUDIT_INFO_GROUP';
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'AUDIT_INFO_GROUP' AND qtf.Q_TYPE = 'AM';
 		
 	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'AM' AND Q_ORDER = (@projectOrder + 1);
 	if @cnt = 1
@@ -69,7 +69,7 @@ Begin
 	SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
 		ON qtf.Q_FIELD_ID = qf.ID 
-		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'CM_INFO_GROUP';
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'CM_INFO_GROUP' AND qtf.Q_TYPE = 'CM';
 		
 	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'CM' AND Q_ORDER = (@projectOrder + 1);
 	if @cnt = 1
@@ -86,7 +86,7 @@ Begin
 	SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
 		ON qtf.Q_FIELD_ID = qf.ID 
-		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'PROD_GROUP';
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'PROD_GROUP' AND qtf.Q_TYPE = 'CH';
 		
 	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'CH' AND Q_ORDER = (@projectOrder + 1);
 	if @cnt = 1
@@ -104,7 +104,7 @@ Begin
 	SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
 		ON qtf.Q_FIELD_ID = qf.ID 
-		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'DOC_GROUP';
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'DOC_GROUP' AND qtf.Q_TYPE = 'DM';
 		
 	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'DM' AND Q_ORDER = (@projectOrder + 1);
 	if @cnt = 1
@@ -121,7 +121,7 @@ Begin
 	SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
 		ON qtf.Q_FIELD_ID = qf.ID 
-		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'FME_INFO_GROUP';
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'FME_INFO_GROUP' AND qtf.Q_TYPE = 'FME';
 		
 	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'FME' AND Q_ORDER = (@projectOrder + 1);
 	if @cnt = 1
@@ -138,7 +138,7 @@ Begin
 	SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
 		ON qtf.Q_FIELD_ID = qf.ID 
-		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'RSK_INFO_GROUP';
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'RSK_INFO_GROUP' AND qtf.Q_TYPE = 'RSK';
 		
 	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'RSK' AND Q_ORDER = (@projectOrder + 1);
 	if @cnt = 1
@@ -155,7 +155,7 @@ Begin
 	SELECT @projectOrder = qtf.Q_ORDER 
 		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
 		ON qtf.Q_FIELD_ID = qf.ID 
-		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'RI_INFO_GROUP';
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'SI_INFO_GROUP' AND qtf.Q_TYPE = 'RI';
 		
 	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'RI' AND Q_ORDER = (@projectOrder + 1);
 	if @cnt = 1
@@ -170,7 +170,7 @@ Begin
 	--Start Shifting Q_ORDER of Q_TYPE_FIELDS(IP) --
 	
 	SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'IP_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
-	if @cnt <> 1
+	if @cnt < 1
     BEGIN
 		UPDATE Q_TYPE_FIELDS SET Q_ORDER = Q_ORDER + 1
 		WHERE Q_TYPE = 'IP' AND Q_ORDER > 28;
