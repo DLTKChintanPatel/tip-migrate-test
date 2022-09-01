@@ -720,7 +720,7 @@ class ApqIdentificationController extends AdvProductQualityController {
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
         if (this.apqRecord) {
-            this.apqRecord.apqProject = projectRecord.project;
+            this.apqRecord.apqProject = projectRowData[0].project;
             this.populateProjectRelatedFields(projectRowData[0]);
         }
     }

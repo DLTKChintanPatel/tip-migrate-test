@@ -2660,7 +2660,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
-        this.auditIdentificationData.amRecord.project = projectRecord.project;
+        this.auditIdentificationData.amRecord.project = projectRowData[0].project;
         this.populateProjectRelatedFields(projectRowData[0]);
     }
 
