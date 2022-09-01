@@ -82,7 +82,7 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture(null, true)"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture(null, true)"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.lastRecordDataCapture(null, true)"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-click="vm.createBatchClicked(null, true)" ng-disabled="vm.domain.orderQty == 1 || vm.domain.isBatchRecordEdited || vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps">
+                            <button class="btn" title="New" ng-click="vm.createBatchClicked(null, true)" ng-disabled="vm.batchCreateDisable()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInstCustomElementsData()" ng-disabled="vm.disableSaveInstDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
