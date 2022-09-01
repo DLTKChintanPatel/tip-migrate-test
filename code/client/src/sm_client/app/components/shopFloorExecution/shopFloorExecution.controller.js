@@ -1,4 +1,4 @@
-// LINT_TAG 7B57AF061EB063BEA1F00A2DB4A0DE95243AE2BC236B5BBE69CE81B7510ECCE7
+// LINT_TAG 2DE802C5B724D3074F22FDCEE084A9C702E863F32B7DBDA2378F10EB1F8CD7FA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3502,7 +3502,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         let currentSerialNumbers = this.domain.currentBatchSerialNumbers.map(row => row.serialnum);
         let serialNumbersToDelete = currentSerialNumbers.filter(item => !serialNumberList.includes(item));
-        if (serialNumbersToDelete.length > 0) {
+        if (this.pieceLevelElementsGridData && serialNumbersToDelete.length > 0) {
             this.pieceLevelDataToDelete = this.pieceLevelElementsGridData.filter(row => serialNumbersToDelete.includes(row.serialNum));
         }
     }

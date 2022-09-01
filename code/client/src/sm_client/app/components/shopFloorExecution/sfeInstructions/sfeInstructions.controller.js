@@ -1,4 +1,4 @@
-// LINT_TAG 3A56616DFA9770546EF9BE2BED0905AA630AF284AC6039A2D4022CC4243F9897
+// LINT_TAG A6887C9436ADBFADA25F37B00B1BFC0E6DB7DE7A2963780A83CE274D34E9558F
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1513,7 +1513,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             case 'textarea':
             case 'attachmentbarWithTextarea': {
                 customDataCaptureInst.memoTextOriginal = "";
-                customDataCaptureInst.attachmentSettings.attachmentGrp = 0;
+                if (customDataCaptureInst.attachmentSettings) {
+                    customDataCaptureInst.attachmentSettings.attachmentGrp = 0;
+                }
                 break;
             }
             case 'spcDataEntry': {
