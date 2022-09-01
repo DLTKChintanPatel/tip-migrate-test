@@ -1,4 +1,4 @@
-// LINT_TAG AAFB45C902BF10F264EAFCC08C1F79930B7F535597988ABA49C9561AC1BBEB7D
+// LINT_TAG 3DCF427E68FDE61F26A49A13689E6D6A53DCDFD2E0843F4C4FFC2BF28D0DDE2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,13 +84,7 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -3450,6 +3444,26 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SnAssetCustomData.class, conditions);
     }
 
+    public List<SnCustomData> getUndefinedAssetCustomDataListBySnCustomPkList(List<Long> snCustomDataPkList) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" Select SNCD.* \n");
+        sb.append(" From SN_CUSTOM_DATA SNCD \n");
+        sb.append(" Join G_UI_ELEMENTS GUE On SNCD.G_UI_ELEMENTS_FK = GUE.G_UI_ELEMENTS_PK \n");
+        sb.append(" WHERE SNCD.SN_CUSTOM_DATA_PK In (:snCustomDataPkList) \n");
+        sb.append(" AND GUE.ELEMENT_TYPE = :elementType \n");
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.addEntity(SnCustomData.class);
+
+        query.setParameterList("snCustomDataPkList", snCustomDataPkList);
+        query.setParameter("elementType", "recordAsset");
+
+        List<SnCustomData> undefinedAssetList = query.getResultList();
+        return undefinedAssetList;
+    }
+
     public SnAssetCustomData getSnAssetCustomDataBySnCustomDataPkAndGroupNo(long snCustomDataPk, long groupNo) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
@@ -3540,7 +3554,7 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SnCustomData.class, conditions);
     }
 
-    public List<DataSegmentExportDTO> getDataSegmentExportListing(QueryOptionsDTO qOptions, String businessUnit) throws SQLException {
+    public List<DataSegmentExportDTO> getDataSegmentExportListing(QueryOptionsDTO qOptions, String businessUnit, List<String> businessUnitList) throws SQLException {
         StringBuilder sql = new StringBuilder(4096);
         getSelectListForDataSegmentExportQuery(sql);
 
@@ -3572,6 +3586,7 @@ public class ShopFloorDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
 
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
@@ -3659,11 +3674,18 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
         sql.append(" 	AND SN_TRANS_HIST.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
         sql.append(" 	AND SN_TRANS_HIST.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
-        sql.append(" 	AND G_WORK_ORDERS.ROUTE_REV = G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV \n");
         sql.append(" 	AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sql.append("    AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
+        sql.append(" (  SELECT MAX (mxstep.STEP_SN) \n ");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS mxstep \n ");
+        sql.append(" WHERE     mxstep.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n ");
+        sql.append(" AND mxstep.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n ");
+        sql.append(" AND mxstep.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n ");
+        sql.append(" GROUP BY mxstep.GROUP_ID) \n ");
+        sql.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
         sql.append(" JOIN G_OPERATION G_OPERATION ON \n");
         sql.append(" 	G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
-        sql.append(" 	AND G_OPERATION.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sql.append(" 	AND G_OPERATION.BUSINESS_UNIT IN (:businessUnitList) \n");
         sql.append(" 	AND ((G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER \n");
         sql.append(" 	AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n");
         sql.append(" 	OR (G_OPERATION.PLAN_NUMBER = 0 \n");
@@ -3675,7 +3697,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 		G_OPERATION go3 \n");
         sql.append(" 	WHERE \n");
         sql.append(" 		go3.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
-        sql.append(" 		AND go3.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sql.append(" 		AND go3.BUSINESS_UNIT IN (:businessUnitList) \n");
         sql.append(" 		AND go3.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER \n");
         sql.append(" 		AND go3.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION))) \n");
         sql.append(" JOIN G_UI_ELEMENTS G_UI_ELEMENTS ON \n");
@@ -3935,14 +3957,17 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" FROM G_ITEM_MASTER_EXT gime\n");
         sql.append(" JOIN G_ITEM_MASTER gim ON gim.G_ITEM_MASTER_PK  = gime.G_ITEM_MASTER_PK\n");
         sql.append(" JOIN TCM_INVENTORY ti ON gim.PART_NUMBER  = ti.PART_NUMBER\n");
-        sql.append(" AND gim.BUSINESS_UNIT  = ti.BUSINESS_UNIT\n");
-        sql.append(" WHERE ti.INVENTORY_ITEM_NUMBER = :invItemNumber\n");
         sql.append(" AND ti.BUSINESS_UNIT in (:businessUnitList)\n");
+        sql.append(" WHERE ti.INVENTORY_ITEM_NUMBER = :invItemNumber\n");
+        sql.append(" AND gim.BUSINESS_UNIT in (:businessUnitList)\n");
+        sql.append(" AND gim.R_STATUS = :rStatus\n");
+
 
         NativeQuery query = session.createNativeQuery(sql.toString(), GItemMasterExt.class);
 
         query.setParameter("invItemNumber", inventoryItemNumber);
         query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("rStatus",  "A");
 
         List<GItemMasterExt> itemMasterExtList = query.list();
 

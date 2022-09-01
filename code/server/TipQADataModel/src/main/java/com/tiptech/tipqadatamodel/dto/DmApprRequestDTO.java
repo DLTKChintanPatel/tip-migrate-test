@@ -1,4 +1,4 @@
-// LINT_TAG C6B9F2A01C3139CD926B1BCF5E4C40C74651FB3E21F444A7EB9F452DFAF2E6C
+// LINT_TAG 6D0375DBEB67F8060962B5BE024B04F74566D07FAFF06434796F402239CE1BD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ public class DmApprRequestDTO extends BaseRequestDTO {
     private boolean isNew;
     private String groupId;
     private boolean byPassPntControl = false;
+    private String reassignTo;
 
     public boolean isByPassPntControl() {
         return byPassPntControl;
@@ -128,5 +129,8 @@ public class DmApprRequestDTO extends BaseRequestDTO {
     public void setGroupId(String groupId) {
         this.groupId = groupId;
     }
-    
+
+    public String getReassignTo() { return reassignTo; }
+
+    public void setReassignTo(String reassignTo) { this.reassignTo = reassignTo; }
 }

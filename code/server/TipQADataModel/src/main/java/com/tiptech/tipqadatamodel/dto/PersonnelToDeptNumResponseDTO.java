@@ -1,14 +1,15 @@
-// LINT_TAG 5E30731EE688A0BC02B33F138A98D85799EB3FE42299F426CFFB791DA2741321
+// LINT_TAG 53370BD760C0CB5FC1E65CB98553C37750E1496A61B49A1ED8368B16D380FBAA
 package com.tiptech.tipqadatamodel.dto;
+import java.util.List;
 
 public class PersonnelToDeptNumResponseDTO extends BaseDTO{
-    private String deptNum;
+    private List<String> deptNumList;
 
-    public String getDeptNum() {
-        return deptNum;
+    public List<String> getDeptNumList() {
+        return deptNumList;
     }
 
-    public void setDeptNum(String deptNum) {
-        this.deptNum = deptNum;
+    public void setDeptNumList(List<String> deptNumList) {
+        this.deptNumList = deptNumList;
     }
 }

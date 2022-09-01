@@ -1,4 +1,4 @@
-// LINT_TAG EA5B231F69D0364A45089BF4B2C21C2908E1D4FC076085230F862AB1471A674B
+// LINT_TAG 58217246F5240622029A848849C91C4FA50EBC31BF22E6C195CB919B2D363FF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7077,12 +7077,12 @@ public class InterfaceToTipQaDataService {
                                 ". Unable to process because it has already been processed with another Combined Receiver.",
                         logs);
             } else {
-                String errorMsg = "Receipt sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
+                String infoMsg = "Receipt sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
                         "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() +
                         ", Receiver Num: " + stgReceiver.getReceiverNum() +
                         ". Unable to process since the receiving inspection has already been started.";
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMsg, logs);
-                interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, infoMsg, logs);
+                interfaceAgentNotificationService.handleAgentNotifications(infoMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
             }
             response = false;
         }
@@ -7775,20 +7775,14 @@ public class InterfaceToTipQaDataService {
                     if (businessUnitObject == null || isNullorEmpty(businessUnitObject.getSecurityGroupDefault())) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Unable to add the login record for : " + acIdsIdentifier + " due to " +
-                                        "incorrect setup. The business unit does have a default security group",
+                                        "incorrect setup. The business unit does not have a default security group",
                                 logs);
                         savePersonnelOrAcids = false;
                         savePersonnelOrAcidsBum = false;
                     } else {
                         //ACIDS UPDATE BEGINS
-                        AcIds acIds = null;
-                        //TWJ-8014 - SAP Personnel ID is unique.
-                        if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
-                            acIds = acIdsDAO.getAcIdsByPersonnelId(stgPersonnel.getPersonnelId(), agentInfo, logId, logs);
-                        } else {
-                            acIds = acIdsDAO.getAcIds(agentInfo, logId, logs,
-                                    loginIdLowercase, loginAliasLowercase);
-                        }
+                        AcIds acIds = acIdsDAO.getAcIds(agentInfo, logId, logs,
+                                loginIdLowercase, loginAliasLowercase);
                         Boolean newRecord = Boolean.FALSE;
                         if (acIds == null) {
                             acIds = new AcIds();

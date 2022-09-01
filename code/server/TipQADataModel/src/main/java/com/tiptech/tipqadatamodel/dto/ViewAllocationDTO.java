@@ -1,4 +1,4 @@
-// LINT_TAG 6345F04C516EDA64E7442C538F600ACDF897C6EB60131807A0720CD40AE9EF48
+// LINT_TAG B2B527D75E07F11214495919DE2C5E005448217BE94BDCF03C8E733EF85170F
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -29,6 +29,7 @@ public class ViewAllocationDTO {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date matHandlingExpLifeDate;
     private Long remHandlingLifeMinCure;
+    private Long remRoomMinAtCure;
     //TCM_INVENTORYTcm
     private String lotCode;
     private String container;
@@ -170,6 +171,7 @@ public class ViewAllocationDTO {
         i ++;
         this.transactionSn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i ++;
-        this.dateRevised = (Date)element[i];
+        this.dateRevised = (Date)element[i++];
+        this.remRoomMinAtCure =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
     }
 }

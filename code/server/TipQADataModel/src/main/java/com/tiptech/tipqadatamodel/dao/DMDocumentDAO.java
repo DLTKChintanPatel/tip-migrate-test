@@ -1,4 +1,4 @@
-// LINT_TAG E13958AF4F4E1DAF200F3FCB74054077D54ADAA5B1A5A433DACD36D14DB29045
+// LINT_TAG 8A134181BB3AA76873D1F25D38A23503D581C42F903B984295C3D16593C84A24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3070,5 +3070,32 @@ public class DMDocumentDAO extends BaseDAO {
             }
         }
         return true;
+    }
+
+    public List<DmAppr> getDmApprovals(long dmsn, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmApprovals(session, dmsn, busUnit);
+    }
+
+    public List<DmAppr> getDmApprovals(Session session, long dmsn, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmAppr> criteria = builder.createQuery(DmAppr.class);
+        Root<DmAppr> root = criteria.from(DmAppr.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("dmsn"), dmsn));
+
+        criteria.select(root).orderBy(
+                builder.desc(root.get("docRev")),
+                builder.asc(root.get("asmntOrder"))
+        );
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<DmAppr> response = session.createQuery(criteria).getResultList();
+
+        return response;
     }
 }

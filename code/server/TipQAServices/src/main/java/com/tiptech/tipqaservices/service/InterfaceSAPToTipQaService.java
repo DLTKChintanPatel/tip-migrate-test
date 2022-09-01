@@ -1,4 +1,4 @@
-// LINT_TAG 66E96A4B49018CA1BFC30F606F4F471F86F51C507025F0D2993FFE9B816364BC
+// LINT_TAG D67E481C20762F8EBF09FD8BF5670A21F95211694283C89EF0D4F217BDF71C98
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1950,7 +1950,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgWorkOrder.setJobDate(parseDateFromJSON(workOrderObject.get("Ftrms").asText()));
         stgWorkOrder.setOrderQty(getJsonNodeAsBigDecimal(workOrderObject.get("Gamng")));
         stgWorkOrder.setBomConfigId(workOrderObject.get("BomConfigId").asText());
-        stgWorkOrder.setWorkOrderType("P");
+        stgWorkOrder.setWorkOrderType(workOrderObject.get("Auart").asText());
         stgWorkOrder.setWorkOrderStatus("REL");
         stgWorkOrder.setHostLastModifiedDate(parseDateFromJSON(workOrderObject.get("Aedat").asText()));
         return stgWorkOrder;

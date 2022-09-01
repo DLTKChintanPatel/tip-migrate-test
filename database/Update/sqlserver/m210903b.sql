@@ -4571,18 +4571,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903b396';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('G_AGENT_SERVERS_V', 'LAST_ACTIVE_TIME');
-		if @ex > 0
-		begin
-			UPDATE G_AGENT_SERVERS_V SET LAST_ACTIVE_TIME = DATEADD(MI, @timeDifferece, LAST_ACTIVE_TIME) WHERE LAST_ACTIVE_TIME IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
     set @currentFileName = 'm210903b397';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0

@@ -1,4 +1,4 @@
-// LINT_TAG 549FECA9F5F05DF5FDAD3A118E873404FEFE965CE17B59E3AB5996C64B6A176
+// LINT_TAG 60064CCFD3DBE4C8D01D49D3DB8572C99E0E344A4C54C1BEAA3E70B86B6E54BA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1133,12 +1133,12 @@ public class WorkOrderDAO extends BaseDAO {
         return groupIds;
     }
  public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(WorkOrderOperationRequestDTO request, String businessUnit, List<String> businessUnitList, String showBatchOp) {
-     return getWorkOrderOperationsItems(
+        boolean allowQueryLbu = "T".equals(request.getAllowQueryLbu());
+        return getWorkOrderOperationsItems(
              request.getWorkOrder(), 
              businessUnit, 
              businessUnitList, 
-             request.getRouteRev(), 
-             request.getAllowQueryLbu().equals("T"),
+             request.getRouteRev(), allowQueryLbu,
              0, showBatchOp,
              (request.isCheckChangeEventNumber() && request.getChangeEventNumber() != null) ? request.getChangeEventNumber(): null);
  }
@@ -1181,7 +1181,6 @@ public class WorkOrderDAO extends BaseDAO {
             long stepOrder,
             String showBatchOp,
             Long changeEventNumber) {
-    
         StringBuffer sb = new StringBuffer(11000);
         sb.append("SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, \n");  //0
         sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_SN, \n");
@@ -1230,7 +1229,17 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("         (SELECT ORDER_QTY\n");
         sb.append("          FROM G_WORK_ORDERS\n");
         sb.append("          WHERE G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
-        sb.append("          AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList) \n");
+        if (allowQueryLbu) {
+            sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
+            sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+            sb.append("            AND ((G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit) OR \n");
+            sb.append("                 (G_WORK_ORDERS.BUSINESS_UNIT IN \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+        } else {
+            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
+            sb.append("AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        }
         sb.append("          AND G_WORK_ORDERS.WORK_ORDER = :workOrder \n");
 //        sb.append("          AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
 //        sb.append("          AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
@@ -1594,10 +1603,15 @@ public class WorkOrderDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         logger.error("TCS-2246: Work order operation step is updating with new mfgQty and status");
-        logger.error("TCS-2246: Work order: " +  request.getWorkOrder() + ", step order: " + request.getStepOrder() +", step order sub: " + request.getStepOrderSub());
+        logger.error("TCS-2246: Work order: " +  request.getWorkOrder() + ", step order: " + request.getStepOrder() +", step order sub: " + request.getStepOrderSub() 
+            + ", record business unit: " + request.getBusinessUnit() + ", route rev: " + request.getRouteRev());
         logger.error("TCS-2246: Updated mfg qty: " + request.getMfgQty() + ", Updated status: " + request.getOperationStatus());
         success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request, session);
-        logger.error("TCS-2246: work order operation step status and quantity updated");
+        if(success) {
+            logger.error("TCS-2246: work order operation step status and quantity updated");
+        } else {
+            logger.error("TCS-2246: Work order operation step update failed");
+        }
         return success;
     }
 

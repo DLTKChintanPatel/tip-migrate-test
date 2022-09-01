@@ -1,4 +1,4 @@
-// LINT_TAG 95215864CB4ACF5890057970A8126E1BD6F9455A4F76A3948758D99FEF08CFDF
+// LINT_TAG 2CD78A6E587258A4149449A3979047AE3D694AB9D8450A921F8D8A43BFE23217
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -293,6 +293,12 @@ public class TemperatureControlledMaterialService {
                         response.setTakeConfirmation(false);
                         break;
                     }
+                    if(!"WorkOrder".equals(req.getTransactionType()) && isNull(record.getShelfLifeExpirationDate()) && isNullorEmpty(record.getPreReleaseNumber())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEM_NUMBER_CANNOT_BE_TRANSACTED_WITH_NO_SHELF_LIFE_EXPIRATION_DATE_WITH_A_PRE_RELEASE_NUMBER_ENTERED_AUTHORIZING_THE_USE");
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
                 }
                 TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),
                         record.getInventoryItemNumber(), null);
@@ -376,7 +382,7 @@ public class TemperatureControlledMaterialService {
             long transactionSnValue = 0;
             long transactionSnPreviousValue = ((record.getTransactionSn() != null) ? record.getTransactionSn() :
                     ((inventoryRecord!= null && inventoryRecord.getTransactionSn() != null) ?inventoryRecord.getTransactionSn() : 0L));
-            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder((isNullorEmpty(record.getWorkOrder())) ? record.getParentWorkOrder() : record.getWorkOrder(), req.getBusinessUnit());
+            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrderTransactionSn((isNullorEmpty(record.getWorkOrder())) ? record.getParentWorkOrder() : record.getWorkOrder(), record.getTransactionSn(), req.getBusinessUnit());
             TcmTransaction transactionInRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(transactionSnPreviousValue, buList);
 
             if (completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
@@ -627,6 +633,12 @@ public class TemperatureControlledMaterialService {
                         response.setTakeConfirmation(false);
                         break;
                     }
+                    if(!"WorkOrder".equals(req.getTransactionType()) && isNull(record.getShelfLifeExpirationDate()) && isNullorEmpty(record.getPreReleaseNumber())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEM_NUMBER_CANNOT_BE_TRANSACTED_WITH_NO_SHELF_LIFE_EXPIRATION_DATE_WITH_A_PRE_RELEASE_NUMBER_ENTERED_AUTHORIZING_THE_USE");
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
                 }
                 responseInventoryRecordList.add(record);
 
@@ -833,7 +845,7 @@ public class TemperatureControlledMaterialService {
                 }
             }
 
-            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder((record.getWorkOrder() == null) ? record.getParentWorkOrder() : record.getWorkOrder(), req.getBusinessUnit());
+            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrderTransactionSn((record.getWorkOrder() == null) ? record.getParentWorkOrder() : record.getWorkOrder(), record.getTransactionSn(), req.getBusinessUnit());
             if (!isNullorEmpty(req.getTransactionType()) && !isNullorEmpty(req.getStorageType())
                     && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)) {
 
@@ -917,10 +929,10 @@ public class TemperatureControlledMaterialService {
             }
         }
 
-        if (req.getSplitNumber() > 1) {
+        if (req.getSplitNumber() > 0) {
             long alreadyUsedAlphabet = tcmInventoryDAO.getLatestAlphabetForInventorySplit(req.getInventory().getBusinessUnit()
                                                                                         ,req.getInventory().getInventoryItemNumber());
-            for (long i = 1; i < req.getSplitNumber(); i++) {
+            for (long i = 1; i <= req.getSplitNumber(); i++) {
                 TcmInventory newInventoryRecord = new TcmInventory();
                 IMInventoryTransactionRecordDTO iMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
                 BeanUtils.copyProperties(inventoryRecord, newInventoryRecord);

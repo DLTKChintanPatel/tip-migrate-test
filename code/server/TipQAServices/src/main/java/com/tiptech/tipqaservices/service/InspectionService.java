@@ -1,4 +1,4 @@
-// LINT_TAG 615977D6FA0123E22F27BD4E8973607902FA31BB5F373B01BF9B02D056050A9B
+// LINT_TAG 4A36EE6FD1364BFA428A94F3C4E82012981A260112631CF69A9338067240D9AC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1277,10 +1277,10 @@ public class InspectionService {
             inspectionResponseDTO.setOperation( ipRec.getOperationCode() );
             inspectionResponseDTO.setSubStepOrder( ipRec.getStepOrderSub() );
             inspectionResponseDTO.setSerialList(response.getSerialList());
-            if (inspectionResponseDTO.getOperationCode() != null) {
+            if (inspectionResponseDTO.getOperation() != null) {
                 GOperation operation = null;
-                operation = operationDAO.getOperation(inspectionResponseDTO.getOperationCode(), buList);
-                inspectionResponseDTO.setFromHost(operation != null && !isNullorEmpty(operation.getHostMrpType()) ? "T" : "F" );
+                operation = operationDAO.getOperation(inspectionResponseDTO.getOperation(), buList);
+                inspectionResponseDTO.setFromHost(operation != null && "T".equals(operation.getOpControlFromHost()) ? "T" : "F" );
             }
 
             if("T".equals(inspectionResponseDTO.getFromHost())) {

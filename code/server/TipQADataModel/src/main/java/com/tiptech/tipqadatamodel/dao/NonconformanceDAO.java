@@ -1,4 +1,4 @@
-// LINT_TAG 486417A8A6A59C4F5B1D5C85D5AACD43C47C2D0DEDCFA61118AF47257904E0E
+// LINT_TAG B0026CA7003FFB67F221824FBDFF9B8E478E17DC4D1EC2F57353237BE98EE8A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2245,13 +2245,21 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("select * ");  //HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP
-        sql.append(" from G_WORK_ORDER_OPERATION_STEPS ");
-        sql.append(" where WORK_ORDER = :WORK_ORDER ");
-        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
-        sql.append(" and OPERATION_CODE = :OPERATION_CODE ");
-        sql.append(" and STEP_ORDER = :STEP_ORDER ");
-        sql.append(" and STEP_ORDER_SUB = :STEP_ORDER_SUB ");
-        sql.append(" and ROUTE_REV = (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sql.append(" from G_WORK_ORDER_OPERATION_STEPS gwoos ");
+        sql.append(" where gwoos.WORK_ORDER = :WORK_ORDER ");
+        sql.append(" and gwoos.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" and gwoos.OPERATION_CODE = :OPERATION_CODE ");
+        sql.append(" and gwoos.STEP_ORDER = :STEP_ORDER ");
+        sql.append(" and gwoos.STEP_ORDER_SUB = :STEP_ORDER_SUB ");
+        sql.append(" and gwoos.STEP_SN in ( \n");
+        sql.append(" SELECT MAX(STEP_SN) \n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
+        sql.append(" WHERE gwoos2.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" AND gwoos2.STEP_ORDER = gwoos.STEP_ORDER \n");
+        sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
+        sql.append(" AND gwoos2.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
+        sql.append(" AND gwoos2.ROUTE_REV  <= (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+        sql.append(" GROUP BY GROUP_ID) \n");
 
         SQLQuery query = session.createSQLQuery(sql.toString());
 
@@ -6121,7 +6129,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV AND nct.BUSINESS_UNIT = non.BUSINESS_UNIT \n");
         sql.append("WHERE \n");
         if (!isNull(serialList) && serialList.size() > 0) {
-            sql.append("	nsm.SN IN :serialList \n");
+            sql.append("	nsm.SN IN ( :serialList ) \n");
         } else {
             sql.append("    1 = 0 \n");
         }
@@ -6132,27 +6140,41 @@ public class NonconformanceDAO extends BaseDAO {
         }
 
         sql.append("    AND ( \n");
-        sql.append("	      (non.STEP_ORDER = :stepOrder \n");
-        sql.append("	      AND non.STEP_ORDER_SUB <= :stepOrderSub) \n");
-        sql.append("         OR \n");
-        sql.append("	      (non.HOLD_STEP_ORDER < :stepOrder) \n");
+        if (isNull(stepOrder)) {
+            sql.append("	      (non.STEP_ORDER is null \n");
+        } else {
+            sql.append("	      (non.STEP_ORDER = :stepOrder \n");
+        }
+        if (isNull(stepOrderSub)) {
+            sql.append("	      AND non.STEP_ORDER_SUB is null) \n");
+        } else {
+            sql.append("	      AND non.STEP_ORDER_SUB <= :stepOrderSub) \n");
+        }
+        if (!isNull(stepOrder)) {
+            sql.append("         OR \n");
+            sql.append("	      (non.HOLD_STEP_ORDER < :stepOrder) \n");
+        }
         sql.append("        ) \n");
 
         if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
-            sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
+            sql.append("	AND non.NC_STATUS NOT IN ( :ncStatusList ) \n");
         } else {
             sql.append("    AND 1 = 0 \n");
         }
         if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
-            sql.append("	AND nsm.BUSINESS_UNIT IN :businessUnitList \n");
+            sql.append("	AND nsm.BUSINESS_UNIT IN ( :businessUnitList ) \n");
         } else {
             sql.append("    AND 1 = 0 \n");
         }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("stepOrder", stepOrder);
-        query.setParameter("stepOrderSub", stepOrderSub);
+        if (!isNull(stepOrder)) {
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if (!isNull(stepOrderSub)) {
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
         if (!isNull(serialList) && serialList.size() > 0) {
             query.setParameterList("serialList", serialList);
         }
