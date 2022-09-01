@@ -76,11 +76,11 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
 
     manageScreenAccess() {
-        this.isScreenReadOnlyGrid = false;
-        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        this.relationIsScreenReadOnlyGrid = false;
+        this.gridCanEdit = !this.relationIsScreenReadOnlyGrid;
         if (this.isNcTypeModuleViewOnly()) {
-            this.isScreenReadOnlyGrid = true;
-            this.gridCanEdit = !this.isScreenReadOnlyGrid;
+            this.relationIsScreenReadOnlyGrid = true;
+            this.gridCanEdit = !this.relationIsScreenReadOnlyGrid;
         }
     }
 
@@ -159,7 +159,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                     //         container.append(`${""} `);
                     //     }
                     //     // if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
-                    //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
+                    //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.relationIsScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
                     //     // }
                     // };
                     col.lookup = {
@@ -181,7 +181,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                             container.append(`${""} `);
                         }
                         if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.relationIsScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -213,7 +213,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                             container.append(`${""} `);
                         }
                         if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.relationIsScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -367,7 +367,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                             },
                         })
                         .appendTo(cellElement);
-                    cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${cellInfo.rowIndex})"></i>`)(self.scope));
+                    cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.relationIsScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${cellInfo.rowIndex})"></i>`)(self.scope));
                 }
             },
             {
@@ -431,7 +431,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                             },
                         })
                         .appendTo(cellElement);
-                    cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
+                    cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.relationIsScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
                 }
             }
         ];
@@ -452,7 +452,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
 
     dataChangedInGrid () {
-        if ( !this.dataLoading && !this.isScreenReadOnlyGrid ) {
+        if ( !this.dataLoading && !this.relationIsScreenReadOnlyGrid ) {
             this.isGridDataModified = true;
         }
     }
@@ -625,7 +625,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
 
     openGridDispositionCode(index) {
-        if (!this.isScreenReadOnlyGrid) {
+        if (!this.relationIsScreenReadOnlyGrid) {
             let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             angular.element("#dispositionCodeQuery").modal("show");
@@ -643,7 +643,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
 
     openLocationCodeFindForm(index) {
-        if (this.domain.ncType.enableApprovalRelation == "T" && !this.isScreenReadOnlyGrid) {
+        if (this.domain.ncType.enableApprovalRelation == "T" && !this.relationIsScreenReadOnlyGrid) {
             let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             let params = {
@@ -664,7 +664,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
 
     openGridPersonApprovalGroupModal(index) {
-        if (!this.isScreenReadOnlyGrid) {
+        if (!this.relationIsScreenReadOnlyGrid) {
             let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             openPersonApprovalGroupModal(this, "NC_TYPE_APPR", true);

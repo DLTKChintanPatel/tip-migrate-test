@@ -15,6 +15,7 @@ import { NcTypeSetupVoidRevReassignModule } from './ncTypeSetupVoidRevReassign/n
 import { NcTypeSetupNotificationsModule } from './ncTypeSetupNotifications/ncTypeSetupNotifications.module';
 import { NcTypeSetupCommentsModule } from './ncTypeSetupComments/ncTypeSetupComments.module';
 import { NcTypeSetupHistoryModule } from './ncTypeSetupHistory/ncTypeSetupHistory.module';
+import { NcTypeSetupApprovalGroupModule } from './nctypeSetupApprovalGroup/nctypeSetupApprovalGroup.module';
 // import { NcTypeSetupUiConfigModule } from './uiConfig/uiConfig.module';
 
 @NgModule({
@@ -36,6 +37,7 @@ import { NcTypeSetupHistoryModule } from './ncTypeSetupHistory/ncTypeSetupHistor
     NcTypeSetupNotificationsModule,
     NcTypeSetupCommentsModule,
     NcTypeSetupHistoryModule,
+    NcTypeSetupApprovalGroupModule,
     // NcTypeSetupUiConfigModule,
   ],
   declarations: [ NcTypeSetup ],

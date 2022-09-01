@@ -1,103 +1,132 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">   
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <div class="row">
-                <div class="col-md-6 col-sm-6">
-                    <fieldset class="scheduler-border">
-                            <div>
-                                    <input type="checkbox" id="enableApprovalRelation" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isScreenReadOnlyGrid" ng-true-value="'T'" ng-false-value="'F'"
-                                    ng-model="vm.domain.ncType.enableApprovalRelation" ng-change="vm.enableApprovalRelationEdit(vm.domain.ncType.enableApprovalRelation)"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL, 'Enable_Additional_NC_Type', '4d3bd42dfc5f25674fc597e52083b8910f7bf4aaee8ff2483e0871447dbc19b8:0')" />
-                                    <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                                </div>
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}">{{vm.vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}</legend>
-                    </fieldset>
-                </div>
-                <div class="col-md-offset-2 col-md-4 col-sm-4">
-                    <div class="pull-right">
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"
-                            ng-click="vm.addRow()">
-                            <i class="glyphicon glyphicon-plus noMargin"></i>
-                        </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isGridDataModified  || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"
-                            ng-click="vm.deleteData()">
-                            <i class="glyphicon glyphicon-minus noMargin"></i>
-                        </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid"
-                            ng-click="vm.saveData()">
-                            <i class="glyphicon glyphicon-ok noMargin"></i>
-                        </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid"
-                            ng-mousedown="vm.cancelChange()">
-                            <i class="glyphicon glyphicon-remove noMargin"></i>
-                        </button>
-                    </div>
-                </div>
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="repor">
+    <div class="row ">
+        <div class="col-md-6 col-sm-6">
+            <fieldset class="scheduler-border">
+                    <div>
+                            <input type="checkbox" id="enableApprovalRelation" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="relationIsScreenReadOnly" tipTrueFalseValue trueValue="'T'" falseValue="'F'"
+                            [(ngModel)]="domain.ncType.enableApprovalRelation" (ngModelChange)="enableApprovalRelationEdit(domain.ncType.enableApprovalRelation)"
+                            (focus)="helpModalListener(vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL, 'Enable_Additional_NC_Type', '4d3bd42dfc5f25674fc597e52083b8910f7bf4aaee8ff2483e0871447dbc19b8:0')" />
+                            <label>{{vari[0].LOCATION_CODE}}</label>
+                        </div>
+                <legend class="scheduler-border" attr.title="{{vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}">{{vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}</legend>
+            </fieldset>
+        </div>
+        <div class="col-md-offset-2 col-md-4 col-sm-4">
+            <div class="pull-right">
+                <button class="btn" attr.title="{{vari[0].NEW}}"
+                    [disabled]="domain.relationDataEdited == true || relationIsScreenReadOnly" (click)="addRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].DELETE}}"
+                    [disabled]="domain.relationDataEdited == true  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
+                    (click)="openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].SAVE}}"
+                    [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
+                    (click)="saveRelationChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].CANCEL}}"
+                    [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
+                    (click)="cancelRelationChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
             </div>
-            <label>{{ vm.vari[0].EDIT_TO_THIS_TAB_DOES_NOT_IMPACT_HISTORY_TAB }}</label>
+        </div>
+        <div class="col-md-12 col-sm-12">
+            <label>{{ vari[0].EDIT_TO_THIS_TAB_DOES_NOT_IMPACT_HISTORY_TAB }}</label>
             <br>
-            <span>{{ vm.vari[0].WHEN_DISP_CODE_USED_IN_NC_MATCHING_APPROVAL_GROUP_INSERT }}</span>
-            <tipgrid 
-                gridcontainer= "vm.approvalGroupNcTypeListGridContainer" 
-                gridconfig= "vm.approvalGroupNcTypeListGridConfig" 
-                results= "vm.approvalGroupNcTypeList" 
-                gridcanedit= "vm.gridCanEdit"
-                stategenericname= "vm.approvalGroupNcTypeListGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.approvalGroupNcTypeListGridContainer]" 
-                lang= "vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate= "vm.saveGridConfigOkClick"
-                deletestate= "vm.onGridConfigDeleteClick"
-                pagescope= "vm">
-            </tipgrid>
+            <span>{{ vari[0].WHEN_DISP_CODE_USED_IN_NC_MATCHING_APPROVAL_GROUP_INSERT }}</span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid-angular #ncTypeSetupApprovalGroupGrid 
+                [gridContainer]="gridContainer" 
+                [gridConfig]="gridConfig"
+                [results]="gridData" 
+                [stateGenericName]="gridContainerGenericName" 
+                [gridHelper]="gridHelper"
+                [lang]="vari[0]" 
+                [templates]="[
+                    {templateName: 'groupIdViewTemplate', template: groupIdViewTemplate},
+                    {templateName: 'groupIdEditTemplate', template: groupIdEditTemplate},
+                    {templateName: 'locateCodeViewTemplate', template: locateCodeViewTemplate},
+                    {templateName: 'locateCodeEditTemplate', template: locateCodeEditTemplate},
+                ]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
 
+<tip-location-find-form [lang]="vari[0]" [moduleType]="fromModule" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="fromModule" [approvalOnly]="true"
+    [parentScope]="parentScope" (onOkClicked)="approvalGroupClickOk($event)">
+</tip-reassignee-find-form>
 
- <tipdispositioncodefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipdispositioncodefindform>
+<ng-template #groupIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openGridPersonApprovalGroupModal(options.rowIndex)"></i>
+    </div>
+</ng-template>
 
- <tiplocationfindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tiplocationfindform>
+<ng-template #groupIdEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.groupId" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onGroupIdValueChanged($event)">
+        </dx-text-box>
+        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openGridPersonApprovalGroupModal(options.rowIndex)"></i>
+    </div>
+</ng-template>
 
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tipreassigneefindform> 
-    
+<ng-template #locateCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openLocationCodeFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #locateCodeEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.locateCode" [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="onLocateCodeValueChanged($event)">
+        </dx-text-box>
+        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openLocationCodeFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
 <!-- Warning Modal -->
-<div class="modal" id="apprWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+
+<div class="modal" #activateApprovalRelationCheckedModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{vari[0].NCTYPE_ACTIVATE_APPROVAL_WARN}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationCheckedModalClickCancel()" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationModalClickYes()" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal" id="activateApprovalRelationCheckedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #activateApprovalRelationUncheckedModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].NCTYPE_ACTIVATE_APPROVAL_WARN}}
+                {{vari[0].NCTYPE_ACTIVATE_APPROVAL_UNCHECK_WARN}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click= "vm.activateApprovalRelationCheckedModalClickCancel()" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click= "vm.activateApprovalRelationModalClickYes()" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="activateApprovalRelationUncheckedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].NCTYPE_ACTIVATE_APPROVAL_UNCHECK_WARN}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click= "vm.activateApprovalRelationUncheckedModalClickCancel()" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click= "vm.activateApprovalRelationModalClickYes()" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationUncheckedModalClickCancel()" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)= "activateApprovalRelationModalClickYes()" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -1147,6 +1147,8 @@ import { NcTraceableHistoryRequestDTO } from './dto/ncTraceableHistoryRequestDTO
 import { CollapsiblePanelStateSettingsDTO } from './dto/collapsiblePanelStateSettingsDTO.model';
 import { GetCollapsibleStateRequestDTO } from './dto/getCollapsibleStateRequestDTO.model';
 import { NcTypeHistoryListResponseDTO } from './dto/ncTypeHistoryListResponseDTO.model';
+import { GetApprovalGroupByNcTypeListRequestDTO } from './dto/getApprovalGroupByNcTypeListRequestDTO.model';
+import { CreateOrUpdateNcApprovalGroupRequestDTO } from './dto/createOrUpdateNcApprovalGroupRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4777,6 +4779,15 @@ export class AngularDataService {
     ncTypeHistoryList(params: NcTypeRequestDTO) {
         return this.doPut<NcTypeHistoryListResponseDTO>('nc/getNcTypeHistList', params);
     }
+
+    ncApprovalGroupByNcTypeList(params: NcTypeRequestDTO) {
+        return this.doPut<GetApprovalGroupByNcTypeListRequestDTO>('nc/getApprovalGroupByNcType', params);
+    }
+
+    createUpdateDeleteNcApproval(params: CreateOrUpdateNcApprovalGroupRequestDTO) {
+        return this.doPut<BaseDTO>('nc/createUpdateDeleteNcApproval', params);
+    }
+
 }
 
  

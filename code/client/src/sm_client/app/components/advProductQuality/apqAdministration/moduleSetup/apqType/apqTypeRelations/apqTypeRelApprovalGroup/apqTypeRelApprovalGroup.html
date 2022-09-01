@@ -50,7 +50,7 @@
     </div>
 </div>
 
-<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form [lang]="vari[0]" [moduleType]="fromModule" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="fromModule" [approvalOnly]="true"
     [parentScope]="parentScope" (onOkClicked)="approvalGroupFindFormGridClickOK($event)">
 </tip-reassignee-find-form>

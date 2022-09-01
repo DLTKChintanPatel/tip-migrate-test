@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupApprovalGroup.html-modified.js';
+import template from '../ncTypeSetupApprovalGroup.html-modified.js';
 import controller from './ncTypeSetupApprovalGroup.controller';
 
 let ncTypeSetupApprovalGroupComponent = function(){
