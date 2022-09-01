@@ -29,6 +29,7 @@ class NonconformanceDomain {
         this.currentSelectedLine = "";
         this.ncTypeObject = null;
         this.hasCanumber = false;
+        this.defaultContacts = [];
         this.displayLabelID = {
             "supplier":     'SUPPLIER',
             "siteCode":     'SITE_CODE',
