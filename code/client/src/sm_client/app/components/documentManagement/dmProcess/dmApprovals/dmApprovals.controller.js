@@ -1,4 +1,4 @@
-// LINT_TAG C6EB9434A06871DE6BFCAEECA55BBD28F865F1E03DD590D4124ADE67E093BFE8
+// LINT_TAG 3C5BEE1F44560D1CEBFA59A639781153D94A54B6EE8B88C7B69C37ADAD407347
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -163,8 +163,7 @@ class DmApprovalsController extends dmProcessController {
                     this.selectedRowData = e.component.getSelectedRowsData(0)[0];
                     this.selectedRowIndex = 0;
                 } else {
-                    e.component.selectRowsByIndexes(this.selectedRowIndex);
-                    this.selectedRowData = this.domain.dmData.approvals[this.selectedRowIndex];
+                    this.selectedRowData = e.component.getSelectedRowsData( 0 )[0];
                 }
             }
             if ( this.domain.pwAdmin.alwApprGroupAdd == "T" ) {

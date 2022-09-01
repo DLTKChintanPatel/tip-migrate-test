@@ -1,4 +1,4 @@
-// LINT_TAG A1D35D7EE2C630BF6FD0CA54E880EF9B9C74E265478412DD24DE349DEB012865
+// LINT_TAG 5AE2C8385A21568A3F046EBCAFA0BF0CB7C6442A579075DEACCD12862FD189AA
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3028,6 +3028,22 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     completeTc () {
+        if ( this.domain.isShopFloorTc  ) {
+            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            if ( priorOpCompleted ) {
+                this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE ;
+                this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
+                $("#incompOpGridContainer").dxDataGrid({
+                    "dataSource": {
+                        "store": {
+                            "data": this.failedOpCodeList
+                        }
+                    }
+                });
+                angular.element( '#testInspectWarningMessWithGrid' ).modal( 'show' );
+                return;
+            }
+        }
         var self = this;
         if ( this.massDataEntry || this.configurationComplete != true ) {
             if (!this.massDataEntry) {
@@ -3533,7 +3549,38 @@ class TcDetailController extends TraceableConfigurationController {
         });
     }
 
+    priorStepOrdersIncomplete(row, gridData) {
+        let response = null;
+        this.failedOpCodeList = [];
+        if (row && gridData && gridData.length > 1) {
+            let selectedRowIndex = gridData.indexOf(row);
+            for (let i = 0; i < selectedRowIndex; i++) {
+                if (gridData[i].operationStatus != "C") {
+                    response = gridData[i].operationCode;
+                    this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
+                }
+            }
+        }
+        return response;
+    }
+
     openModifyKeyDataModal () {
+        if ( this.domain.isShopFloorTc  ) {
+            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            if ( this.domain.externalDomain.currentOperationInfo.operation && this.domain.externalDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null ) {
+                this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
+                this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
+                $("#incompOpGridContainer").dxDataGrid({
+                    "dataSource": {
+                        "store": {
+                            "data": this.failedOpCodeList
+                        }
+                    }
+                });
+                angular.element( '#testInspectWarningMessWithGrid' ).modal( 'show' );
+                return;
+            }
+        }
         this.modifyTcRecord = angular.copy(this.snUpperLevel);
         this.initTcCreateUpdateFlags(this.modifyTcRecord);
         this.itemMasterRec = {};
