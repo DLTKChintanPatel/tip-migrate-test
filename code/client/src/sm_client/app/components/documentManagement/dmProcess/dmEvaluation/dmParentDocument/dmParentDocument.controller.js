@@ -333,7 +333,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     populateProjectRelatedFields(projectRecord) {
-        if (this.apqRecord) {
+        if (this.domain.dmData.dmRecord) {
             this.domain.dmData.dmRecord.project = projectRecord.project;
             this.domain.dmData.dmRecord.contract = projectRecord.contract;
             this.domain.dmData.dmRecord.priorityRating = projectRecord.priorityRating;
