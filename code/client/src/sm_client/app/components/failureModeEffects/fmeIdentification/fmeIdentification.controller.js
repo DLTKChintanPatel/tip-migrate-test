@@ -702,6 +702,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
             if (projectRowData[0].contract) {
                 this.fmeRecord.fmeContract = projectRowData[0].contract;
             }
+            this.fmeRecord.fmeProjectDesc = projectRowData[0].projectDesc;
             this.dataModified();
             this.focusId = "fmeProject";
             this.doFocus();
@@ -903,7 +904,26 @@ class FmeIdentificationController extends FailureModeEffectsController {
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [];
+        this.adminDrawerView = [
+            {
+                "id":                      "fmeProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "fmeRecord",
+                "bindValue":               "fmeProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
+        ];
         this.criticalView = [
             {
                 "id":                      "fmeSummary",
@@ -1584,6 +1604,11 @@ class FmeIdentificationController extends FailureModeEffectsController {
                             this.fmeRecord.fmeContract = projectList[0].contract;
                         }
                         this.fmeRecord.fmePriority = projectList[0].priorityRating;
+                        this.fmeRecord.fmeProjectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.fmeRecord.fmeContract = '';
+                        this.fmeRecord.fmePriority = '';
+                        this.fmeRecord.fmeProjectDesc = '';
                     }
                 }
             });

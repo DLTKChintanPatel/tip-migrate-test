@@ -1,4 +1,4 @@
-// LINT_TAG 1A5682014F46909C555881E16A07B5EF63E229B12279997FCBA32A1C5CD5C84F
+// LINT_TAG 3A56616DFA9770546EF9BE2BED0905AA630AF284AC6039A2D4022CC4243F9897
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -275,7 +275,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.setSpecificInstructions();
         this.allAttachmentBarSettings = [];
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
-            || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly;
+            || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly
+            || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn));
         this.initializeCustomInstDataMeasurementVariables();
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
@@ -542,7 +543,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
             let self = this;
-            let fillElements = document.getElementsByClassName("customElement");
+            let fillElements = document.getElementById('opInstDiv').getElementsByClassName("customElement");
             this.elementIdToCustomInstElemMap = {};
             for (var n = 0; n < fillElements.length; n++) {
                 if (fillElements[n].id != 0) {
@@ -2564,6 +2565,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.cancelInstCustomElementsData();
             }
         }, 300);
+    }
+
+    batchCreateDisable() {
+        return this.domain.orderQty == 1 || this.domain.isBatchRecordEdited
+        || this.domain.sfeViewOnly || this.domain.readonlyOpSteps
+        || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
+        || this.domain.currentOperationInfo.isOperationReadOnly;
     }
 }
 
