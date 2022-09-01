@@ -133,7 +133,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	keyDataSavedRow: NcKeyDataDTO = null;
 	auditCustomElementDataListByAuditIndex: Map<number, NcCustomData[]> = new Map();
 	subscriptionIdentifiers: any = [];
-	ncWorkflowUpdated: boolean = false;
 	includePopUpInfoDisable: boolean = false;
 	printRelAttachDisable: boolean = false;
 	useSupEmailDisable: boolean = true;
@@ -981,7 +980,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.unlockNc(this.domain.ncData.ncsn);
                 }
                 this.clearSelectedLetterAndLine();
-                // this.ncscope.$broadcast('NC_RECORD_CHANGED');
             } else {
                 this.navigateToPage('nclist');
             }
@@ -1230,11 +1228,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             });
         }
-    }
-
-    loadWoOperationsListIfWorkFlowUpdatedFromSFE(): void {
-        this.ncWorkflowUpdated = false;
-        this.tipSharedService.rootScope.$emit("UPDATE_STEP_NC_STATUS");
     }
 
     getForceReassignGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
@@ -2607,67 +2600,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.unlockNc(this.domain.lockedNcsn);
     }
 
-    
-
-    saveNcData(rec: Nonconform, handleValidationErrors?: Function): void {
-        this.validateNcWorkFlowHoldStatus(rec, this.domain.ncData.serialMaster).then(() => {
-            this.ncRecord = rec;
-            if (this.ncRecord.ncPo) {
-                this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
-            }
-            this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
-            this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
-            this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
-
-            let ncRecordParams: NcCreateAndUpdateRequestDTO = {};
-            ncRecordParams.nonconformance = lodash.cloneDeep(this.ncRecord);
-            if (this.ncRecord && this.ncRecord.ncLotControlled == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
-                ncRecordParams.isLotControlled = true;
-            } else {
-                ncRecordParams.isLotControlled = false;
-            }
-
-            if (this.ncRecord && this.ncRecord.ncSerials == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
-                ncRecordParams.isSerialized = true;
-            } else {
-                ncRecordParams.isSerialized = false;
-            }
-            if (ncRecordParams.nonconformance.ncDateCreat) {
-                ncRecordParams.nonconformance.ncDateCreat = dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
-            } 
-            if (ncRecordParams.nonconformance.dueDate) {
-                ncRecordParams.nonconformance.dueDate = dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
-            } 
-
-            ncRecordParams.loginId = this.userData.loginId;
-            ncRecordParams.businessUnit = this.userData.businessUnit;
-            ncRecordParams.isNcCreating = this.domain.isNcCreating;
-            ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
-            ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
-            ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
-            ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
-
-            //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
-            ncRecordParams.serialMaster = this.domain.ncData.serialMaster;
-
-            this.nonconformanceService.saveNcIdentification(ncRecordParams)
-                .subscribe(data => {
-                    $log.info('saveNcDataToDb Received: ', data);
-                    let message = data.message;
-                    if (message) {
-                        if (handleValidationErrors) {
-                            handleValidationErrors(message);
-                        }
-                    } else {
-                        this.domain.isNcUpdating = false;
-                        if (this.ncWorkflowUpdated) {
-                            this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
-                        }
-                    }
-                });
-        });
-    }
-
     openNcLetterModal(): void {
         this.ncDiscDesc = "";
         this.ncDispInst = "";
@@ -3012,19 +2944,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
             this.workFlowStepFind = "";
         }
-    }
-
-    checkIfSupplierNeeded(currentLineItem: NcLineItem, causeCodeList: any[], causeCodePopName: string, modalId: string): boolean {
-        if (this.ncType.typeSrRate == 'T' && this.ncType.alwChargeSupplierCauseCode == 'F') {
-            let causeCodesWithChargeSup = causeCodeList.filter(row => row.causeCode == currentLineItem[causeCodePopName] && row.chargeV == 'T');
-            if (causeCodesWithChargeSup.length > 0 && !this.ncRecord.ncSupplier) {
-                this.warningMessage = this.vari[0].IF_YOU_ARE_USING_A_CAUSE_CODE_THAT_HAS_CHARGE_SUPPLIER_WITH_FAILURE_SET_TO_TRUE_YOU_MUST_ENTER_A_SUPPLIER_ON_THE_IDENTIFICATION_TAB;
-                showModal('#' + modalId);
-                return true;
-            }
-            return false;
-        }
-        return false;
     }
 
     // Getting Purchasing Detail data

@@ -20,6 +20,7 @@ import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar
 import { NcListModule } from "./ncList/ncList.module";
 import { NcIdentificationModule } from "./ncIdentification/ncIdentification.module";
 import { NcDiscrepancyModule } from "./ncDiscrepancy/ncDiscrepancy.module";
+import { NcCauseCorrectiveActionModule } from "./ncCauseCorrectiveAction/ncCauseCorrectiveAction.module";
 
 @NgModule({
     imports: [
@@ -41,6 +42,7 @@ import { NcDiscrepancyModule } from "./ncDiscrepancy/ncDiscrepancy.module";
         NcListModule,
         NcIdentificationModule,
         NcDiscrepancyModule,
+        NcCauseCorrectiveActionModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

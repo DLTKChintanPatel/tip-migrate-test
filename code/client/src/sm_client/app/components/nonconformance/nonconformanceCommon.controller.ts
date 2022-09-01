@@ -27,7 +27,7 @@ import { Ncline } from '../../common/dataservice/domain/ncline.model';
 import { NclineD } from '../../common/dataservice/domain/nclineD.model';
 import { NclineC } from '../../common/dataservice/domain/nclineC.model';
 import { NclineCls } from '../../common/dataservice/domain/nclineCls.model';
-import { frmtDateDetailedToDate, frmtDateToDate } from "../../utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateDetailedToDate, frmtDateToDate } from "../../utils/dateUtils";
 import { NcCustomDataSaveRequestDTO } from "../../common/dataservice/dto/ncCustomDataSaveRequestDTO.model";
 import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomElementDataDTO.model";
 import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -62,6 +62,7 @@ import { UpdateTraceableConfigurationFromNcRequestDTO } from "../../common/datas
 import { NcTaskPlanDTO } from "../../common/dataservice/dto/ncTaskPlanDTO.model";
 import { NcTaskPlanTemplateResponseDTO } from "../../common/dataservice/dto/ncTaskPlanTemplateResponseDTO.model";
 import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
+import { NcCreateAndUpdateRequestDTO } from "../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 
 
 export type NcLineItem = Ncline | NclineD | NclineC | NclineCls;
@@ -161,6 +162,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {}
+	internalUser: boolean;
+	ncWorkflowUpdated: boolean = false;
+
 	constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
 		public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService) {
@@ -1751,4 +1755,80 @@ export class NonconformanceCommonController extends BaseComponentController {
             });
     }
 
+    checkIfSupplierNeeded(currentLineItem: NcLineItem, causeCodeList: any[], causeCodePopName: string): boolean {
+        if (this.ncType.typeSrRate == 'T' && this.ncType.alwChargeSupplierCauseCode == 'F') {
+            let causeCodesWithChargeSup = causeCodeList.filter(row => row.causeCode == currentLineItem[causeCodePopName] && row.chargeV == 'T');
+            if (causeCodesWithChargeSup.length > 0 && !this.ncRecord.ncSupplier) {
+                this.warningMessage = this.vari[0].IF_YOU_ARE_USING_A_CAUSE_CODE_THAT_HAS_CHARGE_SUPPLIER_WITH_FAILURE_SET_TO_TRUE_YOU_MUST_ENTER_A_SUPPLIER_ON_THE_IDENTIFICATION_TAB;
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    saveNcData(rec: Nonconform, handleValidationErrors?: Function): void {
+        this.validateNcWorkFlowHoldStatus(rec, this.domain.ncData.serialMaster).then(() => {
+            this.ncRecord = rec;
+            if (this.ncRecord.ncPo) {
+                this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
+            }
+            this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
+            this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
+            this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
+
+            let ncRecordParams: NcCreateAndUpdateRequestDTO = {};
+            ncRecordParams.nonconformance = lodash.cloneDeep(this.ncRecord);
+            if (this.ncRecord && this.ncRecord.ncLotControlled == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
+                ncRecordParams.isLotControlled = true;
+            } else {
+                ncRecordParams.isLotControlled = false;
+            }
+
+            if (this.ncRecord && this.ncRecord.ncSerials == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
+                ncRecordParams.isSerialized = true;
+            } else {
+                ncRecordParams.isSerialized = false;
+            }
+            if (ncRecordParams.nonconformance.ncDateCreat) {
+                ncRecordParams.nonconformance.ncDateCreat = dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
+            } 
+            if (ncRecordParams.nonconformance.dueDate) {
+                ncRecordParams.nonconformance.dueDate = dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
+            } 
+
+            ncRecordParams.loginId = this.userData.loginId;
+            ncRecordParams.businessUnit = this.userData.businessUnit;
+            ncRecordParams.isNcCreating = this.domain.isNcCreating;
+            ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
+            ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
+            ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
+            ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
+
+            //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
+            ncRecordParams.serialMaster = this.domain.ncData.serialMaster;
+
+            this.nonconformanceService.saveNcIdentification(ncRecordParams)
+                .subscribe(data => {
+                    $log.info('saveNcDataToDb Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        if (handleValidationErrors) {
+                            handleValidationErrors(message);
+                        }
+                    } else {
+                        this.domain.isNcUpdating = false;
+                        if (this.ncWorkflowUpdated) {
+                            this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
+                        }
+                    }
+                });
+        });
+    }
+
+    loadWoOperationsListIfWorkFlowUpdatedFromSFE(): void {
+        this.ncWorkflowUpdated = false;
+        this.tipSharedService.rootScope.$emit("UPDATE_STEP_NC_STATUS");
+    }
 }

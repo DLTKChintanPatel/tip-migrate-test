@@ -180,7 +180,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.loadNCTypeObject(ncTypeCode, ncTypeRevision);
         });
 
-        this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
             this.domain.setSelectedListRow(null);
             if (this.domain.query) {
@@ -457,7 +457,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
             this.domain.allSelectedListRows = e.selectedRowsData;
             this.setPhysAcctButtons(this.domain.allSelectedListRows);
-            this.listGridSelect(e.currentSelectedRowKeys[0], false, true);
+            this.listGridSelect(e.currentSelectedRowKeys[0], false);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -474,7 +474,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 } else {
                     this.clickTimer = setTimeout(() => {
                         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                            this.listGridSelect(e.data, false, true);
+                            this.listGridSelect(e.data, false);
                         }
                     }, 350);
                 }
@@ -600,9 +600,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }
     }
 
-    listGridSelect(rowData: NcSQMListDTO, navigateToPage: boolean, hideLoadPanel?: boolean): void {
+    listGridSelect(rowData: NcSQMListDTO, navigateToPage: boolean): void {
         $log.info('listGridSelect', rowData);
-        if (rowData) {
+        if (rowData && rowData.ncsn != this.domain.headerInfo.ncsn) {
             this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(rowData);
             this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentNcRecordIndex];
             this.domain.setSelectedListRow(rowData);
@@ -618,7 +618,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     "securityGroups": this.userData.securityGroups,
                     "isNcViewOnly":   rowData.isNcViewOnly
                 };
-                this.nonconformanceService.getNcRecord(request, hideLoadPanel)
+                this.nonconformanceService.getNcRecord(request)
                     .subscribe(data => {
                         if (!data.message || data.messageType === 'INFO') {
                             this.domain.setNcData(data);

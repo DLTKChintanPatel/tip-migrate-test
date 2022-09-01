@@ -81,7 +81,7 @@ export class NonconformanceService {
         return this.angularDataService.deleteNcSubscriptionRelation(params).pipe(map(result => result.body));
     }
 
-    getNcRecord(request: NonconformanceGetRequestDTO, hideLoadPanel?: boolean) {
+    getNcRecord(request: NonconformanceGetRequestDTO, hideLoadPanel: boolean = false) {
         return this.angularDataService.getNcRecord(request, hideLoadPanel).pipe(map(result => result.body));
     }
 

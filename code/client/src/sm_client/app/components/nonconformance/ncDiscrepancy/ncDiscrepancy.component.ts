@@ -174,7 +174,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	defaultContacts: SupplierContactDTO[] = [];
 	traceGridData: NcSerialDiscrepancy[] = [];
 	assignGridData: NcSerialDiscrepancy[] = [];
-	internalUser: boolean;
 	divIdIndex: number = 1;
 	discrepancyAttachSettings: TipAttachmentSettings;
 	standardDispoAttachSettings: TipAttachmentSettings;
@@ -202,7 +201,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	isStatusViewOnly: boolean;
 	ncDrawerView: TipQaUiElement[];
 	generalView: TipQaUiElement[];
-	popupView: TipQaUiElement[];
 	standardView: TipQaUiElement[];
 	subAssyView: TipQaUiElement[];
     inactiveDefectCode: GDefectCodes;
@@ -283,8 +281,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, 
         private ncDiscrepancyService: NcDiscrepancyService) {
 		super('ncDiscrepancy', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
-		this.stateName = this.stateInfoService.getCurrentState();
-        this.stateParams = uiRouter.globals.params;
+		this.stateParams = uiRouter.globals.params;
         this.domain.stateToReturn =  this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         if (this.domain.getSiStateData()) {
             this.siState = this.domain.getSiStateData();
@@ -335,6 +332,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	ngOnInit(): void {
 		super.onInit();
         this.isFromNcUIConfig = false;
+        this.stateName = this.stateInfoService.getCurrentState();
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
@@ -886,7 +884,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "attachmentSaveEvent":     this.saveDiscrepancyAttachments.bind(this),
                 "ngChangeEvent":     	   this.updateDiscrepancyText.bind(this),
                 "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoFormDiscrepancy.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -907,7 +905,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "attachmentSaveEvent":     this.saveInvestigationAttachments.bind(this),
                 "ngChangeEvent":     	   this.updateInvestigationText.bind(this),
                 "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoFormDiscrepancy.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1248,16 +1246,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element)
                 elmentToMove.isVisible = true;
-                this.generalView = this.generalView.filter(function(el) {
+                this.generalView = this.generalView.filter((el) => {
                     return el.id != element;
                 });
-                this.subAssyView = this.subAssyView.filter(function(el) {
+                this.subAssyView = this.subAssyView.filter((el) => {
                     return el.id != element;
                 });
-                this.standardView = this.standardView.filter(function(el) {
+                this.standardView = this.standardView.filter((el) => {
                     return el.id != element;
                 });
-                this.popupView = this.popupView.filter(function(el) {
+                this.popupView = this.popupView.filter((el) => {
                     return el.id != element;
                 });
                 this.ncDrawerView.push(elmentToMove);
@@ -1956,7 +1954,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         if (!notUpdateViews) {
                                             this.updateViews();
                                         }
-                                        setTimeout(function () {
+                                        setTimeout(() => {
                                             this.dataLoading = false;
                                         }, 250);
                                         if (!this.processClick) {
@@ -2654,7 +2652,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (lineIndex > -1 && this.ncData.nclines.length > lineIndex) {
                 let promise1 = this.loadDescMemoTextForLetter(lineIndex);
                 let promise2 = this.loadInvestMemoTextForLetter(lineIndex);
-                Promise.all([ promise1, promise2 ]).then(function () {
+                Promise.all([ promise1, promise2 ]).then(() => {
                     resolve();
                 });
             } else {
@@ -3295,7 +3293,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     if (!notUpdateViews) {
                         this.updateViews();
                     }
-                    setTimeout(function () {
+                    setTimeout(() => {
                         this.dataLoading = false;
                     }, 250);
                 });
@@ -3796,7 +3794,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.dataField == "serialNumber") {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.serialNumber = args.value ? args.value.toUpperCase() : "";
                     this.relationDataEdited = true;
