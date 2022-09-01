@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -365,6 +366,9 @@ public class DMDocumentService {
     private UtilService utilService;
     @Autowired
     private ProgramDAO programDAO;
+    
+    @Autowired
+    private ProjectDAO projectDAO;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
         Map<String, List<String>> allowDenyMap = new HashMap<>();
@@ -1237,6 +1241,7 @@ public class DMDocumentService {
 
             getNcRecordForDm(saveDocument);
             getCmRecordForDm(saveDocument);
+            getProjectDescForDm(saveDocument);
 
             response.setDmDocument(saveDocument);
             
@@ -1284,6 +1289,7 @@ public class DMDocumentService {
                 
             getNcRecordForDm(saveDocument);
             getCmRecordForDm(saveDocument);
+            getProjectDescForDm(saveDocument);
             
             response.setDmDocument(saveDocument);
 //            agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
@@ -1369,6 +1375,7 @@ public class DMDocumentService {
             }
             getNcRecordForDm(dmDocument);
             getCmRecordForDm(dmDocument);
+            getProjectDescForDm(dmDocument);
             response.setDmDocument(dmDocument);
         } else {
             response.setMessage("DM_DOCUMENT_NOT_FOUND");
@@ -2045,6 +2052,7 @@ public class DMDocumentService {
                 
                 getNcRecordForDm(dmDocument);
                 getCmRecordForDm(dmDocument);
+                getProjectDescForDm(dmDocument);
                 response.setDmDocument(dmDocument);
                 break;
             case "WA":
@@ -2078,6 +2086,7 @@ public class DMDocumentService {
                 dmDocumentDAO.saveDmDocument(dmDocument);
                 getNcRecordForDm(dmDocument);
                 getCmRecordForDm(dmDocument);
+                getProjectDescForDm(dmDocument);
                 response.setDmDocument(dmDocument);
                 break;
             case "WR":
@@ -2171,6 +2180,7 @@ public class DMDocumentService {
                 
                 getNcRecordForDm(dmDocument);
                 getCmRecordForDm(dmDocument);
+                getProjectDescForDm(dmDocument);
                 response.setDmDocument(dmDocument);
                 List<DmNotifications> dmNotoficationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
                         dmDocument.getBusinessUnit(), dmDocument.getDmsn());
@@ -2231,6 +2241,7 @@ public class DMDocumentService {
                 
                 getNcRecordForDm(dmDocument);
                 getCmRecordForDm(dmDocument);
+                getProjectDescForDm(dmDocument);
                 response.setDmDocument(dmDocument);
                 break;
             default:
@@ -2734,6 +2745,7 @@ public class DMDocumentService {
               
         getNcRecordForDm(returnDmObject);
         getCmRecordForDm(returnDmObject);
+        getProjectDescForDm(returnDmObject);
         response.setDmDocument(returnDmObject);
         
         DmDocument dmDocumentRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getBusinessUnit());
@@ -2778,6 +2790,13 @@ public class DMDocumentService {
             dmDocument.setCmDateClosed(cmRecord.getProcessDateCls());
         }
     }
+    
+    public void getProjectDescForDm(DmDocument dmDocument) {
+        if (!isNullorEmpty(dmDocument.getProject())) {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(dmDocument.getBusinessUnit());
+            dmDocument.setProjectDesc(projectDAO.getProject(dmDocument.getProject(), businessUnitList).getProjectDesc());
+        }
+    }
        
     public ReassignDmResponseDTO saveUpdatedDmApprovalComments(
             DmApprovalCommentsRequestDTO req) throws Exception {
@@ -2795,6 +2814,7 @@ public class DMDocumentService {
         dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
         getNcRecordForDm(dmDocument);
         getCmRecordForDm(dmDocument);
+        getProjectDescForDm(dmDocument);
         response.setDmDocument(dmDocument);
         return response;
     }
@@ -2952,6 +2972,7 @@ public class DMDocumentService {
                 request.getDmDocument().getBusinessUnit());
         getNcRecordForDm(dmDocument);
         getCmRecordForDm(dmDocument);
+        getProjectDescForDm(dmDocument);
         response.setDmDocument(dmDocument);
         return response;
     }
@@ -2963,6 +2984,7 @@ public class DMDocumentService {
         dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu());
         getNcRecordForDm(dmRecord);
         getCmRecordForDm(dmRecord);
+        getProjectDescForDm(dmRecord);
         response.setDmRecord(dmRecord);
         List<DmAppr> approvals = dmApprDAO.getDmAppr(Arrays.asList(req.getRowBu()), dmRecord.getDmsn());
         List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmRecord.getDmsn(),
@@ -3184,6 +3206,7 @@ public class DMDocumentService {
         
         getNcRecordForDm(dmDocument);
         getCmRecordForDm(dmDocument);
+        getProjectDescForDm(dmDocument);
         response.setDmDocument(dmDocument);
         if (req.getReqLevel() == 0) {
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),

@@ -124,6 +124,7 @@ public class ReceivingInspectionRecordDTO {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateApproved;
     private String rStatus;
+    private String wdsProjectDesc;
 
     public String getApprovedBy() {
         return approvedBy;
@@ -891,4 +892,12 @@ public class ReceivingInspectionRecordDTO {
     public String getrStatus() { return rStatus; }
 
     public void setrStatus(String rStatus) { this.rStatus = rStatus; }
+
+    public String getWdsProjectDesc() {
+        return wdsProjectDesc;
+    }
+
+    public void setWdsProjectDesc(String wdsProjectDesc) {
+        this.wdsProjectDesc = wdsProjectDesc;
+    }
 }

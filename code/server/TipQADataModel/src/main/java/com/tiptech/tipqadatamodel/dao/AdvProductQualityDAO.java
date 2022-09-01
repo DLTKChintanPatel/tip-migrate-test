@@ -1,4 +1,4 @@
-// LINT_TAG F682E4FF7EBB4997D97B151F42E77DAE8341E74C0EAEA3F7DAC8821A53407F0F
+// LINT_TAG 271C69A771245D50C7DC203225F12075A8AF4DA718DF86FF9620144A3F711891
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -121,7 +121,8 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("    APQ_RECORD.RISK_COMPLETED_BY, \n");
             sql.append("    APQ_RECORD.DATE_RISK_COMPLETED, \n");
             sql.append("    APQ_RECORD.APQ_DOCUMENT_COMPLETED, \n");
-            sql.append("    G_ITEM_MASTER.BUSINESS_UNIT as ITEM_MASTER_BU \n");
+            sql.append("    G_ITEM_MASTER.BUSINESS_UNIT as ITEM_MASTER_BU, \n");
+            sql.append("    G_PROJECT.PROJECT_DESC\n ");
 
             if (showTaskPlanningDetail) {
                 sql.append(", \n");
@@ -174,6 +175,7 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (APQ_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (APQ_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = APQ_RECORD.APQ_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+            sql.append("LEFT JOIN G_PROJECT G_PROJECT ON APQ_RECORD.APQ_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
             if (showTaskPlanningDetail && !taskPlanTableJoined) {
                 sql.append("LEFT JOIN APQ_TASK_PLAN APQ_TASK_PLAN ON (APQ_RECORD.APQSN = APQ_TASK_PLAN.APQSN \n");
                 sql.append("        AND APQ_RECORD.BUSINESS_UNIT = APQ_TASK_PLAN.BUSINESS_UNIT) \n");

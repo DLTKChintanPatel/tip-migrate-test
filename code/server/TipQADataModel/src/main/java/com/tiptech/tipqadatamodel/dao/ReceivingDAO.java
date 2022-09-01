@@ -1589,7 +1589,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_ITEM_MASTER.MODEL_NUMBER, \n");
         sql.append("  RI_RECORD.DATE_APPROVED, \n");
         sql.append("  RI_RECORD.APPROVED_BY, \n");
-        sql.append("  RI_RECORD.R_STATUS \n");
+        sql.append("  RI_RECORD.R_STATUS, \n");
+        sql.append("  G_PROJECT.PROJECT_DESC \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1624,7 +1625,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.R_STATUS = 'A') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.SKIP_FREQUENCY > 0) \n");
-        
+        sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RI_RECORD.WDS_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
+
         for(String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
@@ -1871,7 +1873,7 @@ public class ReceivingDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 97;
+                int i = 99;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1891,6 +1893,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setDateApproved((Date)item[96]);
             dto.setApprovedBy((String)item[97]);
             dto.setrStatus((String)item[98]);
+            dto.setWdsProjectDesc((String)item[99]);
             results.add(dto);
         }
 

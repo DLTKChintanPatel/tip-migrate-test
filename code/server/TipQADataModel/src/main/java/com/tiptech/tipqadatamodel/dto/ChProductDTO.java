@@ -60,6 +60,7 @@ public class ChProductDTO {
     private String workOrder;
     private String locateCode;
     private String commentsText;
+    private String projectDesc;
 
     //ChProductStd
     private long chProductStdPk;
@@ -429,5 +430,13 @@ public class ChProductDTO {
 
     public void setCaStatus(String caStatus) {
         this.caStatus = caStatus;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
     }
 }

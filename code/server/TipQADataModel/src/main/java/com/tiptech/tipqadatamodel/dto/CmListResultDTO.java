@@ -1,4 +1,4 @@
-// LINT_TAG 293575596973439C025F4DCC9BFB27BE0ED1A73558C73479E0AB5498E7920EFE
+// LINT_TAG F32DACF8A7CE352AA5381172579F7A3A38C5E6F15CEF3E5F66869349B33856A4
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -57,6 +57,7 @@ public class CmListResultDTO extends CmRecord {
     private Date taskPlanDateModified;
     private String isTaskPlanTextRevised;
     private String taskPlanScheduleStatus;
+    private String cmProjectDesc;
 
     public CmListResultDTO() {
     }
@@ -130,6 +131,7 @@ public class CmListResultDTO extends CmRecord {
         this.setChangeClassification((String) item[index++]);
         this.setChangeDisposition((String) item[index++]);
         this.setChangePriority((String) item[index++]);
+        this.setCmProjectDesc((String) item[index++]);
 
         if (showDetail) {
             this.setDateCompleted((Date) item[index++]);
@@ -368,6 +370,14 @@ public class CmListResultDTO extends CmRecord {
 
     public String getTaskPlanScheduleStatus() {
         return taskPlanScheduleStatus;
+    }
+
+    public String getCmProjectDesc() {
+        return cmProjectDesc;
+    }
+
+    public void setCmProjectDesc(String cmProjectDesc) {
+        this.cmProjectDesc = cmProjectDesc;
     }
 
     public void setTaskPlanScheduleStatus(String taskPlanScheduleStatus) {

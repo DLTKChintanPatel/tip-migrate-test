@@ -907,7 +907,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("DM_RELEASED.DOCUMENT_STORED_AS, \n");   // 80
 
         sql.append("DM_DOCUMENT.CHECKEDOUT_DOC_PATH, "); // 81
-        sql.append("DM_DOCUMENT.CM_RECORD_PK"); //82
+        sql.append("DM_DOCUMENT.CM_RECORD_PK, "); //82
+        sql.append("G_PROJECT.PROJECT_DESC"); //79
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -928,6 +929,7 @@ public class DMDocumentDAO extends BaseDAO {
         if(supplierSiteCodeMap != null && !supplierSiteCodeMap.isEmpty()) {
             sql.append("LEFT JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL ON RESTRICT_VEND_REL.DMSN = DM_DOCUMENT.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
         }
+        sql.append("LEFT JOIN G_PROJECT ON DM_DOCUMENT.PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
         
         for ( String join : qOptions.getJoins() ) {
             sql.append(join);
@@ -1139,12 +1141,14 @@ public class DMDocumentDAO extends BaseDAO {
             dto.setCheckedoutDocPath((String)item[i]);
             i++;
             dto.setCmRecordPk(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setProjectDesc((String) item[i]);
 
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int z = 79;
+                int z = 80;
                 for ( SelectDTO s : selects ) {
                     z++;
                     CustomDataDTO data = new CustomDataDTO();
