@@ -1,4 +1,4 @@
-// LINT_TAG 3CC7BE35CFACBAC01A114B4B24FB25A26FDC8B82B42C709CA9CB58109913157C
+// LINT_TAG 9B7CDF98B9268E34C1173A0EECC982C932CF8CDEE6C58E167E2424D00FF888EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6958,8 +6958,7 @@ public class ShopFloorService {
                 for(SfeWorkOrderGroups record: groupRecords) {
                     GWorkOrderOperationSteps operationStep  = workOrderDAO.getWorkOrderOperationStepBySnsnAndBu(record.getSnsn(), record.getBusinessUnit());
                     if(operationStep != null) {
-                        List<String> buList = new ArrayList<>();
-                        buList.add(operationStep.getBusinessUnit());
+                        List<String> buList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
                         GWorkOrders workOrderData = workOrderDAO.getActiveWorkOrder(operationStep.getWorkOrder(), buList);
                         if(workOrderData != null) {
                             GItemMaster partDetail = itemDAO.getItemMaster(workOrderData.getPartNumber(), workOrderData.getBusinessUnit());
