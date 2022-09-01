@@ -1,4 +1,4 @@
-// LINT_TAG 384EF07BC8F23A8685DDCACCBEAA418846A0034765916535EA4E757AF2815C66
+// LINT_TAG 8A19AC398DEC2A829F2DBE2A7579472489E23F77F851709ABB8BC766B8A1CE3B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -819,5 +819,4 @@ public class CmRecord extends DomainBase {
     public void setCmRecordPk(long cmRecordPk) {
         this.cmRecordPk = cmRecordPk;
     }
-
 }

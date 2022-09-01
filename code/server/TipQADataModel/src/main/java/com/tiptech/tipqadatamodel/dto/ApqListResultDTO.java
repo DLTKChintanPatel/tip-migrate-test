@@ -1,4 +1,4 @@
-// LINT_TAG 24828A9EF04327AC30CFE03975CCD12BC265D9DFBFDC698F73CC103B1E8D0EF
+// LINT_TAG FEBFC2FB10494E0DE614E2D64BD83D6E88AAD8FCD4BCACECC9A82F336C0A04A4
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -62,6 +62,7 @@ public class ApqListResultDTO extends ApqRecord {
 
     // Item Master Fields
     private String itemMasterBu;
+    private String apqProjectDesc;
 
     public ApqListResultDTO() {
     }
@@ -125,6 +126,7 @@ public class ApqListResultDTO extends ApqRecord {
         this.setDateRiskCompleted((Date) item[index++]);
         this.setApqDocumentCompleted((String) item[index++]);
         this.setItemMasterBu((String) item[index++]);
+        this.setApqProjectDesc((String) item[index++]);
 
         if (showTaskPlanningDetail) {
             this.setTaskCode((String) item[index++]);
@@ -395,5 +397,13 @@ public class ApqListResultDTO extends ApqRecord {
 
     public void setItemMasterBu(String itemMasterBu) {
         this.itemMasterBu = itemMasterBu;
+    }
+
+    public String getApqProjectDesc() {
+        return apqProjectDesc;
+    }
+
+    public void setApqProjectDesc(String apqProjectDesc) {
+        this.apqProjectDesc = apqProjectDesc;
     }
 }

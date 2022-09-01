@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.dto;
 
 public class RskAdditionalInfoDTO {
     private String partDescription;
+    private String rskProjectDesc;
 
     public String getPartDescription() {
         return partDescription;
@@ -10,5 +11,13 @@ public class RskAdditionalInfoDTO {
 
     public void setPartDescription(String partDescription) {
         this.partDescription = partDescription;
+    }
+
+    public String getRskProjectDesc() {
+        return rskProjectDesc;
+    }
+
+    public void setRskProjectDesc(String rskProjectDesc) {
+        this.rskProjectDesc = rskProjectDesc;
     }
 }

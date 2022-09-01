@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.dto;
 
 public class FmeAdditionalInfoDTO {
     private String partDescription;
+    private String fmeProjectDesc;
 
     public String getPartDescription() {
         return partDescription;
@@ -10,5 +11,13 @@ public class FmeAdditionalInfoDTO {
 
     public void setPartDescription(String partDescription) {
         this.partDescription = partDescription;
+    }
+
+    public String getFmeProjectDesc() {
+        return fmeProjectDesc;
+    }
+
+    public void setFmeProjectDesc(String fmeProjectDesc) {
+        this.fmeProjectDesc = fmeProjectDesc;
     }
 }

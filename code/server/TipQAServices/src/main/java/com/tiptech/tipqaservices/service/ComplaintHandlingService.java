@@ -1,4 +1,4 @@
-// LINT_TAG 499286245F723CE2226603201FC88DE0E87B6C53C9389B513320697216BC4A78
+// LINT_TAG 87FD5452976AA0C50B92B9895BE69824BC2609CECC38530F5C1AB84F08102676
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
@@ -79,6 +80,7 @@ import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -395,6 +397,9 @@ public class ComplaintHandlingService {
     
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+    
+    @Autowired
+    private ProjectDAO projectDAO;
     
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
@@ -903,6 +908,13 @@ public class ComplaintHandlingService {
                 GItemMaster gItemMaster = itemDAO.getItemMaster(chProductDto.getPartNumber(), buList);
                 if(gItemMaster != null && !isNullorEmpty(gItemMaster.getPartDesc())){
                     chProductDto.setPartDescription(gItemMaster.getPartDesc());
+                }
+            }
+
+            if (!isNullorEmpty(chProductDto.getProject())) {
+                GProject gProject = projectDAO.getProject(chProductDto.getProject(), buList);
+                if(gProject != null) {
+                    chProductDto.setProjectDesc(gProject.getProjectDesc());
                 }
             }
 
@@ -1777,7 +1789,8 @@ public class ComplaintHandlingService {
             joins.add("LEFT JOIN CH_IDENTIFICATION_MED ON CH_IDENTIFICATION_MED.CHSN = CH_IDENTIFICATION.CHSN AND CH_IDENTIFICATION_MED.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT");
         }
         if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_PRODUCT_STD ")) {
-            joins.add("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
+            joins.add("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
+            joins.add("LEFT JOIN G_PROJECT ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT AND CH_PRODUCT_STD.PROJECT = G_PROJECT.PROJECT");
         }
         if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_PRODUCT_MED ")) {
             joins.add("LEFT JOIN CH_PRODUCT_MED ON CH_PRODUCT_MED.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_MED.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_MED.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
@@ -1929,7 +1942,14 @@ public class ComplaintHandlingService {
         dto.setSelectAs("NEW_PROJECT");
         dto.setDisplayKey("SLD_NEW_PROJECT");
         selects.add(i, dto);
-        
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("G_PROJECT.PROJECT_DESC");
+        dto.setSelectAs("NEW_PROJECT_DESC");
+        dto.setDisplayKey("SLD_NEW_PROJECT_DESC");
+        selects.add(i, dto);
+
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_PRODUCT_STD.RETURN_AUTH_NUMBER");
