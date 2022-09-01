@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 08/26/2022
+       date: 09/01/2022
    versions: 10.0.0.17
       issue: TWJ-7728
        desc: Shifting Q_ORDER of Q_TYPE fields for new Project Desc field
@@ -16,7 +16,7 @@ DECLARE
   no_data_found EXCEPTION;
   PRAGMA EXCEPTION_INIT(no_data_found, 100);
 BEGIN
-  filename := 'o220826a';
+  filename := 'o220901a';
   res := update_BEGIN_step(filename, '10.0.0.17');
   IF res = 1 then
     BEGIN
