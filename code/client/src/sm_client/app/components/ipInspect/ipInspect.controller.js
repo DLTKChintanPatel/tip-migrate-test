@@ -1091,6 +1091,7 @@ class IpInspectController extends ComponentController {
                 "dataSourceName":   "newRec",
                 "bindValue":        "project",
                 "ngClickEventName": "openProjectFind",
+                "ngBlurEventName":  "getProjectData",
                 "maxlength":        "50"
             },
             {
@@ -1502,6 +1503,19 @@ class IpInspectController extends ComponentController {
                 "bindValue":         "supplierPartNumber",
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openSupPartFindForm"
+            },
+            {
+                "id":                      "projectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "newRec",
+                "bindValue":               "projectDesc",
+                "maxlength":               60,
+                "helpdoc_key":             "PROJECT_DESC"
             },
         ];
         //this.viewlooker = this.createView;
@@ -3606,6 +3620,7 @@ class IpInspectController extends ComponentController {
         angular.element( '#projectQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.newRec.project = rowData[0].project;
+            this.newRec.projectDesc = rowData[0].projectDesc;
             this.newRec.contract = rowData[0].contract;
             this.newRec.priority = rowData[0].priorityRating;
         }
@@ -5607,6 +5622,33 @@ class IpInspectController extends ComponentController {
                 this.lookUpCreateElementById['partNumber'].drawRedBorder = true;
             }
             this.timeout(() => {}, 0);
+        }
+    }
+
+    getProjectData() {
+        if (!this.isNullOrEmpty(this.domain.inspectDetails.ipRec.project)) {
+            let params = {
+                "project":      this.domain.inspectDetails.ipRec.project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        if (projectList[0].contract) {
+                            this.domain.inspectDetails.ipRec.contract = projectList[0].contract;
+                        }
+                        this.domain.inspectDetails.ipRec.priority = projectList[0].priorityRating;
+                        this.domain.inspectDetails.ipRec.projectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.domain.inspectDetails.ipRec.priority = '';
+                        this.domain.inspectDetails.ipRec.projectDesc = '';
+                        this.domain.inspectDetails.ipRec.contract = '';
+                    }
+                }
+            });
         }
     }
 }
