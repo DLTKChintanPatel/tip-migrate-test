@@ -1,4 +1,4 @@
-// LINT_TAG 8FB2AE305E54F0A924A0D9F314DA77E794AA74F02C42F7E8F53D308B7A02C8D4
+// LINT_TAG B8516EA822ADE9794F7E9B42470D1A165B33988F754A306D888666167D0EE84E
 
 'use strict';
 
@@ -171,6 +171,12 @@ class apqListService {
                 "dataField": 'apqProject',
                 "dataType":  'string',
                 "caption":   lang.PROJECT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'apqProjectDesc',
+                "dataType":  'string',
+                "caption":   lang.PROJECT_DESC
             },
             {
                 "alignment": 'center',

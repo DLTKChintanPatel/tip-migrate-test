@@ -1,4 +1,4 @@
-// LINT_TAG 34E64178522DF818255D88F4C358C1A197CCBFBCB07BA9A5071D9028DA477F66
+// LINT_TAG 3DE70E38953F9D3478883D4DE3B2CA5A9A41D814FAA4CD3124CA70C04735CE2D
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -266,7 +266,9 @@ class RskTaskPlanController extends RiskManagementController {
         };
 
         gridConfig.customizeColumns = (columns) => {
-            // Do nothing on purpose; this is to override the default grid behavior which breaks bands.
+            for (let i = 0;i < columns.length;i++) {
+                columns[i].visibleIndex = i;
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.rskTaskPlanGridContainer, self.rskTaskPlanGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {

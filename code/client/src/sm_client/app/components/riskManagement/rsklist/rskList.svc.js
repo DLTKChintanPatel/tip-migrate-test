@@ -262,6 +262,12 @@ class rskListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'rskProjectDesc',
+                "dataType":  'string',
+                "caption":   lang.PROJECT_DESC
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'whoModified',
                 "dataType":  'string',
                 "caption":   lang.REVISED_BY
