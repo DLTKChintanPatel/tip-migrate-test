@@ -308,6 +308,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
+        this.domain.dmData.dmRecord.project = projectRecord.project;
         this.populateProjectRelatedFields(selectedRow[0]);
     }
 
@@ -334,7 +335,6 @@ class DmParentDocumentController extends dmEvaluationController {
 
     populateProjectRelatedFields(projectRecord) {
         if (this.domain.dmData.dmRecord) {
-            this.domain.dmData.dmRecord.project = projectRecord.project;
             this.domain.dmData.dmRecord.contract = projectRecord.contract;
             this.domain.dmData.dmRecord.priorityRating = projectRecord.priorityRating;
             this.domain.dmData.dmRecord.projectDesc = projectRecord.projectDesc;

@@ -721,6 +721,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
 
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
+        this.cmRecord.cmProject = projectRowData.project;
         this.populateProjectRelatedFields(projectRowData[0]);
     }
 
@@ -747,7 +748,6 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
 
     populateProjectRelatedFields(projectRowData) {
         if (this.cmRecord) {
-            this.cmRecord.cmProject = projectRowData.project;
             this.cmRecord.cmPriority = projectRowData.priorityRating;
             this.cmRecord.cmProjectDesc =  projectRowData.projectDesc;
             if (projectRowData.contract) {

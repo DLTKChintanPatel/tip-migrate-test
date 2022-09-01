@@ -2660,6 +2660,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
+        this.auditIdentificationData.amRecord.project = projectRecord.project;
         this.populateProjectRelatedFields(projectRowData[0]);
     }
 
@@ -2686,7 +2687,6 @@ class AuditIdentificationController extends AuditProcessController {
 
     populateProjectRelatedFields(projectRecord) {
         if (this.auditIdentificationData.amRecord) {
-            this.auditIdentificationData.amRecord.project = projectRecord.project;
             this.auditIdentificationData.amRecord.projectDesc = projectRecord.projectDesc;
             this.auditIdentificationData.amRecord.priorityRating = projectRecord.priorityRating;
             if (projectRecord.contract) {
