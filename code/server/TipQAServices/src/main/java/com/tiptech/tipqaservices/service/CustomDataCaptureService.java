@@ -1354,7 +1354,7 @@ public class CustomDataCaptureService {
             batchRecord.setRevision(batchRecord.getRevision()+1);
             //For group management shop data, only custom elements will be saved, serials will be assigned from outside shop data modal
             if(isWorkOrderSerializable && !updatingBatchFromGroupManagementShopData) {
-                getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
+                relationsToSave = getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
             }
         } else {
             batchRecord.setRevision(1);
