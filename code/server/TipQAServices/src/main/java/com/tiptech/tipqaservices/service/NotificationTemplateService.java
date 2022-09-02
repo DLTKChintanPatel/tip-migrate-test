@@ -5789,6 +5789,7 @@ public class NotificationTemplateService {
         return response;
     }
 
+    @Transactional
     public void sendActionItemReassignmentEmail(ActionItem actionItem) throws Exception {
         GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
         String templateDescription = businessUnitObj.getgBusinessUnitExt().getSfeActionItemEmailTemplate();
@@ -5802,13 +5803,14 @@ public class NotificationTemplateService {
         SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
         PropertyHelper.copyProperties(actionItem, sfeNotificationDTO);
 
+        Session session = sessionFactory.getCurrentSession();
         writeEmailRecordForSfeWoOperationSteps(
                 sfeNotificationDTO,
                 actionItem.getAssignedTo(),
                 templateDescription,
                 businessUnitObj.getBusinessUnit(),
                 EnumTypes.MODULE_NAME.SFE.toString(),
-                recordType, recordNumber, false, null
+                recordType, recordNumber, false, session
         );
     }
 }
