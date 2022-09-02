@@ -15,6 +15,9 @@ var viewLoginIdOnly = false;
 var multiSelect = false;
 var isApproval = false;
 var funcModule = "";
+var supplier = "";
+var siteCode = "";
+var includeInternalContact = false;
 var timeout;
 var thisScope;
 
@@ -130,6 +133,9 @@ class ReassigneeFindFormController {
         angular.element('#approvalGroupListTab').trigger('click');
         this.assigneeRowData = {};
         let apprGroup;
+        this.assigneeFindForm.supplier = supplier;
+        this.assigneeFindForm.siteCode = siteCode;
+        this.assigneeFindForm.includeInternalContact = includeInternalContact;
         if ( this.assigneeFindForm.loginId ) {
             this.dataService.addMRUEntry( "loginIdMRU", this.assigneeFindForm.loginId  );
         }
@@ -977,7 +983,7 @@ class ReassigneeFindFormController {
     }
 }
 
-export function openReassignModal(parentType, pageScope, fromModule, showCCLoginFld) {
+export function openReassignModal(parentType, pageScope, fromModule, showCCLoginFld, supplierRestObj) {
     parentScope = pageScope;
     fromModuleScreen = fromModule;
     isApproval = false;
@@ -985,10 +991,15 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     thisScope.personOnlyFindForm = false;
     if (pageScope.userData.restrictSupplier) {
         thisScope.personOnlyFindForm =   true;
-        defaultContacts = pageScope.defaultContacts;
+        defaultContacts = pageScope.domain.defaultContacts;
         if (defaultContacts && defaultContacts.length > 0) {
             selectContact = defaultContacts[0].id;
         }
+    }
+    if (supplierRestObj) {
+        supplier = supplierRestObj.supplier;
+        siteCode = supplierRestObj.siteCode;
+        includeInternalContact = supplierRestObj.includeInternalContact;
     }
     thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
@@ -1097,9 +1108,9 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     thisScope.hideSearchOn = false;
     viewApprovalGroupOnly = approvalOnly;
     if (supplierRestObj) {
-        thisScope.assigneeFindForm.supplier = supplierRestObj.supplier;
-        thisScope.assigneeFindForm.siteCode = supplierRestObj.siteCode;
-        thisScope.assigneeFindForm.includeInternalContact = supplierRestObj.includeInternalContact;
+        supplier = supplierRestObj.supplier;
+        siteCode = supplierRestObj.siteCode;
+        includeInternalContact = supplierRestObj.includeInternalContact;
         thisScope.forceCloseOperationWhenNoData = supplierRestObj.forceCloseOperationWhenNoData;
     }
     if (approvalOnly) {
