@@ -1,4 +1,4 @@
-// LINT_TAG 42D8A69743ECA41C98B2CCDC176B14B6B770A6D510CF3E7D1ADF079A2D6C6725
+// LINT_TAG E98BA28CBC7B062D6CDC29E1193574730B2429A0F3603443F6907C721783D56A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -144,6 +144,7 @@ class NcIdentificationController extends NonconformanceController {
         this.isPoValid = true;
         this.workOrderLotInteg = false;
         this.isOwnerValid = true;
+        this.ncSerialMasterList = [];
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
@@ -779,6 +780,10 @@ class NcIdentificationController extends NonconformanceController {
             });
 
             if (!this.validData) {
+                // If there are any invalid data when creating a new NC, making Add/Remove SN button disable
+                if (this.domain.isNcCreating) {
+                    this.disSerial = true;
+                }
                 // If there are Errors, user cannot continue.
                 this.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
