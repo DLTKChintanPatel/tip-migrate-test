@@ -126,3 +126,8 @@ export type TipGridConfig<TRowData> = {
     toolbar?: ToolbarConfig,
     rowDragging?: RowDraggingConfig,
 }
+
+export type TipGridDropdownDTO = {
+    "key": string,
+    "value": string
+}

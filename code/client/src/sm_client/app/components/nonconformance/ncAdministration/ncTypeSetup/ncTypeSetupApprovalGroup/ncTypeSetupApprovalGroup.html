@@ -4,7 +4,7 @@
         <div class="col-md-6 col-sm-6">
             <fieldset class="scheduler-border">
                     <div>
-                            <input type="checkbox" id="enableApprovalRelation" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="relationIsScreenReadOnly" tipTrueFalseValue trueValue="'T'" falseValue="'F'"
+                            <input type="checkbox" id="enableApprovalRelation" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="relationIsScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                             [(ngModel)]="domain.ncType.enableApprovalRelation" (ngModelChange)="enableApprovalRelationEdit(domain.ncType.enableApprovalRelation)"
                             (focus)="helpModalListener(vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL, 'Enable_Additional_NC_Type', '4d3bd42dfc5f25674fc597e52083b8910f7bf4aaee8ff2483e0871447dbc19b8:0')" />
                             <label>{{vari[0].LOCATION_CODE}}</label>
@@ -61,8 +61,8 @@
     </div>
 </div>
 
-<tip-location-find-form [lang]="vari[0]" [moduleType]="fromModule" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="fromModule" [approvalOnly]="true"
+<tip-location-find-form [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="fromModuleScreen" [approvalOnly]="true"
     [parentScope]="parentScope" (onOkClicked)="approvalGroupClickOk($event)">
 </tip-reassignee-find-form>
 
@@ -76,7 +76,7 @@
 
 <ng-template #groupIdEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.groupId" [maxLength]="8"
+        <dx-text-box [value]="selectedRelation.approvalGroup" [maxLength]="8"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onGroupIdValueChanged($event)">
         </dx-text-box>
         <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"

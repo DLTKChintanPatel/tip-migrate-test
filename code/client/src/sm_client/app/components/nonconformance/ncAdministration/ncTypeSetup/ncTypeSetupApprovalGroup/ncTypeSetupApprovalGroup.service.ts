@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
-
+import { TipGridDropdownDTO } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 @Injectable({
     providedIn: 'root',
 })
@@ -32,6 +32,7 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
     }
 
     getGridColumns(lang, domain) {
+        let trueFalseDropdownDataSource = this.getGridTrueFalseEmptyDataSource();
         // Populate with appropriate column configurations
         let columns: Array<TipGridColumn> = [
             {
@@ -70,12 +71,32 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
                 "dataField":    'applyToWa',
                 "allowEditing": true,
                 "caption":      lang.APPLIES_TO_WA,
+                "lookup": {
+                    "dataSource": (options) => {
+                        let dataSourceConfiguration = {
+                            "store": trueFalseDropdownDataSource
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr":   'value',
+                    "displayExpr": 'key'
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'applyToPopup',
                 "caption":      lang.APPLIES_TO_POPUP,
                 "allowEditing": true,
+                "lookup": {
+                    "dataSource": (options) => {
+                        let dataSourceConfiguration = {
+                            "store": trueFalseDropdownDataSource
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr":   'value',
+                    "displayExpr": 'key'
+                }
             },
             {
                 "alignment":    'center',
@@ -117,4 +138,12 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
         ];
         return columns;
     }
-}
+
+    getGridTrueFalseEmptyDataSource() {
+        let dropdownDataSource: TipGridDropdownDTO[] =[
+            { "key": 'T', "value": 'T' },
+            { "key": 'F', "value": 'F' },
+            { "key": '', "value": '' } ]
+            return dropdownDataSource;
+    }
+} 

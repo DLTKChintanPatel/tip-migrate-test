@@ -46,8 +46,8 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     messageDialogBoxService: MessageDialogBoxService;
     lastChangedMinMax: string;
     dispositionOrApprovalGrpChanged: boolean;
-    gridCanEdit: boolean;
-    fromModule: string;
+    fromModuleScreen: string;
+    moduleType: string;
     parentScope: NcTypeSetupApprovalGroup;
     @ViewChild("ncTypeSetupApprovalGroupGrid") dataGrid: GridComponent;
     @ViewChild("activateApprovalRelationCheckedModal") approvalRelationCheckedModal : ElementRef;
@@ -73,7 +73,8 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
-        this.fromModule = "NC_TYPE_APPR";
+        this.fromModuleScreen = "NC_TYPE_APPR";
+        this.moduleType = "NC";
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -130,7 +131,18 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcApprovals,
             NcTypeSetupDomain, NcTypeSetupApprovalGroupService>(this, gridColumns, this.domain);
 
-        gridConfig.editing.allowUpdating =
+        gridConfig.editing.allowUpdating = !this.relationIsScreenReadOnly;
+
+        let superOnContentReady = gridConfig.onContentReady;
+
+        gridConfig.onContentReady = (e) => {
+            let keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && (!this.selectedRelationIndex || this.selectedRelationIndex < 0)) {
+                this.dataGrid.getGridInstance().columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation == "T" );
+            }
+            superOnContentReady(e);
+        }
+
         gridConfig.onCellClick = (e) => {
             if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 this.disableDeleteButton = true;
