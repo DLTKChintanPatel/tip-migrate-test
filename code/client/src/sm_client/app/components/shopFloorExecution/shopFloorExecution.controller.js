@@ -20801,8 +20801,8 @@ class ShopFloorExecutionController extends ComponentController {
                 "moduleCode":   "SNA"
             };
             this.shopFloorExecutionService.unLockRecord(params).then(data => {
-                if (data.data.message != "Lock has been removed") {
-                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message != "Lock has been removed") {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.updateActionItemLockStatus(0, false);
                 }
