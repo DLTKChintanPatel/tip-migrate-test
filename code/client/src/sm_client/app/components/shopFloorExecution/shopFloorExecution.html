@@ -1926,7 +1926,7 @@
                         <div dx-check-box='{value: false, text: vm.vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}' ng-model="vm.printOneReportForEachSerial" class="dx-check-box-font-fix"></div>
                     </label>
                     <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-mousedown="vm.cancelTravelerReport()">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.processTravelerReport()">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn btn-sm btn-primary"  ng-click="vm.processTravelerReport()">{{vm.vari[0].OK}}</button>
                 </div>
             </div>
             <div class="modal-body">

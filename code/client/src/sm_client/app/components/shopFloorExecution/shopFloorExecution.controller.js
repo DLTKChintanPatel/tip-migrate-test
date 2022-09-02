@@ -1,4 +1,4 @@
-// LINT_TAG 2DE802C5B724D3074F22FDCEE084A9C702E863F32B7DBDA2378F10EB1F8CD7FA
+// LINT_TAG ED146AE1D6BE4198D66D58F45CC3461FB825BDF761783532D20238B0E152539E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10540,8 +10540,12 @@ class ShopFloorExecutionController extends ComponentController {
 
     processTravelerReport () {
         // This was already buggy before I got to it. We need to add a check for if no Work Order Steps are selected.
-        angular.element('#travelerReportModal').modal('hide');
-        downloadFileFromServer('PUT', 'workOrderTravelerReport', this.prepParamsForReport());
+        if (this.domain.travelerReportSelectedSteps.length < 1) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage("MUST_SELECT_A_ROW"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            angular.element('#travelerReportModal').modal('hide');
+            downloadFileFromServer('PUT', 'workOrderTravelerReport', this.prepParamsForReport());
+        }
     }
 
     prepParamsForReport () {
