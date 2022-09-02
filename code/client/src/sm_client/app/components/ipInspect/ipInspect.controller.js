@@ -1,4 +1,4 @@
-// LINT_TAG CCB8C7259F80ED5F769B7827A7085AB0A6D3402E51E8E30A81C5D4EBC80E7706
+// LINT_TAG A7EC82075CFE3C0FFE293F85D7DF5A255C173D76B6F5172CAE991DC320873459
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1505,17 +1505,17 @@ class IpInspectController extends ComponentController {
                 "ngClickEventName":  "openSupPartFindForm"
             },
             {
-                "id":                      "projectDesc",
-                "elementType":             "input",
-                "displayLabelID":          "PROJECT_DESC",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSourceName":          "newRec",
-                "bindValue":               "projectDesc",
-                "maxlength":               60,
-                "helpdoc_key":             "PROJECT_DESC"
+                "id":             "projectDesc",
+                "elementType":    "input",
+                "displayLabelID": "PROJECT_DESC",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "projectDesc",
+                "maxlength":      60,
+                "helpdoc_key":    "PROJECT_DESC"
             },
         ];
         //this.viewlooker = this.createView;
@@ -3477,7 +3477,7 @@ class IpInspectController extends ComponentController {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
             returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain
-                && (this.domain.externalDomain.sfeViewOnly || (!this.objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps))) && !this.domain.ncHoldStatusWorkflow;
+                && (this.domain.externalDomain.sfeViewOnly || (!this.objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps && this.domain.externalDomain.readonlyGroupOpStep))) && !this.domain.ncHoldStatusWorkflow;
         } else if (this.domain.ncHoldStatusWorkflow) {
             returnVal = false;
         }
