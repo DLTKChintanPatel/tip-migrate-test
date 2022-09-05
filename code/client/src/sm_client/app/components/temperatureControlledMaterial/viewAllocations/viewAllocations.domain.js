@@ -1,4 +1,4 @@
-// LINT_TAG 664A0A2F0A921ECDEDF615CDC308B91EBA8B66231D4A0536E535D4E9AE5E5385
+// LINT_TAG B1F93B6AEFFCB8F3D9190DCF53A5280DB493725493E7789A63F18EE3AEB6F40B
 'use strict';
 import $log from 'hlog';
 
@@ -12,7 +12,6 @@ class viewAllocationsDomain {
         AP.set( this, {} );
         this.currentSelectedRecord = {};
         this.currentRecordIndex = 0;
-        this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
         this.viewAllocationsListGridData = [];
         this.viewAllocationsListGridDataResult = [];
         this.currentSelectedRecordList = [];

@@ -1,4 +1,4 @@
-// LINT_TAG BA47B7F0AC9A42F8F794A5DAFB39766DC4A51D89D37A82AEED70E2DED621C62B
+// LINT_TAG EEC0F4209A01E88C6BF8DC41427D3573EFA5CED538A44742BA40EF68308F8067
 'use strict';
 import $log from 'hlog';
 
@@ -71,6 +71,12 @@ class AuditListService {
                 "alignment": 'center',
                 "dataField": 'project',
                 "caption":   lang.PROJECT,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'projectDesc',
+                "caption":   lang.PROJECT_DESC,
 
             },
             {

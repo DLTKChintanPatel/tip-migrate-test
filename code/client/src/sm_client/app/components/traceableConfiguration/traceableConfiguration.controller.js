@@ -1,4 +1,4 @@
-// LINT_TAG 731D70906059E1304062C18DB47C465A7819EBE3A5CF8F2C6E4B4E9F037381DA
+// LINT_TAG FD9854888F135130CD2AC6BB3B8FEF81AD199F2FC95728149C810F4B1AA517E7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -187,7 +187,7 @@ class TraceableConfigurationController extends ComponentController {
                         //     let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_UID;
                         //     traceByList.push(traceby);
                         // }
-                        if ( element.traceByShelfLife == "T" && self.isNullOrEmptyString(element.lifeCycleDuration) ) {
+                        if ( element.traceByShelfLife == "T" && self.isNullOrEmptyString(element.shelfLifeExpiration) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SHELF_LIFE;
                             traceByList.push( traceby );
                         }

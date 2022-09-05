@@ -1,4 +1,4 @@
-// LINT_TAG D5DD5AC1ED22025F0DDD5056DBFCEAFFA99AFD889C93B0EDFDFBA4E8601A2D47
+// LINT_TAG F9F49556CE65A1846C55205C0CA80420B44689853D632EFFF1A9E0805F99D434
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -208,7 +208,11 @@ class CaIdentificationController extends CorrectiveActionController {
             };
             this.caIdentificationService.getCaData(params)
                 .then(data => {
-                    if (data.message && data.messageType === 'ERROR') {
+                    if (data.message && data.message == 'ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME') {
+                        this.warningMessage = this.vari[0][data.message];
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.$state.go("app.correctiveaction.calist", {});
+                    } else if (data.message && data.messageType === 'ERROR') {
                         this.$state.go('error', { "data": data.message });
                     } else {
                         if (data) {
@@ -1924,6 +1928,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
                                         this.caData.subtierSuppliers = data.subtierSuppliers;
                                         this.caData.caCategories = data.caCategories;
+                                        this.caData.gcategories = data.gcategories;
                                         // this.eraseRedBorders();
                                         // this.saveCustomElementsData();
                                         let dataSegmentSaved = this.saveCustomElementsData();

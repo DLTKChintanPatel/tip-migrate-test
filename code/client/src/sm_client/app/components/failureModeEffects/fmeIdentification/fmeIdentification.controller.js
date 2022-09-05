@@ -1,4 +1,4 @@
-// LINT_TAG 8AC6E5C95FF0B2C04532ACBE7954A8D8769FC3A91632C3B7A674DEF6E37B09F5
+// LINT_TAG 12C3CB9FACB50EA46F914A11677C921C0EEB9F1217872D6A360E7CA7E9AF5014
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -106,6 +106,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     initializeUILayout() {
         this.loadUILayout().then(() => {
+            this.disableAllValidationIcons();
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.adminDrawerView);
             this.assignUILayoutDataSources(this.criticalView);
@@ -701,6 +702,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
             if (projectRowData[0].contract) {
                 this.fmeRecord.fmeContract = projectRowData[0].contract;
             }
+            this.fmeRecord.fmeProjectDesc = projectRowData[0].projectDesc;
             this.dataModified();
             this.focusId = "fmeProject";
             this.doFocus();
@@ -902,7 +904,26 @@ class FmeIdentificationController extends FailureModeEffectsController {
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [];
+        this.adminDrawerView = [
+            {
+                "id":                      "fmeProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "fmeRecord",
+                "bindValue":               "fmeProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
+        ];
         this.criticalView = [
             {
                 "id":                      "fmeSummary",
@@ -1548,12 +1569,6 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.criticalView);
-            this.disableValidationIcons(this.partView);
-            this.disableValidationIcons(this.standardView);
-        }
         if (this.isFromUIConfig && this.fmeTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,
@@ -1589,6 +1604,11 @@ class FmeIdentificationController extends FailureModeEffectsController {
                             this.fmeRecord.fmeContract = projectList[0].contract;
                         }
                         this.fmeRecord.fmePriority = projectList[0].priorityRating;
+                        this.fmeRecord.fmeProjectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.fmeRecord.fmeContract = '';
+                        this.fmeRecord.fmePriority = '';
+                        this.fmeRecord.fmeProjectDesc = '';
                     }
                 }
             });
@@ -1614,6 +1634,14 @@ class FmeIdentificationController extends FailureModeEffectsController {
                     }
                 }
             });
+        }
+    }
+    disableAllValidationIcons() {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.criticalView);
+            this.disableValidationIcons(this.partView);
+            this.disableValidationIcons(this.standardView);
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9D9E925B5AE04E675C3837E3B7B3C8A7848C17D72829551D241CA88E90B93A97
+// LINT_TAG 5DF7F16960CB134D7F660F60AD9E751AD9A0A33F5FCEB0764EB69A1E725DE1E1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1342,9 +1342,7 @@ class SupplierCategoryController extends ComponentController {
         if (!isValidSrCategory) {
             // No need to reload tab when validation fails.
             this.shouldPreventProcessError = true;
-            this.$timeout(()=>{
-                angular.element('#warningMess').modal('show');
-            }, 100);
+            this.showWarningMessage(this.warningMessage);
         } else {
             this.supplierCategoryService.saveSrCategory(params).then(data => {
                 $log.info('saveSrCategory: ', data);

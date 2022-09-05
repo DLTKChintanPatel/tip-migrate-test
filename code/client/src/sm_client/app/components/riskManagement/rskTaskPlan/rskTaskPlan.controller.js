@@ -1,4 +1,4 @@
-// LINT_TAG BA363BAF89F12137BEB2F65E6C05A1E3C8B32DDAB3F04EB8B394F292DCF195C2
+// LINT_TAG 3DE70E38953F9D3478883D4DE3B2CA5A9A41D814FAA4CD3124CA70C04735CE2D
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -266,7 +266,9 @@ class RskTaskPlanController extends RiskManagementController {
         };
 
         gridConfig.customizeColumns = (columns) => {
-            // Do nothing on purpose; this is to override the default grid behavior which breaks bands.
+            for (let i = 0;i < columns.length;i++) {
+                columns[i].visibleIndex = i;
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.rskTaskPlanGridContainer, self.rskTaskPlanGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
@@ -435,14 +437,23 @@ class RskTaskPlanController extends RiskManagementController {
         row.riskImpact = row.severity != null && row.likelihood != null ? this.getRiskImpactLabel(row.riskRatio) : null;
         if (oldRiskRatio != row.riskRatio && row.riskRatio > 0) {
             let rskType = this.domain.getRskType();
-            if (rskType && rskType.usingCaTrace == 'T') {
-                if (row.riskRatio >= rskType.riskPriorityExtrThres) {
+            if (row.riskRatio >= rskType.riskPriorityExtrThres) {
+                if (rskType && rskType.usingCaTrace == 'T') {
                     row.caRequired = rskType.riskPriorityExtrCaReq;
-                } else if (row.riskRatio >= rskType.riskPriorityHighThres && row.riskRatio < rskType.riskPriorityExtrThres) {
+                }
+                row.reEvalRequired = rskType.riskPriorityExtrReEvalReq;
+            } else if (row.riskRatio >= rskType.riskPriorityHighThres && row.riskRatio < rskType.riskPriorityExtrThres) {
+                if (rskType && rskType.usingCaTrace == 'T') {
                     row.caRequired = rskType.riskPriorityHighCaReq;
-                } else if (row.riskRatio >= rskType.riskPriorityMedThres && row.riskRatio < rskType.riskPriorityHighThres) {
+                }
+                row.reEvalRequired = rskType.riskPriorityHighReEvalReq;
+            } else if (row.riskRatio >= rskType.riskPriorityMedThres && row.riskRatio < rskType.riskPriorityHighThres) {
+                if (rskType && rskType.usingCaTrace == 'T') {
                     row.caRequired = rskType.riskPriorityMedCaReq;
-                } else {
+                }
+                row.reEvalRequired = rskType.riskPriorityMedReEvalReq;
+            } else {
+                if (rskType && rskType.usingCaTrace == 'T') {
                     row.caRequired = rskType.riskPriorityLowCaReq;
                 }
             }
@@ -800,14 +811,7 @@ class RskTaskPlanController extends RiskManagementController {
                 "fieldName": "likelihood",
                 "msgKey":    "ENTER_LIKELIHOOD_VALUE"
             },
-            {
-                "fieldName": "reEvalSeverity",
-                "msgKey":    "ENTER_SEVERITY_VALUE"
-            },
-            {
-                "fieldName": "reEvalLikelihood",
-                "msgKey":    "ENTER_LIKELIHOOD_VALUE"
-            }
+
         ];
 
         fieldMap.forEach(item => {
@@ -822,6 +826,23 @@ class RskTaskPlanController extends RiskManagementController {
                 this.focusCellByTaskPlan(fieldName, taskPlan);
             });
             return false;
+        }
+
+        if (taskPlan.reEvalRequired === 'T') {
+            let warningMessage = this.vari[0].A_RE_EVALUATION_RISK_RATIO_IS_REQUIRED;
+            let focusField;
+            if (this.isNullOrEmptyString(taskPlan.reEvalSeverity)) {
+                focusField = "reEvalSeverity";
+            } else if (this.isNullOrEmptyString(taskPlan.reEvalLikelihood)) {
+                focusField = "reEvalLikelihood";
+            }
+
+            if (focusField &&  focusField.length > 0) {
+                this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.focusCellByTaskPlan(focusField, taskPlan);
+                });
+                return false;
+            }
         }
 
         return true;
@@ -911,6 +932,7 @@ class RskTaskPlanController extends RiskManagementController {
             "occurrence":            0,
             "daysRequired":          0,
             "caRequired":            "F",
+            "reEvalRequired":        "F",
             "tpsn":                  0,
             "revision":              0,
             "escsn":                 1,

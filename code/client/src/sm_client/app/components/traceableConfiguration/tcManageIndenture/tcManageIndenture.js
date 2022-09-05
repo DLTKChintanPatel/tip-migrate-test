@@ -1,4 +1,4 @@
-// LINT_TAG 7FE67EDF65FFE252FC39400C017111198A3D5DF2CF67E4B0B99413ECB9995A51
+// LINT_TAG A0824F0D111555B94224486973F63AA2AF58D35C933C16F92196897E2BAE43AC
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -17,6 +17,7 @@ import tcManageIndentureRouting from './tcManageIndentureRouting/tcManageIndentu
 import tcManageIndentureConfig from './tcManageIndentureConfig/tcManageIndentureConfig';
 import tcManageIndentureEventHistory from './tcManageIndentureEventHistory/tcManageIndentureEventHistory';
 import conditionalFormatting from '../../common/conditionFormat/conditionFormat';
+import messageDialogboxService from '../../../components/messageDialogBox/messageDialogBox';
 
 import tcManageIndentureComponent from './tcManageIndenture.component';
 import tcManageIndentureService from './tcManageIndenture.svc';
@@ -25,7 +26,8 @@ let tcManageIndenture = angular.module( 'tcManageIndenture', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'treeList', tcManageIndentureIp.name,
     tcManageIndentureNc.name, tcManageIndentureRi.name, tcManageIndentureTi.name,
     tcManageIndentureRouting.name, tcManageIndentureConfig.name,
-    tcManageIndentureEventHistory.name, conditionalFormatting.name
+    tcManageIndentureEventHistory.name, conditionalFormatting.name,
+    messageDialogboxService.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

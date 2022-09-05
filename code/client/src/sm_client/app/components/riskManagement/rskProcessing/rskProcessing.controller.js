@@ -1,4 +1,4 @@
-// LINT_TAG B284163535F24BB8592DF02D85D5D2FB699E634509A0F2D164FB779C47187452
+// LINT_TAG BECCAC0E9571FA917178D51D399220EB2F45F52906CE60202856208E38DD3397
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -95,6 +95,7 @@ class RskProcessingController extends RiskManagementController {
 
     initializeUILayout() {
         this.loadUILayout().then(()=> {
+            this.disableAllValidationIcons();
             this.initAttachmentBars();
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.adminDrawerView);
@@ -715,10 +716,6 @@ class RskProcessingController extends RiskManagementController {
             }
         ];
 
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.standardView);
-        }
         if (this.isFromUIConfig && this.rskTypeDomain) {
             [ ...this.standardView,
             ]
@@ -760,6 +757,12 @@ class RskProcessingController extends RiskManagementController {
             return true;
         }
         return false;
+    }
+    disableAllValidationIcons() {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.standardView);
+        }
     }
 }
 

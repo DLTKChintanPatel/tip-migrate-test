@@ -1,4 +1,4 @@
-// LINT_TAG 669309E92468ED74B4F62B2B4C310E192C7BD1E357DC2733F76BEEE3AE07F656
+// LINT_TAG 946738069938048B6E4F9FA85CCBFDED7D4CFFC598ECA9382391AF16A6A852F2
 'use strict';
 
 class RskTaskPlanService {
@@ -149,6 +149,17 @@ class RskTaskPlanService {
                         container.append(options.data.riskRatio || options.data.riskRatio == 0 ? options.data.riskRatio : '');
                     }
                 }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'reEvalRequired',
+                "dataType":           'boolean',
+                "caption":            lang.RE_EVALUATION_REQUIRED,
+                "allowEditing":       false,
+                "calculateCellValue": function(data) {
+                    let cellvalue = (data.reEvalRequired == 'T' || data.reEvalRequired == true) ? true : false;
+                    return cellvalue;
+                },
             },
             {
                 "alignment":    'center',

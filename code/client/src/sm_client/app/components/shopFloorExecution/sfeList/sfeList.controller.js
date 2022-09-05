@@ -1,4 +1,4 @@
-// LINT_TAG 82B93BD4CF0B7FB90A333B65B618CCBE63F2637CD846A42F0E9A0C2B2C062499
+// LINT_TAG 9036CCB46A7AA9F0DBC9A9EA263157B3F4DC75250DE1770C45148E3772F3322D
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -428,6 +428,8 @@ class SfeListController extends ShopFloorExecutionController {
                                     if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
                                         self.domain.selectedWoRows = e.selectedRowsData;
                                         self.scope.$emit('LAUNCH_GROUP_MANAGEMENT');
+                                    } else {
+                                        self.dontViewGroupRecords(e.selectedRowsData[0]);
                                     }
                                 });
                             }
@@ -555,33 +557,6 @@ class SfeListController extends ShopFloorExecutionController {
 
     openQueryPopup() {
         openSFEQueryPopup(this);
-    }
-
-    async doesWorkOrderHaveBatch(workOrderListRow) {
-        if (workOrderListRow) {
-            if (!this.domain.workOrderHasBatch) {
-                this.domain.workOrderHasBatch = {};
-            }
-            if (!lodash.has(this.domain.workOrderHasBatch, workOrderListRow.workOrder)) {
-                let params = {
-                    "workOrders":   [ workOrderListRow ],
-                    "showGroupOp":  this.domain.showGroupOperationList ? 'T' : 'F',
-                    "businessUnit": this.userData.businessUnit
-                };
-                let result = await this.dataService.getBatchInformationForWorkOrders(params);
-                let data = result.data;
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show');
-                    return false;
-                }
-                if (data.workOrderBatchs) {
-                    this.concatWoToBatchData(data.workOrderBatchs);
-                }
-            }
-            return this.domain.workOrderHasBatch[workOrderListRow.workOrder];
-        }
-        return false;
     }
 
     executeQuery(params) {
@@ -1353,27 +1328,6 @@ class SfeListController extends ShopFloorExecutionController {
         if (this.domain.current.woBatches) {
             this.concatWoToBatchData(this.domain.current.woBatches);
         }
-    }
-
-    concatWoToBatchData(woBatches) {
-        if (!this.domain.completeGroupListingData) {
-            this.domain.completeGroupListingData = [];
-        }
-        if (!this.domain.workOrderHasBatch) {
-            this.domain.workOrderHasBatch = {};
-        }
-        woBatches.forEach(workOrderBatch => {
-            let showBatchPrompt = false;
-            if (!this.isNullOrEmpty(workOrderBatch.batchesUnderWo) && workOrderBatch.batchesUnderWo.length > 0) {
-                workOrderBatch.batchesUnderWo.forEach(record => {
-                    if (record.groupStatus === 'O' && record.operationStatus != 'C') {
-                        showBatchPrompt = true;
-                    }
-                });
-                this.domain.completeGroupListingData = this.domain.completeGroupListingData.concat(workOrderBatch.batchesUnderWo);
-            }
-            this.domain.workOrderHasBatch[workOrderBatch.workOrder] = showBatchPrompt; // use doesWorkOrderHaveBatch to check, do not use this map directly
-        });
     }
 
     canSelectOperationRow(toBeSelected) {

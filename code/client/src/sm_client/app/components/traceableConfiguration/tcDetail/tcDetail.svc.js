@@ -1,4 +1,4 @@
-// LINT_TAG B36367536C276342F5515D2FE1E01A1010F0B409A3764D2C2DCFF2B7DAAC4CC6
+// LINT_TAG 5B9E2350A87989C64754E6DF6A42660E73E08782863DE34E51ADF403EDBDE58A
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1699,6 +1699,8 @@ class tcDetailService {
                 element.totalRequiredQuantity = associatedWorkOrder.orderQty * element.llQuantity;
             } else if (associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
                 element.totalRequiredQuantity = associatedWorkOrder.orderQty;
+            } else if (associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'A') {
+                element.totalRequiredQuantity = associatedWorkOrder.orderQty * element.llQuantity;
             } else {
                 element.totalRequiredQuantity = element.llQuantity;
             }
@@ -2570,8 +2572,8 @@ class tcDetailService {
                             row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
                             row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
                             row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
-                            row.shelfLifeExpiration = typeof row.shelfLifeExpiration != 'string' ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
-                            row.shelfLifeWipExpiration = typeof row.shelfLifeWipExpiration != 'string' ? thisScope.dateToFrmtDateDetailed(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
+                            row.shelfLifeExpiration = row.shelfLifeExpiration != undefined ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
+                            row.shelfLifeWipExpiration = row.shelfLifeWipExpiration != undefined ? thisScope.dateToFrmtDateDetailed(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
                             row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
                             rows.push(row);
                         }

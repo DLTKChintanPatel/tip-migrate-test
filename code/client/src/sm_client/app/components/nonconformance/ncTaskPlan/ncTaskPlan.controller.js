@@ -35,6 +35,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.isRowUpdated = false;
         this.currentRowIsReadOnly = false;
         this.selectTask = false;
+        this.edited = false;
         this.addDeleteDisable = false;
         this.reSeqDisable = false;
         this.instructionReadOnly = true;
@@ -341,7 +342,7 @@ class NcTaskPlanController extends NonconformanceController {
                     this.oldRow = selectedRow;
                     promise = saveAttachmentBars(this.taskPlanAttachmentBarSettings).then(() => {
                         this.oldRow = null;
-                        if (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated) {
+                        if (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated || this.edited) {
                             return this.saveTaskPlans( true );
                         } else {
                             return this.$q.resolve([]);
@@ -386,6 +387,7 @@ class NcTaskPlanController extends NonconformanceController {
             // this.isRowUpdated = true;
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
                 super.lockNc(this.ncRecord.ncsn);
+                this.edited = true;
             }
         };
         gridConfig.onRowUpdating = ( e ) =>{
@@ -1503,7 +1505,9 @@ class NcTaskPlanController extends NonconformanceController {
                 }
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
-                    this.saveTaskPlans( true, false, true, true );
+                    if( this.edited ) {
+                        this.saveTaskPlans( true, false, true, true ); 
+                    }
                 }
                 this.domain.lockedByOther = false;
                 if (this.ncRecord) {
@@ -1529,7 +1533,9 @@ class NcTaskPlanController extends NonconformanceController {
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
-                    this.saveTaskPlans( true, true );
+                    if( this.edited ) {
+                        this.saveTaskPlans( true, true );
+                    }
                 }
                 doLogout = false;
                 break;
@@ -1617,6 +1623,7 @@ class NcTaskPlanController extends NonconformanceController {
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
+                    this.edited = true;
                     self.updateTaskPlanText();
                 }
             });
@@ -1639,6 +1646,7 @@ class NcTaskPlanController extends NonconformanceController {
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
+                    this.edited = true;
                     self.updateResultText();
                 }
             });
