@@ -1,4 +1,4 @@
-// LINT_TAG 7DE9D9249CA05B25D44FC3A3C2B1D50858B4C2A808D2A73E21C30E63EC7DD0BB
+// LINT_TAG DBBF55D563168899DC443C2F05B54F7287313285483F7DABD10CF4573168B9D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6801,8 +6801,11 @@ public class ShopFloorService {
                 : tcmInventoryDAO.getMaterialAllocationByWorkOrder(workOrder, businessUnit);
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
-        List<MaterialAllocationDTO> materialAllocationDetailList = tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
-                materialAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList());
+        List<Long> materialAllocationPkList = materialAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList();
+        List<MaterialAllocationDTO> materialAllocationDetailList = session != null ? tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(session,
+                materialAllocationPkList)
+                : tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
+                materialAllocationPkList);
         for(ImMaterialAllocation matAllocRecord : materialAllocations) {
             if("T".equals(matAllocRecord.getIsCured())) {
                 //if the material is already cured, then do nothing
@@ -6890,8 +6893,9 @@ public class ShopFloorService {
         if(request.getAllocationToCure() != null && request.getAllocationToCure().size() > 0) {
             associatedAllocations.addAll(request.getAllocationToCure());
         }
-        List<MaterialAllocationDTO> materialAllocationDetailList = tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
-                associatedAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList());
+        List<Long> materialAllocatinPkList = associatedAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList();
+        List<MaterialAllocationDTO> materialAllocationDetailList = session != null ? tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(session,materialAllocatinPkList)
+                : tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(materialAllocatinPkList);
         if(associatedAllocations != null && associatedAllocations.size() > 0) {
             for(ImMaterialAllocation material : associatedAllocations) {
                 ImMaterialAllocation matAllocRecordFromUpdateQueue = matAllocsToBeUpdated.stream().filter(matAlloc -> matAlloc.getImMaterialAllocationPk() == material.getImMaterialAllocationPk())
