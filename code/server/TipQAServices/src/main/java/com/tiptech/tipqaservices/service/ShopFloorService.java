@@ -1,4 +1,4 @@
-// LINT_TAG 9B7CDF98B9268E34C1173A0EECC982C932CF8CDEE6C58E167E2424D00FF888EB
+// LINT_TAG 7DE9D9249CA05B25D44FC3A3C2B1D50858B4C2A808D2A73E21C30E63EC7DD0BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4449,8 +4449,10 @@ public class ShopFloorService {
                     }
                 } else {
                     parentOperationObject.setOperationStatus("S");
-                    GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
-                            String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "", session);
+                    GWorkOrderOperationSteps opStep = session != null ? workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
+                            String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "", session) 
+                            : workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
+                            String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
                     writeEmailRecordsForSfeOpSteps(opStep, false, null, session);
                 }
                 workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject, session);
