@@ -1,4 +1,4 @@
-// LINT_TAG 1AE92F4C752AE6B5F61AF104E52DFE52FBE51B0B674E9C3FCBB3ED7F818036CD
+// LINT_TAG B5C1F2511E5A344AFE35649ACB3A570F86E6AFB5B806EF34722D9C063C4C15F8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -256,10 +256,10 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     defaultTraceable() {
         let inventoryItemNumberCount = this.riTraceGridData.filter((f) => f.inventoryItemNumber == this.inventoryItemNumber);
-        if( inventoryItemNumberCount.length > 0 ) {
+        if ( inventoryItemNumberCount.length > 0 ) {
             let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
             let row = dataGrid.getSelectedRowsData();
-            if(row[0].inventoryItemNumber != this.inventoryItemNumber) {
+            if (row[0].inventoryItemNumber != this.inventoryItemNumber) {
                 this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
@@ -389,9 +389,9 @@ class RITraceabilityController extends ReceivingInspectionController {
             if ( e.newData.heatCode ) {
                 e.newData.heatCode = e.newData.heatCode ? e.newData.heatCode.toUpperCase() : null;
             }
-            if(e.newData.inventoryItemNumber) {
+            if (e.newData.inventoryItemNumber) {
                 let gridCountInventoryItemNumber = this.riTraceGridData.filter((f) => f.inventoryItemNumber == e.newData.inventoryItemNumber);
-                if(gridCountInventoryItemNumber.length > 0) {
+                if (gridCountInventoryItemNumber.length > 0) {
                     e.newData.inventoryItemNumber = null;
                     // Going to need to create a custom warning modal for this.
                     this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
@@ -419,9 +419,9 @@ class RITraceabilityController extends ReceivingInspectionController {
             }
         };
 
-        gridConfig.onSelectionChanged= (e) => {
+        gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if(e.selectedRowsData.length > 1) {
+            if (e.selectedRowsData.length > 1) {
                 this.inventoryItemNumber = null;
                 this.disableInventoryItemNumberField = true;
             } else {
@@ -433,7 +433,7 @@ class RITraceabilityController extends ReceivingInspectionController {
             this.currentSelectedTrace = row.data;
             this.changeSelectedRow();
             if ((row.data.action && row.data.action != 'O') || (
-                this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.traceFromHost && row.column && row.column.dataField == 'qtySn')) {
+                this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.traceFromHost && !this.isRIFromHostAndTracedByInventory() && row.column && row.column.dataField == 'qtySn')) {
                 row.cancel = true;
             }
         };
@@ -523,6 +523,11 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     cantDeleteTrace() {
         return (this.isSerialized()) || (this.currentSelectedTrace && this.currentSelectedTrace.action && this.currentSelectedTrace.action != 'O') || (this.currentSelectedTrace && this.currentSelectedTrace.hostOrderNumber);
+    }
+
+    isRIFromHostAndTracedByInventory() {
+        let traceFromHost = this.domain.modifiedRiIdentRec.riRecord.traceFromHost.split(',');
+        return traceFromHost.find(item => item.trim() == "LOT") && this.domain.modifiedRiIdentRec.traceByInventoryItemNumber === "T";
     }
 }
 

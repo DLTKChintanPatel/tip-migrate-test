@@ -1,4 +1,4 @@
-// LINT_TAG 61029751BEAB17074DE5F91FE4D12530B5EF3758341A3A48FD7D77A56539F5D6
+// LINT_TAG F4E22EAE661FAE36CD4BC9777F7B3812833F9F429EFF89E7E1A86853530F4AE
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -244,71 +244,77 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
     getListGridColumns(lang) {
         let columns = [
             {
-                allowEditing: false,
-                alignment:    'center',
-                dataField:    'beginningSn',
-                caption:      lang.SERIAL_NUMBER
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'beginningSn',
+                "caption":      lang.SERIAL_NUMBER
             },
             {
-                allowEditing: true,
-                alignment:    'center',
-                dataField:    'dateCode',
-                caption:      lang.DATE_CODE
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'inventoryItemNumber',
+                "caption":      lang.INVENTORY_ITEM_NUMBER
             },
             {
-                allowEditing: true,
-                alignment:    'center',
-                dataField:    'lotCode',
-                caption:      lang.LOT_CODE
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'dateCode',
+                "caption":      lang.DATE_CODE
             },
             {
-                allowEditing: true,
-                alignment:    'center',
-                dataField:    'heatCode',
-                caption:      lang.HEAT_CODE
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'lotCode',
+                "caption":      lang.LOT_CODE
             },
             {
-                allowEditing: true,
-                alignment:    'center',
-                dataType:     'date',
-                dataField:    'shelfLifeExpire',
-                caption:      lang.SHELF_LIFE_EXPIRATION
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'heatCode',
+                "caption":      lang.HEAT_CODE
             },
             {
-                allowEditing: true,
-                alignment:    'center',
-                dataField:    'manufacturer',
-                caption:      lang.MANUFACTURER
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataType":     'date',
+                "dataField":    'shelfLifeExpire',
+                "caption":      lang.SHELF_LIFE_EXPIRATION
             },
             {
-                allowEditing: false,
-                alignment:    'center',
-                dataField:    'manufacturerDesc',
-                caption:      lang.MANUFACTURER_DESCRIPTION
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'manufacturer',
+                "caption":      lang.MANUFACTURER
             },
             {
-                allowEditing: false,
-                alignment:    'center',
-                dataField:    'systemLot',
-                caption:      lang.SYSTEM_LOT
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'manufacturerDesc',
+                "caption":      lang.MANUFACTURER_DESCRIPTION
             },
             {
-                allowEditing: false,
-                alignment:    'center',
-                dataField:    'traceCode',
-                caption:      lang.TRACE_CODE
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'systemLot',
+                "caption":      lang.SYSTEM_LOT
             },
             {
-                allowEditing: this.domain.riPwAdmin ? (this.domain.riPwAdmin.editQtysOnMaint != 'T' ? false : true) : false,
-                alignment:    'center',
-                dataField:    'qtySn',
-                caption:      lang.QUANTITY
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'traceCode',
+                "caption":      lang.TRACE_CODE
             },
             {
-                allowEditing: false,
-                alignment:    'center',
-                dataField:    'supplierSn',
-                caption:      lang.SUPPLIER_SERIAL_NUMBER
+                "allowEditing": this.domain.riPwAdmin ? (this.domain.riPwAdmin.editQtysOnMaint != 'T' ? false : true) : false,
+                "alignment":    'center',
+                "dataField":    'qtySn',
+                "caption":      lang.QUANTITY
+            },
+            {
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'supplierSn',
+                "caption":      lang.SUPPLIER_SERIAL_NUMBER
             },
             // {
             //     alignment: 'center',
@@ -316,35 +322,35 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
             //     caption: lang.REVISED_BY
             // },
             {
-                allowEditing: false,
-                alignment:    'center',
-                dataField:    'riNcsn',
-                caption:      lang.NC_NUMBER
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'riNcsn',
+                "caption":      lang.NC_NUMBER
             },
             {
-                allowEditing: false,
-                alignment:    'center',
-                dataField:    'action',
-                caption:      lang.STATUS
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'action',
+                "caption":      lang.STATUS
             },
             {
-                allowEditing: false,
-                alignment:    'center',
-                dataField:    'dateTransact',
-                dataType:     'date',
-                caption:      lang.DATE_TRANSACTED
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'dateTransact',
+                "dataType":     'date',
+                "caption":      lang.DATE_TRANSACTED
             },
             {
-                allowEditing: false,
-                alignment:    'center',
-                dataField:    'rawUid',
-                caption:      lang.STORED_UID
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'rawUid',
+                "caption":      lang.STORED_UID
             },
             {
-                allowEditing: false,
-                alignment:    'center',
-                dataField:    'concatenatedUid',
-                caption:      lang.CONCATENATED_UID
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'concatenatedUid',
+                "caption":      lang.CONCATENATED_UID
             },
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 1A5682014F46909C555881E16A07B5EF63E229B12279997FCBA32A1C5CD5C84F
+// LINT_TAG 7FFB855BF1A679F9A2A4DE5BB86F879173DD403492F5217EC41FBCC478012D7F
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -274,8 +274,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     buildCustomDataElements() {
         this.setSpecificInstructions();
         this.allAttachmentBarSettings = [];
-        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
-            || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly;
+        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps  || this.domain.readonlyGroupOpStep
+            || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly
+            || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn));
         this.initializeCustomInstDataMeasurementVariables();
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
@@ -290,7 +291,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.machineEventName = 'machine';
                     element.acceptPolingValueEventName = 'acceptPolingValueForMachineFunction';
                 }
-                if (this.domain.sfeViewOnly || this.recordIsViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber || this.domain.currentSelectedBatch.status == 'C' || this.domain.readonlyOpSteps) {
+                if (this.domain.sfeViewOnly || this.recordIsViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber || this.domain.currentSelectedBatch.status == 'C' || this.domain.readonlyOpSteps  || this.domain.readonlyGroupOpStep) {
                     element.isReadOnly = true;
                 } else {
                     element.isReadOnly = false;
@@ -542,7 +543,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
             let self = this;
-            let fillElements = document.getElementsByClassName("customElement");
+            let fillElements = document.getElementById('opInstDiv').getElementsByClassName("customElement");
             this.elementIdToCustomInstElemMap = {};
             for (var n = 0; n < fillElements.length; n++) {
                 if (fillElements[n].id != 0) {
@@ -1512,7 +1513,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             case 'textarea':
             case 'attachmentbarWithTextarea': {
                 customDataCaptureInst.memoTextOriginal = "";
-                customDataCaptureInst.attachmentSettings.attachmentGrp = 0;
+                if (customDataCaptureInst.attachmentSettings) {
+                    customDataCaptureInst.attachmentSettings.attachmentGrp = 0;
+                }
                 break;
             }
             case 'spcDataEntry': {
@@ -1578,7 +1581,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     setRecordInstDataCapture(transHistSn) {
         saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
             let promise1 = this.loadCustomElements();
-            this.recordIsViewOnly = (transHistSn == 0) ? this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps : true;
+            this.recordIsViewOnly = (transHistSn == 0) ? this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep : true;
             this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
             Promise.all([ promise1 ]).then(data1 => {
                 this.getSavedElementsInstData(transHistSn);
@@ -2532,7 +2535,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     setRecordDataCapture() {
         this.domain.currentSelectedBatch = angular.copy(this.domain.batchList[this.domain.currentSelectedBatchIndex]);
         this.setCurrentBatchSerialNumbers();
-        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
+        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
         || this.domain.currentSelectedBatch.status == 'C' || this.domain.sfeViewOnly;
         this.checkBatchRecordLockStatus(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then( data => {
             if (!this.objectIsEmpty(data)) {
@@ -2564,6 +2567,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.cancelInstCustomElementsData();
             }
         }, 300);
+    }
+
+    batchCreateDisable() {
+        return this.domain.orderQty == 1 || this.domain.isBatchRecordEdited
+        || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
+        || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
+        || this.domain.currentOperationInfo.isOperationReadOnly;
     }
 }
 
