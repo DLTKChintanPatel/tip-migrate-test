@@ -1,4 +1,4 @@
-// LINT_TAG DBBF55D563168899DC443C2F05B54F7287313285483F7DABD10CF4573168B9D4
+// LINT_TAG BAEFEA671205BA625567A473F548D42E5CF0A943271265A44839211DFDA81A5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4806,7 +4806,7 @@ public class ShopFloorService {
         RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
 
         BeanUtils.copyProperties(req, recordToolUsageRequestDTO);
-        GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO, null); // updateRelation GT_Master and GtPreventMaintenance
+        GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
         if(toolRecord != null) {
             req.setToolNumDesc(toolRecord.getToolNumDesc());
             req.setToolFamily(toolRecord.getToolFamily());
@@ -4821,8 +4821,13 @@ public class ShopFloorService {
         BeanUtils.copyProperties(req, gtMasterUsage);
         sfeToolUsageDAO.deleteTool(gtMasterUsageData);
     }
-
+    
     public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req, Session session) throws Exception {
+        return toolUsageService.update(ToolUpdateType.Tool, req, session);
+    }
+    
+
+    public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
@@ -4831,7 +4836,7 @@ public class ShopFloorService {
         req.setDateUsed(dateUtils.getCurrentUTCDate());
         Transaction tx = null;
         GtMaster toolRecord = new GtMaster();
-        session = sessionFactory.openSession();
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
