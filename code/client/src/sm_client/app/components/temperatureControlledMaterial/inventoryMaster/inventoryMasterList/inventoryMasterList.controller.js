@@ -1,4 +1,4 @@
-// LINT_TAG 4E2F4AE0A3C315B4E13F731DFE7D916B67C13827D69D954EBA93A6C7C757C03B
+// LINT_TAG 4AA9183FE02E3676AA7E0A965C7EF933ACA45C459D8D04DCB37895806C74F545
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -26,7 +26,7 @@ class InventoryMasterListController extends InventoryMasterController {
         this.inventoryMasterListService = inventoryMasterListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
+        //  this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
         this.inventoryMasterListGenericName = this.enums.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME;
         this.inventoryMasterMassListGridContainer = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER;
         this.inventoryMasterMassListGenericName = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
@@ -251,11 +251,11 @@ class InventoryMasterListController extends InventoryMasterController {
             }
         };
         gridConfig.onCellPrepared = (e) => {
-            if (e.rowType === "data" && e.column.command === 'select' && e.data.inventoryStatus && this.domain.statusListForChangeStatus.indexOf(e.data.inventoryStatus) == -1) {
-                var instance = e.cellElement.find('.dx-select-checkbox').dxCheckBox("instance");
-                instance.option("disabled", true);
-                e.cellElement.off();
-            }
+            // if (e.rowType === "data" && e.column.command === 'select' ) {
+            //     var instance = e.cellElement.find('.dx-select-checkbox').dxCheckBox("instance");
+            //     instance.option("disabled", true);
+            //     e.cellElement.off();
+            // }
         };
         gridConfig.onSelectionChanged = (e) => {
             // let disabledKeys = e.currentSelectedRowKeys.filter(i => i.inventoryStatus && this.domain.statusListForChangeStatus.indexOf(i.inventoryStatus) == -1);
@@ -425,8 +425,16 @@ class InventoryMasterListController extends InventoryMasterController {
         this.resetMassUpdateData();
         this.selectedRowsDataForMassUpdate = angular.copy(gridGetSelectedRowsDataAll(this.inventoryMasterListGridContainer));
         var self_ = this;
-        let invalidRecsSelected = this.selectedRowsDataForMassUpdate.filter(row => row.inventoryStatus && self_.domain.statusListForChangeStatus.indexOf(row.inventoryStatus) == -1 );
-        if (invalidRecsSelected.length == 0) {
+        //let invalidRecsSelected = this.selectedRowsDataForMassUpdate.filter(row => row.inventoryStatus);
+        const allEqual = arr => arr.every(val => val.statusType === arr[0].statusType);
+        let invalidRecsSelected = allEqual(this.selectedRowsDataForMassUpdate);
+        if (invalidRecsSelected) {
+            let outStatus = this.selectedRowsDataForMassUpdate.filter(row => row.statusType == "OUT");
+            if (outStatus.length > 0) {
+                this.domain.inventoryStatusListForChangeStatus = this.domain.allInventoryStatusListForChangeStatus;
+            } else {
+                this.domain.inventoryStatusListForChangeStatus = this.domain.statusListForChangeStatus;
+            }
             if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 1) {
                 this.processSelectedListForRequalification();
                 this.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
@@ -434,6 +442,8 @@ class InventoryMasterListController extends InventoryMasterController {
             } else {
                 this.messageDialogBoxService.show(this.vari[0].MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage("MIXED_STATUS_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
