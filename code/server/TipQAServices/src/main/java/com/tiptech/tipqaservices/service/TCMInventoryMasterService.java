@@ -1,4 +1,4 @@
-// LINT_TAG 942392540F88E1467C36DC83565CA8CBB9A1F22805D70CE259A6E881E9841E60
+// LINT_TAG 8AB253609DD3E7A212DCD388640DAB6BF0062C8AA2365FCD0D842BA76AA1EE52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -165,15 +165,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.StringJoiner;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static java.lang.Long.max;
@@ -687,7 +679,8 @@ public class TCMInventoryMasterService {
                     for(RiTransact trans : transList) {
                         transQty = transQty.add(trans.getQtySn());
                     }
-                    boolean fromHost =  "T".equals(riRecord.getFromHost());
+                    List<String> traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
+                    boolean fromHost =  "T".equals(riRecord.getFromHost()) && traceFromHost.contains("LOT");
                     boolean invalidForRIFromHost = false;
                     List<RiTransact> rTrans;
 
@@ -725,7 +718,8 @@ public class TCMInventoryMasterService {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
                 else{
-                     boolean fromHost =  "T".equals(riRecord.getFromHost());
+                     List<String> traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
+                     boolean fromHost =  "T".equals(riRecord.getFromHost()) && traceFromHost.contains("LOT");
 
                      List<RiTransact> riTransList = new ArrayList<>();
 
