@@ -1,4 +1,4 @@
-// LINT_TAG 7E38882A847FF7A18C3409F3C9C21814C17B0D81A1BE170531622B2D5410EFB7
+// LINT_TAG 9FD28592A1920262098AD2BE89F47CDB690D408C591691CDF12FC1C6BA0CF8F0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
+import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
@@ -447,6 +448,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private UserSettingsService userSettingsService;
+
+    @Autowired
+    private QueryDAO queryDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -630,7 +634,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
     }
 
-    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+    public void specialHandlingJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
 
@@ -824,40 +828,33 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
                 //TWJ-4571 Now grabbing max type record not rev specific
-//                CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
-                if (userInfo.getLoginId().equals(caRecord.getCaWhoResp()) && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
+                CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), null, businessUnitList);
+                if (isCaRecordBeDisplayedForSupplierRestrictedBasedOnCurrentAssignee(caRecord, userBusinessUnitObj, hasSite)) {
                     caRecords.add(caRecord);
                 } else {
-                    //TWJ-4873: If the NC record is not assigned to the currently logged in user 
-                    //then regardless of the parameters, show all the records that are assigned to logins associated to the same supplier/site code
-                    boolean isCaWhoRespHasAssociatedToSameSupplierSiteComb = userSettingsService.isValidRecordForSupplierRestrictedUser(caRecord.getCaSupplier(),
-                            caRecord.getSiteCode(), caRecord.getCaWhoResp(), userInfo.getBusinessUnit(), userBusinessUnitObj.getActivateSupplierBySiteCode());
-                    if(isCaWhoRespHasAssociatedToSameSupplierSiteComb) {
+                    List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
+                    List<CalineCaCo> caLineCaCoWithCauseCodePopulated = calineCaCo.stream().filter(record -> !isNullorEmpty(record.getCauseCode()))
+                                .collect(Collectors.toList());
+                    boolean hasCauseCode = false;
+                    if((caLineCaCoWithCauseCodePopulated == null || caLineCaCoWithCauseCodePopulated.isEmpty()) && "T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) 
+                            && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
                         caRecords.add(caRecord);
+                    } else {
+                        for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
+                            //hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
+                            //TWJ-4571 - We now need to evaluate the cause code for either charge supplier with failure or allow viewable from the portal with assigned cause.
+                            if (!hasCauseCode && !isNullorEmpty(calineCaCo.get(i).getCauseCode())) {
+                                GCauseCodes cause = gCauseCodesDAO.getCauseCode(calineCaCo.get(i).getCauseCode(), businessUnitList);
+                                if (!isNull(cause) && ("T".equals(cause.getChargeV()) || "T".equals(cause.getAllowPortalView()))) {
+                                    hasCauseCode = true;
+                                }
+                            }
+                        }
+                        if (hasCauseCode && hasSite) {
+                            caRecords.add(caRecord);
+                        }
                     }
                 }
-
-                //TWJ-4873: For now we are overlooking all the cause code parameters if the whoResp is associated to same supplier combination
-//                else if ("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
-//                    caRecords.add(caRecord);
-//                } 
-//                else {
-//                    List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
-//                    boolean hasCauseCode = false;
-//                    for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
-//                        //hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
-//                        //TWJ-4571 - We now need to evaluate the cause code for either charge supplier with failure or allow viewable from the portal with assigned cause.
-//                        if (!hasCauseCode && !isNullorEmpty(calineCaCo.get(i).getCauseCode())) {
-//                            GCauseCodes cause = gCauseCodesDAO.getCauseCode(calineCaCo.get(i).getCauseCode(), businessUnitList);
-//                            if (!isNull(cause) && ("T".equals(cause.getChargeV()) || "T".equals(cause.getAllowPortalView()))) {
-//                                hasCauseCode = true;
-//                            }
-//                        }
-//                    }
-//                    if (hasCauseCode && hasSite) {
-//                        caRecords.add(caRecord);
-//                    }
-//                }
 
             }
         }
@@ -900,6 +897,15 @@ public class CorrectiveActionService extends BaseDAO {
 
         return response;
     }
+    
+    public boolean isCaRecordBeDisplayedForSupplierRestrictedBasedOnCurrentAssignee(CAListResultDTO caRecord, GBusinessUnit businessUnitObj, boolean hasSite) {
+        if(!isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
+            return userInfo.getLoginId().equals(caRecord.getCaWhoResp()) || userSettingsService.isSameLoginIdOrValidApprGrpMember(userInfo.getLoginId(), caRecord.getCaWhoResp(), "CA", 
+                    userInfo.getBusinessUnit()) || userSettingsService.isValidRecordForSupplierRestrictedUser(caRecord.getCaSupplier(), caRecord.getSiteCode(), caRecord.getCaWhoResp(), userInfo.getBusinessUnit(),
+                    businessUnitObj.getActivateSupplierBySiteCode());       
+        }
+        return false;
+    }
 
     public CaApprovalsListResponseDTO getCAApprovalsList(CaApprovalsListRequestDTO request) throws Exception {
         CaApprovalsListResponseDTO response = new CaApprovalsListResponseDTO();
@@ -912,7 +918,13 @@ public class CorrectiveActionService extends BaseDAO {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         Date caDateReq = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+        String projectAccessCondition = projectAccess.createProjectSQL("CORRECT.CA_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        Correct caRecords = correctiveActionDAO.getCaRecordsNative(request.getBusinessUnit(), request.getCasn(), projectAccessCondition);
+        if(isNull(caRecords)) {
+            response.setMessage("ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            return response;
+        }
         CaTypeHist caTypes;
         if (request.getCaType() != null) {
             caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());
@@ -933,6 +945,12 @@ public class CorrectiveActionService extends BaseDAO {
             GCategory caCat = new GCategory(0, "", "", "A", "");
             caCategory.add(caCat);
         }
+        List<CaCategory> caCategories = caCategoryDAO.getCaCategories(businessUnitList, caTypes.getType(), caTypes.getUseCaToCategory());
+        if(!isNull(caCategories) && caCategories.size() > 0){
+            CaCategory caCat2 = new CaCategory(0, "", "", "A", "");
+            caCategories.add(caCat2);
+        }
+
         List<GProcessCodes> caProcessCodes = gProcessCodesDAO.getCaProcessCodes(businessUnitList, caTypes.getType(), caTypes.getUseCaToProcess());
         if(!isNull(caProcessCodes) && caProcessCodes.size() > 0){
             GProcessCodes  gProc = new GProcessCodes(0, "", "");
@@ -1022,6 +1040,7 @@ public class CorrectiveActionService extends BaseDAO {
         response.setCaCauseCodes(caCauseCodes);
         response.setRiskAssessmentLevels(riskAssessmentLevel);
         response.setCaCode(caCode);
+        response.setCaCategories(caCategories);
         response.setCaDefectLocation(caDefectLocation);
         response.setCaProcessCodes(caProcessCodes);
         response.setGCategories(caCategory);
@@ -1483,6 +1502,7 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setCaDefectLocation(caData.getCaDefectLocation());
                     response.setCaProcessCodes(caData.getCaProcessCodes());
                     response.setCaCategories(caData.getCaCategories());
+                    response.setGCategories(caData.getGCategories());
                     response.setSubtierSuppliers(caData.getSubtierSuppliers());
                     response.getCaRecord().setPartDescription(caData.getCaResults().getPartDescription());
                     response.getCaRecord().setMslLevel(caData.getCaResults().getPartDescription());
@@ -4568,5 +4588,31 @@ public class CorrectiveActionService extends BaseDAO {
         correctiveActionDAO.saveOrUpdate(caAging);
         response.setCaAging(caAging);
         return response;
+    }
+    public String getSpcialHandlingTableAndColumn(String specialFieldName) {
+        String tableAndColumn="";
+        switch (specialFieldName) {
+            case "SHAND_REVISED_BY":
+                tableAndColumn="CORRECT.WHO_MODIFIED";
+                break;
+            case "SHAND_DATE_REVISED":
+                tableAndColumn="CORRECT.DATE_MODIFIED";
+                break;
+            default:
+                break;
+        }
+        return tableAndColumn;
+    }
+
+    public Map<String,String> specialHandlingTabColNames(String module) {
+        List<String> allSpecialFields = queryDAO.getSpecialFieldsByModule(module);
+        Map<String,String> tabColNameMap = new HashMap<>();
+        for (String fieldName : allSpecialFields) {
+            String tableAndColumn=getSpcialHandlingTableAndColumn(fieldName);
+            if (!isNullorEmpty(tableAndColumn)) {
+                tabColNameMap.put(fieldName,tableAndColumn);
+            }
+        }
+        return tabColNameMap;
     }
 }

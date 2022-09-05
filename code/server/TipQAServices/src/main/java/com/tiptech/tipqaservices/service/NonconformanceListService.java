@@ -1,4 +1,4 @@
-// LINT_TAG A5239E320978F7C6840F9AF2155F32D34D76C5A7F8091F14EFC8A9EF7FDB70A3
+// LINT_TAG B8E1633B8DA3B52F3D173BB36561E49CFACB7CBAB988FC1F7FB129EDB3B6C054
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
+import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -85,10 +86,13 @@ public class NonconformanceListService {
     private ProjectAccess projectAccess;
     
     @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
     private UserSettingsService userSettingsService;
 
     @Autowired
-    private BusinessUnitDAO businessUnitDao;
+    private QueryDAO queryDAO;
 
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{
         if(isNull(request)){
@@ -559,7 +563,7 @@ public class NonconformanceListService {
         }
     }
 
-    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+    public void specialHandlingJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
         for(QuerySpecificDTO entry : specs) {
@@ -1013,27 +1017,38 @@ public class NonconformanceListService {
             List<NcCauseCodePortableParametersDTO> causeCodeParamsList = nonconformanceListDAO.getCauseCodePortableParametersByNcsnList(
                     ncsnList, userInfo.getBusinessUnit());
 
-            GBusinessUnit userBusinessUnitObj = businessUnitDao.getGBusinessUnit(userInfo.getBusinessUnit());
+            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
 
             for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
                 boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
                 if(!hasSite) {
                     continue;
                 }
-                if(userInfo.getLoginId().equals(ncRecord.getNcWhoResp())) {
+                if(userInfo.getLoginId().equals(ncRecord.getNcWhoResp()) 
+                        || userSettingsService.isSameLoginIdOrValidApprGrpMember(userInfo.getLoginId(), ncRecord.getNcWhoResp(), "NC", userInfo.getBusinessUnit())
+                        || userSettingsService.isValidRecordForSupplierRestrictedUser(ncRecord.getNcSupplier(), ncRecord.getSiteCode(), ncRecord.getNcWhoResp(), 
+                        userInfo.getBusinessUnit(), businessUnitObj.getActivateSupplierBySiteCode())) {
                     ncRecords.add(ncRecord);
                 } else {
-                    //TWJ-4873: If the NC record is not assigned to the currently logged in user 
-                    //then regardless of the parameters, show all the records that are assigned to logins associated to the same supplier/site code
-                    boolean isNcWhoRespHasAssociatedToSameSupplierSiteComb = userSettingsService.isValidRecordForSupplierRestrictedUser(ncRecord.getNcSupplier(), 
-                            ncRecord.getSiteCode(), ncRecord.getNcWhoResp(), userInfo.getBusinessUnit(), userBusinessUnitObj.getActivateSupplierBySiteCode());
-                    if(isNcWhoRespHasAssociatedToSameSupplierSiteComb) {
-                        ncRecords.add(ncRecord);
+                    List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();
+
+                    if (!isNull(causeCodeParamsList) && !causeCodeParamsList.isEmpty()) {
+                        if ("T".equals(ncRecord.getTypeSrRate())) {
+                            causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
+                                    param.getNcsn() == ncRecord.getNcsn() &&
+                                        param.getTabCode().equals(ncRecord.getSrCauseCodeUsedFromTab())
+                            ).collect(Collectors.toList());
+                        } else {
+                            causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
+                                    param.getNcsn() == ncRecord.getNcsn()).collect(Collectors.toList());
+                        }
                     }
 
-                    //TWJ-4873: For now we are overlooking all the cause code parameters if the whoResp is associated to same supplier combination
-//                    addToNcQueryListBasedOnCauseCodeParamsForSupplierRestricted(ncRecords, ncRecord, causeCodeParamsList);
-                    
+                    if ((!causeCodeParamsForNcsn.isEmpty()
+                            && causeCodeParamsForNcsn.stream().noneMatch(param -> "F".equals(param.getAllowPortableView()) && "F".equals(param.getChargeV())))
+                            || (causeCodeParamsForNcsn.isEmpty() && "T".equals(ncRecord.getAllowPortalViewWoCause()))) {
+                        ncRecords.add(ncRecord);
+                    }
                 }
 
             }
@@ -1078,27 +1093,7 @@ public class NonconformanceListService {
         return response;
     }
     
-    private void addToNcQueryListBasedOnCauseCodeParamsForSupplierRestricted(List<NcSQMListDTO> ncRecords, NcSQMListDTO ncRecord,  List<NcCauseCodePortableParametersDTO> causeCodeParamsList) {
-        List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();
-
-        if (!isNull(causeCodeParamsList) && !causeCodeParamsList.isEmpty()) {
-            if ("T".equals(ncRecord.getTypeSrRate())) {
-                causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
-                        param.getNcsn() == ncRecord.getNcsn() &&
-                                param.getTabCode().equals(ncRecord.getSrCauseCodeUsedFromTab())
-                ).collect(Collectors.toList());
-            } else {
-                causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
-                        param.getNcsn() == ncRecord.getNcsn()).collect(Collectors.toList());
-            }
-        }
-
-        if ((!causeCodeParamsForNcsn.isEmpty()
-                && causeCodeParamsForNcsn.stream().noneMatch(param -> "F".equals(param.getAllowPortableView()) && "F".equals(param.getChargeV())))
-                || (causeCodeParamsForNcsn.isEmpty() && "T".equals(ncRecord.getAllowPortalViewWoCause()))) {
-            ncRecords.add(ncRecord);
-        }
-    }
+  
 
     private QueryOptionsDTO getQueryOptionForFailChain(List<String> failChainList, List<Long> excludeNcSnList) {
         QueryOptionsDTO option = new QueryOptionsDTO();
@@ -1210,5 +1205,32 @@ public class NonconformanceListService {
     public NcSQMListResponseDTO getListNc() throws Throwable {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         return queryList(qOptions, false, false, false, null);
+    }
+
+    public String getSpcialHandlingTableAndColumn(String specialFieldName) {
+        String tableAndColumn="";
+        switch (specialFieldName) {
+            case "SHAND_NC_WORK_ORDER":
+                tableAndColumn="NONCONFORM.WORK_ORDER";
+                break;
+            case "SHAND_NC_SERIAL":
+                tableAndColumn="NONCONFORM.NC_SERIALS";
+                break;
+            default:
+                break;
+        }
+        return tableAndColumn;
+    }
+
+    public Map<String,String> specialHandlingTabColNames(String module) {
+        List<String> allSpecialFields = queryDAO.getSpecialFieldsByModule(module);
+        Map<String,String> tabColNameMap = new HashMap<>();
+        for (String fieldName : allSpecialFields) {
+            String tableAndColumn=getSpcialHandlingTableAndColumn(fieldName);
+            if (!isNullorEmpty(tableAndColumn)) {
+                tabColNameMap.put(fieldName,tableAndColumn);
+            }
+        }
+        return tabColNameMap;
     }
 }

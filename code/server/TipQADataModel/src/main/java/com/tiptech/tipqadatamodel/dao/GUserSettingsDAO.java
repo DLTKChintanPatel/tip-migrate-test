@@ -1,4 +1,4 @@
-// LINT_TAG E3401AB32FDE44C05E83BB78790BF9E2480301F7DB82F6FB70118D802CB87BF2
+// LINT_TAG D44492CCB23F07B2488A13916EDE4ED9523B7BB2459BC531D7BA8401D158BB6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -7,13 +7,13 @@ import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaDelete;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -23,7 +23,6 @@ import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,9 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class GUserSettingsDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(GUserSettingsDAO.class);
-    
-    @Autowired
-    private UtilDAO utilDao;
+
  
     public GUserSettings getGUserSettings(String loginId, String settingType, String genericName, String specificName){
         final String MODULE = "WEB";
@@ -222,13 +219,8 @@ public class GUserSettingsDAO extends BaseDAO{
      * @return
      */
     @Transactional
-    public boolean cleanUpStaleAuditRecords() {
+    public boolean cleanUpStaleAuditRecords(Date currentDateMinus9Hours) {
         int deleteCount = 0;
-        Date currentDate = utilDao.getCurrentUTCDate();
-        LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
-        localDateTime = localDateTime.minusHours(9);
-        Date currentDateMinus9Hours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
-
         try {
             Session session = sessionFactory.getCurrentSession();
             CriteriaBuilder cb = session.getCriteriaBuilder();
@@ -244,13 +236,52 @@ public class GUserSettingsDAO extends BaseDAO{
     }
 
     @Transactional
-    public boolean cleanUpStaleLoggedInUsersRecords() {
-        int deleteCount = 0;
-        Date currentDate = utilDao.getCurrentUTCDate();
-        LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
-        localDateTime = localDateTime.minusHours(9);
-        Date currentDateMinus9Hours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+    public List<String> getBuForCleanUpStaleAuditRecords(Date currentDateMinus9Hours) {
+        List<String> businessUnitList = new ArrayList<>();
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<String> criteria = builder.createQuery(String.class);
+            Root<GAudit> root = criteria.from(GAudit.class);
+            List<Predicate> predicates = new ArrayList<>();
 
+            predicates.add(builder.lessThanOrEqualTo(root.get("lastPingTime"), currentDateMinus9Hours));
+            criteria.select(root.get("businessUnit"))
+                    .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                    .distinct(true);
+            businessUnitList.addAll(session.createQuery(criteria).list());
+        } catch (Exception ex) {
+            logger.error(ex);
+            throw ex;
+        }
+        return businessUnitList;
+    }
+
+    @Transactional
+    public List<String> getBuForCleanUpStaleLoggedInUsersRecords(Date currentDateMinus9Hours) {
+        List<String> businessUnitList = new ArrayList<>();
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<String> criteria = builder.createQuery(String.class);
+            Root<GLoggedInUsers> root = criteria.from(GLoggedInUsers.class);
+            List<Predicate> predicates = new ArrayList<>();
+
+            predicates.add(builder.lessThanOrEqualTo(root.get("lastActive"), currentDateMinus9Hours));
+            criteria.select(root.get("businessUnit"))
+                    .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                    .distinct(true);
+            businessUnitList.addAll(session.createQuery(criteria).list());
+        } catch (Exception ex) {
+            logger.error(ex);
+            throw ex;
+        }
+        return businessUnitList;
+    }
+
+    @Transactional
+    public boolean cleanUpStaleLoggedInUsersRecords(Date currentDateMinus9Hours) {
+        int deleteCount = 0;
         try {
             Session session = sessionFactory.getCurrentSession();
             CriteriaBuilder cb = session.getCriteriaBuilder();
@@ -266,14 +297,8 @@ public class GUserSettingsDAO extends BaseDAO{
     }
     
     @Transactional
-    public boolean unlockStaleRecords() {
+    public boolean unlockStaleRecords(Date currentDateMinusTwelveHours) {
         int deleteCount = 0;
-        Date currentDate = utilDao.getCurrentUTCDate();
-        LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
-//        localDateTime = localDateTime.minusDays(1);
-        localDateTime = localDateTime.minusHours(12);
-//        Date currentDateMinusOneDay = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
-        Date currentDateMinusTwelveHours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
         try {
             StringBuilder sb = new StringBuilder(1024);
             sb.append("DELETE FROM G_LOCK_FILE \n");
@@ -289,6 +314,26 @@ public class GUserSettingsDAO extends BaseDAO{
             throw ex;
         }
         return (deleteCount > 0);
+    }
+
+    @Transactional
+    public List<String> getBusinessUnitListForLockFile(Date currentDateMinusTwelveHours) {
+        List<String> businessUnitList;
+        try {
+            StringBuilder sb = new StringBuilder(1024);
+            sb.append("SELECT BUSINESS_UNIT FROM G_LOCK_FILE \n");
+            sb.append(" WHERE (LOCK_BY NOT IN (SELECT GA.LOGINID FROM G_AUDIT GA WHERE GA.BUSINESS_UNIT = BUSINESS_UNIT) AND LOCK_BY != 'system')\n");
+            sb.append(" OR (LOCK_BY = 'system' AND LOCK_DATE <= :lastDayTime)\n");
+
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sb.toString());
+            query.setParameter("lastDayTime", currentDateMinusTwelveHours);
+            businessUnitList = query.list();
+        } catch (Exception ex) {
+            logger.error(ex);
+            throw ex;
+        }
+        return businessUnitList;
     }
 
     public GUserSettings getGUserCollapsiblePanelStateSettings(String loginId, String moduleId, long version,

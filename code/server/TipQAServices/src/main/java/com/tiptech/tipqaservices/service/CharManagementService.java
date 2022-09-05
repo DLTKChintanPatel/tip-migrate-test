@@ -1,4 +1,4 @@
-// LINT_TAG 8EE33E4B458D0FC2AC91FA22FB5818E27A3C098D76098576BA1192C256FEE43F
+// LINT_TAG 720206D73335799191549734CC5229D2A216420CD305F2C9F2B926B1C5100088
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -48,6 +48,7 @@ import com.tiptech.tipqaservices.dto.CharManagementPartNumbersDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ServerIpResponseDTO;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
@@ -56,6 +57,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.ServletRequest;
 import java.io.IOException;
 import java.sql.Blob;
 import java.sql.SQLException;
@@ -110,6 +112,9 @@ public class CharManagementService {
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+
+    @Autowired
+    private ServletRequest servletRequest;
 
     @Transactional
     public CharManagementSaveRequestDTO saveOrUpdateCharManagement (CharManagementSaveRequestDTO request) throws Exception {
@@ -770,5 +775,13 @@ public class CharManagementService {
         for (GCharMngmntBubbles bubble : bubbles) {
             deactivateOrReactivateCritRecordListForBubble(session,bubble,record,moduleType);
         }
+    }
+
+    public ServerIpResponseDTO getServerIp() {
+        ServerIpResponseDTO response = new ServerIpResponseDTO();
+        response.setIpAddress(servletRequest.getLocalAddr());
+        response.setPort(servletRequest.getLocalPort());
+        response.setName(servletRequest.getLocalName());
+        return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6C144D621719D19DDA696DF10158C858E94ACAF59BB95E8B5397170B22E01F09
+// LINT_TAG 7A7FA93D702725C73D91589CEA647DD5D6B00AB8FA67C726B02139E6021BED2B
 package com.tiptech.tipqaservices.service;
 
 import java.util.HashMap;
@@ -9,6 +9,7 @@ import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Collections;
+import java.util.stream.Collectors;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.Level;
@@ -58,6 +59,9 @@ public class ApqBackgroundTaskExecutor implements Runnable {
     @Autowired
     private SessionFactory sessionFactory;
 
+    @Autowired
+    private UtilService utilService;
+
     @Override
     @Scheduled(fixedDelay = 60000)
     public void run() {
@@ -68,6 +72,14 @@ public class ApqBackgroundTaskExecutor implements Runnable {
             List<ApqRecord> apqRecordList = advProductQualityDAO.getApqRecordsForScheduleStatusUpdate(now);
 
             if (!isNull(apqRecordList) && !apqRecordList.isEmpty()) {
+                List<String> businessUnitList =
+                        apqRecordList.stream().filter(agent -> !StringHelper.isNullorEmpty(agent.getBusinessUnit()))
+                                .map(ApqRecord::getBusinessUnit)
+                                .distinct()
+                                .collect(Collectors.toList());
+                if (!utilService.canRunScheduler(businessUnitList)) {
+                    return;
+                }
                 for (ApqRecord apqRecord : apqRecordList) {
                     Transaction tx = null;
                     Session session = sessionFactory.openSession();

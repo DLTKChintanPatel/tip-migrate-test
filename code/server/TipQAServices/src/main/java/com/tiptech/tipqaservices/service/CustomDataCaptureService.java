@@ -1,4 +1,4 @@
-// LINT_TAG D8AFACF4F0B25B6EF23B5114B3B50A0F0AE3C00E1F3F6D2A7981578D6A2CCB36
+// LINT_TAG 6198B71E1F417DB1607DC483E2D29877AAAFB0411CD5B367C3E2C666E2EB64DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1354,7 +1354,7 @@ public class CustomDataCaptureService {
             batchRecord.setRevision(batchRecord.getRevision()+1);
             //For group management shop data, only custom elements will be saved, serials will be assigned from outside shop data modal
             if(isWorkOrderSerializable && !updatingBatchFromGroupManagementShopData) {
-                getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
+                relationsToSave = getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
             }
         } else {
             batchRecord.setRevision(1);
@@ -2033,7 +2033,7 @@ public class CustomDataCaptureService {
         return success;
     }
     
-    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber, Session session) throws IOException, SQLException {
+    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber, Session session) throws Exception {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && Objects.equals(batchNumber, elementData.getBatchNumber())) {
@@ -3594,7 +3594,7 @@ public class CustomDataCaptureService {
         response.setCustomElementsData(upperLevelCustomData);
 
         // Lower level Custom Data
-        TcGetResponseDTO tcGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(new TcGetLowerRequestDTO(request.getUlsn()));
+        TcGetResponseDTO tcGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(new TcGetLowerRequestDTO(request.getUlsn(), request.getrStatus()));
         List<LowerLevelResponseDTO> lowerLevelList = tcGetResponseDTO.getLowerConfigurationList();
         if (lowerLevelList != null) {
             setCustomElementDataInLowerLevelList(request.getUlsn(), request.getUlRev(), request.getBusinessUnit(), request.getLowerLevelElementIdList(), lowerLevelList);

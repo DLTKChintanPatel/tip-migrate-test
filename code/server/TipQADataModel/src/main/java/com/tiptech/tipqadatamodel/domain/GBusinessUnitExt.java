@@ -1,4 +1,4 @@
-// LINT_TAG D4A9F7F5E4C9BFC1809F5E3E05CB29FADFD152640AB26D7F26369F9670486F5F
+// LINT_TAG BB5DFE175558F0281D25D91C6AF7DF804606FDADF5B7E7C8E4412DA71D65FAA3
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -20,6 +20,7 @@ public class GBusinessUnitExt {
     private String sfeActionItemEmailTemplate;
     private String activateAcByProgCode;
     private String enableExternalLink;
+    private String agentServer;
 
     @JsonIgnore
     private GBusinessUnit gBusinessUnit;
@@ -134,5 +135,13 @@ public class GBusinessUnitExt {
 
     public void setEnableExternalLink(String enableExternalLink) {
         this.enableExternalLink = enableExternalLink;
+    }
+
+    public String getAgentServer() {
+        return agentServer;
+    }
+
+    public void setAgentServer(String agentServer) {
+        this.agentServer = agentServer;
     }
 }

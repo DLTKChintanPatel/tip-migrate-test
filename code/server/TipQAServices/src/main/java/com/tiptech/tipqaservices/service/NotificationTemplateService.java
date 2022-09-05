@@ -1,4 +1,4 @@
-// LINT_TAG B38BB1A9C461B8185507A8F262E564B7435774789D7B501B988E82FB385E82FC
+// LINT_TAG CD22CB08EFC1B36DC02897031B0D98E8ABB385E7E33D86FB7472EDAEF57657FD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -197,6 +197,14 @@ public class NotificationTemplateService {
     @Autowired
     private ThreadExecutorService executorService;
 
+    @Autowired
+    private  NotificationService notificationService;
+
+    @Autowired
+    private  NotificationTemplateService notificationTemplateService;
+
+
+
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -390,7 +398,7 @@ public class NotificationTemplateService {
                                               TEmailOptions emailOptions) throws ExecutionException, InterruptedException {
         ExecutorService executor = executorService.getInstance();
         SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailOptions, errorMsgHeader, successMessage, today, true, false, false, false);
-        EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session);
+        EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session, notificationService, notificationTemplateService, emailMsgWebDAO);
         Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
         return emailSendingFuture;
     }
@@ -2665,7 +2673,7 @@ public class NotificationTemplateService {
                         notificationTemplate.getSubject(),
                         notificationTemplate.getContentText(), "", dateUtils.getCurrentUTCDate(), true, 
                         false, true);
-                EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
+                EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
                 ExecutorService executor = executorService.getInstance();
                 executor.submit(emailSendingService);
             } catch (Exception e) {
@@ -5781,6 +5789,7 @@ public class NotificationTemplateService {
         return response;
     }
 
+    @Transactional
     public void sendActionItemReassignmentEmail(ActionItem actionItem) throws Exception {
         GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
         String templateDescription = businessUnitObj.getgBusinessUnitExt().getSfeActionItemEmailTemplate();
@@ -5794,13 +5803,14 @@ public class NotificationTemplateService {
         SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
         PropertyHelper.copyProperties(actionItem, sfeNotificationDTO);
 
+        Session session = sessionFactory.getCurrentSession();
         writeEmailRecordForSfeWoOperationSteps(
                 sfeNotificationDTO,
                 actionItem.getAssignedTo(),
                 templateDescription,
                 businessUnitObj.getBusinessUnit(),
                 EnumTypes.MODULE_NAME.SFE.toString(),
-                recordType, recordNumber, false, null
+                recordType, recordNumber, false, session
         );
     }
 }

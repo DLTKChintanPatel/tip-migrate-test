@@ -718,7 +718,9 @@ public final class EnumTypes {
         SELECT ("SELECT"),
         UPDATE ("UPDATE"),
         DELETE ("DELETE"),
-        INSERT ("INSERT");
+        INSERT ("INSERT"),
+
+        MERGE("MERGE");
 
         private final String value;
         private DELTEK_OUTBOUND_OBJECT_TRANS_TYPE(String value) {

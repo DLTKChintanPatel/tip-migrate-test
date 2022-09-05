@@ -1,4 +1,4 @@
-// LINT_TAG BA572B85E9879B9D74A86D8A33FE31D909CF823AE10EB15B14469088B615E410
+// LINT_TAG 62D5C344BA405FD0B2A21E7E8FB471D1D9022C798C32CAC5A584E8A69642A449
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -932,7 +932,7 @@ public class NonconformanceListDAO extends BaseDAO {
         return causeCodeLineObjLists;
     }
 
-    private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeFromLineTables(String lineTable,
+private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeFromLineTables(String lineTable,
                                                                   String tabCode,
                                                                   List<Long> ncsnList,
                                                                   String businessUnit) {
@@ -953,9 +953,8 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("    WHERE \n");
         sql.append(getInClause("NCSN", ncsnList));
         sql.append("    AND LINES.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("    AND " + fieldName + " IS NOT NULL \n");
-        sql.append("    AND " + fieldName + " <> '' \n");
-
+        String nullOrEmptyCheckSql = utilDAO.getFieldNameNullOrEmptyCheckSql(fieldName);
+        sql.append(" AND " + nullOrEmptyCheckSql);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);

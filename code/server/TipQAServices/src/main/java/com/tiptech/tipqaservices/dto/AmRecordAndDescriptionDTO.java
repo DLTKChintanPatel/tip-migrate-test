@@ -1,4 +1,4 @@
-// LINT_TAG 4EC8C7087A61CD4D91A7419DB4E5D907F9DE9874D67AF6830F77BE7CD099F567
+// LINT_TAG 76F4C142173EE0437EBE6B828DD51F62731716110B3CD7E67065E5C7215FA422
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,7 @@ public class AmRecordAndDescriptionDTO {
     private String standardObjectiveText;
     private String customerName;
     private boolean isAuditViewOnly;
+    private String projectDesc;
 
     public long getAmRecordPk() {
         return amRecordPk;
@@ -673,6 +674,14 @@ public class AmRecordAndDescriptionDTO {
 
     public void setIsAuditViewOnly(boolean isAuditViewOnly) {
         this.isAuditViewOnly = isAuditViewOnly;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
     }
 
     @Override

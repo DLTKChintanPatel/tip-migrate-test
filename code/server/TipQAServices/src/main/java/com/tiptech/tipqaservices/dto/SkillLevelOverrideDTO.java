@@ -1,4 +1,4 @@
-// LINT_TAG A9FD3EA4165B40A8F43922A338D76FD1A8C1DEAB4C5F749750DE8A1A2AB08506
+// LINT_TAG 27B6F39FDBC706C1449BF5D65727D4DAD84FADDAA921339CC08A7AB42F670833
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,8 @@ public class SkillLevelOverrideDTO {
     private Date dateApproved;
     private String businessUnit;
     private String comments;
+
+    private String module;
 
     public String getModLinkFrom() {
         return modLinkFrom;
@@ -103,7 +105,15 @@ public class SkillLevelOverrideDTO {
     public void setComments(String comments) {
         this.comments = comments;
     }
-    
+
+    public String getModule() {
+        return module;
+    }
+
+    public void setModule(String module) {
+        this.module = module;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getModLinkPk() == null || StringHelper.isNullorEmpty(this.getWhoApproved()) || StringHelper.isNullorEmpty(this.getOverriddenFor()) ) {

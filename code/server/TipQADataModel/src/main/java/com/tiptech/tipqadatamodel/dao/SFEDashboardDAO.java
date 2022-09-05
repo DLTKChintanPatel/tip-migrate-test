@@ -1,4 +1,4 @@
-// LINT_TAG 70A4E4350E06A4662E0AB1F9BB0304AEDF46FAA613FBA2DAC7CD1E2A7FE48FC2
+// LINT_TAG 6DA057542C143C5BBEA41E6DC758E3504C7197899277C1BCA39A3B9A20B2F11E
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -77,7 +77,8 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("GROUP BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB) Z \n");
         sql.append("ON W.WORK_ORDER = Z.WORK_ORDER and W.OPERATION_CODE = Z.OPERATION_CODE and W.STEP_ORDER=Z.STEP_ORDER AND W.STEP_ORDER_SUB = Z.STEP_ORDER_SUB \n");
         sql.append("INNER join AC_IDS AI on AI.LOGINID = Z.LOGINID \n");
-        sql.append("INNER JOIN G_WORK_ORDERS GWO ON GWO.WORK_ORDER = Z.WORK_ORDER AND GWO.ROUTE_REV = W.ROUTE_REV \n");
+        sql.append("INNER JOIN G_WORK_ORDERS GWO ON GWO.WORK_ORDER = Z.WORK_ORDER AND W.ROUTE_REV <= GWO.ROUTE_REV  " +
+                "AND GWO.BUSINESS_UNIT = W.BUSINESS_UNIT\n");
         sql.append("INNER join AC_IDS_BUM AIB on AIB.LOGINID = Z.LOGINID \n");
         sql.append("WHERE AIB.SUPERVISOR=:loginId ) P \n");
         sql.append("WHERE RN=1 \n");
@@ -108,8 +109,11 @@ public class SFEDashboardDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(2048);
-
-        sql.append("SELECT ai.loginId, ai.FIRSTNAME + ' ' + ai.LASTNAME as OPERATOR_NAME ,gwoos.OPERATION_CODE , gwoos.WORK_ORDER ,  gwo.PART_NUMBER, gwoos.STEP_ORDER, gwoos.STEP_ORDER_SUB, gwoos.OPERATOR \n" +
+        String concatOperator = "+";
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            concatOperator = "||";
+        }
+        sql.append("SELECT ai.loginId, ai.FIRSTNAME " + concatOperator + " ' ' " + concatOperator + " ai.LASTNAME as OPERATOR_NAME ,gwoos.OPERATION_CODE , gwoos.WORK_ORDER ,  gwo.PART_NUMBER, gwoos.STEP_ORDER, gwoos.STEP_ORDER_SUB, gwoos.OPERATOR \n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS gwoos  \n" +
                 "INNER JOIN (\n" +
                 "    SELECT OPERATOR , MAX(STEP_SN) STEP_SN \n" +
@@ -120,9 +124,9 @@ public class SFEDashboardDAO extends BaseDAO {
                 "\n" +
                 "LEFT join AC_IDS ai on ai.LOGINID = gwoos.OPERATOR \n" +
                 "LEFT JOIN AC_IDS_BUM aib on aib.LOGINID = gwoos.OPERATOR\n" +
-                "LEFT  JOIN G_WORK_ORDERS gwo on gwo.WORK_ORDER = gwoos.WORK_ORDER  AND gwoos.ROUTE_REV = gwo.ROUTE_REV  \n" +
+                "LEFT  JOIN G_WORK_ORDERS gwo on gwo.WORK_ORDER = gwoos.WORK_ORDER  AND gwoos.ROUTE_REV <= gwo.ROUTE_REV" +
+                " AND gwoos.BUSINESS_UNIT = gwo.BUSINESS_UNIT  \n" +
                 "WHERE aib.SUPERVISOR =:loginId ");
-
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
@@ -153,7 +157,11 @@ public class SFEDashboardDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
 
-        sql.append("select ai.LOGINID , ai.FIRSTNAME + ' ' + ai.LASTNAME as OPERATOR_NAME from AC_IDS ai \n" +
+        String concatOperator = "+";
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            concatOperator = "||";
+        }
+        sql.append("select ai.LOGINID , ai.FIRSTNAME " + concatOperator + " ' ' " + concatOperator + " ai.LASTNAME as OPERATOR_NAME from AC_IDS ai \n" +
                 "LEFT JOIN AC_IDS_BUM aib on ai.LOGINID = aib.LOGINID \n" +
                 "WHERE aib.SUPERVISOR =:loginId");
 

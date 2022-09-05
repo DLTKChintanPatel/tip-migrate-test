@@ -1,4 +1,4 @@
-// LINT_TAG 55655AD98D6B878B4CDDE423D915403D34719BAF47DEFD87D1403622B6349D2F
+// LINT_TAG 10FD0ACD0DFEAC5C4E9F9E4A51CBEFE41D95D78DE9FA47585E9A1562F4E9CFE5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -167,7 +167,8 @@ public class ChangeManagementDAO extends BaseDAO{
             sql.append("    CM_RECORD.NC_NUM, \n");
             sql.append("    CM_RECORD.CHANGE_CLASSIFICATION, \n");
             sql.append("    CM_RECORD.CHANGE_DISPOSITION, \n");
-            sql.append("    CM_RECORD.CHANGE_PRIORITY \n");
+            sql.append("    CM_RECORD.CHANGE_PRIORITY, \n");
+            sql.append("    G_PROJECT.PROJECT_DESC \n");
 
             if (showDetail) {
                 sql.append(", \n");
@@ -207,6 +208,7 @@ public class ChangeManagementDAO extends BaseDAO{
                 sql.append("LEFT JOIN CM_TASK_PLAN ON (CM_RECORD.CMSN = CM_TASK_PLAN.CMSN \n");
                 sql.append("        AND CM_RECORD.BUSINESS_UNIT = CM_TASK_PLAN.BUSINESS_UNIT) \n");
             }
+            sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = CM_RECORD.CM_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
             sql.append("WHERE 1=1 \n");
             boolean getRecordWithOnlyCmsnCondition = cmsn != 0;
             if (getRecordWithOnlyCmsnCondition) {

@@ -1,4 +1,4 @@
-// LINT_TAG B50CF2EC96BD9EAF4CF08087AC91F3D897421E078070BCBBB6279B2DEF836714
+// LINT_TAG AB194A57459ABC18BFC8D65EF96BAAF161D16AF5982BF7F665CB1EB70C48AAC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5127,7 +5127,10 @@ public class CommonCodeMaintService {
             GtCommCrit comCrit = gtCommCritDAO.getCommonCalibration(toCrit.getCritCode(), businessUnits);
             gtCommToCritResponseDTO.setCritCode(toCrit.getCritCode());
             gtCommToCritResponseDTO.setCritCodeOrder(toCrit.getCritCodeOrder());
-            gtCommToCritResponseDTO.setCritCodeDesc(comCrit.getCritDesc());
+            gtCommToCritResponseDTO.setGtCommToCritPk(toCrit.getGtCommToCritPk());
+            if (comCrit != null)  {
+                gtCommToCritResponseDTO.setCritCodeDesc(comCrit.getCritDesc());
+            }
             gtCommToCritResponseDTO.setCommRefNum(toCrit.getCommRefNum());
             gtCommToCritResponseDTO.setBusinessUnit(toCrit.getBusinessUnit());
 
@@ -5166,11 +5169,11 @@ public class CommonCodeMaintService {
                     gtCommCritDAO.deleteObject(gtCommToCrit);
                 } else {
                     // PropertyHelper.copyProperties(gtCommToCritRequest, gtCommToCrit);
-                    gtCommToCrit.setCommRefNum(commRefNum);
-                    gtCommToCrit.setCritCode(gtCommToCritRequest.getCritCode());
-                    gtCommToCrit.setCritCodeOrder(gtCommToCritRequest.getCritCodeOrder());
-                    gtCommToCrit.setBusinessUnit(gtCommToCritRequest.getBusinessUnit());
-
+//                    gtCommToCrit.setCommRefNum(commRefNum);
+//                    gtCommToCrit.setCritCode(gtCommToCritRequest.getCritCode());
+//                    gtCommToCrit.setCritCodeOrder(gtCommToCritRequest.getCritCodeOrder());
+//                    gtCommToCrit.setBusinessUnit(gtCommToCritRequest.getBusinessUnit());
+                    gtCommToCrit = new GtCommToCrit(gtCommToCritRequest.getGtCommToCritPk(), commRefNum, gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCritCodeOrder(), gtCommToCritRequest.getBusinessUnit());
                     gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommToCrit, gtCommToCritRequest.isIsNew());
                 }
                 copyProperties(req, response);

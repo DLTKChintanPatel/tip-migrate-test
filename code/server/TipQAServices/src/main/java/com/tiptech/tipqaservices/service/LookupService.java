@@ -599,10 +599,11 @@ public class LookupService {
     public FindAssigneeResponseDTO findAssignee(FindAssigneeRequestDTO req) {
         FindAssigneeResponseDTO response = new FindAssigneeResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        boolean isActiveSupplierBySiteCode = userInfo.isActivateSupplierBySiteCode();
         List<AssigneeRecordDataDTO> assigneeList = new ArrayList<>();
         if (req.isIsSearchByPerson()) {
 
-            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req);
+            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req, isActiveSupplierBySiteCode);
             for (Object[] personRecord : personList) {
                 AssigneeRecordDataDTO assigneeData = new AssigneeRecordDataDTO();
                 assigneeData.setDepartmentNumber((String) personRecord[0]);

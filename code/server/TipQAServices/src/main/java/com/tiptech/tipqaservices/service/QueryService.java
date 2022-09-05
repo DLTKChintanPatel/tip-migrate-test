@@ -1,4 +1,4 @@
-// LINT_TAG DA80868A8E4B465A0148635C04A3200BCEE0AAB134BC29800025FB67910A8D49
+// LINT_TAG EAE4A55DF7272CFA5226A45C44BD355C598A5E7B0045DE5A3B8927FFD4587DB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,6 +109,9 @@ public class QueryService {
     SecurityDAO securityDAO;
 
     @Autowired
+    private DashboardService dashboardService;
+
+    @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
 
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
@@ -183,7 +186,7 @@ public class QueryService {
         response.setFields(temp.getFields());
         response.setOperations(temp.getOperations());
         response.setQuickFields(temp.getQuickFields());
-
+        response.setSpecialHandlingMaps(dashboardService.getSpecialHandlingTableAndColumnNames(req.getQueryType()));
         return response;
     }
 
@@ -670,6 +673,14 @@ public class QueryService {
         String opGroup = op.getqOpGroupName();
         List value = crit.getCriteriaValue();
 
+        // Do for Case insensitive query for summary field
+        if ("SUMMARY".equals(field.getDisplayKey()) && value != null && value.size() > 0) {
+            template = template.replaceAll("col", "LOWER(col)");
+            for (int index = 0; index < value.size(); index++) {
+                value.set(index, value.get(index).toString().toLowerCase());
+            }
+        }
+
         //For checkbox datasegment false check includes both false and null
         if("tfOnly".equals(opGroup) && "E".equals(value.get(0))) {
             String eitherCheck = template.replace("snip", "snip2");
@@ -711,15 +722,7 @@ public class QueryService {
                     String jtext = join.getJoinText();
                     varCnt++;
                     String tName = "CTAB" + Integer.toString(varCnt);
-                    jtext = jtext.replace("%1%", tName);
-                    jtext = jtext.replace("%2%", parts[2]);
-                    jtext = jtext.replace("%3%", parts[3]);
-                    if(jtext.contains("%4%")) {
-                        String tName2 = "CTAB" + Integer.toString(varCnt) + "_2";
-                        String selectQuery = getSelectQueryForCustomData(parts, tName, tName2);
-                        jtext = jtext.replaceAll("%4%", selectQuery);
-                    }
-                    jtext = jtext.replace(" GER", " GER" + varCnt);
+                    jtext = getCustomJoinText(jtext,tName,varCnt,parts);
 
                     join.setJoinText(jtext);
                     if(jtext.contains(tName)) {
@@ -1481,7 +1484,7 @@ public class QueryService {
         }
     }
 
-    private String getSelectQueryForCustomData(String[] parts, String tName, String tName2) {
+    public String getSelectQueryForCustomData(String[] parts, String tName, String tName2) {
         String tableName = parts[0];
         String colName = getModuleSpecificCustomDataColName(tableName);
         List<String> tablesWithoutScreenName = new ArrayList<>();
@@ -1549,5 +1552,17 @@ public class QueryService {
                 break;
         }
         return columnName;
+    }
+    public String getCustomJoinText(String jtext,String tName,int varCnt,String[] parts) {
+        jtext = jtext.replace("%1%", tName);
+        jtext = jtext.replace("%2%", parts[2]);
+        jtext = jtext.replace("%3%", parts[3]);
+        if (jtext.contains("%4%")) {
+            String tName2 = "CTAB" + Integer.toString(varCnt) + "_2";
+            String selectQuery = getSelectQueryForCustomData(parts, tName, tName2);
+            jtext = jtext.replaceAll("%4%", selectQuery);
+        }
+        jtext = jtext.replace(" GER", " GER" + varCnt);
+        return jtext;
     }
 }

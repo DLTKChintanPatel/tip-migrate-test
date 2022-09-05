@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.RskEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO;
@@ -20,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -230,6 +232,9 @@ public class RiskManagementService extends BaseDAO {
 
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private ProjectDAO projectDAO;
 
     public RskListResponseDTO queryRskList(QueryRequestDTO request) throws Throwable {
         RskListResponseDTO response = new RskListResponseDTO();
@@ -686,6 +691,14 @@ public class RiskManagementService extends BaseDAO {
                 additionalInfoDTO.setPartDescription(gItem.getPartDesc());
             }
         }
+
+        if (!isNullorEmpty(rskRecord.getRskProject())) {
+            GProject gProject = projectDAO.getProject(rskRecord.getRskProject(), businessUnitList);
+            if(gProject != null) {
+                additionalInfoDTO.setRskProjectDesc(gProject.getProjectDesc());
+            }
+        }
+        
         return additionalInfoDTO;
     }
 

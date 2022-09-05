@@ -1,4 +1,4 @@
-// LINT_TAG 2136C38CA03CC55BB039786EED4795B8CA8B6081B9BEE4E7B4C11253E1420113
+// LINT_TAG 1F475DD6BE63CB984F0F2182D75253CFD78B495225BB78D28DFF8ED7203137C0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -303,7 +303,7 @@ public class TCMWORelationsService {
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                results.add(new MaterialInfoQueryResultDTO(raw));
+                results.add(new MaterialInfoQueryResultDTO(raw, null));
             }
 
             result = new WOMaterialInfoResponseDTO(parentWorkOrder, currentDate);
@@ -398,7 +398,7 @@ public class TCMWORelationsService {
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                results.add(new MaterialInfoQueryResultDTO(raw));
+                results.add(new MaterialInfoQueryResultDTO(raw, null));
             }
 
             result = new WOMaterialInfoResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
@@ -456,15 +456,20 @@ public class TCMWORelationsService {
 
         sql.add("FROM IM_MATERIAL_ALLOCATION");
 
+        sql.add(" LEFT JOIN SN_LOWER_LEVEL ")
+                .add(" ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
+
         sql.add("LEFT JOIN TCM_INVENTORY ON (")
                 .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER")
                 .add("AND")
-                .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
+                .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT")
+                .add("AND")
+                .add("TCM_INVENTORY.PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER)");
 
         sql.add("LEFT JOIN TCM_TRANSACTION ON (")
-                .add("TCM_TRANSACTION.TRANSACTION_SN  = TCM_INVENTORY.TRANSACTION_SN")
+                .add("TCM_TRANSACTION.TRANSACTION_SN  = IM_MATERIAL_ALLOCATION.TRANSACTION_SN")
                 .add("AND")
-                .add("TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
+                .add("TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
 
         sql.add("LEFT JOIN RI_PO_LINE_ITEM ON (")
                 .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
@@ -481,24 +486,28 @@ public class TCMWORelationsService {
         sql.add("LEFT JOIN G_ITEM_MASTER ON (")
                 .add("TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER")
                 .add("AND")
-                .add("G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT)");
+                .add("G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
 
 
         sql.add("WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder")
                 .add("AND")
                 .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN (:businessUnits)");
+
+        sql.add(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) ")
+                .add("FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
         ViewAllocationResponseDTO result = new ViewAllocationResponseDTO();
         Session session = factory.openSession();
         try {
             NativeQuery query = session.createNativeQuery(sql.toString());
-
+             List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+            query.setParameterList("businessUnitList", businessUnitList);
 
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                results.add(new MaterialInfoQueryResultDTO(raw));
+                results.add(new MaterialInfoQueryResultDTO(raw, userInfo.getLoginId()));
             }
 
             result = new ViewAllocationResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
@@ -525,14 +534,8 @@ public class TCMWORelationsService {
                     isCured = false;
                 }
             }
-            if(isCured) {
-                result.setCured(isCured);
-                return result;
-            }
-
-            result.setCured(false);
+            result.setCured(isCured);
             result.setEarliestNonCuredAt(results.stream()
-                    .filter(k -> Objects.isNull(k.getAuthor()) || k.getAuthor().isEmpty())
                     .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
                     .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
                     .map(k -> k.getRoomExpiresAt().getTime())

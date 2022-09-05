@@ -1,4 +1,4 @@
-// LINT_TAG 256443D9E22FDF2A2B444152D75764B6965F52CB486AC10A04935C1B460F9A9A
+// LINT_TAG A5BE6EFA5C995FAE31B7153908F154B668588EF49E8E4FA2D5D1F2A80E6BD5C0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -380,9 +380,12 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS,  ");
         sql.append("                 TCM_WO_RELATION.P_NAME  ");
         sql.append(" FROM   IM_MATERIAL_ALLOCATION  ");
+        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("               ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
         sql.append("        JOIN TCM_INVENTORY  ");
         sql.append("          ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER  ");
         sql.append("             AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT  ");
+        sql.append("             AND SN_LOWER_LEVEL.LL_PART_NUMBER = TCM_INVENTORY.PART_NUMBER  ");
         sql.append("        LEFT JOIN TCM_TRANSACTION  ");
         sql.append("          ON IM_MATERIAL_ALLOCATION.TRANSACTION_SN = TCM_TRANSACTION.TRANSACTION_SN  ");
         sql.append("             AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT  ");
@@ -406,6 +409,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
+        sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
+                "FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
 //        sql.append("        AND TCM_INV_STAT.PREVENT_CHECK_OUT = 'F'  ");
 //        if("F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
 //            sql.append("        AND TCM_INV_STAT.PRE_RELEASE = 'F'  ");
@@ -448,6 +453,25 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.EQ, "statusType", "OUT"));
         return querySingle(TcmTransaction.class, conditions); // there will be only one active transaction out record for an inventory item number
+    }
+
+    public TcmTransaction getHighestSnTcmTransactionRecord(String inventoryItemNumber, String workOrder, String partNumber, List<String> buList, String statusType) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        if(!StringHelper.isNullorEmpty(workOrder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, "workOrder", null));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        if(!StringHelper.isNullorEmpty(statusType)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "statusType", statusType));
+        }
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "transactionSn"));
+        List<TcmTransaction> responseList = queryList(TcmTransaction.class, conditions, orderConditions);
+        return responseList != null && !responseList.isEmpty() ? responseList.get(0) : null;
     }
     
     public TcmTransaction getTcmTransactionRecordByTransactionSn(Long transactionSn, List<String> buList) {
@@ -546,7 +570,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append(" 	TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
         sql.append(" 	TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
-        sql.append("    TCM_INVENTORY.REMAINING_ROOM_MINUTES");
+        sql.append("    TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append(" 	TCM_TRANSACTION.WORK_ORDER ");
         sql.append(" FROM TCM_TRANSACTION  ");
         sql.append(" JOIN TCM_INVENTORY ON  ");
         sql.append(" 	TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");

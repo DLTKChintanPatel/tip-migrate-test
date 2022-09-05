@@ -1,4 +1,4 @@
-// LINT_TAG 4BFC5597FCC830C21198C251394CE008741429B40C3344175F436CE50505A661
+// LINT_TAG A34B1A416265AEEBC78486C651A09528DF9DA983A909AC7230E4C47975C20E1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -282,4 +282,39 @@ public class UtilDAO extends BaseDAO {
         return joinQuery;
     }
 
+    public boolean canRunSchedulerServices(String serverName, List<String> buList) {
+        StringBuffer queryStr = new StringBuffer(11000);
+        Session session = sessionFactory.getCurrentSession();
+        queryStr.append("SELECT \n");
+        if(!ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            queryStr.append(" TOP 1 ");
+        }
+        queryStr.append(" AGENT_SERVER ");
+        queryStr.append(" FROM G_BUSINESS_UNIT BU\n");
+        queryStr.append(" JOIN G_BUSINESS_UNIT_EXT BU_EXT ON BU.BUSINESS_UNIT = BU_EXT.BUSINESS_UNIT AND BU.BUSINESS_UNIT_REV = BU_EXT.BUSINESS_UNIT_REV\n");
+        queryStr.append(" WHERE BU.BUSINESS_UNIT_REV = (\n");
+        queryStr.append("    SELECT MAX(BUSINESS_UNIT_REV) FROM G_BUSINESS_UNIT BU_INNER WHERE BU_INNER.BUSINESS_UNIT = BU.BUSINESS_UNIT GROUP BY BUSINESS_UNIT\n");
+        queryStr.append(" )\n");
+        queryStr.append(" AND BU.BUSINESS_UNIT IN (:buList) and BU_EXT.AGENT_SERVER IS NOT NULL");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            queryStr.append(" AND ROWNUM < 2 ");
+        }
+        queryStr.append(" ORDER BY BU.BUSINESS_UNIT\n");
+        NativeQuery query = session.createNativeQuery(queryStr.toString());
+        query.setParameterList("buList", buList);
+
+        String serverOfTopBusinessUnit = (String)query.uniqueResult();
+        return (serverName.equals(serverOfTopBusinessUnit));
+    }
+    
+    //Returns the sql condition to check whether specified field is null or empty
+    //the sql can be used as first condition after where clause ,
+    //otherwise the calling method needs to prepend "AND" clause to add the condition with other conditions
+    public String getFieldNameNullOrEmptyCheckSql(String fieldName) {
+        String nullOrEmptyCheckSql = "  " + fieldName + " IS NOT NULL \n";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            nullOrEmptyCheckSql += "    AND " + fieldName + " <> '' \n";
+        }
+        return nullOrEmptyCheckSql;
+    }
 }

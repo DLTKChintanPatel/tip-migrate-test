@@ -1,4 +1,4 @@
-// LINT_TAG 7D9D8A4D1C98279026EFE3EC6011423F33722079459DF105848B3E3C0D20CE9
+// LINT_TAG E09E0831DED3A589A9850CCC0EAB6023DC2ABE60FAC5CD52B9C26097EF9D4672
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -113,6 +114,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgClauseCode> stgClauseCodeData;
     private List<StgAltItem> stgAltItemData;
     private List<STGInventoryTransaction> stgInvTransactionData;
+    private List<ExternalClockData> externalClockDataList;
 
 
     public List<StgNcHeader> getStgNcHeaderData() {
@@ -540,5 +542,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgInvTransactionData(List<STGInventoryTransaction> stgInvTransactionData) {
         this.stgInvTransactionData = stgInvTransactionData;
+    }
+
+    public List<ExternalClockData> getExternalClockDataList() {
+        return externalClockDataList;
+    }
+
+    public void setExternalClockDataList(List<ExternalClockData> externalClockDataList) {
+        this.externalClockDataList = externalClockDataList;
     }
 }

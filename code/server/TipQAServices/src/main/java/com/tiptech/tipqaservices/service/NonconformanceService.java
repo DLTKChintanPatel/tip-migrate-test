@@ -1,4 +1,4 @@
-// LINT_TAG A2D87D97128067CA4865DB2735AC7785A4477F431768DCF044072AB4A8F25061
+// LINT_TAG B8E104576A56D5F056F105176F4C1682F8E5A785F8908684194D35BAD6EB43AE
 
 package com.tiptech.tipqaservices.service;
 
@@ -5094,7 +5094,7 @@ public class NonconformanceService {
                 approvalsWithoutDuplicates.add(approvalGroups.getApprovalGroup());
             }
             if(!approvalsWithoutDuplicates.contains(approvalGroups.getApprovalGroup()) &&
-                    (approvalGroups.getLocateCode().equals("") || (aNonconformance.getNcLocation() != null && aNonconformance.getNcLocation().equals(approvalGroups.getLocateCode())))) {
+                    ((approvalGroups.getLocateCode() != null && approvalGroups.getLocateCode().equals("")) || (aNonconformance.getNcLocation() != null && aNonconformance.getNcLocation().equals(approvalGroups.getLocateCode())))) {
                 NcAppr ncAppr = new NcAppr();
                 ncAppr.setNcsn(aNonconformance.getNcsn());
                 ncAppr.setPresp(approvalGroups.getApprovalGroup());
@@ -6222,8 +6222,8 @@ public class NonconformanceService {
         if(isNew) {
             nclineUpdate = updatesNcline;
         }
-        if((isNew && !isNullorEmpty(nclineUpdate.getDisposition())) || (!isNew && !isNullorEmpty(updatesNcline.getDisposition())
-                && !updatesNcline.getDisposition().equals(fetchedNcline.getDisposition()) && "F".equals(ncType.getActivateDis())))
+        if(((isNew && !isNullorEmpty(nclineUpdate.getDisposition())) || (!isNew && !isNullorEmpty(updatesNcline.getDisposition())
+                && !updatesNcline.getDisposition().equals(fetchedNcline.getDisposition()))) && "F".equals(ncType.getActivateDis()))
                 {
             GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(updatesNcline.getDisposition(), businessUnitList);
             if (gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain()) && (null != updatesNcline.getChildDocNcsn() && updatesNcline.getChildDocNcsn() == 0) && "F".equals(ncType.getActivateDis())) {
@@ -7862,14 +7862,16 @@ public class NonconformanceService {
     public NonconformListResponseDTO getNonconformList(NonconformListRequestDTO req){
         NonconformListResponseDTO response = new NonconformListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
- 
-        List<NcSerialMaster> serialMasterList = nonconformanceDAO.getNcPerSerials(req.getSerialNumber(), businessUnits);
+        GItemMaster part = getItemMaster(req.getPartNumber(), req.getBusinessUnit());
+        String partNumber = !isNull(part) && "P".equals(part.getSerialNumberUniqueness()) ? part.getPartNumber() : null;
+        List<NcSerialList> serialMasterList = nonconformanceDAO.getNcSerialList(businessUnits, partNumber, req.getSerialNumber());
         List<Long> ncsnList = new ArrayList<>();
-        for (NcSerialMaster serialMasterList1 : serialMasterList) {
+        for (NcSerialList serialMasterList1 : serialMasterList) {
             ncsnList.add(serialMasterList1.getNcsn());
         }
         if(ncsnList.size() > 0){
             response.setNcList(nonconformanceDAO.getNonconformList(ncsnList, req.getBusinessUnit()));
+            response.setSerialMasterList(serialMasterList);
         }
         
         return response;

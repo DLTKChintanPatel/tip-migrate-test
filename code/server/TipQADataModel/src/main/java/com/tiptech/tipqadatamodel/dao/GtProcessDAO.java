@@ -1,4 +1,4 @@
-// LINT_TAG 290AFD1300284DBC14CC257B074299EDDD45D1C1DCDCBB75710AC123DFFB43D8
+// LINT_TAG 9F7547C0F7C038099475DFEB5F71D2F905504E04F4C6D64467DFF684D0F9ABFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -612,7 +612,7 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("GT_CAL_RECORD.HUMIDITY, \n");
         sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM \n");
         sql.append("FROM GT_MASTER \n" );
-        sql.append("LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) ");
+        sql.append("LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM AND GT_MASTER.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) ");
         if (isGtsn) {
             sql.append("WHERE GT_CAL_RECORD.GTSN = :gtsn \n");
         }

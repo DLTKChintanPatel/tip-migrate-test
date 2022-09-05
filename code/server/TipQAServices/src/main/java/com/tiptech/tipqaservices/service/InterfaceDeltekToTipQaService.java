@@ -1,4 +1,4 @@
-// LINT_TAG F698AB1E02DF4D35618C3DEFDAC56FC6581C000E592D74FD71602F36D7234EBA
+// LINT_TAG 3B25E3F0E589C8F974BB14704B3B199740E727D84CA90FA7B87BBEDFD6638531
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,12 +80,7 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
-import com.tiptech.tipqadatamodel.util.AgentLog;
-import com.tiptech.tipqadatamodel.util.AgentUtil;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.*;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -232,6 +227,17 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return true;
     }
 
+    private StgWorkOrder getWorkOrderInSystem(String workOrder, String businessUnit) {
+        StgWorkOrder workOrderInSystem = null;
+        StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, workOrder, "A");
+        workOrderInSystem = stgWorkOrder;
+        if(isNull(stgWorkOrder)) {
+            GWorkOrders gWorkOrders = stgWorkOrderDAO.getWorkOrder(businessUnit, workOrder);
+            workOrderInSystem = new StgWorkOrder(); //Should be a facade instead of StgWO object. TODO - in future and not 2 days before hotfix.
+            PropertyHelper.copyProperties(gWorkOrders, workOrderInSystem);
+        }
+        return workOrderInSystem;
+    }
 
     @Override
     public Boolean processAgentBom(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
@@ -752,7 +758,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         logger.trace("About to save the WO record in STG WORK_ORDER Table : "+ stgWorkOrder);
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logs);
                         logger.trace("About to process WO Subagent as lot code. And the STG WO Save response is : "+ response);
-                        processSubAgentWoAsLotCode(snSetup, stgWorkOrder, interfaceAgentLogDTO);
+                        processSubAgentWoAsLotCode(snSetup, stgWorkOrder, interfaceAgentLogDTO, agentOptions);
                         logger.trace("Done reviewing and processing WO Subagent as lot code and about to review and process WOSNAssign");
                         // WO SN Assign
                         if (agentOptions != null && agentOptions.activateWorkOrderSNAssign != null && agentOptions.activateWorkOrderSNAssign && isNull(subAgentWorkOrder)) {
@@ -870,19 +876,19 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         boolean shouldProcessRecord = populateBomUpperFormView(bomUpper, upperQueryResult, agentInfo, logId, logs);
                         if(shouldProcessRecord) {
                             String workOrder = bomUpper.getWorkOrder();
-                            boolean isWorkOrderExist = isWorkOrderExist(workOrder, agentInfo.getBusinessUnit());
+                            /*boolean isWorkOrderExist = isWorkOrderExist(workOrder, agentInfo.getBusinessUnit());
                             if (!isWorkOrderExist) {
-    //                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-    //                                    "Work Order BOM record coming to the interface before Work Order", logs);
-    //                            continue;
-//                                processAgentWorkOrder(agentInfo, logId, workOrder);
+                                continue;
+                            }*/
+                            StgWorkOrder workOrderObjectInSystem = getWorkOrderInSystem(workOrder, agentInfo.getBusinessUnit());
+                            if (isNull(workOrderObjectInSystem)) {
                                 continue;
                             }
                             bomUpper.generateDefaultValues(agentInfo);
                             bomUpper.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                             hostRecordDate = bomUpper.getHostLastModifiedDate();
                             stgBomDAO.saveBomUpper(bomUpper, true, logId, agentInfo, logs);
-                            processWorkOrderBomLower(agentInfo, logId, agentOptions, logs, workOrder, lowerViewName, bomUpper.getBomUpperId());
+                            processWorkOrderBomLower(agentInfo, logId, agentOptions, logs, workOrderObjectInSystem, lowerViewName, bomUpper.getBomUpperId());
                             if (!isNull(hostRecordDate) && !isNull(currentDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                                 currentDate = hostRecordDate;
                             }
@@ -907,7 +913,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
 
-    private void populateBomLowerIdFromView(StgBomLower stgBomLower, Object[] lowerQueryResult) {
+    private void populateBomLowerIdFromView(StgWorkOrder workOrderInSystem, StgBomLower stgBomLower, Object[] lowerQueryResult) {
         if(lowerQueryResult != null && lowerQueryResult.length > 0) {
             Number llOrder = (Number) lowerQueryResult[0];
             if(llOrder != null) {
@@ -948,11 +954,24 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             stgBomLower.setPhantomNextAssembly(StringHelper.getStringValueFromQueryResult(lowerQueryResult[29]));
             stgBomLower.setEcpNumber((lowerQueryResult[30] != null) ? String.valueOf(lowerQueryResult[30]) : null);
             stgBomLower.setLlCustMtsn((lowerQueryResult[31] != null) ? Long.valueOf(String.valueOf(lowerQueryResult[31])) : null);
+
+            if("A".equalsIgnoreCase(stgBomLower.getLlQtyType()) &&
+                    stgBomLower.getLlQuantity() != null && workOrderInSystem.getOrderQty() != null &&
+                    (BigDecimal.ZERO.compareTo(workOrderInSystem.getOrderQty()) != 0)) {
+                /**
+                 * Quantity Type explanation below :
+                 *      A = 'Quantity Per Assembly' - Number of components required to make 1 assembly
+                 *      R = 'Quantity As Required' - Always '0' by default, adjusted during manufacturing as component is needed.
+                 *      O = 'Quantity Per Order' - A fixed number of components this assembly will require in total.
+                 */
+                BigDecimal correctLLQty = stgBomLower.getLlQuantity().divide(workOrderInSystem.getOrderQty());
+                stgBomLower.setLlQuantity(correctLLQty);
+            }
         }
     }
 
     public Boolean processWorkOrderBomLower(AgentInfoDTO agentInfo, long logId, DeltekToQAOptions agentOptions, List<AgentLogDTO> logs,
-                                            String workOrder,String viewName, long bomUpperId) {
+                                            StgWorkOrder workOrder,String viewName, long bomUpperId) {
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "Started Work Order Bom Lower", logs);
         Boolean response = false;
@@ -964,7 +983,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     StgBomLower stgBomLower = new StgBomLower();
                     stgBomLower.generateDefaultValues(agentInfo);
                     stgBomLower.setBomUpperId(bomUpperId);
-                    populateBomLowerIdFromView(stgBomLower, lowerQueryResult);
+                    populateBomLowerIdFromView(workOrder, stgBomLower, lowerQueryResult);
                     response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
                 }
             }
@@ -1282,7 +1301,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgSerialAssign.setHostLastImportDate(dateUtils.getCurrentUTCDate());
     }
 
-    public Boolean processSubAgentWoAsLotCode(SnSetup snSetup, StgWorkOrder workOrder, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    public Boolean processSubAgentWoAsLotCode(SnSetup snSetup, StgWorkOrder workOrder, InterfaceAgentLogDTO interfaceAgentLogDTO,
+                                              DeltekToQAOptions agentOptions) throws Exception {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
@@ -1298,6 +1318,18 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     (itemMaster != null) && "T".equals(itemMaster.getConfigurationRequired()) &&
                     "T".equals(itemMaster.getTraceByLotCode()) &&
                     "F".equals(itemMaster.getTraceBySerialNumber());
+
+            //if the parameters are set to run the lot code agent, we need to check to make sure we are not bringing the
+            //traceability from the host.  If traceability is coming from the host, we should use that and not run the
+            //lot code agent logic
+            if (shouldRunLotCodeAgent) {
+                SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+                String viewStr = "TIPQA_WO_TRANSACT_ASSIGN_V";
+                String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
+                List<Object[]> hostSnAssignExists = interfaceDeltekToTipQaDAO.getHostSnAssignExists(sessionFactoryDeltek, agentOptions,
+                        viewName, agentInfo, workOrder.getWorkOrder(), workOrder.getPartNumber());
+                shouldRunLotCodeAgent = hostSnAssignExists == null || hostSnAssignExists.isEmpty();
+            }
 
             if (shouldRunLotCodeAgent) {
                 StgSerialAssign stgSerialAssign = new StgSerialAssign();

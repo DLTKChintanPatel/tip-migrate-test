@@ -1,4 +1,4 @@
-// LINT_TAG BAE00A9307F2F697028B15730DAA760CF6FD69B70353F1F24ACE51740893D1FF
+// LINT_TAG 88196C72B575711DAC76D9A2F59EC46028A9F4EFE26A4487AAF9BBB10E6F153E
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -55,7 +55,7 @@ public class ViewTransactionDTO {
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date coolerExpirationDate;
-    
+    private String workOrder;
     
     //RI_PO_LINE_ITEM
     private String supplier;
@@ -137,6 +137,7 @@ public class ViewTransactionDTO {
         this.revisedBy = (String) element[i++];
         this.roomTemperatureExpirationDate = (Date) element[i++];
         this.coolerExpirationDate = (Date)element[i++];
+        this.workOrder = (String)element[i++];
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }

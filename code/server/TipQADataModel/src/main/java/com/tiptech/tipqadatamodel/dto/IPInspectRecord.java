@@ -114,6 +114,7 @@ public class IPInspectRecord {
 
     private String comments;
     private Long auditCommentsMtsn;
+    private String projectDesc;
 
     public IPInspectRecord () {
     }
@@ -748,5 +749,13 @@ public class IPInspectRecord {
 
     public void setAuditCommentsMtsn(Long auditCommentsMtsn) {
         this.auditCommentsMtsn = auditCommentsMtsn;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
     }
 }

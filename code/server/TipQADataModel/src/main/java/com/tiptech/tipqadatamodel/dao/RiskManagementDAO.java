@@ -161,7 +161,8 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_LOW_COLOR, \n");
             sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_MED_COLOR, \n");
             sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_HIGH_COLOR, \n");
-            sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_EXTR_COLOR");
+            sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_EXTR_COLOR, \n");
+            sql.append("    G_PROJECT.PROJECT_DESC \n");
 
             // handle selection additions here
             // TODO: we are not handling custom data in query builder properly
@@ -193,6 +194,7 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (RSK_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RSK_RECORD.RSK_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
             sql.append("LEFT JOIN CORRECT ON RSK_TASK_PLAN.CANUMBER = CORRECT.CANUMBER AND RSK_TASK_PLAN.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RSK_RECORD.RSK_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
             sql.append("WHERE 1=1 \n");
             boolean getRecordWithOnlyRsksnCondition = rsksn != 0;
             if(getRecordWithOnlyRsksnCondition) {

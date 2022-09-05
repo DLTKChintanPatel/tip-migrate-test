@@ -1,4 +1,4 @@
-// LINT_TAG D0C30A0B6AF27E57D518A76EB6A5E2126D7FE90F350A523134EAE9152A3D733
+// LINT_TAG 77A7846B0EAAEED98C01CEF0280622FB73B105C4FB03290063AA5AD341ACD7F8
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -17,4 +17,5 @@ public class MaterialInfoRequestDTO extends BaseRequestDTO {
     private String businessUnit;
     private List<String> transactionIdList;
     private List<String> transactionOutSnList;
+    private String transactionType;
 }

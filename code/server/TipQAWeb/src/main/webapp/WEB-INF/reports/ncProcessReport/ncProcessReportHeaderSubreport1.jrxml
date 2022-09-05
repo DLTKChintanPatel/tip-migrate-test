@@ -12,10 +12,13 @@
 	<field name="ncStatus" class="java.lang.String"/>
 	<field name="ncWhoResp" class="java.lang.String"/>
 	<field name="ncInspector" class="java.lang.String"/>
+	<field name="ncWhoRespName" class="java.lang.String"/>
+	<field name="ncWhoInspName" class="java.lang.String"/>
+	<field name="businessUnit" class="java.lang.String"/>
 	<field name="revision" class="java.lang.String"/>
 	<field name="ncQtyNc" class="java.math.BigDecimal"/>
 	<detail>
-		<band height="46" splitType="Stretch">
+		<band height="101" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout"/>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="76" y="0" width="75" height="20" isPrintWhenDetailOverflows="true" uuid="15e7355f-cdda-4e0d-8cd2-c64af1e0ed0c"/>
@@ -54,14 +57,14 @@
 				<textFieldExpression><![CDATA[$F{ncStatus}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="230" y="27" width="48" height="19" isPrintWhenDetailOverflows="true" uuid="60b4c07b-64e5-4ac5-a94c-e225ddb5852d"/>
+				<reportElement positionType="Float" x="230" y="51" width="75" height="19" isPrintWhenDetailOverflows="true" uuid="60b4c07b-64e5-4ac5-a94c-e225ddb5852d"/>
 				<textElement>
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncWhoResp}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="361" y="26" width="75" height="20" isPrintWhenDetailOverflows="true" uuid="d4773a21-a132-486b-8504-27fc0e2f7186"/>
+				<reportElement positionType="Float" x="230" y="26" width="75" height="20" isPrintWhenDetailOverflows="true" uuid="d4773a21-a132-486b-8504-27fc0e2f7186"/>
 				<textElement>
 					<font size="9"/>
 				</textElement>
@@ -96,19 +99,38 @@
 				<text><![CDATA[Status]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="160" y="26" width="70" height="20" uuid="b377b56f-6786-4e80-b441-ac8e176d5dca"/>
+				<reportElement x="160" y="50" width="70" height="20" uuid="b377b56f-6786-4e80-b441-ac8e176d5dca"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Assigned To]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="285" y="26" width="70" height="20" uuid="49b87704-3c44-4ed2-b2ff-4d118e5300d9"/>
+				<reportElement x="160" y="26" width="70" height="20" uuid="49b87704-3c44-4ed2-b2ff-4d118e5300d9"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Author]]></text>
 			</staticText>
+			<textField>
+				<reportElement x="314" y="26" width="161" height="20" uuid="84665005-f968-4be9-9172-290e0bf5034a"/>
+				<textFieldExpression><![CDATA[$F{ncWhoInspName}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="314" y="51" width="161" height="19" uuid="04417997-93c5-4307-a620-1a45afc52612"/>
+				<textFieldExpression><![CDATA[$F{ncWhoRespName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="400" y="80" width="80" height="21" uuid="684bd7f0-8de5-4478-aa86-ba23b374bd00"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Business Unit]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="490" y="80" width="81" height="21" uuid="b3a7cd2c-01ef-45f4-8dc8-42ab0ceed375"/>
+				<textFieldExpression><![CDATA[$F{businessUnit}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>

@@ -1,4 +1,4 @@
-// LINT_TAG 1FB624171313A495D1647B5820610C7E13FE505D3B3E4104936B997ABA0A6915
+// LINT_TAG C0AE531AEF64AB6B27DCA6A45E5CD82132E1D6E8A38D2A60006F4DF2811A1D46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.LicenseDAO;
+import com.tiptech.tipqadatamodel.dao.LoggedInUsersDAO;
 import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -49,6 +50,9 @@ public class LicenseService {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private LoggedInUsersDAO loggedInUsersDAO;
 
     public LicenseResponseDTO verifyLicense(LicenseRequestDTO licenseRequestDTO, String absoluteContextPath, String sessionId) throws Exception {
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
@@ -184,6 +188,9 @@ public class LicenseService {
             licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
             return licenseResponseDTO;
         }
+
+        //Sync Logged In Users
+        loggedInUsersDAO.deleteLoggedInUsers(loginId, businessUnit, sessionId);
        
         return licenseResponseDTO;
     }    

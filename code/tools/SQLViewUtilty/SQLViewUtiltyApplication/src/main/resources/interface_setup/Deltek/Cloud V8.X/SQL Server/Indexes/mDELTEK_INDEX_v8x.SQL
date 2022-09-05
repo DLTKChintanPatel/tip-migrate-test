@@ -7,8 +7,8 @@
 	Define Indexes and triggers used by TIPQA on Deltek/Costpoint
 */
 
-USE []
-GO
+--USE []
+--GO
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON

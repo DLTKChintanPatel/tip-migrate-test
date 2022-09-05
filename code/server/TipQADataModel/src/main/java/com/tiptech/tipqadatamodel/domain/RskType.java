@@ -1,4 +1,4 @@
-// LINT_TAG ABE728CFD09CEA65D572FC304D8313DC9A87AF2D6F9930584660BDB2CF6C5C73
+// LINT_TAG 62E0F49466B93773280B6B55BDDA6E4D8667984A56722A1927FD48D2D307915C
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -261,6 +261,10 @@ public class RskType extends DomainBase {
     private Long riskEvalProbable;
     private Long riskPrioritySpecRatio;
     private String usingCaTrace;
+    private String riskPriorityLowReEvalReq;
+    private String riskPriorityMedReEvalReq;
+    private String riskPriorityHighReEvalReq;
+    private String riskPriorityExtrReEvalReq;
 
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
@@ -2259,5 +2263,37 @@ public class RskType extends DomainBase {
 
     public void setRiskPrioritySpecRatio(Long riskPrioritySpecRatio) {
         this.riskPrioritySpecRatio = riskPrioritySpecRatio;
+    }
+
+    public String getRiskPriorityLowReEvalReq() {
+        return riskPriorityLowReEvalReq;
+    }
+
+    public void setRiskPriorityLowReEvalReq(String riskPriorityLowReEvalReq) {
+        this.riskPriorityLowReEvalReq = riskPriorityLowReEvalReq;
+    }
+
+    public String getRiskPriorityMedReEvalReq() {
+        return riskPriorityMedReEvalReq;
+    }
+
+    public void setRiskPriorityMedReEvalReq(String riskPriorityMedReEvalReq) {
+        this.riskPriorityMedReEvalReq = riskPriorityMedReEvalReq;
+    }
+
+    public String getRiskPriorityHighReEvalReq() {
+        return riskPriorityHighReEvalReq;
+    }
+
+    public void setRiskPriorityHighReEvalReq(String riskPriorityHighReEvalReq) {
+        this.riskPriorityHighReEvalReq = riskPriorityHighReEvalReq;
+    }
+
+    public String getRiskPriorityExtrReEvalReq() {
+        return riskPriorityExtrReEvalReq;
+    }
+
+    public void setRiskPriorityExtrReEvalReq(String riskPriorityExtrReEvalReq) {
+        this.riskPriorityExtrReEvalReq = riskPriorityExtrReEvalReq;
     }
 }

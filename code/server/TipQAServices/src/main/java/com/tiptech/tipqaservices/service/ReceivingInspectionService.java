@@ -1,4 +1,4 @@
-// LINT_TAG E0D953F64EBF5443108E9FA2FFB06B09C655D7AA286FD0D4A3C60F5059ECEBCC
+// LINT_TAG 2CBDA054B3038F2183926066857F6325BFCAAE6523DB25AAE1E27C91475A222C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1071,7 +1071,7 @@ public class ReceivingInspectionService {
         }
     }
 
-    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+    public void specialHandlingJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
         for(QuerySpecificDTO entry : specs) {
@@ -1429,6 +1429,7 @@ public class ReceivingInspectionService {
         response.setDeliveryDateDetail(deliveryDateDetail);
         response.setTransactList(tlist);
         response.setModelNumber(aux.getModelNumber());
+        response.setTraceByInventoryItemNumber(aux.getTraceByInventoryItemNumber());
         response.setProjectDesc(aux.getProjectDesc());
         if (!isNull(riRecord.getDateRec()) && !isNull(riRecord.getPartNumber())) {
             GItemMaster gItemMaster = itemDAO.getGItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
@@ -1527,6 +1528,9 @@ public class ReceivingInspectionService {
         critReq.setCommodity(riRecord.getCommRefNum());
         critReq.setWarehouse(riRecord.getWarehouse());
         String iiType = riRecord.getIitype();
+        if("S".equals(riRecord.getInspOrigin())) {
+            iiType = "O";
+        }
         if(StringUtils.isEmpty(iiType)) {
             iiType = "L";
         }
@@ -2756,6 +2760,9 @@ public class ReceivingInspectionService {
             if(StringUtils.isNotEmpty(req.getIitype()) && !StringUtils.equals(riRecord.getIitype(), req.getIitype())) {
                 riRecord.setIitype(req.getIitype());
             }
+            if(StringUtils.isNotEmpty(req.getPartGroup()) && !StringUtils.equals(riRecord.getPartGroup(), req.getPartGroup())) {
+                riRecord.setPartGroup(req.getPartGroup());
+            }
             if(StringUtils.isNotEmpty(req.getReinspect())) {
                 String reinspect = req.getReinspect().toUpperCase();
                 if(reinspect.length() > 1) {
@@ -3584,7 +3591,7 @@ public class ReceivingInspectionService {
                         }
                     }
 
-                    if ((!"S".equals(req.getInspOrigin())) && (first.isHasBeenOverridden())) {
+                    if ( !userInfo.isSamlUser()  &&  (!"S".equals(req.getInspOrigin())) && (first.isHasBeenOverridden())) {
                             long overrideMtsn = memosDAO.updateMemo(session, "RI", first.getOverrideComments(), req.getBusinessUnit(), 0);
                             GSkillLevelOverride skillOverride = new GSkillLevelOverride("RI_RESULT", riResult.getRiResultPk(), riResult.getRevision(), overrideMtsn, first.getOverrideAttachmentGrp(), first.getWhoApprovedOverride(), who, now, riResult.getBusinessUnit());
                             riResultDAO.saveRiResultSkillOverride(session, skillOverride);
@@ -9304,6 +9311,9 @@ public class ReceivingInspectionService {
                                 riCriteria.setFailQty(siCriteria.getFailQty());
                             }
                             riCriteria.setAttribute(siCriteria.getAttribute());
+                            if (siCriteria.getMeasure() != null) {
+                                riCriteria.setMeasure(siCriteria.getMeasure());
+                            }
                             riCriteria.setOperationStatus("SOURCE");
 
                             RiResult riResult = riResult = riResultDAO.getRiResult(riCriteria.getRiResultPk());
@@ -9975,6 +9985,10 @@ public class ReceivingInspectionService {
         }
         // TWJ-6130 - To fix NonUniqueObjectException with session
         riRecord = receivingDAO.getRiRecord(riRecord.getBusinessUnit(), riRecord.getRisn(), null);
+        if (sourceInspection != null) {
+            riRecord.setSrcDateInserted(sourceInspection.getSrcDateInserted());
+            riRecord.setSrcsn(sourceInspection.getRisn());
+        }
         riRecord.setInspStatus("C");  //Closing the receiver;
         riRecord.setQtyAccepted(riRecord.getLotQty());
         riRecord.setQtyDestroyed(BigDecimal.ZERO);

@@ -1,4 +1,4 @@
-// LINT_TAG 7D763716FD96B403128193DBA6B60E7EA3B52D0EA9589847CA3C2A2F479299E0
+// LINT_TAG D4F9CE7477C83D33D25389D24962A8698D8555249300136552880FC3CFFA1E23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1008,7 +1008,7 @@ public class GSerialAssignDAO extends BaseDAO {
                     "       WOS.STEP_SN \n"+
                     "       FROM SN_TRANS_HIST SN_TRANS_HIST\n");
 
-        if(!isNullorEmpty(ncNumber)){
+        if(!isNullorEmpty(toolNumber)){
             sql.append("  LEFT JOIN SN_TRANS_HIST_TOOLS SN_TRANS_HIST_TOOLS\n" +
                         "             ON     (SN_TRANS_HIST.SNSN = SN_TRANS_HIST_TOOLS.SNSN)\n" +
                         "                AND (SN_TRANS_HIST.BUSINESS_UNIT =\n" +
@@ -1884,15 +1884,6 @@ public class GSerialAssignDAO extends BaseDAO {
         }
         response.setSerialNumberAssignmentList(serialNumberAssignmentList);
         return response;
-    }
-    
-    public List<GSerialAssign> getGSerialAssignRecordBySn(String serialnum, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GSerialAssign.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("serialnum", serialnum));
-        List<GSerialAssign> records =  ca.list();
-        return records;
     }
     
     public void updateGSerialAssignSnTransAndSnTransHist(GSerialAssign gSerialAssign, SnTransCurr snTransCurr, List<SnTransHist> snTransHistList, String sn, String pn, String wo, String operator) throws Exception  {

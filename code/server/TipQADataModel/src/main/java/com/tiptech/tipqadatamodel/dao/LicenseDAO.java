@@ -1,4 +1,4 @@
-// LINT_TAG C792C139CBAD29716EC1512A9FD103273FBB246F20DF442DAB33FB6A2E04CFC4
+// LINT_TAG 6133E26BC522A594DEBEB14C7BFDFF742FAE8C4494FD333567BFB6860B0C7178
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,9 @@ import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import java.net.InetAddress;
 import java.nio.charset.StandardCharsets;
 import java.security.DigestException;
@@ -428,5 +431,24 @@ public class LicenseDAO extends BaseDAO {
             Arrays.fill(generatedData, (byte)0);
         }
     }
+
+    public List<String> getBusinessUnitListForHourlyCount() {
+        List<String> businessUnitList = new ArrayList<>();
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<String> criteria = builder.createQuery(String.class);
+            Root<GAuditHourlyCnt> root = criteria.from(GAuditHourlyCnt.class);
+            criteria.select(root.get("businessUnit"))
+                    .where()
+                    .distinct(true);
+            businessUnitList.addAll(session.createQuery(criteria).list());
+        } catch (Exception ex) {
+            logger.error(ex);
+            throw ex;
+        }
+        return businessUnitList;
+    }
+
 }
     
