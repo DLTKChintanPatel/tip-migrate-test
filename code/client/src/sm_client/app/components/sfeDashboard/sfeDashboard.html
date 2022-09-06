@@ -48,10 +48,10 @@
             <div class="white-bk" ng-show ="IsVisible">
                 <div class="row">
                     <div class="form-horizontal">
-                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.intervalForRetrivingGridsData('3M');">{{vm.vari[0].LAST_3_MONTHS}}</button>
-                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.intervalForRetrivingGridsData('7D');">{{vm.vari[0].LAST_7_DAYS}}</button>
-                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.intervalForRetrivingGridsData('24H');">{{vm.vari[0].LAST_24_HOURS}}</button>
-                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.intervalForRetrivingGridsData('8H');">{{vm.vari[0].LAST_8_HOURS}}</button>
+                        <button type="button" class="btn btn-primary ng-binding" ng-disabled="vm.selectedInterval == '3M'" ng-click="vm.intervalForRetrivingGridsData('3M');">{{vm.vari[0].LAST_3_MONTHS}}</button>
+                        <button type="button" class="btn btn-primary ng-binding" ng-disabled="vm.selectedInterval == '7D'" ng-click="vm.intervalForRetrivingGridsData('7D');">{{vm.vari[0].LAST_7_DAYS}}</button>
+                        <button type="button" class="btn btn-primary ng-binding" ng-disabled="vm.selectedInterval == '24H'" ng-click="vm.intervalForRetrivingGridsData('24H');">{{vm.vari[0].LAST_24_HOURS}}</button>
+                        <button type="button" class="btn btn-primary ng-binding" ng-disabled="vm.selectedInterval == '8H'" ng-click="vm.intervalForRetrivingGridsData('8H');">{{vm.vari[0].LAST_8_HOURS}}</button>
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 183F3B6FF8BA37C00527A398F611A155E8B88F3A7ABEC59BB7F0F4DB9BF5E780
+// LINT_TAG 7378D8690578AD283FA288BE8D1501FEEF9E8927B7EA62411BE7674898A69407
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -319,8 +319,8 @@ class SfeDashboardService  {
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateSkillExtended',
-                "dataType":  'date',
+                "dataField": 'dateExtended',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_SKILL_EXTENDED
             }
         ];
