@@ -1,4 +1,4 @@
-// LINT_TAG 70846F98C212E483E42EA697605C8932CDCD0F1003E0FB4D79DBC029AB263B70
+// LINT_TAG 3C89369E68B5F24326BD25D6890397FC116E992835CA746A291A863AD753837B
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -292,7 +292,7 @@ class SfeListController extends ShopFloorExecutionController {
             "mode": 'virtual'
             // "mode": 'infinite'
         };
-        gridConfig.height = 500;
+        gridConfig.height = 700;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
@@ -396,25 +396,25 @@ class SfeListController extends ShopFloorExecutionController {
             //super.setHeaderInfo(rowData, self.parentScope);
             if (e.selectedRowsData && e.selectedRowsData.length > 0) {
                 if (self.domain.showGroupOperationList) {
-                    if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
-                        if (!self.domain.selectedGroupOperationListRows || self.domain.selectedGroupOperationListRows.length == 0
-                            && e.currentSelectedRowKeys.length > 1) {
-                            if (self.canSelectMultipleRowsAtaTime(e.currentSelectedRowKeys)) {
-                                self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
-                            } else {
-                                e.component.selectRows([]);
-                            }
-                        } else {
-                            if (self.canSelectOperationRow(e.currentSelectedRowKeys[0])) {
-                                self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
-                            } else {
-                                e.component.selectRows(self.domain.selectedGroupOperationListRows);
-                                // e.cancel = true;
-                            }
-                        }
-                    } else {
-                        self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
-                    }
+                    // if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
+                    //     if (!self.domain.selectedGroupOperationListRows || self.domain.selectedGroupOperationListRows.length == 0
+                    //         && e.currentSelectedRowKeys.length > 1) {
+                    //         if (self.canSelectMultipleRowsAtaTime(e.currentSelectedRowKeys)) {
+                    //             self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
+                    //         } else {
+                    //             e.component.selectRows([]);
+                    //         }
+                    //     } else {
+                    //         if (self.canSelectOperationRow(e.currentSelectedRowKeys[0])) {
+                    //             self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
+                    //         } else {
+                    //             e.component.selectRows(self.domain.selectedGroupOperationListRows);
+                    //             // e.cancel = true;
+                    //         }
+                    //     }
+                    // } else {
+                    self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
+                    // }
                 } else {
                     if (e.selectedRowsData.length > 1) {
                         if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
@@ -1388,38 +1388,38 @@ class SfeListController extends ShopFloorExecutionController {
         });
     }
 
-    canSelectOperationRow(toBeSelected) {
-        let canSelect = false;
-        if (!this.domain.selectedGroupOperationListRows || this.domain.selectedGroupOperationListRows.length == 0) {
-            canSelect = true;
-        } else {
-            //&& toBeSelected.allowBatchOpCompletion == "T"
-            if (toBeSelected.operationStatus != 'C') {
-                let workOrders = this.domain.selectedGroupOperationListRows.map(record => record.workOrder);
-                let firstCondition = toBeSelected.availableQuantity > 0;
-                let secondCondition = this.domain.selectedGroupOperationListRows[0].operationCode == toBeSelected.operationCode;
-                let thirdCondition = !workOrders.includes(toBeSelected.workOrder);
-                canSelect = firstCondition && secondCondition
-                    && thirdCondition && this.domain.selectedGroupOperationListRows[0].availableQuantity > 0;
-            }
-        }
-        return canSelect;
-    }
+    // canSelectOperationRow(toBeSelected) {
+    //     let canSelect = false;
+    //     if (!this.domain.selectedGroupOperationListRows || this.domain.selectedGroupOperationListRows.length == 0) {
+    //         canSelect = true;
+    //     } else {
+    //         //&& toBeSelected.allowBatchOpCompletion == "T"
+    //         if (toBeSelected.operationStatus != 'C') {
+    //             let workOrders = this.domain.selectedGroupOperationListRows.map(record => record.workOrder);
+    //             let firstCondition = toBeSelected.availableQuantity > 0;
+    //             let secondCondition = this.domain.selectedGroupOperationListRows[0].operationCode == toBeSelected.operationCode;
+    //             let thirdCondition = !workOrders.includes(toBeSelected.workOrder);
+    //             canSelect = firstCondition && secondCondition
+    //                 && thirdCondition && this.domain.selectedGroupOperationListRows[0].availableQuantity > 0;
+    //         }
+    //     }
+    //     return canSelect;
+    // }
 
-    canSelectMultipleRowsAtaTime(selectedRows) {
-        let canSelect = true;
-        let referenceOpCode = selectedRows[0].operationCode;
-        let workOrders = [];
-        selectedRows.forEach(row => {
-            if (row.operationStatus == 'C' || workOrders.includes(row.workOrder) || row.availableQuantity <= 0
-                || row.operationCode != referenceOpCode) {
-                canSelect = false;
-            } else {
-                workOrders.push(row.workOrder);
-            }
-        });
-        return canSelect;
-    }
+    // canSelectMultipleRowsAtaTime(selectedRows) {
+    //     let canSelect = true;
+    //     let referenceOpCode = selectedRows[0].operationCode;
+    //     let workOrders = [];
+    //     selectedRows.forEach(row => {
+    //         if (row.operationStatus == 'C' || workOrders.includes(row.workOrder) || row.availableQuantity <= 0
+    //             || row.operationCode != referenceOpCode) {
+    //             canSelect = false;
+    //         } else {
+    //             workOrders.push(row.workOrder);
+    //         }
+    //     });
+    //     return canSelect;
+    // }
 }
 
 export default SfeListController;
