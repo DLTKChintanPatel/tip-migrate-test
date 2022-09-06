@@ -1,4 +1,4 @@
-// LINT_TAG 4AA9183FE02E3676AA7E0A965C7EF933ACA45C459D8D04DCB37895806C74F545
+// LINT_TAG BB1B3C04F28E4C5DDDEA515418C6DC1AC9D70E577E539534B3458DFAD8CD1951
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -26,7 +26,7 @@ class InventoryMasterListController extends InventoryMasterController {
         this.inventoryMasterListService = inventoryMasterListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.messageDialogBoxService = messageDialogBoxService;
-        //  this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.inventoryMasterListGenericName = this.enums.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME;
         this.inventoryMasterMassListGridContainer = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER;
         this.inventoryMasterMassListGenericName = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
@@ -250,13 +250,6 @@ class InventoryMasterListController extends InventoryMasterController {
                 });
             }
         };
-        gridConfig.onCellPrepared = (e) => {
-            // if (e.rowType === "data" && e.column.command === 'select' ) {
-            //     var instance = e.cellElement.find('.dx-select-checkbox').dxCheckBox("instance");
-            //     instance.option("disabled", true);
-            //     e.cellElement.off();
-            // }
-        };
         gridConfig.onSelectionChanged = (e) => {
             // let disabledKeys = e.currentSelectedRowKeys.filter(i => i.inventoryStatus && this.domain.statusListForChangeStatus.indexOf(i.inventoryStatus) == -1);
             // if (disabledKeys.length > 0)
@@ -425,10 +418,9 @@ class InventoryMasterListController extends InventoryMasterController {
         this.resetMassUpdateData();
         this.selectedRowsDataForMassUpdate = angular.copy(gridGetSelectedRowsDataAll(this.inventoryMasterListGridContainer));
         var self_ = this;
-        //let invalidRecsSelected = this.selectedRowsDataForMassUpdate.filter(row => row.inventoryStatus);
         const allEqual = arr => arr.every(val => val.statusType === arr[0].statusType);
-        let invalidRecsSelected = allEqual(this.selectedRowsDataForMassUpdate);
-        if (invalidRecsSelected) {
+        let validRecsSelected = allEqual(this.selectedRowsDataForMassUpdate);
+        if (validRecsSelected) {
             let outStatus = this.selectedRowsDataForMassUpdate.filter(row => row.statusType == "OUT");
             if (outStatus.length > 0) {
                 this.domain.inventoryStatusListForChangeStatus = this.domain.allInventoryStatusListForChangeStatus;

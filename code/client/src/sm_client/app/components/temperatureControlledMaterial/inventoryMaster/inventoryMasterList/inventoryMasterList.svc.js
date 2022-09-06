@@ -1,4 +1,4 @@
-// LINT_TAG CFC7D72A5DC903F0DA308986D9476A05F3808C651C357584E156C81E8790C9A6
+// LINT_TAG 2B8E7C8897C03CA0905EB86BF0E02614F7AB8399B61CB6D94B551E919296FFDC
 'use strict';
 
 class inventoryMasterListService {
@@ -211,30 +211,10 @@ class inventoryMasterListService {
                 "caption":   lang.DATE_OF_TRANSACTION
             },
             {
-                "alignment":    'center',
-                "dataField":    'statusType',
-                "dataType":     'string',
-                "caption":      lang.STATUS_TYPE,
-                "cellTemplate": function (cellElement, cellInfo) {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxRadioGroup({
-                            "items": [ {
-                                "text": lang.IN,
-                                "id":   'I'
-                            }, {
-                                "text": lang.OUT,
-                                "id":   'O'
-                            }, {
-                                "text": lang.INVENTORY,
-                                "id":   'V'
-                            } ],
-                            "valueExpr": 'id',
-                            "value":     cellInfo.data.statusType === 'IN' ? 'I' : (cellInfo.data.statusType === 'OUT' ? 'O' : 'V'),
-                            "layout":    'horizontal',
-                            "readOnly":  true,
-                        });
-                }
+                "alignment": 'center',
+                "dataField": 'statusType',
+                "dataType":  'string',
+                "caption":   lang.STATUS_TYPE
             }
         ];
     }
