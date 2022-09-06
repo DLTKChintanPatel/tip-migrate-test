@@ -1,4 +1,4 @@
-// LINT_TAG 6DA057542C143C5BBEA41E6DC758E3504C7197899277C1BCA39A3B9A20B2F11E
+// LINT_TAG E8BB2E88AAA2F97BEE35A1BEBA696E68F393C6BDF3A2FEAF7F1E37825A252E20
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -299,7 +299,7 @@ public class SFEDashboardDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT DISTINCT GKE.SKILL_LEVEL AS SKILL,GKE.DATE_SKILL_OBTAINED AS DATE_OBTAINED,GKE.DATE_SKILL_EXPIRES AS DATE_EXPIRES, \n");
-        sql.append("TP.NEXT_ASSESSMENT_DATE FROM TM_PERSONNEL TP \n");
+        sql.append("TP.NEXT_ASSESSMENT_DATE, GKE.DATE_EXTENDED FROM TM_PERSONNEL TP \n");
         sql.append("LEFT JOIN G_SKILLS_TO_EMP GKE ON GKE.LOGINID = TP.LOGINID \n");
         sql.append("WHERE TP.LOGINID = :loginId and GKE.BUSINESS_UNIT=:businessUnit   \n");
 
