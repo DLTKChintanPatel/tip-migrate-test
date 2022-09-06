@@ -1,4 +1,4 @@
-// LINT_TAG 3C5BEE1F44560D1CEBFA59A639781153D94A54B6EE8B88C7B69C37ADAD407347
+// LINT_TAG 24B885CF5FE3EB4EB1736D100BF54C7248BCDBC056411695C4C3586CED355FCE
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -134,6 +134,9 @@ class DmApprovalsController extends dmProcessController {
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
+        };
+        gridConfig.sorting =  {
+            "mode": 'none'
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
