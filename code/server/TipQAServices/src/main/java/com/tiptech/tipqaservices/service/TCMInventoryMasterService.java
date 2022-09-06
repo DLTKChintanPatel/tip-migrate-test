@@ -1,4 +1,4 @@
-// LINT_TAG DFE60F12FF4E77F555371A405AB31A09EAE817DA451A14C2A906C411B9760755
+// LINT_TAG CE650B584CEA9C5D708D63942DC70D6E7AA7B476A2518650A7906049C4B2026B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1699,14 +1699,14 @@ public class TCMInventoryMasterService {
                     reportListToPrint.add(jasperPrint);
                 }
             } catch (Exception ex){
-
+                logger.error(ex);
             }
         }
         ReportResponseDTO response = new ReportResponseDTO();
         try {
             reportService.exportToPdf(reportListToPrint, response, "Inventory_Items" + ".pdf");
         } catch (Exception ex){
-
+            logger.error(ex);
         }
         return response;
     }
