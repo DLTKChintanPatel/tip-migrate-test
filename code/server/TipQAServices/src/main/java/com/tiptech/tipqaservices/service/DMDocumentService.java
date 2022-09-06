@@ -1,4 +1,4 @@
-// LINT_TAG C4A9D40D4EBABC982C81A96B27909F399709A65BC8DF71E26830956CF1341A76
+// LINT_TAG 38FB6F8EDB6174C2F8F7B005725C5DB1443FBE83C6BEE0CEA5E9F25A415B4882
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2907,7 +2907,7 @@ public class DMDocumentService {
     public BaseDTO sortDmApprovals (DmSortApprovalRequestDTO req) throws Exception, Throwable {
         BaseDTO response = new BaseDTO();
         for(DmAppr dmApprRecord : req.getDmApprList()){
-            dmApprDAO.saveOrUpdateAppr(dmApprRecord);
+            dmApprDAO.saveOrUpdate(dmApprRecord);
         }
         return response;
     }

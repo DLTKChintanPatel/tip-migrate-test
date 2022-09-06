@@ -1,4 +1,4 @@
-// LINT_TAG C0A69B4B18FFC0BE528BC42419DB631DB4B4D072E6DE57D8C4014CF7F9B5945C
+// LINT_TAG D2F119BA45BF199B0ADF339053A5512D55C68AA7D78C220200D6EE0406ED9731
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -194,6 +194,28 @@ public class RiTransactDAO extends BaseDAO {
         return query.list();
     }
 
+    @Transactional
+    public List<RiTransact> getRiTransactRec(Session session, String busUnit, String lotCode, String receiverNum) {
+        StringBuilder sb = new StringBuilder(1048);
+        sb.append("Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :busUnit \n"
+                + " AND RI_TRANSACT.R_STATUS = 'A' \n"
+                + " AND RI_TRANSACT.LOT_CODE = :lotCode \n"
+                + " AND RI_TRANSACT.RECEIVER_NUM = :receiverNum \n"
+                + " ORDER BY RI_TRANSACT.RI_TRANSACT_SN \n");
+
+        // Session session = sessionFactory.openSession();
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.addEntity(RiTransact.class);
+        query.setParameter("busUnit", busUnit);
+        query.setParameter("lotCode", lotCode);
+        query.setParameter("receiverNum", receiverNum);
+
+        return query.list();
+    }
 
     @Transactional
     public boolean isRIHasDestroyedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn) {
