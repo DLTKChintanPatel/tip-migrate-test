@@ -1,4 +1,4 @@
-// LINT_TAG 54AC7A4FBB976818B7E92F465DEA93D2CBB48A852CDADA0A2418CB7C89E9B3B0
+// LINT_TAG DB00B9249DE74CB6FFA54A5500FA1308EA7BA6400239F0F345B10988F4264B45
 
 'use strict';
 import $log from 'hlog';
@@ -203,7 +203,8 @@ class ncDispositionController extends NonconformanceController {
         this.saveParentDispositionData();
         this.forceNavigate = false;
         this.finishedLoadingDefDispDesc = true;
-        this.domain.findFormLoaded.serialAssign = true;
+        this.domain.findFormLoaded.serialAssign = false;
+        this.domain.findFormLoaded.partNumber = false;
     }
 
     setLanguageFromUiConfiguration() {
