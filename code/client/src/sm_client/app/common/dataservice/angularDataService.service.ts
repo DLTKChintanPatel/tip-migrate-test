@@ -1031,7 +1031,7 @@ import { SimpleCodeRequestDTO } from './dto/simpleCodeRequestDTO.model';
 import { DefectCodeResponseDTO } from './dto/defectCodeResponseDTO.model';
 import { DispositionCodeResponseDTO } from './dto/dispositionCodeResponseDTO.model';
 import { NonconformanceDispositionManagerDTO } from './dto/nonconformanceDispositionManagerDTO.model';
-import { NcDispositionManagerSaveRequestDTO } from './dto/ncDispositionManagerSaveRequestDTO.model';
+import { NcDispositionManagerSaveRequestDto } from './dto/ncDispositionManagerSaveRequestDTO.model';
 import { DispositionManagerRequestDTO } from './dto/dispositionManagerRequestDTO.model';
 import { DispositionManagerResponseDTO } from './dto/dispositionManagerResponseDTO.model';
 import { CorrectiveActionVerifyResponseDTO } from './dto/correctiveActionVerifyResponseDTO.model';
@@ -1147,6 +1147,9 @@ import { NcTraceableHistoryRequestDTO } from './dto/ncTraceableHistoryRequestDTO
 import { CollapsiblePanelStateSettingsDTO } from './dto/collapsiblePanelStateSettingsDTO.model';
 import { GetCollapsibleStateRequestDTO } from './dto/getCollapsibleStateRequestDTO.model';
 import { NcTypeHistoryListResponseDTO } from './dto/ncTypeHistoryListResponseDTO.model';
+import { TcBOMDrilldownRequestDTO } from './dto/tcBOMDrilldownRequestDTO.model';
+import { TcBOMLowerResponseDTO } from './dto/tcBOMLowerResponseDTO.model';
+import { NcLetterAndLineRequestDTO } from './dto/ncLetterAndLineRequestDTO.model';
 import { GetApprovalGroupByNcTypeListRequestDTO } from './dto/getApprovalGroupByNcTypeListRequestDTO.model';
 import { CreateOrUpdateNcApprovalGroupRequestDTO } from './dto/createOrUpdateNcApprovalGroupRequestDTO.model';
 
@@ -3030,7 +3033,8 @@ export class AngularDataService {
     deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
         return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
     }
- getToolTypeToStockRoom(params: BaseRequestDTO) {
+    
+    getToolTypeToStockRoom(params: BaseRequestDTO) {
         return this.doPut<GtStockRoomListResponseDTO>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
 
@@ -3521,7 +3525,7 @@ export class AngularDataService {
         return this.doPut<DefectLocationDefectDataResponseDTO>('ncGeneral/deleteDefectLocationToDefectCode', params);
     }
 
-    getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?) {
+    getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?: boolean) {
         return this.doPut<ItemMasterResponseDTO>('itemMaster/getItemMaster', params, hideLoadPanel);
     }
 
@@ -4316,8 +4320,8 @@ export class AngularDataService {
         return this.doPut<CheckModifyDTO>('nc/checkModifyNclineC', params);
     }
 
-    checkModifyNclineD(params: NcLetterRequestDTO) {
-        return this.doPut<CheckModifyDTO>('nc/NcLetterAndLineRequestDTO', params);
+    checkModifyNclineD(params: NcLetterAndLineRequestDTO) {
+        return this.doPut<CheckModifyDTO>('nc/checkModifyNclineD', params);
     }
 
     getNcClsLetter(params: NcClsLetterRequestDTO) {
@@ -4358,31 +4362,33 @@ export class AngularDataService {
         }
     }
 
-    insertDispositionManagerData(ncDispositionManagerSaveRequestDTO: NcDispositionManagerSaveRequestDTO) {
+    insertDispositionManagerData(ncDispositionManagerSaveRequestDTO: NcDispositionManagerSaveRequestDto) {
         return this.doPut<NonconformanceDispositionManagerDTO[]>('insertDispositionManagerData', ncDispositionManagerSaveRequestDTO);
     }
 
-    saveDispositionManagerData(ncDispositionManagerSaveRequestDTO: DispositionManagerRequestDTO, cleanup: boolean) {
-        if (cleanup) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            return this.doSyncPut('saveDispositionManagerData/cleanup', ncDispositionManagerSaveRequestDTO); //cleanup performs closureSave, unlock and logout.
-        } else {
+    saveDispositionManagerData(ncDispositionManagerSaveRequestDTO: DispositionManagerRequestDTO, cleanup: boolean = false) {
+        // TODO Migration
+        // if (cleanup) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+        //     return this.doSyncPut('saveDispositionManagerData/cleanup', ncDispositionManagerSaveRequestDTO); //cleanup performs closureSave, unlock and logout.
+        // } else {
             return this.doPut<DispositionManagerResponseDTO>('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);
-        }
+        // }
     }
 
-    nonconformanceUpdate(request: NonconformanceDTO, cleanup: boolean) {
-        if (cleanup) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            return this.doSyncPut('Nonconformances/cleanup', request); //cleanup performs save (update), unlock and logout.
-        } else {
+    nonconformanceUpdate(request: NonconformanceDTO, cleanup: boolean = false) {
+        // TODO Migration
+        // if (cleanup) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+        //     return this.doSyncPut('Nonconformances/cleanup', request); //cleanup performs save (update), unlock and logout.
+        // } else {
             return this.doPut<NonconformanceDTO>('Nonconformances/Update', request);
-        }
+        // }
     }
 
-    insertDisposition(ncDispositionManagerSaveRequestDTO: NcDispositionManagerSaveRequestDTO) {
+    insertDisposition(ncDispositionManagerSaveRequestDTO: NcDispositionManagerSaveRequestDto) {
         return this.doPut<Boolean>('insertDisposition', ncDispositionManagerSaveRequestDTO);
     }
 
-    updateDispositionLine(ncDispositionManagerSaveRequestDTO: NcDispositionManagerSaveRequestDTO) {
+    updateDispositionLine(ncDispositionManagerSaveRequestDTO: NcDispositionManagerSaveRequestDto) {
         return this.doPut<NonconformanceDispositionManagerDTO[]>('updateDispositionLine', ncDispositionManagerSaveRequestDTO);
     }
 
@@ -4780,6 +4786,29 @@ export class AngularDataService {
         return this.doPut<NcTypeHistoryListResponseDTO>('nc/getNcTypeHistList', params);
     }
 
+    getConfirmationChildNcSaving(params: NclineDListDTO) {
+        return this.doPut<NclineDListDTO>('nc/confirmChildNcSave', params);
+    }
+
+    getTraceableBOMDrilldown(params: TcBOMDrilldownRequestDTO) {
+        return this.doPut<TcBOMLowerResponseDTO>('tc/getTraceableBOMDrilldown', params);
+    }
+    
+    getMemoAudit(memoRequestDto: MemoRequestDTO) {
+        if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
+            throw 'getMemo::memoRequestDto missing businessUnit';
+        }
+        if (this.isUndefinedOrNull(memoRequestDto.moduleType)) {
+            throw 'getMemo::memoRequestDto missing moduleType';
+        }
+        if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
+            //throw 'getMemo::memoRequestDto missing mtsn';
+            memoRequestDto.mtsn = 0;
+        }
+
+        return this.doPut<MemoResponseDTO>('memoAudit', memoRequestDto, true);
+    }
+
     ncApprovalGroupByNcTypeList(params: NcTypeRequestDTO) {
         return this.doPut<GetApprovalGroupByNcTypeListRequestDTO>('nc/getApprovalGroupByNcType', params);
     }
@@ -4787,7 +4816,6 @@ export class AngularDataService {
     createUpdateDeleteNcApproval(params: CreateOrUpdateNcApprovalGroupRequestDTO) {
         return this.doPut<BaseDTO>('nc/createUpdateDeleteNcApproval', params);
     }
-
 }
 
  

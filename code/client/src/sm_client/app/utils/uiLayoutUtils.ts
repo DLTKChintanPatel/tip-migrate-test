@@ -3,6 +3,7 @@ import lodash from 'lodash'
 import { TipAttachmentBarComponent } from '../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipQaUiElement } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import $log from 'hlog';
 
 class UiLayoutUtils {
     setScreenViewOnly(allSections: TipQaUiElement[][]): void {
@@ -257,6 +258,40 @@ class UiLayoutUtils {
     getAttachmentBarComponentByElementId(elementComponentList: QueryList<TipQaUiComponent>, elementId: (string|number)): TipAttachmentBarComponent {
         let elementComponent = elementComponentList.find(component => component.getElementId() == elementId && component.getElement().elementType.startsWith("attachmentbar") );
         return elementComponent ? elementComponent.getAttachmentBarComponent() : null;
+    }
+
+    bindDataSourceToAllUiElements(allElements: TipQaUiElement[][], scope: any): void {
+        allElements.forEach(elementList => this.bindDataSourceToUiElementList(elementList, scope));
+    }
+
+    bindDataSourceToUiElementList(elements: TipQaUiElement[], scope: any): void {
+        elements.forEach(element => this.bindDataSourceToUiElement(element, scope));
+    }
+
+    /** assignUILayoutDataBindSource connects the object reference in this from dataSourceName to be used by the bindValue.
+     * This allows the "data" of the field to be seen and edited (bound).
+     */
+    bindDataSourceToUiElement(element: TipQaUiElement, scope: any): void {
+        let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName, scope);
+        if (dataSource) {
+            element.dataSource = dataSource;
+        } else {
+            $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
+        }
+    }
+
+    /** getMultiPartObjectFromThis dynamically references an object with multiple levels. ex.  this['auditIdentification']['amRecord'] */
+    getMultiPartObjectFromThis(referenceString, scope: any): any {
+        let obj = scope;
+        if (referenceString) {
+            let names = referenceString.split(".");
+            names.forEach(name => {
+                obj = obj[name];
+            });
+        } else {
+            $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
+        }
+        return obj;
     }
 }
 

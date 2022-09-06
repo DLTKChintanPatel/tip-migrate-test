@@ -1,5 +1,5 @@
 import { BaseDTO } from '../dto/baseDTO.model';
-export interface NcDispositionManagerSaveRequestDTO extends BaseDTO {
+export interface NcDispositionManagerSaveRequestDto extends BaseDTO {
     ncsn?: number;
     ncLetter?: string;
     lineNumber?: number;

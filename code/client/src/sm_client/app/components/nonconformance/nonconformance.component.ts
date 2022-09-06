@@ -1296,11 +1296,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
 
-    isMoveWcaToCls(): boolean {
-        let ncType = this.domain.ncTypeObject;
-        return ncType && ncType.moveCcaToCls == "T";
-    }
-
     isProcessEnabled(): boolean {
         if (this.domain.isNcUpdating || this.isShopFloorNcViewOnly()) {
             return false;
@@ -3184,19 +3179,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     serialAssignFindFormGridClickOK(selectedRow: SerialAssignFindFormEventType): void {
         if (selectedRow[0] && selectedRow[0].serialnum) {
             this.domain.updateTcModalRecord.replaceSerialNumber = selectedRow[0].serialnum;
-        }
-    }
-
-    setCustomElementsReadOnlyLogic(isReadOnly: boolean): void {
-        if (this.lookUpUIElementById) {
-            for (var key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById[key] && this.lookUpUIElementById.get(key).isCustomElement) {
-                    this.lookUpUIElementById.get(key).isReadOnly = isReadOnly;
-                    if (this.lookUpUIElementById.get(key).elementType == 'attachmentbarWithTextarea') {
-                        this.lookUpUIElementById.get(key).attachmentSettings.isViewOnly = isReadOnly;
-                    }
-                }
-            }
         }
     }
 }

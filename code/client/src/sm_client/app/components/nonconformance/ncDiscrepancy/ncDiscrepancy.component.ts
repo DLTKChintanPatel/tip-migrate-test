@@ -363,7 +363,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, {"reload": this.stateInfoService.getCurrentState()});
         });
 
-		this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
         });
 
@@ -472,12 +472,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "update": () => {
                 uiLayoutUtils.checkValidationType(this.ncDrawerView, this.receiving, this.updateNcType.bind(this));
             }
-
         };
-		this.sortableOptionsGeneralView = this.getSortableOptionsProperties("generalView", this.updateNcType.bind(this));
-        this.sortableOptionsSubAssyView = this.getSortableOptionsProperties("subAssyView", this.updateNcType.bind(this));
-        this.sortableOptionsStandardView = this.getSortableOptionsProperties("standardView", this.updateNcType.bind(this));
-        this.sortableOptionsPopupView = this.getSortableOptionsProperties("popupView", this.updateNcType.bind(this));
+		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateNcType.bind(this));
+        this.sortableOptionsSubAssyView = this.getSortableOptionsProperties(this.subAssyView, this.updateNcType.bind(this));
+        this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView, this.updateNcType.bind(this));
+        this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateNcType.bind(this));
         if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
@@ -602,6 +601,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(popupView);
     }
 
+    updateUiElementDataSource(): void {
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView ];
+        uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
+    }
+
     dataModified(): void {
         if (this.ncRecord && this.ncRecord.ncsn && !this.dataLoading && !this.isStatusViewOnly) {
             this.domain.isNcUpdating = true;
@@ -647,6 +651,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.ncLineItem,
+                "dataSourceName": "ncLineItem",
                 "bindValue":      "ncLetter",
                 "helpdoc_key":    "LETTER"
             },
@@ -657,6 +662,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource": 	  this.currentLetterScope,
+                "dataSourceName":"currentLetterScope",
                 "bindValue":      "letterHighest",
                 "helpdoc_key":    "HIGHEST_LETTER"
             },
@@ -667,6 +673,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "dropdownselection":       "ncDefectCodes",
                 "bindValue":               "defectCode",
                 "codePropertyName":        "defectCode",
@@ -683,6 +690,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":         true,
                 "isReadOnly":        true,
                 "dataSource":        this.ncLineItem,
+                "dataSourceName":    "ncLineItem",
                 "bindValue":         "lineQty",
                 "drawRedBorder":     false,
                 "numMinValue":       0,
@@ -697,6 +705,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "bindValue":               "defectQty",
                 "drawRedBorder":           false,
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -716,6 +725,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "dropdownselection":       "ncPreDispCodes",
                 "bindValue":               "disposition",
                 "codePropertyName":        "disCode",
@@ -731,6 +741,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "bindValue":               "defectLocation",
                 "ngChangeEvent":           this.defectLocationChanged.bind(this),
                 "dropdownselection":       "ncDefectLocations",
@@ -749,6 +760,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "dropdownselection":       "ncCauseCodes",
                 "bindValue":               "causeCode",
                 "codePropertyName":        "causeCode",
@@ -764,6 +776,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "dropdownselection":       "ncProcessCodes",
                 "bindValue":               "processCode",
                 "codePropertyName":        "processCode",
@@ -779,6 +792,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":             true,
                 "isReadOnly":            true,
                 "dataSource":            this.ncLineItem,
+                "dataSourceName":        "ncLineItem",
                 "bindValue":             "canumber",
                 "ngChangeEvent":         this.handleCaChange.bind(this),
                 "ngClickEvent":          this.handleCaSearch.bind(this),
@@ -794,6 +808,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isReadOnly":        false,
                 "ngChangeEvent":     this.enableDisableTaskPlanButton.bind(this),
                 "dataSource":        this.ncLineItem,
+                "dataSourceName":    "ncLineItem",
                 "bindValue":         "detailTaskPlanReq",
                 "helpdoc_key":       "TASK_PLAN_REQUIRED"
             },
@@ -804,6 +819,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "dataSource":              this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "bindValue":               "loginid",
                 "isDrilldown":             true,
                 "ngChangeEvent":           this.drilldownRevisedBy.bind(this),
@@ -817,6 +833,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":     this.ncLineItem,
+                "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
@@ -830,6 +847,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "ngBlurEvent":             this.validatePartNum.bind(this),
                 "bindValue":               "dispPn",
                 "ngClickEvent":            this.insertPartNumber.bind(this),
@@ -849,6 +867,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSource":        this.ncLineItem,
+                "dataSourceName":    "ncLineItem",
                 "bindValue":         "dispPnSn",
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "ngEnterEvent":      this.handleNcLineItemSerialNumberBarcode.bind(this),
@@ -862,6 +881,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isVisible":             true,
                 "isReadOnly":            false,
                 "dataSource":            this.ncLineItem,
+                "dataSourceName":        "ncLineItem",
                 "cssClass":              'uppercase',
                 "bindValue":             "referenceDesignator",
                 "ngChangeEvent":         this.dataModified.bind(this),
@@ -879,6 +899,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "dataSource":              this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "bindValue":               "ncDesc",
                 "attachmentSettings":      this.discrepancyAttachSettings,
                 "attachmentSaveEvent":     this.saveDiscrepancyAttachments.bind(this),
@@ -900,6 +921,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "dataSource":              this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "bindValue":               "ncInvestigation",
                 "attachmentSettings":      this.investigationAttachSettings,
                 "attachmentSaveEvent":     this.saveInvestigationAttachments.bind(this),
@@ -921,6 +943,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "dataSource":     this.ncLineItem,
+                "dataSourceName": "ncLineItem",
                 "bindValue":      "splitToNcnumber",
                 "helpdoc_key":    "SPLIT_TO_NCNUMBER"
             },
@@ -932,6 +955,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "dataSource":     this.ncLineItem,
+                "dataSourceName": "ncLineItem",
                 "bindValue":      "splitFromNcnumber",
                 "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
             }
@@ -2310,6 +2334,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.loadCustomElementsData(this.ncLineItem.ncLetter);
             this.checkModifyNcline();
             this.getAllocatedBasedOnLetter();
+            this.updateUiElementDataSource();
         } else {
             this.saveData(null, true, true).then(() => {
                 this.ncLineItem = this.getNCLine(index);
@@ -2318,6 +2343,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 this.checkModifyNcline();
                 this.getAllocatedBasedOnLetter();
+                this.updateUiElementDataSource();
             }).catch(() => {
             });
         }
@@ -5391,7 +5417,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     allowNavNextLine(): boolean {
-        if (isNullOrEmpty(this.ncData) && !isNullOrEmpty(this.ncData.nclines)
+        if (!isNullOrEmpty(this.ncData) && !isNullOrEmpty(this.ncData.nclines)
         && (this.currentLetterScope.currentNumber != null || this.currentLetterScope.currentNumber != undefined)
         && this.ncData.nclines.length - 1 > this.currentLetterScope.currentNumber
         && !this.isFromNcUIConfig) {
@@ -5401,7 +5427,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     allowNavPreviousLine(): boolean {
-        if (isNullOrEmpty(this.ncData) && !isNullOrEmpty(this.ncData.nclines)
+        if (!isNullOrEmpty(this.ncData) && !isNullOrEmpty(this.ncData.nclines)
         && (this.currentLetterScope.currentNumber != null || this.currentLetterScope.currentNumber != undefined)
         && this.currentLetterScope.currentNumber > 0
         && !this.isFromNcUIConfig) {

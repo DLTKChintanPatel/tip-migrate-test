@@ -303,15 +303,15 @@
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">
-                    <input type="checkbox" [(ngModel)]="splitBySerial" [disabled]="!canSplitBySerial" (ngModelChange)="splitChange('serial')">
+                    <input type="checkbox" name="splitBySerial" [(ngModel)]="splitBySerial" [disabled]="!canSplitBySerial" (ngModelChange)="splitChange('serial')">
                     <label>{{vari[0].SPLIT_BY_SERIAL}}</label>
                 </div>
                 <div class="row">
-                    <input type="checkbox" [(ngModel)]="splitByLot" [disabled]="!canSplitByLot" (ngModelChange)="splitChange('lot')">
+                    <input type="checkbox" name="splitByLot" [(ngModel)]="splitByLot" [disabled]="!canSplitByLot" (ngModelChange)="splitChange('lot')">
                     <label>{{vari[0].SPLIT_BY_LOT}}</label>
                 </div>
                 <div class="row">
-                    <input type="checkbox" [(ngModel)]="splitByLetter" [disabled]="!canSplitByLetter" (ngModelChange)="splitChange('letter')">
+                    <input type="checkbox" name="splitByLetter" [(ngModel)]="splitByLetter" [disabled]="!canSplitByLetter" (ngModelChange)="splitChange('letter')">
                     <label>{{vari[0].SPLIT_BY_LETTER}}</label>
                 </div>
             </div>

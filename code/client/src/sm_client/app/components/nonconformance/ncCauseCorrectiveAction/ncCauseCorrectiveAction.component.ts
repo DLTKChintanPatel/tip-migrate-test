@@ -121,7 +121,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
 
-		this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
         });
 
@@ -207,8 +207,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             }
 
         };
-		this.sortableOptionsGeneralView = this.getSortableOptionsProperties("generalView", this.updateNcType.bind(this));
-        this.sortableOptionsPopupView = this.getSortableOptionsProperties("popupView", this.updateNcType.bind(this));
+		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateNcType.bind(this));
+        this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateNcType.bind(this));
 
         if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
@@ -257,6 +257,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(popupView);
     }
 
+    updateUiElementDataSource(): void {
+        let combinedArrayOfAllSection = [ this.generalView, this.ncDrawerView, this.popupView ];
+        uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
+    }
+
     dataModified(): void {
         if (this.ncRecord.ncsn && !this.dataLoading) {
             this.domain.isNcUpdating = true;
@@ -303,6 +308,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSource": 	  this.ncLineItem,
+                "dataSourceName":"ncLineItem",
                 "bindValue":      "ncLetter",
                 "helpdoc_key":    "LETTER"
             },
@@ -314,6 +320,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSource": 	  this.currentLetterScope,
+                "dataSourceName":"currentLetterScope",
                 "bindValue":      "letterHighest",
                 "helpdoc_key":    "HIGHEST_LETTER"
             },
@@ -325,6 +332,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "isReadOnly":              true,
                 "width":                   'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":          	   this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "bindValue":               "loginid",
                 "isDrilldown":             true,
                 "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
@@ -338,6 +346,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSource": 	  this.ncLineItem,
+                "dataSourceName":"ncLineItem",
                 "bindValue":      "ndate",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
@@ -348,6 +357,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":          	   this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "width":                   'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection":       "causeCodeList",
                 "bindValue":               "caCode",
@@ -364,6 +374,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":          	   this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "width":                   'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection":       "correctCodeList",
                 "bindValue":               "corrCode",
@@ -380,6 +391,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":          	   this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "bindValue":               "subtierSupplier",
                 "width":                   'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection":       "subtierSupplierList",
@@ -399,6 +411,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-6 col-md-6',
                 "dataSource":          	   this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "bindValue":               "causeDescription",
                 "attachmentSettings":      this.causeAttachSettings,
                 "attachmentSaveEvent":     this.saveCauseAttachments.bind(this),
@@ -414,6 +427,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-6 col-md-6',
                 "dataSource":          	   this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
                 "bindValue":               "correctiveActionDescription",
                 "attachmentSettings":      this.correctiveActionAttachSettings,
                 "attachmentSaveEvent":     this.saveCorrectiveActionAttachments.bind(this),
@@ -553,6 +567,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.loadCustomElementsData(this.ncLineItem.ncLetter);
             this.checkModifyNclineC();
             this.updateViews();
+            this.updateUiElementDataSource();
         } else {
             this.saveData().then(() => {
                 this.currentLetterScope.currentNumber = index;
@@ -562,6 +577,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 this.checkModifyNclineC();
                 this.updateViews();
+                this.updateUiElementDataSource();
             });
         }
     }

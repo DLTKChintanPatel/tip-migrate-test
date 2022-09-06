@@ -431,7 +431,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
             this.saveData();
         });
-        this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+        this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
@@ -708,11 +708,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
 
         };
-        this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView", this.updateNcType.bind(this));
-        this.sortableOptionsQuantityView = this.getSortableOptionsProperties("quantityView", this.updateNcType.bind(this));
-        this.sortableOptionsStandardView = this.getSortableOptionsProperties("standardView", this.updateNcType.bind(this));
-        this.sortableOptionsPartView = this.getSortableOptionsProperties("partView", this.updateNcType.bind(this));
-        this.sortableOptionsPopupView = this.getSortableOptionsProperties("popupView", this.updateNcType.bind(this));
+        this.sortableOptionsCriticalView = this.getSortableOptionsProperties(this.criticalView, this.updateNcType.bind(this));
+        this.sortableOptionsQuantityView = this.getSortableOptionsProperties(this.quantityView, this.updateNcType.bind(this));
+        this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView, this.updateNcType.bind(this));
+        this.sortableOptionsPartView = this.getSortableOptionsProperties(this.partView, this.updateNcType.bind(this));
+        this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateNcType.bind(this));
 
         if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {

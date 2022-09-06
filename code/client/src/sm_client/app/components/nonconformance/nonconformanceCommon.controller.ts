@@ -484,7 +484,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
-    saveAndCleanup(request, cleanup) {
+    saveAndCleanup(request: any, cleanup: boolean) {
         //TODO Migration do sync put
         this.ncDataWasSaved();
         return this.dataService.saveAndCleanupNc(request, cleanup);
@@ -1467,14 +1467,14 @@ export class NonconformanceCommonController extends BaseComponentController {
             });
     }
 
-    getSortableOptionsProperties(viewName: string, updateTypeFunc: Function): TipUiSortableOptions {
+    getSortableOptionsProperties(view: TipQaUiElement[], updateTypeFunc: Function): TipUiSortableOptions {
         return {
             "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
                 if (this.receiving) {
-                    this[viewName].map((i)=> {
+                    view.map((i)=> {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -1830,5 +1830,23 @@ export class NonconformanceCommonController extends BaseComponentController {
     loadWoOperationsListIfWorkFlowUpdatedFromSFE(): void {
         this.ncWorkflowUpdated = false;
         this.tipSharedService.rootScope.$emit("UPDATE_STEP_NC_STATUS");
+    }
+
+    setCustomElementsReadOnlyLogic(isReadOnly: boolean): void {
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById.get(key).isCustomElement) {
+                    this.lookUpUIElementById.get(key).isReadOnly = isReadOnly;
+                    if (this.lookUpUIElementById.get(key).elementType == 'attachmentbarWithTextarea') {
+                        this.lookUpUIElementById.get(key).attachmentSettings.isViewOnly = isReadOnly;
+                    }
+                }
+            }
+        }
+    }
+
+    isMoveWcaToCls(): boolean {
+        let ncType = this.domain.ncTypeObject;
+        return ncType && ncType.moveCcaToCls == "T";
     }
 }

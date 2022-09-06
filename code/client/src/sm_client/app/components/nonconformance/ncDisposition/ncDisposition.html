@@ -1,26 +1,26 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
-    <div id="NCDispositionId" class="white-bk" ng-show="!vm.useDispositionManager">
+    <div id="NCDispositionId" class="white-bk" [hidden]="useDispositionManager">
         <div class="row">
             <div class="col-sm-3">
-                <button class="btn btn-default" ng-disabled="vm.allowNavPreviousLine()" ng-click="vm.clickFirst()" ng-attr-title="{{vm.vari[0].FIRST_LETTER}}">
+                <button class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.allowNavPreviousLine()" ng-click="vm.clickPrevious()" ng-attr-title="{{vm.vari[0].PREVIOUS_LETTER}}">
+                <button class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.allowNavNextLine()" ng-click="vm.clickNext()" ng-attr-title="{{vm.vari[0].NEXT_LETTER}}">
+                <button class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.allowNavNextLine()" ng-click="vm.clickLast()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
+                <button class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus || !vm.domain.relatedNcTypeAllowsEdit"  ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
+                <button class="btn btn-default" [disabled]="!canEditThisStatus || !domain.relatedNcTypeAllowsEdit"  (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.cannotDelete || !vm.canEditThisStatus || !vm.domain.relatedNcTypeAllowsEdit"  ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
+                <button class="btn btn-default" [disabled]="cannotDelete || !canEditThisStatus || !domain.relatedNcTypeAllowsEdit"  (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency || vm.cancleDisable()"  ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                <button class="btn btn-default" [disabled]="isStatusViewOnly || hasDependency || cancelDisable()"  (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -28,203 +28,229 @@
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig || !vm.userData.isWebAdmin" ng-disabled = "vm.nctypesetupdomain.screenIsViewOnly" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
-                        <button class="btn btn-sm btn-primary" ng-hide="vm.isFromNcUIConfig" ng-disabled="vm.disableTraceHist()" type="button" name="button" ng-click="vm.traceableHistoryClick()">{{vm.vari[0].TRACEABLE_HISTORY}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || vm.isMultiWorkWithZeroSplit || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="!vm.taskPlanEnable || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].TASK_PLANNING}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openPopup67()"
-                            ng-class="{'required-button': vm.ncType.frcCmpltDisPop == 'T'}"
-                            ng-hide="vm.ncType.typeDisPopup != 67"
-                            ng-disabled="vm.isFromNcUIConfig || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].POP_UP_DETAILS}}</button>
-                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openClosureComments()" ng-disabled="!vm.isPrefillComment || !vm.domain.relatedNcTypeAllowsEdit" ng-if="((!vm.isStatusViewOnly && vm.ncRecord.ncStatus =='WD') || (vm.domain.userHasEditAccess && vm.ncRecord.ncStatus =='WA') || (vm.domain.userHasEditAccess && vm.isMoveWcaToCls() && vm.ncRecord.ncStatus =='WCA')) && vm.ncPwAdmin.allowEarlyEditWclComments == 'T'">{{vm.vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled]="ncTypeSetupDomain?.screenIsViewOnly" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        <button class="btn btn-sm btn-primary" [hidden]="isFromNcUIConfig" [disabled]="disableTraceHist()" type="button" name="button" (click)="traceableHistoryClick()">{{vari[0].TRACEABLE_HISTORY}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isNcNonTraceable || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || isMultiWorkWithZeroSplit || !domain.relatedNcTypeAllowsEdit">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardDispo()" [disabled]="!canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_DISPOSITION}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()"  [hidden]="ncLineItem?.detailTaskPlanReq == 'F'" [disabled]="!taskPlanEnable || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup67()"
+                            [ngClass]="{'required-button': ncType.frcCmpltDisPop == 'T'}"
+                            [hidden]="ncType?.typeDisPopup != 67"
+                            [disabled]="isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" [disabled]="!isPrefillComment || !domain.relatedNcTypeAllowsEdit" *ngIf="((!isStatusViewOnly && ncRecord?.ncStatus =='WD') || (domain.userHasEditAccess && ncRecord?.ncStatus =='WA') || (domain.userHasEditAccess && isMoveWcaToCls() && ncRecord?.ncStatus =='WCA')) && ncPwAdmin?.allowEarlyEditWclComments == 'T'">{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <tipadminuidrawer ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer" elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" ng-if="vm.isFromNcUIConfig || (vm.generalView && vm.generalView.length > 0)">
-            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>
-            <div  ng-class="{'form-group col-xs-12 col-sm-6 col-md-6': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.generalView">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-            </div>
-            <div style="clear: both;"></div>
-        </div>
-        <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1" ng-if="vm.isFromNcUIConfig || (vm.subAssyView && vm.subAssyView.length > 0)">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed" ng-click="vm.collapsiblePanelStateChanged('#subAssayCollapse', vm.enums.NC_DISPOSITION_SUBASSY_PANEL)">{{vm.vari[0].SUBASSY_COMPONENT_PN_INFO}}</a>
-                </h4>
-            </div>
-            <div id="subAssayCollapse" class="panel-collapse collapse">
-                <div class="panel-body">
-                    <div class="tipitem" ui-sortable="vm.sortableOptionsSubAssyView" ng-model="vm.subAssyView">
-                        <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}"
-                            ng-repeat="element in vm.subAssyView">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                        </div>
-                        <div style="clear: both;"></div>
+        <tip-admin-ui-drawer 
+            connectWith="#NCDispositionId .tipitem"
+            [elementsArray]="ncDrawerView"
+            [isVisible]="true"
+            [lang]="vari[0]"
+            *ngIf="isFromNcUIConfig && userData.isWebAdmin"
+            [sortableOptions]="sortableOptionsNCDrawer">
+        </tip-admin-ui-drawer>
+        <div>
+            <tip-ui-sortable
+                connectWith="#NCDiscrepancyParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="generalView"
+                [options]="sortableOptionsGeneralView"
+                *ngIf="isFromNcUIConfig || (generalView && generalView.length > 0)">
+                <div *ngFor="let element of generalView"
+                    class="tip-ui-sortable-item {{element.width}}"
+                    [[ngClass]]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6': element.isVisible && element.width == null}">
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                </div>
+                <div style="clear: both;"></div>
+            </tip-ui-sortable>
+            <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1" *ngIf="isFromNcUIConfig || (subAssyView && subAssyView.length > 0)">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed" (click)="collapsiblePanelStateChanged('#subAssayCollapse', enums.NC_DISPOSITION_SUBASSY_PANEL)">{{vari[0].SUBASSY_COMPONENT_PN_INFO}}</a>
+                    </h4>
+                </div>
+                <div id="subAssayCollapse" class="panel-collapse collapse">
+                    <div class="panel-body">
+                        <tip-ui-sortable
+                            connectWith="#NCDiscrepancyParentId .tipitem" 
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="subAssyView"
+                            [options]="sortableOptionsSubAssyView"
+                            *ngIf="isFromNcUIConfig || (subAssyView && subAssyView.length > 0)">
+                            <div *ngFor="let element of subAssyView"
+                                class="tip-ui-sortable-item"
+                                [[ngClass]]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-hide="vm.isNcNonTraceable">
-                <fieldset class="scheduler-border" ng-disabled="vm.keywordDisable()">
-                    <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>
-                </fieldset>
-            </div>
-            <div class="col-xs-12 col-sm-6 col-md-6">
-                <div ng-show="vm.isFromUIConfiguration || (vm.standardView && vm.standardView.length > 0)" >
-                    <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
-                        <div ng-class="{'form-group col-xs-12 col-sm-12 col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.standardView">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                        </div>
-                        <div style="clear: both;"></div>
+            <div class="row">
+                <div class="form-group col-xs-12 col-sm-6 col-md-6" [hidden]="isNcNonTraceable">
+                    <fieldset class="scheduler-border">
+                        <tip-grid-angular 
+                            #serialAssignGrid
+                            [gridContainer]="serialAssignGridContainer"
+                            [gridConfig]="serialAssignGridConfig"
+                            [lang]="vari[0]"
+                            [results]="serialAssignGridData"
+                        ></tip-grid-angular>
                     </fieldset>
                 </div>
-                <div ng-show="vm.isFromUIConfiguration || (vm.childView && vm.childView.length > 0)" >
-                    <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionsChildView" ng-model="vm.childView">
-                        <div ng-class="{'form-group col-xs-6 col-sm-6 col-md-6': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.childView">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                <div class="col-xs-12 col-sm-6 col-md-6">
+                    <tip-ui-sortable
+                        connectWith="#NCDiscrepancyParentId .tipitem" 
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="standardView"
+                        [options]="sortableOptionsStandardView"
+                        *ngIf="isFromNcUIConfig || (standardView && standardView.length > 0)">
+                        <div *ngFor="let element of standardView"
+                            class="tip-ui-sortable-item"
+                            [[ngClass]]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
-                    </fieldset>
-               </div>
+                    </tip-ui-sortable>
+                    <tip-ui-sortable
+                        connectWith="#NCDiscrepancyParentId .tipitem" 
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="childView"
+                        [options]="sortableOptionsChildView"
+                        *ngIf="isFromNcUIConfig || (childView && childView.length > 0)">
+                        <div *ngFor="let element of childView"
+                            class="tip-ui-sortable-item"
+                            [[ngClass]]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>
+                </div>
             </div>
+            <tip-ui-sortable
+                connectWith="#NCDiscrepancyParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="popupView"
+                [options]="sortableOptionsPopupView"
+                *ngIf="isFromNcUIConfig || (popupView && popupView.length > 0)">
+                <div *ngFor="let element of popupView"
+                    class="tip-ui-sortable-item"
+                    [[ngClass]]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                </div>
+                <div style="clear: both;"></div>
+            </tip-ui-sortable>
         </div>
-        <div class="tipitem margin-betn-divs" ng-if ="vm.popupView.length > 0" ui-sortable="vm.sortableOptionsPopupView" ng-model="vm.popupView">
-            <div ng-class="{'form-group col-xs-6 col-sm-3 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.popupView">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-            </div>
-            <div style="clear: both;"></div>
+        <div class="margin-betn-divs" *ngIf="isFromNcUIConfig && userData.isWebAdmin">
+            <i class="fa fa-lock"></i>&nbsp;<label>{{vari[0].V_TYPE_LOCKED}}</label><br/>
+            <i class="fa fa-eye"></i>&nbsp;<label>{{vari[0].V_TYPE_LOOKUP}}</label><br/>
+            <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{vari[0].V_TYPE_ALLOW_NULL}}</label><br/>
+            <i class="fa fa-registered"></i>&nbsp;<label>{{vari[0].V_TYPE_REQUIRED}}</label><br/>
+            <i class="fa fa-shield"></i>&nbsp;<label>{{vari[0].V_TYPE_VALIDATE}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
         </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin"></div>
     </div>
-    <div class="white-bk" ng-if="vm.useDispositionManager">
+    <div class="white-bk" *ngIf="useDispositionManager">
         <div class="row">
             <div class="col-xs-9 h4">
-                <label for="">{{vm.vari[0].NONCONFORMANCE_DISPOSITION_MANAGER}}</label>
-                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#auditTrail" ng-click="vm.auditTrailButtonClick()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">Audit
-                    Trail</button>
+                <label for="">{{vari[0].NONCONFORMANCE_DISPOSITION_MANAGER}}</label>
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#auditTrail" (click)="auditTrailButtonClick()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
+                    Audit Trail</button>
             </div>
         </div>
         <div class="row form-inline">
             <div class="col-sm-12">
-                <label for="">{{vm.vari[0].DISPOSITION}}</label>
-                <select id="dispositionCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.dispositionCode.required}"
-                    ng-disabled="vm.disableDisposition" ng-model="vm.dispositionCode" ng-change="vm.updateDispositionCodeFromSelect()"
-                    ng-attr-title="{{vm.validations.dispositionCode.tooltip}}">
-                    <option ng-repeat="option in vm.dispositionCodes" value="{{option.disCode}}">{{option.disCode}}</option>
+                <label for="">{{vari[0].DISPOSITION}}</label>
+                <select id="dispositionCode" class="form-control input-sm"
+                    [disabled]="disableDisposition" [(ngModel)]="dispositionCode" (ngModelChange)="updateDispositionCodeFromSelect()">
+                    <option *ngFor="let option of dispositionCodes" value="{{option.disCode}}">{{option.disCode}}</option>
                 </select>
-                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" ng-click="vm.addLetterButtonClick()" ng-disabled="vm.ncRecord.ncStatus !== 'WD' || !vm.domain.userHasEditAccess || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].ADD_LETTER}}</button>
-                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" ng-click="vm.addDispositionButtonClick()" ng-disabled="vm.ncRecord.ncStatus !== 'WD' || !vm.domain.userHasEditAccess || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].ADD_DISPOSITION}}</button>
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" (click)="addLetterButtonClick()" [disabled]="ncRecord?.ncStatus !== 'WD' || !domain.userHasEditAccess || !domain.relatedNcTypeAllowsEdit">{{vari[0].ADD_LETTER}}</button>
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" (click)="addDispositionButtonClick()" [disabled]="ncRecord?.ncStatus !== 'WD' || !domain.userHasEditAccess || !domain.relatedNcTypeAllowsEdit">{{vari[0].ADD_DISPOSITION}}</button>
             </div>
         </div>
         <br/>
         <div class="row">
             <div class="col-sm-7">
-                <tipgrid gridcontainer="vm.dispositionManagerGridContainer" gridconfig="vm.dispositionManagerGridConfig" results="vm.ncDispositionManagerData"></tipgrid>
+                <tip-grid-angular 
+                    #dispositionManagerGrid
+                    [gridContainer]="dispositionManagerGridContainer"
+                    [gridConfig]="dispositionManagerGridConfig"
+                    [lang]="vari[0]"
+                    [results]="ncDispositionManagerData"
+                ></tip-grid-angular>
             </div>
             <div class="col-sm-5">
                 <div class="row">
                     <div class="col-sm-12">
-                        <span>{{vm.vari[0].NC_DESC}}</span>
+                        <span>{{vari[0].NC_DESC}}</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- <textarea id="ncDescriptionMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.ncDescriptionMemoIsReadOnly"
-                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.ncDescription"></textarea> -->
-                        <div id="ncDescriptionMemoContainer" dx-html-editor="vm.getEditorConfigForNcDesc()"></div> 
+                        <dx-html-editor #ncDescriptionComments
+                            [(value)]="ncDescription"
+                            [readOnly]="ncDescriptionMemoIsReadOnly"
+                        ></dx-html-editor>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar class="dropup" settings="vm.ncDescriptionAttachSettings" save-parent="vm.saveNcDescriptionAttachments(attachmentGrp)"></attachmentbar>
+                        <tip-attachment-bar #ncDescriptionAttachment
+                            [vari]="vari"
+                            [(settings)]="ncDescriptionAttachSettings"
+                            (saveAttachmentGrp)="saveNcDescriptionAttachments($event)"
+                        ></tip-attachment-bar>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <span>{{vm.vari[0].ACTION_NEEDED}}</span>
+                        <span>{{vari[0].ACTION_NEEDED}}</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- <textarea id="actionNeededMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.actionNeededMemoIsReadOnly"
-                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.actionNeededMemo"></textarea> -->
-                        <div id="actionNeededMemoContainer" dx-html-editor="vm.getEditorConfigForActionNeededMemo()"></div> 
+                        <dx-html-editor #actionNeededComments
+                            [(value)]="actionNeededMemo"
+                            [readOnly]="actionNeededMemoIsReadOnly"
+                        ></dx-html-editor>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar class="dropup" settings="vm.actionNeededAttachSettings" save-parent="vm.saveActionNeededAttachments(attachmentGrp)"></attachmentbar>
+                        <tip-attachment-bar #actionNeededAttachment
+                            [vari]="vari"
+                            [(settings)]="actionNeededAttachSettings"
+                            (saveAttachmentGrp)="saveActionNeededAttachments($event)"
+                        ></tip-attachment-bar>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <span>{{vm.vari[0].ACTION_TAKEN}}</span>
+                        <span>{{vari[0].ACTION_TAKEN}}</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- <textarea id="actionTakenMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.actionTakenMemoIsReadOnly"
-                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.actionTakenMemo"></textarea> -->
-                        <div id="actionTakenMemoContainer" dx-html-editor="vm.getEditorConfigForActionTakenMemo()"></div> 
+                        <dx-html-editor #actionTakenComments
+                            [(value)]="actionTakenMemo"
+                            [readOnly]="actionTakenMemoIsReadOnly"
+                        ></dx-html-editor>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar class="dropup" settings="vm.actionTakenAttachSettings" save-parent="vm.saveActionTakenAttachments(attachmentGrp)"></attachmentbar>
+                        <tip-attachment-bar #actionTakenAttachment
+                            [vari]="vari"
+                            [(settings)]="actionTakenAttachSettings"
+                            (saveAttachmentGrp)="saveActionTakenAttachments($event)"
+                        ></tip-attachment-bar>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- General warning model -->
-<div class="modal2" id="warningMessNcDisp" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes/No Warning Model -->
-<div class="modal" id="warningMessYesNoNcDisp" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-                {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes/No Warning Model -->
-<div class="modal" id="warningMessYesNoNcDispDelete" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-                {{vm.vari[0].NC_LETTER_DELETE_WARN}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYesDelete()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" data-dismiss="modal"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -235,18 +261,24 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_LOGINID}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.loginIdContainer" gridconfig="vm.loginIdGridConfig" results="vm.loginIdGridData"></tipgrid>
+                        <tip-grid-angular 
+                            #loginIdGrid
+                            [gridContainer]="loginIdContainer"
+                            [gridConfig]="loginIdGridConfig"
+                            [lang]="vari[0]"
+                            [results]="loginIdGridData"
+                        ></tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                    <button type="button" class="btn-sm" ng-click="vm.loginIdModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                    <button type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -259,17 +291,20 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-xs-12 col-sm-6 col-md-6">
-                        <span>{{vm.vari[0].SELECT_LETTER}}</span>
+                        <span>{{vari[0].SELECT_LETTER}}</span>
                     </div>
                     <div class="col-xs-12 col-sm-6 col-md-6">
-                        <select ng-model="vm.selectedLetter" class="form-control" ng-options="letter for letter in vm.letterList">
+                        <select [(ngModel)]="selectedLetter" class="form-control">
+                            <option *ngFor="let letter of letterList" [value]="letter">
+                                {{letter}}
+                            </option>
                         </select>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickAddLetter()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="clickAddLetter()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -280,37 +315,43 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; width: 85%">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>
             </div>
             <div class="modal-body">
-                <div class="row margin-btn-rows" ng-if="vm.ncRecord.ncLotControlled == 'T'">
+                <div class="row margin-btn-rows" *ngIf="ncRecord?.ncLotControlled == 'T'">
                     <div class="col-sm-1">
-                        <button class="btn btn-sm btn-default" ng-click="vm.splitClick()" ng-disabled="vm.isSplitDisabled">{{ vm.vari[0].SPLIT }}</button>
+                        <button class="btn btn-sm btn-default" (click)="splitClick()" [disabled]="isSplitDisabled">{{ vari[0].SPLIT }}</button>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" validate-number class=" input-sm form-control" ng-disabled="vm.isSplitDisabled" ng-model="vm.splitQty">
+                        <input type="text" validate-number class=" input-sm form-control" [disabled]="isSplitDisabled" [(ngModel)]="splitQty">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-5">
                         <div class="row">
                             <div class="col-sm-12">
-                                <span>{{vm.vari[0].UNASSIGNED}}</span>
-                                <tipgrid gridcontainer="vm.traceGridContainer" gridconfig="vm.traceGridConfig" results="vm.traceGridData"></tipgrid>
+                                <span>{{vari[0].UNASSIGNED}}</span>
+                                <tip-grid-angular 
+                                    #traceGrid
+                                    [gridContainer]="traceGridContainer"
+                                    [gridConfig]="traceGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="traceGridData"
+                                ></tip-grid-angular>
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-2" style="padding:40px;text-align: center">
                         <div class="row" style="margin-bottom:40%">
                             <div class="col-sm-12">
-                                <button class="btn btn-default" ng-click="vm.moveTraceToAssign()">
+                                <button class="btn btn-default" (click)="moveTraceToAssign()">
                                     <span class="glyphicon glyphicon-chevron-right"></span>
                                 </button>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
-                                <button class="btn btn-default" ng-click="vm.moveAssignToTrace()">
+                                <button class="btn btn-default" (click)="moveAssignToTrace()">
                                     <span class="glyphicon glyphicon-chevron-left"></span>
                                 </button>
                             </div>
@@ -319,16 +360,22 @@
                     <div class="col-sm-5">
                         <div class="row">
                             <div class="col-sm-12">
-                                <span>{{vm.vari[0].ASSIGNED}}</span>
-                                <tipgrid gridcontainer="vm.assignGridContainer" gridconfig="vm.assignGridConfig" results="vm.assignGridData"></tipgrid>
+                                <span>{{vari[0].ASSIGNED}}</span>
+                                <tip-grid-angular 
+                                    #assignGrid
+                                    [gridContainer]="assignGridContainer"
+                                    [gridConfig]="assignGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="assignGridData"
+                                ></tip-grid-angular>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.closeAllocateDeallocate()">{{vm.vari[0].SAVE}}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="closeAllocateDeallocate()">{{vari[0].SAVE}}</button>
             </div>
         </div>
     </div>
@@ -339,14 +386,14 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].STANDARD_DISPOSITION}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].STANDARD_DISPOSITION}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
-                            <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardDispo()">{{vm.vari[0].OK}}</button>
+                            <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardDispo()">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
@@ -354,25 +401,37 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid gridcontainer="vm.standardDispoGridContainer" gridconfig="vm.standardDispoGridConfig" results="vm.standardDispoGridData"></tipgrid>
+                                <tip-grid-angular 
+                                    #standardDispoGrid
+                                    [gridContainer]="standardDispoGridContainer"
+                                    [gridConfig]="standardDispoGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="standardDispoGridData"
+                                ></tip-grid-angular>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <div ng-attr-title="{{vm.vari[0].CONTENT}}">
+                        <div attr.title="{{vari[0].CONTENT}}">
                             <span>
-                            <label class="wrap-lablel" style="width:95px">{{vm.vari[0].CONTENT}}</label>
-                            <label ng-click="vm.openZoomMemoForm(vm.ncStdDisElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            <label class="wrap-lablel" style="width:95px">{{vari[0].CONTENT}}</label>
+                            <label (click)="openZoomMemoFormDiscposition($event, null)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                        <div id="standardDispContainer" dx-html-editor="vm.getEditorConfigForStandardDisp()"></div> 
+                        <dx-html-editor #standardDispoComments
+                            [(value)]="standardDispoModalValue"
+                            [readOnly]="true"
+                        ></dx-html-editor>
                     </div>
                 </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar class="dropup" settings="vm.standardDispoAttachSettings"></attachmentbar>
+                        <tip-attachment-bar #standardDispoAttachment
+                            [vari]="vari"
+                            [(settings)]="standardDispoAttachSettings"
+                        ></tip-attachment-bar>
                     </div>
                 </div>
             </div>
@@ -387,51 +446,55 @@
             <div class="modal-body">
                 <div class="row form-inline">
                     <div class="col-sm-9">
-                        <label for="">{{vm.vari[0].NC_LETTER}}</label>
-                        <input type="text" class="form-control input-sm" placeholder="" readonly ng-model="vm.tempHighestLetter" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NC_LETTER, 'NC_LETTER', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:0')" >
+                        <label for="">{{vari[0].NC_LETTER}}</label>
+                        <input type="text" class="form-control input-sm" placeholder="" readonly [(ngModel)]="tempHighestLetter" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].NC_LETTER, 'NC_LETTER', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:0')" >
                     </div>   
                     <div class="col-sm-3"> 
-                        <button type="button" class="btn-sm" data-dismiss="modal" ng-click="">Cancel</button>
-                        <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.addLetterOkClick()">OK</button>
+                        <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn-sm" data-dismiss="modal" (click)="addLetterOkClick()">OK</button>
                     </div>
                 </div>  
                 <br> 
                 <div class="row form-inline">
                     <div class="col-sm-12">
-                        <label for="txtDefectQty">{{vm.vari[0].DEFECT_QUANTITY}}</label>
-                        <input type="text" validate-number id="txtDefectQty" min="0" ng-model="vm.defectQty"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_QUANTITY, 'Defect_Qty', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:1')" >
+                        <label for="txtDefectQty">{{vari[0].DEFECT_QUANTITY}}</label>
+                        <input type="text" validate-number id="txtDefectQty" min="0" [(ngModel)]="defectQty"
+                        (focus)="helpModalListener(vari[0].DEFECT_QUANTITY, 'Defect_Qty', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:1')" >
                     </div>
                 </div>  
                 <br>  
-                <div class="row form-inline">
+                <div class="row form-inline" *ngIf="defectCode">
                     <div class="col-sm-12">
-                        <label for="defectCode">{{vm.vari[0].DEFECT_CODE}}</label>
-                        <select id="defectCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.defectCode.required}" ng-model="vm.defectCode.defectCodes"
-                        ng-change="vm.updateDefectCodeFromSelect()"  ng-attr-title="{{vm.validations.defectCode.tooltip}}"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_CODE, 'Defect_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:2')" > 
-                            <option ng-repeat="option in vm.defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCodes}}</option>
+                        <label for="defectCode">{{vari[0].DEFECT_CODE}}</label>
+                        <select id="defectCode" class="form-control input-sm" [(ngModel)]="defectCode.defectCode" (ngModelChange)="updateDefectCodeFromSelect()" 
+                        (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Defect_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:2')" > 
+                            <option *ngFor="let option of defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_CODE, 'Defect_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:3')">
+                        <input type="text" class="form-control input-sm" readonly [(ngModel)]="defectCode.defLongDesc" style="width: 340px;" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Defect_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:3')">
                     </div>
                 </div>  
                 <br>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label for="">{{vm.vari[0].NC_DESC}}</label>
+                        <label for="">{{vari[0].NC_DESC}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- <textarea id="addLetterNcDescription" class="textarea-smaller form-control form-control-static" rows="3" ng-model="vm.addLetterNcDescription"></textarea> -->
-                        <div id="addLetterNcDescriptionContainer" dx-html-editor="vm.getEditorConfigForAddLetterNcDescription()"></div> 
+                        <dx-html-editor #addLetterNcDescriptionComments
+                            [(value)]="addLetterNcDescription"
+                            [readOnly]="false"
+                        ></dx-html-editor>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar class="dropup" settings="vm.addLetterNcDescriptionAttachSettings"></attachmentbar>
+                        <tip-attachment-bar #addLetterNcDescriptionAttachment
+                            [vari]="vari"
+                            [(settings)]="addLetterNcDescriptionAttachSettings"
+                        ></tip-attachment-bar>
                     </div>
                 </div> 
            </div>
@@ -445,35 +508,35 @@
             <div class="modal-body">
                 <div class="row form-inline">
                     <div class="col-sm-12">
-                        <label for="ncLetterSelect">{{vm.vari[0].SELECT_NC_LETTER}}</label>
-                        <select id="ncLetterSelect" class="form-control input-sm" ng-class="{'required-field': vm.validations.ncLetter.required}" ng-model="vm.ncLetter"
-                        ng-change="vm.updateNcLineFromSelect()"  ng-attr-title="{{vm.validations.ncLetter.tooltip}}"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SELECT_NC_LETTER, 'SELECT_NC_LETTER', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:4')" > 
-                            <option ng-repeat="option in vm.ncLetters" value="{{option.ncLetter}}" title="{{option.ncLetter}}">{{option.ncLetter}}</option>
+                        <label for="ncLetterSelect">{{vari[0].SELECT_NC_LETTER}}</label>
+                        <select id="ncLetterSelect" class="form-control input-sm" [(ngModel)]="ncLetter"
+                        (ngModelChange)="updateNcLineFromSelect()"
+                        (focus)="helpModalListener(vari[0].SELECT_NC_LETTER, 'SELECT_NC_LETTER', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:4')" > 
+                            <option *ngFor="let option of ncLetters" value="{{option.ncLetter}}" title="{{option.ncLetter}}">{{option.ncLetter}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.ncLetterLine" style="width: 340px;" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SELECT_NC_LETTER, 'SELECT_NC_LETTER', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:5')">
+                        <input type="text" class="form-control input-sm" readonly [(ngModel)]="ncLetterLine" style="width: 340px;" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SELECT_NC_LETTER, 'SELECT_NC_LETTER', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:5')">
                     </div>
                 </div>  
                 <br>
                 <div class="row form-inline">
                     <div class="col-sm-12">
-                        <label for="taskCodeSelect">{{vm.vari[0].TASK_CODE}}</label>
-                        <select id="taskCodeSelect" class="form-control input-sm" ng-class="{'required-field': vm.validations.taskCode.required}" ng-model="vm.taskCode"
-                        ng-attr-title="{{vm.validations.taskCode.tooltip}}" ng-focus="vm.helpModalListener(vm.vari[0].TASK_CODE, 'Task_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:6')" > 
-                            <option value="A">{{vm.vari[0].ACTION_ONLY}}</option>
-                            <option value="I">{{vm.vari[0].INSPECTION_ONLY}}</option>
-                            <option value="B">{{vm.vari[0].BOTH}}</option>
+                        <label for="taskCodeSelect">{{vari[0].TASK_CODE}}</label>
+                        <select id="taskCodeSelect" class="form-control input-sm" [(ngModel)]="taskCode"
+                        (focus)="helpModalListener(vari[0].TASK_CODE, 'Task_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:6')" > 
+                            <option value="A">{{vari[0].ACTION_ONLY}}</option>
+                            <option value="I">{{vari[0].INSPECTION_ONLY}}</option>
+                            <option value="B">{{vari[0].BOTH}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.taskCodeMessage" style="width: 340px;" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].TASK_CODE, 'Task_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:7')" >
+                        <input type="text" class="form-control input-sm" readonly [(ngModel)]="taskCodeMessage" style="width: 340px;" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].TASK_CODE, 'Task_Code', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:7')" >
                     </div>
                 </div> 
                 <br>
                 <div class="row">
                     <div class="col-sm-offset-4 col-sm-4 text-center">
                         <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addDisposition()">OK</button>
+                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="addDisposition()">OK</button>
                     </div>    
                 </div>
             </div>
@@ -487,45 +550,61 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.dispositionManagerAuditGridContainer" gridconfig="vm.dispositionManagerAuditGridConfig" results="vm.ncDispositionManagerAuditData"></tipgrid>
+                        <tip-grid-angular 
+                            #dispositionManagerAuditGrid
+                            [gridContainer]="dispositionManagerAuditGridContainer"
+                            [gridConfig]="dispositionManagerAuditGridConfig"
+                            [lang]="vari[0]"
+                            [results]="ncDispositionManagerAuditData"
+                        ></tip-grid-angular>
                     </div>
                 </div> 
                 <div class="row">
                     <div class="col-sm-12">
-                        <span >{{vm.vari[0].ACTION_NEEDED}}</span>
+                        <span >{{vari[0].ACTION_NEEDED}}</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- <textarea id="actionNeededMemoAudit" class="textarea-smaller form-control form-control-static" rows="2" ng-readonly="true" ng-model="vm.actionNeededMemoTextAudit"></textarea> -->
-                        <div id="actionNeededMemoAuditContainer" dx-html-editor="vm.getEditorConfigForActionNeededMemoAudit()"></div> 
+                        <dx-html-editor #actionNeededAuditComments
+                            [(value)]="actionNeededMemoTextAudit"
+                            [readOnly]="true"
+                        ></dx-html-editor>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar class="dropup" settings="vm.actionNeededAuditAttachSettings"></attachmentbar>
+                        <tip-attachment-bar #actionNeededAuditAttach
+                            [vari]="vari"
+                            [(settings)]="actionNeededAuditAttachSettings"
+                        ></tip-attachment-bar>
                     </div>
                 </div>  
                 <div class="row">
                     <div class="col-sm-12">
-                        <span >{{vm.vari[0].ACTION_TAKEN}}</span>
+                        <span >{{vari[0].ACTION_TAKEN}}</span>
                     </div>
                 </div>  
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- <textarea id="actionTakenMemoAudit" class="textarea-smaller form-control form-control-static" rows="2" ng-readonly="true" ng-model="vm.actionTakenMemoTextAudit"></textarea> -->
-                        <div id="actionTakenMemoAuditContainer" dx-html-editor="vm.getEditorConfigForActionTakenMemoAudit()"></div> 
+                        <dx-html-editor #actionTakenAuditComments
+                            [(value)]="actionTakenMemoTextAudit"
+                            [readOnly]="true"
+                        ></dx-html-editor>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar class="dropup" settings="vm.actionTakenAuditAttachSettings"></attachmentbar>
+                        <tip-attachment-bar #actionTakenAuditAttachment
+                            [vari]="vari"
+                            [(settings)]="actionTakenAuditAttachSettings"
+                        ></tip-attachment-bar>
                     </div>
                 </div> 
                 <br>
                 <div class="row">
                     <div class="col-sm-offset-4 col-sm-4 text-center">
-                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.closeAuditTrail()">OK</button>
+                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal">OK</button>
                     </div>    
                 </div>    
             </div>
@@ -538,33 +617,30 @@
     <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_A_LOWER_LEVEL_BOM}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_A_LOWER_LEVEL_BOM}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid 
-                                    gridcontainer="vm.llBomListGridContainer" 
-                                    gridconfig="vm.llBomListGridConfig" 
-                                    results="vm.llBomListGridData"
-                                    stategenericname="vm.llBomListGenericName"
-                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.llBomListGridContainerFailChain]"
-                                    lang="vm.vari[0]"
-                                    securitygroups= "vm.securityGroups"
-                                    savestate="vm.saveGridConfigOkClick"
-                                    deletestate="vm.onGridConfigDeleteClick"
-                                    pagescope="vm">
-                                </tipgrid>
+                                <tip-grid-angular 
+                                    #llBomListGrid
+                                    [gridContainer]="llBomListGridContainer"
+                                    [gridConfig]="llBomListGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="llBomListGridData"
+                                    [stateGenericName]="llBomListGenericName"
+                                    [gridHelper]="llBomListGridHelper"
+                                ></tip-grid-angular>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.selectLlBom()">{{vm.vari[0].APPLY}}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="selectLlBom()">{{vari[0].APPLY}}</button>
             </div>
         </div>
     </div>
@@ -575,33 +651,30 @@
     <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_ENTER_NC_TYPE}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].PLEASE_ENTER_NC_TYPE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid 
-                                    gridcontainer="vm.ncTypeListGridContainerFailChain" 
-                                    gridconfig="vm.ncTypeListGridConfig" 
-                                    results="vm.ncTypeListGridData"
-                                    stategenericname="vm.ncTypeListGenericName"
-                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTypeListGridContainerFailChain]"
-                                    lang="vm.vari[0]"
-                                    securitygroups= "vm.securityGroups"
-                                    savestate="vm.saveGridConfigOkClick"
-                                    deletestate="vm.onGridConfigDeleteClick"
-                                    pagescope="vm">
-                                </tipgrid>
+                                <tip-grid-angular 
+                                    #ncTypeListGrid
+                                    [gridContainer]="ncTypeListGridContainer"
+                                    [gridConfig]="ncTypeListGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="ncTypeListGridData"
+                                    [stateGenericName]="ncTypeListGenericName"
+                                    [gridHelper]="ncTypeListGridHelper"
+                                ></tip-grid-angular>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.createChildNc()">{{vm.vari[0].APPLY}}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="createChildNc()">{{vari[0].APPLY}}</button>
             </div>
         </div>
     </div>
@@ -611,17 +684,17 @@
 <div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" style="margin-top: 200px;width:700px;height:500px;" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
-                {{vm.warningMessage}}
+            <div class="modal-body" style="font-size:16px;" attr.title="{{vari[0].SERIAL_SELECT_WARNING }} {{vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
+                {{warningMessage}}
                 <br />
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.contWithoutSave()"
-                    ng-attr-title="{{vm.vari[0].YES}}">
-                    <div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="contWithoutSave()"
+                    attr.title="{{vari[0].YES}}">
+                    <div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div>
                 </button>
-                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}">
-                    <div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].NO}}">
+                    <div class="fixed-length" style="width: 35px;">{{vari[0].NO}}</div>
                 </button>
             </div>
         </div>
@@ -633,17 +706,24 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].CLOSURE_COMMENTS}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].CLOSURE_COMMENTS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">
-                    <div id="closureCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                    <dx-html-editor #closureComments
+                        [(value)]="closureCommentsModel"
+                        [readOnly]="false"
+                    ></dx-html-editor>
                 </div>
-                <attachmentbar class="dropup" settings="vm.closureAttachmentSettings" class="form-control input-md" save-parent="vm.saveClosureAttachment(attachmentGrp)"></attachmentbar>
+                <tip-attachment-bar #closureAttachment
+                    [vari]="vari"
+                    [(settings)]="closureAttachmentSettings"
+                    (saveAttachmentGrp)="saveClosureAttachment($event)"
+                ></tip-attachment-bar>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.saveClosureComments()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-mousedown="vm.cancelClosureComments()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-default" (click)="saveClosureComments()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (mousedown)="cancelClosureComments()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -654,16 +734,16 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].UPDATE_MEMO_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].UPDATE_MEMO_TEXT}}</h5>
             </div>
             <div class="modal-body">
-                <h4>{{vm.vari[0].DISPOSITION_COMMENTS}}</h4>
-                {{vm.vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_DISPOSITION_COMMENTS}}
+                <h4>{{vari[0].DISPOSITION_COMMENTS}}</h4>
+                {{vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_DISPOSITION_COMMENTS}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm" data-dismiss="modal" ng-click="vm.actuallyAppendStandardDispo('R')">{{vm.vari[0].REPLACE}}</button>
-                <button type="button" class="btn btn-sm" data-dismiss="modal" ng-attr-title="{{vm.vari[0].APPEND }}" ng-click="vm.actuallyAppendStandardDispo('A')">{{vm.vari[0].APPEND }}</button>
-                <button type="button" class="btn btn-sm" data-dismiss="modal" ng-click="vm.actuallyAppendStandardDispo('C')">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardDispo('R')">{{vari[0].REPLACE}}</button>
+                <button type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardDispo('A')">{{vari[0].APPEND }}</button>
+                <button type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardDispo('C')">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -674,10 +754,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
                 <div class="pull-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal" ng-mousedown="vm.cancelTasksUsingTemplate()">Cancel</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertTasksUsingTemplate()">Insert</button>
+                    <button type="button" class="btn-sm" data-dismiss="modal" (mousedown)="cancelTasksUsingTemplate()">Cancel</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertTasksUsingTemplate()">Insert</button>
                 </div>
             </div>
             <div class="modal-body">
@@ -685,14 +765,32 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid gridcontainer="vm.taskPlanTemplateUpperGridContainer" gridconfig="vm.taskPlanTemplateUpperGridConfig" results="vm.taskPlanTemplates"></tipgrid>
+                                <tip-grid-angular 
+                                    #taskPlanTemplateUpperGrid
+                                    [gridContainer]="taskPlanTemplateUpperGridContainer"
+                                    [gridConfig]="taskPlanTemplateUpperGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="taskPlanTemplates"
+                                ></tip-grid-angular>
                             </div>
                             <div class="col-sm-12">
-                                <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
+                                <tip-grid-angular 
+                                    #taskPlanTemplateLowerGrid
+                                    [gridContainer]="taskPlanTemplateLowerGridContainer"
+                                    [gridConfig]="taskPlanTemplateLowerGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="taskPlanTemplateLower"
+                                ></tip-grid-angular>
                             </div>
                             <div class="col-sm-12">
-                                <div id="commentsTextContainerTemplateSelect" dx-html-editor="vm.getEditorConfigForTemplateSelect()"></div>
-                                <attachmentbar class="dropdown" settings="vm.ncTaskTemplateCodeAttachSettings"></attachmentbar>
+                                <dx-html-editor #ncTaskTemplateComments
+                                    [(value)]="ncTaskTemplateCodeText"
+                                    [readOnly]="true"
+                                ></dx-html-editor>
+                                <tip-attachment-bar #ncDescriptionAttachment
+                                    [vari]="vari"
+                                    [(settings)]="ncTaskTemplateCodeAttachSettings"
+                                ></tip-attachment-bar>
                             </div>
                         </div>
                     </div>
@@ -707,25 +805,25 @@
     <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].NC_TRACEABLE_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].NC_TRACEABLE_HISTORY}}</h5>
             </div>
             <div class="modal-body" style="overflow-x: hidden;">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid 
-                                    gridcontainer="vm.ncTraceableHistoryGridContainer" 
-                                    gridconfig="vm.ncTraceableHistoryGridConfig" 
-                                    results="vm.ncTraceableHistoryData"
-                                    stategenericname="vm.ncTraceableHistoryGenericName"
-                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTraceableHistoryGridContainer]"
-                                    lang="vm.vari[0]"
-                                    securitygroups= "vm.securityGroups"
-                                    savestate="vm.saveGridConfigOkClick"
-                                    deletestate="vm.onGridConfigDeleteClick"
-                                    pagescope="vm">
-                                </tipgrid>
+                                <tip-grid-angular 
+                                    #ncTraceableHistoryGrid
+                                    [gridContainer]="ncTraceableHistoryGridContainer"
+                                    [gridConfig]="ncTraceableHistoryGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="ncTraceableHistoryData"
+                                    [stateGenericName]="ncTraceableHistoryGenericName"
+                                    [gridHelper]="ncTraceableHistoryGridHelper"
+                                    [templates]="[
+                                        {templateName: 'ncNumberTraceableHistory', template: ncNumberTraceableHistory},
+                                    ]">
+                                </tip-grid-angular>
                             </div>
                         </div>
                     </div>
@@ -733,37 +831,220 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterPartNum()" ng-model="vm.ncTraceableHistoryFilterPart"
-                            ng-focus="vm.helpModalListener(vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER, 'Filter', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:8')" ></div>
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}">{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}</label>
+                            <dx-check-box (onValueChanged)="toggleFilterPartNum()" id="clearPhysLocation" [(value)]="ncTraceableHistoryFilterPart"
+                                (focus)="helpModalListener(vari[0].FILTER_BY_COMPONENT_PART_NUMBER, 'Filter', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:9')">
+                            </dx-check-box>
+                            <label class="wrap-lablel" attr.title="{{vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}">{{vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterByDisp()" ng-model="vm.ncTraceableHistoryFilterDisp"
-                            ng-focus="vm.helpModalListener(vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY, 'Filter', '640fea369c3540319559741b2980c26dc26bdeeefd3f3c038d1ed0fbf6a73155:9')"></div>
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}">{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}</label>
+                            <dx-check-box (onValueChanged)="toggleFilterByDisp()" id="clearPhysLocation" [(value)]="ncTraceableHistoryFilterDisp"
+                            (focus)="helpModalListener(vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY, 'Filter', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:10')">
+                            </dx-check-box>
+                            <label class="wrap-lablel" attr.title="{{vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}">{{vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}</label>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<div ng-include="'./app/common/html/nc/ncCostPopup.html'"></div>
+<!--NC POP UP 67 model -->
+<div class="modal" id="popUp67Modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" *ngIf="gDllFormsRec && popup67Obj">
+            <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vari[0].POPUP_ID_67}} - {{ gDllFormsRec.formDesc }}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-1">
+                        <label>{{vari[0].LINE}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" [(ngModel)]="ncLineItem.letterAndLine" class="form-control" readonly>
+                    </div>
+                    <div class="col-sm-2">
+                        <label>{{vari[0].DISPOSITION_CODE}}</label>                    
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" [(ngModel)]="ncLineItem.disposition" class="form-control" readonly>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <fieldset> 
+                        <div class="col-sm-6">
+                            <label class="tip-font-bold">{{vari[0].MFG_LABOR}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label class>{{vari[0].SHOP_TIME}}:</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.shopTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('shopTime')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vari[0].ENGINEERING}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].MFG}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.engMfg" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engMfg')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].QE}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.engQe" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engQe')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].DESIGN}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.engDesign" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engDesign')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vari[0].QA}} / {{vari[0].QC}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].OPEN_RINR}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.qaQcOpenRinr" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcOpenRinr')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].CLOSE_RINR}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.qaQcCloseRinr" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcCloseRinr')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].INSP}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.qaQcInsp" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcInsp')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].VENDOR_QA}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.qaQcVendorQa" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcVendorQa')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="tip-font-bold">{{vari[0].SHIP}} / {{vari[0].REC}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].TIME}}:</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.shipRecTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('shipRecTime')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vari[0].PURCHASING}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].TIME}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.purchTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('purchTime')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vari[0].ACCOUNTING}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].TIME}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.accountingTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('accountingTime')" class="form-control" max="999.9">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vari[0].SCRAP_REJECT_MATERIAL}} $$</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].COST_OF_EACH_UNIT}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.scrapRejectUnitCost" [disabled]="isStatusViewOnly" (ngModelChange)="costOfUnitChanged()" class="form-control" max="99999999">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].DISPOSITION_QUANTITY}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.scrapRejectTotalUnits" readonly class="form-control">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].TOTAL_COST}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.scrapRejectTotalCost" readonly class="form-control">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vari[0].OTHER_MATERIAL}} $$</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vari[0].VALUE}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" [(ngModel)]="popup67Obj.otherMaterialCost" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace2('otherMaterialCost')"  class="form-control" max="99999999">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" [disabled]="isStatusViewOnly" attr.title="{{vari[0].OK }}" (click)="updateNcCostPopupData()" data-dismiss="modal">
+                    <div class="fixed-length">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.partNumber"></tippartnumberfindform>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
+    [fromModuleScreen]="reassignFindFormSettings.fromModule"
+    [approvalOnly]="reassignFindFormSettings.approvalOnly"
+    [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
+    [parentType]="reassignFindFormSettings.parentType"
+    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
+    (onReassign)="reassignNc($event)"
+    [parentScope]="thisContext"></tip-reassignee-find-form>
 
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.dataSegment"></tipdatasegmentfindform>
-
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.reassign"></tipreassigneefindform>
+<ng-template #ncNumberTraceableHistory let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.ncnumber}}
+        <i *ngIf="options.data.ncnumber != ncRecord?.ncnumber" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="openNonconformance(options.rowIndex)"></i>
+    </div>
+</ng-template>

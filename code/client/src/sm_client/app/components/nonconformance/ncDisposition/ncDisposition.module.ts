@@ -1,0 +1,44 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
+import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { NcDispositionComponent } from "./ncDisposition.component";
+import { NcDispositionState } from "./ncDisposition.state";
+
+@NgModule({
+    imports: [
+        CommonModule,
+        GridModule,
+        FormsModule,
+        TipAdminUiDrawerModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        DxCheckBoxModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        TipZoomMemoFormModule,
+        PartNumberFindFormModule,
+        ReassigneeFindFormModule,
+        UIRouterModule.forChild({
+          states: [
+            NcDispositionState
+          ]
+        }),
+    ],
+    declarations: [
+        NcDispositionComponent
+    ],
+    exports: [
+        NcDispositionComponent
+    ]
+})
+export class NcDispositionModule {}
