@@ -1,4 +1,4 @@
-// LINT_TAG 2F852D2115043E184B760FCACB3693FD58A934DDB51E0EA67216106C0270D928
+// LINT_TAG D4F9CE7477C83D33D25389D24962A8698D8555249300136552880FC3CFFA1E23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1008,7 +1008,7 @@ public class GSerialAssignDAO extends BaseDAO {
                     "       WOS.STEP_SN \n"+
                     "       FROM SN_TRANS_HIST SN_TRANS_HIST\n");
 
-        if(!isNullorEmpty(ncNumber)){
+        if(!isNullorEmpty(toolNumber)){
             sql.append("  LEFT JOIN SN_TRANS_HIST_TOOLS SN_TRANS_HIST_TOOLS\n" +
                         "             ON     (SN_TRANS_HIST.SNSN = SN_TRANS_HIST_TOOLS.SNSN)\n" +
                         "                AND (SN_TRANS_HIST.BUSINESS_UNIT =\n" +

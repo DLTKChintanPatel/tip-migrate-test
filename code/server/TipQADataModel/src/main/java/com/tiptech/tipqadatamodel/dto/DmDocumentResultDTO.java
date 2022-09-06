@@ -1,4 +1,4 @@
-// LINT_TAG E9B74ED121C6E00C488CBD0FB4FAE32AD69F86FDB1E619402E7486CDA64FD58F
+// LINT_TAG FCAD6AB6DF08B4B9E01F4C0F26A19D83CD92E7E63C1CBBE39D7D6FD5794AF413
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,6 +149,7 @@ public class DmDocumentResultDTO {
     private String partNumber;
     private String countryCode;
     private String proprietary;
+    private String projectDesc;
     
     
     public DmDocumentResultDTO() {
@@ -928,5 +929,13 @@ public class DmDocumentResultDTO {
 
     public void setProprietary(String proprietary) {
         this.proprietary = proprietary;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
     }
 }

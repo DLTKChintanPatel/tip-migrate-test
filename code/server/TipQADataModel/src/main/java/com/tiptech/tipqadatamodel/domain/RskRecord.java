@@ -107,7 +107,7 @@ public class RskRecord extends DomainBase {
     private String businessUnit;
     private long revision;
     private long rskRecordPk;
-
+    
   public long getRsksn() {
     return rsksn;
   }

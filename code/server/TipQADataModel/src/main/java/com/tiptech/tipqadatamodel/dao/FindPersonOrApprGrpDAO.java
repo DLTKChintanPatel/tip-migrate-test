@@ -215,7 +215,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         return response;
     }
 
-    public List<Object[]> findAssigneeByPerson(FindAssigneeRequestDTO req){
+    public List<Object[]> findAssigneeByPerson(FindAssigneeRequestDTO req, boolean isActiveSupplierBySiteCode){
         StringBuilder sql = new StringBuilder(200);
         sql.append("  SELECT DISTINCT ab.Dept_num,\n" +
             "                  gd.Dept_Code,\n" +
@@ -238,10 +238,14 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             "   WHERE (AB.LOGINID = AC.LOGINID) \n" +
             "         AND (AC.LOGINID IS NOT NULL)\n");
         if(req.getIncludeInternalContact()) {
-            if(!isNullorEmpty(req.getSiteCode())) {
-                sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) AND (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
+            if (isActiveSupplierBySiteCode) {
+                if (!isNullorEmpty(req.getSiteCode())) {
+                    sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) OR (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
+                } else {
+                    sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber OR VS.V_NUMBER = :supplierNumber ) ");
+                }
             } else {
-                sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber AND VS.V_NUMBER = :supplierNumber ) ");
+                sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber OR (VS.V_NUMBER = :supplierNumber and VS.USE_FOR_REPORTS = 'T')) ");
             }
         } else if(!isNullorEmpty(req.getSupplier())) {
             if(!isNullorEmpty(req.getSiteCode())) {

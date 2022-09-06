@@ -456,10 +456,15 @@ public class TCMWORelationsService {
 
         sql.add("FROM IM_MATERIAL_ALLOCATION");
 
+        sql.add(" LEFT JOIN SN_LOWER_LEVEL ")
+                .add(" ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
+
         sql.add("LEFT JOIN TCM_INVENTORY ON (")
                 .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER")
                 .add("AND")
-                .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
+                .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT")
+                .add("AND")
+                .add("TCM_INVENTORY.PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER)");
 
         sql.add("LEFT JOIN TCM_TRANSACTION ON (")
                 .add("TCM_TRANSACTION.TRANSACTION_SN  = IM_MATERIAL_ALLOCATION.TRANSACTION_SN")
@@ -487,6 +492,9 @@ public class TCMWORelationsService {
         sql.add("WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder")
                 .add("AND")
                 .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN (:businessUnits)");
+
+        sql.add(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) ")
+                .add("FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
         ViewAllocationResponseDTO result = new ViewAllocationResponseDTO();
         Session session = factory.openSession();
         try {

@@ -1,4 +1,4 @@
-// LINT_TAG 1261D61040ED10986AEA6DF1CDBE44816B25CCE9A2083AA8C53BD835E349A56A
+// LINT_TAG A5BE6EFA5C995FAE31B7153908F154B668588EF49E8E4FA2D5D1F2A80E6BD5C0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -380,9 +380,12 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS,  ");
         sql.append("                 TCM_WO_RELATION.P_NAME  ");
         sql.append(" FROM   IM_MATERIAL_ALLOCATION  ");
+        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("               ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
         sql.append("        JOIN TCM_INVENTORY  ");
         sql.append("          ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER  ");
         sql.append("             AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT  ");
+        sql.append("             AND SN_LOWER_LEVEL.LL_PART_NUMBER = TCM_INVENTORY.PART_NUMBER  ");
         sql.append("        LEFT JOIN TCM_TRANSACTION  ");
         sql.append("          ON IM_MATERIAL_ALLOCATION.TRANSACTION_SN = TCM_TRANSACTION.TRANSACTION_SN  ");
         sql.append("             AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT  ");
@@ -403,8 +406,6 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("        LEFT JOIN TCM_WO_RELATION  ");
         sql.append("               ON ( TCM_WO_RELATION.C_NAME = IM_MATERIAL_ALLOCATION.WORK_ORDER  ");
         sql.append("                    AND TCM_WO_RELATION.BUSINESS_UNIT  IN (:withParentBuList) )  ");
-        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
-        sql.append("               ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
@@ -454,7 +455,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return querySingle(TcmTransaction.class, conditions); // there will be only one active transaction out record for an inventory item number
     }
 
-    public TcmTransaction getHighestSnTcmTransactionRecord(String inventoryItemNumber, String workOrder, String partNumber, List<String> buList) {
+    public TcmTransaction getHighestSnTcmTransactionRecord(String inventoryItemNumber, String workOrder, String partNumber, List<String> buList, String statusType) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
@@ -465,6 +466,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.NULL, "workOrder", null));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        if(!StringHelper.isNullorEmpty(statusType)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "statusType", statusType));
+        }
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "transactionSn"));
         List<TcmTransaction> responseList = queryList(TcmTransaction.class, conditions, orderConditions);
         return responseList != null && !responseList.isEmpty() ? responseList.get(0) : null;

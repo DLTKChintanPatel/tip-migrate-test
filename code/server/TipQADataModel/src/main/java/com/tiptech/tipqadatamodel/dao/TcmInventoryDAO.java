@@ -1,4 +1,4 @@
-// LINT_TAG C204A76A3E7109F9DD37EC4E4DD7FA1C19D264F8FAA08DABC041C58B3546039B
+// LINT_TAG 6F15AABA9B2AE0B1821F5598DE24451C08A9C219DAB69F690C7BB4800123414A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -645,6 +645,22 @@ public class TcmInventoryDAO extends BaseDAO{
         List<ImMaterialAllocation> inventory = new ArrayList<>();
         if(session != null) {
            inventory =  queryList(ImMaterialAllocation.class, conditions, session);
+        } else {
+            inventory =  queryList(ImMaterialAllocation.class, conditions);
+        }
+        return inventory;
+    }
+
+    @Transactional
+    public List<ImMaterialAllocation> getMaterialAllocationByWorkOrderTransactionSn(String workOrder, Long transactionSn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<ImMaterialAllocation> inventory = new ArrayList<>();
+        if(session != null) {
+            inventory =  queryList(ImMaterialAllocation.class, conditions, session);
         } else {
             inventory =  queryList(ImMaterialAllocation.class, conditions);
         }
@@ -2129,6 +2145,12 @@ public class TcmInventoryDAO extends BaseDAO{
 
     @Transactional
     public List<MaterialAllocationDTO> getMaterialAllocationsWithDetailByPkList(List<Long> materialAllocationPkList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getMaterialAllocationsWithDetailByPkList(session, materialAllocationPkList);
+    }
+
+    @Transactional
+    public List<MaterialAllocationDTO> getMaterialAllocationsWithDetailByPkList(Session session, List<Long> materialAllocationPkList) {
         List<MaterialAllocationDTO> response = new ArrayList<>();
         if (materialAllocationPkList.isEmpty()) {
             return response;
@@ -2144,8 +2166,6 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    AND TCM_TRANSACTION.R_STATUS = 'A' \n");
         sql.append("WHERE IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK IN ( :materialAllocationPkList ) \n");
         sql.append("ORDER BY IM_MATERIAL_ALLOCATION_PK ASC ");
-
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("materialAllocationPkList", materialAllocationPkList);
 

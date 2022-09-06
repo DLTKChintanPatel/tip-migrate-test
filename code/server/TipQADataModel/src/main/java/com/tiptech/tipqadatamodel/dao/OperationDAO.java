@@ -1,4 +1,4 @@
-// LINT_TAG 586479974E66474EEB0EA14C48816E5AE5FB14F1704AC5A4A7DB349B55FC6039
+// LINT_TAG 66AA3B1F74156BCD825A56524CEB2B2709906774C94B904FD3A4DF7D8C1398B9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -149,7 +149,7 @@ public class OperationDAO extends BaseDAO {
                                         long revision, Session session) {
 
         GOperation operationObj = new GOperation();
-        GOperation operationObjCurrent = getOperation(operationCode, planNumber, planRevision, businessUnits);
+        GOperation operationObjCurrent = getOperation(session, operationCode, planNumber, planRevision, businessUnits);
         
         if(operationObjCurrent != null) {
             Criteria cr = session.createCriteria(GOperationHist.class);
@@ -246,9 +246,13 @@ public class OperationDAO extends BaseDAO {
         }
         return gOp;
     }
-
+    
     public GOperation getOperation(String operationCode, Long planNumber, Long planRevision, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
+        return getOperation(session, operationCode, planNumber, planRevision, businessUnits);
+    }
+
+    public GOperation getOperation(Session session, String operationCode, Long planNumber, Long planRevision, List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));

@@ -22,6 +22,7 @@ public class RskListResultDTO extends RskRecord {
     private String supplierName;
     private Boolean isRskViewOnly;
     private List<CustomDataDTO> additionalFields;
+    private String rskProjectDesc;
 
     //@JsonSerialize(using= JsonDateSerializer.class)
     //@JsonDeserialize(using= JsonDateDeserializer.class)
@@ -190,6 +191,7 @@ public class RskListResultDTO extends RskRecord {
         this.setRiskPriorityMedColor((String) item[index++]);
         this.setRiskPriorityHighColor((String) item[index++]);
         this.setRiskPriorityExtrColor((String) item[index++]);
+        this.setRskProjectDesc((String) item[index++]);
 
 
         if ( selects.size() > 0 ) {
@@ -570,5 +572,13 @@ public class RskListResultDTO extends RskRecord {
 
     public void setReEvalRiskRatio(Long reEvalRiskRatio) {
         this.reEvalRiskRatio = reEvalRiskRatio;
+    }
+
+    public String getRskProjectDesc() {
+        return rskProjectDesc;
+    }
+
+    public void setRskProjectDesc(String rskProjectDesc) {
+        this.rskProjectDesc = rskProjectDesc;
     }
 }

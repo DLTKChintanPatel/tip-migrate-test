@@ -1,4 +1,4 @@
-// LINT_TAG 3F90752E85BBA4D100BA68B637E34E56F6A75FC4E78865F339A44C3000893031
+// LINT_TAG 246C5319E10D4B1D51289ECFB89AE871939C94F48F1A3023E817D6EB61F6284E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -779,7 +779,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
         sql.append("    G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
         sql.append("    G_ITEM_MASTER.MODEL_NUMBER, \n");
-        sql.append("    G_PROJECT.PROJECT_DESC \n");
+        sql.append("    G_PROJECT.PROJECT_DESC, \n");
+        sql.append("    G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER \n");
         sql.append("FROM RI_RECORD \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = RI_RECORD.PART_CRITICALITY_CODE AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n");
@@ -789,6 +790,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND RI_PO_LINE_ITEM.RELEASE_NUM = RI_RECORD.RELEASE_NUM \n");
         sql.append("    AND RI_PO_LINE_ITEM.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RI_RECORD.WDS_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("WHERE RI_RECORD.RISN = :risn \n");
         sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
 
@@ -818,6 +820,7 @@ public class ReceivingDAO extends BaseDAO {
             response.setTraceBySerialNumber((String)item[9]);
             response.setModelNumber((String)item[10]);
             response.setProjectDesc((String)item[11]);
+            response.setTraceByInventoryItemNumber((String) item[12]);
         }
 
         return response;
@@ -1589,7 +1592,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_ITEM_MASTER.MODEL_NUMBER, \n");
         sql.append("  RI_RECORD.DATE_APPROVED, \n");
         sql.append("  RI_RECORD.APPROVED_BY, \n");
-        sql.append("  RI_RECORD.R_STATUS \n");
+        sql.append("  RI_RECORD.R_STATUS, \n");
+        sql.append("  G_PROJECT.PROJECT_DESC \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1624,7 +1628,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.R_STATUS = 'A') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.SKIP_FREQUENCY > 0) \n");
-        
+        sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RI_RECORD.WDS_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
+
         for(String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
@@ -1871,7 +1876,7 @@ public class ReceivingDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 97;
+                int i = 99;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1891,6 +1896,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setDateApproved((Date)item[96]);
             dto.setApprovedBy((String)item[97]);
             dto.setrStatus((String)item[98]);
+            dto.setWdsProjectDesc((String)item[99]);
             results.add(dto);
         }
 
