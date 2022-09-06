@@ -357,7 +357,7 @@ class IpMainIdentController extends IpMainController {
         this.domain.inspectDetails.ipRec.project = rowData[0].project;
         this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
         this.domain.inspectDetails.ipRec.priority = rowData[0].priorityRating;
-        this.domain.inspectDetails.ipRec.projectDesc = projectList[0].projectDesc;
+        this.domain.inspectDetails.ipRec.projectDesc = rowData[0].projectDesc;
         this.valChanged();
     }
 

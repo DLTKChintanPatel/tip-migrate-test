@@ -1157,6 +1157,7 @@ class IpInspectIdentController extends IpInspectController {
         self.lookUpUIElementById.ipsn.isReadOnly = true;
         self.lookUpUIElementById.typeCode.isReadOnly = true;
         self.lookUpUIElementById.inspStatus.isReadOnly = true;
+        self.lookUpUIElementById.projectDesc.isReadOnly = true;
 
         // do conditional
         let elem;
