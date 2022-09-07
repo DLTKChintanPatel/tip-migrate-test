@@ -1,4 +1,4 @@
-// LINT_TAG CFA64BC3A82D4722420D6ACA043D28E52455F6B8666462C339E03D233CAA4A80
+// LINT_TAG 4D30C78F7E132ECE1496BFB4A5F35C929BDC5EDF7E12912E0CA24C18A45F893A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -557,6 +557,7 @@ public class CaTypeDAO extends BaseDAO {
         sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN G_CATEGORY G_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = G_CATEGORY.CATEGORY ");
         sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND G_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_CATEGORY.R_STATUS = 'A' ");
         sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -593,6 +594,7 @@ public class CaTypeDAO extends BaseDAO {
         sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN G_CATEGORY G_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = G_CATEGORY.CATEGORY ");
         sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND G_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_CATEGORY.R_STATUS = 'A'");
         sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType ");
         sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = :caCategory ");
 

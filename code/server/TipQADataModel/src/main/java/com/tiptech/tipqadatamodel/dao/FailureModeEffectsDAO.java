@@ -1,4 +1,4 @@
-// LINT_TAG A341EF8EA49E2932557417FCCED343129BC819D28F5E1725818218471F27A216
+// LINT_TAG 9418E08D97D94D984DB16044C0C17CA127ACBD219FD47C838743D3BD6A466CAC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -156,8 +156,9 @@ public class FailureModeEffectsDAO extends BaseDAO {
             sql.append("    FME_TYPE_HIST.RISK_PRIORITY_LOW_COLOR, \n");
             sql.append("    FME_TYPE_HIST.RISK_PRIORITY_MED_COLOR, \n");
             sql.append("    FME_TYPE_HIST.RISK_PRIORITY_HIGH_COLOR, \n");
-            sql.append("    FME_TYPE_HIST.RISK_PRIORITY_EXTR_COLOR");
-
+            sql.append("    FME_TYPE_HIST.RISK_PRIORITY_EXTR_COLOR, \n");
+            sql.append("    G_PROJECT.PROJECT_DESC");
+                    
             // handle selection additions here
             // TODO: we are not handling custom data in query builder properly
             // Only selecting those records but no database changes for FME_CUSTOM_DATA in Q_JOIN
@@ -187,6 +188,7 @@ public class FailureModeEffectsDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (FME_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (FME_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = FME_RECORD.FME_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+            sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = FME_RECORD.FME_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
             sql.append("WHERE 1=1 \n");
             boolean getRecordWithOnlyFmesnCondition = fmesn != 0;
             if(getRecordWithOnlyFmesnCondition) {

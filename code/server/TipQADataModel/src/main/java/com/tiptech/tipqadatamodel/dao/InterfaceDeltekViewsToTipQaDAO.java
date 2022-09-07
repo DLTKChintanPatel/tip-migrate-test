@@ -1,4 +1,4 @@
-// LINT_TAG FA09D4EC1C41D5714DA5DB38503B8E5D6C59D7DAF70D5134AE922BE7D7D00AEF
+// LINT_TAG B18E4BD3E1AD647B8686A043F669D8E67CA5738FCC1321BDC5D2066C2E17DE5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,12 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
+import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -161,7 +166,9 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     private void setOrganizationIdFilterParameter(DeltekToQAOptions agentOptions, NativeQuery query) {
         if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
             List<String> orgList = getOrganizationListForApplyingOrgFilter(agentOptions);
-            query.setParameterList("orgIdFilter", orgList);
+            if(!orgList.isEmpty()) {
+                query.setParameterList("orgIdFilter", orgList);
+            }
         }
     }
 
@@ -1700,6 +1707,35 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             }
         }
         return  hostSnAssign;
+    }
+
+    public List<Object[]> getHostSnAssignExists(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                           String viewName, AgentInfoDTO agentInfo,
+                                           String workOrder, String partNumber) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT 1 FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        sql.append(" AND WORK_ORDER = :workOrder ");
+        sql.append(" AND PART_NUMBER = :partNumber ");
+        addHostOrganizationFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql, agentInfo);
+        Session session = null;
+        List<Object[]> hostLotAssign;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("workOrder", workOrder);
+            query.setParameter("partNumber", partNumber);
+            addHostOrganizationQueryParamValue(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
+            hostLotAssign = query.list();;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostLotAssign;
     }
 
     public List<Object[]> getHostOperationSteps(SessionFactory sessionFactory, String viewName,

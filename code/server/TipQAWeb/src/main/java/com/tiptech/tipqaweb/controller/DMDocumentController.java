@@ -1,4 +1,4 @@
-// LINT_TAG 5D15DE24A9D09A531607C343FD2F1AADD05269C62461EE0D394D6B9CF8D41A67
+// LINT_TAG 73ABC5F926678B1D2357BB5A000972D8472B332D6DC9A2EFA5B9E05AE0320D1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMViewerBUResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmApprovalsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmAttachmentToRiLinkRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
@@ -72,6 +73,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.DmApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.DmChildListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentCheckInOutRequestDTO;
@@ -897,13 +899,29 @@ public class DMDocumentController {
             if (req != null && req.getDmApprList() != null) {
                 response = dmDocumentService.sortDmApprovals(req);
             }
-        } catch (Exception e) {
+        } catch (Exception ex) {
             response = new BaseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }
+    @RequestMapping(value = "dm/ApprovalsList", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO getDmApprovalsList(@RequestBody DmApprovalsListRequestDTO req) throws Throwable {
+        DmApprovalsListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.getDmApprovalsList(req);
+            }
+        } catch (Exception ex) {
+           response = new DmApprovalsListResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
     
  @RequestMapping(value = "/dm/queryDmDocList", method = RequestMethod.PUT)
     public @ResponseBody DmDocumentListResultDTO queryDmDocList(@RequestBody QueryRequestDTO req) {

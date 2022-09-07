@@ -1,4 +1,4 @@
-// LINT_TAG A2D87D97128067CA4865DB2735AC7785A4477F431768DCF044072AB4A8F25061
+// LINT_TAG B8E104576A56D5F056F105176F4C1682F8E5A785F8908684194D35BAD6EB43AE
 
 package com.tiptech.tipqaservices.service;
 
@@ -5093,21 +5093,6 @@ public class NonconformanceService {
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 approvalsWithoutDuplicates.add(approvalGroups.getApprovalGroup());
             }
-            if(!approvalsWithoutDuplicates.contains(approvalGroups.getApprovalGroup()) &&
-                    (approvalGroups.getLocateCode().equals("") || (aNonconformance.getNcLocation() != null && aNonconformance.getNcLocation().equals(approvalGroups.getLocateCode())))) {
-                NcAppr ncAppr = new NcAppr();
-                ncAppr.setNcsn(aNonconformance.getNcsn());
-                ncAppr.setPresp(approvalGroups.getApprovalGroup());
-                if (approvalGroups.getDisposition() != null) {
-                    GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(approvalGroups.getDisposition(), businessUnitList);
-                    ncAppr.setMarkNoNaAppr(gDispositionCode.getMarkNoNaAppr());
-                }
-                ncAppr.setRevision(aNonconformance.getNcRev());
-                ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                ncAppr.setAsmntOrder(approvalGroups.getAsmntOrder());
-                nonconformanceDAO.saveNcAppr(ncAppr);
-                approvalsWithoutDuplicates.add(approvalGroups.getApprovalGroup());
-            }
         }
     }
 
@@ -6222,8 +6207,8 @@ public class NonconformanceService {
         if(isNew) {
             nclineUpdate = updatesNcline;
         }
-        if((isNew && !isNullorEmpty(nclineUpdate.getDisposition())) || (!isNew && !isNullorEmpty(updatesNcline.getDisposition())
-                && !updatesNcline.getDisposition().equals(fetchedNcline.getDisposition()) && "F".equals(ncType.getActivateDis())))
+        if(((isNew && !isNullorEmpty(nclineUpdate.getDisposition())) || (!isNew && !isNullorEmpty(updatesNcline.getDisposition())
+                && !updatesNcline.getDisposition().equals(fetchedNcline.getDisposition()))) && "F".equals(ncType.getActivateDis()))
                 {
             GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(updatesNcline.getDisposition(), businessUnitList);
             if (gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain()) && (null != updatesNcline.getChildDocNcsn() && updatesNcline.getChildDocNcsn() == 0) && "F".equals(ncType.getActivateDis())) {

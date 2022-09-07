@@ -1,4 +1,4 @@
-// LINT_TAG 8E8A16661A5CFC700D5120B550104E16FC8757111FAF90E72502779EAE51D43D
+// LINT_TAG 5AB19108628200C5ABD9F7EFE5E9B1138DABBCDAD86B1DB7849F2AFA481D9DEC
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiLotCertificationLetterReportResponseDTO;
@@ -605,5 +606,11 @@ public class TimeZoneConvertService {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String[] fields = {"dateValue"};
         dateUtils.convertToBuTimeZoneForObject(snCustomData, fields, targetTimeZone);
+    }
+
+    public void convertTimeZoneForDataSegmentExport(DataSegmentExportDTO dataSegmentExport)  throws Exception{
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"opDateTime", "dateVal", "timeLapseDateTimeRowCompletionDate", "startTime", "endTime"};
+        dateUtils.convertToBuTimeZoneForObject(dataSegmentExport, fields, targetTimeZone);
     }
 }

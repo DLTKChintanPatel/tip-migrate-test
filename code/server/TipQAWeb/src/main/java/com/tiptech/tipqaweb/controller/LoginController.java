@@ -1,4 +1,4 @@
-// LINT_TAG DC1A7F5DCDBE7256EA6CEA5C115C0CBA7CACF717F76E8C589B723EA45CE3F492
+// LINT_TAG 7A135C51267039FE69F9A1BF5F86A2E4A254926BE432BFF7E65A426D2531B41B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -329,7 +329,7 @@ public class LoginController {
             requestDTO.setLoginId(authentication.getName());
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
                 applicationId = userLoginRequestDTO.getModuleId();
-            } else {
+            } else if (!isNull(userInfo) && userInfo.getApplicationId() != null){
                 applicationId = userInfo.getApplicationId().toString();
             }
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())){

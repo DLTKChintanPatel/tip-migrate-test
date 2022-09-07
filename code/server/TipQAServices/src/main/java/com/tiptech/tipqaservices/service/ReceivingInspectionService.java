@@ -1,4 +1,4 @@
-// LINT_TAG D5BBDA72242FBC02BBA93AA39DAE38D19B18C2D1817F9F96739DFAF941C40E50
+// LINT_TAG 2CBDA054B3038F2183926066857F6325BFCAAE6523DB25AAE1E27C91475A222C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1071,7 +1071,7 @@ public class ReceivingInspectionService {
         }
     }
 
-    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+    public void specialHandlingJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
         for(QuerySpecificDTO entry : specs) {
@@ -1429,6 +1429,7 @@ public class ReceivingInspectionService {
         response.setDeliveryDateDetail(deliveryDateDetail);
         response.setTransactList(tlist);
         response.setModelNumber(aux.getModelNumber());
+        response.setTraceByInventoryItemNumber(aux.getTraceByInventoryItemNumber());
         response.setProjectDesc(aux.getProjectDesc());
         if (!isNull(riRecord.getDateRec()) && !isNull(riRecord.getPartNumber())) {
             GItemMaster gItemMaster = itemDAO.getGItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());

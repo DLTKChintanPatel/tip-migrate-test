@@ -1,4 +1,4 @@
-// LINT_TAG F2C3E8474C005F1AC22452926753053C118EEF2ED4200425ED4E984204E7F5EF
+// LINT_TAG 9681784EC04A7260080DF7452711980474BA70EECFDCDCB96BAC7AD437CE256D
  // LINT_TAG 2D93DF2BD653E2F465DC229309B1C9FE19FA87F9412DFC53C84738D9ED2DA6B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -138,6 +138,9 @@ public class DmDocument extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date cmDateClosed;
+    
+    //Non DB field
+    private String projectDesc;
     
     public DmDocument () {
     }
@@ -1103,5 +1106,12 @@ public class DmDocument extends DomainBase {
     public void setCmRecordPk(Long cmRecordPk) {
         this.cmRecordPk = cmRecordPk;
     }
-    
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
+    }
 }

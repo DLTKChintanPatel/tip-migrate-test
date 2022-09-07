@@ -1,4 +1,4 @@
-// LINT_TAG F8FE0A1650F24D63B11C03D2CE43360774EC02D7D9F0DF45EC0BFF511F3D6214
+// LINT_TAG 690A7796A0FBF654CE4EE4F2C709135540445D7AA33DDC86662A22BE66FEC071
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,21 +6,20 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import static com.tiptech.tipqadatamodel.dao.UtilDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -40,10 +39,10 @@ public class DmApprDAO extends BaseDAO{
         Criteria cr = session.createCriteria(DmAppr.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.addOrder(Order.desc("dmApprPk"));
+        cr.addOrder(Order.asc("asmntOrder"));
+        cr.addOrder(Order.asc("dmApprPk"));
 //        cr.addOrder(Order.asc("docRev"));
 //        cr.addOrder(Order.asc("presp"));
-//        cr.addOrder(Order.asc("asmntOrder"));
        List<DmAppr> list = cr.list();
         return list;
    }
@@ -68,39 +67,6 @@ public class DmApprDAO extends BaseDAO{
         //cr.add(Restrictions.eq("RStatus", "A"));
         DmAppr response = (DmAppr) cr.uniqueResult();
         return response;
-    }
-    
-    public DmAppr saveOrUpdateAppr(DmAppr dmAppr) throws Throwable {
-
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            Criteria cr = session.createCriteria(DmAppr.class);
-            cr.add(Restrictions.eq("dmsn", dmAppr.getDmsn()));
-            cr.add(Restrictions.eq("businessUnit", dmAppr.getBusinessUnit()));
-            cr.add(Restrictions.eq("presp", dmAppr.getPresp()));
-            DmAppr result = (DmAppr)cr.uniqueResult();
-            if(result != null) {
-                session.flush();
-                session.clear();
-                dmAppr.setDmApprPk(result.getDmApprPk());
-            }
-            session.saveOrUpdate(dmAppr);
-            tx.commit();
-        } catch (Throwable e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            logger.error(e.getMessage());
-            throw (e);
-        } finally {
-            if (session != null) {
-                session.close();
-            }
-        }
-        return dmAppr;
     }
     
      public Boolean deleteDmAppr(long dmsn,String presp,String businessUnit) {

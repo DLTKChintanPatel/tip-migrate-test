@@ -1,4 +1,4 @@
-// LINT_TAG 4CE25DAB9AD48E971444DD4E85F4A0605E5A06AC65B0DA5470E06F9479FB9556
+// LINT_TAG 8A134181BB3AA76873D1F25D38A23503D581C42F903B984295C3D16593C84A24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -907,7 +907,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("DM_RELEASED.DOCUMENT_STORED_AS, \n");   // 80
 
         sql.append("DM_DOCUMENT.CHECKEDOUT_DOC_PATH, "); // 81
-        sql.append("DM_DOCUMENT.CM_RECORD_PK"); //82
+        sql.append("DM_DOCUMENT.CM_RECORD_PK, "); //82
+        sql.append("G_PROJECT.PROJECT_DESC"); //79
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -928,6 +929,7 @@ public class DMDocumentDAO extends BaseDAO {
         if(supplierSiteCodeMap != null && !supplierSiteCodeMap.isEmpty()) {
             sql.append("LEFT JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL ON RESTRICT_VEND_REL.DMSN = DM_DOCUMENT.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
         }
+        sql.append("LEFT JOIN G_PROJECT ON DM_DOCUMENT.PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
         
         for ( String join : qOptions.getJoins() ) {
             sql.append(join);
@@ -1139,12 +1141,14 @@ public class DMDocumentDAO extends BaseDAO {
             dto.setCheckedoutDocPath((String)item[i]);
             i++;
             dto.setCmRecordPk(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setProjectDesc((String) item[i]);
 
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int z = 79;
+                int z = 80;
                 for ( SelectDTO s : selects ) {
                     z++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -3066,5 +3070,32 @@ public class DMDocumentDAO extends BaseDAO {
             }
         }
         return true;
+    }
+
+    public List<DmAppr> getDmApprovals(long dmsn, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmApprovals(session, dmsn, busUnit);
+    }
+
+    public List<DmAppr> getDmApprovals(Session session, long dmsn, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmAppr> criteria = builder.createQuery(DmAppr.class);
+        Root<DmAppr> root = criteria.from(DmAppr.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("dmsn"), dmsn));
+
+        criteria.select(root).orderBy(
+                builder.desc(root.get("docRev")),
+                builder.asc(root.get("asmntOrder"))
+        );
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<DmAppr> response = session.createQuery(criteria).getResultList();
+
+        return response;
     }
 }

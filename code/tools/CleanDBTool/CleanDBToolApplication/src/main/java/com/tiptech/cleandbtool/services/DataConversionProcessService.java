@@ -1,3 +1,4 @@
+// LINT_TAG D4BDCF8259594436B48C626EC71845184243C4AE9CD8D8F124DA33C976B6E2D9
 package com.tiptech.cleandbtool.services;
 
 import com.tiptech.cleandbtool.controllers.DataConversionToolController;
@@ -9,7 +10,6 @@ import com.tiptech.cleandbtool.repositories.DataConversionToolRepository;
 import com.tiptech.cleandbtool.utils.CSVUtils;
 import com.tiptech.cleandbtool.utils.StringUtils;
 import com.tiptech.cleandbtool.utils.SwingWorker;
-import com.tiptech.cleandbtool.utils.Utils;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionChatWindowLog;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionProgressBar;
 import javafx.application.Platform;
@@ -32,6 +32,7 @@ public class DataConversionProcessService {
     Map<String, List<OriginalAndNewValuesDTO>> csvFileWithCorrespondingDataMap;
     int numberOfCompletedCSVDataRow = 0;
     DataConversionChatWindowLog dataConversionChatWindowLog;
+    private List<String> failedLogsToAppendEndOfLogFile;
 
 
     public DataConversionProcessService(String businessUnit,
@@ -43,6 +44,7 @@ public class DataConversionProcessService {
         uploadedCSVFilesMap = getCSVFileNameAndAbsolutePathMap();
         dataConversionToolRepository = new DataConversionToolRepository();
         dataConversionChatWindowLog = DataConversionChatWindowLog.getInstance();
+        this.failedLogsToAppendEndOfLogFile = new ArrayList<>();
     }
 
     public Map<String, String> getCSVFileNameAndAbsolutePathMap() {
@@ -76,7 +78,7 @@ public class DataConversionProcessService {
 
             @Override
             protected void done() {
-                dataConversionToolController.processFinished();
+                dataConversionToolController.processFinished(failedLogsToAppendEndOfLogFile);
             }
         }).execute();
     }
@@ -182,7 +184,7 @@ public class DataConversionProcessService {
             boolean isBaseTableContainedOrigDataForConversion = isOrigDataExistsInBaseTable(baseTableName, baseTableColumns, originalValuesOnly);
             if (isValidDataForConversion && isBaseTableContainedOrigDataForConversion) {
                 dataConversionToolRepository.processDataConversion(allTableColumnNameResponseDTO.getTableColumnNameDTOList(),
-                        originalValuesOnly, newValuesOnly, selectedBusinessUnit);
+                        originalValuesOnly, newValuesOnly, selectedBusinessUnit, failedLogsToAppendEndOfLogFile);
             }
             numberOfCompletedCSVDataRow = numberOfCompletedCSVDataRow + 1;
             swingWorker.publish((numberOfCompletedCSVDataRow/(totalNumberOfDataInAllCSVFiles*1.0)));
