@@ -3175,8 +3175,8 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">
                                 {{vm.vari[0].OPERATION_CODE}}
                             </label>
-                            <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" ng-model="vm.domain.opCodeForGroup" maxlength="15" capitalize="true" name="none" autocomplete="off" ng-blur="vm.verifyOpCodeAndFetchValidStepsListForGroupCreation(vm.domain.opCodeForGroup)" ng-keydown="vm.serializedGroupCreateOpCodeBarCodeEvent($event)" ng-change="vm.opCodeForGroupCreationChange()">
-                            <span ng-click="vm.openOperationFind(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" ng-disabled="vm.disableOpCodeSerializedGroupCreateRow()" ng-model="vm.domain.opCodeForGroup" maxlength="15" capitalize="true" name="none" autocomplete="off" ng-blur="vm.verifyOpCodeAndFetchValidStepsListForGroupCreation(vm.domain.opCodeForGroup)" ng-keydown="vm.serializedGroupCreateOpCodeBarCodeEvent($event)" ng-change="vm.opCodeForGroupCreationChange()">
+                            <span ng-click="vm.openOperationFind(true)" ng-hide="vm.disableOpCodeSerializedGroupCreateRow()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="col-md-4"></div>
@@ -3186,7 +3186,7 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="vm.disableNavBackInSerializedGroupCreate()" ng-click="vm.navBackInSerializedGroupCreate()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="vm.disableNavForwardInSerializedGroupCreate()" ng-click="vm.navForwardInSerializedGroupCreate()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="vm.disableNavForwardInSerializedGroupCreate()" ng-click="vm.navToLastInSerializedGroupCreate()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="New" ng-click="vm.addNewSerializedGroupCreationRow()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="New" ng-disabled="vm.disableAddSerializedGroupCreateRow()" ng-click="vm.addNewSerializedGroupCreationRow()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Delete" ng-disabled="vm.disableDeleteSerializedGroupCreateRow()" ng-click="vm.initiateDeleteSerializedGroupCreationGridRow({'container':vm.domain.sfeSerialListingForGroupCreationGridContainer, 'gridData':vm.domain.sfeSerialListingForGroupCreationGridData})"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                     </div>
@@ -3474,6 +3474,26 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" ng-click="vm.duplicateInventoryModalClickOk()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal2" id="serialGroupStepSelectModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index:1050;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-9">
+                    <h5 class="modal-title">{{vm.vari[0].SELECT_WORK_ORDER_STEPS}}</h5>
+                </div>
+                <div class="col-sm-3">
+                    <button class="btn btn-md btn-sm btn-primary pull-right" ng-click="vm.serialGroupStepSelectModalOkClicked()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <tipgrid gridcontainer="vm.serialGroupStepSelectGridContainer" gridconfig="vm.serialGroupStepSelectGridConfig" results="vm.serialGroupStepSelectGridData"></tipgrid>
+                </div>
             </div>
         </div>
     </div>

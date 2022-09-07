@@ -1,4 +1,4 @@
-// LINT_TAG 25D1A91988B977D28F889A2B77B411B39D162588A1E20E026C18429EE0AA4AAB
+// LINT_TAG 2B8E7C8897C03CA0905EB86BF0E02614F7AB8399B61CB6D94B551E919296FFDC
 'use strict';
 
 class inventoryMasterListService {
@@ -209,6 +209,12 @@ class inventoryMasterListService {
                 "dataField": 'dateRevised',
                 "dataType":  'datetime',
                 "caption":   lang.DATE_OF_TRANSACTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'statusType',
+                "dataType":  'string',
+                "caption":   lang.STATUS_TYPE
             }
         ];
     }
