@@ -2684,7 +2684,7 @@ class ncDispositionController extends NonconformanceController {
             "loginId":                    this.userData.loginId,
             "ncType":                     this.ncType.typeCode,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
+            "locateCode":                 this.ncRecord.ncLocation ? this.ncRecord.ncLocation : "",
             // "isCreateApprovalGroup":      false,
             "isInternalUser":             this.internalUser,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
