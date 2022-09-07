@@ -1,4 +1,4 @@
-// LINT_TAG F9FACF53B7456E3ED868409653C0F2936CB76D98EFD964A64A3079E20509251D
+// LINT_TAG 278A74EBC3F14A56666D6C0A5E490941EB26E0901A396490D344C25CF6829D31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8645,6 +8645,10 @@ class DataService {
 
     getViewAllocationQueryList(params) {
         return this.doPut('im/getViewAllocationQueryList', params);
+    }
+
+    massUpdateViewAllocationList(params) {
+        return this.doPut('im/massUpdateViewAllocationList', params);
     }
 
     saveOrUpdateInventory(params) {

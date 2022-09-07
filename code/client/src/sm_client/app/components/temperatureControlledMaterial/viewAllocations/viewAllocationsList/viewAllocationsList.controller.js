@@ -1,4 +1,4 @@
-// LINT_TAG 6CD960A9F4A683517A436B82F91E0C1818A2A1CC2DEF9EB64921B98AA78D44FA
+// LINT_TAG 58E2D41397FC3B1CE8F31A69367720B5A39D06397E38E72261205870C625DEE3
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -735,7 +735,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
         this.newShelfLifeExpirationDate = null;
         this.newRoomTempExpirationDate = null;
         this.newCoolerExpirationDate = null;
-        this.newMatLifeExpirationDate = null;
+        this.newMatHandLifeExpirationDate = null;
         this.newShelfLifeWipExpirationDate = null;
         this.remainingRoomMinutes = null;
         this.remainingCoolerMinutes = null;
@@ -750,6 +750,48 @@ class ViewAllocationsListController extends ViewAllocationsController {
         this.selectedRowsDataForMassUpdate = angular.copy(gridGetSelectedRowsDataAll(this.gridListContainer));
         this.viewAllocationsMassListGridConfig = this.getViewAllocationsMassUpdateListGridConfig(this);
         angular.element("#viewAllocationsMassUpdateModal").modal("show");
+    }
+
+    updateGridData(updatedInfo) {
+        if (this.domain.currentInventoryMasterListGridResults && updatedInfo) {
+            updatedInfo.forEach(function(element) {
+                index = this.domain.inventoryMasterListGridData.findIndex(item => item.imMaterialAllocationPk == element.imMaterialAllocationPk);
+                if (index != -1) {
+                    this.domain.viewAllocationsListGridData[index].shelfLifeExpirationDate = element.shelfLifeExpirationDate;
+                    this.domain.viewAllocationsListGridData[index].roomTemperatureExpirationDate = element.roomTemperatureExpirationDate;
+                    this.domain.viewAllocationsListGridData[index].coolerExpirationDate = element.coolerExpirationDate;
+                    this.domain.viewAllocationsListGridData[index].matHandlingExpLifeDate = element.matHandlingExpLifeDate;
+                    this.domain.viewAllocationsListGridData[index].shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
+                    this.domain.viewAllocationsListGridData[index].remainingRoomMinutes = element.remainingRoomMinutes;
+                    this.domain.viewAllocationsListGridData[index].remainingCoolerMinutes = element.remainingCoolerMinutes;
+                }
+            });
+        }
+    }
+
+    massUpdateClickOk() {
+        let params = {
+            "newShelfLifeExpirationDate":    this.newShelfLifeExpirationDate,
+            "newRoomTempExpirationDate":     this.newRoomTempExpirationDate,
+            "newCoolerExpirationDate":       this.newCoolerExpirationDate,
+            "newMatHandLifeExpirationDate":  this.newMatHandLifeExpirationDate,
+            "newShelfLifeWipExpirationDate": this.newShelfLifeWipExpirationDate,
+            "newRemainingRoomMinutes":       this.newRemainingRoomMinutes,
+            "newRemainingCoolerMinutes":     this.newRemainingCoolerMinutes,
+            "businessUnit":                  this.userData.businessUnit,
+            "imMaterialAllocationPkList":    this.selectedRowsDataForMassUpdate.map(row=> row.imMaterialAllocationPk)
+        };
+        if (this.newShelfLifeExpirationDate || this.newRoomTempExpirationDate || this.newCoolerExpirationDate || this.newMatHandLifeExpirationDate
+            || this.newShelfLifeWipExpirationDate || this.newRemainingRoomMinutes || this.newRemainingCoolerMinutes) {
+            this.viewAllocationsListService.massUpdateViewAllocationList(params).then( data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.updateGridData(data.data.updatedInfo);
+                    angular.element("#viewAllocationsMassUpdateModal").modal("hide");
+                }
+            });
+        }
     }
 }
 

@@ -117,7 +117,7 @@
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].MATERIAL_HANDLING_LIFE_EXPIRATION_DATE}}</label>
-                        <tip-date-field type="date" class-name="form-control" ng-model="vm.newMatLifeExpirationDate"
+                        <tip-date-field type="date" class-name="form-control" ng-model="vm.newMatHandLifeExpirationDate"
                             min="1900-01-01"
                             max="9999-12-31"
                             show-message-in-modal="true"
@@ -135,12 +135,13 @@
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vm.vari[0].REMAINING_ROOM_MINUTES}}</label>
-                        <input type="text" validate-number ng-model="vm.remainingRoomMinutes" onkeypress="return event.charCode > 47 && event.charCode < 58;
-                          "class="form-control" style="width:80%">
+                        <input type="text" validate-number ng-model="vm.newRemainingRoomMinutes"
+                            onkeypress="return ((event.charCode > 47 && event.charCode < 58) && (this.value.length < 10));
+                            "class="form-control" style="width:80%">
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vm.vari[0].REMAINING_COOLER_MINUTES}}</label>
-                        <input type="text" validate-number ng-model="vm.remainingCoolerMinutes" onkeypress="return event.charCode > 47 && event.charCode < 58;"
+                        <input type="text" validate-number ng-model="vm.newRemainingCoolerMinutes" onkeypress="((event.charCode > 47 && event.charCode < 58) && (this.value.length < 10))"
                             class="form-control" style="width:80%">
                     </div>
                 </div>
