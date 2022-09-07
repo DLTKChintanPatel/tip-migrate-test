@@ -1,4 +1,4 @@
-// LINT_TAG BB1B3C04F28E4C5DDDEA515418C6DC1AC9D70E577E539534B3458DFAD8CD1951
+// LINT_TAG 7474617F989DE205A295AE7973022DAF6F56BBB1DAFE9CD0015221C7F8DB3FFE
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -228,26 +228,13 @@ class InventoryMasterListController extends InventoryMasterController {
                         .done(function (items) {
                             self.domain.currentInventoryMasterListGridResults = items;
                             self.domain.currentIMIndex = self.domain.currentInventoryMasterListGridResults.indexOf(self.domain.currentSelectedIM);
+                            if (self.domain.currentIMIndex == -1) {
+                                self.domain.currentIMIndex = 0;
+                                self.domain.currentSelectedIM = self.domain.currentInventoryMasterListGridResults[0];
+                                self.changeSelectedRow();
+                            }
                         });
                 }
-                var selectAll = e.element.find(".dx-header-row").find(".dx-select-checkbox");
-                selectAll.dxCheckBox("instance").option("onValueChanged", null);
-                selectAll.click(function(x) {
-                    x.preventDefault();
-                    x.stopPropagation();
-
-                    if (this.doDeselection)    {
-                        e.component.deselectAll();
-                        this.doDeselection = false;
-                    } else {
-                        var filtered = self.domain.inventoryMasterListGridData.filter(function(s) {
-                            return !s.inventoryStatus || self.domain.statusListForChangeStatus.indexOf(s.inventoryStatus) > -1;
-                        });
-
-                        e.component.selectRows(filtered);
-                        this.doDeselection = true;
-                    }
-                });
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -418,9 +405,7 @@ class InventoryMasterListController extends InventoryMasterController {
         this.resetMassUpdateData();
         this.selectedRowsDataForMassUpdate = angular.copy(gridGetSelectedRowsDataAll(this.inventoryMasterListGridContainer));
         var self_ = this;
-        const allEqual = arr => arr.every(val => val.statusType === arr[0].statusType);
-        let validRecsSelected = allEqual(this.selectedRowsDataForMassUpdate);
-        if (validRecsSelected) {
+        if (this.validateAllStatusTypeEqual(this.selectedRowsDataForMassUpdate)) {
             let outStatus = this.selectedRowsDataForMassUpdate.filter(row => row.statusType == "OUT");
             if (outStatus.length > 0) {
                 this.domain.inventoryStatusListForChangeStatus = this.domain.allInventoryStatusListForChangeStatus;
@@ -564,6 +549,14 @@ class InventoryMasterListController extends InventoryMasterController {
         getterMap[conditionalFormatMap.shelfLifeExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
 
         formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
+    }
+    validateAllStatusTypeEqual(selectedRowsDataForMassUpdate) {
+        for (let element = 0;element < selectedRowsDataForMassUpdate.length; element++) {
+            if (!(selectedRowsDataForMassUpdate[element].statusType === selectedRowsDataForMassUpdate[0].statusType)) {
+                return false;
+            }
+        }
+        return true;
     }
 }
 
