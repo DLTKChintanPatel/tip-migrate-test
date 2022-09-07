@@ -1,4 +1,4 @@
-// LINT_TAG 6198B71E1F417DB1607DC483E2D29877AAAFB0411CD5B367C3E2C666E2EB64DD
+// LINT_TAG 139052363B3F11726497E9EF414ABA3AEEF960754060C99B9F7A584BE1588512
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -828,7 +828,7 @@ public class CustomDataCaptureService {
         if(recordsToElementsRel != null && recordsToElementsRel.size() > 0) {
             for(GUiRecordsToElements relationRecord : recordsToElementsRel) {
                 if(relationRecord.getgUiElementsRevision() != null){
-                    GUiElements uiElement = customElementDao.getGUiElementOfSpecificRevision(relationRecord.getGUiElementsPk(), 
+                    GUiElements uiElement = customElementDao.getGUiElementOfSpecificRevision(session, relationRecord.getGUiElementsPk(), 
                             relationRecord.getgUiElementsRevision());
                     uiElementsWithRevisions.add(uiElement);
                 } else {
@@ -1354,7 +1354,7 @@ public class CustomDataCaptureService {
             batchRecord.setRevision(batchRecord.getRevision()+1);
             //For group management shop data, only custom elements will be saved, serials will be assigned from outside shop data modal
             if(isWorkOrderSerializable && !updatingBatchFromGroupManagementShopData) {
-                getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
+                relationsToSave = getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
             }
         } else {
             batchRecord.setRevision(1);

@@ -1,4 +1,4 @@
-// LINT_TAG 3CC7BE35CFACBAC01A114B4B24FB25A26FDC8B82B42C709CA9CB58109913157C
+// LINT_TAG BAEFEA671205BA625567A473F548D42E5CF0A943271265A44839211DFDA81A5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -633,11 +633,12 @@ public class ShopFloorService {
         List<SFEWorkOrderDTO> res = null;
         Set<Long> stepSnSet = new HashSet<>();
 
+        QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
+
         if (req.getIsFromDashboard()) {
             res = shopFloorDAO.getWorkOrderListForDashboardQuery(userInfo.getLoginId(), buList, customer, maxplus, req);
             stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
         } else {
-        QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
             res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
         }
 
@@ -660,7 +661,7 @@ public class ShopFloorService {
         // TODO handle project control here??
 
         if(req.isShowRouteOperations() || "T".equals(req.getShowGroupOp())) {
-            this.updateRouteOperation(pass, response, req.getShowGroupOp());
+            this.updateRouteOperation(pass, response, req.getShowGroupOp(), qOptions);
 
             // Filtering sfe records with route operation for dashboard queries
             if (req.isShowRouteOperations() && req.getIsFromDashboard()) {
@@ -742,7 +743,7 @@ public class ShopFloorService {
         return response;
     }
     
-    private void updateRouteOperation (List<SFEWorkOrderDTO> pass, SFEWorkOrderListResponseDTO response, String showBatchOp) throws SQLException, IOException, ParseException {
+    private void updateRouteOperation (List<SFEWorkOrderDTO> pass, SFEWorkOrderListResponseDTO response, String showBatchOp, QueryOptionsDTO qOptions) throws SQLException, IOException, ParseException {
         List<SFEWorkOrderDTO> newResponse = new ArrayList<>();
         Map<String, CustomDataFieldDTO> customDataFields = new LinkedHashMap<>();
         List<Long> timeControlledElements = new ArrayList<>();
@@ -751,7 +752,7 @@ public class ShopFloorService {
         List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
         for(SFEWorkOrderDTO workOrderData : pass) {
             List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(
-                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0, showBatchOp);
+                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0, showBatchOp, null, qOptions);
             WorkOrderOperationStepBatchDTO woBatchDto = new WorkOrderOperationStepBatchDTO();
             woBatchDto.setWorkOrder(workOrderData.getWorkOrder());
             woBatchDto.setBusinessUnit(workOrderData.getBusinessUnit());
@@ -4285,7 +4286,7 @@ public class ShopFloorService {
                 : businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = session != null ? 
                 workOrderDAO.getWorkOrderOperationsItems(session, request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), businessUnitList, 
-                request.getRouteRev(), false, 0, "F", null)
+                request.getRouteRev(), false, 0, "F", null, null)
                 : workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), businessUnitList,
                 request.getRouteRev(), false, 0, "F", null);
         boolean lastSubStep = isLastSubStepForReqStepOrder(request.getWorkOrderOperationStep().getStepOrder(),
@@ -4399,7 +4400,7 @@ public class ShopFloorService {
         List<String> businessUnitList = session != null ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit())
                 : businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = session != null ? workOrderDAO.getWorkOrderOperationsItems(session, request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList,
-                request.getRouteRev(), false, request.getStepOrder(), "F", null)
+                request.getRouteRev(), false, request.getStepOrder(), "F", null, null)
                 : workOrderDAO.getWorkOrderOperationsItems( request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList,
                 request.getRouteRev(), false, request.getStepOrder(), "F", null);
         operationList = getOpStepsSegmentBasedOnLaunchTypeAndHost(operationList, request.getStepOrder(), request.getStepOrderSub());
@@ -4449,8 +4450,10 @@ public class ShopFloorService {
                     }
                 } else {
                     parentOperationObject.setOperationStatus("S");
-                    GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
-                            String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "", session);
+                    GWorkOrderOperationSteps opStep = session != null ? workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
+                            String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "", session) 
+                            : workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
+                            String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
                     writeEmailRecordsForSfeOpSteps(opStep, false, null, session);
                 }
                 workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject, session);
@@ -4804,7 +4807,7 @@ public class ShopFloorService {
         RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
 
         BeanUtils.copyProperties(req, recordToolUsageRequestDTO);
-        GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO, null); // updateRelation GT_Master and GtPreventMaintenance
+        GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
         if(toolRecord != null) {
             req.setToolNumDesc(toolRecord.getToolNumDesc());
             req.setToolFamily(toolRecord.getToolFamily());
@@ -4819,8 +4822,13 @@ public class ShopFloorService {
         BeanUtils.copyProperties(req, gtMasterUsage);
         sfeToolUsageDAO.deleteTool(gtMasterUsageData);
     }
-
+    
     public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req, Session session) throws Exception {
+        return toolUsageService.update(ToolUpdateType.Tool, req, session);
+    }
+    
+
+    public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
@@ -4829,7 +4837,7 @@ public class ShopFloorService {
         req.setDateUsed(dateUtils.getCurrentUTCDate());
         Transaction tx = null;
         GtMaster toolRecord = new GtMaster();
-        session = sessionFactory.openSession();
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -6799,8 +6807,11 @@ public class ShopFloorService {
                 : tcmInventoryDAO.getMaterialAllocationByWorkOrder(workOrder, businessUnit);
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
-        List<MaterialAllocationDTO> materialAllocationDetailList = tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
-                materialAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList());
+        List<Long> materialAllocationPkList = materialAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList();
+        List<MaterialAllocationDTO> materialAllocationDetailList = session != null ? tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(session,
+                materialAllocationPkList)
+                : tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
+                materialAllocationPkList);
         for(ImMaterialAllocation matAllocRecord : materialAllocations) {
             if("T".equals(matAllocRecord.getIsCured())) {
                 //if the material is already cured, then do nothing
@@ -6888,8 +6899,9 @@ public class ShopFloorService {
         if(request.getAllocationToCure() != null && request.getAllocationToCure().size() > 0) {
             associatedAllocations.addAll(request.getAllocationToCure());
         }
-        List<MaterialAllocationDTO> materialAllocationDetailList = tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(
-                associatedAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList());
+        List<Long> materialAllocatinPkList = associatedAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList();
+        List<MaterialAllocationDTO> materialAllocationDetailList = session != null ? tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(session,materialAllocatinPkList)
+                : tcmInventoryDAO.getMaterialAllocationsWithDetailByPkList(materialAllocatinPkList);
         if(associatedAllocations != null && associatedAllocations.size() > 0) {
             for(ImMaterialAllocation material : associatedAllocations) {
                 ImMaterialAllocation matAllocRecordFromUpdateQueue = matAllocsToBeUpdated.stream().filter(matAlloc -> matAlloc.getImMaterialAllocationPk() == material.getImMaterialAllocationPk())
@@ -6958,8 +6970,7 @@ public class ShopFloorService {
                 for(SfeWorkOrderGroups record: groupRecords) {
                     GWorkOrderOperationSteps operationStep  = workOrderDAO.getWorkOrderOperationStepBySnsnAndBu(record.getSnsn(), record.getBusinessUnit());
                     if(operationStep != null) {
-                        List<String> buList = new ArrayList<>();
-                        buList.add(operationStep.getBusinessUnit());
+                        List<String> buList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
                         GWorkOrders workOrderData = workOrderDAO.getActiveWorkOrder(operationStep.getWorkOrder(), buList);
                         if(workOrderData != null) {
                             GItemMaster partDetail = itemDAO.getItemMaster(workOrderData.getPartNumber(), workOrderData.getBusinessUnit());

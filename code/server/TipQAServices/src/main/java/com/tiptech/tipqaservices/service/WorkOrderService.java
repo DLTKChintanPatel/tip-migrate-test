@@ -1,4 +1,4 @@
-// LINT_TAG 6E32F6817226992B686AE5E9F5C4857CBF2FFA8DDFD1E5D05E74B39A1BF4088B
+// LINT_TAG 7140C2AFBB62D3724047AB2172557BABFDE4B80F2DF30B34D23A457364B9E788
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,6 +137,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
@@ -2557,6 +2558,7 @@ public class WorkOrderService {
             if(request.isIncludeInstructions()) {
                 SpecificInstructionReportAndDataDTO resp = getInstructionListForTravelerReport(detailReport, workOrder, businessUnit);
                 List<SnSpecInstructionsDTO> instructionList = resp.getTravelerReportInstructionList();
+                addBreakToSpecInstructionsHtmlText(instructionList);
                 sfeInstructions = resp.getInstructionData();
                 detailReport.setSpecInstructionList(instructionList);
             }
@@ -3244,5 +3246,16 @@ public class WorkOrderService {
         instruction.setDateModified(now);
 
         return instruction;
+    }
+    private void addBreakToSpecInstructionsHtmlText(List<SnSpecInstructionsDTO>instructionList){
+        for(SnSpecInstructionsDTO instruction: instructionList){
+            List<SpecificInstructionEditorDTO> specInstructionEditorDTO = instruction.getSpecInstructionEditorDTO();
+            for(SpecificInstructionEditorDTO specInstruction : specInstructionEditorDTO) {
+                String text = specInstruction.getText();
+                String modifiedText =  StringHelper.replaceUnsupportedHtmlTagsInJasper(text);
+                specInstruction.setText(modifiedText);
+            }
+
+        }
     }
 }

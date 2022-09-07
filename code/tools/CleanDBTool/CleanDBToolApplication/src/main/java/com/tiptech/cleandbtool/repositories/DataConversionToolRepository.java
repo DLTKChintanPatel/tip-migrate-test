@@ -1,3 +1,4 @@
+// LINT_TAG DCCA19A94DA84E980B8BABAB087762D390BF7C217C0DD2DC5105C9421A96E372
 package com.tiptech.cleandbtool.repositories;
 
 import com.tiptech.cleandbtool.controllers.LogDetailForDataConversion;
@@ -98,7 +99,7 @@ public class DataConversionToolRepository {
     }
 
     public void processDataConversion(List<TableColumnNameDTO> tableColumnNameDTOList, List<String> originalValues,
-                                      List<String> newValues, String businessUnit) {
+                                      List<String> newValues, String businessUnit, List<String> failedLogsToAppendEndOfLogFile) {
         Connection connection = null;
         String logString = null;
         try {
@@ -128,8 +129,10 @@ public class DataConversionToolRepository {
                     sqlException.printStackTrace();
                 }
             }
+            String rollBackLog = getRollbackLogString(originalValues, newValues);
             dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Failed: " + logString);
-            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(getRollbackLogString(originalValues, newValues));
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(rollBackLog);
+            failedLogsToAppendEndOfLogFile.add(rollBackLog);
         }
     }
 

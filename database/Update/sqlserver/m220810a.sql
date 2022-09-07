@@ -26,7 +26,7 @@ BEGIN
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	set @ex = dbo.columnExists('ORG_BUSINESS_UNIT', 'SN_TRANS_SPEC_INST_REL');
+	set @ex = dbo.columnExists('SN_TRANS_SPEC_INST_REL', 'ORG_BUSINESS_UNIT');
 	if @ex < 1
 	begin
 		ALTER TABLE SN_TRANS_SPEC_INST_REL ADD ORG_BUSINESS_UNIT nvarchar(3);
