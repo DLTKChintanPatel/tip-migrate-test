@@ -1,4 +1,4 @@
-// LINT_TAG BAEFEA671205BA625567A473F548D42E5CF0A943271265A44839211DFDA81A5C
+// LINT_TAG 4AFB83052B691155D851ADE6005032F4E646DDD555E1EFCBE8E984B2F527D7B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7319,7 +7319,7 @@ public class ShopFloorService {
 //        }
 
         if(stepSpecificInfo.getgSerialUnassigned() != null && !stepSpecificInfo.getgSerialUnassigned().isEmpty()) {
-            List<SfeWorkOrderGroups> existingGroupsForSerials = shopFloorDAO.getGroupListBySerials(stepSpecificInfo.getgSerialUnassigned(), opStep.getBusinessUnit());
+            List<SfeWorkOrderGroups> existingGroupsForSerials = shopFloorDAO.getGroupListBySerials(stepSpecificInfo.getgSerialUnassigned(), opStep.getBusinessUnit(), opStep.getStepSn());
             stepSpecificInfo.setExistingGroupsForSerials(existingGroupsForSerials);
         }
 
