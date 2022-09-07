@@ -1,4 +1,4 @@
-// LINT_TAG 2CBDA054B3038F2183926066857F6325BFCAAE6523DB25AAE1E27C91475A222C
+// LINT_TAG 96375497B6A12B86A30B091ADE7D93DC126BC27ACB6A253D5C31FC59D836D65E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -193,6 +193,7 @@ import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
 import com.tiptech.tipqadatamodel.dto.as9102form2DTO;
 import com.tiptech.tipqadatamodel.dto.as9102form3DTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaMultiReqToolListRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -8309,6 +8310,14 @@ public class ReceivingInspectionService {
         RiCriteriaReqToolListResponseDTO response = new RiCriteriaReqToolListResponseDTO();
         List<RiCritRequiredTools> results = riCriteriaDAO.getRiCriteriaReqToolList(request.getCritCode(),
                 request.getCritRev(), request.getCritSn(), request.getBusinessUnit());
+        response.setRiCritRequiredToolsList(results);
+        return response;
+    }
+
+    public RiCriteriaReqToolListResponseDTO getRiMultiCriteriaReqToolList(RiCriteriaMultiReqToolListRequestDTO request){
+        RiCriteriaReqToolListResponseDTO response = new RiCriteriaReqToolListResponseDTO();
+        List<RiCritRequiredTools> results = riCriteriaDAO.getRiMultiCriteriaReqToolList(request.getCritCodeList(),
+                request.getCritRevList(), request.getCritSnList(), request.getBusinessUnit());
         response.setRiCritRequiredToolsList(results);
         return response;
     }
