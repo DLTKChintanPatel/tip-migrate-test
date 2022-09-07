@@ -1,4 +1,4 @@
-// LINT_TAG 4CC6F16C66F3159645F23115D767B5345AE183F875942DEEF1F22EB82691E44E
+// LINT_TAG CCDFE485F3420B20E49C91C266DCF73A1D1D064C1E9393E26FECF95659A78AAA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -4665,6 +4665,61 @@ public class ItemDAO extends BaseDAO {
             snLowerLevelExt.setTraceByInventoryItemNumber("F");
         }
         return snLowerLevelExt;
+    }
+
+    @Transactional
+    public SnLowerLevel getSnLowerLevel(long lowerLevelPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snLowerLevelPk", lowerLevelPk));
+        SnLowerLevel snLowerLevel = querySingle(SnLowerLevel.class, conditions);
+        return snLowerLevel;
+    }
+
+    @Transactional
+    public void saveOrUpdateSnLowerLevel(SnLowerLevel snLowerLevel, boolean isRecordNew) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            if (isRecordNew) {
+                session.save(snLowerLevel);
+            } else {
+                session.update(snLowerLevel);
+            }
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+    }
+
+
+    @Transactional
+    public void saveOrUpdateSnLowerLevelExt(SnLowerLevelExt snLowerLevelExt, boolean isRecordNew) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            if (isRecordNew) {
+                session.save(snLowerLevelExt);
+            } else {
+                session.update(snLowerLevelExt);
+            }
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
     }
 
     @Transactional

@@ -1,4 +1,4 @@
-// LINT_TAG A5BE6EFA5C995FAE31B7153908F154B668588EF49E8E4FA2D5D1F2A80E6BD5C0
+// LINT_TAG CFB0DC1F5AECFBB3D92DE3EDC62B5960E99D633CB9F0B75C5217851F76CFC3DE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -19,6 +19,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
@@ -479,6 +480,29 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
         return querySingle(TcmTransaction.class, conditions);
+    }
+
+    @Transactional
+    public void saveOrUpdateTcmTransactionRecord(TcmTransaction transactionRecord, boolean isRecordNew) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            if (isRecordNew) {
+                session.save(transactionRecord);
+            } else {
+                session.update(transactionRecord);
+            }
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
     }
     
     public List<TCMInventoryRecordDTO> getInventoryItemNumberRecords(String inventoryItemNumber, List<String> buList, List<String> withParentBuList) {

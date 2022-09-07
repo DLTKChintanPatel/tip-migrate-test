@@ -1,4 +1,4 @@
-// LINT_TAG 6F15AABA9B2AE0B1821F5598DE24451C08A9C219DAB69F690C7BB4800123414A
+// LINT_TAG 4D04231C0B228F5849206550883D034498725ABA3CB71CFC565CB7CD2069F9C8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -408,6 +408,22 @@ public class TcmInventoryDAO extends BaseDAO{
             
         return true;
     }
+
+    @Transactional
+    public boolean saveOrUpdateMaterialAllocation(ImMaterialAllocation imMaterialAllocation, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        return saveOrUpdateMaterialAllocation(session, imMaterialAllocation, isNew);
+    }
+
+    public boolean saveOrUpdateMaterialAllocation(Session session, ImMaterialAllocation imMaterialAllocation, boolean isNew) {
+        if(isNew) {
+            session.persist(imMaterialAllocation);
+        } else {
+            session.update(imMaterialAllocation);
+        }
+        return true;
+    }
+
     
     public long stringToNumberConversion(String s) {
         long result = 0;

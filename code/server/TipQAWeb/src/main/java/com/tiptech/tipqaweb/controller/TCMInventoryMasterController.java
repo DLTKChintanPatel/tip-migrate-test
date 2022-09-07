@@ -1,4 +1,4 @@
-// LINT_TAG 14F6F1DFB1F74810C0110D683E3E42D9AD848DCA27A1D66AC2DED41E1CCC4B4D
+// LINT_TAG 69AFDB0B3F9D9D1B74F8E38E6DBF61BE6A039CED7209CA4D539A3AF41C304A6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TCMViewAllocationMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
@@ -396,6 +397,22 @@ public class TCMInventoryMasterController {
                 response = tcmInventoryMasterService.getViewAllocationQueryList(request);
             }
         } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "im/massUpdateViewAllocationList", method = RequestMethod.PUT)
+    public ViewAllocationQueryResponseDTO massUpdateInventoryList(@RequestBody TCMViewAllocationMassUpdateRequestDTO req) {
+        ViewAllocationQueryResponseDTO response = new ViewAllocationQueryResponseDTO();
+        try {
+            if(req != null && req.validate()) {
+                response = tcmInventoryMasterService.massUpdateViewAllocationList(req);
+            }
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response.setMessage(message);
