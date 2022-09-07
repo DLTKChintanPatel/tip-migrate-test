@@ -1,4 +1,4 @@
-// LINT_TAG F9FACF53B7456E3ED868409653C0F2936CB76D98EFD964A64A3079E20509251D
+// LINT_TAG 1A0A5E1E13FE8129E1A543D198F3FC9A6E9E3C920012609523339053AD551FE1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11145,6 +11145,22 @@ class DataService {
 
     removeAgentServers(params) {
         return this.doPut('interface/removeAgentServers', params);
+    }
+
+    getRiAssteRecordedHistList(params) {
+        return this.doPut('ri/assetsrecordedHistList', params);
+    }
+
+    saveToolUsageList(params) {
+        return this.doPut("ri/saveToolUsageList", params);
+    }
+
+    getRiMultiCriteriaReqToolList(params) {
+        return this.doPut("ri/getRiMultiCriteriaReqToolList", params);
+    }
+
+    deleteMultipleToolUsage(params) {
+        return this.doPut("ri/deleteMultipleToolUsage", params);
     }
 
     static factory($q, $http, restService) {
