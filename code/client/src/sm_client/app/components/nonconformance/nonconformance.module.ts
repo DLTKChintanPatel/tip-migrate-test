@@ -23,6 +23,7 @@ import { NcDiscrepancyModule } from "./ncDiscrepancy/ncDiscrepancy.module";
 import { NcDispositionModule } from "./ncDisposition/ncDisposition.module";
 import { NcCauseCorrectiveActionModule } from "./ncCauseCorrectiveAction/ncCauseCorrectiveAction.module";
 import { BrowserModule } from "@angular/platform-browser";
+import { NcApprovalsModule } from "./ncApprovals/ncApprovals.module";
 
 @NgModule({
     imports: [
@@ -47,6 +48,7 @@ import { BrowserModule } from "@angular/platform-browser";
         NcDiscrepancyModule,
         NcCauseCorrectiveActionModule,
         NcDispositionModule,
+        NcApprovalsModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

@@ -89,6 +89,7 @@ export interface ExtendedNonconform extends Nonconform {
 export interface ExtendedNonconformanceDTO extends NonconformanceDTO {
     ncLineDCompSerialNum?: string;
     ncRecord?: ExtendedNonconform;
+    descriptionText?: string;
 }
 export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];

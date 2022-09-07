@@ -373,16 +373,21 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         private ncIdentificationService: NcIdentificationService) {
 		super('ncIdentification', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
 
-        //if redirected from an nc-link
-        let url = new URL(window.location.href);
-        this.stateParams = uiRouter.globals.params;
         this.isFromNcUIConfig = false;
         this.ncTypeSetupDomain = ncTypeSetupDomain;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
         
+        this.stateParams = this.uiRouter.globals.params;
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         if (this.stateParams.parentncsn != null) {
             this.domain.parentncsn = this.stateParams.parentncsn;
         }
+        
+        //if redirected from an nc-link
+        let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("ncsn"))  {
             let ncsn = url.searchParams.get("ncsn");
             if (ncsn && !this.domain.ignoreUrl) {
@@ -412,10 +417,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncsn = this.stateParams.ncsn;
             this.goToApprovals = this.stateParams.goToApprovals;
         }
-    }
 
-    ngOnInit(): void {
-        super.onInit();
         this.setIsStatusViewOnly(false);
         this.domain.setProcessEnabled(false); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");

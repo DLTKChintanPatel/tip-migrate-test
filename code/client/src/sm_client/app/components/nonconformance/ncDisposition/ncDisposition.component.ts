@@ -334,9 +334,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, 
         private ncDispositionService: NcDispositionService) {
-		super('ncDiscrepancy', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
+		super('ncDisposition', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
 		
-        this.siState = this.domain.getSiStateData();
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.screenPerm = this.userData.menuAccessMap.NCtsDisposition349 && this.userData.menuAccessMap.NCtsDisposition349.accessType == 'E';
         this.isFromNcUIConfig = false;
@@ -345,12 +344,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.investTextLoadedSet = new Set();
 
         this.domain.isNcUpdating = false;
-		
-		this.stateParams = uiRouter.globals.params;
-        this.fromWOStatus = this.stateParams.linkFromWO;
-        this.ipStateData = this.stateParams.ipStateData;
-        this.currentNumber = this.stateParams.currentNumber;
-        this.ncsn = this.stateParams.ncsn;
         this.domain.dispositionManagerDispositionChanged = false;
 
         this.taskCodeMessage = this.vari[0].SELECTION_SETS_FLAGS_ON_GRID;
@@ -361,7 +354,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
 	ngOnInit(): void {
 		super.onInit();
+        this.siState = this.domain.getSiStateData();
 		this.stateName = this.stateInfoService.getCurrentState();
+		this.stateParams = this.uiRouter.globals.params;
+        this.fromWOStatus = this.stateParams.linkFromWO;
+        this.ipStateData = this.stateParams.ipStateData;
+        this.currentNumber = this.stateParams.currentNumber;
+        this.ncsn = this.stateParams.ncsn;
+
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.isFromNcUIConfig = true;
             this.domain.clear();

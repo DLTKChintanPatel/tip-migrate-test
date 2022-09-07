@@ -281,7 +281,30 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, 
         private ncDiscrepancyService: NcDiscrepancyService) {
 		super('ncDiscrepancy', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
-		this.stateParams = uiRouter.globals.params;
+
+        this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
+        this.screenPermSpr = (this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E');
+        this.screenPermWpd = (this.userData.menuAccessMap.NCtsCreatePrePredis349 && this.userData.menuAccessMap.NCtsCreatePrePredis349.accessType == 'E');
+        this.screenPermWca = (this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E');
+        this.screenPermWd = (this.userData.menuAccessMap.NCtsDisposition349 && this.userData.menuAccessMap.NCtsDisposition349.accessType == 'E');
+
+        this.llBomListGridContainer = this.enums.LL_BOM_LIST_GRID_CONTAINER;
+        this.llBomListGenericName = this.enums.LL_BOM_LIST_GENERIC_NAME;
+        this.ncLineItem = {};
+
+        this.ncData = {};
+        this.ncType = {};
+        this.ncPwAdmin = {};
+        this.popup75Obj = {};
+        this.popup75ObjHeader = {};
+	}
+
+	ngOnInit(): void {
+		super.onInit();
+        this.isFromNcUIConfig = false;
+        this.stateName = this.stateInfoService.getCurrentState();
+        
+		this.stateParams = this.uiRouter.globals.params;
         this.domain.stateToReturn =  this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         if (this.domain.getSiStateData()) {
             this.siState = this.domain.getSiStateData();
@@ -294,15 +317,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.domain.stateToReturn = "app.testinspect.testinspectcreate";
         }
 
-        this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
-        this.screenPermSpr = (this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E');
-        this.screenPermWpd = (this.userData.menuAccessMap.NCtsCreatePrePredis349 && this.userData.menuAccessMap.NCtsCreatePrePredis349.accessType == 'E');
-        this.screenPermWca = (this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E');
-        this.screenPermWd = (this.userData.menuAccessMap.NCtsDisposition349 && this.userData.menuAccessMap.NCtsDisposition349.accessType == 'E');
-
-        this.llBomListGridContainer = this.enums.LL_BOM_LIST_GRID_CONTAINER;
-        this.llBomListGenericName = this.enums.LL_BOM_LIST_GENERIC_NAME;
-        this.ncLineItem = {};
         this.currentNumber = this.stateParams.currentNumber;
         this.internalUser = this.userData.restrictSupplier ? false : true;
         this.hasDependency = true;
@@ -322,17 +336,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
 
         this.setIsStatusViewOnly(false);
-        this.ncData = {};
-        this.ncType = {};
-        this.ncPwAdmin = {};
-        this.popup75Obj = {};
-        this.popup75ObjHeader = {};
-	}
-
-	ngOnInit(): void {
-		super.onInit();
-        this.isFromNcUIConfig = false;
-        this.stateName = this.stateInfoService.getCurrentState();
+        
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.isFromNcUIConfig = true;
             this.domain.clear();

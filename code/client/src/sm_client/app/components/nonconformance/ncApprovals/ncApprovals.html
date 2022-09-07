@@ -2,39 +2,40 @@
     <div id="ncApprovalsView" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.domain.pwAdmin.alwApprGroupAdd =='F' || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.domain.pwAdmin.apprOverride == 'F' || vm.selectedRowData.markNoNaAppr == 'T' || (vm.selectedRowData.revision != vm.ncRecord.ncRev) || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.markNotApplicable()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || (vm.selectedRowData.revision != vm.ncRecord.ncRev) || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || (vm.selectedRowData.revision != vm.ncRecord.ncRev) || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.markAsReject()">{{vm.vari[0].MARK_AS_REJECT}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || domain.pwAdmin?.alwApprGroupAdd =='F' || !domain.relatedNcTypeAllowsEdit" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || domain.pwAdmin?.apprOverride == 'F' || selectedRowData?.markNoNaAppr == 'T' || (selectedRowData?.revision != ncRecord?.ncRev) || !domain.relatedNcTypeAllowsEdit" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != ncRecord?.ncRev) || !domain.relatedNcTypeAllowsEdit" (click)="markAsApprove()">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != ncRecord?.ncRev) || !domain.relatedNcTypeAllowsEdit" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedNcTypeAllowsEdit" (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
             </div>
         </div>
 
         <div>
-            <tipgrid
-                gridcontainer= "vm.ncApprovalsGridContainer"
-                gridconfig= "vm.ncApprovalsGridConfig"
-                results= "vm.ncApprovalsGridData"
-                gridcanedit= "vm.ncApprovalsgridCanEdit"
-                stategenericname= "vm.ncListConfigGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.ncListGridContainer]"
-                lang= "vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate= "vm.saveGridConfigOkClick"
-                deletestate= "vm.onGridConfigDeleteClick"
-                pagescope= "vm">
-            </tipgrid>
+            <tip-grid-angular 
+                #ncApprovalsGrid
+                [gridContainer]="ncApprovalsGridContainer"
+                [gridConfig]="ncApprovalsGridConfig"
+                [lang]="vari[0]"
+                [results]="ncApprovalsGridData"
+            ></tip-grid-angular>
         </div>
         <br/>
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <div id="instructionsMemo" dx-html-editor="vm.getEditorConfig()"></div>
+                    <dx-html-editor #approvalComments
+                        [(value)]="ncData.descriptionText"
+                        [readOnly]="true"
+                        [height]="350"
+                    ></dx-html-editor>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <attachmentbar  settings="vm.commentsAttachSettings"></attachmentbar>
+                    <tip-attachment-bar #commentsAttachment
+                        [vari]="vari"
+                        [(settings)]="commentsAttachSettings"
+                    ></tip-attachment-bar>
                 </div>
             </div>
         </div>
@@ -50,89 +51,39 @@
             <div class="modal-body" style="overflow-y: visible;">
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.ncData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea> -->
-                        <div id="instructionsMemoForModal" dx-html-editor="vm.getEditorConfig2()"></div>
+                        <div id="instructionsMemoForModal" dx-html-editor="getEditorConfig2()"></div>
+                        <dx-html-editor #instructionComments
+                            [(value)]="ncData.descriptionText"
+                            [readOnly]="false"
+                            [height]="250"
+                    ></dx-html-editor>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar  settings="vm.updatecommentsAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>
+                        <tip-attachment-bar #updateCommentsAttachment
+                            [vari]="vari"
+                            [(settings)]="updateCommentsAttachSettings"
+                            (saveAttachmentGrp)="saveCommentAttachments($event)"
+                        ></tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.clearComments();vm.unlockRecord();" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" ng-click="vm.saveComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-default" (click)="clearComments();unlockRecord();" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" (click)="saveComments()" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- General warning model -->
-<div class="modal2" id="warningMessNcAppr" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk();vm.unlockRecord()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Info model -->
-<div class="modal" id="infoMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.infoMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.markNotApplicable(true)" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.unlockRecord()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
-                </div>
-            </div>
-        </div>
-</div>
-<!-- Approval model -->
-<div class="modal" id="markAsApproval" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.markAsApprovalMsg}}
-                <label></label>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.markAsApprove(true)" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal"  ng-click="vm.unlockRecord()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Reject model -->
-<div class="modal" id="markAsReject" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.markAsApprovalMsg}}
-                <label></label>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.markAsReject(true)" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.unlockRecord()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
-            </div>
-        </div>
-    </div>
-</div>
 <!-- Change Approval model -->
 <div class="modal" id="changeApprovalModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="container" role="document" style="margin-top: 160px;">
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info" >
                 <div class="modal-header" style="background-color:#3f4f62;">
-                    <div class="modal-title text-center" style="color:white;">{{vm.vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center" style="color:white;">{{vari[0].CHANGE_APPR}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body" >
                     <div style="display:none" class="alert alert-danger col-sm-12"></div>
@@ -142,17 +93,17 @@
                 <form  class="form-horizontal" role="form">
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input  type="text" class="form-control" ng-model="vm.ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                        <input  type="text" class="form-control" [(ngModel)]="ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
                     </div>
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input type="password" class="form-control" ng-model="vm.ApprPassword" name="password" placeholder="password">
+                        <input type="password" class="form-control" [(ngModel)]="ApprPassword" name="password" placeholder="password">
                     </div>
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
                         <div class="col-sm-12 controls">
-                            <a   class="btn btn-success" ng-click="vm.changeAppr()" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
-                            <a   class="btn btn-primary" ng-click="vm.apprModelClear();vm.unlockRecord()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                            <a   class="btn btn-success" (click)="changeAppr()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
+                            <a   class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
                         </div>
                     </div>
                 </form>
@@ -167,7 +118,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info" >
                 <div class="modal-header" style="background-color:#3f4f62;">
-                    <div class="modal-title text-center" style="color:white;">{{vm.vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center" style="color:white;">{{vari[0].CHANGE_APPR}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body" >
                     <div style="display:none" class="alert alert-danger col-sm-12"></div>
@@ -177,17 +128,17 @@
                 <form  class="form-horizontal" role="form">
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input  type="text" class="form-control" ng-model="vm.ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                        <input  type="text" class="form-control" [(ngModel)]="ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
                     </div>
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input type="password" class="form-control" ng-model="vm.ApprPassword" name="password" placeholder="password">
+                        <input type="password" class="form-control" [(ngModel)]="ApprPassword" name="password" placeholder="password">
                     </div>
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
                         <div class="col-sm-12 controls">
-                            <a   class="btn btn-success" ng-click="vm.changeRej()" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
-                            <a   class="btn btn-primary" ng-click="vm.apprModelClear();vm.unlockRecord()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                            <a   class="btn btn-success" (click)="changeRej()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
+                            <a   class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
                         </div>
                     </div>
                 </form>
@@ -201,84 +152,27 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_LOGINID}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.loginIdContainer" gridconfig="vm.loginIdGridConfig" results="vm.loginIdGridData"></tipgrid>
+                        <tip-grid-angular 
+                            #loginIdGrid
+                            [gridContainer]="loginIdContainer"
+                            [gridConfig]="loginIdGridConfig"
+                            [lang]="vari[0]"
+                            [results]="loginIdGridData"
+                        ></tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" ng-click="vm.loginIdModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- loginIdModal model -->
-<div class="modal" id="forceLoginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_LOGINID}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.loginIdContainer" gridconfig="vm.loginIdGridConfig" results="vm.loginIdGridData"></tipgrid>
+                <button type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}
                     </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" ng-click="vm.forceLoginIdModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- loginIdModal model REJ -->
-<div class="modal" id="forceLoginIdModalRej" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_LOGINID}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.loginIdContainer" gridconfig="vm.loginIdGridConfig" results="vm.loginIdGridData"></tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" ng-click="vm.forceLoginIdModalRejClickCancel()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.forceLoginIdModalRejClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- loginIdModal model Na -->
-<div class="modal" id="forceLoginIdModalNa" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_LOGINID}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.loginIdContainer" gridconfig="vm.loginIdGridConfig" results="vm.loginIdGridData"></tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" ng-click="vm.forceLoginIdModalNaClickCancel()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.forceLoginIdModalNaClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                </button>
             </div>
         </div>
     </div>
@@ -290,7 +184,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info" >
                 <div class="modal-header" style="background-color:#3f4f62;">
-                    <div class="modal-title text-center" style="color:white;">{{vm.vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center" style="color:white;">{{vari[0].CHANGE_APPR}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body" >
                     <div style="display:none" class="alert alert-danger col-sm-12"></div>
@@ -300,17 +194,17 @@
                 <form  class="form-horizontal" role="form">
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input  type="text" class="form-control" ng-model="vm.ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                        <input  type="text" class="form-control" [(ngModel)]="ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
                     </div>
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input type="password" class="form-control" ng-model="vm.ApprPassword" name="password" placeholder="password">
+                        <input type="password" class="form-control" [(ngModel)]="ApprPassword" name="password" placeholder="password">
                     </div>
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
                         <div class="col-sm-12 controls">
-                            <a   class="btn btn-success" ng-click="vm.changeLogin()" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
-                            <a   class="btn btn-primary" ng-click="vm.apprModelClear();vm.unlockRecord()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                            <a class="btn btn-success" (click)="changeLogin()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
+                            <a class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
                         </div>
                     </div>
                 </form>
@@ -320,6 +214,20 @@
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="NC_APPROVALS_NO_DEFAULT" [parentScope]="thisContext" ></tip-reassignee-find-form>
 
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.reassign"></tipreassigneefindform>
+<ng-template #approvedbyDrillDown let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.approvedby}}
+        <i *ngIf="options.data.approvedby" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownApprovedBy(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #prespDrillDown let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.presp}}
+        <i *ngIf="options.data.presp" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownRespFor(options.rowIndex)"></i>
+    </div>
+</ng-template>
