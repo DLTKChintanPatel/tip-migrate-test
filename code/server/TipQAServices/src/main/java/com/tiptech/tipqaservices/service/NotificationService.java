@@ -352,11 +352,8 @@ public class NotificationService {
         Properties props = new Properties();
         props.put("mail.smtp.host", smtpHost); //SMTP Host
         props.put("mail.smtp.port", smtpPort); //SMTP Port
-
-        if (userAuth) {
-            props.put("mail.smtp.auth", userAuth);
-            props.put("mail.smtp.starttls.enable", useTls);
-        }
+        props.put("mail.smtp.auth", userAuth);
+        props.put("mail.smtp.starttls.enable", useTls);
 
         LogOutputStream logOutputStream = new LogOutputStream() {
             @Override
