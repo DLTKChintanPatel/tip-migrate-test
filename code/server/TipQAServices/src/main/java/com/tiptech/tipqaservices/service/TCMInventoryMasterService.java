@@ -1,4 +1,4 @@
-// LINT_TAG CE650B584CEA9C5D708D63942DC70D6E7AA7B476A2518650A7906049C4B2026B
+// LINT_TAG 8AB253609DD3E7A212DCD388640DAB6BF0062C8AA2365FCD0D842BA76AA1EE52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -166,15 +166,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.StringJoiner;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static java.lang.Long.max;
@@ -688,8 +680,26 @@ public class TCMInventoryMasterService {
                     for(RiTransact trans : transList) {
                         transQty = transQty.add(trans.getQtySn());
                     }
-                    List<RiTransact> rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
-                    if((riRecord.getLotQty().compareTo(transQty) == -1 || riRecord.getLotQty().compareTo(transQty) == 0) && (isNull(rTrans) || rTrans.isEmpty())){
+                    List<String> traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
+                    boolean fromHost =  "T".equals(riRecord.getFromHost()) && traceFromHost.contains("LOT");
+                    boolean invalidForRIFromHost = false;
+                    List<RiTransact> rTrans;
+
+                    if(!fromHost) {
+                        rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
+                    } else {
+                        rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber());
+                        if(rTrans.size() > 0) {
+                            RiTransact rTran = rTrans.get(0);
+                            if(!StringHelper.isNullorEmpty(rTran.getInventoryItemNumber()) && (rTran.getQtySn().compareTo(BigDecimal.ONE) == 0 || riRecord.getLotQty().compareTo(transQty) == -1)) {
+                                invalidForRIFromHost = true;
+                            }
+                        } else {
+                            invalidForRIFromHost = true;
+                        }
+                    }
+
+                    if((riRecord.getLotQty().compareTo(transQty) == -1 || riRecord.getLotQty().compareTo(transQty) == 0) && (isNull(rTrans) || rTrans.isEmpty()) || invalidForRIFromHost){
                         response.setMessage("RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT");
                     }
                 }
@@ -699,6 +709,7 @@ public class TCMInventoryMasterService {
     }
     
     public void performRiRelatedUpdates(Session session, TCMInventorySaveOrUpdateResponseDTO response, TcmInventory tcmInventory, boolean isNew) throws Exception, Throwable{
+        boolean firstInventoryNumber = false;
         if(!StringHelper.isNullorEmpty(tcmInventory.getReceiverNumber())){
 //            List<String> buList = businessUnitService.getBusinessUnitList(tcmInventory.getBusinessUnit());
             RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(session, tcmInventory.getReceiverNumber(), tcmInventory.getBusinessUnit(), "A");
@@ -708,7 +719,12 @@ public class TCMInventoryMasterService {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
                 else{
-                     List<RiTransact> riTransList = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), isNew ? "" : tcmInventory.getInventoryItemNumber());
+                     List<String> traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
+                     boolean fromHost =  "T".equals(riRecord.getFromHost()) && traceFromHost.contains("LOT");
+
+                     List<RiTransact> riTransList = new ArrayList<>();
+
+                     firstInventoryNumber = checkInventoryRIFromHost(riTransList, fromHost, session, riRecord, tcmInventory, isNew);
 
                      if(isNull(riTransList) || riTransList.isEmpty()){
                          this.insertRiTransactRecord(session, tcmInventory, riRecord);
@@ -729,7 +745,7 @@ public class TCMInventoryMasterService {
                              rTrans.setHostOrderNumber(getHostOrderNumberForRiTransact(rTrans));
                          }
 
-                         if(isNew) {
+                         if(isNew && !firstInventoryNumber) {
                              int res = rTrans.getQtySn().compareTo(BigDecimal.ONE);
                              if (res == 0) {
                                  rTrans.setRevision(rTrans.getRevision() + 1);
@@ -760,11 +776,30 @@ public class TCMInventoryMasterService {
                              rTrans.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
                              riTransactDAO.saveRiTransact(session, rTrans);
                              this.updateTcmInventoryRecDis(session, tcmInventory, rTrans);
+
                          }
                      }
                 }
             }
         }
+    }
+
+    private boolean checkInventoryRIFromHost(List<RiTransact> riTransList, boolean fromHost, Session session, RiRecord riRecord, TcmInventory tcmInventory, boolean isNew) {
+        List<RiTransact> riTransList1 = new ArrayList<>();
+        if(fromHost) {
+            riTransList1 = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber());
+        } else {
+            riTransList1 =  riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), isNew ? "" : tcmInventory.getInventoryItemNumber());
+        }
+
+        riTransList.addAll(riTransList1);
+        if(riTransList.size() > 0 && fromHost) {
+            RiTransact riTransact = riTransList.get(0);
+            if(StringHelper.isNullorEmpty(riTransact.getInventoryItemNumber())) {
+                return true;
+            }
+        }
+        return false;
     }
     
     private void insertRiTransactRecord(Session session, TcmInventory tcmInventory, RiRecord riRecord) throws SQLException, Exception, Throwable{
