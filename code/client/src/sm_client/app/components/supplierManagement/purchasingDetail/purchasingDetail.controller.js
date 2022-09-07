@@ -685,19 +685,15 @@ class PurchasingDetailController extends SupplierManagementController {
     }
 
     getMenuItemAccessMap(rowData) {
-        if (this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit]) {
-            return Promise.resolve();
-        } else {
-            let params = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": rowData.businessUnit
-            };
-            return this.pdService.getMenuItemAccessMap(params).then(data => {
-                this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap;
-                this.setUserCanEditWithCBUMenuAccess(rowData);
-                this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
-            });
-        }
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": rowData.businessUnit
+        };
+        return this.pdService.getMenuItemAccessMap(params).then(data => {
+            this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap;
+            this.setUserCanEditWithCBUMenuAccess(rowData);
+            this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
+        });
     }
 
     setUserCanEditWithCBUMenuAccess(rowData) {
