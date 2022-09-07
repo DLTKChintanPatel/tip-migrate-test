@@ -1,4 +1,4 @@
-// LINT_TAG 4E2F4AE0A3C315B4E13F731DFE7D916B67C13827D69D954EBA93A6C7C757C03B
+// LINT_TAG 776B2A17F3A707338A15392E39558B3AC582566B2B7083AE17CE46D790EE306
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -250,13 +250,6 @@ class InventoryMasterListController extends InventoryMasterController {
                 });
             }
         };
-        gridConfig.onCellPrepared = (e) => {
-            if (e.rowType === "data" && e.column.command === 'select' && e.data.inventoryStatus && this.domain.statusListForChangeStatus.indexOf(e.data.inventoryStatus) == -1) {
-                var instance = e.cellElement.find('.dx-select-checkbox').dxCheckBox("instance");
-                instance.option("disabled", true);
-                e.cellElement.off();
-            }
-        };
         gridConfig.onSelectionChanged = (e) => {
             // let disabledKeys = e.currentSelectedRowKeys.filter(i => i.inventoryStatus && this.domain.statusListForChangeStatus.indexOf(i.inventoryStatus) == -1);
             // if (disabledKeys.length > 0)
@@ -425,15 +418,12 @@ class InventoryMasterListController extends InventoryMasterController {
         this.resetMassUpdateData();
         this.selectedRowsDataForMassUpdate = angular.copy(gridGetSelectedRowsDataAll(this.inventoryMasterListGridContainer));
         var self_ = this;
-        let invalidRecsSelected = this.selectedRowsDataForMassUpdate.filter(row => row.inventoryStatus && self_.domain.statusListForChangeStatus.indexOf(row.inventoryStatus) == -1 );
-        if (invalidRecsSelected.length == 0) {
-            if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 1) {
-                this.processSelectedListForRequalification();
-                this.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
-                angular.element("#inventoryMassUpdateModal").modal("show");
-            } else {
-                this.messageDialogBoxService.show(this.vari[0].MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
+        if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 1) {
+            this.processSelectedListForRequalification();
+            this.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
+            angular.element("#inventoryMassUpdateModal").modal("show");
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
