@@ -1,4 +1,4 @@
-// LINT_TAG BAEFEA671205BA625567A473F548D42E5CF0A943271265A44839211DFDA81A5C
+// LINT_TAG 91A48F552567C11FD9280597529FF59C1266595A8B859B588A2A56DD7CCC1A60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3827,6 +3827,9 @@ public class ShopFloorService {
         //in that case, the client side will send out backdated route revision which will cause issue
         long latestRouteRev = gWorkOrder != null ? gWorkOrder.getRouteRev().longValue() : request.getRouteRev();
         logger.error("TCS-2246: Route revision sent from ui: " + request.getRouteRev() + ", latest route revision from api: " + latestRouteRev);
+        logger.error("TCS-2246: Order quantity of work order: " + gWorkOrder.getOrderQty() + " completion quantity: " + request.getWorkOrderOperationStep().getMfgQty());
+        logger.error("TCS-2246: Intended operation status after completion: " + request.getWorkOrderOperationStep().getOperationStatus());
+        logger.error("TCS-2246: " + request.toString());
         request.setRouteRev(latestRouteRev);
         request.getWorkOrderOperationStep().setRouteRev(latestRouteRev);
         if(request.isSerializedWorkOrder()){
