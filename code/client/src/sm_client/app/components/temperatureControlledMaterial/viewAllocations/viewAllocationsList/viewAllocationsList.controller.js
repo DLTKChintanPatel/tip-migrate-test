@@ -1,4 +1,4 @@
-// LINT_TAG E3680F752C904885EDE7A03D203E56EA54E6E6A0EDA6D67067D1E27798FAD9AD
+// LINT_TAG 5EDD85D227EBC43751F59380AB1820BA23C5B9D48DCC247C6E29F247F8696395
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -36,7 +36,6 @@ class ViewAllocationsListController extends ViewAllocationsController {
             "loadFunction": this.queryData,
             "autoLoad":     false,
             "ctx":          this,
-            "addCol":       this.domain.addCol,
         };
 
         $scope.$on('SEND_QB_PREP', function () {
@@ -263,7 +262,6 @@ class ViewAllocationsListController extends ViewAllocationsController {
         if (qsource == 'QF') {
             this.domain.qfQuery = angular.copy(params);
         }
-        params.rStatus = this.domain.active == true ? "A" : "I";
         $log.info('queryData: ', params);
         this.domain.lastQuery = angular.copy(params);
         this.viewAllocationsListService.getViewAllocationQueryList(params).then(data => {
@@ -533,7 +531,12 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "dataField": 'transactionSn',
                 "dataType":  'number',
                 "caption":   lang.TRANSACTION_SN
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remRoomMinAtCure',
+                "caption":   lang.REMAINING_ROOM_MINUTES_AT_CURE
+            },
         ];
         return columns;
     }

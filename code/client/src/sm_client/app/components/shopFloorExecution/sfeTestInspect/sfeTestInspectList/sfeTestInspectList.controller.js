@@ -1,4 +1,4 @@
-// LINT_TAG 4F89684685131F9414445D058E5E67C7D6FCCA2AE1B3CC9CA7A0715EDB5E78CD
+// LINT_TAG 34B2B2D5FBD56269E28C33C4CA8CD4AE5FA7031439409FE626F14EA065344A78
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -193,7 +193,9 @@ class SfeTestInspectListController extends SfeTestInspectController {
 
     tiClockOnWarningMessYes () {
         angular.element( "#tiClockMessYesNo" ).modal( "hide" );
-        this.openClockOnModal();
+        // this.openClockOnModal();
+        this.initiateMultiClock();
+        this.createTestInspect();
     }
 
     tiClockOnWarningMessNo () {

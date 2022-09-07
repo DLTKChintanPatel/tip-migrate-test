@@ -1,4 +1,4 @@
-// LINT_TAG 409200006A3DBF4E2C2F3794FDD49D39FC63051C236A28715997A71472D51C9F
+// LINT_TAG 9C4DE4427D1E4B2B7B2F84273AA3E6A5BF78233E704274352EF94FDDF9130134
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -266,7 +266,7 @@ class NonconformanceController extends ComponentController {
                     this.processReport && this.processReport.reportOption === "selectedNc" &&
                     this.checkMultipleRecordsWithSameSupplierSelected())  {
                 res = true;
-            /* Current selected TWJ-7703 misread ticket added functionality for "print currently selected nonconformance" */
+            /* Current selected */
             // } else if (this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
             //                 this.processReport && this.processReport.reportOption === 'selectedCurNc' &&
             //                 this.domain.allSelectedListRows.length == 1) {
@@ -956,9 +956,38 @@ class NonconformanceController extends ComponentController {
         }
     }
 
+    priorStepOrdersIncomplete(row, gridData) {
+        let response = null;
+        this.failedOpCodeList = [];
+        if (row && gridData && gridData.length > 1) {
+            let selectedRowIndex = gridData.indexOf(row);
+            for (let i = 0; i < selectedRowIndex; i++) {
+                if (gridData[i].operationStatus != "C") {
+                    response = gridData[i].operationCode;
+                    this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
+                }
+            }
+        }
+        return response;
+    }
+
     createNc() {
         if (this.domain.isShopFloorNc) {
-            this.checkClockOn();
+            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            if ( this.domain.externalDomain.currentOperationInfo.operation && this.domain.externalDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null ) {
+                this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE ;
+                this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
+                $("#incompOpGridContainer").dxDataGrid({
+                    "dataSource": {
+                        "store": {
+                            "data": this.failedOpCodeList
+                        }
+                    }
+                });
+                angular.element( '#ncWarningMessWithGrid' ).modal( 'show' );
+            } else {
+                this.checkClockOn();
+            }
         } else {
             this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer);
             let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
@@ -1359,10 +1388,14 @@ class NonconformanceController extends ComponentController {
             } else {
                 this.lockNc(this.domain.ncData.ncsn).then( data => {
                     if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
+                        let supplierRestObj = null;
+                        if (this.userData.restrictSupplier) {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        }
                         this.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element('#reassignModel').modal('show');
-                            openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T');
+                            openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T', supplierRestObj);
                         }, 0);
                     } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1453,9 +1486,9 @@ class NonconformanceController extends ComponentController {
                         }
                     }
                     //Mod linked NC
-                    if (result && !this.canSplitByLetter && nc.modLinkSn) {
-                        result = false;
-                    }
+                    //if (result && !this.canSplitByLetter && nc.modLinkSn) {
+                    //    result = false;
+                    //}
                 } else {
                     result = false;
                 }
@@ -5138,8 +5171,10 @@ class NonconformanceController extends ComponentController {
 
     openSerialAssignFindForm() {
         this.domain.findFormLoaded.serialAssign = true;
-        angular.element("#serialAssignQuery").modal("show");
-        openSerialAssignFindForm(this);
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element("#serialAssignQuery").modal("show");
+            openSerialAssignFindForm(this);
+        }, 0);
     }
 
     serialAssignFindFormGridClickOK(selectedRow) {

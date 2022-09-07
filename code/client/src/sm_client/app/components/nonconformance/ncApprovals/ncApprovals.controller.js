@@ -1,4 +1,4 @@
-// LINT_TAG 5D1D699F794F96DE7C43D3046D38287728E1E6919E63877E413E8F4407BB4523
+// LINT_TAG 694F813E3772EE19CF54CBDFD8039239DA47A19BAE8608410D40555ECE82CBA8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -74,7 +74,7 @@ class NcApprovalsController extends NonconformanceController {
         //            self.reverseRecord( args.newNcStatus );
         //        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
-            self.process(true);
+            self.process(true, true);
         } );
 
         if ($stateParams.reverse) {
@@ -382,7 +382,7 @@ class NcApprovalsController extends NonconformanceController {
         this.ncRecord.attachGrpAppr = attachmentGrp;
     }
 
-    process (canAutoProcess) {
+    process (canAutoProcess, processButtonPressed) {
         if (canAutoProcess) {
             let approvedList = [];
             for ( let i = 0; i < this.ncApprovalsGridData.length; i++ ) {
@@ -398,6 +398,11 @@ class NcApprovalsController extends NonconformanceController {
             }
             if ( count == 0 ) {
                 this.processToNextNcStatus();
+            } else {
+                if (processButtonPressed) {
+                    this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             }
         }
     }

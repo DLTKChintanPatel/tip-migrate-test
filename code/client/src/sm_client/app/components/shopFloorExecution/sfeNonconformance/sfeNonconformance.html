@@ -286,6 +286,49 @@
     </div>
 </div>
 
+<!-- Prior operation incomplete warning modal -->
+
+<div class="modal3" id="ncWarningMessWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+                <label><u>{{vm.vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid id="incompOpGridContainer"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- forceReassignModal model -->
+<div class="modal" id="forceReassignModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_LOGINID}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.forceReassignContainer" gridconfig="vm.forceReassignGridConfig" results="vm.forceReassignGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" ng-click="vm.forceReassignClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.forceReassignClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Audit trail grid model -->
 <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
@@ -618,3 +661,5 @@
 <tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.ncWorkflow"></tipncworkflowholdstatusprompt>
 
 <tipsteporderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.stepOrder"></tipsteporderfindform>
+
+<tipserialassignfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.serialAssign"></tipserialassignfindform>

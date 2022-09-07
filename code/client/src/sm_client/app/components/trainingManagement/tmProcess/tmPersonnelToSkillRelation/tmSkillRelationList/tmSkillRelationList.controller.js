@@ -1,4 +1,4 @@
-// LINT_TAG 2C2AAF2946229F3A40221199E7EF062FD38CAF821E347C089A2C8DCDC3FD4ABB
+// LINT_TAG B3F665B0ECF2C0E23CD65A0B9E3FFB7169CB972119F9542763C1894427C8594F
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -348,6 +348,10 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 self.selectedSkillRowData = e.data;
                 e.component.selectRows(e.data, false);
             } else {
+                if (e.data && self.tmSkillRelationListGridData.length > 0) {
+                    self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.indexOf(e.data) : self.tmSkillRelationListGridData.indexOf(e.data);
+                    self.newRecIndex = self.selectedRelationIndex;
+                }
                 e.component.selectRowsByIndexes(this.selectedRelationIndex);
             }
         };
@@ -446,11 +450,11 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             };
             this.timeout(() => {
                 this.tmSkillRelationListGridData.push(row);
+                this.refreshMapSource();
                 this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
                 this.newRecIndex = this.selectedRelationIndex;
                 let dataGrid = getGridInstance(this.tmSkillRelationListGridContainer);
                 dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-                this.refreshMapSource();
                 this.dataChanged();
             }, 0);
         });

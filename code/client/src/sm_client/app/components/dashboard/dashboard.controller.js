@@ -1,4 +1,4 @@
-// LINT_TAG 44A8A93D4F38C9F6B7FB4F6BA8DD38931C00B95EB9B20B4AD3DFD0C40108192
+// LINT_TAG 208DCA8D8C068FDFAF0E7E5FB74D090D64A66FDA7FF5A2576FF60FB3BD8B9174
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1625,10 +1625,8 @@ class DashboardController extends ComponentController {
         return gridConfig;
     }
 
-    drillDownClicked(index) {
+    drillDownClicked(gridKey) {
         let self = this;
-        let datagrid = getGridInstance(this.trendGridContainter);
-        let gridKey = datagrid.getKeyByRowIndex(index);
         this.trendDrillDownHeader = this.vari[0].DRILLDOWN + ": " + gridKey.description;
         let uniqueColumnNavigateInfo = self.dashboardService.getUniqueColumnInfoToNavigate(gridKey.drillDownTable);
         let params = {

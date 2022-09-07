@@ -1,4 +1,4 @@
-// LINT_TAG 13BAFAF9C215BBA5386CD2250DB5BE838A4ABCE77191818D2CCF9233C05E8949
+// LINT_TAG E98BA28CBC7B062D6CDC29E1193574730B2429A0F3603443F6907C721783D56A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -144,6 +144,7 @@ class NcIdentificationController extends NonconformanceController {
         this.isPoValid = true;
         this.workOrderLotInteg = false;
         this.isOwnerValid = true;
+        this.ncSerialMasterList = [];
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
@@ -779,6 +780,10 @@ class NcIdentificationController extends NonconformanceController {
             });
 
             if (!this.validData) {
+                // If there are any invalid data when creating a new NC, making Add/Remove SN button disable
+                if (this.domain.isNcCreating) {
+                    this.disSerial = true;
+                }
                 // If there are Errors, user cannot continue.
                 this.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
@@ -2570,7 +2575,9 @@ class NcIdentificationController extends NonconformanceController {
             return false;
         }
         let supplierFieldId = [ "ncSupplier" ];
-        let disableWhenSupRestricted = [ "siteCode", "ncContract", "ncProject", "customerNumber" ];
+        // let disableWhenSupRestricted = [ "siteCode", "ncContract", "ncProject", "customerNumber" ];
+        // TWJ-8329 - Enable Contract and Project field for supplier restricted user
+        let disableWhenSupRestricted = [ "siteCode", "customerNumber" ];
         if (this.readOnlyForSupplierRestrictedUser || (supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(element) ) {
             return true;

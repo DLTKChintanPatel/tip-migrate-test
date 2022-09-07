@@ -1,4 +1,4 @@
-// LINT_TAG C5719B8C3488C455E630BCA98FAD4DE6EC2BB1D0612FCE6354D219713302DB1D
+// LINT_TAG A863184AEB038AFA75F235F1D636DBB6806C010548002374D8C3DC955131A237
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -91,7 +91,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 this.waitForLanguage($timeout, ++loop);
             }, 100);
         }
-    }
+    };
 
     if (dataService.getUser()) {
         thisScope.userData =  dataService.getUser().getUserData();

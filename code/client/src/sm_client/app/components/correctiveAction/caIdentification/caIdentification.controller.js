@@ -1,4 +1,4 @@
-// LINT_TAG 768E73C9E6EFEECA7A6B383C9DF525C9B7637BC081C4CA6B0A9624E248B5579
+// LINT_TAG F9F49556CE65A1846C55205C0CA80420B44689853D632EFFF1A9E0805F99D434
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1928,6 +1928,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
                                         this.caData.subtierSuppliers = data.subtierSuppliers;
                                         this.caData.caCategories = data.caCategories;
+                                        this.caData.gcategories = data.gcategories;
                                         // this.eraseRedBorders();
                                         // this.saveCustomElementsData();
                                         let dataSegmentSaved = this.saveCustomElementsData();
