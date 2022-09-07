@@ -65,7 +65,28 @@ BEGIN
 	END IF;
 		
 	BEGIN
-        INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY ) VALUES (455, 1, 'N', 'Normal Manufacturing'),(455, 2, 'I', 'In-Process Inspection'),(455, 3, 'S', 'Simple Test/Inspection'),(455, 4, 'P','Parent Operation');
+        INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY ) VALUES (455, 1, 'N', 'Normal Manufacturing');
+    EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+    END;
+	
+	BEGIN
+		INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY ) VALUES (455, 2, 'I', 'In-Process Inspection');
+    EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+    END;
+	
+	BEGIN
+		INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY ) VALUES(455, 3, 'S', 'Simple Test/Inspection');
+    EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+    END;
+	
+	BEGIN
+		INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY ) VALUES(455, 4, 'P','Parent Operation');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;
