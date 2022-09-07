@@ -127,6 +127,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TCMInventoryReportRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
@@ -1705,7 +1706,7 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    public ReportResponseDTO generateTcmLabel(TcmLabelDTO request) throws JRException, IOException, Exception {
+    public ReportResponseDTO generateTcmLabel(TCMInventoryReportRequestDTO request) throws JRException, IOException, Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
 //        request.getMaterialExpirationDate().setHours(23);
@@ -1719,11 +1720,33 @@ public class TCMInventoryMasterService {
         else{
             compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "MaterialLabelReportWithExtended.jasper";
         }
-        response = this.fillTcmLabel(compiledReportFilePath, request);
+        if(!request.getInventoryList().isEmpty()) {
+            response = generateMultipleInventoryLabelInSingleReport(compiledReportFilePath, request.getInventoryList());
+        }
+        return response;
+    }
+    public ReportResponseDTO generateMultipleInventoryLabelInSingleReport(String compiledReportFilePath, List<TcmLabelDTO> request){
+        List<JasperPrint> reportListToPrint = new ArrayList();
+        for(TcmLabelDTO inventoryItem : request){
+            try {
+                JasperPrint jasperPrint = this.fillTcmLabel(compiledReportFilePath, inventoryItem);
+                if(jasperPrint != null){
+                    reportListToPrint.add(jasperPrint);
+                }
+            } catch (Exception ex){
+                logger.error(ex);
+            }
+        }
+        ReportResponseDTO response = new ReportResponseDTO();
+        try {
+            reportService.exportToPdf(reportListToPrint, response, "Inventory_Items" + ".pdf");
+        } catch (Exception ex){
+            logger.error(ex);
+        }
         return response;
     }
 
-    public ReportResponseDTO fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public JasperPrint fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
         MaterialLabel label = new MaterialLabel();
@@ -1772,6 +1795,7 @@ public class TCMInventoryMasterService {
         qrCodeString += "EXPIR:" + label.getExpirationDate() + "; ";
         qrCodeString += "R/T S/L:" + label.getRemainingRoomMinutes() + " Min";
         label.setQrCode(qrCodeString);
+        label.setWorkOrder(request.getWorkOrder());
         labelContents.add(label);
 
         JRBeanCollectionDataSource ncLabelDataSource = new JRBeanCollectionDataSource(labelContents);
@@ -1782,11 +1806,7 @@ public class TCMInventoryMasterService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        String split[] = request.getInventoryItemNumber().split("/");
-        reportService.exportToPdf(jasperPrint, response,  split[0] + "_" + split[1] + ".pdf");
-
-        return response;
+        return jasperPrint;
     }
 
     private void populateMassUpdateInventoryProperty(TcmInventory inventory, TCMInventoryMassUpdateRequestDTO req) {

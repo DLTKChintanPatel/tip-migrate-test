@@ -1,4 +1,4 @@
-// LINT_TAG D9235DB65EDE260F47DBB3888EB2D2FF369546EE9A2AF187C5C785F646C47858
+// LINT_TAG 1BD34A6332332F2516FF36E230B1E69ACEB93F75AD86740AAE903A6DA728B492
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -133,7 +133,7 @@ public class DatabaseConnection {
         }
 
         int counter = 0;
-        MainMenu.initiateProgressBar(listOfFiles.length);
+
 
         Log.appendLog("Running SQL  Scripts from "+ folderPath+" \n");
 
@@ -149,6 +149,11 @@ public class DatabaseConnection {
         }
 
         long startTime = System.nanoTime();
+        if("Update".equals(directoryName)) {
+            counter += processPreUpdateSQL(connectionSettings, serverName, folderPath, listOfFiles.length, swingWorker);
+        } else {
+            MainMenu.initiateProgressBar(listOfFiles.length);
+        }
 
         for(File file : listOfFiles) {
             if (file.isFile()) {
@@ -170,6 +175,29 @@ public class DatabaseConnection {
         Log.appendLog("Done");
         MainMenu.completeProgressBar();
     }
+
+    public static int processPreUpdateSQL(ConnectionSettings connectionSettings, String serverName, String folderPath, int updateFolderSQLCount, DbUpdaterSwingWorker swingWorker) throws Exception {
+        folderPath += File.separator + "pre_update_sql";
+        File folder = new File(folderPath);
+        File[] listOfFiles = folder.listFiles();
+        if(listOfFiles == null || listOfFiles.length == 0) {
+            return 0;
+        }
+        Arrays.sort(listOfFiles);
+        MainMenu.initiateProgressBar(listOfFiles.length + updateFolderSQLCount);
+        int counter = 0;
+        Log.appendLog("Running SQL  Scripts from "+ folderPath + " \n");
+        for(File file : listOfFiles) {
+            if (file.isFile()) {
+                runSQLFile(connectionSettings, serverName, file);
+                counter ++;
+                swingWorker.publish(counter);
+            }
+        }
+        Log.appendLog("Completed SQL  Scripts from "+ folderPath + " \n");
+        return counter;
+    }
+
 
     public static void executeAMTypeUIConfigRecords(File file, String directoryName, ConnectionSettings connectionSettings) throws Exception {
         String fileName = file.getName();
@@ -273,7 +301,7 @@ public class DatabaseConnection {
         boolean isMsSQL = connectionSettings.getDatabaseType().equalsIgnoreCase("mssql");
         try {
             String fileName = file.getName();
-            if(fileName.equals("m220722b.sql") || fileName.equals("o220722b.sql")) {
+            if("m220722b.sql".equals(fileName) || "o220722b.sql".equals(fileName)) {
                 String getOmittedFileName = fileName.substring(0, fileName.length() - 4);
                 if(isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
                     Log.appendLog(file.getName() + " : Skipped");
