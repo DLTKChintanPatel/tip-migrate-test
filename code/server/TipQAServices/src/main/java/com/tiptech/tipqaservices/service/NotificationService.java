@@ -1,4 +1,4 @@
-// LINT_TAG 1AFE32650CEB10C9000F5A6E2EAD186884B645735175B627F1A3A47D91D0DA8F
+// LINT_TAG 5474B4EECF5B8B7D4BECCF0733D1E201FF51B29F3577D4E3E9611457EC698F50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
+import org.apache.commons.exec.LogOutputStream;
 import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -61,6 +62,7 @@ import javax.mail.PasswordAuthentication;
 import javax.mail.Session;
 import javax.mail.Transport;
 import java.io.IOException;
+import java.io.PrintStream;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.HashMap;
@@ -353,6 +355,13 @@ public class NotificationService {
         props.put("mail.smtp.auth", userAuth);
         props.put("mail.smtp.starttls.enable", useTls);
 
+        LogOutputStream logOutputStream = new LogOutputStream() {
+            @Override
+            protected void processLine(String line, int level) {
+                logger.debug(line);
+            }
+        };
+
         Authenticator auth = new Authenticator() {
             //override the getPasswordAuthentication method
             protected PasswordAuthentication getPasswordAuthentication() {
@@ -360,6 +369,8 @@ public class NotificationService {
             }
         };
         Session session = Session.getInstance(props, userAuth ? auth : null);
+        session.setDebug(true);
+        session.setDebugOut(new PrintStream(logOutputStream));
 
         return session;
     }
