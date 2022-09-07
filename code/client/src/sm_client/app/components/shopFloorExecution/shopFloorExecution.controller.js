@@ -16635,6 +16635,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     makeParamForSfeWorkOrderGroupCreation(groupCreateOption) {
+        //riley
         let groupCreateDtoList = [];
         if (groupCreateOption == 'serializedCreationPrompt') {
             this.domain.serializedGroup = true;
@@ -16655,16 +16656,18 @@ class ShopFloorExecutionController extends ComponentController {
             }
         } else if (groupCreateOption == 'regularSelectedRecord') {
             angular.element('#createGroupModal').modal('hide');
-            this.domain.serializedGroup = false;
-            let selectedSteps = this.domain.selectedGroupOperationListRows;
-            if (selectedSteps != null && selectedSteps.length > 0) {
-                selectedSteps.forEach(step => {
-                    let groupCreateDto = {
-                        "minStepSn":     step.minStepSn,
-                        "groupQuantity": 0
-                    };
-                    groupCreateDtoList.push(groupCreateDto);
-                });
+            if (this.validateGroupOperationRows(this.domain.selectedGroupOperationListRows)) {
+                this.domain.serializedGroup = false;
+                let selectedSteps = this.domain.selectedGroupOperationListRows;
+                if (selectedSteps != null && selectedSteps.length > 0) {
+                    selectedSteps.forEach(step => {
+                        let groupCreateDto = {
+                            "minStepSn":     step.minStepSn,
+                            "groupQuantity": 0
+                        };
+                        groupCreateDtoList.push(groupCreateDto);
+                    });
+                }
             }
         } else if (groupCreateOption == 'addNewRowUnderGroup') {
             this.domain.serializedGroup = true;
@@ -16696,6 +16699,21 @@ class ShopFloorExecutionController extends ComponentController {
             };
             this.createSfeWorkOrderGroups(createGroupParams, groupCreateOption);
         }
+    }
+
+    validateGroupOperationRows(selectedRows) {
+        let canCreateGroup = true;
+        let referenceRow = selectedRows[0];
+        selectedRows.forEach(row => {
+            if (row.operationStatus != 'W' || row.availableQuantity <= 0
+                || row.goperationPk != referenceRow.goperationPk) {
+                canCreateGroup = false;
+            }
+        });
+        if (!canCreateGroup) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage("MORE_THAN_ONE_OPERATION_CODE_IN_GROUP"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return canCreateGroup;
     }
 
     createSfeWorkOrderGroups(params, groupCreateOption) {

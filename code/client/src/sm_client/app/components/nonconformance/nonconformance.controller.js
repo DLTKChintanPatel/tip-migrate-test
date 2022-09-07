@@ -1,4 +1,4 @@
-// LINT_TAG 18281CFC544763DFCC3DCB05CFFE00582C9C29E5FFEA9282F9EB52DFD4F98BFA
+// LINT_TAG 9C4DE4427D1E4B2B7B2F84273AA3E6A5BF78233E704274352EF94FDDF9130134
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -5171,8 +5171,10 @@ class NonconformanceController extends ComponentController {
 
     openSerialAssignFindForm() {
         this.domain.findFormLoaded.serialAssign = true;
-        angular.element("#serialAssignQuery").modal("show");
-        openSerialAssignFindForm(this);
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element("#serialAssignQuery").modal("show");
+            openSerialAssignFindForm(this);
+        }, 0);
     }
 
     serialAssignFindFormGridClickOK(selectedRow) {
