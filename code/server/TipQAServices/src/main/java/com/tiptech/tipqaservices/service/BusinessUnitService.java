@@ -1162,7 +1162,7 @@ public class BusinessUnitService {
             req.setBusinessUnit(bu);
             MenuItemAccessMapResponseDTO menuItemAccess = userService.getMenuItemAccessMap(req);
 
-            if(menuItemAccess.getMenuAccessMap().containsKey(menuItem)) {
+            if(!isNull(menuItemAccess.getMenuAccessMap()) && menuItemAccess.getMenuAccessMap().containsKey(menuItem)) {
                 businessUList.add(bu);
             }
         }
