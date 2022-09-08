@@ -1,4 +1,4 @@
-// LINT_TAG 58E2D41397FC3B1CE8F31A69367720B5A39D06397E38E72261205870C625DEE3
+// LINT_TAG E5A4F0E40F2D0ACFE44202A749E7FDBD9583B2600A27006782308CB7F3B9B7D6
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -771,11 +771,11 @@ class ViewAllocationsListController extends ViewAllocationsController {
 
     massUpdateClickOk() {
         let params = {
-            "newShelfLifeExpirationDate":    this.newShelfLifeExpirationDate,
-            "newRoomTempExpirationDate":     this.newRoomTempExpirationDate,
-            "newCoolerExpirationDate":       this.newCoolerExpirationDate,
-            "newMatHandLifeExpirationDate":  this.newMatHandLifeExpirationDate,
-            "newShelfLifeWipExpirationDate": this.newShelfLifeWipExpirationDate,
+            "newShelfLifeExpirationDate":    this.dateToFrmtDate(this.newShelfLifeExpirationDate),
+            "newRoomTempExpirationDate":     this.dateToFrmtDateDetailedWithoutAmPm(this.newRoomTempExpirationDate),
+            "newCoolerExpirationDate":       this.dateToFrmtDate(this.newCoolerExpirationDate),
+            "newMatHandLifeExpirationDate":  this.dateToFrmtDateDetailedWithoutAmPm(this.newMatHandLifeExpirationDate),
+            "newShelfLifeWipExpirationDate": this.dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeWipExpirationDate),
             "newRemainingRoomMinutes":       this.newRemainingRoomMinutes,
             "newRemainingCoolerMinutes":     this.newRemainingCoolerMinutes,
             "businessUnit":                  this.userData.businessUnit,
@@ -784,10 +784,10 @@ class ViewAllocationsListController extends ViewAllocationsController {
         if (this.newShelfLifeExpirationDate || this.newRoomTempExpirationDate || this.newCoolerExpirationDate || this.newMatHandLifeExpirationDate
             || this.newShelfLifeWipExpirationDate || this.newRemainingRoomMinutes || this.newRemainingCoolerMinutes) {
             this.viewAllocationsListService.massUpdateViewAllocationList(params).then( data => {
-                if (data.data.message) {
+                if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.updateGridData(data.data.updatedInfo);
+                    this.updateGridData(data.viewAllocationList);
                     angular.element("#viewAllocationsMassUpdateModal").modal("hide");
                 }
             });
