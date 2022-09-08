@@ -1,4 +1,4 @@
-// LINT_TAG C8C63007B649E3F16846E8DAA336FB1898640D030DD7D960AF7169AE37C83C03
+// LINT_TAG 8BF75530CCAD0A2AE0D63E25FBD65A228DB95DC4BA54C6906406E6F7A10E5B5C
 
 'use strict';
 import $log from 'hlog';
@@ -203,6 +203,8 @@ class ncDispositionController extends NonconformanceController {
         this.saveParentDispositionData();
         this.forceNavigate = false;
         this.finishedLoadingDefDispDesc = true;
+        this.domain.findFormLoaded.serialAssign = false;
+        this.domain.findFormLoaded.partNumber = false;
     }
 
     setLanguageFromUiConfiguration() {
@@ -2682,7 +2684,7 @@ class ncDispositionController extends NonconformanceController {
             "loginId":                    this.userData.loginId,
             "ncType":                     this.ncType.typeCode,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
+            "locateCode":                 this.ncRecord.ncLocation ? this.ncRecord.ncLocation : "",
             // "isCreateApprovalGroup":      false,
             "isInternalUser":             this.internalUser,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,

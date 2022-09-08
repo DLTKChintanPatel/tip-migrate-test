@@ -1,4 +1,4 @@
-// LINT_TAG 7FFB855BF1A679F9A2A4DE5BB86F879173DD403492F5217EC41FBCC478012D7F
+// LINT_TAG 72DD820CA1B698E6AC72FFB1BA754F0772E7431439148569C960F2BEFD8BB13D
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1056,6 +1056,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     disableSaveInstDataCollection() {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || (!this.domain.customElementsUpdated
             && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther;
+    }
+
+    disableInstDataCollectionNavigation() {
+        return this.domain.customElementsUpdated || this.domain.isBatchRecordEdited;
     }
 
     saveInstCustomElementsData() {

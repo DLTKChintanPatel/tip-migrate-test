@@ -1,4 +1,4 @@
-// LINT_TAG AEF70F506C9C54C32F6227739849962013D91EDDCB24601E207EBA64E7C3AFB
+// LINT_TAG 61B4A5312876A6BD16FB9B62053A30990C546C0637719BFB26C50A134AEE0535
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2422,7 +2422,7 @@ class ncDiscrepancyController extends NonconformanceController {
             "ncsn":                       this.ncRecord.ncsn,
             "businessUnit":               this.userData.businessUnit,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
+            "locateCode":                 this.ncRecord.ncLocation ? this.ncRecord.ncLocation : "",
             "loginId":                    this.userData.loginId,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
             "userAcceptedAllWarnings":    this.acceptedWarning,

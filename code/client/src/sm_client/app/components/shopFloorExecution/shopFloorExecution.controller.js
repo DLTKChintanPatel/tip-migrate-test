@@ -1,4 +1,4 @@
-// LINT_TAG 46D5A3137C8D94F1C919259758AF51585696CAD3F98619412116372F5446113F
+// LINT_TAG EF580800E7CA1D73FA5605812DBE346CA61755AEA3ECDFC3BD6704D6F1F32FC9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1124,7 +1124,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.readonlyOpSteps = this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && (this.domain.selectedWorkOrderData.holdStepOrder < selectedRow.stepOrder
             || (this.domain.selectedWorkOrderData.holdStepOrder == selectedRow.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub <= selectedRow.stepOrderSub));
 
-        this.domain.readonlyGroupOpStep = (this.domain.stepsToDisable && this.domain.stepsToDisable.includes(selectedRow.stepSn));    
+        this.domain.readonlyGroupOpStep = (this.domain.stepsToDisable && this.domain.stepsToDisable.includes(selectedRow.stepSn));
 
         if (this.isNull(selectedRow.alternateGrp) || selectedRow.operationStatus == 'C' || selectedRow.operationStatus == 'S' || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep) {
             return;
@@ -5964,7 +5964,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.dontViewGroupRecords(rowData);
                             }
                         });
-                    }                
+                    }
                 });
             }
         }
@@ -14875,6 +14875,10 @@ class ShopFloorExecutionController extends ComponentController {
             || this.priorStepIncomplete();
     }
 
+    disableShopDataNavigation() {
+        return this.isCustomElementEdited || this.domain.isBatchRecordEdited;
+    }
+
     disableSelectSerialOp() {
         let orderQuantity;
         let groupManagementAdditionalCond = false;
@@ -16655,16 +16659,18 @@ class ShopFloorExecutionController extends ComponentController {
             }
         } else if (groupCreateOption == 'regularSelectedRecord') {
             angular.element('#createGroupModal').modal('hide');
-            this.domain.serializedGroup = false;
-            let selectedSteps = this.domain.selectedGroupOperationListRows;
-            if (selectedSteps != null && selectedSteps.length > 0) {
-                selectedSteps.forEach(step => {
-                    let groupCreateDto = {
-                        "minStepSn":     step.minStepSn,
-                        "groupQuantity": 0
-                    };
-                    groupCreateDtoList.push(groupCreateDto);
-                });
+            if (this.validateGroupOperationRows(this.domain.selectedGroupOperationListRows)) {
+                this.domain.serializedGroup = false;
+                let selectedSteps = this.domain.selectedGroupOperationListRows;
+                if (selectedSteps != null && selectedSteps.length > 0) {
+                    selectedSteps.forEach(step => {
+                        let groupCreateDto = {
+                            "minStepSn":     step.minStepSn,
+                            "groupQuantity": 0
+                        };
+                        groupCreateDtoList.push(groupCreateDto);
+                    });
+                }
             }
         } else if (groupCreateOption == 'addNewRowUnderGroup') {
             this.domain.serializedGroup = true;
@@ -16696,6 +16702,21 @@ class ShopFloorExecutionController extends ComponentController {
             };
             this.createSfeWorkOrderGroups(createGroupParams, groupCreateOption);
         }
+    }
+
+    validateGroupOperationRows(selectedRows) {
+        let canCreateGroup = true;
+        let referenceRow = selectedRows[0];
+        selectedRows.forEach(row => {
+            if (row.operationStatus != 'W' || row.availableQuantity <= 0
+                || row.goperationPk != referenceRow.goperationPk) {
+                canCreateGroup = false;
+            }
+        });
+        if (!canCreateGroup) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage("MORE_THAN_ONE_OPERATION_CODE_IN_GROUP"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return canCreateGroup;
     }
 
     createSfeWorkOrderGroups(params, groupCreateOption) {
@@ -18073,19 +18094,21 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.lastEditedSerializedGridCell = 'workOrder';
                     e.editorOptions.onValueChanged =  (args) => {
                         args.value = args.value.toUpperCase();
-                        self.validateSerializedGroupCreationRow('workOrder', e.rowData, args, gridInfoObj);
+                        self.validateSerializedGroupCreationRow('workOrder', e.row.data, args, gridInfoObj);
                     };
                 }
                 if (e.dataField === "stepOrder") {
                     this.domain.lastEditedSerializedGridCell = 'stepOrder';
                     e.editorOptions.onValueChanged =  (args) => {
-                        self.validateSerializedGroupCreationRow('stepOrder', e.rowData, args, gridInfoObj);
+                        args.value = args.value;
+                        self.validateSerializedGroupCreationRow('stepOrder', e.row.data, args, gridInfoObj);
                     };
                 }
                 if (e.dataField === "stepOrderSub") {
                     this.domain.lastEditedSerializedGridCell = 'stepOrderSub';
                     e.editorOptions.onValueChanged =  (args) => {
-                        self.validateSerializedGroupCreationRow('stepOrderSub', e.rowData, args, gridInfoObj);
+                        args.value = args.value;
+                        self.validateSerializedGroupCreationRow('stepOrderSub', e.row.data, args, gridInfoObj);
                     };
                 }
                 if (e.dataField == 'serialNumber') {
@@ -18214,11 +18237,16 @@ class ShopFloorExecutionController extends ComponentController {
         if (fieldToBeVerified == 'workOrder') {
             recordFound = this.domain.validStepsCandidateForGroupCreate.filter(record =>
                 record.workOrder == fieldValue);
-            if (recordFound && recordFound.length > 0) {
+            if (recordFound && recordFound.length == 1) {
                 currentSelectedRow.stepOrder = recordFound[0].stepOrder;
                 currentSelectedRow.stepOrderSub = recordFound[0].stepOrderSub;
                 currentSelectedRow.operationCode = this.domain.selectedOperationRecordForGroupCreation.operationCode;
                 currentSelectedRow.operationDesc = this.domain.selectedOperationRecordForGroupCreation.operationDesc;
+            } else if (recordFound && recordFound.length > 1) {
+                this.serialGroupStepSelectGridContainer = 'serialGroupStepSelectGridContainer';
+                this.serialGroupStepSelectGridConfig = this.getSerialGroupStepSelectGridConfig();
+                this.serialGroupStepSelectGridData = angular.copy(recordFound);
+                angular.element('#serialGroupStepSelectModal').modal('show');
             }
         } else if (fieldToBeVerified == 'stepOrder' || fieldToBeVerified == 'stepOrderSub') {
             if (this.isNullOrEmpty(selectedRow.workOrder)) {
@@ -18233,7 +18261,7 @@ class ShopFloorExecutionController extends ComponentController {
                 && record.stepOrder == stepOrder
                 && record.stepOrderSub == stepOrderSub);
         }
-        if (recordFound && recordFound.length > 0) {
+        if ((recordFound && recordFound.length > 0 && fieldToBeVerified != 'workOrder') || (recordFound && recordFound.length == 1)) {
             this.prepareAndPerformDataSegmentListingValidation(this.domain.woOpStepToDataSegmentListMap, currentSelectedRow, recordFound[0], gridInfoObj).then(message => {
                 if (!this.isNullOrEmpty(message)) {
                     deferred.resolve({
@@ -18244,9 +18272,111 @@ class ShopFloorExecutionController extends ComponentController {
                 deferred.resolve(null);
             });
         } else {
-            deferred.resolve(validationFailObj);
+            if (!recordFound || recordFound.length == 0) {
+                deferred.resolve(validationFailObj);
+            }
         }
         return deferred.promise;
+    }
+
+    getSerialGroupStepSelectGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getSerialGroupStepSelectGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(this.serialGroupStepSelectGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        };
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.serialGroupStepSelectModalOkClicked();
+                    }, 0);
+                }
+            }
+        };
+        return gridConfig;
+    }
+
+    serialGroupStepSelectModalOkClicked() {
+        angular.element('#serialGroupStepSelectModal').modal('hide');
+
+        var groupCreationDataGrid = getGridInstance(this.domain.sfeSerialListingForGroupCreationGridContainer);
+        var groupCreationkeys = groupCreationDataGrid.getSelectedRowKeys();
+        var stepSelectDataGrid = getGridInstance(this.serialGroupStepSelectGridContainer);
+        var stepSelectkeys = stepSelectDataGrid.getSelectedRowKeys();
+
+        if (groupCreationkeys && groupCreationkeys.length == 1 && stepSelectkeys && stepSelectkeys.length == 1) {
+            let newValue = angular.copy(stepSelectkeys[0].workOrder);
+            let previousValue = angular.copy(groupCreationkeys[0].workOrder);
+
+            groupCreationkeys[0].stepOrder = stepSelectkeys[0].stepOrder;
+            groupCreationkeys[0].stepOrderSub = stepSelectkeys[0].stepOrderSub;
+            groupCreationkeys[0].operationCode = this.domain.selectedOperationRecordForGroupCreation.operationCode;
+            groupCreationkeys[0].operationDesc = this.domain.selectedOperationRecordForGroupCreation.operationDesc;
+
+            let gridInfoObj = {
+                "selectedRow": this.domain.currentSelectedSerialListingForGroupCreationRow,
+                "selectedIdx": this.domain.currentSelectedSerailListingForGroupCreationIdx,
+                "container":   this.domain.sfeSerialListingForGroupCreationGridContainer,
+                "gridData":    this.domain.sfeSerialListingForGroupCreationGridData
+            };
+
+            this.prepareAndPerformDataSegmentListingValidation(this.domain.woOpStepToDataSegmentListMap, groupCreationkeys[0], stepSelectkeys[0], gridInfoObj).then(message => {
+                let failObj = null;
+                if (!this.isNullOrEmpty(message)) {
+                    failObj = {
+                        "message":     message,
+                        "failedField": 'dataSegments'
+                    };
+                }
+                this.actionAfterValidatingGroupCreationGridFields(failObj, 'workOrder', newValue, previousValue, gridInfoObj);
+            });
+        }
+    }
+
+    getSerialGroupStepSelectGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.STEP_ORDER_SUB
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption":   lang.OPERATION_CODE_DESCRIPTION
+            },
+        ];
+        return columns;
     }
 
     prepareAndPerformDataSegmentListingValidation(opStepToDataSegmentListingMap, currentSelectedRow, stepCandidate, gridInfoObj) {
@@ -20924,6 +21054,14 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.populateStepsToColorForGroups();
         }
+    }
+
+    disableAddSerializedGroupCreateRow() {
+        return this.isNullOrEmptyString(this.domain.opCodeForGroup);
+    }
+
+    disableOpCodeSerializedGroupCreateRow() {
+        return this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0;
     }
 
     getQEValueForQuery(fromDashboard, dashboardParams) {

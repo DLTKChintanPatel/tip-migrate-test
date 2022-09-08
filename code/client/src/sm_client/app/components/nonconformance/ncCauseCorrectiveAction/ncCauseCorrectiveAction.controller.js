@@ -1,4 +1,4 @@
-// LINT_TAG 45C03365C1D910E84AC1032A95A745017319A97E678A1136AF6A7633675261
+// LINT_TAG DA17F6B73B56640F07F36F75768E23FF3DAFFEB7D8A81548D3B31DC13C8AE76A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1027,7 +1027,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             "ncsn":                       this.ncRecord.ncsn,
             "businessUnit":               this.userData.businessUnit,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
+            "locateCode":                 this.ncRecord.ncLocation ? this.ncRecord.ncLocation : "",
             "loginId":                    this.userData.loginId,
             "ncWhoResp":                  this.ncRecord.ncWhoResp
         };

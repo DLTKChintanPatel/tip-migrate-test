@@ -1,4 +1,4 @@
-// LINT_TAG FEDB8A042AC311CDBF8C6281C86A4974A6C1C734719D4423985DBE3DE85DFB34
+// LINT_TAG B5160F3EE35D9F411CF2CCCAC55677CD4C3825D7F191F4C217388B87B812603
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -6,6 +6,7 @@ import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.c
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import moment from 'moment';
 import QRCode from 'qrcode';
+import { gridGetSelectedRowsDataAll } from "../../grid/grid.controller";
 
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
@@ -27,6 +28,7 @@ class InventoryMasterController extends ComponentController {
         this.domain.allAttachmentBarSettings = [];
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         this.domain.supplierRestricted = this.domain.supplierRestrictionObj.supplierRestricted;
+        this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }
@@ -71,7 +73,12 @@ class InventoryMasterController extends ComponentController {
 
     downloadReport(reportType) {
         if (this.validateRequestData()) {
-            downloadFileFromServer('POST', 'tcm/get' + reportType, this.prepParamsForReport());
+            let selectedInventoryList = this.prepParamsForReport();
+            let params =  {
+                "inventoryList": selectedInventoryList,
+                "businessUnit":  this.userData.businessUnit
+            };
+            downloadFileFromServer('PUT', 'tcm/get' + reportType, params);
         }
     }
 
@@ -114,19 +121,25 @@ class InventoryMasterController extends ComponentController {
     // }
 
     prepParamsForReport() {
-        let params = {};
-        params.inventoryItemNumber = this.domain.currentSelectedIM.inventoryItemNumber;
-        params.description = this.domain.currentSelectedIM.partDesc ? this.domain.currentSelectedIM.partDesc : '';
-        params.supplier = this.domain.currentSelectedIM.supplier ? this.domain.currentSelectedIM.supplier : '';
-        params.siteCode = this.domain.currentSelectedIM.siteCode ? this.domain.currentSelectedIM.siteCode : '';
-        params.partNumber = this.domain.currentSelectedIM.partNumber ? this.domain.currentSelectedIM.partNumber : '';
-        params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory ? moment(this.domain.currentSelectedIM.dateOfInventory).format("MM/DD/YYYY HH:mm").toString() : '';
-        params.supplierLotCode = this.domain.currentSelectedIM.lotCode ? this.domain.currentSelectedIM.lotCode : '';
-        params.container = this.domain.currentSelectedIM.container ? this.domain.currentSelectedIM.container : '';
-        params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate ? moment(this.domain.currentSelectedIM.shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '';
-        params.businessUnit = this.userData.businessUnit;
-        params.remainingRoomMinutes = this.domain.currentSelectedIM.remainingRoomMinutes === null ? '' : this.domain.currentSelectedIM.remainingRoomMinutes;
-        return params;
+        this.selectedInventoryData = angular.copy(gridGetSelectedRowsDataAll(this.inventoryMasterListGridContainer));
+        let inventoryList = [];
+        for (let inventoryItem = 0; inventoryItem < this.selectedInventoryData.length; inventoryItem++) {
+            let params = {};
+            params.inventoryItemNumber = this.selectedInventoryData[inventoryItem].inventoryItemNumber;
+            params.description = this.selectedInventoryData[inventoryItem].partDesc ? this.selectedInventoryData[inventoryItem].partDesc : '';
+            params.supplier = this.selectedInventoryData[inventoryItem].supplier ? this.selectedInventoryData[inventoryItem].supplier : '';
+            params.siteCode = this.selectedInventoryData[inventoryItem].siteCode ? this.selectedInventoryData[inventoryItem].siteCode : '';
+            params.partNumber = this.selectedInventoryData[inventoryItem].partNumber ? this.selectedInventoryData[inventoryItem].partNumber : '';
+            params.dateOfInventory = this.selectedInventoryData[inventoryItem].dateOfInventory ? moment(this.selectedInventoryData[inventoryItem].dateOfInventory).format("MM/DD/YYYY HH:mm").toString() : '';
+            params.supplierLotCode = this.selectedInventoryData[inventoryItem].lotCode ? this.selectedInventoryData[inventoryItem].lotCode : '';
+            params.container = this.selectedInventoryData[inventoryItem].container ? this.selectedInventoryData[inventoryItem].container : '';
+            params.materialExpirationDate = this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate ? moment(this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '';
+            params.businessUnit = this.userData.businessUnit;
+            params.remainingRoomMinutes = this.selectedInventoryData[inventoryItem].remainingRoomMinutes === null ? '' : this.selectedInventoryData[inventoryItem].remainingRoomMinutes;
+            params.workOrder = this.selectedInventoryData[inventoryItem].workOrder;
+            inventoryList.push(params);
+        }
+        return inventoryList;
     }
 
     getActiveStatuses() {
@@ -152,6 +165,9 @@ class InventoryMasterController extends ComponentController {
                         .sort();
                     self.domain.statusListForChangeStatus = this.domain.allInventoryStatusList
                         .filter(row => row.status != this.enums.INVENTORY_STATUS_TYPES.OUT)
+                        .map(row => row.title)
+                        .sort();
+                    self.domain.allInventoryStatusListForChangeStatus = this.domain.allInventoryStatusList
                         .map(row => row.title)
                         .sort();
                 }
