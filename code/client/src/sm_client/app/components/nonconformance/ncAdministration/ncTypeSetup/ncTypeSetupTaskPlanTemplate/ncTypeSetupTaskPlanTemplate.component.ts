@@ -99,15 +99,13 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
             this.loadGridData();
             this.setEditingAccess();
         });
-
-        // Cancel Data
-        // Save Data
     }
 
     ngAfterViewInit() {
         this.setEditorConfig();
         this.initAttachmentBars();
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }
 
@@ -129,7 +127,6 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     }
 
     loadGridData() {
-        this.gridConfig = this.getGridConfig();
         if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().typeCode) {
             let params = {
                 "ncType": this.domain.getCurrentSelectedRecord().typeCode,

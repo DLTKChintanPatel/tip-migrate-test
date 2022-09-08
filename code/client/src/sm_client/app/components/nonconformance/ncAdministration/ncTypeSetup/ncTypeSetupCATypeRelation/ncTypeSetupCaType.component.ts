@@ -58,6 +58,11 @@ export class NcTypeSetupCaType extends NcTypeSetupCommonController implements On
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.gridConfig = this.getGridConfig();
+        });
+
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.loadGridData();
             this.setEditingAccess();
@@ -66,6 +71,7 @@ export class NcTypeSetupCaType extends NcTypeSetupCommonController implements On
 
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }
 
@@ -87,7 +93,6 @@ export class NcTypeSetupCaType extends NcTypeSetupCommonController implements On
     }
 
     loadGridData() {
-        this.gridConfig = this.getGridConfig();
         if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().typeCode) {
             let params = {
                 "ncType": this.domain.getCurrentSelectedRecord().typeCode,
@@ -159,7 +164,6 @@ export class NcTypeSetupCaType extends NcTypeSetupCommonController implements On
     addRelation() {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
-        // populate with necesary fields
         let newRelation = {
             "type":         "",
             "typeDesc":     "",
@@ -170,7 +174,6 @@ export class NcTypeSetupCaType extends NcTypeSetupCommonController implements On
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
-        // Findform to insert single row if necessary
     }
 
     cancelRelationChanges() {

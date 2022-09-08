@@ -77,6 +77,11 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         this.moduleType = "NC";
         this.setEditingAccess();
 
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.gridConfig = this.getGridConfig();
+        });
+        
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.loadGridData();
             this.setEditingAccess();
@@ -85,6 +90,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
 
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }
 
@@ -106,7 +112,6 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     }
 
     loadGridData() {
-        this.gridConfig = this.getGridConfig();
         if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().typeCode) {
             let params = {
                 "typeCode": this.domain.getCurrentSelectedRecord().typeCode,
