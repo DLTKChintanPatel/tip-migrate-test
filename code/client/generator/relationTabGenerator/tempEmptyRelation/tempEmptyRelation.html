@@ -10,21 +10,21 @@
         <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn" attr.title="{{vari[0].NEW}}"
-                    [disabled]="domain.relationDataEdited == true || relationIsScreenReadOnly" (click)="addRelation()">
+                    [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button class="btn" attr.title="{{vari[0].DELETE}}"
-                    [disabled]="domain.relationDataEdited == true  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
+                    [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" attr.title="{{vari[0].SAVE}}"
-                    [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
                 <button class="btn" attr.title="{{vari[0].CANCEL}}"
-                    [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
