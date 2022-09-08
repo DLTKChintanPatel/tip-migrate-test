@@ -7322,7 +7322,7 @@ public class ShopFloorService {
 //        }
 
         if(stepSpecificInfo.getgSerialUnassigned() != null && !stepSpecificInfo.getgSerialUnassigned().isEmpty()) {
-            List<SfeWorkOrderGroups> existingGroupsForSerials = shopFloorDAO.getGroupListBySerials(stepSpecificInfo.getgSerialUnassigned(), opStep.getBusinessUnit());
+            List<SfeWorkOrderGroups> existingGroupsForSerials = shopFloorDAO.getGroupListBySerials(stepSpecificInfo.getgSerialUnassigned(), opStep.getBusinessUnit(), opStep.getStepSn());
             stepSpecificInfo.setExistingGroupsForSerials(existingGroupsForSerials);
         }
 

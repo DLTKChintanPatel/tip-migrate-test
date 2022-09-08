@@ -1,4 +1,4 @@
-// LINT_TAG 3DCF427E68FDE61F26A49A13689E6D6A53DCDFD2E0843F4C4FFC2BF28D0DDE2B
+// LINT_TAG 6004DF138222184ECDDDD2403F1ECE6497F7DC7A57759306E004E0CF10262D19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3319,10 +3319,11 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SfeWorkOrderGroups.class, conditions);
     }
 
-    public List<SfeWorkOrderGroups> getGroupListBySerials(List<String> serials, String businessUnit) {
+    public List<SfeWorkOrderGroups> getGroupListBySerials(List<String> serials, String businessUnit, long stepSn) {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.IN, "serialNum", serials));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", stepSn));
         return queryList(SfeWorkOrderGroups.class, conditions);
     }
 

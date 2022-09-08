@@ -590,6 +590,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
         sql.append(" WHERE TCM_TRANSACTION.TRANSACTION_SN = :transactionSn ");
+        sql.append(" AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
         sql.append(" AND TCM_INVENTORY.BUSINESS_UNIT IN ( :buList ) ");
         
         Session session = sessionFactory.getCurrentSession();

@@ -985,24 +985,26 @@ public class ReceivingInspectionService {
                 } else {
                     autoLevel = gAutoLevelDAO.getAutoLevel(currentLevel, businessUnit);
                 }
-                switch(autoLevel.getPlanCode()) {
-                    case "%":
-                        pq = new BigDecimal(autoLevel.getPercentQty());
-                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100));
-                        break;
-                    case "F":
-                        sampleSize = new BigDecimal(autoLevel.getPercentQty());
-                        break;
-                    default:
-                        currentLevel = autoLevel.getPlanCode();
-                        letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
-                        if(session != null) {
-                            gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, currentLevel, letter, null);
-                        } else {
-                            gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, currentLevel, letter, null);
-                        }
-                        sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
-                        break;
+                if (autoLevel != null) {
+                    switch (autoLevel.getPlanCode()) {
+                        case "%":
+                            pq = new BigDecimal(autoLevel.getPercentQty());
+                            sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100));
+                            break;
+                        case "F":
+                            sampleSize = new BigDecimal(autoLevel.getPercentQty());
+                            break;
+                        default:
+                            currentLevel = autoLevel.getPlanCode();
+                            letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
+                            if (session != null) {
+                                gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, currentLevel, letter, null);
+                            } else {
+                                gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, currentLevel, letter, null);
+                            }
+                            sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
+                            break;
+                    }
                 }
                 break;
             case "Z14":
@@ -1033,10 +1035,10 @@ public class ReceivingInspectionService {
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
         }
-        if(sampleSize.compareTo(lotQty) > 0) {
+        if(sampleSize != null && sampleSize.compareTo(lotQty) > 0) {
             sampleSize = lotQty;
         }
-        if(sampleSize.compareTo(BigDecimal.ZERO) < 0) {
+        if(sampleSize != null && sampleSize.compareTo(BigDecimal.ZERO) < 0) {
             sampleSize = BigDecimal.ZERO;
         }
         return sampleSize;
