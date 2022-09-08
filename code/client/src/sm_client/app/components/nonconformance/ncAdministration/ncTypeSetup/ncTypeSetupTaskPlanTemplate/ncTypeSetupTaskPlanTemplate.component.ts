@@ -133,7 +133,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().typeCode) {
             let params = {
                 "ncType": this.domain.getCurrentSelectedRecord().typeCode,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.getCurrentSelectedRecord().businessUnit : this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {

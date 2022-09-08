@@ -1155,6 +1155,9 @@ import { CreateOrUpdateNcApprovalGroupRequestDTO } from './dto/createOrUpdateNcA
 import { GetTaskPlanTemplateListForNcTypeRequestDTO } from './dto/getTaskPlanTemplateListForNcTypeRequestDTO.model';
 import { GetTaskPlanTemplateListForNcTypeResponseDTO } from './dto/getTaskPlanTemplateListForNcTypeResponseDTO.model';
 import { UpdateTaskPlanTemplateListForNcTypeRequestDTO } from './dto/updateTaskPlanTemplateListForNcTypeRequestDTO.model';
+import { NcTypeCaRelationRequestDTO } from './dto/ncTypeCaRelationRequestDTO.model';
+import { NcTypeCaRelationResponseDTO } from './dto/ncTypeCaRelationResponseDTO.model';
+import { UpdateNcTypeCaRelationRequestDTO } from './dto/updateNcTypeCaRelationRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4832,6 +4835,13 @@ export class AngularDataService {
         return this.doPut<NcTaskPlanTemplatesDTO>('nc/getNcTaskPlanTemplateList', params);
     }
 
+    getNcTypeCaRelation(params: NcTypeCaRelationRequestDTO) {
+        return this.doPut<NcTypeCaRelationResponseDTO>('nc/getNcTypeCaRelation', params);
+    }
+
+    updateNcTypeCaRelation(params: UpdateNcTypeCaRelationRequestDTO) {
+        return this.doPut<NcTypeCaRelationResponseDTO>('nc/updateNcTypeCaRelation', params);
+    }
 }
 
  

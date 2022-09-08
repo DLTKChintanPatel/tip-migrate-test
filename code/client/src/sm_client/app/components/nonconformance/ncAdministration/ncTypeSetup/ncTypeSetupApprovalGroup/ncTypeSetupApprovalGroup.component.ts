@@ -110,7 +110,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().typeCode) {
             let params = {
                 "typeCode": this.domain.getCurrentSelectedRecord().typeCode,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.getCurrentSelectedRecord().businessUnit : this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {

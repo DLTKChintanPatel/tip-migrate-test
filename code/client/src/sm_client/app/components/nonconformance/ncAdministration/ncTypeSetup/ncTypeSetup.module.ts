@@ -17,6 +17,7 @@ import { NcTypeSetupCommentsModule } from './ncTypeSetupComments/ncTypeSetupComm
 import { NcTypeSetupHistoryModule } from './ncTypeSetupHistory/ncTypeSetupHistory.module';
 import { NcTypeSetupApprovalGroupModule } from './nctypeSetupApprovalGroup/nctypeSetupApprovalGroup.module';
 import { NcTypeSetupTaskPlanTemplateModule } from "./ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate.module"; 
+import { NcTypeSetupCaTypeModule } from "./ncTypeSetupCATypeRelation/ncTypeSetupCaType.module"; 
 // import { NcTypeSetupUiConfigModule } from './uiConfig/uiConfig.module';
 
 @NgModule({
@@ -40,6 +41,7 @@ import { NcTypeSetupTaskPlanTemplateModule } from "./ncTypeSetupTaskPlanTemplate
     NcTypeSetupHistoryModule,
     NcTypeSetupApprovalGroupModule,
     NcTypeSetupTaskPlanTemplateModule,
+    NcTypeSetupCaTypeModule,
     // NcTypeSetupUiConfigModule,
   ],
   declarations: [ NcTypeSetup ],
