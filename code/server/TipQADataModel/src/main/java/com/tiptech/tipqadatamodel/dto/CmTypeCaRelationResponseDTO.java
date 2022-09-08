@@ -1,4 +1,4 @@
-// LINT_TAG 4B67176A7A7F361B2C7E860F51D9B95E8BC7168360FED179FFDA306D9AF9813B
+// LINT_TAG 57ACBD044651BBE04BA5A8465A30CFE765C640AA5CF61C8E6C2290BB79B50A28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,7 @@ import java.util.List;
  * @author enosis
  */
 public class CmTypeCaRelationResponseDTO extends BaseDTO{
-    private List<caRelationDTO> caRelation;
+    private List<CaRelationDTO> caRelation;
     private List<CaType> caTypeList;
 
     public List<CaType> getCaTypeList() {
@@ -26,11 +26,11 @@ public class CmTypeCaRelationResponseDTO extends BaseDTO{
         this.caTypeList = caTypeList;
     }
 
-    public List<caRelationDTO> getCaRelation() {
+    public List<CaRelationDTO> getCaRelation() {
         return caRelation;
     }
 
-    public void setCaRelation(List<caRelationDTO> caRelation) {
+    public void setCaRelation(List<CaRelationDTO> caRelation) {
         this.caRelation = caRelation;
     }
     

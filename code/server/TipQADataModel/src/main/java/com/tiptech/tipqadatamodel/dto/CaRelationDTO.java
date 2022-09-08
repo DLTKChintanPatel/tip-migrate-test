@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author rs
  */
-public class caRelationDTO {
+public class CaRelationDTO {
     private String type;
     private String typeDesc;
     private String businessUnit;

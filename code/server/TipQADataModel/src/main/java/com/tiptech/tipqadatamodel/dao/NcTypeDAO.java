@@ -1,4 +1,4 @@
-// LINT_TAG FBEA30BC2B4BF408FB6BF3AFA0DB658C1E4E50B70072B6C22EC2CB024C76E4C9
+// LINT_TAG 969B00389249990E2C22009BAF84407C52001BDB97A078DFF7869723B88DB5A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,7 @@ import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
-import com.tiptech.tipqadatamodel.dto.caRelationDTO;
+import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
@@ -1066,8 +1066,8 @@ public class NcTypeDAO extends BaseDAO {
         return ncType;
     }
     
-    public List<caRelationDTO> getNcTypeCaRelation(List<String> businessUnitList, String ncType) throws Exception{
-        List<caRelationDTO> response = new ArrayList<>();
+    public List<CaRelationDTO> getNcTypeCaRelation(List<String> businessUnitList, String ncType) throws Exception{
+        List<CaRelationDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2048);
         sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
                     " FROM  CA_TYPE_HIST ca \n" +
@@ -1087,7 +1087,7 @@ public class NcTypeDAO extends BaseDAO {
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> queryResponse = query.list();
         for (Object item[] : queryResponse) {
-            caRelationDTO temp = new caRelationDTO();
+            CaRelationDTO temp = new CaRelationDTO();
             temp.setType((String) item[0]);
             temp.setTypeDesc((String) item[1]);
             temp.setBusinessUnit((String) item[2]);

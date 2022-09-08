@@ -1,4 +1,4 @@
-// LINT_TAG 8621203F7FD01D39E25A8239699FCFB7D2E87A4D27EDB89B765B2EA3C0B43342
+// LINT_TAG C3B10DD0AC8975BD4366A57540D6FA0BBCB3B286919D7BEC38DAFFD983E324
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
@@ -9,7 +9,7 @@ import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeTaskPlanTempRelDTO;
-import com.tiptech.tipqadatamodel.dto.caRelationDTO;
+import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
@@ -325,8 +325,8 @@ public class CmTypeDAO extends BaseDAO {
         return querySingle(CmTypeCaTypeRel.class, conditions);
     }
 
-    public List<caRelationDTO> getCmTypeCaRelation(List<String> businessUnitList, String cmType) throws Exception{
-        List<caRelationDTO> response = new ArrayList<>();
+    public List<CaRelationDTO> getCmTypeCaRelation(List<String> businessUnitList, String cmType) throws Exception{
+        List<CaRelationDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2048);
         sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
                 " FROM  CA_TYPE_HIST ca \n" +
@@ -346,7 +346,7 @@ public class CmTypeDAO extends BaseDAO {
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> queryResponse = query.list();
         for (Object item[] : queryResponse) {
-            caRelationDTO temp = new caRelationDTO();
+            CaRelationDTO temp = new CaRelationDTO();
             temp.setType((String) item[0]);
             temp.setTypeDesc((String) item[1]);
             temp.setBusinessUnit((String) item[2]);

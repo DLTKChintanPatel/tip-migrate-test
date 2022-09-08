@@ -1,4 +1,4 @@
-// LINT_TAG 6F12142260377AA52D43BEEC2DF5376CEF9CD347210290171CA7202487034062
+// LINT_TAG 734C2FDAB94C59C60C239438F47F02A61EE5EE99F182FBDDC17E7CA329CE9EBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,8 +14,8 @@ import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeRptTypeRelDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -23,21 +23,21 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
-import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
-import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
-import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
-import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
+import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
-import com.tiptech.tipqadatamodel.dto.updateNcTypeCaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateNcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
@@ -47,25 +47,17 @@ import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToDefectCodeRequest
 import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToDispCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
-import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.UpdateTaskPlanTemplateListForNcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.GetNcProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetNcTypeToCauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetNcTypeToDefectCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetNcTypeToDispCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTaskPlanTemplateListForNcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateTaskPlanTemplateListForNcTypeResponseDTO;
-import java.util.Collections;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -75,6 +67,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -421,7 +423,7 @@ public class NcTypeService {
         return isRelationExist;
     }
     
-    public NcTypeCaRelationResponseDTO updateNcTypeCaRelation(updateNcTypeCaRelationRequestDTO req) throws Exception{
+    public NcTypeCaRelationResponseDTO updateNcTypeCaRelation(UpdateNcTypeCaRelationRequestDTO req) throws Exception{
         NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
         //List<String> caTypes = new ArrayList<>();
         Set<String> caTypes = new HashSet(); 

@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author rs
  */
-public class updateNcTypeCaRelationRequestDTO extends BaseRequestDTO{
+public class UpdateNcTypeCaRelationRequestDTO extends BaseRequestDTO{
     private List<CaType> caTypeRelation;
     private String ncType;
 
