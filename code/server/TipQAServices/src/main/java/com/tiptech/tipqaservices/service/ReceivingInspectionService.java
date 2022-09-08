@@ -1035,10 +1035,10 @@ public class ReceivingInspectionService {
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
         }
-        if(sampleSize.compareTo(lotQty) > 0) {
+        if(sampleSize != null && sampleSize.compareTo(lotQty) > 0) {
             sampleSize = lotQty;
         }
-        if(sampleSize.compareTo(BigDecimal.ZERO) < 0) {
+        if(sampleSize != null && sampleSize.compareTo(BigDecimal.ZERO) < 0) {
             sampleSize = BigDecimal.ZERO;
         }
         return sampleSize;
