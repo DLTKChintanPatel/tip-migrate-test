@@ -1,4 +1,4 @@
-// LINT_TAG B8E104576A56D5F056F105176F4C1682F8E5A785F8908684194D35BAD6EB43AE
+// LINT_TAG BB25121A61511403078C76C0DE53313136404ADD9562DB9E16941ABA6640187F
 
 package com.tiptech.tipqaservices.service;
 
@@ -5588,8 +5588,6 @@ public class NonconformanceService {
                     if(isNull(aNonconformance.getNcDateAppr())){
                         aNonconformance.setNcDateAppr(dbDate);
                     }
-                    //Create out bound record on close
-                    doMrbUploadClose(aNonconformance);
                 } else if (!clsOpen && ncTypeHistObj.getPventClsWOpnCa().equals("T")){
                     if(!isCaClosed(aNonconformance)){
                     response.setMessage("CLOSE_CA");
@@ -5620,8 +5618,6 @@ public class NonconformanceService {
                             if(isNull(aNonconformance.getNcDateAppr())){
                                 aNonconformance.setNcDateAppr(dbDate);
                             }
-                            //Create out bound record on close
-                            doMrbUploadClose(aNonconformance);
                         }else{
                             if (ncTypeHistObj.getPrevCloseNotCheckedIn().equals("M")) {
                             response.setMessage("CLOSE_CA");
