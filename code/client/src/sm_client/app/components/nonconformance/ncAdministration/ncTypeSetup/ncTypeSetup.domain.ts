@@ -8,6 +8,9 @@ import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExt
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
 import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncProcessReport.model'; 
+import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
+import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 
 export type NcTypeDomainEventTypes = 
     'RECORD_CHANGED' |
@@ -50,20 +53,15 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     ncType: NcTypeExtDTO;
     originalNcType: NcTypeExtDTO;
     editedNcType = {};
-    ncTypeHist = {};
-    ncTypeNameList = [];
-    childNcTypeNameList = [];
+    ncTypeNameList: string[];
+    childNcTypeNameList: string[];
     edited: boolean;
-    dispositionCodeList = [];
-    processReportList = [];
-    causeCodeList = [];
-    defectCodeList = [];
-    disCodeList = [];
+    dispositionCodeList: GDispCodes[];
+    processReportList: NcProcessReport[];
+    causeCodeList: GCauseCodes[];
     allAttachmentBars: any[];
     accessType: string;
     
-
-// class ncTypeSetupDomain {
     constructor() {
         super();
         this.clear();
@@ -85,7 +83,6 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
         this.ncType = {};
         this.originalNcType = {};
         this.editedNcType = {};
-        this.ncTypeHist = {};
         this.ncTypeNameList = [];
         this.childNcTypeNameList = [];
         this.edited = false;
@@ -93,8 +90,6 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
         this.dispositionCodeList = [];
         this.processReportList = [];
         this.causeCodeList = [];
-        this.defectCodeList = [];
-        this.disCodeList = [];
         this.ncTypeGridResults = [];
         this.ncTypeListGridData = [];
         this.allAttachmentBars = [];
