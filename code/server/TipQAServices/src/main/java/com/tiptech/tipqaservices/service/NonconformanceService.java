@@ -1,4 +1,4 @@
-// LINT_TAG BB25121A61511403078C76C0DE53313136404ADD9562DB9E16941ABA6640187F
+// LINT_TAG 686479581F5411BBBE52AF13344AA4AA1451D902B76BBF09E3F2E59FA7E99615
 
 package com.tiptech.tipqaservices.service;
 
@@ -8601,11 +8601,9 @@ public class NonconformanceService {
                     doSnModLinkVoid(ncRec);
                     break;
                 case "IP":
-                    long ipsn = 0;
                     //Find all IP_RESULT record where NC exist and clear them
                     List<IpResult> ipResults = inspectionDAO.getIpResultPerNcsn(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
                     for(IpResult result : ipResults) {
-                        ipsn = result.getIpsn();
                         result.setChildNcsn(null);
                         result.setRevision(result.getRevision() + 1l);
                         inspectionDAO.saveIpResult(session, result);
