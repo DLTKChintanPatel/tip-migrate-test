@@ -196,8 +196,11 @@
             </div>
             <!-- END TOP NAVIGATION MENU -->
         </div>
-        <div class="top-menu" id="loginButton" style="margin-top: 5px" ng-if="!vm.userData">
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" ng-hide="!vm.vari[0]" ng-if="!vm.userData">
             <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.loginButtonClick()">{{vm.vari[0].LOGIN_AS_NEW_USER}}</button>
+        </div>
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" ng-hide="vm.vari[0]" ng-if="!vm.userData">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.loginButtonClick()">Login As New User</button>
         </div>
         <!-- END HEADER INNER -->
     </div>
