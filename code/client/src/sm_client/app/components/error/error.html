@@ -6,7 +6,7 @@
         </div>
     </div>
     <!-- Failed to Login -->
-    <div ng-if="!vm.vari[0]" class="row">
+    <div ng-if="!vm.vari[0]" style="color: white;" class="row">
         <div class="col-xs-12">
             <div class="fixed-length" style="width: 120px;" ng-attr-title="{{vm.vari[0].ERROR_ENCOUNTERED }}">Error encountered on the server side. Please contact your TIPQA administrator.</div> {{vm.error}} <br> <br>
             <div class="fixed-length" style="width: 450px;" ng-attr-title="{{vm.vari[0].PLEASE_CHECK_THE_CONSOLE_AND_SERVER_LOGS_FOR_DETAILS }}">Please check the console and server logs for details. </div>
