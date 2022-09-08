@@ -1,4 +1,4 @@
-// LINT_TAG 965E3DA26FA01FDF75461DCD03810727E72E5AB07CC30AE95C4780EBD8859BF6
+// LINT_TAG FB184102F6E91DFA8A5B3A01E5A34023360C00C8E1EAA10DE1C8E0714E02CC81
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
@@ -6,7 +6,7 @@ import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
 import java.util.List;
 
 public class RiAssetUsageListSaveRequestDTO extends BaseRequestDTO {
-    List<RiResultToolUsage> riResultToolUsageList;
+    private List<RiResultToolUsage> riResultToolUsageList;
 
     public List<RiResultToolUsage> getRiResultToolUsageList() {
         return riResultToolUsageList;
