@@ -9,31 +9,27 @@ import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relati
 @Injectable({
     providedIn: 'root',
 })
-export class NcTypeSetupCaTypeService implements RelationTabServiceInterface {
+export class NcTypeSetupCaTypeRelationService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
     }
 
     getRelationRecordList(params) {
-        // Use appropriate api call
         return this.angularDataService.getNcTypeCaRelation(params)
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        // Use appropriate api call
         return this.angularDataService.updateNcTypeCaRelation(params)
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        // Use appropriate api call
         return this.angularDataService.updateNcTypeCaRelation(params)
             .pipe(map(response => response.body));
     }
 
     getGridColumns(self) {
         let lang = self.vari[0];
-        // Populate with appropriate column configurations
         let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',

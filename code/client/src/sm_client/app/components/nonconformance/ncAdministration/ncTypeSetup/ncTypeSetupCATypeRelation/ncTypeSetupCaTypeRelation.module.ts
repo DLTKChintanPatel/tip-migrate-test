@@ -4,8 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
 import { DevExtremeModule } from "devextreme-angular";
 
-import { NcTypeSetupCaType } from './ncTypeSetupCaType.component';
-import { ncTypeSetupCaTypeState } from './ncTypeSetupCaType.state';
+import { NcTypeSetupCaTypeRelation } from './ncTypeSetupCaTypeRelation.component';
+import { ncTypeSetupCaTypeRelationState } from './ncTypeSetupCaTypeRelation.state';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
@@ -16,13 +16,13 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     GridModule,
     UIRouterModule.forChild({
       states: [
-        ncTypeSetupCaTypeState
+        ncTypeSetupCaTypeRelationState
       ]
     }),
   ],
-  declarations: [NcTypeSetupCaType],
+  declarations: [NcTypeSetupCaTypeRelation],
   entryComponents: []
 })
-class NcTypeSetupCaTypeModule { }
+class NcTypeSetupCaTypeRelationModule { }
 
-export { NcTypeSetupCaTypeModule };
+export { NcTypeSetupCaTypeRelationModule };

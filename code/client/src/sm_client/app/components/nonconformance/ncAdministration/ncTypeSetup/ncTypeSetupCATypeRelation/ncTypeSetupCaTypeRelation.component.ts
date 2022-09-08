@@ -5,7 +5,7 @@ import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NcTypeSetupCaTypeService } from './ncTypeSetupCaType.service';
+import { NcTypeSetupCaTypeRelationService } from './ncTypeSetupCaTypeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from 'src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCommonController';
@@ -18,13 +18,13 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
 @Component({
     selector: 'nc-type-setup-ca-type',
-    templateUrl: './ncTypeSetupCaType.html'
+    templateUrl: './ncTypeSetupCaTypeRelation.html'
 })
-export class NcTypeSetupCaType extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
-    RelationTabInterface<CaRelationDTO, NcTypeSetupDomain, NcTypeSetupCaTypeService> {
+export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
+    RelationTabInterface<CaRelationDTO, NcTypeSetupDomain, NcTypeSetupCaTypeRelationService> {
 
     domain: NcTypeSetupDomain;
-    relationService: NcTypeSetupCaTypeService;
+    relationService: NcTypeSetupCaTypeRelationService;
     selectedRelationIndex: number;
     selectedRelation: CaRelationDTO;
     selectedRelationOriginalData: CaRelationDTO;
@@ -40,7 +40,7 @@ export class NcTypeSetupCaType extends NcTypeSetupCommonController implements On
     @ViewChild("ncTypeSetupCaTypeGrid") dataGrid: GridComponent;
     caTypeList: CaType[];
 
-    constructor(relationService: NcTypeSetupCaTypeService, ncTypeSetupDomain: NcTypeSetupDomain,
+    constructor(relationService: NcTypeSetupCaTypeRelationService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("ncTypeSetupCaType", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
         this.relationService = relationService;
@@ -80,7 +80,6 @@ export class NcTypeSetupCaType extends NcTypeSetupCommonController implements On
     }
 
     setEditingAccess() {
-        // Use Appropriate menu item key for relation tab
         if (this.isNcTypeModuleViewOnly()) {
             this.relationIsScreenReadOnly = true;
         } else {
@@ -116,7 +115,7 @@ export class NcTypeSetupCaType extends NcTypeSetupCommonController implements On
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaRelationDTO,
-            NcTypeSetupDomain, NcTypeSetupCaTypeService>(this, gridColumns, this.domain);
+            NcTypeSetupDomain, NcTypeSetupCaTypeRelationService>(this, gridColumns, this.domain);
 
         gridConfig.editing.allowUpdating = !this.relationIsScreenReadOnly;
         gridConfig.onCellClick = (e) => {
@@ -134,7 +133,6 @@ export class NcTypeSetupCaType extends NcTypeSetupCommonController implements On
             }
         };
 
-        // Remove if not necessary
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'type') {
                 e.editorOptions.onValueChanged = (args) => {
@@ -194,7 +192,6 @@ export class NcTypeSetupCaType extends NcTypeSetupCommonController implements On
     }
 
     saveRelationChanges() {
-        // Use appropriate params
         let params = {
             "caTypeRelation": this.gridData,
             "ncType":         this.domain.originalNcType.typeCode,
@@ -220,7 +217,6 @@ export class NcTypeSetupCaType extends NcTypeSetupCommonController implements On
     }
 
     deleteRelation() {
-        // Use appropriate params
         let backupGridData = lodash.cloneDeep(this.gridData);
         this.removeFromRelationGrid();
         let params = {

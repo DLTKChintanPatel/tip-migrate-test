@@ -17,7 +17,7 @@ import { NcTypeSetupCommentsModule } from './ncTypeSetupComments/ncTypeSetupComm
 import { NcTypeSetupHistoryModule } from './ncTypeSetupHistory/ncTypeSetupHistory.module';
 import { NcTypeSetupApprovalGroupModule } from './nctypeSetupApprovalGroup/nctypeSetupApprovalGroup.module';
 import { NcTypeSetupTaskPlanTemplateModule } from "./ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate.module"; 
-import { NcTypeSetupCaTypeModule } from "./ncTypeSetupCATypeRelation/ncTypeSetupCaType.module"; 
+import { NcTypeSetupCaTypeRelationModule } from "./ncTypeSetupCaTypeRelation/ncTypeSetupCaTypeRelation.module"; 
 import { NcTypeSetupProcessReportTypeRelationModule } from "./ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation.module"; 
 // import { NcTypeSetupUiConfigModule } from './uiConfig/uiConfig.module';
 
@@ -42,7 +42,7 @@ import { NcTypeSetupProcessReportTypeRelationModule } from "./ncTypeSetupProcess
     NcTypeSetupHistoryModule,
     NcTypeSetupApprovalGroupModule,
     NcTypeSetupTaskPlanTemplateModule,
-    NcTypeSetupCaTypeModule,
+    NcTypeSetupCaTypeRelationModule,
     NcTypeSetupProcessReportTypeRelationModule,
     // NcTypeSetupUiConfigModule,
   ],
