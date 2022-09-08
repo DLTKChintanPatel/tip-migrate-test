@@ -59,6 +59,11 @@ export class TempEmptyRelation extends BaseComponentController implements OnInit
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.gridConfig = this.getGridConfig();
+        });
+        
         this.subscribeToEventQueueService(this.domain, "TEMP_EMPTY_PARENT_RECORD_CHANGED", () => {
             this.loadGridData();
             this.setEditingAccess();
@@ -67,6 +72,7 @@ export class TempEmptyRelation extends BaseComponentController implements OnInit
 
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }
 
@@ -88,7 +94,6 @@ export class TempEmptyRelation extends BaseComponentController implements OnInit
     }
 
     loadGridData() {
-        this.gridConfig = this.getGridConfig();
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type": this.domain.currentSelectedRecord.type,
