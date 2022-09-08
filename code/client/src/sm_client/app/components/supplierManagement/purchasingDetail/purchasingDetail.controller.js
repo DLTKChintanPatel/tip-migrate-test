@@ -629,7 +629,7 @@ class PurchasingDetailController extends SupplierManagementController {
                 .then(data => {
                     if (data.message) {
                         this.pdService.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#warningMess').modal('show');
+                        angular.element('#purchasingDetailWarningMess').modal('show');
                     } else if (data.purchasingDetailList && data.purchasingDetailList.length) {
                         this.pdService.currentPOLine.transactionStatus = 'R';
                         this.pdService.origPoLine.transactionStatus = 'R';
