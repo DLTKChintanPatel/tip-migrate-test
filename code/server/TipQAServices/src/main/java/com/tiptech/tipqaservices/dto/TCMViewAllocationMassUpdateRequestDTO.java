@@ -1,4 +1,4 @@
-// LINT_TAG D8E64A0379D0177E24CB30584FBE2119787A99B93C592D3D21D1E0020BA327FB
+// LINT_TAG 11EE06E8755310EECEEDCB432A2611DCB61930BE51ACCC1BF8E57C3EB4B78514
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 import java.util.List;
@@ -14,17 +16,17 @@ public class TCMViewAllocationMassUpdateRequestDTO extends BaseRequestDTO {
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date newShelfLifeExpirationDate;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date newRoomTempExpirationDate;
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date newCoolerExpirationDate;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
-    private Date newMatLifeExpirationDate;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date newMatHandLifeExpirationDate;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date newShelfLifeWipExpirationDate;
     private Long newRemainingRoomMinutes;
     private Long newRemainingCoolerMinutes;
@@ -54,12 +56,12 @@ public class TCMViewAllocationMassUpdateRequestDTO extends BaseRequestDTO {
         this.newCoolerExpirationDate = newCoolerExpirationDate;
     }
 
-    public Date getNewMatLifeExpirationDate() {
-        return newMatLifeExpirationDate;
+    public Date getNewMatHandLifeExpirationDate() {
+        return newMatHandLifeExpirationDate;
     }
 
-    public void setNewMatLifeExpirationDate(Date newMatLifeExpirationDate) {
-        this.newMatLifeExpirationDate = newMatLifeExpirationDate;
+    public void setNewMatHandLifeExpirationDate(Date newMatHandLifeExpirationDate) {
+        this.newMatHandLifeExpirationDate = newMatHandLifeExpirationDate;
     }
 
     public Date getNewShelfLifeWipExpirationDate() {

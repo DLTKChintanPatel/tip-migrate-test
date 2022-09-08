@@ -1,4 +1,4 @@
-// LINT_TAG CCDFE485F3420B20E49C91C266DCF73A1D1D064C1E9393E26FECF95659A78AAA
+// LINT_TAG 8EADFB90B9E35DC1FB2579443CBF941A941952B1B9DCF58D7C9080A633EF3893
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -4666,38 +4666,6 @@ public class ItemDAO extends BaseDAO {
         }
         return snLowerLevelExt;
     }
-
-    @Transactional
-    public SnLowerLevel getSnLowerLevel(long lowerLevelPk) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "snLowerLevelPk", lowerLevelPk));
-        SnLowerLevel snLowerLevel = querySingle(SnLowerLevel.class, conditions);
-        return snLowerLevel;
-    }
-
-    @Transactional
-    public void saveOrUpdateSnLowerLevel(SnLowerLevel snLowerLevel, boolean isRecordNew) {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-
-        try {
-            if (isRecordNew) {
-                session.save(snLowerLevel);
-            } else {
-                session.update(snLowerLevel);
-            }
-            tx.commit();
-        } catch (Exception e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            session.close();
-        }
-    }
-
 
     @Transactional
     public void saveOrUpdateSnLowerLevelExt(SnLowerLevelExt snLowerLevelExt, boolean isRecordNew) {
