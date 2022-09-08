@@ -1152,6 +1152,9 @@ import { TcBOMLowerResponseDTO } from './dto/tcBOMLowerResponseDTO.model';
 import { NcLetterAndLineRequestDTO } from './dto/ncLetterAndLineRequestDTO.model';
 import { GetApprovalGroupByNcTypeListRequestDTO } from './dto/getApprovalGroupByNcTypeListRequestDTO.model';
 import { CreateOrUpdateNcApprovalGroupRequestDTO } from './dto/createOrUpdateNcApprovalGroupRequestDTO.model';
+import { GetTaskPlanTemplateListForNcTypeRequestDTO } from './dto/getTaskPlanTemplateListForNcTypeRequestDTO.model';
+import { GetTaskPlanTemplateListForNcTypeResponseDTO } from './dto/getTaskPlanTemplateListForNcTypeResponseDTO.model';
+import { UpdateTaskPlanTemplateListForNcTypeRequestDTO } from './dto/updateTaskPlanTemplateListForNcTypeRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4816,6 +4819,19 @@ export class AngularDataService {
     createUpdateDeleteNcApproval(params: CreateOrUpdateNcApprovalGroupRequestDTO) {
         return this.doPut<BaseDTO>('nc/createUpdateDeleteNcApproval', params);
     }
+
+    getTaskPlanTemplateListForNcType(params: GetTaskPlanTemplateListForNcTypeRequestDTO) {
+        return this.doPut<GetTaskPlanTemplateListForNcTypeResponseDTO>('nc/getTaskPlanTemplateListForNcType', params);
+    }
+
+    updateTaskPlanTemplateListForNcType(params: UpdateTaskPlanTemplateListForNcTypeRequestDTO) {
+        return this.doPut<BaseDTO>('nc/updateTaskPlanTemplateListForNcType', params);
+    }
+
+    getNcTaskPlanTemplateList(params: BaseRequestDTO) {
+        return this.doPut<NcTaskPlanTemplatesDTO>('nc/getNcTaskPlanTemplateList', params);
+    }
+
 }
 
  
