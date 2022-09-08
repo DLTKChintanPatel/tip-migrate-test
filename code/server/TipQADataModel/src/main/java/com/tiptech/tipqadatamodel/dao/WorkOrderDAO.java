@@ -60,6 +60,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1445,6 +1446,12 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if(changeEventNumber != null && changeEventNumber >= 0) {
             query.setParameter("changeEventNumber", changeEventNumber);
+        }
+        if(!isNull(qOptions)) {
+            Map<String, List> vars = qOptions.getLists();
+            for (String key : vars.keySet()) {
+                query.setParameterList(key, vars.get(key));
+            }
         }
         
         List<Object[]> queryResult = query.list();
