@@ -629,7 +629,7 @@ class PurchasingDetailController extends SupplierManagementController {
                 .then(data => {
                     if (data.message) {
                         this.pdService.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#warningMess').modal('show');
+                        angular.element('#purchasingDetailWarningMess').modal('show');
                     } else if (data.purchasingDetailList && data.purchasingDetailList.length) {
                         this.pdService.currentPOLine.transactionStatus = 'R';
                         this.pdService.origPoLine.transactionStatus = 'R';
@@ -685,19 +685,15 @@ class PurchasingDetailController extends SupplierManagementController {
     }
 
     getMenuItemAccessMap(rowData) {
-        if (this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit]) {
-            return Promise.resolve();
-        } else {
-            let params = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": rowData.businessUnit
-            };
-            return this.pdService.getMenuItemAccessMap(params).then(data => {
-                this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap;
-                this.setUserCanEditWithCBUMenuAccess(rowData);
-                this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
-            });
-        }
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": rowData.businessUnit
+        };
+        return this.pdService.getMenuItemAccessMap(params).then(data => {
+            this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap;
+            this.setUserCanEditWithCBUMenuAccess(rowData);
+            this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
+        });
     }
 
     setUserCanEditWithCBUMenuAccess(rowData) {
