@@ -231,7 +231,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     }
 
     columnValueChanged(e, fieldName) {
-        e.editorOptions.onValueChanged = function (args) {
+        e.editorOptions.onValueChanged = (args) => {
             $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             e.row.data.isEdited = "T";
@@ -505,7 +505,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState);
-                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
+                if (this.domain.relationDataEdited) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
                 }
