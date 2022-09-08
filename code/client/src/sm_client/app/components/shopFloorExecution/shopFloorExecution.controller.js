@@ -1,4 +1,4 @@
-// LINT_TAG 3B366B3C504F1F4D875CA8166B1B98B11D34F1A7F82EBED85C5558E7232F47BC
+// LINT_TAG BFE942D77A434410F58CF9A642CBFEC9DD818A5FCD6C6CB65DA6EBB74C99D2F2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14873,6 +14873,10 @@ class ShopFloorExecutionController extends ComponentController {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || (!this.isCustomElementEdited
             && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther
             || this.priorStepIncomplete();
+    }
+
+    disableShopDataNavigation() {
+        return this.isCustomElementEdited || this.domain.isBatchRecordEdited;
     }
 
     disableSelectSerialOp() {
