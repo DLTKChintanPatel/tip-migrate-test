@@ -5,9 +5,9 @@ import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TempEmptyRelationService } from './temp./tempEmptyRelation.service';
-import { TempEmptyParentService } from '../../tempEmptyParent.service';
-import { TempEmptyParentDomain } from '../../tempEmptyParent.domain';
+import { TempEmptyRelationService } from './tempEmptyRelation.service';
+import { TempEmptyParentService } from '../tempEmptyParent.service';
+import { TempEmptyParentDomain } from '../tempEmptyParent.domain';
 // Module Specific common controler that extends BaseComponentController can be used
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
