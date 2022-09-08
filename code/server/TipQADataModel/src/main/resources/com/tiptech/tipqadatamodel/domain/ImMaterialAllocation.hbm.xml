@@ -81,6 +81,17 @@
                 <comment>Remaining Room Minutes at Cure</comment>
             </column>
         </property>
+        <property name="shelfLifeExpirationDate" type="timestamp">
+            <column name="SHELF_LIFE_EXPIRATION_DATE" length="8">
+                <comment>Expiration date for shelf life</comment>
+            </column>
+        </property>
+        <property name="shelfLifeWipExpirationDate" type="timestamp">
+        <column name="SHELF_LIFE_WIP_EXPIRATION_DATE" length="8">
+            <comment>Expiration date for shelf wip life</comment>
+        </column>
+        </property>
+
     </class>
 
   <database-object>
