@@ -1,4 +1,4 @@
-// LINT_TAG 9956932E15C644BACB962D92A440B81EE1A0E066E636122435F66091DF713520
+// LINT_TAG 3056FBC29C5E8E7A0CBBFE9D91620AE96870835B02574C4997BBF81866B2B0B8
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -721,13 +721,39 @@ class ApqIdentificationController extends AdvProductQualityController {
         angular.element('#projectQuery').modal('hide');
         if (this.apqRecord) {
             this.apqRecord.apqProject = projectRowData[0].project;
-            this.apqRecord.apqPriority = projectRowData[0].priorityRating;
-            if (projectRowData[0].contract) {
-                this.apqRecord.apqContract = projectRowData[0].contract;
+            this.populateProjectRelatedFields(projectRowData[0]);
+        }
+    }
+
+    lookUpProject() {
+        let project = lodash.get(this, "apqRecord.apqProject", null);
+        if (!this.isNullOrEmpty(project)) {
+            let params = {
+                "project":      project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data =>{
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.projectList && data.data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.data.projectList[0]);
+                } else {
+                    this.populateProjectRelatedFields({});
+                }
+            });
+        } else {
+            this.populateProjectRelatedFields({});
+        }
+    }
+
+    populateProjectRelatedFields(projectRecord) {
+        if (this.apqRecord) {
+            this.apqRecord.apqPriority = projectRecord.priorityRating;
+            this.apqRecord.apqProjectDesc = projectRecord.projectDesc;
+            if (projectRecord.contract) {
+                this.apqRecord.apqContract = projectRecord.contract;
             }
             this.dataModified();
-            this.focusId = "apqProject";
-            this.doFocus();
         }
     }
 
@@ -921,7 +947,26 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [];
+        this.adminDrawerView = [
+            {
+                "id":                      "apqProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
+        ];
         this.criticalView = [
             {
                 "id":                      "apqSummary",
@@ -1320,6 +1365,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "apqProject",
                 "ngClickEventName":        "projectFindForm",
+                "ngBlurEventName":         "lookUpProject",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               50,
                 "isLockIconVisible":       true,
@@ -1562,7 +1608,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        if (this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);

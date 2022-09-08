@@ -1,4 +1,4 @@
-// LINT_TAG 8AE128E37CFBECE5CFE8706410CDF283C7E17CAB79555BA75F8254395B87F97B
+// LINT_TAG F9F49556CE65A1846C55205C0CA80420B44689853D632EFFF1A9E0805F99D434
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -208,7 +208,11 @@ class CaIdentificationController extends CorrectiveActionController {
             };
             this.caIdentificationService.getCaData(params)
                 .then(data => {
-                    if (data.message && data.messageType === 'ERROR') {
+                    if (data.message && data.message == 'ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME') {
+                        this.warningMessage = this.vari[0][data.message];
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.$state.go("app.correctiveaction.calist", {});
+                    } else if (data.message && data.messageType === 'ERROR') {
                         this.$state.go('error', { "data": data.message });
                     } else {
                         if (data) {
@@ -1924,6 +1928,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
                                         this.caData.subtierSuppliers = data.subtierSuppliers;
                                         this.caData.caCategories = data.caCategories;
+                                        this.caData.gcategories = data.gcategories;
                                         // this.eraseRedBorders();
                                         // this.saveCustomElementsData();
                                         let dataSegmentSaved = this.saveCustomElementsData();
@@ -2335,8 +2340,15 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.canEditWithoutReverse = canEditWithoutReverse;
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
-                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                    if (!userCanEdit || !this.canEditThisStatus) {
                         this.setScreenViewOnly();
+                    } else if (this.userData.restrictSupplier) {
+                        this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
+                            this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
+                            if (!data) {
+                                this.setScreenViewOnly();
+                            }
+                        });
                     }
 
                     if (!this.canEditThisRecord(this.caRecord)) {
@@ -3493,7 +3505,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         }
                                         self.caLinkedDocumentModified = true;
                                         self.caLinkedDocumentModifiedRow = cellInfo.row.data;
-                                        this.dataModified();
+                                        self.dataModified();
                                     },
                                 })
                                 .appendTo(cellElement);
@@ -4115,6 +4127,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 data.modLinkSn = modLinkNum;
             }
         });
+        this.dataModified();
     }
 
     openCaTypeChangeModal( confirm ) {

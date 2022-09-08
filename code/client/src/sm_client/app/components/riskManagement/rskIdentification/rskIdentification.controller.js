@@ -1,4 +1,4 @@
-// LINT_TAG 707252B9CF50A300E09858E0DF417904567C097DD864D8DF4B5F631F84B7807
+// LINT_TAG A14CDF48FF9334C1E39FC755A904BABCC7CA76BEC59B84A0682FB93665E85782
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -117,6 +117,7 @@ class RskIdentificationController extends RiskManagementController {
 
     initializeUILayout() {
         this.loadUILayout().then(() => {
+            this.disableAllValidationIcons();
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.adminDrawerView);
             this.assignUILayoutDataSources(this.criticalView);
@@ -724,6 +725,7 @@ class RskIdentificationController extends RiskManagementController {
         angular.element('#projectQuery').modal('hide');
         if (this.rskRecord) {
             this.rskRecord.rskProject = projectRowData[0].project;
+            this.rskRecord.rskProjectDesc = projectRowData[0].projectDesc;
             this.rskRecord.rskPriority = projectRowData[0].priorityRating;
             if (projectRowData[0].contract) {
                 this.rskRecord.rskContract = projectRowData[0].contract;
@@ -731,6 +733,33 @@ class RskIdentificationController extends RiskManagementController {
             this.dataModified();
             this.focusId = "rskProject";
             this.doFocus();
+        }
+    }
+
+    getProjectData() {
+        if (!this.isNullOrEmpty(this.rskRecord.rskProject)) {
+            let params = {
+                "project":      this.rskRecord.rskProject,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        if (projectList[0].contract) {
+                            this.rskRecord.rskContract = projectList[0].contract;
+                        }
+                        this.rskRecord.rskProjectDesc = projectList[0].projectDesc;
+                        this.rskRecord.rskPriority = projectList[0].priorityRating;
+                    } else {
+                        this.rskRecord.rskContract = '';
+                        this.rskRecord.rskProjectDesc = '';
+                        this.rskRecord.rskPriority = '';
+                    }
+                }
+            });
         }
     }
 
@@ -924,7 +953,26 @@ class RskIdentificationController extends RiskManagementController {
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [];
+        this.adminDrawerView = [
+            {
+                "id":                      "rskProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "rskRecord",
+                "bindValue":               "rskProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
+        ];
         this.criticalView = [
             {
                 "id":                      "rskSummary",
@@ -1323,6 +1371,7 @@ class RskIdentificationController extends RiskManagementController {
                 "bindValue":               "rskProject",
                 "ngClickEventName":        "projectFindForm",
                 "ngChangeEventName":       "dataModified",
+                "ngBlurEventName":          "getProjectData",
                 "maxlength":               50,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1564,12 +1613,6 @@ class RskIdentificationController extends RiskManagementController {
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        if (this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.criticalView);
-            this.disableValidationIcons(this.partView);
-            this.disableValidationIcons(this.standardView);
-        }
         if (this.isFromUIConfig && this.rskTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,
@@ -1581,6 +1624,14 @@ class RskIdentificationController extends RiskManagementController {
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
+        }
+    }
+    disableAllValidationIcons() {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.criticalView);
+            this.disableValidationIcons(this.partView);
+            this.disableValidationIcons(this.standardView);
         }
     }
 }

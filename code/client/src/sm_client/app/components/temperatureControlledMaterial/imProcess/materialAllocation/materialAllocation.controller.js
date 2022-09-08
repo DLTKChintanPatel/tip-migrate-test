@@ -1,4 +1,4 @@
-// LINT_TAG 64AD251298476CF49A52AE71E1860D9A8D428927705DBE1DB617268DAFF3164C
+// LINT_TAG DA2FAAE1446EE1FF4DAE6FD2D8D581ECAAB25109E5E5EE0B32867EB59A50AE12
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -16,6 +16,7 @@ import { openInventoryItemNumberFindForm } from '../../../common/inventoryItemNu
 import { openMaterialExpirationWarningMessages } from './../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
 import { openTwoPaneForm } from '../../../common/twoPaneForm/twoPaneForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from "../../../common/downloadFile/downloadFile.controller";
 
 class MaterialAllocationController extends ComponentController {
     constructor(materialAllocationService, dataService, $state, materialAllocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -195,7 +196,9 @@ class MaterialAllocationController extends ComponentController {
                     e.component.selectRowsByIndexes(0);
                     e.component.option(0);
                     self.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
-                    self.initWorkingQty();
+                    if (self.domain.currentUpperSelectedRecord) {
+                        self.initWorkingQty();
+                    }
                 } else {
                     e.component.selectRows(this.domain.currentUpperSelectedRecord, false);
                 }
@@ -205,7 +208,9 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
-            this.initWorkingQty();
+            if (this.domain.currentUpperSelectedRecord) {
+                this.initWorkingQty();
+            }
             this.domain.currentLowerSelectedRecord = null;
             this.domain.totalQtyToAllocate = 0;
             if (this.domain.currentUpperSelectedRecord &&
@@ -552,17 +557,77 @@ class MaterialAllocationController extends ComponentController {
                 if (!this.isNullOrEmpty(result.materialAllocation.shelfLifeExpirationDate) && new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
                     this.tempInventoryGridData = result.materialAllocation;
                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                    openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
+                    if (this.userData.samlUser != true) {
+                        this.$timeout(() => {
+                            openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
+                        }, 0);
+                    } else {
+                        this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, [ result.materialAllocation ]);
+                    }
                 } else if (!this.isNullOrEmpty(result.materialAllocation.shelfLifeWipExpirationDate) && new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeWipExpirationDate)) {
                     this.tempInventoryGridData = result.materialAllocation;
                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                    openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
+                    if (this.userData.samlUser != true) {
+                        this.$timeout(() => {
+                            openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
+                        }, 0);
+                    } else {
+                        this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, [ result.materialAllocation ]);
+                    }
                 } else {
                     this.addMaterialAllocationToLowerGrid(result);
                     this.focusId('invItemNumberMaterialAllocation');
                 }
             }
         });
+    }
+
+    openMaterialExpirationWarningMessageForSAMLUser(warningMessage, materialAllocation) {
+        let storedOverrideInventoryNumber = JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers'));
+        let override = false;
+        let overrideComments = null;
+        let inventoruItemNumberFromOverride;
+        if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0) {
+            for (let i = 0; i < storedOverrideInventoryNumber.length; i++) {
+                if (storedOverrideInventoryNumber[i].inventoryItemNumber == this.tempInventoryGridData.inventoryItemNumber) {
+                    override = true;
+                    console.log("override:  " + override);
+                    overrideComments = storedOverrideInventoryNumber[i].overrideComments;
+                    inventoruItemNumberFromOverride = storedOverrideInventoryNumber[i].inventoryItemNumber;
+                    this.resultsAttachSettings.attachmentGrp = storedOverrideInventoryNumber[i].attachmentGrp;
+                    break;
+                }
+            }
+        }
+
+        if (window.localStorage.getItem('inventoryItemNumberTcmMatAlloc') != null && window.localStorage.getItem('overriddenFor') == this.userData.loginId
+            && this.tempInventoryGridData && this.tempInventoryGridData.inventoryItemNumber == inventoruItemNumberFromOverride && overrideComments) {
+            saveAttachmentBars([ this.resultsAttachSettings ]).then(() => {
+                let params = {
+                    "modLinkFrom":           "TCM_MAT_ALLOC",
+                    "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
+                    "whoApproved":           window.localStorage.getItem("whoApproved") ? window.localStorage.getItem("whoApproved") : this.userData.supervisor,
+                    "overriddenFor":         this.userData.loginId,
+                    "businessUnit":          this.userData.businessUnit,
+                    "comments":              this.overrideComments,
+                    "workOrder":             this.tempInventoryGridData.workOrder,
+                    "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber
+                };
+                this.materialExpirSupOverrides.push(params);
+                let item = {
+                    "materialAllocation": this.tempInventoryGridData
+                };
+                this.addMaterialAllocationToLowerGrid(item);
+                this.tempInventoryGridData = {};
+                this.drawRedBorder = false;
+                this.materialExpirSupOverrideFlag = false;
+            });
+        } else {
+            this.clearLocalStorage();
+            this.$timeout(() => {
+                openMaterialExpirationWarningMessages(this, warningMessage, materialAllocation);
+            }, 0);
+        }
     }
 
     addMaterialAllocationToLowerGrid(item) {
@@ -721,12 +786,16 @@ class MaterialAllocationController extends ComponentController {
                     this.init();
                     this.focusId('workOrderMetarialAllocation');
                     this.domain.canSubmit = false;
+                    if (this.userData.samlUser) {
+                        this.clearInventoryNumberLocalStorage();
+                    }
                     if (this.tcmSetup.autoGenLabel == 'T') {
-                        workOrders.forEach(workOrder => {
-                            this.printLabel({
-                                workOrder
-                            });
-                        });
+                        let params = {
+                            "parentWorkOrderList": workOrders,
+                            "screenName":          "materialAllocation",
+                            "rStatus":             "A",
+                        };
+                        return downloadFileFromServer('PUT', 'label/printViewAllocationsLabel', params);
                     }
                 }
             });
@@ -824,82 +893,6 @@ class MaterialAllocationController extends ComponentController {
     //     });
     // }
 
-    printLabel(currentSelectedRecord) {
-        return new Promise((resolve) => {
-            if (!currentSelectedRecord.workOrder) {
-                resolve();
-            } else {
-                let screenName = "materialAllocation";
-                let params = {
-                    "parentWorkOrder": currentSelectedRecord.workOrder,
-                    "screenName":      screenName,
-                    "rStatus":         "A"
-                };
-                let that = this;
-                this.dataService.getWOYellowSheetMaterialInfo(params)
-                    .then(result => {
-                        let data = result.data;
-                        if (data.message === null) {
-                            that.labelData = data.data;
-                            let formattedDate = new Date(that.labelData.utc);
-                            formattedDate = formattedDate.toLocaleDateString('en-US');
-                            that.labelData.printDate = formattedDate;
-                            if (that.labelData['earliestNonCuredAt']) {
-                                that.labelData['earliestNonCuredAt'] = new Date(that.labelData['earliestNonCuredAt']).toLocaleString("en-US", {
-                                    "hour12": false
-                                });
-                            }
-                            that.labelData.children = that.labelData.children.map((item) => {
-                                if (item['shelfExpiresAt']) {
-                                    item['shelfExpiresAt'] = new Date(item['shelfExpiresAt']).toLocaleString("en-US", {
-                                        "hour12": false
-                                    });
-                                }
-                                if (item['roomExpiresAt']) {
-                                    item['roomExpiresAt'] = new Date(item['roomExpiresAt']).toLocaleString("en-US", {
-                                        "hour12": false
-                                    });
-                                }
-                                return item;
-                            });
-
-                            let labelElement = angular.element('#wo-allocation-label1')[0];
-                            let opt = {
-                                "margin":   0,
-                                "filename": that.labelData.workOrder + '.pdf',
-                                "image":    {
-                                    "type":    'jpeg',
-                                    "quality": 1.0
-                                },
-                                "html2canvas": {
-                                    "scale": 2
-                                },
-                                "jsPDF": {
-                                    "unit":        'in',
-                                    "format":      [ 8.0, 11.0 ],
-                                    "orientation": 'portrait'
-                                }
-                            };
-
-                            // Build PDF and output to new window
-                            that.timeout(() => {
-                                html2pdf().set(opt).from(labelElement).toPdf()
-                                    .get('pdf').then(function (pdf) {
-                                        pdf.autoPrint();
-                                        window.open(pdf.output('bloburl'), '_blank');
-                                        that.labelData = {};
-                                        resolve();
-                                    });
-                            });
-                        } else {
-                            console.error(data.message);
-                            resolve();
-                        }
-                    });
-            }
-        });
-    }
-
     setFocus(id) {
         this.$timeout(()=>{
             $('#' + id).focus();
@@ -940,10 +933,25 @@ class MaterialAllocationController extends ComponentController {
         this.resultsAttachSettings.attachmentGrp = 0;
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
-        angular.element("#supervisorOverride").modal("show");
-        $("#loginIdInput").trigger("focus");
-        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
-            $("#loginIdInput").select();
+        if (this.userData.samlUser != true) {
+            angular.element("#supervisorOverride").modal("show");
+            $("#loginIdInput").trigger("focus");
+            if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+                $("#loginIdInput").select();
+            }
+        } else if (this.userData.samlUser === true) {
+            // SAML USER
+            window.localStorage.setItem('modLinkFrom', 'TCM_MAT_ALLOC');
+            window.localStorage.setItem('supervisorLoginId', this.userData.supervisor);
+            window.localStorage.setItem('overriddenFor', this.userData.loginId);
+            window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+            window.localStorage.setItem('validateSuperviseOverride', false);
+            window.localStorage.setItem('moduleName', 'TCM_MAT_ALLOC_OVERRIDE');
+            if (this.tempInventoryGridData) {
+                window.localStorage.setItem('inventoryItemNumberTcmMatAlloc', this.tempInventoryGridData.inventoryItemNumber);
+            }
+            window.open("../saml/login", '_blank');
+            $('#newuserDetectMessage').modal('show');
         }
     }
 
@@ -1178,6 +1186,17 @@ class MaterialAllocationController extends ComponentController {
     duplicateInventoryModalClickOk() {
         this.focusId('invItemNumberMaterialAllocation');
         angular.element("#duplicateInventoryWarningModalForMatAlloc").modal("hide");
+    }
+
+    clearInventoryNumberLocalStorage() {
+        window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
+        window.localStorage.removeItem('whoApproved');
+    }
+
+    clearLocalStorage () {
+        window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
+        window.localStorage.removeItem('overriddenFor');
+        window.localStorage.removeItem('whoApproved');
     }
 }
 export default MaterialAllocationController;

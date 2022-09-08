@@ -1,4 +1,4 @@
-// LINT_TAG CB27B8592B988681D797C69D0E9AE8A6D35E39029B5977897D3C185267A05A96
+// LINT_TAG 7988B7CC67687A3E8C3C5051E1BF62D3547B5C25973020FFC40CD1CD6C27F817
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1306,6 +1306,9 @@ class AuditResultController extends AuditProcessController {
                         this.gridCanEdit = false;
                     }
                     this.auditCriteriaAndDetails = data;
+                    if (!this.objectIsEmpty(data.amType)) {
+                        this.domain.setAmType(data.amType);
+                    }
                     this.isAuditApprReq = this.auditCriteriaAndDetails.amType.reqApprovalBeforeComplete;
                     this.domain.auditCriteriaAndDetails = this.auditCriteriaAndDetails;
                     this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
@@ -1579,11 +1582,14 @@ class AuditResultController extends AuditProcessController {
                                 self.setHeaderInfo(self.domain.amRecord, self.parentScope);
                                 self.updateResultSection(self.domain.amRecord);
                                 self.applyMenuItemAccess();
-                                self.createFutureAmRecord(angular.copy(self.domain.amRecord),
-                                    data.amAuditToCommCodeTabDTO ? angular.copy(data.amAuditToCommCodeTabDTO) : [],
-                                    data.amAuditToPartNumTabDTO ? angular.copy(data.amAuditToPartNumTabDTO) : [],
-                                    data.amAuditToPgrpTabDTO ? angular.copy(data.amAuditToPgrpTabDTO) : [],
-                                    data.amAuditToProcTabDTO ? angular.copy(data.amAuditToProcTabDTO) : []);
+                                if (this.auditCriteriaAndDetails.amType.freqNumber && this.auditCriteriaAndDetails.amType.freqNumber > 0 &&
+                                    this.auditCriteriaAndDetails.amType.freqType) {
+                                    self.createFutureAmRecord(angular.copy(self.domain.amRecord),
+                                        data.amAuditToCommCodeTabDTO ? angular.copy(data.amAuditToCommCodeTabDTO) : [],
+                                        data.amAuditToPartNumTabDTO ? angular.copy(data.amAuditToPartNumTabDTO) : [],
+                                        data.amAuditToPgrpTabDTO ? angular.copy(data.amAuditToPgrpTabDTO) : [],
+                                        data.amAuditToProcTabDTO ? angular.copy(data.amAuditToProcTabDTO) : []);
+                                }
                                 self.unlockAudit();
                             });
                         }
@@ -1679,12 +1685,8 @@ class AuditResultController extends AuditProcessController {
         let scheduledDate = new Date(amRecord.dateCompleted);
         if (this.auditCriteriaAndDetails.amType.schedDateRelTo == 'C' && amRecord.scheduledDate) {
             scheduledDate = new Date(amRecord.scheduledDate);
-            scheduledDate = this.getClonedAmRecordScheduleDate(scheduledDate);
-        } else if (this.auditCriteriaAndDetails.amType.schedDateRelTo == 'T' && amRecord.scheduledDate) {
-            this.dataService.getCurrentDBTime().then(result => {
-                scheduledDate = result.data.currentDate;
-            });
         }
+        scheduledDate = this.getClonedAmRecordScheduleDate(scheduledDate);
         let delay = null;
         if ((this.auditCriteriaAndDetails.amType.assigneeDelay || this.auditCriteriaAndDetails.amType.assigneeDelay == 0) && (this.auditCriteriaAndDetails.amType.auditedDelay || this.auditCriteriaAndDetails.amType.auditedDelay == 0)) {
             if (this.auditCriteriaAndDetails.amType.assigneeDelay < this.auditCriteriaAndDetails.amType.auditedDelay) {
@@ -2670,7 +2672,7 @@ class AuditResultController extends AuditProcessController {
             angular.element('#warningMess').modal('show');
             return;
         }
-        if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.defaultContacts || this.defaultContacts.length == 0)) {
             this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
             angular.element('#warningMess').modal('show');
             return;

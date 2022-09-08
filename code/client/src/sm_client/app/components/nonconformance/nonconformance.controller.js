@@ -1,4 +1,4 @@
-// LINT_TAG 23EC2ECA320CE189EA94444DDA4B16AD7F70B550BCEA431D8120507286EC6CF4
+// LINT_TAG 9C4DE4427D1E4B2B7B2F84273AA3E6A5BF78233E704274352EF94FDDF9130134
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -260,11 +260,17 @@ class NonconformanceController extends ComponentController {
     canSupEmail() {
         let res = false;
         if (this.processReport) {
+            /* Multiple selected */
             if (this.domain.pwAdmin && this.domain.pwAdmin.allowMassEmail === 'T' &&
                     this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
                     this.processReport && this.processReport.reportOption === "selectedNc" &&
                     this.checkMultipleRecordsWithSameSupplierSelected())  {
                 res = true;
+            /* Current selected */
+            // } else if (this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
+            //                 this.processReport && this.processReport.reportOption === 'selectedCurNc' &&
+            //                 this.domain.allSelectedListRows.length == 1) {
+            //     res = true;
             } else {
                 this.processReport.useEmail = false;
             }
@@ -950,9 +956,38 @@ class NonconformanceController extends ComponentController {
         }
     }
 
+    priorStepOrdersIncomplete(row, gridData) {
+        let response = null;
+        this.failedOpCodeList = [];
+        if (row && gridData && gridData.length > 1) {
+            let selectedRowIndex = gridData.indexOf(row);
+            for (let i = 0; i < selectedRowIndex; i++) {
+                if (gridData[i].operationStatus != "C") {
+                    response = gridData[i].operationCode;
+                    this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
+                }
+            }
+        }
+        return response;
+    }
+
     createNc() {
         if (this.domain.isShopFloorNc) {
-            this.checkClockOn();
+            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            if ( this.domain.externalDomain.currentOperationInfo.operation && this.domain.externalDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null ) {
+                this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE ;
+                this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
+                $("#incompOpGridContainer").dxDataGrid({
+                    "dataSource": {
+                        "store": {
+                            "data": this.failedOpCodeList
+                        }
+                    }
+                });
+                angular.element( '#ncWarningMessWithGrid' ).modal( 'show' );
+            } else {
+                this.checkClockOn();
+            }
         } else {
             this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer);
             let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
@@ -1154,6 +1189,7 @@ class NonconformanceController extends ComponentController {
                 lodash.merge(selectedListRowItem, ncRecord);
                 this.domain.setSelectedListRow(selectedListRowItem);
             }
+            this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
         }
     }
 
@@ -1346,16 +1382,20 @@ class NonconformanceController extends ComponentController {
         this.ncRecord = this.domain.getNcData();
         this.ncType = this.domain.getNcType();
         if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
-            if (this.userData.restrictSupplier && (!this.defaultContacts || this.defaultContacts.length == 0)) {
+            if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessNc').modal('show');
             } else {
                 this.lockNc(this.domain.ncData.ncsn).then( data => {
                     if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
+                        let supplierRestObj = null;
+                        if (this.userData.restrictSupplier) {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        }
                         this.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element('#reassignModel').modal('show');
-                            openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T');
+                            openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T', supplierRestObj);
                         }, 0);
                     } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1446,9 +1486,9 @@ class NonconformanceController extends ComponentController {
                         }
                     }
                     //Mod linked NC
-                    if (result && !this.canSplitByLetter && nc.modLinkSn) {
-                        result = false;
-                    }
+                    //if (result && !this.canSplitByLetter && nc.modLinkSn) {
+                    //    result = false;
+                    //}
                 } else {
                     result = false;
                 }
@@ -2220,12 +2260,7 @@ class NonconformanceController extends ComponentController {
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     //let stateToGo = 'app.nonconformance.ncidentification';
-                    let stateToGo = null;
-                    if (!this.domain.isShopFloorNc) {
-                        stateToGo = 'app.nonconformance.ncdisposition';
-                    } else {
-                        stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
-                    }
+                    let stateToGo = this.domain.stateToReturn;
                     this.$state.go(stateToGo, params, { "reload": stateToGo });
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
@@ -3964,7 +3999,7 @@ class NonconformanceController extends ComponentController {
 
     loadWoOperationsListIfWorkFlowUpdatedFromSFE() {
         this.ncWorkflowUpdated = false;
-        this.scope.$emit("UPDATE_STEP_NC_STATUS");
+        this.ncscope.$emit("UPDATE_STEP_NC_STATUS");
     }
 
     workFlowActive() {
@@ -5136,8 +5171,10 @@ class NonconformanceController extends ComponentController {
 
     openSerialAssignFindForm() {
         this.domain.findFormLoaded.serialAssign = true;
-        angular.element("#serialAssignQuery").modal("show");
-        openSerialAssignFindForm(this);
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element("#serialAssignQuery").modal("show");
+            openSerialAssignFindForm(this);
+        }, 0);
     }
 
     serialAssignFindFormGridClickOK(selectedRow) {
@@ -5424,7 +5461,7 @@ class NonconformanceController extends ComponentController {
     }
 
     checkMultipleRecordsWithSameSupplierSelected() {
-        return this.domain.allSelectedListRows.length > 1 &&
+        return this.domain.allSelectedListRows.length >= 1 &&
             !this.domain.allSelectedListRows.some(record =>
                 record.ncSupplier != this.domain.allSelectedListRows[0].ncSupplier
                 || record.siteCode != this.domain.allSelectedListRows[0].siteCode);
@@ -5508,11 +5545,32 @@ class NonconformanceController extends ComponentController {
     }
 
     disableIconsForViewOnlyUsers(allElements) {
-        if (this.isFromNcUIConfig && this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+        if ((this.isFromNcUIConfig && this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") || !this.isWebAdminAndFromUiConfig()) {
             allElements.forEach(elements => {
                 this.disableValidationIcons(elements);
             });
         }
+    }
+
+    isWebAdminAndFromUiConfig() {
+        return (this.userData.isWebAdmin && this.isFromNcUIConfig);
+    }
+
+    setReadOnlyFlagForSupplierRestrictedUser() {
+        this.readOnlyForSupplierRestrictedUser = false;
+        let deferred = this.$q.defer();
+        if (this.userData.restrictSupplier) {
+            this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                if (!isValid) {
+                    this.readOnlyForSupplierRestrictedUser = true;
+                }
+                deferred.resolve();
+            });
+        } else {
+            deferred.resolve();
+        }
+        return deferred.promise;
     }
 }
 

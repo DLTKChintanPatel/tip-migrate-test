@@ -1,4 +1,4 @@
-// LINT_TAG 30C66B8708E65658FF65CDC8D5BF5F0ED2303A8C8476956FE7D5A913F551343D
+// LINT_TAG 6563CA50D256A2C3A733F3714CC1C755FA20DFC508FBD4DE5BDCD9538B96D747
 /**
  * Base controller class
  */
@@ -158,6 +158,9 @@ class ComponentController {
                 'max-height': '100%'
             });
         });
+        $('div.modal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
 
         $('div.modal2').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal2').find('.modal-dialog').draggable({ "handle": '.modal-header, .modal-footer' });
@@ -166,6 +169,9 @@ class ComponentController {
                 'max-height': '100%'
             });
         });
+        $('div.modal2').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
 
         $('div.modal3').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal3').find('.modal-dialog').draggable({ "handle": '.modal-header' });
@@ -173,6 +179,9 @@ class ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('div.modal3').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 
@@ -470,7 +479,8 @@ class ComponentController {
         $log.info("Component Logout");
         let user = this.getUser();
         if (dologout) {
-            this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
+            // delete logged in users was moved to logout service
+            //this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
             this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
             if (this && this.userData && this.userData.samlUser) {
                 this.samlUserLogout();
@@ -481,8 +491,54 @@ class ComponentController {
 
     samlUserLogout() {
         $log.info("Saml Logout");
-        window.localStorage.clear();
+        this.clearLocalStorage();
         window.location.replace("../saml/logout");
+    }
+
+    clearLocalStorage() {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
+        window.localStorage.removeItem('ncNumber');
+        window.localStorage.removeItem('siteCode');
+        window.localStorage.removeItem('supplierNumber');
+        window.localStorage.removeItem('securityGroups');
+        window.localStorage.removeItem('modLinkFrom');
+        window.localStorage.removeItem('modLinkPk');
+        window.localStorage.removeItem('supervisorLoginId');
+        window.localStorage.removeItem('validateSuperviseOverride');
+        window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+        window.localStorage.removeItem('overConsumptionWarningDetail');
     }
 
     cleanup(eventType) {
@@ -1529,6 +1585,28 @@ class ComponentController {
         } else {
             let isValid = this.userData.approvalGroups[moduleName].includes(approvalGrpOrLoginId);
             return isValid;
+        }
+    }
+
+    async isValidUserForSupplierSite(supplier, siteCode, siteCodeEnabled, whoResp, businessUnit, moduleName, loginId) {
+        if (!this.isSameLoginIdOrValidApprGrpMember(loginId, whoResp, moduleName)) {
+            let params = {
+                "loginId":      whoResp,
+                "businessUnit": businessUnit
+            };
+            const result = await this.dataService.checkWhoRespInternal(params);
+            let data = result.data;
+            if (data) {
+                let isValid = this.userData.suppliers.indexOf(supplier) > -1;
+                if (isValid && siteCodeEnabled == 'T') {
+                    isValid = this.userData.supplierSiteCodeMap[supplier].indexOf(siteCode) > -1;
+                }
+                return isValid;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
         }
     }
 
@@ -3047,6 +3125,178 @@ class ComponentController {
         }
 
         return value1 < value2 ? -1 : 1;
+    }
+
+    getSFEUrlFromSFEMenuItem(menuItem) {
+        let sfeLoadUrl = "";
+        for (let item of menuItem) {
+            if (item.menuName != this.vari[0].SET_UP) {
+                sfeLoadUrl = this.findAndSetSFELoadURL(item.ul, null);
+                if (!this.isNullOrEmpty(sfeLoadUrl)) {
+                    break;
+                }
+            }
+        }
+        return sfeLoadUrl;
+    }
+
+    // Finding the first accessible shop floor menu item to redirect
+    findAndSetSFELoadURL(list, sfeLoadUrl) {
+        if (list) {
+            list.forEach(item => {
+                if (this.isNullOrEmpty(sfeLoadUrl)) {
+                    if (item.li) {
+                        sfeLoadUrl = this.findAndSetSFELoadURL(item.li, sfeLoadUrl);
+                    } else if (item.ul) { // we may not need this
+                        sfeLoadUrl = this.findAndSetSFELoadURL(item.ul, sfeLoadUrl);
+                    } else if (item.url && item.isVisible) {
+                        sfeLoadUrl = item.url;
+                    }
+                }
+            });
+        }
+        return sfeLoadUrl;
+    }
+
+    navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl) {
+        if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
+            document.title = "TIPQA";
+            this.$state.go('app.dashboard');
+            return;
+        }
+        if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
+            document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
+            this.$state.go('app.shopfloorexecution.sfelist');
+            return;
+        }
+        if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.AMfrmAMAudit384 ) {
+            this.$state.go('app.auditprocess.auditlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.ca && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CAfrmCaProcess1 ) {
+            this.$state.go('app.correctiveaction.calist');
+            return;
+        }
+        if ( this.userData.licenseInfo.ch && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CHfrmChProcess502 ) {
+            this.$state.go('app.complainthandling.chlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.dm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.DMfrmDmProcess646 ) {
+            this.$state.go('app.documentmanagement.dmprocess.dmlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.ip && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.IPfrmIpInspect4 ) {
+            this.$state.go('app.ipinspect.ipinspectlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.nc && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.NCfrmNcProcess65 ) {
+            this.$state.go('app.nonconformance.nclist');
+            return;
+        }
+        if ( this.userData.licenseInfo.ri && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
+            this.$state.go('app.receivinginspection.receivinginspectionlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
+            this.$state.go('app.suppliermaster.supplierquery');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
+            this.$state.go('app.suppliermanagement.letterdistribution');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmCalcRating3 ) {
+            this.$state.go('app.processmonthlyresults.receivingdelivery');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3 ) {
+            this.$state.go('app.suppliermanagement.purchasingdetail.gridview');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ) {
+            this.$state.go('app.suppliermanagement.supplierrecovery');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3 ) {
+            this.$state.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
+            return;
+        }
+        if ( this.userData.licenseInfo.tm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
+            this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.tcm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
+            this.$state.go('app.inventorymaster.inventorymasterlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.rsk && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RSKfrmRskProcess1114 ) {
+            this.$state.go('app.riskmanagement.rsklist');
+            return;
+        }
+        if (workFlowTab == this.enums.MODULE_NAME.SFE) {
+            if (!this.isNullOrEmpty(sfeLoadUrl)) {
+                this.$state.go(sfeLoadUrl);
+            } else {
+                this.$state.go('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+            }
+        } else {
+            this.$state.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+        }
+    }
+
+    validateOperationStepsList(opStepsList) {
+        opStepsList.sort((a, b)=> {
+            if (a.stepOrder < b.stepOrder) {
+                return -1;
+            } else if (a.stepOrder > b.stepOrder) {
+                return 1;
+            } else {
+                return a.stepOrderSub - b.stepOrderSub;
+            }
+        });
+        let warningMessages = [];
+        for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
+            if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
+                let currentStepOrder = opStepsList[opStepIndex].stepOrder;
+                opStepIndex++;
+                while (opStepIndex < opStepsList.length && currentStepOrder === opStepsList[opStepIndex].stepOrder) {
+                    if (opStepsList[opStepIndex].stepOrderSub > 1 && opStepsList[opStepIndex].fromHost === 'T') {
+                        let warningMessage = this.vari[0].VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
+                        warningMessage = warningMessage.replace(/%1%/g, currentStepOrder)
+                            .replace(/%2%/g, opStepsList[opStepIndex].stepOrderSub);
+                        warningMessages.push(warningMessage);
+                    }
+                    opStepIndex++;
+                }
+                opStepIndex--;
+            }
+        }
+        if (warningMessages.length) {
+            this.showWarningForOpStepList(warningMessages);
+            return false;
+        }
+        return true;
+    }
+
+    showWarningForOpStepList(warningMessages) {
+        let warningMessage = warningMessages[0];
+        for (let warningMessageIndex = 1; warningMessageIndex < warningMessages.length; warningMessageIndex++) {
+            warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
+        }
+        this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    getServerIpAddress() {
+        if (this.dataService.getServerIpAddress() != "") {
+            return Promise.resolve(this.dataService.getServerIpAddress());
+        } else {
+            return this.dataService.getServerIpInfo().then(data => {
+                let protocol = window.location.href.startsWith("https://") ? "https://" : "http://";
+                let address = protocol + data.data.ipAddress + ":" + data.data.port;
+                this.dataService.setServerIpAddress(address);
+                return address;
+            });
+        }
     }
 }
 

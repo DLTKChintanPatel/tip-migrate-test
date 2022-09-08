@@ -1,4 +1,4 @@
-// LINT_TAG A99655356951EB5E9D0364D48E203F7F773F0EAC805A9298E2FB0F959FBD27BF
+// LINT_TAG 5F9A54D7333CB2F98BD0E75377D43DF51F03E9B19AD083CB667A2DFAF443398
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3293,7 +3293,13 @@ class DashboardService {
                         container.append(`${""} `);
                     }
                     if (options.data.isDefined == "T" || (options.data.drillDownTable != null && options.data.drillDownTable != "")) {
-                        container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign pull-right show-pointer" ng-click="vm.drillDownClicked(${options.rowIndex})"></i>`)(self.$scope));
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                self.drillDownClicked(options.data);
+                            })
+                            .appendTo(container);
                     }
                 }
             },

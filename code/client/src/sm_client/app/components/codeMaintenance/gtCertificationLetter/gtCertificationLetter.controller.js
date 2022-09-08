@@ -1,4 +1,4 @@
-// LINT_TAG 308A58F49D7F5807C7BEE6B90EE69CC4D3E16CAF12D8EFCD52AD8328CF17D21A
+// LINT_TAG BD2D1F792C28DF717E2BB2E509AD851AAE7F90EE3306F1C6F7AA26C9E78EF327
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -14,6 +14,8 @@ class gtCertificationLetterController extends CodeMaintenanceController {
         this.record = [];
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        /* Initial reportType for download form selector (*.xls or *.pdf) */
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         this.activate();
     }
 
@@ -33,7 +35,8 @@ class gtCertificationLetterController extends CodeMaintenanceController {
                     angular.element('#warningCertLetter').modal('show');
                 } else {
                     if (data.gtCalRecord && data.gtCalRecord.calComplete && data.gtCalRecord.calComplete === "T") {
-                        this.downloadReport();
+                        this.domain.downloadReportScope = this;
+                        angular.element('#downloadCommentsModel').modal('show');
                     } else {
                         this.warningMessage = this.vari[0].ENTER_VALID_CLOSED_GTSN;
                         angular.element('#warningCertLetter').modal('show');
@@ -43,14 +46,17 @@ class gtCertificationLetterController extends CodeMaintenanceController {
     }
 
     downloadReport () {
+        angular.element('#downloadCommentsModel').modal('hide');
         downloadFileFromServer('POST', 'gt/gtCertificationLetter', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     prepParamsForReport () {
         let params = {
-            "gtsn":         this.record.gtsn,
-            "showImage":    this.record.showImage,
-            "businessUnit": this.userData.businessUnit,
+            "gtsn":            this.record.gtsn,
+            "showImage":       this.record.showImage,
+            "businessUnit":    this.userData.businessUnit,
+            "isReportTypePDF": this.domain.reportType.value == "PDF"
         };
 
         return params;

@@ -1,4 +1,4 @@
-// LINT_TAG 5773D0F83C9B74CBA037E6A606C47FE902A22CB62C5FD07728B24B750703689F
+// LINT_TAG CEC2F5FDE4E5A5850531BE63BC1049174CF94FFA001AB65D580CF82B7CEF1B73
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -59,6 +59,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+
         this.fromState = $stateParams.fromState;
         this.receivingInspectionIdentificationService = receivingInspectionIdentificationService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -167,6 +168,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     formatDate(riRecord) {
         riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
         riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+        riRecord.srcDateInserted = riRecord.srcDateInserted ? new Date(riRecord.srcDateInserted) : null;
     }
 
     initializeUILayout() {
@@ -560,7 +562,26 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     getDefaultUIConfig() {
-        this.RIDrawerView = [];
+        this.RIDrawerView = [
+            {
+                "id":                      "wdsProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec",
+                "bindValue":               "wdsProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            },
+        ];
         this.revisionView = [
             {
                 "id":                      "whoModified",
@@ -768,7 +789,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "displayLabelID":           "PART_CRITICALITY_CODE",
                 "isVisible":                true,
                 "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockPartCritCodeFld == 'T',
-                "isRequired":               this.domain.riSetup.partCritCodeValidate == 'V',
+                "isRequired":               this.isRequiredFieldBasedOnValidationTypeAndAppliesToSI('partCritCodeValidate', 'appliesToSiPartCritCode'),
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['partCriticalityCode'],
                 "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":                15,
@@ -1064,6 +1085,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "maxlength":                255,
                 "bindValue":                "wdsProject",
                 "ngChangeEventName":        "valueChanged",
+                "ngBlurEventName":          "getProjectData",
                 "isLockIconVisible":        true,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      true,
@@ -1269,7 +1291,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             },
             {
                 "id":                      "srcDateInserted",
-                "elementType":             "input",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_SOURCE_INSERTED",
                 "isVisible":               true,
                 "isReadOnly":              true,
@@ -1330,7 +1352,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "displayLabelID":           "PART_GROUP",
                 "isVisible":                true,
                 "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockPartGroupFld == 'T',
-                "isRequired":               this.domain.riSetup.partGroupValidate == 'V',
+                "isRequired":               this.isRequiredFieldBasedOnValidationTypeAndAppliesToSI('partGroupValidate', 'appliesToSiPartGroup'),
                 "drawRedBorder":            false,
                 "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":                20,
@@ -1965,10 +1987,38 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
     projectFindFormGridClickOK(rowData) {
         this.domain.modifiedRiIdentRec.riRecord.wdsProject = rowData[0].project;
+        this.domain.modifiedRiIdentRec.wdsProjectDesc = rowData[0].projectDesc;
         this.domain.modifiedRiIdentRec.riRecord.contract = rowData[0].contract;
         this.domain.modifiedRiIdentRec.riRecord.priority = rowData[0].priorityRating;
         this.valueChanged();
         angular.element('#projectQuery').modal('hide');
+    }
+
+    getProjectData() {
+        if (!this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.wdsProject)) {
+            let params = {
+                "project":      this.domain.modifiedRiIdentRec.riRecord.wdsProject,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        if (projectList[0].contract) {
+                            this.domain.modifiedRiIdentRec.riRecord.contract = projectList[0].contract;
+                        }
+                        this.domain.modifiedRiIdentRec.riRecord.priority = projectList[0].priorityRating;
+                        this.domain.modifiedRiIdentRec.wdsProjectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.domain.modifiedRiIdentRec.riRecord.priority = '';
+                        this.domain.modifiedRiIdentRec.wdsProjectDesc = '';
+                        this.domain.modifiedRiIdentRec.riRecord.contract = '';
+                    }
+                }
+            });
+        }
     }
 
     openContractFindForm() {
@@ -1998,9 +2048,19 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     openProgramFindForm() {
         this.findFormLoaded.tipprogramfindform = true;
+        let params = {};
+        let riRecord = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord');
+
+        if (!this.isNullOrEmpty(riRecord)) {
+            params = {
+                "useProjectToProgram": riRecord.wdsProject ? "T" : "F",
+                "project":             riRecord.wdsProject ? riRecord.wdsProject : null
+            };
+        }
+
         this.timeout(() => {
             angular.element('#programQuery').modal('show');
-            openProgramFindForm(this);
+            openProgramFindForm(this, params);
         }, 0);
     }
     programFindFormGridClickOK(rowData) {
@@ -2322,6 +2382,12 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         } else {
             this.domain.modifiedRiIdentRec.partCriticalityDesc = null;
         }
+    }
+
+    isRequiredFieldBasedOnValidationTypeAndAppliesToSI(validationTypeName, appliesToSiName) {
+        let inspOrigin = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord.inspOrigin');
+        return this.domain.riSetup[validationTypeName] == 'V'
+            && (inspOrigin == 'R' || (inspOrigin == 'S' && this.domain.riSetup[appliesToSiName] == 'T'));
     }
 }
 

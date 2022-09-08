@@ -1,4 +1,4 @@
-// LINT_TAG 732AEDCF0948E1B84D6E198C6BC3A6EEB3EF391F1B5706783952CDFD471C5FF0
+// LINT_TAG 24702579B4F608802362DE0E64D7365FDE6BED91285461DEC1051F32ECE6F7F6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -44,7 +44,7 @@ class ncClosureController extends NonconformanceController {
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
             this.setLanguageFromUiConfiguration();
         }
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
         this.ncLineItemOrig = {};
@@ -497,9 +497,9 @@ class ncClosureController extends NonconformanceController {
     enableDisableFields () {
         this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
         $('#clsCommentsText').attr('contenteditable', !this.getIsStatusViewOnly());
-        this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isNcNonTraceable || this.getIsStatusViewOnly() );
+        this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isNcNonTraceable || this.getIsStatusViewOnly() || this.readOnlyForSupplierRestrictedUser );
         if (this.ncRecord) {
-            if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm ) {
+            if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm && !this.readOnlyForSupplierRestrictedUser ) {
                 this.domain.setProcessEnabled( true );
             } else {
                 this.domain.setProcessEnabled( false );
@@ -689,7 +689,8 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
-        if (this.compareDecimalGreater(physicalQty, this.ncRecord.ncQtyNc)) {
+        physicalQty = Math.round((physicalQty + Number.EPSILON) * 100) / 100;
+        if (physicalQty > this.ncRecord.ncQtyNc) {
             return true;
         } else {
             return false;
@@ -733,16 +734,17 @@ class ncClosureController extends NonconformanceController {
     clickWarningYes () {
         this.userAcceptedAllWarnings = true;
         angular.element( '#warningMessYesNoNcClose' ).modal( 'hide' );
-        this.processToNextStatus();
+        this.processToNextStatus(true);
     }
 
-    processToNextStatus () {
+    processToNextStatus (warningAccepted) {
         $log.info( 'processToNextStatus' );
         let params = {
             "ncsn":                    this.ncRecord.ncsn,
             "businessUnit":            this.userData.businessUnit,
             "loginId":                 this.userData.loginId,
             "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+            "warningAccepted":         warningAccepted ? true : false,
         };
         this.ncClosureService.processToNextNcStatus( params )
             .then( data => {
@@ -1029,7 +1031,8 @@ class ncClosureController extends NonconformanceController {
     loadUILayout () {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+        let supplierRestrictionReadOnlyPromise = this.setReadOnlyFlagForSupplierRestrictedUser();
+        Promise.all( [ loadCustomElementPromise, supplierRestrictionReadOnlyPromise ] ).then( () => {
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             let params = {
@@ -1092,7 +1095,7 @@ class ncClosureController extends NonconformanceController {
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.ncRecord && this.ncRecord.ncStatus ) {
                         if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true
-                                || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC || !this.domain.relatedNcTypeAllowsEdit) ) {
+                             || this.readOnlyForSupplierRestrictedUser ) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1179,9 +1182,9 @@ class ncClosureController extends NonconformanceController {
                     angular.element( '#warningMessNcClose' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
@@ -1905,6 +1908,9 @@ class ncClosureController extends NonconformanceController {
     }
 
     isPhysicalQtyPositive() {
+        if (this.isFromNcUIConfig) {
+            return;
+        }
         if (this.ncData.nclinesCls[this.scope.currentNumber].physicalQty < 0) {
             let warningMessage = this.getVariMessage("ONLY_POSITIVE_VALUES_ARE_ALLOWED");
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

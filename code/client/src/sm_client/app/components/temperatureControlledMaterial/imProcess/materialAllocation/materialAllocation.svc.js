@@ -1,4 +1,4 @@
-// LINT_TAG 468DDAF1EFF6E897845BE772AA7CFF23CF9844FD5EDA58C08F6C08F70F31DD89
+// LINT_TAG 807A2595D576C907BFF6098E76828897063B3B2FA1A15413153F20EC102F3888
 'use strict';
 
 class MaterialAllocationService {
@@ -106,7 +106,7 @@ class MaterialAllocationService {
             {
                 "alignment": 'center',
                 "dataField": 'roomTemperatureExpirationDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.ROOM_TEMP_EXPIRATION
             },
             {
@@ -145,6 +145,11 @@ class MaterialAllocationService {
                     let cellvalue = ( data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true ) ? true : false;
                     return cellvalue;
                 },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remRoomMinAtCure',
+                "caption":   lang.REMAINING_ROOM_MINUTES_AT_CURE
             }
         ];
         return columns;

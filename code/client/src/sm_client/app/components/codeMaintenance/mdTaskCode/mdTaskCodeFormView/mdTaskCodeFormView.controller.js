@@ -1,4 +1,4 @@
-// LINT_TAG 5905615472308A45A6F8CE3BB67184C97C0BE089026258A5B96D20DB865ACF7C
+// LINT_TAG 96FBC1EFEEDD7BDBA9A6E0FB8E2F8C3F120070473706A1325FB70EC2D44C92DE
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -250,6 +250,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
         this.record.riskAssesmentRequired = this.record.appliesToAPQ ? this.record.riskAssesmentRequired : false;
         this.record.alwScheduleStatImpactApq = this.record.appliesToAPQ ? this.record.alwScheduleStatImpactApq : false;
         this.record.taskApprovalRequired = this.record.appliesToAPQ ? this.record.taskApprovalRequired : false;
+        this.record.header = this.record.appliesToAPQ ? this.record.header : false;
     }
 
     appliesToCMChanged() {

@@ -1,4 +1,4 @@
-// LINT_TAG C884F0BD0DB32F557EF5ED3DA31533F0E2D95D925F8DD5D1D3DA02F41849B9D6
+// LINT_TAG A31699D01A018D960D44AF0F768E193163E0528246E937DA7327C8660EA577D7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,6 +31,9 @@ class PotentialAreasOfImpactFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#potentialAreasOfImpactQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.potentialAreasOfImpactListGridConfig = this.getPotentialAreasOfImpactListGridConfig(this);
         this.potentialAreasOfImpactListGridData = [];

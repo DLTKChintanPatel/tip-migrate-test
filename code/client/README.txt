@@ -103,3 +103,11 @@ Install jspm and gulp modules:
 jspm registry config github  (user: tipqa  pass: Tiptech123)
 jspm i
 npm install
+
+############################# TESSERACT INFO STARTS #############################
+Tesseractjs 
+current version 2.1.1
+
+To upgrade, please download latest tesseract.min.js, worker.min.js, tesseract-core.wasm.js and replace the files in the \iframe\src\sm_client\scripts and \server\TipQABase\TipQAWeb\src\main\webapp\views\scripts folder.
+
+#############################  TESSERACT INFO ENDS  #############################

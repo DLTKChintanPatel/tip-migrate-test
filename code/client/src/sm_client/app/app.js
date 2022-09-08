@@ -1,4 +1,4 @@
-// LINT_TAG D414A40506395C9D80AC713656C222A5A88019E3D50D30756D78303EDFCC555D
+// LINT_TAG CA52826999993D766EC322B42EED013DA1745F6C9AE1684BD702C050C94DF439
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -118,6 +118,20 @@ let appModule = angular.module( 'app', [
                                 window.localStorage.removeItem('siteCode');
                                 window.localStorage.removeItem('supplierNumber');
                                 window.localStorage.removeItem('securityGroups');
+                                window.localStorage.removeItem('modLinkFrom');
+                                window.localStorage.removeItem('modLinkPk');
+                                window.localStorage.removeItem('supervisorLoginId');
+                                window.localStorage.removeItem('validateSuperviseOverride');
+                                window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                                window.localStorage.removeItem('overConsumptionWarningDetail');
+                                window.localStorage.removeItem('inventoryItemNumberTransactionIn');
+                                window.localStorage.removeItem('whoApproved');
+                                window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                                window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
+                                window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
+                                window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
+                                window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                                window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                             }
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );

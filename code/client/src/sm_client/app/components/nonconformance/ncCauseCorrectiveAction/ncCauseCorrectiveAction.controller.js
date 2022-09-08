@@ -1,4 +1,4 @@
-// LINT_TAG C8AF03AB5DA11DDFA753B7C37D59A05A36681E866D45F4C7555E424A8BE9B0E
+// LINT_TAG 45C03365C1D910E84AC1032A95A745017319A97E678A1136AF6A7633675261
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -36,7 +36,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
             this.setLanguageFromUiConfiguration();
         }
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.hasDependency = true;
         this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
         this.setIsStatusViewOnly( false );
@@ -445,6 +445,20 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.ncLineItem.subtierSupplierList.push( this.ncDomainData.subtierSuppliers[i] );
             }
             this.ncLineItem.subtierSupplierList.sort();
+        }
+
+        if (this.ncLineItem.caCode) {
+            let causeList = this.ncLineItem.causeCodeList.filter(row => row.causeCode === this.ncLineItem.caCode);
+            if (causeList.length == 0) {
+                this.ncLineItem.causeCodeList.push({ "causeCode": this.ncLineItem.caCode });
+            }
+        }
+
+        if (this.ncLineItem.corrCode) {
+            let causeList = this.ncLineItem.correctCodeList.filter(row => row.correctCode === this.ncLineItem.corrCode);
+            if (causeList.length == 0) {
+                this.ncLineItem.correctCodeList.push({ "correctCode": this.ncLineItem.corrCode });
+            }
         }
     }
 
@@ -1013,7 +1027,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             "ncsn":                       this.ncRecord.ncsn,
             "businessUnit":               this.userData.businessUnit,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
+            "locateCode":                 this.ncRecord.ncLocation ? this.ncRecord.ncLocation : "",
             "loginId":                    this.userData.loginId,
             "ncWhoResp":                  this.ncRecord.ncWhoResp
         };
@@ -1095,7 +1109,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     loadUILayout () {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+        let supplierRestrictionReadOnlyPromise = this.setReadOnlyFlagForSupplierRestrictedUser();
+        Promise.all( [ loadCustomElementPromise, supplierRestrictionReadOnlyPromise ] ).then( () => {
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             let params = {
@@ -1161,7 +1176,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         }
                     }
                     let canEditThisStatus = this.ncRecord.ncStatus == "WCA" || this.canEditWithoutReverse;
-                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
+                    if ( !userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) || this.readOnlyForSupplierRestrictedUser) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
                 }
@@ -1210,7 +1225,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
-        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
+        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
@@ -1236,7 +1251,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             setTimeout(() => this.enableDisableFields(), 0);
         }
         if (this.ncRecord) {
-            if ( this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA' ) {
+            if (this.readOnlyForSupplierRestrictedUser) {
+                this.domain.setProcessEnabled(false);
+            } else if ( this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA' ) {
                 this.domain.setProcessEnabled( true );
             } else if ( this.ncPwAdmin.allowProcWca != 'T' && this.ncRecord.ncStatus == 'WCA' ) {
                 this.domain.setProcessEnabled( false );
@@ -1330,9 +1347,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     angular.element( '#warningMessNcCause' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        self.defaultContacts[0] = data.data.contactList[0];
+                        self.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            self.defaultContacts[1] = data.data.contactList[1];
+                            self.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
@@ -1522,7 +1539,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     cancleDisable() {
-        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' ;
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V'
+            || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' || this.readOnlyForSupplierRestrictedUser;
         return isDisable;
     }
 

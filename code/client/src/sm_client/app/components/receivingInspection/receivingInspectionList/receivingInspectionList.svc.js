@@ -307,6 +307,12 @@ class ReceivingInspectionListService {
         },
         {
             "alignment": 'center',
+            "dataField": 'wdsProjectDesc',
+            "dataType":  'string',
+            "caption":   lang.PROJECT_DESC
+        },
+        {
+            "alignment": 'center',
             "dataField": 'contract',
             "dataType":  'string',
             "caption":   lang.CONTRACT

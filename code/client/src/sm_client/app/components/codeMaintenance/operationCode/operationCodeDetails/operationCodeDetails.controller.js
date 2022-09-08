@@ -182,7 +182,6 @@ class OperationCodeDetailsController extends OperationCodeController {
                     this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.data.elements && data.data.elements.length > 0) {
                     this.customDataCapture = data.data.elements;
-                    this.operationRecord.allowGroupOpCompletion = "F";
                 }
             });
         }
@@ -796,7 +795,7 @@ class OperationCodeDetailsController extends OperationCodeController {
 
     disableGroupOpCompletion() {
         return this.screenIsViewOnly || this.operationRecord.launchExternalType != 'N'
-        || (this.customDataCapture && this.customDataCapture.length > 0 && !this.isNew) || this.operationRecord.commonOperation != 'T';
+         || this.operationRecord.commonOperation != 'T';
     }
 
     allowGroupOpCompToggled() {

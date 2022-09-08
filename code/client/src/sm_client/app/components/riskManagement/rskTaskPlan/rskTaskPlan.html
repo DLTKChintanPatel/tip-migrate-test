@@ -15,6 +15,21 @@
                 pagescope="vm">
             </tipgrid>
         </div>
+        <div class="tipitem margin-betn-divs">
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div ng-attr-title="{{vm.vari[0].RISK_COMMENTS}}">
+                        <span>
+                            <label class="wrap-lablel" style="width:95px">{{vm.vari[0].RISK_COMMENTS}}</label>
+                            <label ng-click="vm.openZoomMemoForm(vm.taskDescriptionComment)"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
+                                class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </span>
+                        <div id="taskDescriptionContainer" dx-html-editor="vm.getEditorConfigTaskDescription()"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="fixed-footer-button page-content-full-width rsk-task-plan-footer text-right">
             <!-- <div class="div-display-inline pull-left">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-attr-title="{{vm.vari[0].RSK_STATUS_CHART}}"

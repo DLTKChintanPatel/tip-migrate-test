@@ -1,4 +1,4 @@
-// LINT_TAG CAE0F92B9EFE32E360D59D98570E2D6546E21B9824A516BBEBABB7A638DE4C3D
+// LINT_TAG 5C5069688A473966BC2A44F9FB6123EEC473B72ED466C4659624B14FC1AD903D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -617,6 +617,9 @@ class NcListController extends NonconformanceController {
                             self.clearSelectedLetterAndLine();
                             if (data.data.ncRecord) {
                                 self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData, hideLoadPanel);
+                                if (self.userData.restrictSupplier && self.domain.defaultContacts.length == 0) {
+                                    self.getDefaultContacts(data.data.ncRecord);
+                                }
                             }
                         }
                     });
@@ -688,6 +691,30 @@ class NcListController extends NonconformanceController {
                 }
             }
         });
+    }
+
+    getDefaultContacts(ncRecord) {
+        if (ncRecord && ncRecord.ncSupplier) {
+            let params = {
+                "supplier":     ncRecord.ncSupplier,
+                "siteCode":     this.isNullOrEmpty(ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : ncRecord.siteCode,
+                "businessUnit": ncRecord.businessUnit
+            };
+
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    angular.element('#warningMessNc').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
     }
 
     setPhysAcctButtons(e) {
@@ -880,18 +907,30 @@ class NcListController extends NonconformanceController {
         if (this.domain.sfeWorkOrder != workOrder) {
             this.domain.sfeWorkOrder = workOrder;
             let params = {};
-            let tempCondition = {};
+            let tempCondition = {
+                "relation":   "AND",
+                "conditions": [
+                    {
+                        "columnValue":    121,
+                        "operationValue": "1",
+                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
+                    },
+                    {
+                        "columnValue":    132,
+                        "operationValue": "20",
+                        "criteriaValue":  [ "VD" ]
+                    }
+                ]
+            };
             let crit = [ tempCondition ];
 
             params.queryType = "NC";
-            tempCondition.columnValue = 121;
-            tempCondition.operationValue = "1";
-            tempCondition.criteriaValue = [ this.domain.sfeWorkOrder.workOrder ];
             let q = {
                 "conditions": crit
             };
             params.conditions = JSON.stringify(q);
             params.ignoreSupplierRestriction = true;
+            params.includeFailChain = true;
 
             this.domain.setNcList({});
             this.domain.currentGridResults = [];

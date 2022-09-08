@@ -1,4 +1,4 @@
-// LINT_TAG E7902F795E6162F30EA0A10FD3CC41CE9D7EFD1815BC2DEB62FC49C11DB4B8F2
+// LINT_TAG 9976562869D6C7B7C7058B171FB239376BE2262FE56149D560DE3656F4E9EC41
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,6 +11,9 @@ class IpTypeParamsController extends ComponentController {
         this.Scope = $scope.vm;
         this.ipTypeParamsScope = $scope;
         this.$state = $state;
+        if (this.$state.previousState.name && !this.$state.previousState.name.includes("iptypeparams")) {
+            this.resetFlags();
+        }
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();

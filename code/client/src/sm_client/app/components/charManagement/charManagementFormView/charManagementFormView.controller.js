@@ -1,4 +1,4 @@
-// LINT_TAG D1038DC45207FE5E1E339EA4C80E31DA39A69FCAD3AB32B22F5D5C3A672BA9C4
+// LINT_TAG A34FEE48DD354DD2C688F5335E482602E047379C5183543A4B0D1F91113F2D2
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2715,7 +2715,7 @@ class CharManagementFormViewController extends CharManagementController {
             this.autoScanOngoing = false;
             this.autoScans = [];
             this.showHideAutoScanPrompt(true);
-        } else {
+        } else if (!this.manualMode) {
             this.nextPage();
         }
     }
@@ -3119,6 +3119,8 @@ class CharManagementFormViewController extends CharManagementController {
                 ?  String.fromCharCode(this.charManagementRecord.yAxisSegmentStart.charCodeAt(0) - yLoc)
                 : String.fromCharCode(this.charManagementRecord.yAxisSegmentStart.charCodeAt(0) + yLoc);
             return xLocStr + "." + yLocStr + "." + this.currentPage + "." + bubbleId;
+        } else {
+            return this.currentPage + "." + bubbleId;
         }
     }
 
@@ -3942,9 +3944,11 @@ class CharManagementFormViewController extends CharManagementController {
 
     updateReferenceLocation(bubble) {
         let charDimensionList = JSON.parse(bubble.charDimProperties);
-        bubble.charDimProperties = JSON.stringify(this.updateRefLocationInList(charDimensionList, bubble.bubbleNo));
-        let critRecordList = JSON.parse(bubble.critRecordList);
-        bubble.critRecordList = JSON.stringify(this.updateRefLocationInList(critRecordList, bubble.bubbleNo));
+        if (charDimensionList[0].referenceLocation) {
+            bubble.charDimProperties = JSON.stringify(this.updateRefLocationInList(charDimensionList, bubble.bubbleNo));
+            let critRecordList = JSON.parse(bubble.critRecordList);
+            bubble.critRecordList = JSON.stringify(this.updateRefLocationInList(critRecordList, bubble.bubbleNo));
+        }
     }
 
     updateRefLocationInList(list, id) {

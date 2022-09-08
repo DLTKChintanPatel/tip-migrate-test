@@ -55,14 +55,14 @@
         </div>
         <div class="col-md-2 col-sm-3">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="appliesToApqViewer" dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToAPQ" ng-change="vm.appliesToAPQChanged()" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')" ></div>&nbsp;
-                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
+                <div id="appliesToCmViewer" dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToCM" ng-change="vm.appliesToCMChanged()"></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CHANGE_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_CM}}</label>
             </div>
         </div>
         <div class="col-md-2 col-sm-3">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="appliesToCmViewer" dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToCM" ng-change="vm.appliesToCMChanged()"></div>&nbsp;
-                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CHANGE_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_CM}}</label>
+                <div id="appliesToApqViewer" dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToAPQ" ng-change="vm.appliesToAPQChanged()" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')" ></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
             </div>
         </div>
     </div>

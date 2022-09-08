@@ -1,4 +1,4 @@
-// LINT_TAG 3C1A5DFCA194BCD0028B17769E1B1BD36010EEAA059AE68A3C7209591F298454
+// LINT_TAG 5528BAED13B5DB41A435C3B290B4725C2D4F27814335EB310C41CAD894A0AE36
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -367,7 +367,8 @@ class inventoryController extends InventoryMasterController {
 
     getNextContainerVal() {
         let params = {
-            "lotCode": this.record.lotCode
+            "lotCode":    this.record.lotCode,
+            "partNumber": this.record.partNumber
         };
         return this.dataService.getMaxContainerVal(params)
             .then(data => {
@@ -487,6 +488,9 @@ class inventoryController extends InventoryMasterController {
                                         this.partNumberOnly = this.isPartNumberOnly(this);
                                     } else if (data.data.inventoryList && data.data.inventoryList.length > 1) {
                                         self.inventoryList = angular.copy(data.data.inventoryList);
+                                        for ( let inventoryItem = 0 ; inventoryItem <  self.inventoryList.length; inventoryItem++) {
+                                            self.inventoryList[inventoryItem].siteCode = self.record.siteCode;
+                                        }
                                         if (self.domain.addCol.showLine.val) {
                                             self.domain.currentInventoryMasterListGridResults.push(...self.inventoryList);
                                             self.domain.inventoryMasterListGridData.push(...self.inventoryList);
@@ -961,7 +965,9 @@ class inventoryController extends InventoryMasterController {
         this.record.inventoryItemNumber = "";
         this.record.container = "";
         this.record.requalificationPerformed = 0;
-        this.record.preReleaseNumber = "";
+        if (!this.domain.copyPRNtoNewRecord) {
+            this.record.preReleaseNumber = "";
+        }
         this.record.revisedBy = this.userData.loginId;
         this.record.dateRevised = null;
         this.record.revision = 1;

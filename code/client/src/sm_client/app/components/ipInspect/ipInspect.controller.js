@@ -1,4 +1,4 @@
-// LINT_TAG 906C2F08D408B24C823BC55C12B47B6CFD7061A7AAA9D6F099E772BF09AF6485
+// LINT_TAG A7EC82075CFE3C0FFE293F85D7DF5A255C173D76B6F5172CAE991DC320873459
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -64,6 +64,7 @@ class IpInspectController extends ComponentController {
         this.showLimitedRecord = true;
         this.domain.allAttachmentBarSettings = [];
         this.aa = true;
+        this.setFlagOfIpCreationValidation(true);
         $log.info( "IPAccess: ", this.domain.IPAccess );
 
         $scope.$on('UPDATE_LANG', (event, arg) => {
@@ -1006,7 +1007,7 @@ class IpInspectController extends ComponentController {
                 "isVisible":        true,
                 "isReadOnly":       false,
                 "isRequired":       false,
-                "drawRedBorder":    false,
+                "drawRedBorder":    this.preventIpCreationForHoldItemMaster,
                 "dataSourceName":   "newRec",
                 "bindValue":        "partNumber",
                 "ngClickEventName": "openPartFind",
@@ -1090,6 +1091,7 @@ class IpInspectController extends ComponentController {
                 "dataSourceName":   "newRec",
                 "bindValue":        "project",
                 "ngClickEventName": "openProjectFind",
+                "ngBlurEventName":  "getProjectData",
                 "maxlength":        "50"
             },
             {
@@ -1501,6 +1503,19 @@ class IpInspectController extends ComponentController {
                 "bindValue":         "supplierPartNumber",
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openSupPartFindForm"
+            },
+            {
+                "id":             "projectDesc",
+                "elementType":    "input",
+                "displayLabelID": "PROJECT_DESC",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "projectDesc",
+                "maxlength":      60,
+                "helpdoc_key":    "PROJECT_DESC"
             },
         ];
         //this.viewlooker = this.createView;
@@ -2319,7 +2334,6 @@ class IpInspectController extends ComponentController {
                 && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
                     response = gridData[i].operationCode;
                     this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
-                    // break;
                 }
             }
         }
@@ -2341,7 +2355,7 @@ class IpInspectController extends ComponentController {
     }
 
     // User pushed the + button on the IP Inspect nav bar
-    createIPInspect () {
+    async createIPInspect (isPriorStepOrdersIncompleteChecked) {
         $log.info( "createIPInspect" );
 
         let woInfo;
@@ -2353,19 +2367,21 @@ class IpInspectController extends ComponentController {
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
             step = this.domain.step;
-            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
-            if ( priorOpCompleted ) {
-                this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
-                this.getOpCodeFailiedDataGridConfig("incompOpGridContainerIpInspect");
-                $("#incompOpGridContainerIpInspect").dxDataGrid({
-                    "dataSource": {
-                        "store": {
-                            "data": this.failedOpCodeList
+            if (!isPriorStepOrdersIncompleteChecked) {
+                let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+                if ( priorOpCompleted ) {
+                    this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
+                    this.getOpCodeFailiedDataGridConfig("incompOpGridContainerIpInspect");
+                    $("#incompOpGridContainerIpInspect").dxDataGrid({
+                        "dataSource": {
+                            "store": {
+                                "data": this.failedOpCodeList
+                            }
                         }
-                    }
-                });
-                angular.element( '#ipInspectWarnWithGrid' ).modal( 'show' );
-                return;
+                    });
+                    angular.element( '#ipInspectWarnWithGrid' ).modal( 'show' );
+                    return;
+                }
             }
 
             var self = this;
@@ -2503,17 +2519,25 @@ class IpInspectController extends ComponentController {
             } else {
                 this.newRec.lotQty = woInfo.orderQty;
             }
+            let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
+            this.setFlagOfIpCreationValidation(!preventCreatingIP);
         } else {
             //TODO figure out standalone version
             this.openCreateIpModalForStandaloneIP();
         }
     }
 
-    partSubLoad() {
-        this.newRec.partDesc = null;
-        this.newRec.partRevision = null;
-        this.autoFillProcessCodes();
-        this.getPartNumberData();
+    async partSubLoad() {
+        let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
+        if (!preventCreatingIP) {
+            this.newRec.partDesc = null;
+            this.newRec.partRevision = null;
+            this.autoFillProcessCodes();
+            this.getPartNumberData();
+            this.setFlagOfIpCreationValidation(true);
+        } else {
+            this.setFlagOfIpCreationValidation(false);
+        }
     }
 
     getPartNumberData() {
@@ -2622,12 +2646,12 @@ class IpInspectController extends ComponentController {
                         }
                     }
                 });
-            } 
+            }
         }
         //$('#operationCode').focus();
     }
 
-    setWorkOrderRelatedData(woRec) {
+    async setWorkOrderRelatedData(woRec) {
         this.newRec.partNumber = woRec.partNumber;
         this.newRec.partRevision = woRec.partRevision;
         this.newRec.lotQty = woRec.orderQty;
@@ -2640,6 +2664,8 @@ class IpInspectController extends ComponentController {
         // } else {
         // this.newRec.lotQty = rowData.orderQty;
         // }
+        let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
+        this.setFlagOfIpCreationValidation(!preventCreatingIP);
         this.getPartNumberData().then( () => {
             this.newRec.partDesc = this.domain.part.partDesc;
             if (!this.newRec.partRevision) {
@@ -3209,7 +3235,7 @@ class IpInspectController extends ComponentController {
                 }
             } else {
                 if (qtySum > this.newRec.lotQty) {
-                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS').replace('%1%', qtySum).replace('%2%', this.newRec.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
             }
@@ -3451,7 +3477,7 @@ class IpInspectController extends ComponentController {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
             returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain
-                && (this.domain.externalDomain.sfeViewOnly || (!this.objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps))) && !this.domain.ncHoldStatusWorkflow;
+                && (this.domain.externalDomain.sfeViewOnly || (!this.objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps && this.domain.externalDomain.readonlyGroupOpStep))) && !this.domain.ncHoldStatusWorkflow;
         } else if (this.domain.ncHoldStatusWorkflow) {
             returnVal = false;
         }
@@ -3508,6 +3534,9 @@ class IpInspectController extends ComponentController {
         if (rowData && rowData.length > 0) {
             this.newRec.partNumber = rowData[0].partNumber;
             this.newRec.partDesc = rowData[0].partDesc;
+            this.isPreventCreatingIpForHeldPart().then(preventCreatingIP => {
+                this.setFlagOfIpCreationValidation(!preventCreatingIP);
+            });
             this.getPartNumberData().then( () => {
                 this.newRec.partRevision = this.domain.part.partRevision;
             });
@@ -3591,6 +3620,7 @@ class IpInspectController extends ComponentController {
         angular.element( '#projectQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.newRec.project = rowData[0].project;
+            this.newRec.projectDesc = rowData[0].projectDesc;
             this.newRec.contract = rowData[0].contract;
             this.newRec.priority = rowData[0].priorityRating;
         }
@@ -3770,13 +3800,29 @@ class IpInspectController extends ComponentController {
     }
 
     ipCreateSfeClockOnCheck () {
+        if ( this.domain.locus == 'SFE' ) {
+            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            if ( priorOpCompleted ) {
+                this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
+                this.getOpCodeFailiedDataGridConfig("incompOpGridContainerIpInspect");
+                $("#incompOpGridContainerIpInspect").dxDataGrid({
+                    "dataSource": {
+                        "store": {
+                            "data": this.failedOpCodeList
+                        }
+                    }
+                });
+                angular.element( '#ipInspectWarnWithGrid' ).modal( 'show' );
+                return;
+            }
+        }
         this.doExtendChecks = true;
         runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
             $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
             if ( result.clockedOn ) {
                 this.getClockState();
             }
-            this.createIPInspect();
+            this.createIPInspect(true);
         });
     }
 
@@ -5534,6 +5580,75 @@ class IpInspectController extends ComponentController {
                 element.dataSource[element.bindValue] = "";
                 this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
+        }
+    }
+
+    async isPreventCreatingIpForHeldPart() {
+        let holdItemMasterData = await this.getItemMasterHoldData(this.newRec.partNumber, this.userData.businessUnit);
+        return !this.isNullOrUndefined(holdItemMasterData)
+            && holdItemMasterData.partIsOnHold == 'T'
+            && holdItemMasterData.holdBeginInspect == 'T';
+    }
+
+    async getItemMasterHoldData(partNumber, businessUnit) {
+        let params = {
+            "businessUnit": businessUnit,
+            "partNumber":   partNumber
+        };
+        return this.dataService.getItemMasterHoldList(params).then( data =>{
+            if (data.data.message) {
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return null;
+            } else {
+                return data.data.gItemMasterHoldList ? data.data.gItemMasterHoldList[0] : null;
+            }
+        });
+    }
+
+    setFlagOfIpCreationValidation(isValid) {
+        if (isValid) {
+            this.preventIpCreationForHoldItemMaster = false;
+            this.showIpCreateFormValidateMessage = false;
+            this.createMessage = null;
+            if (this.lookUpCreateElementById && this.lookUpCreateElementById['partNumber']) {
+                this.lookUpCreateElementById['partNumber'].drawRedBorder = false;
+            }
+            this.timeout(() => {}, 0);
+        } else {
+            this.preventIpCreationForHoldItemMaster = true;
+            this.showIpCreateFormValidateMessage = true;
+            this.createMessage = this.getVariMessage("PART_NUMBER_ON_HOLD").replace("%1%", this.newRec.partNumber);
+            if (this.lookUpCreateElementById && this.lookUpCreateElementById['partNumber']) {
+                this.lookUpCreateElementById['partNumber'].drawRedBorder = true;
+            }
+            this.timeout(() => {}, 0);
+        }
+    }
+
+    getProjectData() {
+        if (!this.isNullOrEmpty(this.domain.inspectDetails.ipRec.project)) {
+            let params = {
+                "project":      this.domain.inspectDetails.ipRec.project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        if (projectList[0].contract) {
+                            this.domain.inspectDetails.ipRec.contract = projectList[0].contract;
+                        }
+                        this.domain.inspectDetails.ipRec.priority = projectList[0].priorityRating;
+                        this.domain.inspectDetails.ipRec.projectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.domain.inspectDetails.ipRec.priority = '';
+                        this.domain.inspectDetails.ipRec.projectDesc = '';
+                        this.domain.inspectDetails.ipRec.contract = '';
+                    }
+                }
+            });
         }
     }
 }

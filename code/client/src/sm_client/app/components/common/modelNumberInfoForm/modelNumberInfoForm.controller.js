@@ -1,4 +1,4 @@
-// LINT_TAG 5B8E4A2DF54DB4D7E7B6700179E89954789AFD1CC94326F3D30E4353FD7E5FE6
+// LINT_TAG EA135E446DF49CD7E37296969A4F3E9674F4705AF60B82ECB6AB962F7CEC71E5
 'use strict';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
@@ -22,6 +22,9 @@ class ModelNumberInfoFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#modelNumberInfoModal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 

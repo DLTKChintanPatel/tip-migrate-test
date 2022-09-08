@@ -1,4 +1,4 @@
-// LINT_TAG 6A6FDE92AD412C9F59A53C8BC982A9FB65AE24A5A1AF3AF423F73131B9E92534
+// LINT_TAG F9FACF53B7456E3ED868409653C0F2936CB76D98EFD964A64A3079E20509251D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,6 +47,8 @@ class DataService {
         this.editedFiles = [];
         this.checkedInFiles = [];
         this.deleteOnUnload = true;
+
+        this.serverIpAddress = 'http://localhost:8080';
     }
 
     deleteFilesFromDirectory () {
@@ -1224,6 +1226,14 @@ class DataService {
             "businessUnit": businessUnit
         };
         return this.doPut('loginSuccess', params);
+    }
+
+    setServerIpAddress(ipAddress) {
+        this.serverIpAddress = ipAddress;
+    }
+
+    getServerIpAddress() {
+        return this.serverIpAddress;
     }
     // Start NonconformanceClosureController
 
@@ -3409,6 +3419,10 @@ class DataService {
         return this.doPut('nc/confirmChildNcSave', params);
     }
 
+    getConfirmationChildNcSavingForDiscrepancy(params) {
+        return this.doPut('nc/confirmChildNcSaveforDiscrepancy', params);
+    }
+
     saveNcDisposition(params) {
         return this.doPut('nc/saveDisposition', params);
     }
@@ -3508,6 +3522,10 @@ class DataService {
 
     getAssociatedWorkOrders(params) {
         return this.doPut('nc/getAssociatedWorkOrders', params);
+    }
+
+    getNcSerialList(params) {
+        return this.doPut('nc/getNcSerialList', params);
     }
 
     getGSerialAssignRecordsForWos(params) {
@@ -4034,6 +4052,14 @@ class DataService {
         return this.doPut('sm/getDmDocument', params);
     }
 
+    sortDmApprovals(params) {
+        return this.doPut('dm/sortDmApprovals', params);
+    }
+
+    getDmApprovals(params) {
+        return this.doPut('dm/ApprovalsList', params);
+    }
+
     addDmDocument(params) {
         return this.doPut('sm/addDmDocument', params);
     }
@@ -4469,8 +4495,16 @@ class DataService {
         return this.doPut('saveSkillOverride', params);
     }
 
+    checkSkillOverride(params) {
+        return this.doPut('skillValidation/checkSkillOverride', params);
+    }
+
     supervisorAuthenticate(params) {
         return this.doPut('sf/supervisorValidate', params);
+    }
+
+    supervisorAuthenticateForSamlUsers(params) {
+        return this.doPut('sf/supervisorValidateForSamlUsers', params);
     }
 
     loginAuthenticate(params) {
@@ -11087,6 +11121,30 @@ class DataService {
 
     getMenuItemAccessMap(params) {
         return this.doPut('getMenuItemAccessMap', params);
+    }
+
+    checkWhoRespInternal(params) {
+        return this.doPut('checkWhoRespInternal', params);
+    }
+
+    getExcludedLocationCodeList(params) {
+        return this.doPut('tcm/getExcludedLocationCodeList', params);
+    }
+
+    getParentAndChildBuList(params) {
+        return this.doPut('getParentAndChildBuList', params);
+    }
+
+    getServerIpInfo(params = { "businessUnit": this.getUser().getUserData().businessUnit }) {
+        return this.doPut('getServerIp', params);
+    }
+
+    refreshAgentServers() {
+        return this.doPut('interface/refreshAgentServers');
+    }
+
+    removeAgentServers(params) {
+        return this.doPut('interface/removeAgentServers', params);
     }
 
     static factory($q, $http, restService) {

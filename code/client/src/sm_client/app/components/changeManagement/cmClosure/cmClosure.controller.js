@@ -1,4 +1,4 @@
-// LINT_TAG 5DB71AB1412B02742525FB2CA9B0BF5C47F601A8F4F7BB6578FE779BE0D8E3BF
+// LINT_TAG 180BB16830F73E30B0FF64492D7D2488F2D9475891EB3EC3628A945891624E21
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -84,7 +84,7 @@ class CmClosureController extends ChangeManagementController {
             this.initAttachmentBars();
             this.initUISortingOptions();
             this.assingViewDataSources( this.adminDrawerView, this.generalView );
-            if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+            if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
                 this.disableValidationIcons(this.adminDrawerView);
                 this.disableValidationIcons(this.generalView);
             }
@@ -454,7 +454,7 @@ class CmClosureController extends ChangeManagementController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
-        if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.generalView);
         }

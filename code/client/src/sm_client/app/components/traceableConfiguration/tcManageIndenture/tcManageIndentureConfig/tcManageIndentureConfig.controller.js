@@ -1,4 +1,4 @@
-// LINT_TAG B839527D6B4D85DC455FB67DCE9AD8DDE5919BE10B8A50E70E3B9F677A246DD5
+// LINT_TAG 8397664CD72D113390E3A7A522939F7ACB23BCDDE793A48F8818D5A1AD7484E0
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../.
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class TcManageIndentureConfigController extends TcManageIndentureController {
-    constructor (tcManageIndentureConfigService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super(tcManageIndentureConfigService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout );
+    constructor (tcManageIndentureConfigService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super(tcManageIndentureConfigService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
 
         this.tcManageIndentureConfigService = tcManageIndentureConfigService;
         this.dataService = dataService;

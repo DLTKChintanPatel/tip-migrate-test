@@ -1,4 +1,4 @@
-// LINT_TAG 26C393EA238B99480F0EBAF4D7A7B1A274E3F647DA11E26C6FCB942E92058880
+// LINT_TAG FFFBBF10E953F61C43F0DADDA445B7B97868FBCE203D01A31DA08BA450DF813F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,6 +27,8 @@ class ImportExportBuSettingsController extends ComponentController {
         super.activate();
 
         this.isScreenReadOnly = this.userData.menuAccessMap.ACfrmImportExportBuSettings332.accessType == 'E' ? false : "T";
+        this.moduleTypeValidationMapList = [];
+        this.isModuleEnabled = {};
         this.loadData();
 
         let self = this;
@@ -65,14 +67,19 @@ class ImportExportBuSettingsController extends ComponentController {
     }
 
     loadDefaultData() {
+        let moduleList = this.userData.clientModuleList;
+        moduleList.forEach(module => {
+            this.isModuleEnabled[module.name] = module.enabled;
+        });
+
         this.currentBuSettings = {
             "exportAcParameters":  "T",
-            "exportIpParameters":  "T",
-            "exportRiParameters":  "T",
-            "exportSnParameters":  "T",
-            "exportSpcParameters": "T",
-            "exportTmParameters":  "T",
-            "exportTcmParameters": "T",
+            "exportIpParameters":  this.isModuleEnabled.IP ? "T" : "F",
+            "exportRiParameters":  this.isModuleEnabled.RI ? "T" : "F",
+            "exportSnParameters":  this.isModuleEnabled.SN ? "T" : "F",
+            "exportSpcParameters": this.isModuleEnabled.SPC ? "T" : "F",
+            "exportTmParameters":  this.isModuleEnabled.TM ? "T" : "F",
+            "exportTcmParameters": this.isModuleEnabled.TCM ? "T" : "F",
             "includeUiConfig":     "T",
             "exportDataSegments":  "T"
         };
@@ -89,7 +96,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeName":          "AM_TYPES",
                 "elementType":       "dropdownMultiButtons",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly,
+                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.AM,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "amTypeList",
                 "bindValue":         "selectedAmTypes",
@@ -102,7 +109,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeName":          "APQ_TYPES",
                 "elementType":       "dropdownMultiButtons",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly,
+                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.APQ,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "apqTypeList",
                 "bindValue":         "selectedApqTypes",
@@ -115,7 +122,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeName":          "CA_TYPES",
                 "elementType":       "dropdownMultiButtons",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly,
+                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.CA,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "caTypeList",
                 "bindValue":         "selectedCaTypes",
@@ -128,7 +135,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeName":          "CH_TYPES",
                 "elementType":       "dropdownMultiButtons",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly,
+                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.CH,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "chTypeList",
                 "bindValue":         "selectedChTypes",
@@ -141,7 +148,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeName":          "DM_TYPES",
                 "elementType":       "dropdownMultiButtons",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly,
+                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.DM,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "dmTypeList",
                 "bindValue":         "selectedDmTypes",
@@ -154,7 +161,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeName":          "GT_TYPES",
                 "elementType":       "dropdownMultiButtons",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly,
+                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.GT,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "gtTypeList",
                 "bindValue":         "selectedGtTypes",
@@ -167,7 +174,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeName":          "IP_TYPES",
                 "elementType":       "dropdownMultiButtons",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly,
+                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.IP,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "ipTypeList",
                 "bindValue":         "selectedIpTypes",
@@ -180,7 +187,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeName":          "NC_TYPES",
                 "elementType":       "dropdownMultiButtons",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly,
+                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.NC,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "ncTypeList",
                 "bindValue":         "selectedNcTypes",
@@ -193,7 +200,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeName":          "FME_TYPES",
                 "elementType":       "dropdownMultiButtons",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly,
+                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.FME,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "fmeTypeList",
                 "bindValue":         "selectedFmeTypes",
@@ -206,7 +213,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeName":          "RSK_TYPES",
                 "elementType":       "dropdownMultiButtons",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly,
+                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.RSK,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "rskTypeList",
                 "bindValue":         "selectedRskTypes",
@@ -219,7 +226,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeName":          "SR_CATEGORIES",
                 "elementType":       "dropdownMultiButtons",
                 "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly,
+                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.SM,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "srCategoryList",
                 "bindValue":         "selectedSrCategories",
@@ -244,70 +251,89 @@ class ImportExportBuSettingsController extends ComponentController {
         this.prepareSrCategorySelector(data);
     }
 
+    addToModuleTypeValidationMapList(moduleCheckboxName, typeSelectionListName, errorMsgEntry) {
+        this.moduleTypeValidationMapList.push({
+            "moduleCheckboxName":    moduleCheckboxName,
+            "typeSelectionListName": typeSelectionListName,
+            "errorMsgEntry":         errorMsgEntry
+        });
+    }
+
     prepareAmTypeSelector(data) {
         this.uiDataSource.amTypeCheckBox = "F";
         this.uiDataSource.selectedAmTypes = [];
-        this.uiDataSource.amTypeList = lodash.get(data, "amTypeList", []);
+        this.uiDataSource.amTypeList = this.isModuleEnabled.AM ? lodash.get(data, "amTypeList", []) : [];
+        this.addToModuleTypeValidationMapList("amTypeCheckBox", "selectedAmTypes", "AM Types");
     }
 
     prepareApqTypeSelector(data) {
         this.uiDataSource.apqTypeCheckBox = "F";
         this.uiDataSource.selectedApqTypes = [];
-        this.uiDataSource.apqTypeList = lodash.get(data, "apqTypeList", []);
+        this.uiDataSource.apqTypeList = this.isModuleEnabled.APQ ? lodash.get(data, "apqTypeList", []) : [];
+        this.addToModuleTypeValidationMapList("apqTypeCheckBox", "selectedApqTypes", "APQ Types");
     }
 
     prepareCaTypeSelector(data) {
         this.uiDataSource.caTypeCheckBox = "F";
         this.uiDataSource.selectedCaTypes = [];
-        this.uiDataSource.caTypeList = lodash.get(data, "caTypeList", []);
+        this.uiDataSource.caTypeList = this.isModuleEnabled.CA ? lodash.get(data, "caTypeList", []) : [];
+        this.addToModuleTypeValidationMapList("caTypeCheckBox", "selectedCaTypes", "CA Types");
     }
 
     prepareChTypeSelector(data) {
         this.uiDataSource.chTypeCheckBox = "F";
         this.uiDataSource.selectedChTypes = [];
-        this.uiDataSource.chTypeList = lodash.get(data, "chTypeList", []);
+        this.uiDataSource.chTypeList = this.isModuleEnabled.CH ? lodash.get(data, "chTypeList", []) : [];
+        this.addToModuleTypeValidationMapList("chTypeCheckBox", "selectedChTypes", "CH Types");
     }
 
     prepareDmTypeSelector(data) {
         this.uiDataSource.dmTypeCheckBox = "F";
         this.uiDataSource.selectedDmTypes = [];
-        this.uiDataSource.dmTypeList = lodash.get(data, "dmTypeList", []);
+        this.uiDataSource.dmTypeList = this.isModuleEnabled.DM ? lodash.get(data, "dmTypeList", []) : [];
+        this.addToModuleTypeValidationMapList("dmTypeCheckBox", "selectedDmTypes", "DM Types");
     }
 
     prepareGtTypeSelector(data) {
         this.uiDataSource.gtTypeCheckBox = "F";
         this.uiDataSource.selectedGtTypes = [];
-        this.uiDataSource.gtTypeList = lodash.get(data, "gtTypeList", []);
+        this.uiDataSource.gtTypeList = this.isModuleEnabled.GT ? lodash.get(data, "gtTypeList", []) : [];
+        this.addToModuleTypeValidationMapList("gtTypeCheckBox", "selectedGtTypes", "GT Types");
     }
 
     prepareIpTypeSelector(data) {
         this.uiDataSource.ipTypeCheckBox = "F";
         this.uiDataSource.selectedIpTypes = [];
-        this.uiDataSource.ipTypeList = lodash.get(data, "ipTypeList", []);
+        this.uiDataSource.ipTypeList = this.isModuleEnabled.IP ? lodash.get(data, "ipTypeList", []) : [];
+        this.addToModuleTypeValidationMapList("ipTypeCheckBox", "selectedIpTypes", "IP Types");
     }
 
     prepareNcTypeSelector(data) {
         this.uiDataSource.ncTypeCheckBox = "F";
         this.uiDataSource.selectedNcTypes = [];
-        this.uiDataSource.ncTypeList = lodash.get(data, "ncTypeList", []);
+        this.uiDataSource.ncTypeList = this.isModuleEnabled.NC ? lodash.get(data, "ncTypeList", []) : [];
+        this.addToModuleTypeValidationMapList("ncTypeCheckBox", "selectedNcTypes", "NC Types");
     }
 
     prepareFmeTypeSelector(data) {
         this.uiDataSource.fmeTypeCheckBox = "F";
         this.uiDataSource.selectedFmeTypes = [];
-        this.uiDataSource.fmeTypeList = lodash.get(data, "fmeTypeList", []);
+        this.uiDataSource.fmeTypeList = this.isModuleEnabled.FME ? lodash.get(data, "fmeTypeList", []) : [];
+        this.addToModuleTypeValidationMapList("fmeTypeCheckBox", "selectedFmeTypes", "FME Types");
     }
 
     prepareRskTypeSelector(data) {
         this.uiDataSource.rskTypeCheckBox = "F";
         this.uiDataSource.selectedRskTypes = [];
-        this.uiDataSource.rskTypeList = lodash.get(data, "rskTypeList", []);
+        this.uiDataSource.rskTypeList = this.isModuleEnabled.RSK ? lodash.get(data, "rskTypeList", []) : [];
+        this.addToModuleTypeValidationMapList("rskTypeCheckBox", "selectedRskTypes", "RSK Types");
     }
 
     prepareSrCategorySelector(data) {
         this.uiDataSource.srCategoryCheckBox = "F";
         this.uiDataSource.selectedSrCategories = [];
-        this.uiDataSource.srCategoryList = lodash.get(data, "srCategoryList", []);
+        this.uiDataSource.srCategoryList = this.isModuleEnabled.SM ? lodash.get(data, "srCategoryList", []) : [];
+        this.addToModuleTypeValidationMapList("srCategoryCheckBox", "selectedSrCategories", "SR Categories");
     }
 
     onIncludeUiConfigValueChanged() {
@@ -402,8 +428,50 @@ class ImportExportBuSettingsController extends ComponentController {
         }
     }
 
+    isExportingAllowed() {
+        let allowed = false;
+        let returnFalse = false;
+        let modulesWithNoSelection = "";
+
+        if (this.currentBuSettings.exportAcParameters == "T" || this.currentBuSettings.exportIpParameters == "T" ||
+        this.currentBuSettings.exportRiParameters == "T" || this.currentBuSettings.exportSnParameters == "T" ||
+        this.currentBuSettings.exportSpcParameters == "T" || this.currentBuSettings.exportTcmParameters == "T" ||
+        this.currentBuSettings.exportTmParameters == "T") {
+            allowed = true;
+        }
+
+        this.moduleTypeValidationMapList.forEach(item => {
+            if (this.uiDataSource[item.moduleCheckboxName] == "T") {
+                if (this.uiDataSource[item.typeSelectionListName].length > 0) {
+                    allowed = true;
+                } else {
+                    returnFalse = true;
+                    modulesWithNoSelection = modulesWithNoSelection.concat(item.errorMsgEntry + ", ");
+                }
+            }
+        });
+
+        if (returnFalse) allowed = false;
+
+        if (!allowed) {
+            let warnMsg = "";
+            if (modulesWithNoSelection.length > 0) {
+                warnMsg = this.getVariMessage("EXPORT_SETTINGS_NO_RECORDS_SELECTED");
+                warnMsg = warnMsg.replace("%1%", modulesWithNoSelection.slice(0, modulesWithNoSelection.length - 2));
+            } else {
+                warnMsg = this.getVariMessage("EXPORT_SETTINGS_NO_PARAMETERS_OR_TYPES_SELECTED");
+            }
+            this.messageDialogBoxService.show(warnMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return allowed;
+    }
+
     // WIP, exporting BU settings
     exportBuSettings() {
+        if (!this.isExportingAllowed()) {
+            return;
+        }
+
         $log.info("Export BU Settings");
         let params = {
             ...this.currentBuSettings,

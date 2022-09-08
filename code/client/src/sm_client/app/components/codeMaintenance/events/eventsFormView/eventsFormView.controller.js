@@ -1,4 +1,4 @@
-// LINT_TAG 86CD367EFA73BB815610868712DF0E55828AE43B9F468DFF05BCC588CDAB0A46
+// LINT_TAG 606C4EBA3F23A97840D947E6C46342ADB142ECDD922EEFF0548B2D612B0978BA
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -79,6 +79,9 @@ class EventsFormViewController extends EventsController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#auditTrail').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 

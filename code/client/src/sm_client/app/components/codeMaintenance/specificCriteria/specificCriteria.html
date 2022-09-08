@@ -84,7 +84,7 @@
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].PART_REVISION}}</label>
             <input type="text" ng-model="vm.domain.headerData.partRevision" maxlength = "20" class="form-control"
-            ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.ipSetup.ignorePartRev =='T' || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off"
+            ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off"
             ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:5')" >
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
@@ -367,7 +367,7 @@
                             <label>{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" maxlength = "20" ng-disabled="vm.domain.ipSetup.ignorePartRev =='T'"
+                            <input type="text" class="form-control input-sm uppercase" maxlength = "20" 
                             ng-model="vm.newHeaderObj.partRevision"  capitalize="true"  name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:18')" />
                         </div>

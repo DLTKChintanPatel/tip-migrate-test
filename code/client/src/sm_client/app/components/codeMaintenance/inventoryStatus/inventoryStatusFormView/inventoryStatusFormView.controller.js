@@ -1,4 +1,4 @@
-// LINT_TAG 381AF840B923CEA772DC3179BA7D1B6F02D13622331D9CDAB106DD98C5F6C14F
+// LINT_TAG 1EB555738739AD7C8773D6CCF811A5982806D253C442D5BE6DA481414C4E881E
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -116,6 +116,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
             this.dfltOpnCntnrTransVal = true;
             this.alwTransAllocLabWorkOnly = false;
             this.defaultForTraceConfig = false;
+            this.preventUseExpiredMaterial = false;
         } else {
             this.inActive = this.getCheckBoxValue(this.record.inActive);
             this.preReleaseState = this.getCheckBoxValue(this.record.preReleaseState);
@@ -125,6 +126,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
             this.dfltOpnCntnrTransVal = this.getCheckBoxValue(this.record.dfltOpnCntnrTransVal);
             this.alwTransAllocLabWorkOnly = this.getCheckBoxValue(this.record.alwTransAllocLabWorkOnly);
             this.defaultForTraceConfig = this.getCheckBoxValue(this.record.defaultForTraceConfig);
+            this.preventUseExpiredMaterial = this.getCheckBoxValue(this.record.preventUseExpiredMaterial);
         }
     }
 
@@ -139,21 +141,22 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         //Update model
         this.timeout(() => {
             this.record = {
-                "title":                    '',
-                "status":                   'INV',
-                "desc":                     '',
-                "businessUnit":             this.userData.businessUnit,
-                "revisedBy":                this.userData.loginId,
-                "revisedAt":                '',
-                "defaultForNew":            'F',
-                "preventCheckOut":          'F',
-                "preventCheckIn":           'F',
-                "preReleaseState":          'F',
-                "dfltOpnCntnrTransVal":     'T',
-                "inActive":                 'F',
-                "rStatus":                  "A",
-                "alwTransAllocLabWorkOnly": "F",
-                'defaultForTraceConfig':    'F'
+                "title":                     '',
+                "status":                    'INV',
+                "desc":                      '',
+                "businessUnit":              this.userData.businessUnit,
+                "revisedBy":                 this.userData.loginId,
+                "revisedAt":                 '',
+                "defaultForNew":             'F',
+                "preventCheckOut":           'F',
+                "preventCheckIn":            'F',
+                "preReleaseState":           'F',
+                "dfltOpnCntnrTransVal":      'T',
+                "inActive":                  'F',
+                "rStatus":                   "A",
+                "alwTransAllocLabWorkOnly":  "F",
+                'defaultForTraceConfig':     'F',
+                'preventUseExpiredMaterial': 'F'
             };
 
             this.disabledState = {
@@ -224,6 +227,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         this.record.dfltOpnCntnrTransVal = this.dfltOpnCntnrTransVal ? 'T' : 'F';
         this.record.alwTransAllocLabWorkOnly = this.alwTransAllocLabWorkOnly ? 'T' : 'F';
         this.record.defaultForTraceConfig = this.defaultForTraceConfig ? 'T' : 'F';
+        this.record.preventUseExpiredMaterial = this.preventUseExpiredMaterial ? 'T' : 'F';
         this.record.rStatus = 'A';
         this.record.revisedAt = "";
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 44E61DDCC552CD5986EF72BC2FBB81B67C379A0B384EF682EFE9C4392AB3DD15
+// LINT_TAG 7B457321DCBAF56959A649BF4996DB0A21BBC6530EECC6AD4F82FC3C31C6C5B9
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -16,6 +16,8 @@ class gtInactiveToolsController extends CodeMaintenanceController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.record = {};
+        /* Initial reportType for download form selector (*.xls or *.pdf) */
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         this.activate();
     }
 
@@ -42,7 +44,8 @@ class gtInactiveToolsController extends CodeMaintenanceController {
     triggerReport() {
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         if (month >= 0) {
-            this.downloadReport();
+            this.domain.downloadReportScope = this;
+            angular.element('#downloadCommentsModel').modal('show');
         } else {
             this.scope.$emit("SET_WARNING_MESS", this.vari[0].ENTER_VALID_DATE_RANGE);
             angular.element('#warningMess').modal('show');
@@ -50,10 +53,9 @@ class gtInactiveToolsController extends CodeMaintenanceController {
     }
 
     downloadReport () {
-        let params = this.prepParamsForReport();
-        this.domain.downloadReportScope = undefined;
         angular.element('#downloadCommentsModel').modal('hide');
-        downloadFileFromServer('PUT', 'gt/gtInactiveTools', params);
+        downloadFileFromServer('PUT', 'gt/gtInactiveTools', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     prepParamsForReport () {
@@ -64,7 +66,8 @@ class gtInactiveToolsController extends CodeMaintenanceController {
             "stockRoom":       this.record.stockRoom || "",
             "businessUnit":    this.userData.businessUnit,
             "activeStatus":    this.record.activeStatus != undefined ? this.record.activeStatus ? 'A' : 'I' : null,
-            "showQuery":       this.record.showQuery
+            "showQuery":       this.record.showQuery,
+            "isReportTypePDF": this.domain.reportType.value == "PDF"
         };
 
         return params;

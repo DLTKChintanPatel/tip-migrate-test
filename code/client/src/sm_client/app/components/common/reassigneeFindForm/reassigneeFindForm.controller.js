@@ -1,4 +1,4 @@
-// LINT_TAG 77BB861AD57AA51C09512332069DD67C0188B3B0D595A164068EBF34040F5CA
+// LINT_TAG 5DE92A04AD34AAA113773C33F037DA9CDC8E792007A297D55B94ABE5C8563667
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -15,6 +15,9 @@ var viewLoginIdOnly = false;
 var multiSelect = false;
 var isApproval = false;
 var funcModule = "";
+var supplier = "";
+var siteCode = "";
+var includeInternalContact = false;
 var timeout;
 var thisScope;
 
@@ -45,6 +48,9 @@ class ReassigneeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#reassignModel').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.assigneeListGridConfig = this.getAssigneeListGridConfig();
         this.loginIdMRUValues = this.dataService.getMRUList("loginIdMRU");
@@ -127,6 +133,9 @@ class ReassigneeFindFormController {
         angular.element('#approvalGroupListTab').trigger('click');
         this.assigneeRowData = {};
         let apprGroup;
+        this.assigneeFindForm.supplier = supplier;
+        this.assigneeFindForm.siteCode = siteCode;
+        this.assigneeFindForm.includeInternalContact = includeInternalContact;
         if ( this.assigneeFindForm.loginId ) {
             this.dataService.addMRUEntry( "loginIdMRU", this.assigneeFindForm.loginId  );
         }
@@ -175,7 +184,7 @@ class ReassigneeFindFormController {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.loginId ? true : false;
                     });
-                /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */ 
+                /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */
                 } else if (fromModuleScreen == "PLANNING_APPROVAL_TYPE" && (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu == "F")) {
                     let currentBusinessUnit = this.userData.businessUnit;
                     this.assigneeListGridData = this.assigneeListGridData.filter(bu => bu.businessUnit == currentBusinessUnit);
@@ -974,7 +983,7 @@ class ReassigneeFindFormController {
     }
 }
 
-export function openReassignModal(parentType, pageScope, fromModule, showCCLoginFld) {
+export function openReassignModal(parentType, pageScope, fromModule, showCCLoginFld, supplierRestObj) {
     parentScope = pageScope;
     fromModuleScreen = fromModule;
     isApproval = false;
@@ -982,10 +991,15 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     thisScope.personOnlyFindForm = false;
     if (pageScope.userData.restrictSupplier) {
         thisScope.personOnlyFindForm =   true;
-        defaultContacts = pageScope.defaultContacts;
+        defaultContacts = pageScope.domain.defaultContacts;
         if (defaultContacts && defaultContacts.length > 0) {
             selectContact = defaultContacts[0].id;
         }
+    }
+    if (supplierRestObj) {
+        supplier = supplierRestObj.supplier;
+        siteCode = supplierRestObj.siteCode;
+        includeInternalContact = supplierRestObj.includeInternalContact;
     }
     thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
@@ -1094,9 +1108,9 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     thisScope.hideSearchOn = false;
     viewApprovalGroupOnly = approvalOnly;
     if (supplierRestObj) {
-        thisScope.assigneeFindForm.supplier = supplierRestObj.supplier;
-        thisScope.assigneeFindForm.siteCode = supplierRestObj.siteCode;
-        thisScope.assigneeFindForm.includeInternalContact = supplierRestObj.includeInternalContact;
+        supplier = supplierRestObj.supplier;
+        siteCode = supplierRestObj.siteCode;
+        includeInternalContact = supplierRestObj.includeInternalContact;
         thisScope.forceCloseOperationWhenNoData = supplierRestObj.forceCloseOperationWhenNoData;
     }
     if (approvalOnly) {

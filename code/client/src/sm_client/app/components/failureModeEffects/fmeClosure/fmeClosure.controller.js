@@ -1,4 +1,4 @@
-// LINT_TAG 267D72BCD4A480C15E9F7AADA9EBA4E21B799BC67F7C4666E3C6E765A44FC597
+// LINT_TAG 395EA1E6B0F30B7C6430450A8C55B8B87585712D9EFB95663A292895A946CC08
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -82,6 +82,7 @@ class FmeClosureController extends FailureModeEffectsController {
 
     initializeUILayout() {
         this.loadUILayout().then(()=> {
+            this.disableAllValidationIcons();
             this.initAttachmentBars();
             this.initUISortingOptions();
             this.assingViewDataSources( this.adminDrawerView, this.generalView );
@@ -450,10 +451,7 @@ class FmeClosureController extends FailureModeEffectsController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
-        if (this.isViewOnlyUIConfig()) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.generalView);
-        }
+
         if (this.isFromUIConfig && this.fmeTypeDomain) {
             [ ...this.generalView,
             ]
@@ -463,6 +461,12 @@ class FmeClosureController extends FailureModeEffectsController {
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
+        }
+    }
+    disableAllValidationIcons() {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.generalView);
         }
     }
 }

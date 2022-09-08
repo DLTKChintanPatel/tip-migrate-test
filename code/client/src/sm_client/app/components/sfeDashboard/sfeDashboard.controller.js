@@ -1,4 +1,4 @@
-// LINT_TAG 8C08FB146925B0AE42F257621EEEBB4D305FEBFB720FB6287CB40E70FF7F7D07
+// LINT_TAG 2859E8D8FA3B3EC9BF3B02621DE8E7467C1A07670381BE0F0ED71907885B015E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -145,6 +145,7 @@ class SfeDashboardController extends ComponentController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            this.loadOperatorGrid(e.rowIndex, 'operator');
         };
 
         gridConfig.onCellClick = (e) => {

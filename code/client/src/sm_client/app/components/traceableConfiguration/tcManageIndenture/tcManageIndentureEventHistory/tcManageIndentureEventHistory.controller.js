@@ -1,4 +1,4 @@
-// LINT_TAG 64C5468F6783A21B6C664993F33816CC798175310CA84A6EAC31BE1F214A3AFD
+// LINT_TAG ABF5D89B9DE7477E8B4FE69750B3A4B843375A9A29E916E11EB0C2F563666317
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, getAllSortOptions } from '../../../grid/grid.controller';
 
 class TcManageIndentureEventHistoryController extends TcManageIndentureController {
-    constructor (tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super(tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout);
+    constructor (tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super(tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService);
 
         this.tcManageIndentureEventHistoryService = tcManageIndentureEventHistoryService;
         this.traceableconfigurationdomain = traceableconfigurationdomain;
@@ -41,7 +41,9 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
                 'max-height': '100%'
             });
         });
-
+        $('#eventTypeModal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
         this.timeout(() => {
             this.reloadGrid();
         }, 0);

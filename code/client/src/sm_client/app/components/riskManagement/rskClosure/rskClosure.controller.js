@@ -1,4 +1,4 @@
-// LINT_TAG B641969C53C05B3F94FC2D17C993AFAADFBC4B60A830D23560DD8C22167248DA
+// LINT_TAG 5931CD3E10AD2B896061942B74439DCC4A6BF61AC95BA7069ED8EA6AEB83DAA
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -82,6 +82,7 @@ class RskClosureController extends RiskManagementController {
 
     initializeUILayout() {
         this.loadUILayout().then(()=> {
+            this.disableAllValidationIcons();
             this.initAttachmentBars();
             this.initUISortingOptions();
             this.assingViewDataSources( this.adminDrawerView, this.generalView );
@@ -450,10 +451,6 @@ class RskClosureController extends RiskManagementController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
-        if (this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.generalView);
-        }
         if (this.isFromUIConfig && this.rskTypeDomain) {
             [ ...this.generalView,
             ]
@@ -463,6 +460,12 @@ class RskClosureController extends RiskManagementController {
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
+        }
+    }
+    disableAllValidationIcons() {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.generalView);
         }
     }
 }

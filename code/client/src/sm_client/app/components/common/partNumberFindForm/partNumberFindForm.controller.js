@@ -1,4 +1,4 @@
-// LINT_TAG 92A25135898362D277B018AF8360C0A005EC27AE6C9207E67EE8C7FCF9F81E3B
+// LINT_TAG 37C300377B9A0D2A1273AB53E763258EA98FA20F732A8E332AF03A53CB626256
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -74,6 +74,9 @@ class PartNumberFindFormController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $(id).on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }
         this.partNumberQueryListGridData = [];

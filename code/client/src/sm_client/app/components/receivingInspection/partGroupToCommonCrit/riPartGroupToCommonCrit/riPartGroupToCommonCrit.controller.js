@@ -1,4 +1,4 @@
-// LINT_TAG 42894159358D796C5654AF363D32C2B3030354B45B085DA116C8C025FE5A4400
+// LINT_TAG E02D696C6C3FD338E9695A3BFE48D91F317F12169CA5D07B1E33153CC48337E9
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -94,6 +94,16 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             "mode":          'cell',
             "allowUpdating": !self.isScreenReadOnly,
         };
+
+        gridConfig['onInitialized'] = (e) =>{
+            if (!this.isNullOrEmpty(this.domain.partGroupToCommonRelationGridState)) {
+                if (!this.isNullOrEmpty(this.domain.riPartGroupToCommonCritListGridData)) {
+                    this.domain.partGroupToCommonRelationGridState.selectedRowKeys = this.domain.riPartGroupToCommonCritListGridData;
+                }
+                e.component.state(this.domain.partGroupToCommonRelationGridState);
+            }
+        };
+
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
@@ -124,6 +134,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                         self_.domain.partGroupCritList = items;
                     });
             }
+            this.domain.partGroupToCommonRelationGridState = e.component.state();
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -502,8 +513,10 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         };
         this.riPartGroupToCommonCritListGridData.push(newPartGroupToCommonCrit);
         this.refreshMapSource();
-        this.currentSelectedRecord = newPartGroupToCommonCrit;
-        this.changeSelectedRow();
+        let index = this.riPartGroupToCommonCritListGridData.length - 1;
+        this.currentSelectedRecord =  this.riPartGroupToCommonCritListGridData[index];
+        let datagrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
+        datagrid.selectRowsByIndexes(index);
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

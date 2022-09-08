@@ -91,6 +91,12 @@
                             {{ vm.vari[0].DEFAULT_FOR_TRACEABLE_CONFIGURATION_COMPLETION }}
                         </label>
                     </div>
+                    <div class="col-md-10">
+                        <label class="checkbox-inline">
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventUseExpiredMaterial" ng-disabled="vm.disabledState.inventoryStatusDesc"/>
+                            {{ vm.vari[0].PREVENT_USE_OF_EXPIRED_MATERIAL }}
+                        </label>
+                    </div>
                 </div>
             </div>
             <div class=" white-bk col-sm-6 col-md-6" style="padding:20px">
