@@ -1,4 +1,4 @@
-// LINT_TAG E8BB2E88AAA2F97BEE35A1BEBA696E68F393C6BDF3A2FEAF7F1E37825A252E20
+// LINT_TAG 7FF7BC41498CC36C283602E25EC5F3EC1A00AD310905D0A54F034010ACFED68F
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -49,12 +49,16 @@ public class SFEDashboardDAO extends BaseDAO {
             sql.append("ISNULL(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
             sql.append("case when ISNULL(W.OPERATION_HOURS,0) = 0 then 0 else \n");
             sql.append("CAST(Z.DURATION/(ISNULL(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
+            sql.append("CASE WHEN Z.MAX_CLOCKOUT='2999-12-31' THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
+            sql.append("ISNULL(W.OPERATION_HOURS,0) AS operationHours, \n");
             sql.append("ROW_NUMBER() OVER(PARTITION BY Z.LOGINID, AI.FIRSTNAME + ' ' + AI.LASTNAME ORDER BY Z.MAX_CLOCKIN DESC) AS RN \n");
         }
         else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("COALESCE(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
             sql.append("case when COALESCE(W.OPERATION_HOURS,0) = 0 then 0 else \n");
             sql.append("CAST(Z.DURATION/(COALESCE(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
+            sql.append("Z.MAX_CLOCKIN, CASE WHEN Z.MAX_CLOCKOUT=TO_DATE('2999-12-31', 'YYYY-MM-DD') THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
+            sql.append("COALESCE(W.OPERATION_HOURS,0) AS operationHours, \n");
             sql.append("ROW_NUMBER() OVER(PARTITION BY Z.LOGINID ORDER BY Z.MAX_CLOCKIN DESC) AS RN \n");
         }
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS W \n");
@@ -113,7 +117,8 @@ public class SFEDashboardDAO extends BaseDAO {
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             concatOperator = "||";
         }
-        sql.append("SELECT ai.loginId, ai.FIRSTNAME " + concatOperator + " ' ' " + concatOperator + " ai.LASTNAME as OPERATOR_NAME ,gwoos.OPERATION_CODE , gwoos.WORK_ORDER ,  gwo.PART_NUMBER, gwoos.STEP_ORDER, gwoos.STEP_ORDER_SUB, gwoos.OPERATOR \n" +
+        sql.append("SELECT ai.loginId, ai.FIRSTNAME " + concatOperator + " ' ' " + concatOperator + " ai.LASTNAME as OPERATOR_NAME ,gwoos.OPERATION_CODE , gwoos.WORK_ORDER ,  gwo.PART_NUMBER, gwoos.STEP_ORDER, gwoos.STEP_ORDER_SUB, gwoos.OPERATOR, \n" +
+                "gwoos.OPERATION_HOURS \n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS gwoos  \n" +
                 "INNER JOIN (\n" +
                 "    SELECT OPERATOR , MAX(STEP_SN) STEP_SN \n" +
@@ -146,6 +151,7 @@ public class SFEDashboardDAO extends BaseDAO {
                 record.setTimeSpentPercentage(BigDecimal.ZERO);
                 record.setDuration(BigDecimal.ZERO);
                 record.setStandard(BigDecimal.ZERO);
+                record.setOperationHours(element[7] != null ? ((BigDecimal) element[7]) : BigDecimal.ZERO);
                 operatorList.add(record);
                 alreadyIncludedLoginId.add((String) element[0]);
             }
@@ -176,6 +182,7 @@ public class SFEDashboardDAO extends BaseDAO {
                 record.setTimeSpentPercentage(BigDecimal.ZERO);
                 record.setDuration(BigDecimal.ZERO);
                 record.setStandard(BigDecimal.ZERO);
+                record.setOperationHours(BigDecimal.ZERO);
                 operatorList.add(record);
             }
         }
@@ -218,15 +225,18 @@ public class SFEDashboardDAO extends BaseDAO {
             sql.append("Z.DURATION , \n");
             sql.append("ISNULL(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
             sql.append("case when ISNULL(W.OPERATION_HOURS,0) = 0 then 0 else \n");
-            sql.append("CAST(Z.DURATION/(ISNULL(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA \n");
+            sql.append("CAST(Z.DURATION/(ISNULL(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
+            sql.append("ISNULL(W.OPERATION_HOURS,0) AS operationHours, \n");
         }
         else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("Z.MAX_CLOCKIN, CASE WHEN Z.MAX_CLOCKOUT=TO_DATE('2999-12-31', 'YYYY-MM-DD') THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
             sql.append("Z.DURATION , \n");
             sql.append("COALESCE(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
             sql.append("case when COALESCE(W.OPERATION_HOURS,0) = 0 then 0 else \n");
-            sql.append("CAST(Z.DURATION/(COALESCE(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA \n");
+            sql.append("CAST(Z.DURATION/(COALESCE(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
+            sql.append("COALESCE(W.OPERATION_HOURS,0) AS operationHours, \n");
         }
+        sql.append("W.BUSINESS_UNIT \n");
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS W \n");
         sql.append("INNER JOIN ( \n");
         sql.append("SELECT LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB,\n");
