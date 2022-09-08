@@ -31,7 +31,7 @@
                             <tipgrid 
                                 gridcontainer="vm.inspectionCriteriaGridContainer" 
                                 gridconfig="vm.assetsRecordedGridConfiguration" 
-                                results="vm.RICriteriaListData"
+                                results="vm.inspectionCriteriaListData"
                                 stategenericname="vm.inspectionCriteriaGenericName" 
                                 lang="vm.vari[0]" 
                                 pagescope="vm">
@@ -41,7 +41,7 @@
                     <div class="col-sm-4">
                         <label>{{ vm.vari[0].REQUIRED_TOOLS_LISTING }}</label>
                         <div style="height: 300px">
-                            <tipgrid gridcontainer="vm.assetsListingGridContainer" gridconfig="vm.RIToolListingGridConfiguration"
+                            <tipgrid gridcontainer="vm.assetsListingGridContainer" gridconfig="vm.assetListingGridConfiguration"
                                 results="vm.requiredAssetListingData" gridcanedit="false" lang="vm.vari[0]" pagescope="vm">
                             </tipgrid>
                         </div>
@@ -61,8 +61,8 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-10" style="height: 300px">
-                        <tipgrid gridcontainer="vm.assetsRecordedGridContainer" gridconfig="vm.riToolUsageGridConfiguration"
-                            results="vm.criteriaAssetRecordedData" gridcanedit="false" lang="vm.vari[0]" pagescope="vm">
+                        <tipgrid gridcontainer="vm.assetsRecordedGridContainer" gridconfig="vm.assetRecordedGridConfiguration"
+                            results="vm.assetRecordedGridData" gridcanedit="false" lang="vm.vari[0]" pagescope="vm">
                         </tipgrid>
                     </div>
                 </div>

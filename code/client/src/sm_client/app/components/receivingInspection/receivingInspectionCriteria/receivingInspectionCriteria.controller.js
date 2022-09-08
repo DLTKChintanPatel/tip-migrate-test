@@ -1,4 +1,4 @@
-// LINT_TAG 1DAC1B4B1822A329DA7F3A0D200B0B6661D1F30FF42C67101FBB5598AE40EB6E
+// LINT_TAG 7547B386CBCB36616846FED769181C1428699DB0B8B7F26A5F9BD02EDF943E74
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3487,7 +3487,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     openAssetUsageEntryModal() {
-        openAssetUsageEntry(this);
+        openAssetUsageEntry(this, "RI");
     }
 }
 

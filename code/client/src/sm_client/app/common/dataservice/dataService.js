@@ -1,4 +1,4 @@
-// LINT_TAG 1A0A5E1E13FE8129E1A543D198F3FC9A6E9E3C920012609523339053AD551FE1
+// LINT_TAG 8F157EB9F8B247EA22602BF8C97A5EDC5373385EE7D184C973167B37E44F3AF5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11161,6 +11161,30 @@ class DataService {
 
     deleteMultipleToolUsage(params) {
         return this.doPut("ri/deleteMultipleToolUsage", params);
+    }
+
+    ipSaveToolList(params) {
+        return this.doPut('IPInspection/saveToolList', params, true);
+    }
+
+    ipDeleteToolList(params) {
+        return this.doPut('IPInspection/deleteToolList', params, true);
+    }
+
+    gtSaveToolList(params) {
+        return this.doPut('GTInspection/saveToolList', params, true);
+    }
+
+    gtDeleteToolList(params) {
+        return this.doPut('GTInspection/deleteToolList', params, true);
+    }
+
+    getGtAssteRecordedHistList(params) {
+        return this.doPut('gt/assetsRecordedHistList', params, true);
+    }
+
+    getIpAssteRecordedHistList(params) {
+        return this.doPut('ip/assetsRecordedHistList', params, true);
     }
 
     static factory($q, $http, restService) {
