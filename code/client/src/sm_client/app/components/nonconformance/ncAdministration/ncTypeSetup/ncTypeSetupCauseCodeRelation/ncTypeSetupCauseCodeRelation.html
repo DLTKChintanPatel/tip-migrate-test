@@ -1,64 +1,49 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">   
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <div class="row margin-btn-rows" style="margin-bottom: 5px">
-                <div class=" col-md-12 col-sm-12">
-                    <div class="float-left">
-                            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"
-                                    ng-click="vm.openMultiSelectCauseCodeFindForm()">
-                                    {{ vm.vari[0].INSERT_MULTIPLE }}
-                            </button>
-                    </div>
-                    <div class="pull-right">
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"
-                            ng-click="vm.addRow()">
-                            <i class="glyphicon glyphicon-plus noMargin"></i>
-                        </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isGridDataModified  || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"
-                            ng-click="vm.deleteData()">
-                            <i class="glyphicon glyphicon-minus noMargin"></i>
-                        </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid"
-                            ng-click="vm.saveData(vm.ncTypeCauseCodeRelationList)">
-                            <i class="glyphicon glyphicon-ok noMargin"></i>
-                        </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid"
-                            ng-mousedown="vm.cancelChange()">
-                            <i class="glyphicon glyphicon-remove noMargin"></i>
-                        </button>
-                    </div>
-                </div>
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="repor">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <!-- Remove if not necessary -->
+            <button class="btn btn-md btn-sm btn-primary ng-binding"
+                [disabled]="relationIsScreenReadOnly || domain.relationDataEdited"
+                (click)="insertMultipleRelation()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" attr.title="{{vari[0].NEW}}"
+                    [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].DELETE}}"
+                    [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
+                    (click)="openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].SAVE}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="saveRelationChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].CANCEL}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="cancelRelationChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
             </div>
-            <tipgrid 
-                gridcontainer= "vm.ncTypeCauseCodeRelationListGridContainer" 
-                gridconfig= "vm.ncTypeCauseCodeRelationListGridConfig" 
-                results= "vm.ncTypeCauseCodeRelationList" 
-                gridcanedit= "vm.gridCanEdit"
-                stategenericname= "vm.ncTypeCauseCodeRelationListGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.ncTypeCauseCodeRelationListGridContainer]" 
-                lang= "vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate= "vm.saveGridConfigOkClick"
-                deletestate= "vm.onGridConfigDeleteClick"
-                pagescope= "vm">
-            </tipgrid>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid-angular #ncTypeSetupCauseCodeRelationGrid 
+                [gridContainer]="gridContainer" 
+                [gridConfig]="gridConfig"
+                [results]="gridData" 
+                [stateGenericName]="gridContainerGenericName" 
+                [gridHelper]="gridHelper"
+                [lang]="vari[0]" 
+                [templates]="[]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
 
-
- <tipcausecodefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcausecodefindform>
-    
-<!-- Warning Modal -->
-<div class="modal" id="causeCodeWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+<tip-cause-code-find-form [lang]="vari[0]" (onOkClicked)="causeCodeFindFormGridMutipleClickOK($event)" ></tip-cause-code-find-form>
