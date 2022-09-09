@@ -11452,4 +11452,8 @@ RE_EVALUATION_REQUIRED = Re-Evaluation Required
 THE_INVENTORY_ITEM_NUMBER_CANNOT_BE_TRANSACTED_WITH_NO_SHELF_LIFE_EXPIRATION_DATE_WITH_A_PRE_RELEASE_NUMBER_ENTERED_AUTHORIZING_THE_USE = The Inventory Item Number cannot be transacted with no Shelf Life Expiration Date with a Pre Release Number entered authorizing the use
 REMAINING_ROOM_MINUTES_AT_CURE = Remaining Room Minutes at Cure
 A_RE_EVALUATION_RISK_RATIO_IS_REQUIRED= A Re-Evaluation Risk Ratio is Required
+AGENT_ADMINISTRATION=Agent Administration
+INTERFACE_AGENT_ADMINISTRATOR=Interface Agent Admistrator
+AGENT_ADMINISTRATION_DESC=Interface Agents can be enabled or disabled below.
+
 

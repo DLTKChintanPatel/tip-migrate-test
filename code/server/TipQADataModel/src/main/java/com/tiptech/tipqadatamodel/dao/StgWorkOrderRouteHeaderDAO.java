@@ -1,4 +1,4 @@
-// LINT_TAG B177E7E5A9D6CA0D8AD072CC3E4C9FA5A5E3AD63BD8729DDDA3BE7174695798C
+// LINT_TAG 4C71718CD24845BE7697F83EF59515F891D591C8E2E177C74817D2991A5D9B1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,6 +83,8 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order Route Header: " + stgWorkOrderRouteHeader.getWorkOrder(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgWorkOrderRouteHeader, logs);
             }
             response = true;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 7DE6FDEEA8B4089D734A1A5F92507C896E50C15950BB6D85134BB4FF5C4582B3
+// LINT_TAG C73408CA74A1E1330CBAEE6C1E5757D781D1E5C80C8CE7F3DE79D2D24F08705A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -419,20 +419,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
         } finally {
-            status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-            logger.log(Level.DEBUG, "GAGENT Status is :"+status);
-            if (status != null &&
-                    ( EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) 
-                            || EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus()))
-            ) {
-                String scheduleType = AgentUtil.getScheduleType(agentInfo);
-                String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
-                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentUTCDate()));
-                status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-                status.setLastRunTime(dateUtils.getCurrentUTCDate());
-                logger.log(Level.DEBUG, "UPDATED GAGENT Status is :"+status);
-                agentStatusDAO.update(status);
-            }
+            interfaceService.updateAgentsStatus(agentInfo);
         }
         return response;
     }

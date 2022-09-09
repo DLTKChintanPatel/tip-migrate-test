@@ -1,4 +1,4 @@
-// LINT_TAG FD0F7982FB80BE27F93A79629CB56A2F3FC95EB291CF1AF9FC47F7ECAA0A7662
+// LINT_TAG B80453D15F8D371F18C278D3BEAB75F6A85C2852CE57D5C2ABFD09A406F5CE9B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -23,6 +23,7 @@ public class AcPwadmin  extends DomainBase implements Pwadmin {
      private String alwAccessConfigureSchema;
      private String alwApplyView;
      private String alwPreviewViewResults;
+     private String interfaceAgentAdministrator;
 //     private Long personnelAccess;
 
     public AcPwadmin() {
@@ -129,7 +130,15 @@ public class AcPwadmin  extends DomainBase implements Pwadmin {
     public void setAlwPreviewViewResults(String alwPreviewViewResults) {
         this.alwPreviewViewResults = alwPreviewViewResults;
     }
-    
+
+    public String getInterfaceAgentAdministrator() {
+        return interfaceAgentAdministrator;
+    }
+
+    public void setInterfaceAgentAdministrator(String interfaceAgentAdministrator) {
+        this.interfaceAgentAdministrator = interfaceAgentAdministrator;
+    }
+
     @Override
     public String toString() {
         return "AcPwadmin{" + "acPwadminPk=" + acPwadminPk + ", securityGroup=" + securityGroup + ", businessUnit=" + businessUnit + ", alwFullOrLimitedLoginEdit=" + alwFullOrLimitedLoginEdit + ", alwApprScheduleRecPurge=" + alwApprScheduleRecPurge + '}';

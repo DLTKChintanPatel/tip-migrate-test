@@ -1,4 +1,4 @@
-// LINT_TAG 52F8CD5D6574D9495DEDB9C7EFDEA1FC6194CE9B25AD1656F21D281B40B6CAD8
+// LINT_TAG 7593A70F3D130DF364E3A45E8820C29F1AC62EBE1FDAE802EB16DAE9A2B566E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GAgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
@@ -18,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.dto.AgentAdministrationDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentMaintenanceGridDataQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DxDataGridCustomSourceSortDTO;
@@ -73,7 +75,7 @@ import java.util.Objects;
  */
 @Repository(value = "InterfaceDAO")
 @Transactional
-public class InterfaceDAO {
+public class InterfaceDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(InterfaceDAO.class);
 
@@ -602,6 +604,8 @@ public class InterfaceDAO {
             sql.append("V.REVISED_BY, ");
             sql.append("V.DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V");
+            sql.append(" Left join G_AGENT_OPTIONS aop ");
+            sql.append(" on aop.AGENT_OPTIONS_PK = V.AGENT_OPTIONS_PK ");
             sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
             sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");
             sql.append(" AND EX_BU.BUSINESS_UNIT_REV = (select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT WHERE BUSINESS_UNIT = V.BUSINESS_UNIT) ");
@@ -625,6 +629,8 @@ public class InterfaceDAO {
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V");
+            sql.append(" Left join G_AGENT_OPTIONS aop ");
+            sql.append(" on aop.AGENT_OPTIONS_PK = V.AGENT_OPTIONS_PK ");
             sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
             sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");
             sql.append(" AND EX_BU.BUSINESS_UNIT_REV = (select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT WHERE BUSINESS_UNIT = V.BUSINESS_UNIT) ");
@@ -654,6 +660,8 @@ public class InterfaceDAO {
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append("from G_AGENT_STATUS_V V");
+            sql.append(" Left join G_AGENT_OPTIONS aop" );
+            sql.append(" on aop.AGENT_OPTIONS_PK = V.AGENT_OPTIONS_PK ");
             sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
             sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");
             sql.append(" AND EX_BU.BUSINESS_UNIT_REV = (select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT WHERE BUSINESS_UNIT = V.BUSINESS_UNIT) ");
@@ -663,7 +671,7 @@ public class InterfaceDAO {
             sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
         }
 
-
+        sql.append("   and aop.ENABLE_AGENT = 'T' ");
         if (mrpType != null) {
             sql.append("  and V.SERVICE_TYPE = :mrpType ");
         }
@@ -711,7 +719,7 @@ public class InterfaceDAO {
         return response;
     }
 
-    public AgentInfoDTO getAgentsInfoByStatusPk(long pk) throws SQLException, IOException {
+    public List<AgentInfoDTO> getAgentsInfoByStatusPk(List<Long> pk) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -731,7 +739,7 @@ public class InterfaceDAO {
         sql.append("REVISED_BY, ");
         sql.append("DATE_REVISED ");
 		sql.append("from G_AGENT_STATUS_V ");
-		sql.append("where AGENT_STATUS_PK = :agentStatusPk ");
+		sql.append("where AGENT_STATUS_PK IN (:agentStatusPk) ");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -743,9 +751,8 @@ public class InterfaceDAO {
             String tableName = getTableName(dto.getAgentType());
             dto.setLastImportDate(getHostLastImportDateForDTO(dto, tableName, dto.getBusinessUnit()));
             response.add(dto);
-        }    
-
-        return response == null || response.isEmpty() ? null : response.get(0);
+        }
+        return response;
     }
     
     public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws Exception {
@@ -1535,5 +1542,38 @@ public class InterfaceDAO {
         Root<GAgentServers> root = criteria.from(GAgentServers.class);
         criteria.select(root).where(builder.in(root.get("agentServer")).value(agentServers));
         return session.createQuery(criteria).getResultList();
+    }
+
+    public List<AgentAdministrationDTO> getAgentsAdministrationInfo(String businessUnit, String serviceType) {
+        List<AgentAdministrationDTO> response = new ArrayList();
+
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select agop.AGENT_OPTIONS_PK, \n");
+        sql.append("agop.ENABLE_AGENT, \n");
+        sql.append("agsv.AGENT_TYPE, \n");
+        sql.append("agsv.AGENT_STATUS_PK\n");
+        sql.append("from G_AGENT_OPTIONS agop \n");
+        sql.append("Left Join G_AGENT_STATUS_V agsv \n");
+        sql.append("on agop.AGENT_OPTIONS_PK=agsv.AGENT_OPTIONS_PK \n");
+        sql.append("where BUSINESS_UNIT = :businessUnit \n");
+        sql.append("  and SERVICE_TYPE = :serviceType \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serviceType", serviceType);
+
+        List<Object[]> agentAdministrationQueryList = query.list();
+        for (Object[] queryResult : agentAdministrationQueryList) {
+            AgentAdministrationDTO dto = new AgentAdministrationDTO(queryResult);
+            response.add(dto);
+        }
+        return response;
+    }
+    public List<GAgentOptions> getGAgentOptions(List<Long> agentOptionsPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "agentOptionsPk", agentOptionsPk));
+        return queryList(GAgentOptions.class, conditions);
     }
 }
