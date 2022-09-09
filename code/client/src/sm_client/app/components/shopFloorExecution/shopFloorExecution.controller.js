@@ -1,4 +1,4 @@
-// LINT_TAG 3B366B3C504F1F4D875CA8166B1B98B11D34F1A7F82EBED85C5558E7232F47BC
+// LINT_TAG BFE942D77A434410F58CF9A642CBFEC9DD818A5FCD6C6CB65DA6EBB74C99D2F2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13277,7 +13277,7 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    selectInventoryItemNumber () {
+    selectInventoryItemNumber (bypassTransOut) {
         if (this.isNullOrEmpty(this.selectedInventoryItemNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P') {
             this.domain.messageDialogBoxService.show(this.vari[0].AN_INVENTORY_NUMBER_IS_REQUIRED_TO_BE_ENTERED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.openInventoryItemNumberPrompt();
@@ -13312,6 +13312,22 @@ class ShopFloorExecutionController extends ComponentController {
                             this.openInventoryItemNumberPrompt();
                         });
                         return;
+                    }
+
+                    let transOut = false;
+                    for (let row of inventoryList) {
+                        if (row.status == "OUT") {
+                            transOut = true;
+                        }
+                    }
+                    if (!transOut && !bypassTransOut) {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.selectInventoryItemNumber(true);
+                            } else {
+                                return;
+                            }
+                        }));
                     }
                     // if (lotCodeList.indexOf(this.currentSelectedTransactionModalRecord.lotNumber) == -1) {
                     //     this.domain.messageDialogBoxService.show(this.getVariMessage('LOT_CODE_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -14873,6 +14889,10 @@ class ShopFloorExecutionController extends ComponentController {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || (!this.isCustomElementEdited
             && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther
             || this.priorStepIncomplete();
+    }
+
+    disableShopDataNavigation() {
+        return this.isCustomElementEdited || this.domain.isBatchRecordEdited;
     }
 
     disableSelectSerialOp() {

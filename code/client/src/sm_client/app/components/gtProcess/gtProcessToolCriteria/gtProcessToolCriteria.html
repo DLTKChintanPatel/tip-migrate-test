@@ -11,7 +11,7 @@
                 <!-- <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button> -->
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.viewOnlyUser || !vm.hasCurrentSkillValidationPassed()" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.viewOnlyUser || !vm.hasCurrentSkillValidationPassed()" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.viewOnlyUser" ng-click="vm.gtRecordToolsClick()" data-toggle="modal" data-target="#gtProcessRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.viewOnlyUser" ng-click="vm.openAssetUsageEntryModal()"> {{ vm.vari[0].RECORD_TOOLS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-attr-title="{{vm.vari[0].VIEW_OVERRIDE}}" ng-click="vm.openSkillLevelOverride()" ng-disabled="!vm.selectedCriteria || vm.screenViewOnly">{{vm.vari[0].VIEW_OVERRIDE}}</button>
             </div>
         </div>
@@ -228,84 +228,6 @@
     </div>
 </div>
 
-<!-- Record Tools Modal -->
-<div class="modal" id="gtProcessRecordTools" style="overflow: auto;" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 30px !important; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="row">
-                    <div class="col-sm-5">
-                        <h5 class="modal-title text-left">{{vm.vari[0].TOOL_USAGE_ENTRY }}</h5>
-                    </div>   
-                </div>          
-            </div>
-            <div class="modal-body">
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-2">
-                        <label for="txtToolNumber">{{vm.vari[0].ASSET_NUMBER }}:</label>
-                    </div>
-                    <div class="col-sm-8">
-                        <input type="text" class=" form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated "
-                        capitalize="true" name="txtToolNumber" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:9')" >
-                        <span ng-click="vm.openAssetNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                            class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                        <!-- || vm.recordIsViewOnly -->
-                    </div>
-                    <div class="col-sm-1">
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" >{{vm.vari[0].ADD }}</button> 
-                        <!-- ng-disabled="vm.recordIsViewOnly" -->
-                    </div>
-                </div> 
-                <div class="row">
-                    <div class="col-xs-12">
-                        <tipgrid 
-                            gridcontainer= "vm.gtCriteriaGridContainer" 
-                            gridconfig= "vm.gtToolCriteriaGridConfigForTool" 
-                            results= "vm.gtToolCriteriaGridData" 
-                            gridcanedit= "vm.gtToolCriteriagridCanEdit"
-                            lang= "vm.vari[0]"
-                            pagescope= "vm">
-                        </tipgrid>
-                    </div>
-                </div>   
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-12">
-                        <tipgrid 
-                            gridcontainer= "vm.gtToolUsageGridContainer" 
-                            gridconfig= "vm.gtToolUsageGridConfiguration" 
-                            results= "vm.criteriaToolUsageData" 
-                            gridcanedit= "false"
-                            lang= "vm.vari[0]"
-                            pagescope= "vm">
-                        </tipgrid>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-12">
-                        <label>Required Tools Listing</label>
-                        <tipgrid
-                         gridcontainer="vm.gtToolListingGridContainer"
-                         gridconfig="vm.gtRequiredToolListingGridConfiguration"
-                         results="vm.reqToolListingData"
-                         gridcanedit="false"
-                         lang="vm.vari[0]"
-                         pagescope="vm">
-                        </tipgrid>
-                    </div>
-                </div>
-           </div>
-           <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteToolNumEntered()" >{{vm.vari[0].DELETE_SELECTED_TOOLS }}</button>
-                <!-- ng-disabled="vm.recordIsViewOnly" -->
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" >{{vm.vari[0].OK }}</button>
-           </div>
-        </div>
-    </div>
-</div>
-
  <!-- Warning Yes/No Modal  -->
  <div class="modal2" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
@@ -376,3 +298,4 @@
 <tipassetnumberfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.assetNumberFindForm" pagescope='vm'></tipassetnumberfindform>
 <tipskillvalidation lang='vm.vari[0]' ng-if="vm.findFormLoaded.skillValidation" pagescope='vm'></tipskillvalidation>
 <tipskillleveloverridemodal lang='vm.vari[0]' ng-if="vm.findFormLoaded.skillLevelOverrideModal" pagescope='vm'></tipskillleveloverridemodal>
+<tipcritassetusageentry lang='vm.vari[0]' pagescope='vm'></tipcritassetusageentry>
