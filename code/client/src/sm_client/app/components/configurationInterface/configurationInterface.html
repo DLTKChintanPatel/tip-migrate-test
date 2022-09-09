@@ -25,7 +25,7 @@
                             </div>
                             <div class="col-md-4" style="padding-top:10px">
                                 <label class="switch">
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly"
+                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                         ng-model="agents.agentStatusValue" ng-true-value="'Active'"
                                         ng-false-value="'Stopped'" ng-change="vm.changeAgentStatus(agents)" />
                                     <span class="slider round" style="color: #6A759B;"></span>
@@ -50,7 +50,7 @@
                             </div>
                             <div class="col-md-4" style="padding-top:10px">
                                 <label class="switch">
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly"
+                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                         ng-model="agents.agentStatusValue" ng-true-value="'Active'"
                                         ng-false-value="'Stopped'" ng-change="vm.changeAgentStatus(agents)" />
                                     <span class="slider round" style="color: #6A759B;"></span>
@@ -143,7 +143,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-12 text-right">
                     <button class="btn btn-default" ng-show="vm.domain.runOnceEnabled"
-                        ng-disabled="vm.screenIsViewOnly || vm.objectIsEmpty(vm.domain.currentSelectedAgent) || vm.domain.currentSelectedAgent.agentStatus != 'Stopped'"
+                        ng-disabled="vm.domain.disableAgent || vm.screenIsViewOnly || vm.objectIsEmpty(vm.domain.currentSelectedAgent) || vm.domain.currentSelectedAgent.agentStatus != 'Stopped'"
                         ng-click="vm.runOnce()">{{vm.vari[0].RUN_ONCE}}</button>
                 </div>
             </div>

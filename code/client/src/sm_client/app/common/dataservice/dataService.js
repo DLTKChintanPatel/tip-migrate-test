@@ -1,4 +1,4 @@
-// LINT_TAG F9FACF53B7456E3ED868409653C0F2936CB76D98EFD964A64A3079E20509251D
+// LINT_TAG 714FD1169CB12CD6EA209A24D40DF8E12EDD494A0E1B7095FB2028F8F02BF2A2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11145,6 +11145,18 @@ class DataService {
 
     removeAgentServers(params) {
         return this.doPut('interface/removeAgentServers', params);
+    }
+
+    getAgentsAdministrationInfo(params) {
+        return this.doPut('interface/getAgentsAdministrationInfo', params);
+    }
+
+    saveAgentsAdministrationInfo(params) {
+        return this.doPut('interface/saveAgentsAdministrationInfo', params);
+    }
+
+    getAgentsEnableDisableCondition(params) {
+        return this.doPut('interface/getAgentsEnableDisableCondition', params);
     }
 
     static factory($q, $http, restService) {

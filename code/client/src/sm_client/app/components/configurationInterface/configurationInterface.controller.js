@@ -1,4 +1,4 @@
-// LINT_TAG 8B62F46142D73088E53127CED2B08E11893F6B5A5B3DFDB9AD7C985B28D845EE
+// LINT_TAG 1169F007501A55323D00F0574612DFE1668F4E73609197AF71CEF2C8B5422211
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -105,6 +105,9 @@ class configurationInterfaceController extends ComponentController {
         if (!this.domain.recordEdited) {
             let params = agent;
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType && row.interfaceType == agent.interfaceType)[0];
+            this.enableOrDisableAgent().then((enableDisableAgent) => {
+                this.domain.disableAgent = (enableDisableAgent == 'F') ? true : false;
+            });
             let nameToUrl = {
                 "agentLog":          'app.configurationinterface.agentlog',
                 "schedule":          'app.configurationinterface.schedule',
@@ -220,6 +223,20 @@ class configurationInterfaceController extends ComponentController {
         return this.domain.currentSelectedAgent &&
              this.domain.currentSelectedAgent.interfaceType &&
              this.domain.currentSelectedAgent.interfaceType.includes('TOQA');
+    }
+
+    enableOrDisableAgent() {
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "agentOptionsPk": this.domain.currentSelectedAgent.agentOptionsPk
+        };
+        return this.dataService.getAgentsEnableDisableCondition(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                return data.data.enableAgent;
+            }
+        });
     }
 }
 export default configurationInterfaceController;

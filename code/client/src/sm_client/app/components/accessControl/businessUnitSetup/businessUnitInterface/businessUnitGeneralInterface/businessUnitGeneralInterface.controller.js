@@ -1,5 +1,6 @@
-// LINT_TAG EC8793957C8615FD5CCD386B6B6FBE3F3E32A8C59C80AAD1A4237120C444F410
+// LINT_TAG DF961965D3E98D1FF70A4630316EF7EED8A2749D45E3F8CC029AE41BD41D436F
 'use strict';
+import lodash from 'lodash';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -14,6 +15,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.interfaceProfiles = [];
         this.srCategoryList = [];
         this.ipTypeCodeList = [];
+        this.agentAdministrationInfoList = [];
         this.acPwadmin = {};
         this.isProfileEditable = true;
         this.allowProfileAdd = true;
@@ -789,6 +791,46 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 }
             });
         }
+    }
+    openAgentAdministrationModal(queryData) {
+        if (!queryData) {
+            return;
+        }
+        let params = {
+            "businessUnit": queryData.businessUnit,
+            "serviceType":  queryData.mrpType
+        };
+
+        this.dataService.getAgentsAdministrationInfo(params).then(data => {
+            if (data.data.agentAdministrationInfoList) {
+                this.agentAdministrationInfoList = data.data.agentAdministrationInfoList;
+            } else {
+                this.agentAdministrationInfoList = [];
+            }
+            angular.element("#agentAdministrationModal").modal("show");
+        });
+    }
+
+    saveAgentAdministration() {
+        let params = {
+            "businessUnit":                this.userData.businessUnit,
+            "agentAdministrationInfoList": []
+        };
+        lodash.forEach(this.agentAdministrationInfoList, (element)=> {
+            params.agentAdministrationInfoList.push({
+                "agentOptionsPk": element.agentOptionsPk,
+                "enableAgent":    element.enableAgent,
+                "agentType":      element.agentType,
+                "agentStatusPk":  element.agentStatusPk
+            });
+        });
+        this.dataService.saveAgentsAdministrationInfo(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                angular.element("#agentAdministrationModal").modal("hide");
+            }
+        });
     }
 }
 

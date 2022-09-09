@@ -1,4 +1,4 @@
-// LINT_TAG 2F677FBE9176E32F430F4F8C01A0810F56145925F5F99F4C487CB7DF23D772E8
+// LINT_TAG 2FD2AAD5E7E56CD07D345F035DEA861F18B9ECBE4AB97B175E99E0215EF53643
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -187,7 +187,7 @@ class maintainenceController extends configurationInterface {
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": !this.screenIsViewOnly,
+            "allowUpdating": !this.screenIsViewOnly && !this.domain.disableAgent,
         };
         if (agent != this.agentGrids[0].grid) {
             gridConfig.columnChooser = {
