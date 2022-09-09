@@ -1,4 +1,4 @@
-// LINT_TAG 8AB253609DD3E7A212DCD388640DAB6BF0062C8AA2365FCD0D842BA76AA1EE52
+// LINT_TAG 92C0BA0DD500E391CECC9AE5F7E7E90D54854F4078578D94B879B20F3C0BB11A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1683,6 +1683,7 @@ public class TCMInventoryMasterService {
         sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId")
 //                .add("AND")
 //                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
+                .add(" AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ")
                 .add(" AND TCM_TRANSACTION.BUSINESS_UNIT = :businessUnit ");
         MaterialInfoResponseDTO response = new MaterialInfoResponseDTO();
         Session session = sessionFactory.openSession();

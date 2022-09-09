@@ -1,4 +1,4 @@
-// LINT_TAG 141C1F28148F22CE1A29CDEE8E83D82001850F12C9D9EBFA8F725C08F6A26D65
+// LINT_TAG BA637450526DFFC4A268902BFCE38B40F5C5246062D920A8C0FDFA0230B523C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -558,8 +558,14 @@ public class ApprovalGroupService {
             group.setRStatus(req.getRStatus());
         }
         if(req.getForceLoginidUse().equalsIgnoreCase("T")) {
-            if (!hasLoginIdInApproval(req.getApprovalGroup(),req.getBusinessUnit())) {
-                response.setMessage("CANNOT_FORCE_LOGINID_TO_BE_USED");
+            boolean apprInSecurity = apprAssociatedToSecurity(req.getApprovalGroup(), req.getBusinessUnit());
+            if (!apprInSecurity) {
+                response.setMessage("CANNOT_FORCE_LOGIN_ID_TO_BE_USED_SECURITY");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            if (apprInSecurity && !hasLoginIdInApproval(req.getApprovalGroup(),req.getBusinessUnit())) {
+                response.setMessage("CANNOT_FORCE_LOGIN_ID_TO_BE_USED");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             } else {
                 boolean res = gApprovalGroupsDAO.saveGAppGroups(group, req.isIsCreating());
@@ -570,6 +576,15 @@ public class ApprovalGroupService {
             response.setSuccess(res);
         }
         return response;
+    }
+
+    public boolean apprAssociatedToSecurity(String approvalGroup, String businessUnit) {
+        boolean isAssociated = false;
+        List<GSecToApprGrp> gSecToApprList = securityDao.getSecGrpAssociatedToApprovalGrp(approvalGroup, businessUnit);
+        if(!isNull(gSecToApprList) && !gSecToApprList.isEmpty()) {
+            isAssociated = true;
+        }
+        return isAssociated;
     }
 
     public boolean hasLoginIdInApproval (String approvalGroup, String businessUnit ) {

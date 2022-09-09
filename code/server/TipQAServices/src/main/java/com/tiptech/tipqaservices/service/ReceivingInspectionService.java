@@ -1,4 +1,4 @@
-// LINT_TAG 2CBDA054B3038F2183926066857F6325BFCAAE6523DB25AAE1E27C91475A222C
+// LINT_TAG 6F2CCC7B71CB5D6F48DFD929B1C7141A89827F0B51A5AA56B91E0858C06640A7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1035,10 +1035,10 @@ public class ReceivingInspectionService {
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
         }
-        if(sampleSize.compareTo(lotQty) > 0) {
+        if(sampleSize != null && sampleSize.compareTo(lotQty) > 0) {
             sampleSize = lotQty;
         }
-        if(sampleSize.compareTo(BigDecimal.ZERO) < 0) {
+        if(sampleSize != null && sampleSize.compareTo(BigDecimal.ZERO) < 0) {
             sampleSize = BigDecimal.ZERO;
         }
         return sampleSize;

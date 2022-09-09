@@ -1,4 +1,4 @@
-// LINT_TAG 8144AB86F054A33C19FEE18B2760AA2376040BB6E2EED5E48ED84B27DB5AE50E
+// LINT_TAG 2A44BA6CCE47646DFB38809E10BAA0FA0E94D74746F7B3A99DCB513816140BBA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -60,6 +60,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1445,6 +1446,12 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if(changeEventNumber != null && changeEventNumber >= 0) {
             query.setParameter("changeEventNumber", changeEventNumber);
+        }
+        if(!isNull(qOptions)) {
+            Map<String, List> vars = qOptions.getLists();
+            for (String key : vars.keySet()) {
+                query.setParameterList(key, vars.get(key));
+            }
         }
         
         List<Object[]> queryResult = query.list();
@@ -3795,12 +3802,33 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public List<GWorkOrderOperationSteps> getOpenWoOpStepsListForASpecificOperationCode(String operationCode, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.NE, "operationStatus", "C"));
-        return queryList(GWorkOrderOperationSteps.class, conditions);
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append(" SELECT * \n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos \n");
+        sql.append(" WHERE gwoos.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" AND gwoos.R_STATUS = 'A' \n");
+        sql.append(" AND gwoos.OPERATION_STATUS <> 'C' \n");
+        sql.append(" AND gwoos.OPERATION_CODE = :operationCode \n");
+        sql.append(" AND gwoos.STEP_SN in (SELECT MAX(STEP_SN) \n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
+        sql.append(" WHERE gwoos2.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" AND gwoos2.STEP_ORDER = gwoos.STEP_ORDER \n");
+        sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
+        sql.append(" AND gwoos2.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
+        sql.append(" GROUP BY GROUP_ID) \n");
+        sql.append(" ORDER BY STEP_SN DESC \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString(), GWorkOrderOperationSteps.class);
+        query.setParameter("operationCode", operationCode);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<GWorkOrderOperationSteps> response = query.list();
+        return response;
+
+
     }
 
     public List<GWorkOrders> getChildWorkOrders(Session session, String changeEventParentWorkOrder, String businessUnit) {
