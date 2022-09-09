@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -558,8 +559,14 @@ public class ApprovalGroupService {
             group.setRStatus(req.getRStatus());
         }
         if(req.getForceLoginidUse().equalsIgnoreCase("T")) {
-            if (!hasLoginIdInApproval(req.getApprovalGroup(),req.getBusinessUnit())) {
-                response.setMessage("CANNOT_FORCE_LOGINID_TO_BE_USED");
+            boolean apprInSecurity = apprAssociatedToSecurity(req.getApprovalGroup(), req.getBusinessUnit());
+            if (!apprInSecurity) {
+                response.setMessage("CANNOT_FORCE_LOGIN_ID_TO_BE_USED_SECURITY");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            if (apprInSecurity && !hasLoginIdInApproval(req.getApprovalGroup(),req.getBusinessUnit())) {
+                response.setMessage("CANNOT_FORCE_LOGIN_ID_TO_BE_USED");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             } else {
                 boolean res = gApprovalGroupsDAO.saveGAppGroups(group, req.isIsCreating());
@@ -570,6 +577,15 @@ public class ApprovalGroupService {
             response.setSuccess(res);
         }
         return response;
+    }
+
+    public boolean apprAssociatedToSecurity(String approvalGroup, String businessUnit) {
+        boolean isAssociated = false;
+        List<GSecToApprGrp> gSecToApprList = securityDao.getSecGrpAssociatedToApprovalGrp(approvalGroup, businessUnit);
+        if(!isNull(gSecToApprList) && !gSecToApprList.isEmpty()) {
+            isAssociated = true;
+        }
+        return isAssociated;
     }
 
     public boolean hasLoginIdInApproval (String approvalGroup, String businessUnit ) {

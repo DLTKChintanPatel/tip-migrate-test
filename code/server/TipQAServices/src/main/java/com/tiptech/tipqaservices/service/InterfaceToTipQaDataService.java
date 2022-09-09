@@ -1,4 +1,4 @@
-// LINT_TAG 68ACC7CDAB6772367E3352DD90446C549190CDCEA7FA202BC8DA7AED717D7BFB
+// LINT_TAG 4BBFD67528EE77DDEF92664BBBF8168CA6425F9D0154CB9E7B0AD2BC49A525CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8030,11 +8030,15 @@ public class InterfaceToTipQaDataService {
     }
 
     private String [] getTrimSecurityGrpNameList (String securityGrpNames) {
-        String[] sGroups = securityGrpNames.split(separatorOfSecurityGroup);
+        String[] sGroups = new String[0];
+        if (!isNullorEmpty(securityGrpNames)) {
+            sGroups = securityGrpNames.split(separatorOfSecurityGroup);
+        }
         for (int i = 0; i < sGroups.length; i++) {
             sGroups[i] = sGroups[i].trim();
         }
-        return sGroups;
+
+        return Arrays.stream(sGroups).filter(item -> !isNullorEmpty(item)).toArray(String[]::new);
     }
 
     private AcSecurityGroupDTO populateSecurityGrp  (String securityGrp, String businessUnit) {
@@ -8198,7 +8202,12 @@ public class InterfaceToTipQaDataService {
 
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Removed Security Group Relations : " + existingSecurityGrp.stream().map(AcIdSecgrpRel::getSecurityGroup).toList()
-                            + " for login-Id/personnel-Id : {" + stgPersonnel.getLoginid() + "/" + stgPersonnel.getPersonnelId() + "}", logs);
+                            + " for Login-Id/Personnel-Id : {" + stgPersonnel.getLoginid() + "/" + stgPersonnel.getPersonnelId() + "}", logs);
+
+            existingSecurityGrp = userDAO.getSecurityGrp(stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
+            if (existingSecurityGrp.stream().filter(item -> item.getSecurityGroup().equals(buDefaultSecurityGroup)).toList().isEmpty()) {
+                insertNewAcIdSecgroupRelation(stgPersonnel.getLoginid(), buDefaultSecurityGroup, stgPersonnel.getDfltBusinessUnit());
+            }
         }
     }
 
