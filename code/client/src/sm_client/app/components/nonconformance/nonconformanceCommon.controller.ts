@@ -136,7 +136,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     ncType: NcTypeExtDTO;
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
-    ncDrawerView: TipQaUiElement[] = [];
+    NCDrawerView: TipQaUiElement[] = [];
     popupView: TipQaUiElement[] = [];
 	isFromNcUIConfig: boolean;
     refToMemoText: string;
@@ -144,7 +144,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     customElementDataByLetter: Map<string, any>;
     validData: boolean;
     focusId: string
-    originalNcDrawerView: TipQaUiElement[];
+    originalNCDrawerView: TipQaUiElement[];
 	ncTypeListGridContainer: string;
     ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
 	ncTypeListGridData: NcTypeExtDTO[] = [];
@@ -175,27 +175,6 @@ export class NonconformanceCommonController extends BaseComponentController {
 			// if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
 			// 	this.scope.$emit('SFE_SPLITTER_LOAD');
 			// }
-	
-			//Clearing process report type lists so that they are freshly fetched when visiting from different screen.
-			if (!this.stateInfoService.getPreviousState().includes("app.shopfloorexecution.sfenonconformance")
-					&& !this.stateInfoService.getPreviousState().includes("app.nonconformance")) {
-				this.domain.clearProcessReportTypeLists();
-			}
-			
-			 if (!this.domain.startMs) {
-				this.domain.startMs = this.dataService.getStartMs();
-			}
-			this.domain.isShopFloorNc = this.stateInfoService.getCurrentState().includes('shopfloorexecution');
-			this.domain.externalCreateFlag = (!this.domain.isShopFloorNc);
-			this.domain.allAttachmentBarComponents = [];
-			this.domain.updateTcModalRecord = {};
-			this.domain.isNcUpdating = false;
-			this.domain.isNcCreating = false;
-			this.domain.isCustomDataLoading = false;
-			this.domain.userHasEditAccess = this.getUserHasEditAccess();
-			this.domain.userHasViewAccessNcType = this.getUserHasViewAccess();
-			this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
-			this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
 	}
 
     getUserHasEditAccess(): boolean {
@@ -834,7 +813,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                                 this.popupView = this.popupView ? this.popupView : [];
                                 this.popupView.push(newElement);
                             } else {
-                                this.ncDrawerView.push(newElement);
+                                this.NCDrawerView.push(newElement);
                             }
                             this.customDataDivArray.push(newElement.id);
                         }
@@ -1227,7 +1206,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 this.focusId = element.id as string;
             }
         } else {
-            this.lookUpUIElementById[element.id].drawRedBorder = false;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
         }
     }
 
@@ -1266,18 +1245,18 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     updateCustomElementValidations(): void {
-        let tmpNCDrawerView = this.originalNcDrawerView;
+        let tmpNCDrawerView = this.originalNCDrawerView;
         if (tmpNCDrawerView) {
-            let ncDrawerViewDiff = tmpNCDrawerView.filter(x => !this.ncDrawerView.includes(x));
-            ncDrawerViewDiff.forEach(diffRecord => {
+            let NCDrawerViewDiff = tmpNCDrawerView.filter(x => !this.NCDrawerView.includes(x));
+            NCDrawerViewDiff.forEach(diffRecord => {
                 if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
                     this.isCustomElementUpdated = true;
                 }
             });
         }
-        this.originalNcDrawerView = [];
-        this.ncDrawerView.forEach(drawerRecord => {
-            this.originalNcDrawerView.push(drawerRecord);
+        this.originalNCDrawerView = [];
+        this.NCDrawerView.forEach(drawerRecord => {
+            this.originalNCDrawerView.push(drawerRecord);
         });
         if (this.lookUpUIElementById) {
             for (var key in this.lookUpUIElementById) {
@@ -1436,7 +1415,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
-                    this.ncDrawerView.push(newElementToAdd);
+                    this.NCDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -1830,7 +1809,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     loadWoOperationsListIfWorkFlowUpdatedFromSFE(): void {
         this.ncWorkflowUpdated = false;
-        this.tipSharedService.rootScope.$emit("UPDATE_STEP_NC_STATUS");
+        this.tipSharedService.rootScope.$broadCast("UPDATE_STEP_NC_STATUS");
     }
 
     setCustomElementsReadOnlyLogic(isReadOnly: boolean): void {

@@ -4469,7 +4469,7 @@ export class AngularDataService {
         return this.doPut<NclineClsListDTO>('nc/saveClosure', params);
     }
 
-    saveNcSerialClsPerLetterPerTracebility(params: NcSerialClsListDTO) {
+    saveNcSerialClsPerLetterPerTraceability(params: NcSerialClsListDTO) {
         return this.doPut<BaseDTO>('nc/saveNcSerialCls', params);
     }
 

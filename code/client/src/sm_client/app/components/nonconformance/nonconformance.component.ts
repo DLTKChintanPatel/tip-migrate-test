@@ -233,9 +233,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        if (this.getValidPrevUrls().includes(this.stateInfoService.getPreviousState())) {
-            this.savePreviousState();
-        }
 
         this.notificationService = notificationService;
         this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
@@ -261,8 +258,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 			letters: []
         };
         
-        this.initModals();
-        this.validateUnAuthorizedAccess('NCfrmNcProcess65');
     }
     
     ngOnInit(): void {
@@ -274,6 +269,33 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 		this.subscribeToEventQueueService(this.domain, "CUSTOM_DATE_TIME_MODIFIED", () => {
 			this.dataModified();
 		});
+        
+        if (this.getValidPrevUrls().includes(this.stateInfoService.getPreviousState())) {
+            this.savePreviousState();
+        }
+
+        this.initModals();
+        this.validateUnAuthorizedAccess('NCfrmNcProcess65');
+        
+        //Clearing process report type lists so that they are freshly fetched when visiting from different screen.
+        if (!this.stateInfoService.getPreviousState().includes("app.shopfloorexecution.sfenonconformance")
+                && !this.stateInfoService.getPreviousState().includes("app.nonconformance")) {
+            this.domain.clearProcessReportTypeLists();
+        }
+        
+        if (!this.domain.startMs) {
+            this.domain.startMs = this.dataService.getStartMs();
+        }
+        this.domain.externalCreateFlag = (!this.domain.isShopFloorNc);
+        this.domain.allAttachmentBarComponents = [];
+        this.domain.updateTcModalRecord = {};
+        this.domain.isNcUpdating = false;
+        this.domain.isNcCreating = false;
+        this.domain.isCustomDataLoading = false;
+        this.domain.userHasEditAccess = this.getUserHasEditAccess();
+        this.domain.userHasViewAccessNcType = this.getUserHasViewAccess();
+        this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
     }
     
     ngAfterViewInit() {

@@ -1,0 +1,1921 @@
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { StateParams, UIRouter } from "@uirouter/core";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import NonconformanceService from "../nonconformance.service";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
+import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
+import NonconformanceDomain from "../nonconformance.domain";
+import { NcClosureService } from "./ncClosure.service";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
+import { NcSerialMaster } from "src/sm_client/app/common/dataservice/domain/ncSerialMaster.model";
+import $log from 'hlog';
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import lodash from "lodash";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { NclineClsListDTO } from "src/sm_client/app/common/dataservice/dto/nclineClsListDTO.model";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
+import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { NclineCls } from "src/sm_client/app/common/dataservice/domain/nclineCls.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
+import { NcSerialClsListDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialClsListDTO.model";
+import { NcSerialCls } from "src/sm_client/app/common/dataservice/domain/ncSerialCls.model";
+import { GStandardClosure } from "src/sm_client/app/common/dataservice/domain/gStandardClosure.model";
+import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
+import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
+import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
+
+interface NcSerialClosure extends NcSerialMaster {
+    serialNumber?: string;
+    ncLetter?: string;
+}
+
+@Component({
+    selector: 'nc-closure',
+    templateUrl: './ncClosure.html',
+})
+export class NcClosureComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
+    @ViewChild('loginIdGrid') loginIdGrid: GridComponent;
+    @ViewChild('standardClosureGrid') standardClosureGrid: GridComponent;
+    @ViewChild('traceGrid') traceGrid: GridComponent;
+    @ViewChild('assignGrid') assignGrid: GridComponent;
+    
+    @ViewChild("standardClosureAttachment") standardClosureAttachment: TipAttachmentBarComponent;
+    @ViewChild("standardClosureComments") standardClosureComments: DxHtmlEditorComponent;
+    
+	clsAttachSettings: TipAttachmentSettings;
+	standardClosureAttachSettings: TipAttachmentSettings;
+    
+    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    sortableOptionsPopupView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+	generalView: TipQaUiElement[];
+	standardView: TipQaUiElement[];
+
+    standardClosureGridContainer: string = 'standardClosureGridContainer';
+    serialAssignGridContainer: string = 'serialAssignGridContainer';
+    traceGridContainer: string = 'traceGridContainer';
+    assignGridContainer: string = 'assignGridContainer';
+    loginIdContainer: string = 'loginIdContainer';
+    stateName: string;
+    processClick: boolean = false;
+    stateParams: StateParams;
+	currentLetterScope: {currentNumber?: number; letterHighest?: string; highestLine?: string; lineNumber?: number } = {"currentNumber": 0};
+    serialAssignGridData: NcSerialClosure[] = [];
+    serialAssignGridConfig: TipGridConfig<NcSerialClosure>;
+    traceGridConfig: TipGridConfig<NcSerialClosure>;
+    assignGridConfig: TipGridConfig<NcSerialClosure>;
+    validationMessageFromTaskPlan: string;
+    currentNumber: number;
+    isFirstLoad: boolean = false;
+    screenPerm: boolean;
+    traceGridData: NcSerialClosure[] = [];
+    assignGridData: NcSerialClosure[]  = [];
+    ncLineItemOrig: any = {};
+    ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[] = [];
+    ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[] = [];
+    userAcceptedAllWarnings: boolean = false;
+    closureTextElement: TipQaUiElement = {
+        "id":         "taclosuretext",
+        "isReadOnly": true,
+        "dataSource": this,
+        "bindValue":  "standardClosureModalValue"
+    };
+    dataLoading: boolean;
+    isNcNonTraceable: boolean;
+    origIdx: number;
+    assignToTemp: string;
+    doProcessToNextStatus: boolean;
+    isStatusViewOnly: boolean;
+    moveData: NcSerialClosure[];
+    standardClosureGridData: GStandardClosure[];
+    standardClosureGridConfig: TipGridConfig<GStandardClosure>;
+    standardClosureModalValue: string;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    continueWithoutSaving: boolean;
+    zoomElement: TipQaUiElement;
+    savedDataWarningMsgs: string[][];
+    headerMessage: string;
+
+	constructor(public dataService: DataService, public uiRouter: UIRouter,
+        public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
+        public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
+        public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, 
+        private ncClosureService: NcClosureService) {
+		super('ncClosure', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
+		
+        this.ncLineItem = {};
+        this.ncLineItem.isTaskPlanEnable = false;
+        this.isFromNcUIConfig = false;
+        this.screenPerm = this.userData.menuAccessMap.NCtsClosure349 && this.userData.menuAccessMap.NCtsClosure349.accessType == 'E';
+        this.defaultContacts = [];
+        this.ncData = {};
+		this.ncRecord = {};
+        this.ncType = {};
+	}
+
+    ngOnInit(): void {
+        super.onInit();
+        
+		this.stateParams = this.uiRouter.globals.params;
+        this.stateName = this.stateInfoService.getCurrentState();
+        this.siState = this.domain.getSiStateData();
+        this.currentNumber = this.stateParams.currentNumber;
+        this.validationMessageFromTaskPlan = this.stateParams.validationMessage;
+        
+        if (this.stateName.includes('nctypesetupuiconfig')) {
+            this.isFromNcUIConfig = true;
+            this.domain.clear();
+            this.domain.setNcType(this.ncTypeSetupDomain.ncType);
+            this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
+            this.setLanguageFromUiConfiguration();
+        }
+        
+        this.setIsStatusViewOnly(false);
+        
+
+        this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
+            this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+        });
+        
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            $log.info("CANCEL_DATA");
+            this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+        });
+		
+		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
+            this.process();
+        });
+		
+		this.subscribeToEventQueueService(this.domain, "NC_MODIFY_KEY_DATA_UPDATED", () => {
+            this.getAllocatedBasedOnLetter();
+        });
+
+        this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
+            this.saveConfiguration();
+        });
+		
+		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
+            this.saveData();
+        });
+
+		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
+        if (this.stateParams.reverse) {
+            this.handleReverse();
+        }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.loadData();
+        if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("NCClosureId", false);
+        }
+
+		this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.vari = this.dataService.returnLanguage();
+            this.serialAssignGridConfig = this.getSerialAssignGridConfig();
+        });
+        if (this.vari) {
+            this.serialAssignGridConfig = this.getSerialAssignGridConfig();
+        }
+        this.setEditorConfigForStandardCls();
+    }
+
+    setLanguageFromUiConfiguration(): void {
+        const lang = lodash.get(this, "ncTypeSetupDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+
+        GridHelper.updateGridColumns(this.serialAssignGrid, this.ncClosureService.getSerialAssignGridColumns(this.vari[0]));
+    }
+
+    loadData(): void {
+        // No need to check where it came from, ncList always loads current record
+        this.dataLoading = true;
+        this.ncData = this.domain.getNcData();
+        this.ncRecord = this.ncData.ncRecord;
+        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+        this.ncPwAdmin = this.domain.getPwAdmin();
+        if (this.userData.restrictSupplier) {
+            this.getDefaultContacts();
+        }
+        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
+            this.activate();
+        }
+        setTimeout(() => {
+            this.dataLoading = false;
+        }, 250);
+    }
+
+    activate(): void {
+        super.activate();
+        this.initAttachmentBars();
+        this.initUISortingOptions();
+        this.loadNCClosureData();
+        this.checkIfTaskPlanExist();
+        if (this.domain.failedLinkedRecMessage) {
+            this.handleValidationErrors(this.domain.failedLinkedRecMessage);
+            this.domain.failedLinkedRecMessage = "";
+        }
+
+        if (this.validationMessageFromTaskPlan != null) {
+            this.warningMessage = this.getVariMessage(this.validationMessageFromTaskPlan);
+            this.tipSharedService.messageDialogBoxService.show(this.validationMessageFromTaskPlan, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    updateNcType(): void {
+        this.updateCustomElementValidations();
+        this.ncTypeSetupDomain.createNewDisable = true;
+        this.ncTypeSetupDomain.deleteDisable = true;
+        this.ncTypeSetupDomain.saveDataDisable = false;
+    }
+
+    /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    initUISortingOptions(): void {
+		this.sortableOptionsNCDrawer = {
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "stop": () => {
+                this.updateNcType();
+            },
+            "update": () => {
+                uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType.bind(this));
+            }
+        };
+        this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateNcType.bind(this));
+        this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView, this.updateNcType.bind(this));
+        this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateNcType.bind(this));
+        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+            this.sortableOptionsNCDrawer = {
+                "disabled": true
+            };
+            this.sortableOptionsGeneralView = {
+                "disabled": true
+            };
+            this.sortableOptionsStandardView = {
+                "disabled": true
+            };
+            this.sortableOptionsPopupView = {
+                "disabled": true
+            };
+        }
+    }
+
+    initAttachmentBars () {
+        this.clsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.standardClosureAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars(this.clsAttachSettings);
+        this.setupAttachBars(this.standardClosureAttachSettings);
+    }
+
+    checkIfTaskPlanExist(): void {
+        if (!this.isFromNcUIConfig && this.ncData && ((this.ncType.activateDis == 'F' && this.ncData.nclines) || (this.ncType.activateDis == 'T' && this.ncData.nclinesD))) {
+            if (this.ncType.activateDispositionManager == 'T') {
+                if (this.ncLineItem) {
+                    this.ncLineItem.isTaskPlanEnable = false;
+                }
+            } else {
+                if (this.ncType.activateDis == 'F') {
+                    for (let i = 0;i < this.ncData.nclines.length;i++) {
+                        if (this.ncData.nclines[i].detailTaskPlanReq == 'T' && this.ncData.nclinesCls[i]) {
+                            this.ncLineItem.isTaskPlanEnable = true;
+                        }
+                    }
+                } else {
+                    for (let i = 0;i < this.ncData.nclinesD.length;i++) {
+                        if (this.ncData.nclinesD[i].detailTaskPlanReq == 'T' && this.ncData.nclinesCls[i]) {
+                            this.ncLineItem.isTaskPlanEnable = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], standardView: TipQaUiElement[], 
+			NCDrawerView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(generalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(standardView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(NCDrawerView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(popupView);
+    }
+
+    updateUiElementDataSource(): void {
+        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
+        uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
+    }
+
+    dataModified(): void {
+        if (this.ncRecord && this.ncRecord.ncsn && !this.dataLoading) {
+            this.domain.isNcUpdating = true;
+            //Lock the record
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockNc(this.ncRecord.ncsn);
+            }
+        }
+    }
+
+	drilldownRevisedBy(): void {
+        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.ncLineItem.loginid,
+                businessUnit: this.ncRecord.businessUnit
+            });
+    }
+
+    defaultUiFields(): void {
+        this.NCDrawerView = [
+
+        ];
+        this.popupView = [
+
+        ];
+        this.generalView = [
+            {
+                "id":             "letterAndLine",
+                "elementType":    "input",
+                "displayLabelID": "LETTER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "width":          'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName": "ncLineItem",
+                "dataSource":      this.ncLineItem,
+                "bindValue":      "letterAndLine",
+                "helpdoc_key":    "LETTER"
+            },
+            {
+                "id":             "letterHighest",
+                "elementType":    "input",
+                "displayLabelID": "HIGHEST_LETTER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "width":          'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName": "currentLetterScope",
+                "dataSource":     this.currentLetterScope,
+                "bindValue":      "highestLine",
+                "helpdoc_key":    "HIGHEST_LETTER"
+            },
+            {
+                "id":                      "loginId",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "width":                   'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName":          "ncLineItem",
+                "dataSource":              this.ncLineItem,
+                "bindValue":               "loginid",
+                "isDrilldown":             true,
+                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
+                "helpdoc_key":             "REVISION_BY"
+            },
+            {
+                "id":             "ndate",
+                "elementType":    "input",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "width":          'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName": "ncLineItem",
+                "dataSource":     this.ncLineItem,
+                "bindValue":      "ndate",
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+            },
+            {
+                "id":             "lineQty",
+                "elementType":    "number",
+                "displayLabelID": "QUANTITY",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "width":          'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName": "ncLineItem",
+                "dataSource":     this.ncLineItem,
+                "bindValue":      "lineQty",
+                "drawRedBorder":  false,
+                "helpdoc_key":    "QUANTITY"
+            },
+            {
+                "id":                "physicalQty",
+                "elementType":       "number",
+                "displayLabelID":    "PHYSICAL_QUANTITY",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "width":             'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName":    "ncLineItem",
+                "dataSource":        this.ncLineItem,
+                "bindValue":         "physicalQty",
+                "drawRedBorder":     false,
+                "ngChangeEvent":     this.dataModified.bind(this),
+                "ngBlurEvent":       this.isPhysicalQtyPositive.bind(this),
+                "helpdoc_key":       "PHYSICAL_QUANTITY"
+            }
+        ];
+
+        this.standardView = [
+            {
+                "id":                      "clsCommentsText",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "CLS_COMMENTS",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "dataSourceName":          "ncLineItem",
+                "dataSource":              this.ncLineItem,
+                "bindValue":               "clsCommentsText",
+                "attachmentSettings":      this.clsAttachSettings,
+                "attachmentSaveEvent":     this.saveClsCommentsAttachments.bind(this),
+                "ngChangeEvent":           this.updateClsCommentsText.bind(this),
+                "drawRedBorder":           false,
+                "zoomMemoEvent":           this.openZoomMemoFormClosure.bind(this),
+                "helpdoc_key":             "CLOSURE_COMMENTS"
+            },
+        ];
+
+        if (this.isFromNcUIConfig && this.ncTypeSetupDomain) {
+            [ ...this.generalView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationService = this.ncTypeSetupDomain.localizationService;
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
+    }
+
+    loadNCClosureData(): void {
+        this.bindDataToScreen();
+    }
+
+    /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
+    bindDataToScreen(): void {
+        if (!this.isFromNcUIConfig && this.ncRecord) {
+            this.sortLines();
+            if (this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T') {
+                this.loadSerialAssignGridWithData();
+            }
+            this.updateWithNcRecord(this.ncRecord);
+            if (this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0) {
+                let currentNumber = 0;
+                if (currentNumber > -1) {
+                    this.ncLineItem = this.getNCLine(currentNumber);
+                    this.currentLetterScope.currentNumber = currentNumber;
+                } else {
+                    if (this.domain.currentSelectedLetter) {
+                        currentNumber = this.getCurrentSelectedLetterIndex();
+                    }
+                    this.ncLineItem = this.getNCLine(currentNumber);
+                    this.currentLetterScope.currentNumber = currentNumber;
+                }
+                this.currentLetterScope.highestLine = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].letterAndLine;
+                this.currentLetterScope.lineNumber = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].lineNumber;
+                this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+                this.getAllocatedBasedOnLetter();
+                this.updateViews();
+            } else {
+                this.ncLineItem = {};
+                this.currentLetterScope.highestLine = 'A1';
+                this.currentLetterScope.lineNumber = 0;
+            }
+        }
+        // this.formatDate();
+        this.loadUILayoutClosure();
+    }
+
+    sortLines(): void {
+        if (!isNullOrEmpty(this.ncData.nclines)) {
+            this.ncData.nclines.splice(0, this.ncData.nclines.length, ...sortByLetter(this.ncData.nclines, item => item.ncLetter));
+        }
+        if (!isNullOrEmpty(this.ncData.nclinesD)) {
+            this.ncData.nclinesD.splice(0, this.ncData.nclinesD.length, ...sortByLetter(this.ncData.nclinesD, item => item.letterAndLine));
+        }
+        if (!isNullOrEmpty(this.ncData.nclinesCls)) {
+            this.ncData.nclinesCls.splice(0, this.ncData.nclinesCls.length, ...sortByLetter(this.ncData.nclinesCls, item => item.letterAndLine));
+        }
+    }
+
+    getCurrentSelectedLetterIndex(): number {
+        let index = 0;
+        let letterLineList = this.ncData.nclinesCls.map(elem => elem.letterAndLine);
+        if (!this.domain.currentSelectedLine) {
+            this.domain.currentSelectedLine = 1;
+        }
+        index = letterLineList.indexOf(this.domain.currentSelectedLetter + this.domain.currentSelectedLine.toString());
+        return index;
+    }
+
+    enableDisableFields(): void {
+        this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
+        this.lookUpUIElementById.get("physicalQty").isReadOnly = (!this.isNcNonTraceable || this.getIsStatusViewOnly());
+        if (this.ncRecord) {
+            if (this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm) {
+                this.domain.setProcessEnabled(true);
+            } else {
+                this.domain.setProcessEnabled(false);
+            }
+        }
+    }
+
+    drawAsterisks(): void {
+        this.lookUpUIElementById.get("clsCommentsText").isRequired = false;
+        if (this.ncType.mustEnterClosureComment == "P" || this.ncType.mustEnterClosureComment == "M") {
+            this.lookUpUIElementById.get("clsCommentsText").isRequired = true;
+        }
+    }
+
+    process(): void {
+        this.processClick = true;
+        this.saveData().then(() => {
+            let promise1 = this.loadCustomElementsDataForValidation(this.ncData.nclinesCls);
+            Promise.all([promise1]).then(() => {
+                this.validateNcLinesData();
+            });
+        });
+    }
+
+    validateNcLinesData(continueWithEmptyComments: boolean = false): boolean {
+        this.origIdx = this.currentLetterScope.currentNumber;
+        for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
+            this.currentLetterScope.currentNumber = i;
+            this.ncLineItem = this.getNCLine(i);
+            if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F') {
+                this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+            if (this.lookUpUIElementById.get("clsCommentsText").isRequired && isNullOrEmpty(this.ncData.nclinesCls[i].closeMtsn)) {
+                if (this.ncType.mustEnterClosureComment == "P") {
+                    this.lookUpUIElementById.get("clsCommentsText").drawRedBorder = true;
+                    this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": " + this.ncData.nclinesCls[i].letterAndLine;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else if (this.ncType.mustEnterClosureComment == "M" && !continueWithEmptyComments) {
+                    this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.ncData.nclinesCls[i].letterAndLine + ". ";
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+            }
+            this.validData = true;
+            this.focusId = "";
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            this.generalView.forEach( (element) => {
+                this.isCustomElementValid(element);
+            });
+            this.standardView.forEach( (element) => {
+                this.isCustomElementValid(element);
+            });
+            this.popupView.forEach( (element) => {
+                this.isCustomElementValid(element);
+            });
+            if (!this.validData) {
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+                this.updateViews();
+                return false;
+            }
+            /* Custom Element validation ends */
+        }
+        //Total physical qty must be equal to nonconforming qty
+        let physicalQty = 0;
+        for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
+            physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
+        }
+        if (!this.compareDecimalEqual(physicalQty, this.ncRecord.ncQtyNc)) {
+            this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        if (this.currentLetterScope.currentNumber != this.origIdx) {
+            this.currentLetterScope.currentNumber = this.origIdx;
+            this.ncLineItem = this.getNCLine(this.currentLetterScope.currentNumber);
+        }
+        this.processToNextNcStatus();
+        return true;
+    }
+
+    saveData(cleanup: boolean = false): Promise<void> {
+        let promise = (!cleanup) ? this.saveConfigFromNcClosure() : Promise.resolve();
+        return promise.then(() => {
+            let ncLineList = lodash.cloneDeep(this.ncData.nclinesCls);
+            for (var i = 0; i < ncLineList.length; i++) {
+                ncLineList[i].ndate = dateToFrmtDate(ncLineList[i].ndate);
+
+                if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
+                    ncLineList[i].isLetterUpdating = "T";
+                }
+            }
+            let params: NclineClsListDTO = {
+                "ncLineClsList": ncLineList,
+                "ncsn":          this.ncRecord.ncsn,
+                "businessUnit":  this.userData.businessUnit,
+                "loginId":       this.userData.loginId
+            };
+
+            if (cleanup) {
+                super.saveAndCleanup(params, cleanup);
+                return Promise.resolve();
+            } else {
+                this.updateMemosTextForLetter();
+                if (this.isPhysicalQtyGreaterThanNcQty()) {
+                    let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.doFocus("physicalQty");
+                    return Promise.resolve();
+                }
+                return firstValueFrom(this.ncClosureService.saveNcClosure(params)).then(data => {
+                    let message = data.message;
+                    if (message) {
+                        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineClsList);
+
+                        this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
+                            this.ncData.nclinesCls = data.ncLineClsList;
+                            this.sortLines();
+                            super.ncDataWasSaved();
+                            this.dataLoading = true;
+                            this.domain.lineItemUpdated = true;
+                            this.checkIfTaskPlanExist();
+                            this.ncLineItem = this.getNCLine(this.currentLetterScope.currentNumber);
+                            this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
+                            this.domain.setNcData(this.ncData);
+                            this.updateWithNcRecord(this.ncData.ncRecord);
+                            if (!this.processClick) {
+                                this.checkFromState();
+                                let isAutoDisplayPopup67 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T' && this.ncRecord.ncStatus == 'WCL' && this.ncType.typeClsPopup == 67) : false;
+                                if (isAutoDisplayPopup67 && this.ncLineItem.popupComplete == 'F') {
+                                    this.openPopup67();
+                                }
+                            }
+                            setTimeout(() => {
+                                this.dataLoading = false;
+                            }, 250);
+                            return this.updateViews().then(() => {});
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    isPhysicalQtyGreaterThanNcQty(): boolean {
+        let physicalQty = 0;
+        for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
+            physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
+        }
+        if (this.compareDecimalGreater(physicalQty, this.ncRecord.ncQtyNc)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    checkFromState(): void {
+        if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
+            this.uiRouter.stateService.go('app.sourceinspection.sourceresults');
+        }
+    }
+
+    processToNextNcStatus(): void {
+        let self = this;
+        this.processToNextStatus();
+    }
+
+    loginIdModalClickOk(): void {
+        this.ncRecord.ncWhoResp = this.assignToTemp;
+        hideModal('#loginIdModal');
+        if (this.doProcessToNextStatus) {
+            this.processToNextStatus();
+        } else {
+            super.setHeaderInfo(this.ncRecord);
+            this.domain.isNcUpdating = true;
+            super.saveNcData(this.ncRecord);
+        }
+    }
+
+    loginIdModalClickCancel(): void {
+        this.assignToTemp = null;
+        hideModal('#loginIdModal');
+    }
+
+    clickWarningYes(): void {
+        this.userAcceptedAllWarnings = true;
+        this.processToNextStatus();
+    }
+
+    processToNextStatus(): void {
+        $log.info('processToNextStatus');
+        let params: NcProcessToNextStatusRequestDTO = {
+            "ncsn":                    this.ncRecord.ncsn,
+            "businessUnit":            this.userData.businessUnit,
+            "loginId":                 this.userData.loginId,
+            "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+        };
+        this.ncClosureService.processToNextNcStatus(params)
+            .subscribe(data => {
+                if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message)) {
+                    if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.userAcceptedAllWarnings = false;
+                        this.warningMessage = this.vari[0][data.message];
+                        if (isNullOrEmpty(this.warningMessage)) {
+                            this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                        }
+                        if (data.messageType == 'WARNING') {
+                            this.showNcClosureWarningYesNo();
+                        } else {
+                            this.tipSharedService.messageDialogBoxService.show(this.validationMessageFromTaskPlan, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    }
+                } else {
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    this.domain.failedLinkedRecMessage = "";
+                    if (this.IsJsonString(data.message)) {
+                        // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
+                        this.domain.failedLinkedRecMessage = data.message;
+                    }
+                    if (data.ncRecord) {
+                        let reqParams: NonconformanceGetRequestDTO = {
+                            "ncnumber":       data.ncRecord.ncnumber,
+                            "loginId":        this.userData.loginId,
+                            "businessUnit":   this.userData.businessUnit,
+                            "ncsn":           data.ncRecord.ncsn,
+                            "siteCode":       data.ncRecord.siteCode,
+                            "supplierNumber": data.ncRecord.ncSupplier,
+                            "securityGroups": this.userData.securityGroups
+                        };
+                        this.nonconformanceService.getNcRecord(reqParams)
+                            .subscribe(ncData => {
+                                if (ncData.message) {
+                                    this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    this.domain.setNcData(ncData);
+                                    this.ncRecord = ncData.ncRecord;
+                                    this.updateWithNcRecord(this.ncRecord);
+                                    if (this.userData.restrictSupplier) {
+                                        this.getDefaultContacts();
+                                    }
+                                    // this.eraseRedBorders();
+                                    this.changeState();
+                                }
+                            });
+                    }
+                }
+            });
+    }
+
+    changeState(): void {
+        if (this.ncRecord.ncStatus == 'CLS') {
+            // this.uiRouter.stateService.go('app.nonconformance.ncclosure', {}, { reload: true });
+            this.clearSelectedLetterAndLine();
+            super.navigateToPage('ncclosure', {}, true);
+            if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
+                this.uiRouter.stateService.go('app.sourceinspection.sourceresults');
+            } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
+                this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
+            }
+            if (this.domain.isShopFloorNc) {
+                this.tipSharedService.rootScope.$broadCast('UPDATE_STEP_NC_STATUS');
+            }
+        }
+    }
+
+    getLineQtyFromNcLineD(letterAndLine: string): number {
+        let lineQty = 0;
+        if (this.ncData.nclinesD) {
+            for (let i = 0; i < this.ncData.nclinesD.length; i++) {
+                if (this.ncData.nclinesD[i].letterAndLine == letterAndLine) {
+                    lineQty = this.ncData.nclinesD[i].lineQty;
+                    break;
+                }
+            }
+        } else {
+            for (let i = 0; i < this.ncData.nclines.length; i++) {
+                if ((this.ncData.nclines[i].ncletter + "1") == letterAndLine) {
+                    lineQty = this.ncData.nclines[i].lineQty;
+                    break;
+                }
+            }
+        }
+        return lineQty;
+    }
+
+    getCurrentLineIndex(letterAndLine: string): number {
+        let index = 0;
+        for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
+            if (this.ncData.nclinesCls[i].letterAndLine == letterAndLine) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    setActiveRecord(index: number): void {
+        $log.info('setActiveRecord');
+        if (!isNullOrEmpty(this.ncData.nclinesCls) && index != this.currentLetterScope.currentNumber && index >= 0 && index < this.ncData.nclinesCls.length) {
+            // No need to hit the server if nothing changed
+            if (this.domain.isNcUpdating) {
+                this.saveData().then(() => {
+                    this.ncLineItem = this.getNCLine(index);
+                    this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+                    this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                    this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
+                    this.getAllocatedBasedOnLetter();
+                    this.updateViews();
+                });
+            } else {
+                this.ncLineItem = this.getNCLine(index);
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+                this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
+                this.getAllocatedBasedOnLetter();
+                this.updateViews();
+            }
+        }
+    }
+
+    clickPrevious(): void {
+        this.setActiveRecord(this.currentLetterScope.currentNumber - 1);
+    }
+
+    clickNext(): void {
+        this.setActiveRecord(this.currentLetterScope.currentNumber + 1);
+    }
+
+    clickFirst(): void {
+        this.setActiveRecord(0);
+    }
+
+    clickLast(): void {
+        if (this.ncData && this.ncData.nclinesCls) {
+            this.setActiveRecord(this.ncData.nclinesCls.length - 1);
+        }
+    }
+
+    clickCancel(): void {
+        $log.info('clickCancel');
+        // let currentIndex = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
+        this.ncLineItem = this.ncData.nclinesCls[this.currentLetterScope.currentNumber] = jQuery.extend(true, {}, this.ncLineItemOrig);
+        this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+        this.updateViews();
+    }
+
+    getNCLine(index: number): NclineCls {
+        this.resetMemoTextFlags();
+        let result = {};
+        this.currentLetterScope.currentNumber = -1;
+        if (index > -1) {
+            if (this.ncData.nclinesCls && this.ncData.nclinesCls.length > index) {
+                this.currentLetterScope.currentNumber = index;
+                result = this.ncData.nclinesCls[index];
+            }
+        }
+        $log.info("getNCLine: ", result);
+        return result;
+    }
+
+    updateViews(): Promise<void> {
+        $log.info('updateViews ncLineItem: ', this.ncLineItem);
+        this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
+        this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+        // this.formatDate();
+        this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+        return this.loadMemoTextForLetter().then(() => {
+            $log.info("assignViewDataSources ncLineItem: ", this.ncLineItem);
+            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.standardView, this.NCDrawerView, this.popupView);
+            this.updateUiElementDataSource();
+        });
+    }
+
+    updateMemosTextForLetter(): void {
+        if (this.ncLineItem.isTextRevised == 'T') {
+            this.domain.setMemoText(this.ncLineItem.closeMtsn, this.ncLineItem.clsCommentsText);
+        }
+    }
+
+    loadMemoTextForLetter(): Promise<void> {
+        $log.info("loadMemoTextForLetter start ncLineItem: ", this.ncLineItem);
+        let descriptionMemoReqDto: MemoRequestDTO = {
+            "moduleType":   "NC",
+            "rStatus":      "A",
+            "mtsn":         this.ncLineItem.closeMtsn,
+            "businessUnit": this.ncLineItem.businessUnit
+        };
+        if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
+            let clMemoText = this.domain.getMemoText(descriptionMemoReqDto.mtsn);
+
+            if (clMemoText) {
+                this.ncLineItem.clsCommentsText = clMemoText;
+                $log.info("loadMemoTextForLetter end ncLineItem: ", this.ncLineItem);
+                return Promise.resolve();
+            } else {
+                return firstValueFrom(this.ncClosureService.getMemoText(descriptionMemoReqDto))
+                    .then(data => {
+                        this.ncLineItem.clsCommentsText = data.text;
+                        this.domain.setMemoText(descriptionMemoReqDto.mtsn, data.text);
+                        $log.info("loadMemoTextForLetter end ncLineItem: ", this.ncLineItem);
+                    });
+            }
+        } else {
+            this.ncLineItem.clsCommentsText = "";
+            $log.info("loadMemoTextForLetter end ncLineItem: ", this.ncLineItem);
+            return Promise.resolve();
+        }
+    }
+
+    saveClsCommentsAttachments(attachmentGrp: number): void {
+        this.ncLineItem.attachmentGrp = attachmentGrp;
+        this.ncLineItem.isAttachmentRevised = 'T';
+        this.dataModified();
+    }
+
+    updateClsCommentsText(): void {
+        console.log("updateClsCommentsText");
+        this.ncLineItem.isTextRevised = 'T';
+        this.dataModified();
+    }
+
+    resetMemoTextFlags(): void {
+        if (this.ncData.nclinesCls) {
+            for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
+                this.ncData.nclinesCls[i].isTextRevised = 'F';
+                this.ncData.nclinesCls[i].isAttachmentRevised = 'F';
+            }
+        }
+    }
+
+    setScreenViewOnly(): void {
+        this.setIsStatusViewOnly(true);
+        this.clsAttachSettings.isViewOnly = true;
+        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+    }
+
+    setIsStatusViewOnly(disabled: boolean): void {
+        this.isStatusViewOnly = disabled;
+        this.domain.setProcessEnabled(!disabled);
+        if (this.isStatusViewOnly) {
+            if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                super.unlockNc(this.ncRecord.ncsn);
+            }
+        }
+    }
+
+    getIsStatusViewOnly(): boolean {
+        return this.isStatusViewOnly;
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayoutClosure(): void {
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([ loadCustomElementPromise ]).then(() => {
+            let ncType = this.ncType.typeCode;
+            let typeRev = this.ncType.typeRev;
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     ncType,
+                "typeRev":      typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout(params).then(result => {
+                if (result && lodash.isString(result.layoutObject)) {
+                    let uiLayoutObj = JSON.parse(result.layoutObject);
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.popupView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView, this.standardView, this.NCDrawerView, this.popupView ]);
+                        if (uiLayoutObj.generalView) {
+                            this.generalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.standardView) {
+                            this.standardView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.NCDrawerView) {
+                            this.NCDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
+                            this.originalNCDrawerView = [];
+                            this.NCDrawerView.forEach(drawerRecord => {
+                                this.originalNCDrawerView.push(drawerRecord);
+                            });
+                        }
+                        if (uiLayoutObj.popupView) {
+                            this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+                        }
+                    }
+                } else {
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + ncType);
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
+                    }
+                }
+                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.standardView, this.NCDrawerView, this.popupView);
+                let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
+                this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
+                this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                if (isNullOrEmpty(this.ncData.nclinesD) && !this.isFromNcUIConfig) {
+                    this.setScreenViewOnly();
+                    this.isFirstLoad = true;
+                }
+                super.setHeaderInfo(this.ncRecord);
+                if (this.isFromNcUIConfig) {
+                    this.setScreenViewOnly();
+                } else if (!this.userData.restrictSupplier) {
+                    if (this.ncRecord && this.ncRecord.ncStatus) {
+                        if (!this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' ||
+                                this.ncData.recordAlreadyLocked == true || !this.domain.relatedNcTypeAllowsEdit) {
+                            this.setScreenViewOnly();
+                        }
+                    } else {
+                        this.setScreenViewOnly();
+                    }
+                } else if (this.userData.restrictSupplier) {
+                    if (this.ncRecord && this.ncRecord.ncStatus) {
+                        if (!this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true
+                                || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC || !this.domain.relatedNcTypeAllowsEdit)) {
+                            this.setScreenViewOnly();
+                        }
+                    } else {
+                        this.setScreenViewOnly();
+                    }
+                } else {
+                    this.setScreenViewOnly();
+                }
+
+                if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
+                    this.setScreenViewOnly();
+                }
+
+                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.ncRecord.ncsn).then(data => {
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else if (data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly();
+                                if (data.lockedBy != this.userData.loginId) {
+                                    let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                }
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
+                            }
+                        }
+                    });
+                }
+                if (this.isFromNcUIConfig != true) {
+                    this.enableDisableFields();
+                    this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+                }
+                if (this.getIsStatusViewOnly() && (this.domain.isNCOnHold())) {
+                    this.setScreenViewOnly();
+                }
+                // this.updateViews();
+                this.drawAsterisks();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            });
+        });
+    }
+
+    openTaskPlanning(): void {
+        $log.info('openTaskPlanning');
+        this.saveData().then(() => {
+            let params = {
+                "currentLetter":    this.ncLineItem.ncLetter,
+                "fromState":        this.stateName,
+                "recordIsViewOnly": this.getIsStatusViewOnly(),
+                "lineNumber":       this.ncLineItem.lineNumber,
+                "currentNumber":    this.currentLetterScope.currentNumber
+            };
+            if (this.domain.isShopFloorNc) {
+                this.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfenctaskplan', params);
+            } else {
+                this.uiRouter.stateService.go('app.nonconformance.nctaskplan', params);
+            }
+        });
+    }
+
+    getDefaultContacts(): void {
+        if (this.ncRecord && this.ncRecord.ncSupplier) {
+            let params: SupplierDefaultContactRequestDTO = {
+                "supplier":     this.ncRecord.ncSupplier,
+                "siteCode":     isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
+                "businessUnit": this.ncRecord.businessUnit
+            };
+            this.ncClosureService.getSupplierDefaultContacts(params).subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.contactList.length > 0) {
+                        this.defaultContacts[0] = data.contactList[0];
+                        if (data.contactList[1]) {
+                            this.defaultContacts[1] = data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    /** Save UI layout configuration into the database */
+    saveConfiguration(): void {
+        this.domain.setNcType(this.ncTypeSetupDomain.ncType);
+        this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
+        this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
+        this.updateRecordsToElementsRelation();
+        let ncType = this.ncType.typeCode;
+        let typeRev = this.ncType.typeRev;
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView);
+        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+
+        let uiLayout = { "generalView": generalView, "standardView": standardView, "NCDrawerView": NCDrawerView, "popupView": popupView };
+        let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
+
+        let params: SaveLayoutRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     ncType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    allocatedDeallocate(): void {
+        showModal("#allocateDeallocate");
+        this.traceGridConfig = this.getTraceGridConfig();
+        this.assignGridConfig = this.getAssignGridConfig();
+    }
+
+    closeAllocateDeallocate(): void {
+        this.saveData();
+    }
+
+    getSerialAssignGridConfig(): TipGridConfig<NcSerialClosure> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.serialAssignGridContainer);
+        gridConfig.columns = this.ncClosureService.getSerialAssignGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            e.component.selectRowsByIndexes([0]);
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+            //     this.getStandardTextMemo(e.selectedRowsData[0]);
+            // }
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    loadSerialAssignGridWithData(): void {
+        this.serialAssignGridConfig = this.getSerialAssignGridConfig();
+        this.serialAssignGridData = [];
+    }
+
+    /* Trace grid */
+    getTraceGridConfig(): TipGridConfig<NcSerialClosure> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.traceGridContainer);
+        gridConfig.columns = this.ncClosureService.getTraceGridColumns(this.vari[0]);
+        gridConfig.height = 400;
+        gridConfig.scrolling = {
+            "mode": 'infinte'
+        };
+        gridConfig.selection = {
+            "mode": 'multiple',
+            "showCheckBoxesMode": 'always'
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClickForTrace', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar(e.component.getSelectedRowsData());
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.setDataToGlobalVar(e.component.getSelectedRowsData());
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        gridConfig.columnChooser = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    /* Assign grid */
+    getAssignGridConfig(): TipGridConfig<NcSerialClosure> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.assignGridContainer);
+        gridConfig.columns = this.ncClosureService.getAssignGridColumns(this.vari[0]);
+        gridConfig.height = 400;
+        gridConfig.scrolling = {
+            "mode": 'infinte'
+        };
+        gridConfig.selection = {
+            "mode": 'multiple',
+            "showCheckBoxesMode": 'always'
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClickForAssign', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar(e.component.getSelectedRowsData());
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.setDataToGlobalVar(e.component.getSelectedRowsData());
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        gridConfig.columnChooser = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    setDataToGlobalVar(data: NcSerialClosure[]) {
+        this.moveData = data;
+    }
+
+    moveTraceToAssign(): void {
+        this.insertNcSerialCls(this.moveData);
+    }
+
+    moveAssignToTrace(): void {
+        this.deleteNcSerialCls(this.moveData);
+    }
+
+    loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[]): void {
+        this.traceGridData = [];
+        if (ncSerialMasterListBasedOnLetterForTrace) {
+            for (var i = 0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
+                let element: NcSerialClosure = {
+                    "ncsn":         ncSerialMasterListBasedOnLetterForTrace[i].ncsn,
+                    "ncLetter":     this.ncLineItem.ncLetter,
+                    "serialNumber": ncSerialMasterListBasedOnLetterForTrace[i].sn,
+                    "lotCode":      ncSerialMasterListBasedOnLetterForTrace[i].lotCode,
+                    "dateCode":     ncSerialMasterListBasedOnLetterForTrace[i].dateCode,
+                    "heatCode":     ncSerialMasterListBasedOnLetterForTrace[i].heatCode,
+                    "businessUnit": ncSerialMasterListBasedOnLetterForTrace[i].businessUnit,
+                    "quantity":     ncSerialMasterListBasedOnLetterForTrace[i].quantity,
+                    "ncTransactSn": ncSerialMasterListBasedOnLetterForTrace[i].ncTransactSn
+                };
+                this.traceGridData.push(element);
+            }
+        }
+    }
+
+    loadAllocateDeallocateAssign (ncSerialMasterListBasedOnLetterForAssign) {
+        this.assignGridData = [];
+        if (ncSerialMasterListBasedOnLetterForAssign) {
+            for (var i = 0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
+                let element = {
+                    "ncsn":         ncSerialMasterListBasedOnLetterForAssign[i].ncsn,
+                    "ncLetter":     this.ncLineItem.ncLetter,
+                    "serialNumber": ncSerialMasterListBasedOnLetterForAssign[i].sn,
+                    "lotCode":      ncSerialMasterListBasedOnLetterForAssign[i].lotCode,
+                    "dateCode":     ncSerialMasterListBasedOnLetterForAssign[i].dateCode,
+                    "heatCode":     ncSerialMasterListBasedOnLetterForAssign[i].heatCode,
+                    "businessUnit": ncSerialMasterListBasedOnLetterForAssign[i].businessUnit,
+                    "quantity":     ncSerialMasterListBasedOnLetterForAssign[i].quantity,
+                    "ncTransactSn": ncSerialMasterListBasedOnLetterForAssign[i].ncTransactSn
+                };
+                this.assignGridData.push(element);
+            }
+        }
+        this.serialAssignGridData = this.assignGridData;
+    }
+
+    getAllocatedBasedOnLetter(notUpdateViews: boolean = false): void {
+        if (this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T') {
+            let params = {
+                "ncsn":         this.ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "ncLetter":     this.ncLineItem.ncLetter,
+                "lineNumber":   this.ncLineItem.lineNumber
+            };
+            this.ncClosureService.getAllocatedBasedOnLetterForCls(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.ncSerialMasterList || data.ncSerialMasterForUnassigned) {
+                            this.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
+                            this.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
+                            this.loadAllocateDeallocateAssign(this.ncSerialMasterListBasedOnLetterForAssign);
+                            this.loadAllocateDeallocateTrace(this.ncSerialMasterListBasedOnLetterForTrace);
+                        }
+                    }
+                    this.updateQuantityBasedOnGrid();
+                    if (!notUpdateViews) {
+                        this.updateViews();
+                    }
+                });
+        }
+        this.updateViews();
+    }
+
+    insertNcSerialCls(moveData: NcSerialClosure[]): void {
+        let ncSerialClsList = [];
+        for (var i = 0; i < moveData.length; i++) {
+            let element: NcSerialCls = {
+                "ncsn":         moveData[i].ncsn,
+                "ncLetter":     moveData[i].ncLetter,
+                "businessUnit": moveData[i].businessUnit,
+                "ncTransactSn": moveData[i].ncTransactSn,
+                "quantity":     moveData[i].quantity,
+                "lineNumber":   this.ncLineItem.lineNumber
+            };
+            ncSerialClsList.push(element);
+        }
+        let params: NcSerialClsListDTO = {
+            "ncSerialClsList": ncSerialClsList
+        };
+        this.ncClosureService.saveNcSerialClsPerLetterPerTraceability(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.getAllocatedBasedOnLetter(true);
+                    this.moveData = [];
+                }
+            });
+    }
+
+    deleteNcSerialCls(moveData: NcSerialClosure[]): void {
+        let ncSerialClsList = [];
+        for (var i = 0; i < moveData.length; i++) {
+            let element: NcSerialCls = {
+                "ncsn":         moveData[i].ncsn,
+                "ncLetter":     moveData[i].ncLetter,
+                "businessUnit": moveData[i].businessUnit,
+                "ncTransactSn": moveData[i].ncTransactSn,
+                "quantity":     moveData[i].quantity,
+            };
+            ncSerialClsList.push(element);
+        }
+        let params: NcSerialClsListDTO = {
+            "ncSerialClsList": ncSerialClsList
+        };
+        this.ncClosureService.deleteNcSerialCls(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.getAllocatedBasedOnLetter(true);
+                    this.moveData = [];
+                }
+            });
+    }
+
+    updateQuantityBasedOnGrid(): void {
+        if (this.serialAssignGridData && this.serialAssignGridData.length > 0) {
+            let quantity = 0;
+            for (let i = 0; i < this.serialAssignGridData.length; i++) {
+                quantity = quantity + this.serialAssignGridData[i].quantity;
+            }
+            this.ncLineItem.physicalQty = quantity;
+            this.updateViews();
+        } else if (this.serialAssignGridData && this.serialAssignGridData.length == 0 && !this.isNcNonTraceable) {
+            //Set qty to 0 if user remove all assigned serial numbers
+            this.ncLineItem.physicalQty = 0;
+            this.updateViews();
+        }
+    }
+
+    showStandardClosure(): void {
+        this.standardClosureGridConfig = this.getStandardClosureGridConfig();
+        this.standardClosureModalValue = '';
+        this.ncClosureService.getStandardClosureData()
+            .subscribe(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.uiRouter.stateService.go('error', { "data": data.message });
+                } else {
+                    this.standardClosureGridData = data.standardClosure;
+                }
+            });
+        showModal('#standardClosureSelect');
+    }
+
+    getStandardClosureGridConfig(): TipGridConfig<GStandardClosure> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.standardClosureGridContainer);
+        gridConfig.columns = this.ncClosureService.getStandardClosureGridColumns(this.vari[0]);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            e.component.selectRowsByIndexes([0]);
+            let keys = e.component.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                this.getStandardClosureMemoText(keys[0]);
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 3
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0])) {
+                this.getStandardClosureMemoText(e.selectedRowsData[0]);
+            }
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    getStandardClosureMemoText(selectedRowData: GStandardClosure): void {
+        $log.info('getStandardClosureMemo()', JSON.stringify(selectedRowData));
+        let standardClosureMemoReqDto: MemoRequestDTO = {
+            "moduleType":   "NC",
+            "rStatus":      "A",
+            "mtsn":         selectedRowData.standCloseMtsn,
+            "businessUnit": selectedRowData.businessUnit
+        };
+        if (standardClosureMemoReqDto.mtsn != null && standardClosureMemoReqDto.mtsn != 0) {
+            this.ncClosureService.getMemoText(standardClosureMemoReqDto)
+                .subscribe(data => {
+                    this.standardClosureModalValue = data.text;
+                });
+        } else {
+            this.standardClosureModalValue = '';
+        }
+        this.standardClosureAttachSettings.businessUnit = selectedRowData.businessUnit;
+        this.standardClosureAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+    }
+
+    appendStandardClosure(): void {
+        let currentText = lodash.cloneDeep(this.ncLineItem.clsCommentsText || "");
+        currentText = currentText.replace(/<[^>]*>/g, '');
+        if (currentText && this.standardClosureModalValue) {
+            showModal("#appendReplaceModal");
+        } else if (!this.standardClosureModalValue) {
+            this.actuallyAppendStandardClosure('C');
+        } else {
+            this.actuallyAppendStandardClosure('R');
+        }
+    }
+
+    actuallyAppendStandardClosure(appendOrReplace: string): void {
+        if (this.standardClosureAttachSettings.attachmentGrp != 0) {
+            var copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+                "copyFromAttachmentDTO": {},
+                "copyToAttachmentDTO":   {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardClosureAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardClosureAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardClosureAttachSettings.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.clsAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.clsAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.clsAttachSettings.attachmentGrp;
+
+            this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)
+                .subscribe(result => {
+                    this.ncLineItem.attachmentGrp = this.clsAttachSettings.attachmentGrp = result;
+                    this.ncLineItem.isAttachmentRevised = 'T';
+                });
+        }
+        switch (appendOrReplace) {
+            case "A":
+                this.ncLineItem.clsCommentsText = (this.ncLineItem.clsCommentsText  || '') + '\n' + (this.standardClosureModalValue || '');
+                break;
+            case "R":
+                this.ncLineItem.clsCommentsText =  (this.standardClosureModalValue || '');
+                break;
+            default:
+                break;
+        }
+        this.updateClsCommentsText();
+    }
+
+    handleReverse(): void {
+        let nextStatusAssignee = this.ncRecord.ncWhoResp;
+        if (nextStatusAssignee === nextStatusAssignee.toLowerCase()) {
+            this.ncRecord.ncWhoResp = nextStatusAssignee;
+        } else {
+            let params: ApprovalGroupRequestDTO = {
+                "businessUnit":  this.userData.businessUnit,
+                "approvalGroup": nextStatusAssignee
+            };
+            this.ncClosureService.getApprovalData(params)
+                .subscribe(appData => {
+                    if (appData.message) {
+                        this.tipSharedService.messageDialogBoxService.show(appData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.loginIdGridData = appData.loginIdList;
+                        if (this.loginIdGridData && this.loginIdGridData.length > 0) {
+                            this.loginIdGridConfig = this.getLoginIdGridConfig();
+                            this.doProcessToNextStatus = false;
+                            showModal('#loginIdModal');
+                        } else {
+                            this.ncRecord.ncWhoResp = appData.approvalGroup;
+                            super.setHeaderInfo(this.ncRecord);
+                            this.domain.isNcUpdating = true;
+                            super.saveNcData(this.ncRecord);
+                        }
+                    }
+                });
+        }
+    }
+
+    getLoginIdGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdContainer);
+        gridConfig.columns = this.ncClosureService.getLoginIdGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            let keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
+                this.setData(e.component.getSelectedRowsData()[0]);
+            } else {
+                this.setData(e.component.getSelectedRowsData()[0]);
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick getLoginIdGridConfig', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData(e.data);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    setData(data: GApprGroupsToLoginRel): void {
+        if (data) {
+            this.assignToTemp = data.loginid;
+        }
+    }
+
+    contWithoutSave(): void {
+        this.continueWithoutSaving = true;
+        if (this.goingToStateWithoutSaving) {
+            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+                this.domain.isNcUpdating = false;
+                this.domain.isNcCreating = false;
+                this.domain.isNcCreateInit = false;
+                this.ncLineItem = this.ncData.nclinesCls[this.currentLetterScope.currentNumber] = jQuery.extend(true, {}, this.ncLineItemOrig);
+                if (this.ncRecord.ncsn) {
+                    super.unlockNc(this.ncRecord.ncsn, true);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
+                }
+                setTimeout(() => {
+                    this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                }, 100);
+            });
+        }
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        if (this.ncRecord) {
+            switch (eventType) {
+                case "stateChange": {
+                    if (transitionInfo) {
+                        //Need to show warning when user wants to navigate to different screen without creating a NC
+                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
+                            this.goingToStateWithoutSaving = transitionInfo.goingToState;
+                            this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                .then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.contWithoutSave();
+                                    } 
+                                });
+                            return false;
+                        }
+                    }
+                    this.dataService.childNcCreating = false;
+                    super.cleanup();
+                    $log.info("goingtostate=", transitionInfo.goingToState);
+                    let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
+                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
+                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                        && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
+                        super.unlockNc(this.ncRecord.ncsn, true);
+                        this.domain.stateToReturn = null;
+                        this.domain.previousState = null;
+                    }
+                    this.domain.lockedByOther = false;
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
+                    break;
+                }
+                case "tip:download":
+                    if (this.clsAttachSettings.viewingDoc || this.standardClosureAttachSettings.viewingDoc) {
+                        this.clsAttachSettings.viewingDoc = false;
+                        this.standardClosureAttachSettings.viewingDoc = false;
+                    }
+                    break;
+                    break;
+                case "unloadHandler": {
+                    super.cleanup("unloadHandler");
+                    break;
+                }
+                case "tip:logout":
+                    $log.info("unloadHandler");
+                    super.cleanup();
+                    if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                        this.saveData(true);
+                        super.unlockNc(this.ncRecord.ncsn, true);
+                        if (this.ncRecord) {
+                            this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        }
+                    }
+                    break;
+            }
+        }
+        return true;
+    }
+
+    openZoomMemoFormClosure: TipQaUiEvent = (e, element) => {
+        this.zoomElement = element;
+        this.zoomMemoForm.openZoomMemoForm(element)
+    }
+
+    setEditorConfigForStandardCls(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        setHtmlConfigToComponent(this.standardClosureComments, editorConfig);
+    }
+
+    clickWarningYesDynamic(): void {
+        var self = this;
+        let index = this.savedDataWarningMsgs.findIndex((element) => {
+            return element[0] == self.focusId;
+        });
+
+        if (index > -1) {
+            this.savedDataWarningMsgs.splice(index, 1);
+        }
+        this.showNextWarningMessage();
+    }
+
+    clickWarningNoDynamic(): void {
+        this.focusId = "";
+    }
+
+    showNextWarningMessage(): void {
+        if (this.savedDataWarningMsgs.length) {
+            let key = this.savedDataWarningMsgs[0][0];
+            let ekey = this.savedDataWarningMsgs[0][1];
+            let dkey = this.domain.displayLabelID[key];
+
+            this.focusId = key;
+            let createWarningMessage = this.vari[0][ekey];
+            this.warningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            this.showNcClosureWarningYesNo(true);
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.processToNextStatus();
+        }
+    }
+
+    IsJsonString(str: any): boolean {
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
+    }
+
+    handleValidationErrors(message: string): void {
+        let errors;
+        let isJson = true;
+        try {
+            errors = JSON.parse(message);
+        } catch (e) {
+            isJson = false;
+        }
+        if (message.indexOf("exception") >= 0 || !isJson) {
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.focusId = "";
+            let validData = true;
+            this.savedDataWarningMsgs = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = "";
+
+            this.headerMessage = this.ncRecord.modLinkFrom == "RI" ? this.vari[0].RECEIVER_INSPECTION_CAN_NOT_BE_CLOSED_DUE_TO_FOLLOWING_REASONS : (this.ncRecord.modLinkFrom == "IP" ? this.vari[0].INPROCESS_INSPECTION_CAN_NOT_BE_CLOSED_DUE_TO_FOLLOWING_REASONS : "");
+
+            Object.keys(errors).forEach(key => {
+                let valType = errors[key][0];
+                if (valType == 'V' || valType == 'N') {
+                    validData = false;
+                    ekey = errors[key][1];
+                    str = this.vari[0][ekey];
+                    dkey = this.domain.displayLabelID[key];
+                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
+                        errorMsg += (str.replace("%1%", key) + '\n');
+                    } else {
+                        errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
+                    }
+                    if (this.focusId == "") {
+                        this.focusId = key;
+                    }
+                } else {
+                    ekey = errors[key][1];
+                    let pair = [ key, ekey ];
+                    this.savedDataWarningMsgs.push(pair);
+                }
+            });
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                this.savedDataWarningMsgs = [];
+                this.warningMessage = errorMsg;
+                this.showNcClosureWarningYesNo(true);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.savedDataWarningMsgs.length > 0) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    isPhysicalQtyPositive(): void {
+        if (this.ncData.nclinesCls[this.currentLetterScope.currentNumber].physicalQty < 0) {
+            let warningMessage = this.getVariMessage("ONLY_POSITIVE_VALUES_ARE_ALLOWED");
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.doFocus("physicalQty");
+        }
+    }
+
+    getNcLineDofCurrentCls(): boolean {
+        let ncLineDList = lodash.get(this, 'domain.ncData.nclinesD', []);
+        let currentClsNcLineD = ncLineDList.find(item => item.ncLetter == this.ncLineItem.ncLetter && item.lineNumber == this.ncLineItem.lineNumber);
+        return !isNullOrUndefined(currentClsNcLineD) ? currentClsNcLineD : {};
+    }
+
+    isEligibleToInitUpdateConfigFromClosure(ncType: NcTypeExtDTO, ncLineItem: any): boolean {
+        let dispCodeList = lodash.get(this, 'domain.ncData.ncPreDispCodes', []);
+        return this.isEligibleToInitUpdateTC(ncLineItem, dispCodeList) && lodash.get(ncType, 'allowConfigUpdateWcl', null) == 'T';
+    }
+
+    saveConfigFromNcClosure() {
+        let promise = new Promise<void>(resolve => this.domain.updateConfigFromModalPromise = resolve);
+        let ncType = this.ncType;
+        let ncLineItem = this.getNcLineDofCurrentCls();
+        if (this.isEligibleToInitUpdateConfigFromClosure(ncType, ncLineItem)) {
+            let serialList = this.ncSerialMasterListBasedOnLetterForAssign.map(item => item.sn);
+            let ncPartNumber = lodash.get(this, 'domain.ncData.ncPn');
+            let subAssyPartNum = lodash.get(ncLineItem, 'dispPn');
+            let subAssySerialNum = lodash.get(ncLineItem, 'dispPnSn');
+            this.initiateUpdateConfiguration(serialList, ncPartNumber, subAssyPartNum, subAssySerialNum);
+            return promise;
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    allowNavNextLine(): boolean {
+        if (!isNullOrEmpty(this.ncData) && !isNullOrEmpty(this.ncData.nclinesCls)
+        && (this.currentLetterScope.currentNumber != null || this.currentLetterScope.currentNumber != undefined)
+        && this.ncData.nclinesCls.length - 1 > this.currentLetterScope.currentNumber
+        && !this.isFromNcUIConfig) {
+            return false;
+        }
+        return true;
+    }
+
+    allowNavPreviousLine(): boolean {
+        if (!isNullOrEmpty(this.ncData) && !isNullOrEmpty(this.ncData.nclinesCls)
+        && (this.currentLetterScope.currentNumber != null || this.currentLetterScope.currentNumber != undefined)
+        && this.currentLetterScope.currentNumber > 0
+        && !this.isFromNcUIConfig) {
+            return false;
+        }
+        return true;
+    }
+
+	showNcClosureWarningYesNo(dynamic: boolean = false, message?: string): void {
+		this.tipSharedService.messageDialogBoxService.show(message ? message : this.headerMessage + '\n' + this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        .then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                dynamic ? this.clickWarningYes() : this.clickWarningYesDynamic();
+            } else if (dynamic) {
+                this.clickWarningNoDynamic();
+            }
+        });
+	}
+	
+
+}

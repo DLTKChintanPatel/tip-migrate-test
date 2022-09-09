@@ -24,6 +24,7 @@ import { NcDispositionModule } from "./ncDisposition/ncDisposition.module";
 import { NcCauseCorrectiveActionModule } from "./ncCauseCorrectiveAction/ncCauseCorrectiveAction.module";
 import { BrowserModule } from "@angular/platform-browser";
 import { NcApprovalsModule } from "./ncApprovals/ncApprovals.module";
+import { NcClosureModule } from "./ncClosure/ncClosure.module";
 
 @NgModule({
     imports: [
@@ -49,6 +50,7 @@ import { NcApprovalsModule } from "./ncApprovals/ncApprovals.module";
         NcCauseCorrectiveActionModule,
         NcDispositionModule,
         NcApprovalsModule,
+        NcClosureModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState
