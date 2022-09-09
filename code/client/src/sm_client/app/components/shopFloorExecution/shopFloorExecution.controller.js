@@ -1,4 +1,4 @@
-// LINT_TAG BFE942D77A434410F58CF9A642CBFEC9DD818A5FCD6C6CB65DA6EBB74C99D2F2
+// LINT_TAG E34565226FEB98BF57F1C114866B4902D2028ACDA75BB7C450C65F323E44088
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1766,14 +1766,14 @@ class ShopFloorExecutionController extends ComponentController {
 
     populateStepsToColorForGroups() {
         if (this.domain.completeGroupListingData && this.domain.completeGroupListingData.length > 0) {
-             let self = this;
-             let listFilteredByWO = self.domain.completeGroupListingData.filter(function (wo) {
-                return (!self.domain.selectedWorkOrderData.workOrder || wo.workOrder == self.domain.selectedWorkOrderData.workOrder);
-              });
+            let self = this;
+            let listFilteredByWO = self.domain.completeGroupListingData.filter(function (wo) {
+                return ((!self.domain.selectedWorkOrderData.workOrder || wo.workOrder == self.domain.selectedWorkOrderData.workOrder) && wo.groupStatus == "O");
+            });
             let mappedOpListGroupedNotCompleted = listFilteredByWO.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
             self.domain.stepsToColorGroups.push(...mappedOpListGroupedNotCompleted);
-            for (let i = 0; i < self.domain.completeGroupListingData.length; i++) {
-                self.domain.stepsToDisable.push(self.domain.completeGroupListingData[i].stepSn);
+            for (let i = 0; i < listFilteredByWO.length; i++) {
+                self.domain.stepsToDisable.push(listFilteredByWO[i].stepSn);
             }
             self.refreshSfeOperationQuickGrid();
         }
