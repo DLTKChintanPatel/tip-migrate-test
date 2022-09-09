@@ -1,4 +1,4 @@
-// LINT_TAG 8265FB857D1CBCCE2EE4F32AB1986816DBC00141DA4F19207CEC1FE5AB683092
+// LINT_TAG 6BDDEB01EBD04FEA9DACE4465560115213FBBC78063CDF0F11F5DF0514935D21
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -62,16 +62,15 @@ class AssetUsageEntryController extends ComponentController {
 
     getAllRequiredAssets() {
         let params = {
-            "critSnList":   this.inspectionCriteriaListData.map(crit => crit.critSn),
-            "critCodeList": this.inspectionCriteriaListData.map(crit => crit.critCode),
-            "critRevList":  this.inspectionCriteriaListData.map(crit => crit.critRev),
-            "businessUnit": this.inspectionCriteriaListData && this.inspectionCriteriaListData.length > 0 ? this.inspectionCriteriaListData[0].businessUnit : '',
+            "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({ ['critSn']: crit.critSn, ['critCode']: crit.critCode, ['critRev']: crit.critRev })),
+            "businessUnit":             this.inspectionCriteriaListData && this.inspectionCriteriaListData.length > 0 ? this.inspectionCriteriaListData[0].businessUnit : '',
         };
-        this.dataService.getRiMultiCriteriaReqToolList(params).then(res => {
-            if (res.data.message) {
-                this.showWarningMessage(res.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.dataService.getRiMultiCriteriaReqToolList(params).then(data => {
+            if (data.data.message) {
+                let warningMessage = this.getVariMessage(data.data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.requiredAssetListingAllData = res.data.riCritRequiredToolsList ? res.data.riCritRequiredToolsList : [];
+                this.requiredAssetListingAllData = data.data.riCritRequiredToolsList ? data.data.riCritRequiredToolsList : [];
             }
         });
     }
@@ -115,15 +114,6 @@ class AssetUsageEntryController extends ComponentController {
         $('#assetUsageEntry').on('shown.bs.modal', function () {
             $('#txtToolNumber').focus();
         });
-        // 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
-        //keys to process the tool number entered in the text box
-        $(document).delegate('#txtToolNumber', 'keydown', (e) => {
-            var keyCode = e.keyCode || e.which;
-            if (keyCode == 9 || keyCode == 13) {
-                e.preventDefault(); //stops the tab key from moving to the next field
-                this.clickApply();
-            }
-        });
     }
 
     reqToolSatisfied() {
@@ -165,11 +155,15 @@ class AssetUsageEntryController extends ComponentController {
         this.reqToolSatisfied();
     }
 
+    triggerClickApply(event) {
+        event.preventDefault();
+        this.clickApply();
+    }
+
     clickApply() { //Validate entered Tool Number and save.
         if (this.isNullOrEmpty(this.toolNumEntry.toolNum) || this.selectedCriteriaList.length == 0) {
-            this.messageDialogBoxService(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.toolNumEntry.toolNum = lodash.toUpper(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
             this.reqToolSatisfied();
         }
@@ -631,7 +625,7 @@ class AssetUsageEntryController extends ComponentController {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'toolNum',
+                "dataField": 'assetName',
                 "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
             },
             {
@@ -772,7 +766,9 @@ export function openAssetUsageEntry(pageScope, module) {
         thisScope.setAllDataFromParent(parentScope.inspectionData.riRecord.risn, 'risn', parentScope.inspectionData.riRecord.businessUnit,
             parentScope.domain.RICriteriaListData, parentScope.riToolUsageData, [],
             parentScope.domain.currentSelectedRICriteria, parentScope.domain.riSetup.gageValidate);
-        thisScope.getAllRequiredAssets();
+        thisScope.getAllRequiredAssets().then(() => {
+            thisScope.getRequiredToolsGridList();
+        });
     } else if (thisScope.module == "IP") {
         thisScope.setAllDataFromParent(parentScope.domain.inspectDetails.ipRec.ipsn, 'ipsn', parentScope.domain.inspectDetails.ipRec.businessUnit,
             parentScope.domain.inspectDetails.specificCriteriaDTOList, parentScope.domain.inspectDetails.ipToolUsageData, parentScope.domain.inspectDetails.critRequiredTools,

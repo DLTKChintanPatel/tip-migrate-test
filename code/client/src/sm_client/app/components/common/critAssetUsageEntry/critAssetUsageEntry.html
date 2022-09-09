@@ -10,8 +10,9 @@
                         <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER }}:</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" class="form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated" capitalize="true"
-                        name="txtToolNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TOOL_NUMBER, 'Tool_Number', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:19')" >
+                        <input type="text" class="form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated" capitalize="true" 
+                        ng-keyup="($event.keyCode == 13 || $event.keyCode == 9) && vm.triggerClickApply($event)" name="txtToolNumber" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].TOOL_NUMBER, 'Tool_Number', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:19')" >
                         <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4">
