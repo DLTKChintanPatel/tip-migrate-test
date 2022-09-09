@@ -1,34 +1,16 @@
-// LINT_TAG 4C476CCB91E58AA9748F9584D9CF9E30570B3DEE89608BE2602A16D3DE2F18C3
+// LINT_TAG E45B2F4AB072C4F622BE4752ACDF48285C8015153261512B773B35A91F460AC8
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
 
 public class RiCriteriaMultiReqToolListRequestDTO extends BaseReportDTO {
-    private List<Long> critSnList;
-    private List<String> critCodeList;
-    private List<Long> critRevList;
+    private List<RiCriteriaReqToolDTO> riCriteriaReqToolDTOList;
 
-    public List<Long> getCritSnList() {
-        return critSnList;
+    public List<RiCriteriaReqToolDTO> getRiCriteriaReqToolDTOList() {
+        return riCriteriaReqToolDTOList;
     }
 
-    public void setCritSnList(List<Long> critSnList) {
-        this.critSnList = critSnList;
-    }
-
-    public List<String> getCritCodeList() {
-        return critCodeList;
-    }
-
-    public void setCritCodeList(List<String> critCodeList) {
-        this.critCodeList = critCodeList;
-    }
-
-    public List<Long> getCritRevList() {
-        return critRevList;
-    }
-
-    public void setCritRevList(List<Long> critRevList) {
-        this.critRevList = critRevList;
+    public void setRiCriteriaReqToolDTOList(List<RiCriteriaReqToolDTO> riCriteriaReqToolDTOList) {
+        this.riCriteriaReqToolDTOList = riCriteriaReqToolDTOList;
     }
 }
