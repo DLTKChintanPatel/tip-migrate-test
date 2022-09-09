@@ -1,4 +1,4 @@
-// LINT_TAG E34565226FEB98BF57F1C114866B4902D2028ACDA75BB7C450C65F323E44088
+// LINT_TAG CB5D2262389DDBC8BE47B2747F6F8FE1FC030EC9B4BC10E0D40D4DA8A65E49EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1495,8 +1495,10 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
-        self.domain.stepsToDisable = [];
-        self.domain.stepsToColorGroups = [];
+        if (!self.domain.prevWo || (self.domain.prevWo && self.domain.prevWo != self.domain.selectedWorkOrderData.workOrder)) { 
+            self.domain.stepsToDisable = [];
+            self.domain.stepsToColorGroups = [];
+        }
 
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         self.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(rowData.holdStepOrder) && this.isNullOrEmpty(rowData.holdStepOrderSub)) ||
