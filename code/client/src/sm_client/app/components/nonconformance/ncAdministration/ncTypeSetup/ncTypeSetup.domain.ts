@@ -11,6 +11,7 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
 import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncProcessReport.model'; 
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
+import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
 
 export type NcTypeDomainEventTypes = 
     'RECORD_CHANGED' |
@@ -59,6 +60,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     dispositionCodeList: GDispCodes[];
     processReportList: NcProcessReport[];
     causeCodeList: GCauseCodes[];
+    defectCodeList: GDefectCodes[];
     allAttachmentBars: any[];
     accessType: string;
     
@@ -90,6 +92,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
         this.dispositionCodeList = [];
         this.processReportList = [];
         this.causeCodeList = [];
+        this.defectCodeList = [];
         this.ncTypeGridResults = [];
         this.ncTypeListGridData = [];
         this.allAttachmentBars = [];

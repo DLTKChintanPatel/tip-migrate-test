@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupDefectCodeRelation.html-modified.js';
+import template from '../ncTypeSetupDefectCodeRelation.html-modified.js';
 import controller from './ncTypeSetupDefectCodeRelation.controller';
 
 let ncTypeSetupDefectCodeRelationComponent = function(){
