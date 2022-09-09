@@ -2939,6 +2939,16 @@ class ShopFloorExecutionController extends ComponentController {
                             let lotCodeList = inventoryList.map(item => item.lotCode);
                             let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
                             let rows = dataGrid.getSelectedRowsData();
+                            let transOut = false;
+                            for (let row of inventoryList) {
+                                if (row.status == "OUT") {
+                                    transOut = true;
+                                }
+                            }
+                            if (!transOut) {
+                                this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                return;
+                            }
                             for (let row of rows) {
                                 if (pnList.indexOf(row.llPartNumber) == -1) {
                                     this.domain.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -13311,6 +13321,17 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.openInventoryItemNumberPrompt();
                         });
+                        return;
+                    }
+
+                    let transOut = false;
+                    for (let row of inventoryList) {
+                        if (row.status == "OUT") {
+                            transOut = true;
+                        }
+                    }
+                    if (!transOut) {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), this.enums.MESSAGE_DIALOG_BOX.OK);
                         return;
                     }
                     // if (lotCodeList.indexOf(this.currentSelectedTransactionModalRecord.lotNumber) == -1) {
