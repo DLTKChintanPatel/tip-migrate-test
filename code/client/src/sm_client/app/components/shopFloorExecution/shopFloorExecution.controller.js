@@ -13321,13 +13321,12 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     }
                     if (!transOut && !bypassTransOut) {
-                        this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.selectInventoryItemNumber(true);
-                            } else {
-                                return;
                             }
-                        }));
+                        });
+                        return;
                     }
                     // if (lotCodeList.indexOf(this.currentSelectedTransactionModalRecord.lotNumber) == -1) {
                     //     this.domain.messageDialogBoxService.show(this.getVariMessage('LOT_CODE_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
