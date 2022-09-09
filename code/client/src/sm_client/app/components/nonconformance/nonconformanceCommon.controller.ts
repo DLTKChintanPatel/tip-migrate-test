@@ -825,7 +825,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     /**Call this function for each custom element */
     prepareElementToDisplay(element: CustomElementDTO, isFieldsReadOnly: boolean, isForAuditTrail?: boolean): TipQaUiElement {
-		let elementToView: TipQaUiElement;
+        let elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
         elementToView.id = element.elementId;
         elementToView.carryForwardData = (element.carryForwardData == "T") ? true : false;
         elementToView.isRequired = element.isRequired === "T" ? true : false;

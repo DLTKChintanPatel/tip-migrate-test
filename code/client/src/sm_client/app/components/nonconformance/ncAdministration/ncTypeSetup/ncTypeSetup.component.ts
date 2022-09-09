@@ -46,20 +46,12 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
     ngOnInit(): void {
         super.onInit();
-        // this.activate();
-        // this.hasSavedAttachmentBars = false;
-        // this.setScreenReadOnly();
-        
+        this.activate();
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.useHistory = false;
         this.domain.allAttachmentBars = [];
         this.domain.accessType = this.userData.menuAccessMap?.NCfrmNcType372?.accessType;
-
-        // if ( !this.vari ) {
-        //     this.initLanguage( $timeout );
-        // }
-
         this.getNcProcessReportTypeList();
     }
 
@@ -67,42 +59,39 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         super.onDestroy();
     }
 
+    activate() {
+        super.activate();
+        if (!this.uiRouter.globals.current.name.includes('app.nctypesetup.nctypesetupuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService.initialize(true);
+        }
+    }
 
-// class NcTypeSetupController extends ComponentController {
-//     constructor ( name, dataService, nctypesetupdomain, nctypesetupservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-//         super( name, dataService, $state, $q, $scope );
-//         this.ncState = $state;
-//         this.domain = nctypesetupdomain;
-//         this.nctypesetupservice = nctypesetupservice;
-//         this.dataService = dataService;
-//         this.ncscope = $scope;
-//         this.Scope = $scope.vm;
-//         this.messageDialogBoxService = messageDialogBoxService;
-//         this.userData = this.dataService.getUser().getUserData();
-//         this.vari = this.dataService.returnLanguage();
-//         this.useHistory = false;
-//         this.domain.allAttachmentBars = [];
+    createLocalizationService(dataService) {
+        let options: LocalizationServiceType = {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.domain.dispatchEvent('UI_CONFIG_LANGUAGE_CHANGED');
+            }
+        }
+        return new LocalizationService(this.tipSharedService, options);
+    }
 
-//         if ( !this.vari ) {
-//             this.initLanguage( $timeout );
-//         }
+    isSelectingNewLanguageAllowed() {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
 
-//         $scope.$on( 'tip:logout', () => {
-//             $log.info( "ncCauseCorrective tip:logout" );
-//             this.removeOrAddListeners( false );
-//             var doLogout = this.cleanup( "tip:logout" );
-//             if ( angular.isUndefined( doLogout ) ) {
-//                 doLogout = true;
-//             }
-//             if ( doLogout ) {
-//                 this.logout( true );
-//             } else {
-//                 this.springlogout();
-//             }
-//         } );
-
-//         this.getNcProcessReportTypeList();
-//     }
+    isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
+    }
 
     focusIntegrationModuleField(id) {
         if (this.uiRouter.globals.current.name == 'app.nctypesetup.nctypesetupintegration.module') {
@@ -127,8 +116,6 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     // save data
     saveData() {
         let ncTypeReq: NcTypeExtDTO;
-        
-        // this.ncscope.$broadcast('SAVE_DATA');
 
         if ( !this.domain.ncType.ncTypePk) {
             if (!this.domain.ncType.typeCode || this.domain.ncType.typeCode.length < 2) {
@@ -182,9 +169,6 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         this.setCommentTextInReqObj(ncTypeReq);
 
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
-            // TWJ-3786
-            // ncTypeReq.productSubGroupValidate = ncTypeReq.productSubGroupValidate;
-
             let params = {
                 "ncType":        ncTypeReq,
                 "newNcType":     ncTypeReq.ncTypePk ? false : true,
@@ -265,7 +249,6 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     deleteNcType() {
-        // this.ncscope.$broadcast('DELETE_NC_TYPE');
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
             "typeCode":     this.domain.ncType.typeCode,
@@ -393,10 +376,6 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupcodeusage.force');
         });
         return false;
-    }
-
-    isLanguageEdited() {
-        return this.domain?.localizationService?.edited;
     }
 
     showWarningMessage(msg) {

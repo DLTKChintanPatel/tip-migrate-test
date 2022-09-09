@@ -1,38 +1,52 @@
+<!-- --ignore-html-conversion -->
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">            
-        <li id="generalUiConfig" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="generalUiConfig" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupuiconfig.identification"
+        <li id="identificationTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_0" attr.title="{{vari[0].IDENTIFICATION}}" 
+                class="inner_tab wrap-lablel" 
+                uiSref="app.nctypesetup.nctypesetupuiconfig.identification"
                 aria-controls="" role="tab">
-                {{vm.vari[0].IDENTIFICATION}}
+                {{vari[0].IDENTIFICATION}}
             </a>
         </li>
-        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupuiconfig.discrepancy"
-                aria-controls="" role="tab">
-                {{vm.vari[0].DISCREPANCY}}
+        <!-- <li id="discrepancyTab" role="presentation" uiSrefActive="active" style="max-width:12em">
+            <a id="tab_0" attr.title="{{vari[0].DISCREPANCY}}" 
+                class="inner_tab wrap-lablel" 
+                uiSref="app.nctypesetup.nctypesetupuiconfig.discrepancy"
+                aria-controls="tab_disposition" role="tab">
+                {{vari[0].DISCREPANCY}}
             </a>
         </li>
-        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupuiconfig.causecorrectiveaction"
-                aria-controls="" role="tab">
-                {{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}
+        <li id="causeCorrectiveActionTab" role="presentation" uiSrefActive="active" style="max-width:12em">
+            <a id="tab_0" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" 
+                class="inner_tab wrap-lablel" 
+                uiSref="app.nctypesetup.nctypesetupuiconfig.causecorrectiveaction"
+                aria-controls="tab_disposition" role="tab">
+                {{vari[0].CAUSE_CORRECTIVE_ACTION}}
             </a>
         </li>
-        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupuiconfig.disposition"
-                aria-controls="" role="tab">
-                {{vm.vari[0].DISPOSITION}}
+        <li id="dispositionTab" role="presentation" uiSrefActive="active" style="max-width:12em">
+            <a id="tab_0" attr.title="{{vari[0].DISPOSITION}}" 
+                class="inner_tab wrap-lablel" 
+                uiSref="app.nctypesetup.nctypesetupuiconfig.disposition"
+                aria-controls="tab_disposition" role="tab">
+                {{vari[0].DISPOSITION}}
             </a>
         </li>
-        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupuiconfig.closure"
+        <li id="closureTab" role="presentation" uiSrefActive="active" >
+            <a id="tab_0" attr.title="{{vari[0].CLOSURE}}" 
+                class="inner_tab wrap-lablel" 
+                uiSref="app.nctypesetup.nctypesetupuiconfig.closure"
                 aria-controls="" role="tab">
-                {{vm.vari[0].CLOSURE}}
+                {{vari[0].CLOSURE}}
             </a>
-        </li>
-        <tip-language-options localization-service="vm.domain.localizationService" lang="vm.vari[0]" is-visible="true" class-name="pull-right form-inline"></tip-language-options>
+        </li> -->
+        <tip-language-options 
+            [localizationService]="domain.localizationService" 
+            [lang]="vari[0]" 
+            [isVisible]="true"
+            [className]="languageOptionClassName">
+        </tip-language-options>
     </ul>
 </div>
 <ui-view></ui-view>
-
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

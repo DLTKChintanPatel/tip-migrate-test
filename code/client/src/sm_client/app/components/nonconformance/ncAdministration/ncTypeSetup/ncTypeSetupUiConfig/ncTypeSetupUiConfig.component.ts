@@ -1,0 +1,31 @@
+// LINT_TAG 92A972EA90054F9746B956A6C331AF2028CC21ED48E7EB3E8D634AC576096310
+'use strict';
+
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NcTypeSetupService } from '../ncTypeSetup.service';
+import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
+import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
+
+@Component({
+	selector: 'nc-type-setup-ui-config',
+    templateUrl: './ncTypeSetupUiConfig.html'
+  })
+export class NcTypeSetupUiConfig extends NcTypeSetupCommonController implements OnInit, OnDestroy {
+    languageOptionClassName: string;
+    constructor(ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, 
+            uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("ncTypeSetupUiConfig", ncTypeSetupService, ncTypeSetupDomain, uiRouter, tipSharedService);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.languageOptionClassName = "pull-right form-inline";
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}
+

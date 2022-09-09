@@ -22,7 +22,7 @@ import { NcTypeSetupProcessReportTypeRelationModule } from "./ncTypeSetupProcess
 import { NcTypeSetupCauseCodeRelationModule } from "./ncTypeSetupCauseCodeRelation/ncTypeSetupCauseCodeRelation.module";
 import { NcTypeSetupDefectCodeRelationModule } from "./ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.module";
 import { NcTypeSetupDispCodeRelationModule } from "./ncTypeSetupDispCodeRelation/ncTypeSetupDispCodeRelation.module";
-// import { NcTypeSetupUiConfigModule } from './uiConfig/uiConfig.module';
+import { NcTypeSetupUiConfigModule } from './ncTypeSetupUiConfig/ncTypeSetupUiConfig.module';
 
 @NgModule({
   imports: [
@@ -50,7 +50,7 @@ import { NcTypeSetupDispCodeRelationModule } from "./ncTypeSetupDispCodeRelation
     NcTypeSetupCauseCodeRelationModule,
     NcTypeSetupDefectCodeRelationModule,
     NcTypeSetupDispCodeRelationModule,
-    // NcTypeSetupUiConfigModule,
+    NcTypeSetupUiConfigModule,
   ],
   declarations: [ NcTypeSetup ],
   entryComponents: []
