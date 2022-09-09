@@ -61,6 +61,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     processReportList: NcProcessReport[];
     causeCodeList: GCauseCodes[];
     defectCodeList: GDefectCodes[];
+    disCodeList: GDispCodes[];
     allAttachmentBars: any[];
     accessType: string;
     
@@ -93,6 +94,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
         this.processReportList = [];
         this.causeCodeList = [];
         this.defectCodeList = [];
+        this.disCodeList = [];
         this.ncTypeGridResults = [];
         this.ncTypeListGridData = [];
         this.allAttachmentBars = [];

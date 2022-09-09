@@ -1163,6 +1163,8 @@ import { GetNcTypeToCauseCodeListResponseDTO } from './dto/getNcTypeToCauseCodeL
 import { CreateUpdateDeleteNcTypeToCauseCodeRequestDTO } from './dto/createUpdateDeleteNcTypeToCauseCodeRequestDTO.model';
 import { GetNcTypeToDefectCodeListResponseDTO } from './dto/getNcTypeToDefectCodeListResponseDTO.model';
 import { CreateUpdateDeleteNcTypeToDefectCodeRequestDTO } from './dto/createUpdateDeleteNcTypeToDefectCodeRequestDTO.model';
+import { GetNcTypeToDispCodeListResponseDTO } from './dto/getNcTypeToDispCodeListResponseDTO.model';
+import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from './dto/createUpdateDeleteNcTypeToDispCodeRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4866,6 +4868,14 @@ export class AngularDataService {
 
     createUpdateDeleteNcTypeToDefectCodeList(params: CreateUpdateDeleteNcTypeToDefectCodeRequestDTO) {
         return this.doPut<BaseDTO>('nc/createUpdateDeleteNcTypeToDefectCodeList', params);
+    }
+
+    getNcTypeToDispositionCodeList(params: NcTypeRequestDTO) {
+        return this.doPut<GetNcTypeToDispCodeListResponseDTO>('nc/getNcTypeToDispositionCodeList', params);
+    }
+
+    createUpdateDeleteNcTypeToDispCodeList(params: CreateUpdateDeleteNcTypeToDispCodeRequestDTO) {
+        return this.doPut<BaseDTO>('nc/createUpdateDeleteNcTypeToDispCodeList', params);
     }
 }
 
