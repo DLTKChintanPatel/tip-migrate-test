@@ -1766,12 +1766,16 @@ class ShopFloorExecutionController extends ComponentController {
 
     populateStepsToColorForGroups() {
         if (this.domain.completeGroupListingData && this.domain.completeGroupListingData.length > 0) {
-            let mappedOpListGroupedNotCompleted = this.domain.completeGroupListingData.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
-            this.domain.stepsToColorGroups.push(...mappedOpListGroupedNotCompleted);
-            for (let i = 0; i < this.domain.completeGroupListingData.length; i++) {
-                this.domain.stepsToDisable.push(this.domain.completeGroupListingData[i].stepSn);
+             let self = this;
+             let listFilteredByWO = self.domain.completeGroupListingData.filter(function (wo) {
+                return (!self.domain.selectedWorkOrderData.workOrder || wo.workOrder == self.domain.selectedWorkOrderData.workOrder);
+              });
+            let mappedOpListGroupedNotCompleted = listFilteredByWO.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
+            self.domain.stepsToColorGroups.push(...mappedOpListGroupedNotCompleted);
+            for (let i = 0; i < self.domain.completeGroupListingData.length; i++) {
+                self.domain.stepsToDisable.push(self.domain.completeGroupListingData[i].stepSn);
             }
-            this.refreshSfeOperationQuickGrid();
+            self.refreshSfeOperationQuickGrid();
         }
     }
 
