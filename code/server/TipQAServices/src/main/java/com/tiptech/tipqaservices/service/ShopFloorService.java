@@ -6777,6 +6777,8 @@ public class ShopFloorService {
                             req.setOperation(request.getCurrentWoOperationStep().getOperationCode());
                             req.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
                             req.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
+                            req.setModuleSn(request.getCurrentWoOperationStep().getStepSn());
+                            req.setModule("SFE");
                             updateToolUsageSN(req, session);
                         }
                     }
