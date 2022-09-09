@@ -1,4 +1,4 @@
-// LINT_TAG 732548B2910325B384EFE9B617112F89E4BF49EEC6A139672AE2940667247FF2
+// LINT_TAG 4ADBBD76E05F29760386592B028DA53DA98A546CE66A8EF35FA2042078DAD86F
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
@@ -357,54 +357,9 @@ public class StgWorkOrder extends StgMasterBase {
     public void setCsInvtAbbrv(String csInvtAbbrv) {
         this.csInvtAbbrv = csInvtAbbrv;
     }
-//
-//    @Override
-//    public String toString() {
-//        return "StgWorkOrder{" + "workOrderId=" + workOrderId + ", workOrder=" + workOrder + ", partNumber=" + partNumber + ", orderQty=" + orderQty + ", project=" + project + ", planner=" + planner + ", partRevision=" + partRevision + ", partStdCost=" + partStdCost + ", bomConfigId=" + bomConfigId + ", productGroup=" + productGroup + ", productSubgroup=" + productSubgroup + ", fracasIdentifier=" + fracasIdentifier + ", actualCost=" + actualCost + ", workSupervisor=" + workSupervisor + ", workOrderType=" + workOrderType + ", acctClassCode=" + acctClassCode + ", repairNumber=" + repairNumber + ", workOrderStatus=" + workOrderStatus + ", warehouse=" + warehouse + ", totalIncurredCost=" + totalIncurredCost + ", contract=" + contract + ", jobDate=" + jobDate + ", schCompleteDate=" + schCompleteDate + ", configEffDate=" + configEffDate + ", completionSubinventory=" + completionSubinventory + ", projectId=" + projectId + ", taskId=" + taskId + ", planningGroup=" + planningGroup + ", mrpRouteRev=" + mrpRouteRev + ", alternate=" + alternate + ", hostWorkOrderPriority=" + hostWorkOrderPriority +'}';
-//    }
-
 
     @Override
     public String toString() {
-        return "StgWorkOrder{" +
-                "workOrderId=" + workOrderId +
-                ", workOrder='" + workOrder + '\'' +
-                ", partNumber='" + partNumber + '\'' +
-                ", orderQty=" + orderQty +
-                ", project='" + project + '\'' +
-                ", planner='" + planner + '\'' +
-                ", partRevision='" + partRevision + '\'' +
-                ", partStdCost=" + partStdCost +
-                ", bomConfigId='" + bomConfigId + '\'' +
-                ", productGroup='" + productGroup + '\'' +
-                ", productSubgroup='" + productSubgroup + '\'' +
-                ", fracasIdentifier='" + fracasIdentifier + '\'' +
-                ", actualCost=" + actualCost +
-                ", workSupervisor='" + workSupervisor + '\'' +
-                ", workOrderType='" + workOrderType + '\'' +
-                ", acctClassCode='" + acctClassCode + '\'' +
-                ", repairNumber='" + repairNumber + '\'' +
-                ", workOrderStatus='" + workOrderStatus + '\'' +
-                ", warehouse='" + warehouse + '\'' +
-                ", totalIncurredCost=" + totalIncurredCost +
-                ", contract='" + contract + '\'' +
-                ", jobDate=" + jobDate +
-                ", schCompleteDate=" + schCompleteDate +
-                ", configEffDate=" + configEffDate +
-                ", completionSubinventory='" + completionSubinventory + '\'' +
-                ", projectId=" + projectId +
-                ", taskId=" + taskId +
-                ", planningGroup='" + planningGroup + '\'' +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
-                ", alternate='" + alternate + '\'' +
-                ", lotCode='" + lotCode + '\'' +
-                ", hostWorkOrderPriority=" + hostWorkOrderPriority +
-                ", workOrderNoteMtsn=" + workOrderNoteMtsn +
-                ", bldInvtAbbrv='" + bldInvtAbbrv + '\'' +
-                ", bldProjAbbvr='" + bldProjAbbvr + '\'' +
-                ", sasyInvtAbbrv='" + sasyInvtAbbrv + '\'' +
-                ", rmInvtAbbrv='" + rmInvtAbbrv + '\'' +
-                ", csInvtAbbrv='" + csInvtAbbrv + '\'' +
-                '}';
+        return "StgWorkOrder{" + "workOrderId=" + workOrderId + ", workOrder=" + workOrder + ", partNumber=" + partNumber + ", orderQty=" + orderQty + ", project=" + project + ", planner=" + planner + ", partRevision=" + partRevision + ", partStdCost=" + partStdCost + ", bomConfigId=" + bomConfigId + ", productGroup=" + productGroup + ", productSubgroup=" + productSubgroup + ", fracasIdentifier=" + fracasIdentifier + ", actualCost=" + actualCost + ", workSupervisor=" + workSupervisor + ", workOrderType=" + workOrderType + ", acctClassCode=" + acctClassCode + ", repairNumber=" + repairNumber + ", workOrderStatus=" + workOrderStatus + ", warehouse=" + warehouse + ", totalIncurredCost=" + totalIncurredCost + ", contract=" + contract + ", jobDate=" + jobDate + ", schCompleteDate=" + schCompleteDate + ", configEffDate=" + configEffDate + ", completionSubinventory=" + completionSubinventory + ", projectId=" + projectId + ", taskId=" + taskId + ", planningGroup=" + planningGroup + ", mrpRouteRev=" + mrpRouteRev + ", alternate=" + alternate + ", hostWorkOrderPriority=" + hostWorkOrderPriority +'}';
     }
 }

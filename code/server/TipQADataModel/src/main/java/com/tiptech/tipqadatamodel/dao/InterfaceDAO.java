@@ -1,4 +1,4 @@
-// LINT_TAG 7593A70F3D130DF364E3A45E8820C29F1AC62EBE1FDAE802EB16DAE9A2B566E5
+// LINT_TAG 51E574950CA46CE0680CB61849ED9625CE17FB38566EA07519492B9F6422713
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,7 +75,7 @@ import java.util.Objects;
  */
 @Repository(value = "InterfaceDAO")
 @Transactional
-public class InterfaceDAO extends BaseDAO{
+public class InterfaceDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(InterfaceDAO.class);
 
@@ -604,7 +604,7 @@ public class InterfaceDAO extends BaseDAO{
             sql.append("V.REVISED_BY, ");
             sql.append("V.DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V");
-            sql.append(" Left join G_AGENT_OPTIONS aop ");
+            sql.append(" left join G_AGENT_OPTIONS aop ");
             sql.append(" on aop.AGENT_OPTIONS_PK = V.AGENT_OPTIONS_PK ");
             sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
             sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");
@@ -629,7 +629,7 @@ public class InterfaceDAO extends BaseDAO{
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V");
-            sql.append(" Left join G_AGENT_OPTIONS aop ");
+            sql.append(" left join G_AGENT_OPTIONS aop ");
             sql.append(" on aop.AGENT_OPTIONS_PK = V.AGENT_OPTIONS_PK ");
             sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
             sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");
@@ -660,7 +660,7 @@ public class InterfaceDAO extends BaseDAO{
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append("from G_AGENT_STATUS_V V");
-            sql.append(" Left join G_AGENT_OPTIONS aop" );
+            sql.append(" left join G_AGENT_OPTIONS aop" );
             sql.append(" on aop.AGENT_OPTIONS_PK = V.AGENT_OPTIONS_PK ");
             sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
             sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");

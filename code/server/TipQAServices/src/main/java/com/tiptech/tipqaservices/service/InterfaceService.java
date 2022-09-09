@@ -1,4 +1,4 @@
-// LINT_TAG AD09A5822C6494B7D5D4F82B728E64E61BB71E96C93959DC6B6C8E99B666E4E4
+// LINT_TAG 6A9D4D355957F8EDD9CBF2B4F9A43856B75A4DC6EED28090E691841CA01D511C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3534,7 +3534,7 @@ public class InterfaceService {
     public AgentEnableDisableResponseDTO getAgentsEnableDisableCondition(AgentEnableDisableRequestDTO request) {
         AgentEnableDisableResponseDTO response = new AgentEnableDisableResponseDTO();
         List<GAgentOptions> agentOptionsInfo = interfaceDAO.getGAgentOptions(Collections.singletonList(request.getAgentOptionsPk()));
-        response.setEnableAgent(agentOptionsInfo.get(0).getEnableAgent());
+        response.setEnableAgent(agentOptionsInfo.isEmpty() ? null : agentOptionsInfo.get(0).getEnableAgent());
         return response;
     }
 
