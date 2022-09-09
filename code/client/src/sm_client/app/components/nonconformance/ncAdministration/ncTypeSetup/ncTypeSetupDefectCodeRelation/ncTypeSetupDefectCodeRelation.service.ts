@@ -43,7 +43,7 @@ export class NcTypeSetupDefectCodeRelationService implements RelationTabServiceI
                 "caption":      lang.DEFECT_CODE,
                 "lookup": {
                     "dataSource": (options) => {
-                        var dataSourceConfiguration = {
+                        let dataSourceConfiguration = {
                             "store": self.domain.defectCodeList
                         };
                         return dataSourceConfiguration;

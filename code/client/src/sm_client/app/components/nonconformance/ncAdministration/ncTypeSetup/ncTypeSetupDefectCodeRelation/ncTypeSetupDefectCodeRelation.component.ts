@@ -121,7 +121,7 @@ export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController i
         if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().typeCode) {
             let params = {
                 "typeCode": this.domain.getCurrentSelectedRecord().typeCode,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.getCurrentSelectedRecord().businessUnit : this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
