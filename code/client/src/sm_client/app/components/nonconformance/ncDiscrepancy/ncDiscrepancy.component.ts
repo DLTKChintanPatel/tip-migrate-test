@@ -199,7 +199,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     sortableOptionsStandardView: TipUiSortableOptions;
 	ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[];
 	isStatusViewOnly: boolean;
-	ncDrawerView: TipQaUiElement[];
 	generalView: TipQaUiElement[];
 	standardView: TipQaUiElement[];
 	subAssyView: TipQaUiElement[];
@@ -474,7 +473,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.updateNcType();
             },
             "update": () => {
-                uiLayoutUtils.checkValidationType(this.ncDrawerView, this.receiving, this.updateNcType.bind(this));
+                uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType.bind(this));
             }
         };
 		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateNcType.bind(this));
@@ -597,16 +596,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], subAssyView: TipQaUiElement[],  standardView: TipQaUiElement[], 
-			ncDrawerView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
+			NCDrawerView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(generalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subAssyView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(standardView);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(ncDrawerView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(NCDrawerView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(popupView);
     }
 
     updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -643,7 +642,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     defaultUiFields(): void {
-        this.ncDrawerView = [
+        this.NCDrawerView = [
 
         ];
         this.popupView = [];
@@ -1261,8 +1260,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.ncDrawerView.length; i++) {
-                let hiddenElement = this.ncDrawerView[i];
+            for (let i = 0; i < this.NCDrawerView.length; i++) {
+                let hiddenElement = this.NCDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -1286,7 +1285,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.popupView = this.popupView.filter((el) => {
                     return el.id != element;
                 });
-                this.ncDrawerView.push(elmentToMove);
+                this.NCDrawerView.push(elmentToMove);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
@@ -1405,13 +1404,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType.bind(this));
     }
 
@@ -1608,165 +1607,162 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     validateNclinesRequired(index: number, onProcess: boolean): Promise<string> {
         this.validData = true;
         this.focusId = "";
-        return new Promise((resolve, reject) => {
-            if (index < this.ncData.nclines.length) {
-                this.currentLetterScope.currentNumber = index;
-                this.ncLineItem = this.getNCLine(index);
-    
-                if (this.isRequired("causeCode", this.ncLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED)) {
-                    this.checkModifyNcline();
-                    reject("nclines validation failed");
-                }
-                if (this.isRequired("defectCode", this.ncLineItem.defectCode, this.vari[0].DEFECT_CODE_REQUIRED)) {
-                    this.checkModifyNcline();
-                    reject("nclines validation failed");
-                }
-                if (this.isRequired("disposition", this.ncLineItem.disposition, this.vari[0].PREDISPOSITION_REQUIRED)) {
-                    this.checkModifyNcline();
-                    reject("nclines validation failed");
-                }
-                if (this.isRequired("processCode", this.ncLineItem.processCode, this.vari[0].PROCESS_CODE_REQUIRED)) {
-                    this.checkModifyNcline();
-                    reject("nclines validation failed");
-                }
-                if (this.isRequired("defectLocation", this.ncLineItem.defectLocation, this.vari[0].DEFECT_LOC_REQUIRED)) {
-                    this.checkModifyNcline();
-                    reject("nclines validation failed");
-                }
-                if (this.isRequired("dispPn", this.ncLineItem.dispPn, this.vari[0].NC_PART_NUMBER_REQUIRED)) {
-                    this.checkModifyNcline();
-                    reject("nclines validation failed");
-                }
-                if (this.isRequired("referenceDesignator", this.ncLineItem.referenceDesignator, this.vari[0].REFERENCE_DESIGNATOR_REQUIRED)) {
-                    this.checkModifyNcline();
-                    reject("nclines validation failed");
-                }
-                if (this.isRequiredQty("lineQty", this.ncLineItem.lineQty, this.vari[0].QUANTITY_REQUIRED)) {
-                    this.checkModifyNcline();
-                    reject("nclines validation failed");
-                }
-                if (this.isRequiredQty("defectQty", this.ncLineItem.defectQty, this.vari[0].DEFECT_QTY_REQUIRED)) {
-                    this.checkModifyNcline();
-                    reject("nclines validation failed");
-                }
-    
-                if (this.lookUpUIElementById.get("defectQty").isRequired && this.ncLineItem.defectQty < this.ncLineItem.lineQty) {
-                    this.lookUpUIElementById.get("defectQty").drawRedBorder = true;
-                    let warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": " + this.ncLineItem.ncLetter;
-                    this.focusId = "defectQty";
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.doFocus();
-                    });
+        if (index < this.ncData.nclines.length) {
+            this.currentLetterScope.currentNumber = index;
+            this.ncLineItem = this.getNCLine(index);
+
+            if (this.isRequired("causeCode", this.ncLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED)) {
+                this.checkModifyNcline();
+                return Promise.reject("nclines validation failed");
+            }
+            if (this.isRequired("defectCode", this.ncLineItem.defectCode, this.vari[0].DEFECT_CODE_REQUIRED)) {
+                this.checkModifyNcline();
+                return Promise.reject("nclines validation failed");
+            }
+            if (this.isRequired("disposition", this.ncLineItem.disposition, this.vari[0].PREDISPOSITION_REQUIRED)) {
+                this.checkModifyNcline();
+                return Promise.reject("nclines validation failed");
+            }
+            if (this.isRequired("processCode", this.ncLineItem.processCode, this.vari[0].PROCESS_CODE_REQUIRED)) {
+                this.checkModifyNcline();
+                return Promise.reject("nclines validation failed");
+            }
+            if (this.isRequired("defectLocation", this.ncLineItem.defectLocation, this.vari[0].DEFECT_LOC_REQUIRED)) {
+                this.checkModifyNcline();
+                return Promise.reject("nclines validation failed");
+            }
+            if (this.isRequired("dispPn", this.ncLineItem.dispPn, this.vari[0].NC_PART_NUMBER_REQUIRED)) {
+                this.checkModifyNcline();
+                return Promise.reject("nclines validation failed");
+            }
+            if (this.isRequired("referenceDesignator", this.ncLineItem.referenceDesignator, this.vari[0].REFERENCE_DESIGNATOR_REQUIRED)) {
+                this.checkModifyNcline();
+                return Promise.reject("nclines validation failed");
+            }
+            if (this.isRequiredQty("lineQty", this.ncLineItem.lineQty, this.vari[0].QUANTITY_REQUIRED)) {
+                this.checkModifyNcline();
+                return Promise.reject("nclines validation failed");
+            }
+            if (this.isRequiredQty("defectQty", this.ncLineItem.defectQty, this.vari[0].DEFECT_QTY_REQUIRED)) {
+                this.checkModifyNcline();
+                return Promise.reject("nclines validation failed");
+            }
+
+            if (this.lookUpUIElementById.get("defectQty").isRequired && this.ncLineItem.defectQty < this.ncLineItem.lineQty) {
+                this.lookUpUIElementById.get("defectQty").drawRedBorder = true;
+                let warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": " + this.ncLineItem.ncLetter;
+                this.focusId = "defectQty";
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus();
+                });
+                this.checkModifyNcline();
+                this.checkViewUpdate();
+                return Promise.reject("nclines validation failed");
+            }
+
+            if (this.isRequired("ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DISC_DESC_NOT_ENTERED)) {
+                return Promise.reject("nclines validation failed");
+            } else if (this.ncType.mustEnterNonconformDesc == "M" && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncDesc))) {
+                if (!this.userClickedOkayForNcDescWarning.includes(index)) {
+                    this.lookUpUIElementById.get("ncDesc").drawRedBorder = true;
+                    this.warningMessage = this.vari[0].NC_DESC_NOT_ENTERED + ": " + this.ncLineItem.ncLetter;
+                    this.currentLineIndex = index;
+                    this.focusId = "ncDesc";
+                    this.onProcess = onProcess;
+                    this.showWarningMessageYesNo();
                     this.checkModifyNcline();
                     this.checkViewUpdate();
-                    reject("nclines validation failed");
+                    return Promise.reject("nclines validation failed");
                 }
-    
-                if (this.isRequired("ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DISC_DESC_NOT_ENTERED)) {
-                    reject("nclines validation failed");
-                } else if (this.ncType.mustEnterNonconformDesc == "M" && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncDesc))) {
-                    if (!this.userClickedOkayForNcDescWarning.includes(index)) {
-                        this.lookUpUIElementById.get("ncDesc").drawRedBorder = true;
-                        this.warningMessage = this.vari[0].NC_DESC_NOT_ENTERED + ": " + this.ncLineItem.ncLetter;
+            }
+
+            if (this.lookUpUIElementById.get("ncInvestigation").isVisible) {
+                if (this.isRequired("ncInvestigation", this.ncLineItem.ncInvestigation, this.vari[0].NC_INVEST_REQUIRED)) {
+                    return Promise.reject("nclines validation failed");
+                } else if (this.ncType.mustEnterInvestigation == "M" && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncInvestigation))) {
+                    if (!this.userClickedOkayForNcInvestWarning.includes(index)) {
+                        this.lookUpUIElementById.get("ncInvestigation").drawRedBorder = true;
+                        this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.ncLineItem.ncLetter;
                         this.currentLineIndex = index;
-                        this.focusId = "ncDesc";
+                        this.focusId = "ncInvestigation";
                         this.onProcess = onProcess;
                         this.showWarningMessageYesNo();
                         this.checkModifyNcline();
                         this.checkViewUpdate();
-                        reject("nclines validation failed");
+                        return Promise.reject("nclines validation failed");
                     }
                 }
-    
-                if (this.lookUpUIElementById.get("ncInvestigation").isVisible) {
-                    if (this.isRequired("ncInvestigation", this.ncLineItem.ncInvestigation, this.vari[0].NC_INVEST_REQUIRED)) {
-                        reject("nclines validation failed");
-                        return;
-                    } else if (this.ncType.mustEnterInvestigation == "M" && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncInvestigation))) {
-                        if (!this.userClickedOkayForNcInvestWarning.includes(index)) {
-                            this.lookUpUIElementById.get("ncInvestigation").drawRedBorder = true;
-                            this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.ncLineItem.ncLetter;
-                            this.currentLineIndex = index;
-                            this.focusId = "ncInvestigation";
-                            this.onProcess = onProcess;
-                            this.showWarningMessageYesNo();
-                            this.checkModifyNcline();
-                            this.checkViewUpdate();
-                            reject("nclines validation failed");
-                        }
-                    }
-                }
-    
-                /* Custom Element validation starts */
-                //Include all view except adminDrawerView
-                this.generalView.forEach((element) => {
-                    this.isCustomElementValid(element);
-                });
-                this.subAssyView.forEach((element) => {
-                    this.isCustomElementValid(element);
-                });
-                this.standardView.forEach((element) => {
-                    this.isCustomElementValid(element);
-                });
-                this.popupView.forEach((element) => {
-                    this.isCustomElementValid(element);
-                });
-                if (!this.validData) {
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.ncLine);
-                    this.checkModifyNcline();
-                    this.checkViewUpdate();
-                    reject("Custom elements validation failed");
-                }
-                /* Custom Element validation ends */
-    
-                if (this.ncLineItem.canumber && this.lookUpUIElementById.get("canumber").isVisible && !this.lookUpUIElementById.get("canumber").isReadOnly) {
-                    let params: CorrectiveActionVerifyRequestDTO = {
-                        "caNumber":     this.ncLineItem.canumber,
-                        "businessUnit": this.userData.businessUnit
-                    };
-                    if (this.ncType.useTypeToCaTypeRel === 'T') {
-                        params.ncTypeToLimitTo = this.ncType.typeCode;
-                    }
-                    this.ncDiscrepancyService.verifyCorrectiveAction(params).subscribe(data => {
-                        if (!data.found) {
-                            this.lookUpUIElementById.get("canumber").drawRedBorder = true;
-                            let warningMessage = this.vari[0].CA_NUMBER_NOT_FOUND + ": " + this.ncLineItem.ncLetter;
-                            this.focusId = "canumber";
-                            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                this.doFocus();
-                            });
-                            this.checkModifyNcline();
-                            this.checkViewUpdate();
-                            reject("nclines validation failed");
-                            return;
-                        } else if (this.ncType.useTypeToCaTypeRel === 'T' && !data.inNcTypeToCaTypeRelation) {
-                            this.lookUpUIElementById.get("canumber").drawRedBorder = true;
-                            let warningMessage = this.vari[0].CA_TYPE_FOR_CA_NUMBER_NOT_IN_REL + ": " + this.ncLineItem.ncLetter;
-                            this.focusId = "canumber";
-                            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                this.doFocus();
-                            });
-                            this.checkModifyNcline();
-                            this.checkViewUpdate();
-                            reject("nclines validation failed");
-                            return;
-                        } else {
-                            this.validateNclinesRequired(index + 1, onProcess).then(res => res);
-                        }
-                    });
-                } else {
-                    this.validateNclinesRequired(index + 1, onProcess).then(res => res);
-                }
-            } else {
-                this.currentLetterScope.currentNumber = this.origIdx;
-                this.ncLineItem = this.getNCLine(this.currentLetterScope.currentNumber);
-                this.loadCustomElementsData(this.ncLineItem.ncLetter);
-                this.checkModifyNcline();
-                this.updateViews();
-                resolve("");
             }
-        });
+
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            this.generalView.forEach((element) => {
+                this.isCustomElementValid(element);
+            });
+            this.subAssyView.forEach((element) => {
+                this.isCustomElementValid(element);
+            });
+            this.standardView.forEach((element) => {
+                this.isCustomElementValid(element);
+            });
+            this.popupView.forEach((element) => {
+                this.isCustomElementValid(element);
+            });
+            if (!this.validData) {
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.ncLine);
+                this.checkModifyNcline();
+                this.checkViewUpdate();
+                return Promise.reject("Custom elements validation failed");
+            }
+            /* Custom Element validation ends */
+
+            if (this.ncLineItem.canumber && this.lookUpUIElementById.get("canumber").isVisible && !this.lookUpUIElementById.get("canumber").isReadOnly) {
+                let params: CorrectiveActionVerifyRequestDTO = {
+                    "caNumber":     this.ncLineItem.canumber,
+                    "businessUnit": this.userData.businessUnit
+                };
+                if (this.ncType.useTypeToCaTypeRel === 'T') {
+                    params.ncTypeToLimitTo = this.ncType.typeCode;
+                }
+                return firstValueFrom(this.ncDiscrepancyService.verifyCorrectiveAction(params)).then(data => {
+                    if (!data.found) {
+                        this.lookUpUIElementById.get("canumber").drawRedBorder = true;
+                        let warningMessage = this.vari[0].CA_NUMBER_NOT_FOUND + ": " + this.ncLineItem.ncLetter;
+                        this.focusId = "canumber";
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.doFocus();
+                        });
+                        this.checkModifyNcline();
+                        this.checkViewUpdate();
+                        return Promise.reject("nclines validation failed");
+                    } else if (this.ncType.useTypeToCaTypeRel === 'T' && !data.inNcTypeToCaTypeRelation) {
+                        this.lookUpUIElementById.get("canumber").drawRedBorder = true;
+                        let warningMessage = this.vari[0].CA_TYPE_FOR_CA_NUMBER_NOT_IN_REL + ": " + this.ncLineItem.ncLetter;
+                        this.focusId = "canumber";
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.doFocus();
+                        });
+                        this.checkModifyNcline();
+                        this.checkViewUpdate();
+                        return Promise.reject("nclines validation failed");
+                    } else {
+                        this.validateNclinesRequired(index + 1, onProcess).then(res => res);
+                        return "";
+                    }
+                });
+            } else {
+                this.validateNclinesRequired(index + 1, onProcess).then(res => res);
+                return Promise.resolve("");
+            }
+        } else {
+            this.currentLetterScope.currentNumber = this.origIdx;
+            this.ncLineItem = this.getNCLine(this.currentLetterScope.currentNumber);
+            this.loadCustomElementsData(this.ncLineItem.ncLetter);
+            this.checkModifyNcline();
+            this.updateViews();
+            return Promise.resolve("");
+        }
     }
 
     validateBOM(): Promise<string> {
@@ -2338,7 +2334,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.loadCustomElementsData(this.ncLineItem.ncLetter);
             this.checkModifyNcline();
             this.getAllocatedBasedOnLetter();
-            this.updateUiElementDataSource();
         } else {
             this.saveData(null, true, true).then(() => {
                 this.ncLineItem = this.getNCLine(index);
@@ -2347,7 +2342,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 this.checkModifyNcline();
                 this.getAllocatedBasedOnLetter();
-                this.updateUiElementDataSource();
             }).catch(() => {
             });
         }
@@ -2662,7 +2656,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let memoPromise = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         Promise.all([ defectPromise, memoPromise ]).then(() => {
-            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView);
+            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView);
+            this.updateUiElementDataSource();
         });
     }
 
@@ -2825,7 +2820,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView];
+        let combinedArrayOfAllSection = [this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
         this.isQtyReadOnly = true;
     }
@@ -2863,8 +2858,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.ncDrawerView, uiLayoutObj.popupView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView ]);
+                        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.popupView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ]);
                         if (uiLayoutObj.generalView) {
                             this.generalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                         }
@@ -2874,10 +2869,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         if (uiLayoutObj.standardView) {
                             this.standardView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
                         }
-                        if (uiLayoutObj.ncDrawerView) {
-                            this.ncDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.ncDrawerView, this.ncDrawerView, allSavedElements, allDefaultElements);
+                        if (uiLayoutObj.NCDrawerView) {
+                            this.NCDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
                             this.originalNCDrawerView = [];
-                            this.ncDrawerView.forEach(drawerRecord => {
+                            this.NCDrawerView.forEach(drawerRecord => {
                                 this.originalNCDrawerView.push(drawerRecord);
                             });
                         }
@@ -2891,8 +2886,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView);
-                let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.popupView ];
+                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView);
+                let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.resetMemoTextFlags();
@@ -3029,9 +3024,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
         let subAssyView = uiLayoutUtils.getViewWithoutDataSources(this.subAssyView);
         let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let ncDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.ncDrawerView);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView);
         let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
-        let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "ncDrawerView": ncDrawerView, "popupView": popupView };
+        let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
@@ -3151,7 +3146,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.columns = this.ncDiscrepancyService.getTraceGridColumns(this.vari[0]);
         gridConfig.height = 400;
         gridConfig.selection = {
-            "mode": 'multiple'
+            "mode": 'multiple',
+            "showCheckBoxesMode": 'always'
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClickForTrace', e);
@@ -3178,7 +3174,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.columns = this.ncDiscrepancyService.getAssignGridColumns(this.vari[0]);
         gridConfig.height = 400;
         gridConfig.selection = {
-            "mode": 'multiple'
+            "mode": 'multiple',
+            "showCheckBoxesMode": 'always'
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClickForAssign', e);
@@ -5412,7 +5409,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     isVisibleDetailTaskPlanReq(): boolean {
         let isVisible = this.lookUpUIElementById.get("detailTaskPlanReq").isVisible;
-        lodash.forEach(this.ncDrawerView, (element) => {
+        lodash.forEach(this.NCDrawerView, (element) => {
             if (element.id === 'detailTaskPlanReq') {
                 isVisible = false;
             }

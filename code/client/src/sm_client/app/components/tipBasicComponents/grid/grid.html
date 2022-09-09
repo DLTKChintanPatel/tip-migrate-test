@@ -63,9 +63,9 @@
     </dxo-sorting>
 
     <dxo-selection *ngIf="gridConfig.selection" [mode]="gridConfig.selection.mode" 
-        [allowSelectAll]="gridConfig.selection.allowSelectAll" 
-        [selectAllMode]="gridConfig.selection.selectAllMode"
-        [showCheckBoxesMode]="gridConfig.selection.showCheckBoxesMode">
+        [allowSelectAll]="getAllowSelectAll()" 
+        [selectAllMode]="getSelectAllMode()"
+        [showCheckBoxesMode]="getShowCheckBoxesMode()">
     </dxo-selection>
 
     <dxo-paging *ngIf="gridConfig.paging" [enabled]="gridConfig.paging.enabled">

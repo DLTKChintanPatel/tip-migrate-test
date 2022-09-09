@@ -706,7 +706,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 self.updateNcType();
             },
             "update": () => {
-                uiLayoutUtils.checkValidationType(this.ncDrawerView, this.receiving, this.updateNcType.bind(this));
+                uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType.bind(this));
             }
 
         };
@@ -748,7 +748,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         "partNumber":   this.ncRecord.ncPn,
                         "businessUnit": this.userData.businessUnit
                     };
-                    pprom = this.ncIdentificationService.getPartDetail(params).subscribe(data => {
+                    pprom = firstValueFrom(this.ncIdentificationService.getPartDetail(params)).then(data => {
                         this.partInfo = data;
                     });
                 } else {
@@ -757,7 +757,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
                 if (this.domain.isNcCreating && (!this.serialsAlreadyAssigned && (!this.stateParams.isCreateFromOtherMod || this.stateParams.fromModule == "GT_REPAIR")) ) {
                     if (pprom) {
-                        pprom.then( () => {
+                        pprom.then(() => {
                             if (this.isSfeLinkedSerializedNc()) {
                                 this.handleLinkedSerializedAssignment(true);
                             } else {
@@ -1207,7 +1207,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus: boolean): void {
         this.setIsStatusViewOnly(true, canEditThisStatus);
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.ncData.message) {
             this.tipSharedService.messageDialogBoxService.show(this.ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1549,9 +1549,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         let minLeft = 0;
         let minRight = this.ncRecord.ncQtyNc;
-        let scrapStatusBySerial = {};
+        let scrapStatusBySerial = [];
         for (let key in this.workOrderSerials) {
-            scrapStatusBySerial[this.workOrderSerials[key].serialNumber] = this.workOrderSerials[key].isScrapped;
+            if (this.workOrderSerials[key].isScrapped) {
+                scrapStatusBySerial.push(this.workOrderSerials[key].serialNumber);
+            }
         }
         if ( this.unassigned.length == 1 && this.assigned.length == 0 ) {   //Auto assign if there is only 1 serial #36941
             this.assigned.push(this.unassigned[0]);
@@ -2355,7 +2357,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
@@ -2369,10 +2371,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             this.partView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.partView, this.partView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.ncDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.ncDrawerView, allSavedElements, allDefaultElements);
-                            this.originalNcDrawerView = [];
-                            this.ncDrawerView.forEach(drawerRecord => {
-                                this.originalNcDrawerView.push(drawerRecord);
+                            this.NCDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
+                            this.originalNCDrawerView = [];
+                            this.NCDrawerView.forEach(drawerRecord => {
+                                this.originalNCDrawerView.push(drawerRecord);
                             });
                         }
                         if (uiLayoutObj.popupView) {
@@ -2386,7 +2388,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues();
-                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ];
+                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.setAccess();
@@ -2493,8 +2495,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D' && !(element == "fracasIdentifier" && this.ncPwAdmin.allowFracasReporting != 'T')) {
             let alreadyHidden = false;
-            for (let i = 0; i < this.ncDrawerView.length; i++) {
-                let hiddenElement = this.ncDrawerView[i];
+            for (let i = 0; i < this.NCDrawerView.length; i++) {
+                let hiddenElement = this.NCDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -2521,7 +2523,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.popupView = this.popupView.filter(function(el) {
                     return el.id != element;
                 });
-                this.ncDrawerView.push(elmentToMove);
+                this.NCDrawerView.push(elmentToMove);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
@@ -2788,18 +2790,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.ncDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType.bind(this));
     }
 
     setEmptyDataSourceIfNullAndDefaultValues(): void {
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.ncDrawerView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.NCDrawerView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
@@ -2988,7 +2990,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     defaultUiFields(): void {
-        this.ncDrawerView = [
+        this.NCDrawerView = [
             {
                 "id":                      "ncProjectDesc",
                 "elementType":             "input",
@@ -4557,10 +4559,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView);
         let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
         let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
-        let ncDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.ncDrawerView);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView);
         let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
 
-        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": ncDrawerView, "popupView": popupView };
+        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {
@@ -6056,7 +6058,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "mode": 'infinte'
         };
         gridConfig.selection = {
-            "mode": 'multiple'
+            "mode": 'multiple',
+            "showCheckBoxesMode": 'always'
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClickForTrace', e);
@@ -6087,7 +6090,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "mode": 'infinte'
         };
         gridConfig.selection = {
-            "mode": 'multiple'
+            "mode": 'multiple',
+            "showCheckBoxesMode": 'always'
         };
 
         gridConfig.showBorders = true;

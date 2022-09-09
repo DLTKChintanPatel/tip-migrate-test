@@ -6,7 +6,6 @@ import { NonconformanceCommonController } from "../nonconformanceCommon.controll
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
-import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import { NcApprovalsService } from "./ncApprovals.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -90,7 +89,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
 	constructor(public dataService: DataService, public uiRouter: UIRouter,
         public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
+        public notificationService: NotificationService, 
         public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, 
         private ncApprovalsService: NcApprovalsService) {
 			super('ncDiscrepancy', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
@@ -681,7 +680,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             super.navigateToPage('nccausecorrectiveaction');
         }
         if (this.domain.isShopFloorNc) {
-            this.tipSharedService.rootScope.$emit('UPDATE_STEP_NC_STATUS');
+            this.tipSharedService.rootScope.$broadCast('UPDATE_STEP_NC_STATUS');
         }
     }
 

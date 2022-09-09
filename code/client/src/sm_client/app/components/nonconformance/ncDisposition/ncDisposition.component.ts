@@ -171,7 +171,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     sortableOptionsPopupView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     sortableOptionsChildView: TipUiSortableOptions;
-	ncDrawerView: TipQaUiElement[];
 	generalView: TipQaUiElement[];
 	standardView: TipQaUiElement[];
 	subAssyView: TipQaUiElement[];
@@ -392,7 +391,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         });
 		
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
-            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, {"reload": this.stateInfoService.getCurrentState()});
+            this.saveConfiguration();
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
@@ -583,7 +582,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             };
             this.ncDispositionService.getNcMutipleReceivers(params).subscribe(data => {
                 if (data.message) {
-                    //Show Error or No?
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.ncMutipleReceiversList && data.ncMutipleReceiversList.length > 0) {
                         this.isMutipleReceiverAttachedWithNC = true;
@@ -602,7 +601,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
             this.ncDispositionService.getAssociatedWorkOrders(params).subscribe(data => {
                 if (data.message) {
-                    //Show Error or No?
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
                     if (data.workOrderList && data.workOrderList.length > 0) {
@@ -648,7 +647,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.updateNcType();
             },
             "update": () => {
-                uiLayoutUtils.checkValidationType(this.ncDrawerView, this.receiving, this.updateNcType.bind(this));
+                uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType.bind(this));
             }
         };
 		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateNcType.bind(this));
@@ -836,17 +835,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], subAssyView: TipQaUiElement[],  standardView: TipQaUiElement[], 
-            ncDrawerView: TipQaUiElement[], childView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
+            NCDrawerView: TipQaUiElement[], childView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(generalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subAssyView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(standardView);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(ncDrawerView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(NCDrawerView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(childView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(popupView);
     }
 
     updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.childView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -919,7 +918,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     defaultUiFields(): void {
-        this.ncDrawerView = [
+        this.NCDrawerView = [
 
         ];
         this.popupView = [
@@ -1340,8 +1339,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.ncDrawerView.length; i++) {
-                let hiddenElement = this.ncDrawerView[i];
+            for (let i = 0; i < this.NCDrawerView.length; i++) {
+                let hiddenElement = this.NCDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -1368,7 +1367,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.popupView = this.popupView.filter((el) => {
                     return el.id != element;
                 });
-                this.ncDrawerView.push(elmentToMove);
+                this.NCDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
         }
@@ -1399,9 +1398,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
             this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.investigationAttachSettings.isViewOnly;
-            for (let i = 0; i < this.ncDrawerView.length; i++) {
+            for (let i = 0; i < this.NCDrawerView.length; i++) {
                 //this flag is needed to skip the validation of those which are moved to drawer
-                this.lookUpUIElementById[this.ncDrawerView[i].id].isHidden = true;
+                this.lookUpUIElementById[this.NCDrawerView[i].id].isHidden = true;
             }
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
@@ -1438,13 +1437,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.childView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.childView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
     }
 
@@ -2961,7 +2960,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.getAllocatedBasedOnLetter();
                 this.getChildNc();
                 this.updateViews();
-                this.updateUiElementDataSource();
             } else {
                 this.saveData(false, true, autoDisplayPopup).then(() => {
                     this.ncLineItem = this.getNCLine(index);
@@ -2973,7 +2971,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.getAllocatedBasedOnLetter();
                     this.getChildNc();
                     this.updateViews();
-                    this.updateUiElementDataSource();
                 }).catch(() => {
                 });
             }
@@ -3367,7 +3364,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         promise1.then(() => {
-            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.childView, this.popupView);
+            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
+            this.updateUiElementDataSource();
         });
     }
 
@@ -3505,7 +3503,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.dispositionAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.childView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
         this.isQtyReadOnly = true;
     }
@@ -3547,8 +3545,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.ncDrawerView, uiLayoutObj.childView, uiLayoutObj.popupView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.childView, this.popupView ]);
+                        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.childView, uiLayoutObj.popupView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
                         if (uiLayoutObj.generalView) {
                             this.generalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                         }
@@ -3558,11 +3556,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         if (uiLayoutObj.standardView) {
                             this.standardView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
                         }
-                        if (uiLayoutObj.ncDrawerView) {
-                            this.ncDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.ncDrawerView, this.ncDrawerView, allSavedElements, allDefaultElements);
-                            this.originalNcDrawerView = [];
-                            this.ncDrawerView.forEach(drawerRecord => {
-                                this.originalNcDrawerView.push(drawerRecord);
+                        if (uiLayoutObj.NCDrawerView) {
+                            this.NCDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
+                            this.originalNCDrawerView = [];
+                            this.NCDrawerView.forEach(drawerRecord => {
+                                this.originalNCDrawerView.push(drawerRecord);
                             });
                         }
                         if (uiLayoutObj.childView) {
@@ -3578,8 +3576,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.childView, this.popupView);
-                let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.ncDrawerView, this.childView, this.popupView ];
+                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
+                let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.resetMemoTextFlags();
@@ -3691,11 +3689,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
         let subAssyView = uiLayoutUtils.getViewWithoutDataSources(this.subAssyView);
         let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let ncDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.ncDrawerView);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView);
         let childView = uiLayoutUtils.getViewWithoutDataSources(this.childView);
         let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
 
-        let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "ncDrawerView": ncDrawerView, "childView": childView, "popupView": popupView };
+        let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView, "childView": childView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
@@ -3768,7 +3766,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         gridConfig.columns = this.ncDispositionService.getTraceGridColumns(this.vari[0]);
         gridConfig.height = 400;
         gridConfig.selection = {
-            "mode": 'multiple'
+            "mode": 'multiple',
+            "showCheckBoxesMode": 'always'
         };
 
         let dataGrid = this.traceGrid.getGridInstance();
@@ -3820,7 +3819,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         gridConfig.columns = this.ncDispositionService.getAssignGridColumns(this.vari[0]);
         gridConfig.height = 400;
         gridConfig.selection = {
-            "mode": 'multiple'
+            "mode": 'multiple',
+            "showCheckBoxesMode": 'always'
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClickForAssign', e);
