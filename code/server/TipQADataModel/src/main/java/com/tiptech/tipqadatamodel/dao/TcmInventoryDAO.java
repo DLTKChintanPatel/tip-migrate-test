@@ -1382,13 +1382,6 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public List<TCMInventoryListFindFormRecordDTO> queryTcmInventoryFindFormList(List<String> buList, TCMInventoryFindFormQueryRequestDTO req) {
         List<TCMInventoryListFindFormRecordDTO> response = new ArrayList<>();
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
-        Root<TcmInventory> root = criteria.from(TcmInventory.class);
-
-        final List<Predicate> predicates = new ArrayList<>(10);
-        predicates.add(builder.in(root.get("businessUnit")).value(buList));
 
         String inventoryItemNumber = req.getInventoryItemNumber();
         String lotCode = req.getLotCode();
@@ -1400,58 +1393,103 @@ public class TcmInventoryDAO extends BaseDAO{
         String workOrder = req.getWorkOrder();
         String receiverNumber = req.getReceiverNumber();
         String partNumber = req.getPartNumber();
+        StringBuilder sql = new StringBuilder(4096);
+
+        sql.append("  SELECT \n");
+        addSelectedRowsForInvItemFindQuery(sql);
+        sql.append(" , TCM_INV_STAT.STATUS ");
+        sql.append(" FROM TCM_INVENTORY ");
+        sql.append(" JOIN TCM_INV_STAT ON TCM_INVENTORY.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT IN ( :buList ) ");
+        sql.append(" WHERE TCM_INVENTORY.BUSINESS_UNIT IN (:buList)\n");
 
         if (!isNullOrEmpty(inventoryItemNumber)) {
-            predicates.add(builder.like(root.get("inventoryItemNumber"), inventoryItemNumber));
+            sql.append(" AND TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
         }
         if (!isNullOrEmpty(lotCode)) {
-            predicates.add(builder.like(root.get("lotCode"), lotCode));
+            sql.append(" AND TCM_INVENTORY.TCM_INVENTORY. = :lotCode ");
         }
         if (!isNullOrEmpty(container)) {
-            predicates.add(builder.like(root.get("container"), container));
+            sql.append(" AND TCM_INVENTORY.CONTAINER = :container ");
         }
         if (!isNullOrEmpty(toolNum)) {
-            predicates.add(builder.like(root.get("toolNum"), toolNum));
+            sql.append(" AND TCM_INVENTORY.TOOL_NUM = :toolNum ");
         }
         if (!isNullOrEmpty(inventoryStatus)) {
-            predicates.add(builder.like(root.get("inventoryStatus"), inventoryStatus));
+            sql.append(" AND TCM_INVENTORY.INVENTORY_STATUS = :inventoryStatus ");
         }
         if (!isNullOrEmpty(poNumber)) {
-            predicates.add(builder.like(root.get("poNumber"), poNumber));
+            sql.append(" AND TCM_INVENTORY.PO_NUMBER = :poNumber ");
         }
         if (!isNullOrEmpty(dateOfInventory)) {
-            predicates.add(builder.in(root.get("dateOfInventory")).value(dateOfInventory));
+            sql.append(" AND TCM_INVENTORY.DATE_OF_INVENTORY = :dateOfInventory ");
         }
         if (!isNullOrEmpty(workOrder)) {
-            predicates.add(builder.like(root.get("workOrder"), workOrder));
+            sql.append(" AND TCM_INVENTORY.WORK_ORDER = :workOrder ");
         }
         if (!isNullOrEmpty(receiverNumber)) {
-            predicates.add(builder.like(root.get("receiverNumber"), receiverNumber));
+            sql.append(" AND TCM_INVENTORY.RECEIVER_NUMBER = :receiverNumber ");
         }
         if (!isNullOrEmpty(partNumber)) {
-            predicates.add(builder.like(root.get("partNumber"), partNumber));
+            sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
         }
 
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        criteria.orderBy(builder.asc(root.get("inventoryItemNumber")));
-        List<TcmInventory> queryResult = null;
-        queryResult = session.createQuery(criteria).getResultList();
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
-        for(TcmInventory item : queryResult) {
+        query.setParameterList("buList", buList);
+        if (!isNullOrEmpty(inventoryItemNumber)) {
+            query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        }
+        if (!isNullOrEmpty(lotCode)) {
+            query.setParameter("lotCode", lotCode);
+        }
+        if (!isNullOrEmpty(container)) {
+            query.setParameter("container", container);
+        }
+        if (!isNullOrEmpty(toolNum)) {
+            query.setParameter("toolNum", toolNum);
+        }
+        if (!isNullOrEmpty(inventoryStatus)) {
+            query.setParameter("inventoryStatus", inventoryStatus);
+        }
+        if (!isNullOrEmpty(poNumber)) {
+            query.setParameter("poNumber", poNumber);
+        }
+        if (!isNullOrEmpty(dateOfInventory)) {
+            query.setParameter("dateOfInventory", dateOfInventory);
+        }
+        if (!isNullOrEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
+        }
+        if (!isNullOrEmpty(receiverNumber)) {
+            query.setParameter("receiverNumber", receiverNumber);
+        }
+        if (!isNullOrEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+
+
+        List<Object[]> queryResponse = query.list();
+        if (queryResponse.size() == 0) {
+            return response;
+        }
+
+        for(Object[] item: queryResponse) {
             TCMInventoryListFindFormRecordDTO row = new TCMInventoryListFindFormRecordDTO();
-            row.setInventoryItemNumber(item.getInventoryItemNumber());
-            row.setLotCode(item.getLotCode());
-            row.setContainer(item.getContainer());
-            row.setInventoryStatus(item.getInventoryStatus());
-            row.setPoNumber(item.getPoNumber());
-            row.setDateOfInventory(item.getDateOfInventory());
-            row.setToolNum(item.getToolNum());
-            row.setWorkOrder(item.getWorkOrder());
-            row.setReceiverNumber(item.getReceiverNumber());
-            row.setPartNumber(item.getPartNumber());
-            row.setShelfLifeExpirationDate(item.getShelfLifeExpirationDate());
-            row.setShelfLifeWipExpirationDate(item.getShelfLifeWipExpirationDate());
-            row.setRemainingRoomMinutes(item.getRemainingRoomMinutes());
+            row.setInventoryItemNumber((String) item[0]);
+            row.setLotCode((String) item[1]);
+            row.setContainer((String) item[2]);
+            row.setInventoryStatus((String) item[3]);
+            row.setPoNumber((String) item[4]);
+            row.setDateOfInventory((Date) item[5]);
+            row.setToolNum((String) item[6]);
+            row.setWorkOrder((String) item[7]);
+            row.setReceiverNumber((String) item[8]);
+            row.setPartNumber((String) item[9]);
+            row.setShelfLifeExpirationDate((Date) item[10]);
+            row.setShelfLifeWipExpirationDate((Date) item[11]);
+            row.setRemainingRoomMinutes(((Number) item[12]).longValue());
+            row.setStatus((String) item[13]);
             response.add(row);
         }
         return response;

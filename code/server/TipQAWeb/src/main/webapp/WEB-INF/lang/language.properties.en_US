@@ -11462,3 +11462,4 @@ MINIMUM_ASSET_COUNT_REQUIRED = Minimum Asset Count Required
 RECORD_ASSET_HISTORY = Record Asset History
 REASON_MODIFIED = Reason Modified
 VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED = A valid Asset Number and one or more selected Inspection Criteria records are required to Record an Asset.
+INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE = The Inventory Item Number entered is not in an 'OUT' state and cannot be transacted. Do you wish to continue?

@@ -34,6 +34,7 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private Long remainingRoomMinutes;
+    private String status;
 
     public TCMInventoryListFindFormRecordDTO() {
     }
@@ -150,5 +151,13 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
 
     public void setRemainingRoomMinutes(Long remainingRoomMinutes) {
         this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
