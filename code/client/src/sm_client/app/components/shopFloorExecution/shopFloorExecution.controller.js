@@ -2939,16 +2939,6 @@ class ShopFloorExecutionController extends ComponentController {
                             let lotCodeList = inventoryList.map(item => item.lotCode);
                             let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
                             let rows = dataGrid.getSelectedRowsData();
-                            let transOut = false;
-                            for (let row of inventoryList) {
-                                if (row.status == "OUT") {
-                                    transOut = true;
-                                }
-                            }
-                            if (!transOut) {
-                                this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                                return;
-                            }
                             for (let row of rows) {
                                 if (pnList.indexOf(row.llPartNumber) == -1) {
                                     this.domain.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -13287,7 +13277,7 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    selectInventoryItemNumber () {
+    selectInventoryItemNumber (bypassTransOut) {
         if (this.isNullOrEmpty(this.selectedInventoryItemNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P') {
             this.domain.messageDialogBoxService.show(this.vari[0].AN_INVENTORY_NUMBER_IS_REQUIRED_TO_BE_ENTERED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.openInventoryItemNumberPrompt();
@@ -13330,9 +13320,14 @@ class ShopFloorExecutionController extends ComponentController {
                             transOut = true;
                         }
                     }
-                    if (!transOut) {
-                        this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return;
+                    if (!transOut && !bypassTransOut) {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.selectInventoryItemNumber(true);
+                            } else {
+                                return;
+                            }
+                        }));
                     }
                     // if (lotCodeList.indexOf(this.currentSelectedTransactionModalRecord.lotNumber) == -1) {
                     //     this.domain.messageDialogBoxService.show(this.getVariMessage('LOT_CODE_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
