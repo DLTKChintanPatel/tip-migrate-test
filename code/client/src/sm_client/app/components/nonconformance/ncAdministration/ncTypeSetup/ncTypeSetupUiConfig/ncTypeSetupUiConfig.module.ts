@@ -7,7 +7,7 @@ import { ncTypeSetupUiConfigState } from './ncTypeSetupUiConfig.state';
 import { NcTypeSetupUiConfig } from './ncTypeSetupUiConfig.component';
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { NcTypeSetupUiConfigIdentificationModule } from './ncTypeSetupUiConfigIdentification/ncTypeSetupUiConfigIdentification.module';
-// import { NcTypeSetupUiConfigProcessingModule } from './uiConfigProcessing/uiConfigProcessing.module';
+import { NcTypeSetupUiConfigDiscrepancyModule } from './ncTypeSetupUiConfigDiscrepancy/ncTypeSetupUiConfigDiscrepancy.module';
 // import { NcTypeSetupUiConfigClosureModule } from './uiConfigClosure/uiConfigClosure.module';
 
 @NgModule({
@@ -21,7 +21,7 @@ import { NcTypeSetupUiConfigIdentificationModule } from './ncTypeSetupUiConfigId
       ]
     }),
     NcTypeSetupUiConfigIdentificationModule,
-    // NcTypeSetupUiConfigProcessingModule,
+    NcTypeSetupUiConfigDiscrepancyModule,
     // NcTypeSetupUiConfigClosureModule
   ],
   declarations: [ NcTypeSetupUiConfig ],
