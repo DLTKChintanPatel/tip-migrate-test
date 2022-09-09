@@ -748,7 +748,7 @@
                     <label>{{vm.vari[0].AGENT_ADMINISTRATION_DESC}}</label>
                 </div>
                 <div class="row equal-margin">
-                    <div class="row" ng-repeat="agentAdminInfo in vm.agentAdministrationInfoList">
+                    <div class="row" ng-repeat="agentAdminInfo in vm.agentAdministrationInfoList | filter: { interfaceType: 'TOQA' }">
                             <div class="col-md-12">
                                 <div class="col-md-4">
                                     <label>{{agentAdminInfo.agentType}}:</label>
@@ -758,6 +758,17 @@
                                     <input type="checkbox" ng-model="agentAdminInfo.enableAgent" ng-true-value="'T'" ng-false-value="'F'" >
                                 </div>
                             </div>
+                    </div> 
+                    <div class="row" ng-repeat="agentAdminInfo in vm.agentAdministrationInfoList | filter: { interfaceType: 'QATO' }">
+                        <div class="col-md-12">
+                            <div class="col-md-4">
+                                <label>{{agentAdminInfo.agentType}}:</label>
+                            </div>
+                            <div class="col-md-6">
+                                <label>{{vm.vari[0].ENABLE}}:</label>
+                                <input type="checkbox" ng-model="agentAdminInfo.enableAgent" ng-true-value="'T'" ng-false-value="'F'" >
+                            </div>
+                        </div>
                     </div> 
                 </div>
             </div>
