@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RskAging;
 import com.tiptech.tipqadatamodel.domain.RskAppr;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
@@ -612,5 +613,11 @@ public class TimeZoneConvertService {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"opDateTime", "dateVal", "timeLapseDateTimeRowCompletionDate", "startTime", "endTime"};
         dateUtils.convertToBuTimeZoneForObject(dataSegmentExport, fields, targetTimeZone);
+    }
+
+    public void convertTimeZoneForGroupData(SfeWorkOrderGroups sfeWorkOrderGroups) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"dateModified", "startDateTime", "stopDateTime"};
+        dateUtils.convertToBuTimeZoneForObject(sfeWorkOrderGroups, fields, targetTimeZone);
     }
 }
