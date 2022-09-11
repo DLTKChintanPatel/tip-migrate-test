@@ -2869,6 +2869,18 @@ class ShopFloorExecutionController extends ComponentController {
             }
             this.domain.shopDataOpenedFromGroupManagement = !this.objectIsEmpty(groupManagementInfo);
             angular.element("#shopDataModal").modal("show");
+            this.domain.shopDataInfo = {};
+            if (groupManagementInfo) {
+                this.domain.shopDataInfo.stepOrder = groupManagementInfo.stepOrder;
+                this.domain.shopDataInfo.stepOrderDesc = groupManagementInfo.stepOrderDesc;
+                this.domain.shopDataInfo.stepOrderSub = groupManagementInfo.stepOrderSub;
+                this.domain.shopDataInfo.operationCode = groupManagementInfo.operationCode;
+            } else {
+                this.domain.shopDataInfo.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+                this.domain.shopDataInfo.stepOrderDesc = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc;
+                this.domain.shopDataInfo.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
+                this.domain.shopDataInfo.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+            }
             setTimeout(() => {
                 this.focusSpecificTabOfShopDataModal(this.domain.shopDataOpenedFromGroupManagement);
             }, 1);
@@ -16035,8 +16047,8 @@ class ShopFloorExecutionController extends ComponentController {
 
                     this.domain.startLoginId += this.domain.selectedGroupManagementWoTabListingRow.startLoginId ? this.domain.selectedGroupManagementWoTabListingRow.startLoginId : "";
                     this.domain.stopLoginId += this.domain.selectedGroupManagementWoTabListingRow.stopLoginId ? this.domain.selectedGroupManagementWoTabListingRow.stopLoginId : "";
-                    this.domain.startDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.startDateTime ? this.frmtDateDetailedToDate(this.domain.selectedGroupManagementWoTabListingRow.startDateTime, true) : "";
-                    this.domain.stopDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.stopDateTime ? this.frmtDateDetailedToDate(this.domain.selectedGroupManagementWoTabListingRow.stopDateTime, true) : "";
+                    this.domain.startDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.startDateTime ? this.dateToFrmtDateDetailedCorrectHours(this.domain.selectedGroupManagementWoTabListingRow.startDateTime, true) : "";
+                    this.domain.stopDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.stopDateTime ? this.dateToFrmtDateDetailedCorrectHours(this.domain.selectedGroupManagementWoTabListingRow.stopDateTime, true) : "";
 
                     if (this.domain.serializedGroup && (this.objectIsEmpty(this.domain.selectedOperationRecordForGroupCreation)
                         || this.domain.selectedOperationRecordForGroupCreation.operationCode != this.domain.groupManagementWoGridData[0].operationCode)) {
