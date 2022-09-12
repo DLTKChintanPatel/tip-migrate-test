@@ -137,11 +137,11 @@ class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                angular.element('#warningMess').modal('show');
+                angular.element('#purchasingDetailWarningMess').modal('show');
             } else {
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#purchasingDetailWarningMess').modal('show');
                 }
                 this.poLineList = data.data;
                 this.listLoaded = true;
@@ -164,7 +164,7 @@ class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                angular.element('#warningMess').modal('show');
+                angular.element('#purchasingDetailWarningMess').modal('show');
             } else {
                 this.poLineList = data.data;
                 $log.info('poLineList-' + this.poLineList.length);
@@ -186,7 +186,7 @@ class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                angular.element('#warningMess').modal('show');
+                angular.element('#purchasingDetailWarningMess').modal('show');
             } else {
                 this.clauseList = data.data;
                 $log.info('getPurchaseLineClauseList-' + this.clauseList.length);
@@ -218,7 +218,7 @@ class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                angular.element('#warningMess').modal('show');
+                angular.element('#purchasingDetailWarningMess').modal('show');
             } else {
                 this.currentPOLine = angular.extend(rowData, data.data);
 
@@ -806,7 +806,7 @@ class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                angular.element('#warningMess').modal('show');
+                angular.element('#purchasingDetailWarningMess').modal('show');
             } else {
                 this.massUpdateData = data.data;
                 this.poLineList = this.massUpdateData.purchasingDetailList;
@@ -814,7 +814,7 @@ class PurchasingDetailService {
                 if (preventedRecordsMessage) {
                     //TODO: The message variable is populating ok, but the message does not display.
                     this.warningMessage = preventedRecordsMessage;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#purchasingDetailWarningMess').modal('show');
                 }
             }
         });
@@ -830,7 +830,7 @@ class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                angular.element('#warningMess').modal('show');
+                angular.element('#purchasingDetailWarningMess').modal('show');
             } else {
                 this.routeCodeList = data.data;
             }
@@ -846,7 +846,7 @@ class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                angular.element('#warningMess').modal('show');
+                angular.element('#purchasingDetailWarningMess').modal('show');
                 return null;
             } else {
                 return data.data;
@@ -864,7 +864,7 @@ class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                angular.element('#warningMess').modal('show');
+                angular.element('#purchasingDetailWarningMess').modal('show');
                 return null;
             } else {
                 return data.data;
@@ -883,7 +883,7 @@ class PurchasingDetailService {
                     } else {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     }
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#purchasingDetailWarningMess').modal('show');
                 } else {
                     this.UpdatePDData = data.data;
                     this.currentPOLine.purchaseNotesMtsn = this.UpdatePDData.riPoLineItem.purchNotesMtsn;

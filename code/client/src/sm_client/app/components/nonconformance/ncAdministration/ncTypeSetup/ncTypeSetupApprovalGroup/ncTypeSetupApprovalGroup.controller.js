@@ -116,7 +116,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "virtual",
         };
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
@@ -405,13 +405,6 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "allowEditing": false,
-                "caption":      lang.WHO_MODIFIED,
-                "cssClass":     'readonly'
-            },
-            {
                 "alignment":        'center',
                 "dataField":        'locateCode',
                 "allowEditing":     isLocationVisible,
@@ -419,7 +412,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "editCellTemplate": function(cellElement, cellInfo) {
                     $("<div class='cell-findform-editbox'>")
                         .dxTextBox({
-                            "value":     cellInfo.data.title,
+                            "value":     cellInfo.data.locateCode,
                             "inputAttr": {
                                 'style': "text-transform: uppercase"
                             },
@@ -433,6 +426,13 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                         .appendTo(cellElement);
                     cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
                 }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "allowEditing": false,
+                "caption":      lang.WHO_MODIFIED,
+                "cssClass":     'readonly'
             }
         ];
         return columns;
