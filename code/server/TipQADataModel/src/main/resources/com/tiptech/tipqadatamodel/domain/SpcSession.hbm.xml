@@ -68,6 +68,11 @@
         <comment>Generated From Module Code: Denotes the module from which the CA or NC was generated.</comment>
       </column>
     </property>
+    <property name="workCenter" type="string">
+      <column length="30" name="WORK_CENTER">
+        <comment>Work Center: List of valid areas where Quality related activities can occur and where area level reporting is desired.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
