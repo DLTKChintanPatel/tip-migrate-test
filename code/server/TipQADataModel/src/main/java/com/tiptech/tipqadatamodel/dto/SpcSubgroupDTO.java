@@ -1,4 +1,4 @@
-// LINT_TAG 7E2BA10C8A1F91901DD42F982D76767EBE7DC761898A9460BF083EF217A6DA67
+// LINT_TAG D6BE0505175719AE3FA72F32B94C8C6ABDD3078BE36AAA78E7F86059E32CC368
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -92,6 +92,7 @@ public class SpcSubgroupDTO {
     private String pchartPlotLcl;
     private String chartSubtype;
     private Long attachmentGrp;
+    private String workCenter;
 
     public String getXbar9SuccInZoneC() {
         return xbar9SuccInZoneC;
@@ -684,7 +685,14 @@ public class SpcSubgroupDTO {
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
-    
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
 }
 
 
