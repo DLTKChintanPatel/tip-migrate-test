@@ -1,4 +1,4 @@
-// LINT_TAG B780032133C5D19B92B030842B5FB1C866B97CC66214142BD43CDF425169714C
+// LINT_TAG 866F1DC6F1F426F02B1099BA18D1F22D26F0A035210B5AD580C9F65EFB6EF373
 'use strict';
 
 class Enums {
@@ -1962,6 +1962,16 @@ class Enums {
 
         this.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE = "CONDITIONAL_FORMAT";
         this.CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE = "Shop Floor Notification";
+
+        // Asset Usage Entry modal grids.
+        this.INSPECTION_CRITERIA_LIST_GRID_CONTAINER = "inspectionCriteriaListGridContainer";
+        this.INSPECTION_CRITERIA_LIST_GENERIC_NAME = "inspectionCriteriaListGenericName";
+        this.ASSETS_LISTING_LIST_GRID_CONTAINER = "assetsListingListGridContainer";
+        this.ASSETS_LISTING_LIST_GENERIC_NAME = "assetsListingListGenericName";
+        this.ASSETS_RECORDED_LIST_GRID_CONTAINER = "assetsRecordedListGridContainer";
+        this.ASSETS_RECORDED_LIST_GENERIC_NAME = "assetsRecordedListGenericName";
+        this.ASSETS_RECORDED_HISTORY_LIST_GRID_CONTAINER = "assetsRecordedHistoryListGridContainer";
+        this.ASSETS_RECORDED_HISTORY_LIST_GENERIC_NAME = "assetsRecordedHistoryListGenericName";
 
         this.CONDITIONAL_FORMAT_OPERATION_GROUPS = {
             "text":            'text',

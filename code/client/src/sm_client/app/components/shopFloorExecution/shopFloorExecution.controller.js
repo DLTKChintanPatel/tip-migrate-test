@@ -1,4 +1,4 @@
-// LINT_TAG BFE942D77A434410F58CF9A642CBFEC9DD818A5FCD6C6CB65DA6EBB74C99D2F2
+// LINT_TAG CB5D2262389DDBC8BE47B2747F6F8FE1FC030EC9B4BC10E0D40D4DA8A65E49EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1495,8 +1495,10 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
-        self.domain.stepsToDisable = [];
-        self.domain.stepsToColorGroups = [];
+        if (!self.domain.prevWo || (self.domain.prevWo && self.domain.prevWo != self.domain.selectedWorkOrderData.workOrder)) { 
+            self.domain.stepsToDisable = [];
+            self.domain.stepsToColorGroups = [];
+        }
 
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         self.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(rowData.holdStepOrder) && this.isNullOrEmpty(rowData.holdStepOrderSub)) ||
@@ -1766,12 +1768,16 @@ class ShopFloorExecutionController extends ComponentController {
 
     populateStepsToColorForGroups() {
         if (this.domain.completeGroupListingData && this.domain.completeGroupListingData.length > 0) {
-            let mappedOpListGroupedNotCompleted = this.domain.completeGroupListingData.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
-            this.domain.stepsToColorGroups.push(...mappedOpListGroupedNotCompleted);
-            for (let i = 0; i < this.domain.completeGroupListingData.length; i++) {
-                this.domain.stepsToDisable.push(this.domain.completeGroupListingData[i].stepSn);
+            let self = this;
+            let listFilteredByWO = self.domain.completeGroupListingData.filter(function (wo) {
+                return ((!self.domain.selectedWorkOrderData.workOrder || wo.workOrder == self.domain.selectedWorkOrderData.workOrder) && wo.groupStatus == "O");
+            });
+            let mappedOpListGroupedNotCompleted = listFilteredByWO.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
+            self.domain.stepsToColorGroups.push(...mappedOpListGroupedNotCompleted);
+            for (let i = 0; i < listFilteredByWO.length; i++) {
+                self.domain.stepsToDisable.push(listFilteredByWO[i].stepSn);
             }
-            this.refreshSfeOperationQuickGrid();
+            self.refreshSfeOperationQuickGrid();
         }
     }
 
@@ -2869,6 +2875,18 @@ class ShopFloorExecutionController extends ComponentController {
             }
             this.domain.shopDataOpenedFromGroupManagement = !this.objectIsEmpty(groupManagementInfo);
             angular.element("#shopDataModal").modal("show");
+            this.domain.shopDataInfo = {};
+            if (groupManagementInfo) {
+                this.domain.shopDataInfo.stepOrder = groupManagementInfo.stepOrder;
+                this.domain.shopDataInfo.stepOrderDesc = groupManagementInfo.stepOrderDesc;
+                this.domain.shopDataInfo.stepOrderSub = groupManagementInfo.stepOrderSub;
+                this.domain.shopDataInfo.operationCode = groupManagementInfo.operationCode;
+            } else {
+                this.domain.shopDataInfo.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+                this.domain.shopDataInfo.stepOrderDesc = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc;
+                this.domain.shopDataInfo.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
+                this.domain.shopDataInfo.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+            }
             setTimeout(() => {
                 this.focusSpecificTabOfShopDataModal(this.domain.shopDataOpenedFromGroupManagement);
             }, 1);
@@ -13277,7 +13295,7 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    selectInventoryItemNumber () {
+    selectInventoryItemNumber (bypassTransOut) {
         if (this.isNullOrEmpty(this.selectedInventoryItemNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P') {
             this.domain.messageDialogBoxService.show(this.vari[0].AN_INVENTORY_NUMBER_IS_REQUIRED_TO_BE_ENTERED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.openInventoryItemNumberPrompt();
@@ -13310,6 +13328,21 @@ class ShopFloorExecutionController extends ComponentController {
                     if (pnList.indexOf(this.currentLowerRecord.llPartNumber) == -1) {
                         this.domain.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.openInventoryItemNumberPrompt();
+                        });
+                        return;
+                    }
+
+                    let transOut = false;
+                    for (let row of inventoryList) {
+                        if (row.status == "OUT") {
+                            transOut = true;
+                        }
+                    }
+                    if (!transOut && !bypassTransOut) {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.selectInventoryItemNumber(true);
+                            }
                         });
                         return;
                     }
@@ -16020,8 +16053,8 @@ class ShopFloorExecutionController extends ComponentController {
 
                     this.domain.startLoginId += this.domain.selectedGroupManagementWoTabListingRow.startLoginId ? this.domain.selectedGroupManagementWoTabListingRow.startLoginId : "";
                     this.domain.stopLoginId += this.domain.selectedGroupManagementWoTabListingRow.stopLoginId ? this.domain.selectedGroupManagementWoTabListingRow.stopLoginId : "";
-                    this.domain.startDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.startDateTime ? this.frmtDateDetailedToDate(this.domain.selectedGroupManagementWoTabListingRow.startDateTime, true) : "";
-                    this.domain.stopDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.stopDateTime ? this.frmtDateDetailedToDate(this.domain.selectedGroupManagementWoTabListingRow.stopDateTime, true) : "";
+                    this.domain.startDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.startDateTime ? this.dateToFrmtDateDetailedCorrectHours(this.domain.selectedGroupManagementWoTabListingRow.startDateTime, true) : "";
+                    this.domain.stopDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.stopDateTime ? this.dateToFrmtDateDetailedCorrectHours(this.domain.selectedGroupManagementWoTabListingRow.stopDateTime, true) : "";
 
                     if (this.domain.serializedGroup && (this.objectIsEmpty(this.domain.selectedOperationRecordForGroupCreation)
                         || this.domain.selectedOperationRecordForGroupCreation.operationCode != this.domain.groupManagementWoGridData[0].operationCode)) {

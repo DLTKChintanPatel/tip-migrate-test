@@ -1,9 +1,8 @@
-// LINT_TAG 57331C597F99343A6EFE91BFCADECA72E5863AE1A19B3608F4911E7851B70A2C
+// LINT_TAG 7547B386CBCB36616846FED769181C1428699DB0B8B7F26A5F9BD02EDF943E74
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
-import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openCommonCriteriaFindForm } from "../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller";
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
@@ -12,6 +11,7 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, initGridStateStoring } from '../../grid/grid.controller';
 import ReceivingInspectionController from '../receivingInspection.controller';
 import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.controller';
+import { openAssetUsageEntry } from '../../common/critAssetUsageEntry/critAssetUsageEntry.controller';
 
 var inputElem = null;
 
@@ -172,47 +172,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.contractInstructions();
         this.loadFindings();
         this.loadActionCodes();
-    }
-
-    getRIToolListingGridConfig (self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getRIToolGridColumns( self.vari[0] );
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'req_satisfied') {
-                    col.cellTemplate = (container, options) => {
-                        if (options.data.req_satisfied) {
-                            container.append(self.$compile(`<i class="glyphicon glyphicon-ok
-                         noMargin pull-right" style="color:green"></i>`)(self.scope));
-                        } else {
-                            container.append(self.$compile(`<i class=" glyphicon glyphicon-remove
-                            noMargin pull-right" style="color:red"></i>`)(self.scope));
-                        }
-                    };
-                }
-            });
-        };
-        gridConfig.height = 300;
-        return gridConfig;
-    }
-    getRIToolGridColumns(lang) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'assetName',
-                "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'req_satisfied',
-                "caption":   "Req Satisfied"
-            } ];
-        return columns;
     }
 
     getEditorConfig() {
@@ -1548,249 +1507,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     // Record Tools
 
-    riRecordToolsClick() {
-        this.getRIRecordToolsGridSettings();
-        //JPC 8/18/16 ID#31946
-        //Filter by current criteria.
-        let rows = getGridInstance(this.RICriteriaGridContainer).getSelectedRowsData();
-        let currRow = rows[0];
-        this.criteriaToolUsageData = this.riToolUsageData.filter(row => {
-            return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSn) && (row.critType === currRow.critType);
-        });
-        this.newToolUsageData = [];
-        this.deletedToolUsageData = [];
-        $log.info("criteriaToolUsageData", this.criteriaToolUsageData);
-        this.getRequiredToolsGridList(currRow);
-        $log.info( "criteriaToolUsageData", this.criteriaToolUsageData );
-        //modal is already launched by button click.
-        //this.reqToolSatisfied();
-    }
-
-    reqToolSatisfied() {
-        this.normalizeAllReqAsset();
-        if (this.criteriaToolUsageData.length > 0 && this.reqToolListingData.length > 0) {
-            this.compareToolNumAndAssetNum();
-        }
-    }
-
-    normalizeAllReqAsset() {
-        this.reqToolListingData.forEach(item => {
-            item.req_satisfied = false;
-        });
-    }
-
-    compareToolNumAndAssetNum() {
-        for (let item of this.criteriaToolUsageData) {
-            let flag = false;
-            for (let item2 of this.reqToolListingData) {
-                if (item.toolNum == item2.assetName && item2.assetType === 'N' && item2.req_satisfied == false) {
-                    item2.req_satisfied = true;
-                    flag = true;
-                    break;
-                }
-            }
-            if (!flag) {
-                this.compareToolFamilyAndAssetFamily(item);
-            }
-        }
-    }
-
-    compareToolFamilyAndAssetFamily(element) {
-        for (let item of this.reqToolListingData) {
-            if (element.toolFamily != null && element.toolFamily == item.assetName && item.assetType === 'F' && item.req_satisfied == false) {
-                item.req_satisfied = true;
-                break;
-            }
-        }
-    }
-
-    getRIRecordToolsGridSettings() {
-        $log.info('IpInspectionDetailController.getRIRecordToolsGridSettings()');
-
-        this.riToolUsageGridConfiguration = this.getRiToolUsageGridConfig(this.vari[0]);
-        this.RIToolListingGridConfiguration = this.getRIToolListingGridConfig(this);
-        // 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
-        //focus on the window is shown instead of using auto focus in the html
-        $('#riRecordTools').on('shown.bs.modal', function () {
-            $('#txtToolNumber').focus();
-        });
-        // 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
-        //keys to process the tool number entered in the text box
-        $(document).delegate('#txtToolNumber', 'keydown', (e) => {
-            var keyCode = e.keyCode || e.which;
-            if (keyCode == 9 || keyCode == 13) {
-                e.preventDefault(); //stops the tab key from moving to the next field
-                this.addTool();
-            }
-        });
-    }
-
-    getRiToolUsageGridConfig(lang) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.receivingInspectionCriteriaService.getRIToolUsageColumns(lang);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
-        gridConfig.height = 300;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            this.gridInstance = getGridInstance(this.RIToolUsageGridContainer);
-            var keys = this.gridInstance.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-            }
-        };
-        return gridConfig;
-    }
-
-    addTool() { //Validate entered Tool Number and save.
-        if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = lodash.toUpper(this.toolNumEntry.toolNum);
-            this.validateAndSaveToolNumberEntry();
-            this.reqToolSatisfied();
-        }
-    }
-
-    validateAndSaveToolNumberEntry() {
-        //Check for duplicate entry for this criteria.
-        this.toolNumEntry.toolBeingValidated = true;
-        this.receivingInspectionCriteriaService.validateToolNumber(this.toolNumEntry.toolNum, this.domain.currentSelectedRICriteria, this.riToolUsageData, this.inspectionData.gSkillsToEmpList, this.domain.riSetup.gageValidate).then(validation => {
-            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
-            $('#txtToolNumber').focus();
-            this.focusId = "txtToolNumber";
-            if (!validation.validated) {
-                this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
-                if (validation.askToContinue) {
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
-                        if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.saveToolNumEntered();
-                        }
-                        this.domain.suffixFocusId = "";
-                        this.doFocus();
-                    });
-                } else {
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.toolNumEntry.toolNum = "";
-                    this.toolNumEntry.toolNumDesc = "";
-                }
-            } else {
-                this.saveToolNumEntered();
-            }
-        });
-    }
-
-    saveToolNumEntered() {
-        this.saveToolNumUsage(this.toolNumEntry, this.domain.currentSelectedRICriteria, this.inspectionData.riRecord.risn, this.inspectionData.riRecord.businessUnit, this.userData.loginId, this.riToolUsageData, this.criteriaToolUsageData, this.newToolUsageData).then(() => {
-            let dataGrid = getGridInstance(this.RIToolUsageGridContainer);
-            dataGrid.refresh();
-            this.toolNumEntry.toolBeingValidated = false;
-            $('#txtToolNumber').focus();
-        });
-        this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
-        this.toolNumEntry.toolNumDesc = "";
-    }
-
-    saveToolNumUsage(toolNum, currentCriteriaRow, risn, businessUnit, loginId, riToolUsageData, criteriaToolUsageData, newToolUsageData) {
-        //add tool to grid.
-        let newTool = {
-            "usageSn":        0,
-            "risn":           risn,
-            "toolNum":        toolNum.toolNum,
-            "toolNumDesc":    toolNum.toolNumDesc,
-            "critCode":       currentCriteriaRow.critCode,
-            "critType":       currentCriteriaRow.critType,
-            "critSn":         currentCriteriaRow.critSn,
-            "loginid":        loginId,
-            "dateUsed":       0,
-            "businessUnit":   businessUnit,
-            "revision":       1,
-            "reasonModified": "I",
-        };
-        //Save to database
-        return this.receivingInspectionCriteriaService.riSaveToolUsage(newTool).then(result => {
-            if (result.message) {
-                this.showWarningMessages(result.message);
-            }
-            if (result.riToolUsage) {
-                riToolUsageData.push(result.riToolUsage);
-                criteriaToolUsageData.push(result.riToolUsage);
-                let deletedRows = this.deletedToolUsageData.filter(row => row.toolNum == result.riToolUsage.toolNum);
-                if (deletedRows.length == 0) {
-                    newToolUsageData.push(result.riToolUsage);
-                } else {
-                    deletedToolUsageData.splice(deletedToolUsageData.indexOf(deletedRows[0]), 1);
-                }
-            }
-        });
-    }
-
-    deleteTool() {
-        let rows = getGridInstance(this.RIToolUsageGridContainer).getSelectedRowsData();
-        let toolRow = rows[0];
-        if (toolRow) {
-            this.receivingInspectionCriteriaService.riDeleteToolUsage(toolRow.toolNum, this.criteriaToolUsageData, this.riToolUsageData).then(data => {
-                if (data.message) {
-                    this.showWarningMessages(data.message);
-                } else {
-                    let newRows = this.newToolUsageData.filter(row => row.toolNum == toolRow.toolNum);
-                    if (newRows.length == 0) {
-                        this.deletedToolUsageData.push(toolRow);
-                    } else {
-                        this.newToolUsageData.splice(this.newToolUsageData.indexOf(newRows[0]), 1);
-                    }
-
-                    this.reqToolSatisfied();
-                }
-            });
-        }
-    }
-
-    cancelNewToolUsage(i) {
-        if (i < this.newToolUsageData.length) {
-            this.receivingInspectionCriteriaService.riDeleteToolUsage(this.newToolUsageData[i].toolNum, this.criteriaToolUsageData, this.riToolUsageData).then(data => {
-                this.cancelNewToolUsage(i + 1);
-            });
-        } else {
-            this.cancelDeletedToolUsage(0);
-        }
-    }
-
-    cancelDeletedToolUsage(i) {
-        if (i < this.deletedToolUsageData.length) {
-            //add tool to grid.
-            let newTool = {
-                "usageSn":        0,
-                "risn":           this.inspectionData.riRecord.risn,
-                "toolNum":        this.deletedToolUsageData[i].toolNum,
-                "toolNumDesc":    this.deletedToolUsageData[i].toolNumDesc,
-                "critCode":       this.domain.currentSelectedRICriteria.critCode,
-                "critType":       this.domain.currentSelectedRICriteria.critType,
-                "critSn":         this.domain.currentSelectedRICriteria.critSn,
-                "loginid":        this.userData.loginId,
-                "dateUsed":       0,
-                "businessUnit":   this.inspectionData.riRecord.businessUnit,
-                "revision":       1,
-                "reasonModified": "I",
-            };
-            //Save to database
-            this.receivingInspectionCriteriaService.riSaveToolUsage(newTool).then(result => {
-                if (result.message) {
-                    this.showWarningMessages(result.message);
-                }
-                if (result.riToolUsage) {
-                    this.riToolUsageData.push(result.riToolUsage);
-                    this.criteriaToolUsageData.push(result.riToolUsage);
-                }
-                this.cancelDeletedToolUsage(i + 1);
-            });
-        }
-    }
-
-    cancelToolUsage () {
-        this.cancelNewToolUsage(0);
-    }
+    // Manage Row modal
 
     manageRows () {
         if (this.domain.currentSelectedRICriteria.critIs100PctRequired == "T") {
@@ -2944,40 +2661,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         return measurementPass;
     }
 
-    openAssetNumberFindForm() {
-        if (!this.toolNumEntry.toolBeingValidated && !this.fieldReadOnly) {
-            this.findFormLoaded.tipassetnumberfindform = true;
-            this.timeout(() => {
-                angular.element('#assetNumberQuery').modal('show');
-                openAssetNumberFindForm(this, false, null, null);
-            }, 0);
-        }
-    }
-
-    assetNumberFindFormGridClickOK(dataList, multiple) {
-        if (dataList && dataList.length > 0) {
-            this.toolNumEntry.toolNum = dataList[0].toolNum;
-        }
-        angular.element('#assetNumberQuery').modal('hide');
-    }
-
-    getRequiredToolsGridList(record) {
-        let params = {
-            "critSn":       record.critSn,
-            "critCode":     record.critCode,
-            "critRev":      record.critRev,
-            "businessUnit": record.businessUnit
-        };
-        this.dataService.getRiCriteriaReqToolList(params).then(res => {
-            if (res.data.message) {
-                this.showWarningMessage(res.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.reqToolListingData = res.data.riCritRequiredToolsList ? res.data.riCritRequiredToolsList : [];
-                this.reqToolSatisfied();
-            }
-        });
-    }
-
     getCustomDataCalcGridColumns(lang) {
         let columns = [
             {
@@ -3801,6 +3484,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 self.attributeUpdate(modifiedRow);
             }
         }
+    }
+
+    openAssetUsageEntryModal() {
+        openAssetUsageEntry(this, "RI");
     }
 }
 
