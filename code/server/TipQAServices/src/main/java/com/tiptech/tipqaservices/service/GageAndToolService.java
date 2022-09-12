@@ -1,4 +1,4 @@
-// LINT_TAG E46ACFCAFF095CF32B4DA8EEC0EAE1366DD5C4A308628BA05C971882E5BE64B9
+// LINT_TAG FCEAF9FCE098EB7A6BBA5A9DE65B55CD5F99631967C9A6CC873CD8917FEDE3A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,6 +149,11 @@ import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaSaveDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetUsageListSaveDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageHistResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageHistRequestDTO;
+import com.tiptech.tipqadatamodel.domain.GtResultToolUsageHist;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import com.tiptech.tipqadatamodel.util.ListUtils;
@@ -5289,6 +5294,53 @@ public class GageAndToolService {
             }
         }
         return resp;
+    }
+
+    @Transactional
+    public GtAssetUsageListResponseDTO saveAssetList(GtAssetUsageListSaveDeleteRequestDTO request) throws Exception {
+        GtAssetUsageListResponseDTO response = new GtAssetUsageListResponseDTO();
+        Session session = sessionFactory.openSession();
+        response.setGtToolUsageDTOList(new ArrayList<>());
+        try {
+            for (GtResultToolUsage toolUsage : request.getGtResultToolUsageList()) {
+                GtToolUsageDTO gtToolUsageDTO = new GtToolUsageDTO();
+                toolUsage.setReasonModified("I");
+                toolUsage.setRevision(1L);
+                toolUsage.setDateUsed(dateUtils.getCurrentUTCDate());
+                toolUsage = gtResultToolUsageDAO.saveTool(session, toolUsage);
+                org.apache.commons.beanutils.BeanUtils.copyProperties(gtToolUsageDTO, toolUsage);
+                response.getGtToolUsageDTOList().add(gtToolUsageDTO);
+            }
+        } catch (Exception iae) {
+            Exception exception = new Exception(iae);
+            throw exception;
+        } finally {
+            session.close();
+        }
+        return response;
+    }
+
+    public void deleteTool(GtResultToolUsage gtResultToolUsage) throws Exception{
+        GtResultToolUsageHist gtResultToolUsageHist = new GtResultToolUsageHist();
+        org.apache.commons.beanutils.BeanUtils.copyProperties(gtResultToolUsageHist, gtResultToolUsage);
+        gtResultToolUsageHist.setReasonModified("D");
+        gtResultToolUsageHist.setRevision(gtResultToolUsage.getRevision() + 1L);
+        gtResultToolUsageHist.setDateUsed(dateUtils.getCurrentUTCDate());
+        gtResultToolUsageDAO.deleteTool(gtResultToolUsage, gtResultToolUsageHist);
+    }
+
+    public void deleteToolList(GtAssetUsageListSaveDeleteRequestDTO request) throws Exception {
+        for (GtResultToolUsage tool : request.getGtResultToolUsageList()) {
+            deleteTool(tool);
+        }
+    }
+
+    public GtResultToolUsageHistResponseDTO getGtAssteRecordedHistList(GtResultToolUsageHistRequestDTO request){
+        GtResultToolUsageHistResponseDTO response = new GtResultToolUsageHistResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GtResultToolUsageHist> gtResultToolUsageHistList = gtResultToolUsageDAO.getGtAssteRecordedHistList(request.getGtsn(), businessUnitList);
+        response.setGtResultToolUsageHistList(gtResultToolUsageHistList);
+        return response;
     }
 
     public GtPreviewCritResponseDTO getGtPreviewCrit(GtPreviewCritRequestDTO req) throws Exception{
