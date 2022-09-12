@@ -1,4 +1,4 @@
-// LINT_TAG 58217246F5240622029A848849C91C4FA50EBC31BF22E6C195CB919B2D363FF3
+// LINT_TAG 4BBFD67528EE77DDEF92664BBBF8168CA6425F9D0154CB9E7B0AD2BC49A525CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,6 +113,7 @@ import com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -509,6 +510,10 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private StgAslStatusDAO stgAslStatusDAO;
+
+    @Autowired
+    private UserDAO userDAO;
+
     private String errorSeparator = "___";
 
     private static final String separatorOfSecurityGroup = ",";
@@ -7619,6 +7624,7 @@ public class InterfaceToTipQaDataService {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         String businessUnit = agentInfo.getBusinessUnit();
+        GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
         long logId = interfaceAgentLogDTO.getLogId();
         int agentRecordProcessCount = 0;
         String uniqueIdentifier = "";
@@ -7692,8 +7698,8 @@ public class InterfaceToTipQaDataService {
                     try {
                         savePersonnelOrAcids = insertOrUpdateTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId,
                                 newRecord, logs);
-                        if(isIntegratingActiveDirectory(agentInfo)) {
-                            saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs);
+                        if(isGenericPersonnelAgent(agentInfo)) {
+                            saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs, businessUnitObject.getSecurityGroupDefault());
                             updatedSecAndApprGrps = true;
                         }
                         TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
@@ -7771,7 +7777,6 @@ public class InterfaceToTipQaDataService {
                     //Should be A or B - Update ACIDS
                     String acIdsIdentifier = isNullorEmpty(loginIdLowercase) ? " Personnel Id " + stgPersonnel.getPersonnelId() :
                             "login Id "+ loginIdLowercase;
-                    GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
                     if (businessUnitObject == null || isNullorEmpty(businessUnitObject.getSecurityGroupDefault())) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Unable to add the login record for : " + acIdsIdentifier + " due to " +
@@ -7820,8 +7825,8 @@ public class InterfaceToTipQaDataService {
                                 insertNewAcIdSecgroupRelation(acIds.getLoginid(), businessUnitObject.getSecurityGroupDefault(),
                                         businessUnitObject.getBusinessUnit());
                             }
-                            if(!updatedSecAndApprGrps && isIntegratingActiveDirectory(agentInfo)) {
-                                saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs);
+                            if(!updatedSecAndApprGrps && isGenericPersonnelAgent(agentInfo)) {
+                                saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs, businessUnitObject.getSecurityGroupDefault());
                             }
                             /*Inserting into AcIdsAudit*/
                             AcIdsAudit acIdsAudit = new AcIdsAudit();
@@ -7913,6 +7918,11 @@ public class InterfaceToTipQaDataService {
             completeAgentLogForAgent("Personnel", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    public Boolean isGenericPersonnelAgent (AgentInfoDTO agentInfo) {
+        return EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
+                && "Personnel".equals(agentInfo.getAgentType());
     }
 
     String getLoginIdRecordLog(AcIds acIds) {
@@ -8007,7 +8017,7 @@ public class InterfaceToTipQaDataService {
     }
 
 
-    private void saveSecurityGrpAndApprovalGrp( StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+    private void saveSecurityGrpAndApprovalGrp( StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String buDefaultSecurityGroup) throws Exception {
         boolean appGrpCreated = false;
         if(!isNullorEmpty(stgPersonnel.getApprovalGroup())) {
             appGrpCreated = createApprovalGrp(stgPersonnel, agentInfo, logId, logs);
@@ -8016,10 +8026,19 @@ public class InterfaceToTipQaDataService {
             createSecurityGrp(stgPersonnel, agentInfo, logId, logs, appGrpCreated);
         }
 
+        deleteLoginIdSecurityGroupRelationsForMissingSecurityGroups(stgPersonnel, agentInfo, logId, logs, buDefaultSecurityGroup);
     }
 
-    private String [] getSecurityGrpNameList (String securityGrpNames) {
-        return  securityGrpNames.split(separatorOfSecurityGroup);
+    private String [] getTrimSecurityGrpNameList (String securityGrpNames) {
+        String[] sGroups = new String[0];
+        if (!isNullorEmpty(securityGrpNames)) {
+            sGroups = securityGrpNames.split(separatorOfSecurityGroup);
+        }
+        for (int i = 0; i < sGroups.length; i++) {
+            sGroups[i] = sGroups[i].trim();
+        }
+
+        return Arrays.stream(sGroups).filter(item -> !isNullorEmpty(item)).toArray(String[]::new);
     }
 
     private AcSecurityGroupDTO populateSecurityGrp  (String securityGrp, String businessUnit) {
@@ -8074,7 +8093,7 @@ public class InterfaceToTipQaDataService {
     }
 
     private void createSecurityGrp(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, boolean approvalGrpCreated) throws Exception{
-        String[] listOfSecurityGroups = getSecurityGrpNameList(stgPersonnel.getSecurityGroups());
+        String[] listOfSecurityGroups = getTrimSecurityGrpNameList(stgPersonnel.getSecurityGroups());
         List<String> securityGrpsRelWithLoginid = getRelatedSecurityGroupsForLoginId(stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
         for(String securityGrp: listOfSecurityGroups) {
             if(!isValidLength(securityGrp, securityGroupFieldLength)) {
@@ -8165,6 +8184,31 @@ public class InterfaceToTipQaDataService {
         request.setDeletedSecurityGroups(new ArrayList<>());
         request.setUpdatedSecurityGroups(new ArrayList<>());
         accessControlService.saveLoginIdSecurityGroupListData(request);
+    }
+
+    private void deleteLoginIdSecurityGroupRelationsForMissingSecurityGroups(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs,
+                                                                             String buDefaultSecurityGroup) throws Exception {
+        List<String> updatedSecurityGroupList = Arrays.stream(getTrimSecurityGrpNameList(stgPersonnel.getSecurityGroups())).toList();
+        List<AcIdSecgrpRel> existingSecurityGrp = userDAO.getSecurityGrp(stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
+        existingSecurityGrp.removeAll(existingSecurityGrp.stream().filter(item ->
+                updatedSecurityGroupList.contains(item.getSecurityGroup()) || item.getSecurityGroup().equals(buDefaultSecurityGroup)).toList());
+
+        if (!existingSecurityGrp.isEmpty()) {
+            SaveLoginIdSecurityGroupRequest request = new SaveLoginIdSecurityGroupRequest();
+            request.setInsertedSecurityGroups(new ArrayList<>());
+            request.setDeletedSecurityGroups(existingSecurityGrp);
+            request.setUpdatedSecurityGroups(new ArrayList<>());
+            accessControlService.saveLoginIdSecurityGroupListData(request);
+
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Removed Security Group Relations : " + existingSecurityGrp.stream().map(AcIdSecgrpRel::getSecurityGroup).toList()
+                            + " for Login-Id/Personnel-Id : {" + stgPersonnel.getLoginid() + "/" + stgPersonnel.getPersonnelId() + "}", logs);
+
+            existingSecurityGrp = userDAO.getSecurityGrp(stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
+            if (existingSecurityGrp.stream().filter(item -> item.getSecurityGroup().equals(buDefaultSecurityGroup)).toList().isEmpty()) {
+                insertNewAcIdSecgroupRelation(stgPersonnel.getLoginid(), buDefaultSecurityGroup, stgPersonnel.getDfltBusinessUnit());
+            }
+        }
     }
 
 

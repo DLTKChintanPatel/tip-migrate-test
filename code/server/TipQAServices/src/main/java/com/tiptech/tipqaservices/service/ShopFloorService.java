@@ -1,4 +1,4 @@
-// LINT_TAG BAEFEA671205BA625567A473F548D42E5CF0A943271265A44839211DFDA81A5C
+// LINT_TAG 91A48F552567C11FD9280597529FF59C1266595A8B859B588A2A56DD7CCC1A60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3827,6 +3827,9 @@ public class ShopFloorService {
         //in that case, the client side will send out backdated route revision which will cause issue
         long latestRouteRev = gWorkOrder != null ? gWorkOrder.getRouteRev().longValue() : request.getRouteRev();
         logger.error("TCS-2246: Route revision sent from ui: " + request.getRouteRev() + ", latest route revision from api: " + latestRouteRev);
+        logger.error("TCS-2246: Order quantity of work order: " + gWorkOrder.getOrderQty() + " completion quantity: " + request.getWorkOrderOperationStep().getMfgQty());
+        logger.error("TCS-2246: Intended operation status after completion: " + request.getWorkOrderOperationStep().getOperationStatus());
+        logger.error("TCS-2246: " + request.toString());
         request.setRouteRev(latestRouteRev);
         request.getWorkOrderOperationStep().setRouteRev(latestRouteRev);
         if(request.isSerializedWorkOrder()){
@@ -6774,6 +6777,8 @@ public class ShopFloorService {
                             req.setOperation(request.getCurrentWoOperationStep().getOperationCode());
                             req.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
                             req.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
+                            req.setModuleSn(request.getCurrentWoOperationStep().getStepSn());
+                            req.setModule("SFE");
                             updateToolUsageSN(req, session);
                         }
                     }
@@ -6960,7 +6965,7 @@ public class ShopFloorService {
         return response;
     }
 
-    public GetGroupManagementWoListResponseDTO getSfeBatchMangementWoListing(GetGroupManagementWoListRequestDTO request) {
+    public GetGroupManagementWoListResponseDTO getSfeBatchMangementWoListing(GetGroupManagementWoListRequestDTO request) throws Exception {
         GetGroupManagementWoListResponseDTO response = new GetGroupManagementWoListResponseDTO();
         if(request.getGroupNumber() != null) {
             List<SfeWorkOrderGroups> groupRecords = shopFloorDAO.getGroupListByGroupNumberAndBu(request.getGroupNumber(),
@@ -6968,6 +6973,7 @@ public class ShopFloorService {
             if(groupRecords != null && groupRecords.size() > 0) {
                 List<OperationStepBatchDTO> groupListing = new ArrayList<>();
                 for(SfeWorkOrderGroups record: groupRecords) {
+                    timeZoneConvertService.convertTimeZoneForGroupData(record);
                     GWorkOrderOperationSteps operationStep  = workOrderDAO.getWorkOrderOperationStepBySnsnAndBu(record.getSnsn(), record.getBusinessUnit());
                     if(operationStep != null) {
                         List<String> buList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
@@ -7319,7 +7325,7 @@ public class ShopFloorService {
 //        }
 
         if(stepSpecificInfo.getgSerialUnassigned() != null && !stepSpecificInfo.getgSerialUnassigned().isEmpty()) {
-            List<SfeWorkOrderGroups> existingGroupsForSerials = shopFloorDAO.getGroupListBySerials(stepSpecificInfo.getgSerialUnassigned(), opStep.getBusinessUnit());
+            List<SfeWorkOrderGroups> existingGroupsForSerials = shopFloorDAO.getGroupListBySerials(stepSpecificInfo.getgSerialUnassigned(), opStep.getBusinessUnit(), opStep.getStepSn());
             stepSpecificInfo.setExistingGroupsForSerials(existingGroupsForSerials);
         }
 

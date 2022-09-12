@@ -50,7 +50,7 @@ BEGIN
 			  
 			  IF AgentServer IS NULL THEN
 			  select 
-			          (SELECT AGENT_SERVER FROM G_AGENT_SERVERS WHERE AGENT_SERVERS_PK = (SELECT MIN(AGENT_SERVERS_PK) FROM G_AGENT_SERVERS)) into  AgentServer
+			          (SELECT AGENT_SERVER FROM G_AGENT_SERVERS WHERE ROWNUM = 1) into AgentServer
 			      from dual;
 			  END IF;
 			 

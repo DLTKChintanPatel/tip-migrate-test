@@ -1,4 +1,4 @@
-// LINT_TAG B8E104576A56D5F056F105176F4C1682F8E5A785F8908684194D35BAD6EB43AE
+// LINT_TAG 686479581F5411BBBE52AF13344AA4AA1451D902B76BBF09E3F2E59FA7E99615
 
 package com.tiptech.tipqaservices.service;
 
@@ -5588,8 +5588,6 @@ public class NonconformanceService {
                     if(isNull(aNonconformance.getNcDateAppr())){
                         aNonconformance.setNcDateAppr(dbDate);
                     }
-                    //Create out bound record on close
-                    doMrbUploadClose(aNonconformance);
                 } else if (!clsOpen && ncTypeHistObj.getPventClsWOpnCa().equals("T")){
                     if(!isCaClosed(aNonconformance)){
                     response.setMessage("CLOSE_CA");
@@ -5620,8 +5618,6 @@ public class NonconformanceService {
                             if(isNull(aNonconformance.getNcDateAppr())){
                                 aNonconformance.setNcDateAppr(dbDate);
                             }
-                            //Create out bound record on close
-                            doMrbUploadClose(aNonconformance);
                         }else{
                             if (ncTypeHistObj.getPrevCloseNotCheckedIn().equals("M")) {
                             response.setMessage("CLOSE_CA");
@@ -8605,11 +8601,9 @@ public class NonconformanceService {
                     doSnModLinkVoid(ncRec);
                     break;
                 case "IP":
-                    long ipsn = 0;
                     //Find all IP_RESULT record where NC exist and clear them
                     List<IpResult> ipResults = inspectionDAO.getIpResultPerNcsn(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
                     for(IpResult result : ipResults) {
-                        ipsn = result.getIpsn();
                         result.setChildNcsn(null);
                         result.setRevision(result.getRevision() + 1l);
                         inspectionDAO.saveIpResult(session, result);
