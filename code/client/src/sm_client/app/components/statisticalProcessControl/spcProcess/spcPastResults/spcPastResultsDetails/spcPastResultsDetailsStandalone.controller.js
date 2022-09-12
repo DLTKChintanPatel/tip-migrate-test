@@ -1,4 +1,4 @@
-// LINT_TAG 62F29177BC00CC88E000C6AD3113A6BC6B06F26A95F87CBA87F1D324AF597236
+// LINT_TAG 275B5143BA886BC1DFEEFAEDC4A25683A556156F7FB37AFC2DB43F1DDEB50756
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsController from './spcPastResultsDetails.controller';
@@ -88,7 +88,7 @@ class SpcPastResultsDetailsStandaloneController extends SpcPastResultsDetailsCon
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        if(Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object) {
+        if (Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object) {
             this.domain.sessionAvailable = false;
         } else {
             this.domain.sessionAvailable = true;
@@ -98,11 +98,12 @@ class SpcPastResultsDetailsStandaloneController extends SpcPastResultsDetailsCon
 }
 
 export function openStandaloneSpcPastResultsDetails(params) {
-    if(standaloneController) {
+    if (standaloneController) {
+        standaloneController.isMachineFromIp = params.machine == 'FROMIP' ? true : false;
         standaloneController.getSetup().then(success => {
-            if(success) {
+            if (success) {
                 standaloneController.loadData(params).then((success1) => {
-                    if(success1) {
+                    if (success1) {
                         angular.element('#standaloneSpcPartResultsDetails').modal('show');
                         standaloneController.clearValues();
                         standaloneController.loadChartData();
