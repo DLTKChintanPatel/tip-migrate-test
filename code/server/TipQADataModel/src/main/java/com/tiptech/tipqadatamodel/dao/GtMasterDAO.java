@@ -1,4 +1,4 @@
-// LINT_TAG 2811604BFB0AC2A7C5725726DE9CD18961261713590FA31C3DEE95274CF30B6B
+// LINT_TAG E7490E06BD9714FD998700FB1F8E748C5345D147438904A161E039088BFD7D73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -294,18 +294,22 @@ public class GtMasterDAO extends BaseDAO {
         return list;
     }
 
-    public GtMaster getGtMaster(String businessUnit, String toolNum) {
-        Session session = sessionFactory.getCurrentSession();
+    public GtMaster getGtMaster(Session session, String businessUnit, String toolNum) {
         Criteria cr = session.createCriteria(GtMaster.class);
 
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
         cr.add(Restrictions.eq("RStatus", "A"));
-        
+
         logger.log(Level.INFO, "01. About to check GTMaster uniqueness");
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
         logger.log(Level.INFO, "02. Finished checking GTMaster uniqueness :\n"+gtMaster);
         return gtMaster;
+    }
+
+    public GtMaster getGtMaster(String businessUnit, String toolNum) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGtMaster(session, businessUnit, toolNum);
     }
      
     public GtMaster getGtMaster(String businessUnit, String toolNum, String rStatus) {

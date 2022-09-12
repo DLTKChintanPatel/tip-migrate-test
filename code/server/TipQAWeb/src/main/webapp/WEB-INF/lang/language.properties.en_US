@@ -11456,5 +11456,11 @@ A_RE_EVALUATION_RISK_RATIO_IS_REQUIRED= A Re-Evaluation Risk Ratio is Required
 
 MORE_THAN_ONE_OPERATION_CODE_IN_GROUP = You have selected more than one Operation Code / Operation Code Revision in your group. Please review.
 SFE_WO_OP_GROUP=Work Order Operation Group
-MIXED_STATUS_TYPE = The selected rows have mixed Status Type values and cannot be updated as a group. Please re-select records with a single Status Type for updating.
+ASSETS_RECORDED = Assets Recorded
+REQUIRED_SATISFIED = Required / Satisfied
+MINIMUM_ASSET_COUNT_REQUIRED = Minimum Asset Count Required
+RECORD_ASSET_HISTORY = Record Asset History
+REASON_MODIFIED = Reason Modified
+VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED = A valid Asset Number and one or more selected Inspection Criteria records are required to Record an Asset.
+INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE = The Inventory Item Number entered is not in an 'OUT' state and cannot be transacted. Do you wish to continue?
 DATE_SKILL_EXTENDED = Date Skill Extended

@@ -966,7 +966,7 @@ public class TCMInventoryMasterService {
                 materialAllocation.setPartNumber(gItemMasterRecord.getPartNumber());
                 materialAllocation.setPartDesc(gItemMasterRecord.getPartDesc());
                 materialAllocation.setInventoryItemNumber(inventory.getInventoryItemNumber());
-                materialAllocation.setInventoryStatus(tCMInventoryStatus.getStatus());
+                materialAllocation.setInventoryStatus(tCMInventoryStatus.getTitle());
                 materialAllocation.setBusinessUnit(request.getBusinessUnit());
                 materialAllocation.setLotCode(inventory.getLotCode());
                 materialAllocation.setContainer(inventory.getContainer());
