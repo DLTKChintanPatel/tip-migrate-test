@@ -190,6 +190,11 @@
         <comment>Associated G_OPERATION_HIST_PK</comment>
       </column>
     </property>
+    <property name="isStepReversedFromComplete" type="string">
+      <column length="1" name="IS_STEP_REVERSED_FROM_COMPLETE" default="F">
+        <comment>Is a operation step is reversed back to status Started from status Complete</comment>
+      </column>
+    </property>
 
   </class>
 

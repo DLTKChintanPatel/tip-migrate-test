@@ -1,4 +1,4 @@
-// LINT_TAG 1405DF60D7E05DF078395A0E1A609FBE1D0D04424187B70AFC6C3ED900F7D9A8
+// LINT_TAG 119347D63BE7335FB17E4055A0C81C468DC8E19B4FE725B44C230D62C5562ED9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -38,7 +38,9 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
     private String alwEditApprType;
     private String allowClockOffOtherUser;
     private String alwEditRouteInspStepOnly;
-    
+    private String allowReverseStartedOpStep;
+    private String allowReverseCompletedOpStep;
+
     public SfePwadmin() {
         super();
     }
@@ -48,7 +50,8 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
                        String workAssignmentsByDept, String workAssignmentsSupBy, String shopFloorInspection,
                        String shopFloorManufacturing, String shopFloorOther, String allowViewAllWorkOrderTime,
                        String allowApprovalOverride, String alwEditWorkOrder, String alwEditApprType,
-                       String allowClockOffOtherUser, String alwEditRouteInspStepOnly) {
+                       String allowClockOffOtherUser, String alwEditRouteInspStepOnly,String allowReverseStartedOpStep,
+                       String allowReverseCompletedOpStep) {
        this.sfePwadminPk = sfePwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;
@@ -67,6 +70,8 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
        this.alwEditApprType = alwEditApprType;
        this.allowClockOffOtherUser = allowClockOffOtherUser;
        this.alwEditRouteInspStepOnly = alwEditRouteInspStepOnly;
+       this.allowReverseStartedOpStep = allowReverseStartedOpStep;
+       this.allowReverseCompletedOpStep = allowReverseCompletedOpStep;
     }
 
     public String getAllowApprovalOverride() {
@@ -230,9 +235,15 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
         return allowClockOffOtherUser;
     }
 
-    public void setAllowClockOffOtherUser(String allowClockOffOtherUser) {
-        this.allowClockOffOtherUser = allowClockOffOtherUser;
-    }
+    public void setAllowClockOffOtherUser(String allowClockOffOtherUser) { this.allowClockOffOtherUser = allowClockOffOtherUser; }
+
+    public String getAllowReverseStartedOpStep() { return allowReverseStartedOpStep; }
+
+    public void setAllowReverseStartedOpStep(String allowReverseStartedOpStep) { this.allowReverseStartedOpStep = allowReverseStartedOpStep; }
+
+    public String getAllowReverseCompletedOpStep() { return allowReverseCompletedOpStep; }
+
+    public void setAllowReverseCompletedOpStep(String allowReverseCompletedOpStep) { this.allowReverseCompletedOpStep = allowReverseCompletedOpStep; }
 
     public String getAlwEditRouteInspStepOnly() {
         return alwEditRouteInspStepOnly;

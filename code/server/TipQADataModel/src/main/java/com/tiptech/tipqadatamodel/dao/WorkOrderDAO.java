@@ -1,4 +1,4 @@
-// LINT_TAG 8144AB86F054A33C19FEE18B2760AA2376040BB6E2EED5E48ED84B27DB5AE50E
+// LINT_TAG 809DC252329A0F69CCA6D4AA7B2D170130A6E3E51F2D78BAC5EE0255A14E47EC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -348,7 +348,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("       PLAN_REVISION, \n");
         sql.append("       PLAN_APPROVAL_STATUS, \n");
         sql.append("       CHANGE_EVENT_NUM, \n");
-        sql.append("       G_OPERATION_HIST_PK \n");
+        sql.append("       G_OPERATION_HIST_PK, \n");
+        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE, \n");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
         sql.append("where STEP_SN = ( \n");
         sql.append("  Select Max(STEP_SN) \n");
@@ -428,7 +429,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("       PLAN_REVISION, \n");
         sql.append("       PLAN_APPROVAL_STATUS, \n");
         sql.append("       CHANGE_EVENT_NUM, \n");
-        sql.append("       G_OPERATION_HIST_PK \n");
+        sql.append("       G_OPERATION_HIST_PK, \n");
+        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE \n");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
         sql.append("where STEP_SN IN ( \n");
         sql.append("  Select Max(STEP_SN) \n");
@@ -526,7 +528,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("       PLAN_REVISION, \n");
         sql.append("       PLAN_APPROVAL_STATUS, \n");
         sql.append("       CHANGE_EVENT_NUM, \n");
-        sql.append("       G_OPERATION_HIST_PK \n");
+        sql.append("       G_OPERATION_HIST_PK, \n");
+        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE \n");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
         sql.append("where STEP_SN = ( \n");
         sql.append("  Select Max(STEP_SN) \n");
@@ -1571,7 +1574,7 @@ public class WorkOrderDAO extends BaseDAO {
         return response;
     }
 
-    private synchronized boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
+    public synchronized boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
         //TODO change to use StringBuffer for sql creation
         String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
         switch (updateField) {
@@ -1583,6 +1586,9 @@ public class WorkOrderDAO extends BaseDAO {
                 break;
             case "QTY_AND_STATUS":
                 sql = sql + "  QTY_MFG = :mfgQty, OPERATION_STATUS = :operationStatus \n";
+                break;
+            case "STATUS_AND_REVERSED_COMPLETE":
+                sql = sql + "  IS_STEP_REVERSED_FROM_COMPLETE = :isStepReversedFromComplete, OPERATION_STATUS = :operationStatus \n";
                 break;
             default:
                 break;
@@ -1617,6 +1623,10 @@ public class WorkOrderDAO extends BaseDAO {
                 break;
             case "QTY_AND_STATUS":
                 query.setParameter("mfgQty", request.getMfgQty());
+                query.setParameter("operationStatus", request.getOperationStatus());
+                break;
+            case "STATUS_AND_REVERSED_COMPLETE":
+                query.setParameter("isStepReversedFromComplete", request.getIsStepReversedFromComplete());
                 query.setParameter("operationStatus", request.getOperationStatus());
                 break;
             default:
@@ -3537,7 +3547,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("                 G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION, \n");
         sb.append("                 G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, \n");
         sb.append("                 G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM, \n");
-        sb.append("                 G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
+        sb.append("                 G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, \n");
+        sb.append("                 G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE \n");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
         sb.append(" (  SELECT MAX (STEP_SN) \n ");
