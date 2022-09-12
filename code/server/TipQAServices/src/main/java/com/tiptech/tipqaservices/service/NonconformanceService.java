@@ -1,4 +1,4 @@
-// LINT_TAG 115E59351CBBE63B6BDE5AD43FCE64F85C0852366A6B91B203B28ECE413A9381
+// LINT_TAG 6A3151BC2ADC31DC1B5CC22D3029F6F21051E3CC7DD789BB9E7B900FB5A35AD3
 
 package com.tiptech.tipqaservices.service;
 
@@ -8141,6 +8141,7 @@ public class NonconformanceService {
     
     public List<RiTransact> doRiModLinkTraceableClose(Nonconform nonconformRec, RiRecord riRecord, List<String> businessUnitList){
         List<RiTransact> riTransactList = new ArrayList<>();
+        List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
         boolean serialNum = false;
         List<NcSerialDataDTO> ncSerialClsList = nonconformanceLineDAO.getOrderedNCSerialClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
         for(NcSerialDataDTO serialCls : ncSerialClsList) {
@@ -8174,7 +8175,6 @@ public class NonconformanceService {
                 latestLongTraceCode = receivingInspectionService.getLatestLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), oldList);
             }
 
-            List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
             for( RiTransact riTrans : riTransact) {
                 //get full closure traceable list
                 BigDecimal remainingQty = riTrans.getQtySn();
@@ -8217,6 +8217,15 @@ public class NonconformanceService {
                     }
 
                 }
+            }
+        }
+        for(RiTransact riTrans: riTransact) {
+            boolean alreadyAddedInRiList = !((riTransactList.stream()
+                    .filter(riTransSingle -> riTrans.getRiTransactPk() == (riTransSingle.getRiTransactPk()))
+                    .findAny()
+                    .orElse(null)) == null);
+            if (!alreadyAddedInRiList) {
+                riTransactList.add(riTrans);
             }
         }
         return riTransactList;
