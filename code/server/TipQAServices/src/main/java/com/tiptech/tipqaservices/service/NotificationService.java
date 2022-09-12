@@ -1,4 +1,4 @@
-// LINT_TAG 1AFE32650CEB10C9000F5A6E2EAD186884B645735175B627F1A3A47D91D0DA8F
+// LINT_TAG C99C03E8F8DF4B4D65F7D2F48B14C993290723F69C8E79776EF5A287AFAAC10D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
+import org.apache.commons.exec.LogOutputStream;
 import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -61,6 +62,7 @@ import javax.mail.PasswordAuthentication;
 import javax.mail.Session;
 import javax.mail.Transport;
 import java.io.IOException;
+import java.io.PrintStream;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.HashMap;
@@ -350,11 +352,15 @@ public class NotificationService {
         Properties props = new Properties();
         props.put("mail.smtp.host", smtpHost); //SMTP Host
         props.put("mail.smtp.port", smtpPort); //SMTP Port
+        props.put("mail.smtp.auth", userAuth);
+        props.put("mail.smtp.starttls.enable", useTls);
 
-        if (userAuth) {
-            props.put("mail.smtp.auth", userAuth);
-            props.put("mail.smtp.starttls.enable", useTls);
-        }
+        LogOutputStream logOutputStream = new LogOutputStream() {
+            @Override
+            protected void processLine(String line, int level) {
+                logger.debug(line);
+            }
+        };
 
         Authenticator auth = new Authenticator() {
             //override the getPasswordAuthentication method
@@ -363,6 +369,8 @@ public class NotificationService {
             }
         };
         Session session = Session.getInstance(props, userAuth ? auth : null);
+        session.setDebug(true);
+        session.setDebugOut(new PrintStream(logOutputStream));
 
         return session;
     }

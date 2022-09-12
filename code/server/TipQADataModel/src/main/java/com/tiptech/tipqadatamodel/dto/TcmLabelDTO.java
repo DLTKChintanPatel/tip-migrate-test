@@ -1,4 +1,4 @@
-// LINT_TAG 2160EAC4A64DF288C9BA6C21F7114CF70D1152A07DB9E2505F724907DB23B6D6
+// LINT_TAG 95D4A86D75C9CBCCED158E711FEBBE990DEC5AE7EC3A4D8073DD32130BC9F636
 package com.tiptech.tipqadatamodel.dto;
 
 public class TcmLabelDTO extends BaseRequestDTO{
@@ -12,6 +12,7 @@ public class TcmLabelDTO extends BaseRequestDTO{
     private String container;
     private String materialExpirationDate;
     private String remainingRoomMinutes;
+    private String workOrder;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -91,5 +92,12 @@ public class TcmLabelDTO extends BaseRequestDTO{
 
     public void setRemainingRoomMinutes(String remainingRoomMinutes) {
         this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
     }
 }

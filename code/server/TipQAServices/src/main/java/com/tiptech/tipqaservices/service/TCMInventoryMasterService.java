@@ -1,4 +1,4 @@
-// LINT_TAG 8AB253609DD3E7A212DCD388640DAB6BF0062C8AA2365FCD0D842BA76AA1EE52
+// LINT_TAG 2186AA15F4B95A0ED80F5D300EDF1E603239FED364F96574CC375CB11CCE0DFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,6 +127,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TCMInventoryReportRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
@@ -965,7 +966,7 @@ public class TCMInventoryMasterService {
                 materialAllocation.setPartNumber(gItemMasterRecord.getPartNumber());
                 materialAllocation.setPartDesc(gItemMasterRecord.getPartDesc());
                 materialAllocation.setInventoryItemNumber(inventory.getInventoryItemNumber());
-                materialAllocation.setInventoryStatus(tCMInventoryStatus.getStatus());
+                materialAllocation.setInventoryStatus(tCMInventoryStatus.getTitle());
                 materialAllocation.setBusinessUnit(request.getBusinessUnit());
                 materialAllocation.setLotCode(inventory.getLotCode());
                 materialAllocation.setContainer(inventory.getContainer());
@@ -1682,6 +1683,7 @@ public class TCMInventoryMasterService {
         sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId")
 //                .add("AND")
 //                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
+                .add(" AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ")
                 .add(" AND TCM_TRANSACTION.BUSINESS_UNIT = :businessUnit ");
         MaterialInfoResponseDTO response = new MaterialInfoResponseDTO();
         Session session = sessionFactory.openSession();
@@ -1705,7 +1707,7 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    public ReportResponseDTO generateTcmLabel(TcmLabelDTO request) throws JRException, IOException, Exception {
+    public ReportResponseDTO generateTcmLabel(TCMInventoryReportRequestDTO request) throws JRException, IOException, Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
 //        request.getMaterialExpirationDate().setHours(23);
@@ -1719,11 +1721,33 @@ public class TCMInventoryMasterService {
         else{
             compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "MaterialLabelReportWithExtended.jasper";
         }
-        response = this.fillTcmLabel(compiledReportFilePath, request);
+        if(!request.getInventoryList().isEmpty()) {
+            response = generateMultipleInventoryLabelInSingleReport(compiledReportFilePath, request.getInventoryList());
+        }
+        return response;
+    }
+    public ReportResponseDTO generateMultipleInventoryLabelInSingleReport(String compiledReportFilePath, List<TcmLabelDTO> request){
+        List<JasperPrint> reportListToPrint = new ArrayList();
+        for(TcmLabelDTO inventoryItem : request){
+            try {
+                JasperPrint jasperPrint = this.fillTcmLabel(compiledReportFilePath, inventoryItem);
+                if(jasperPrint != null){
+                    reportListToPrint.add(jasperPrint);
+                }
+            } catch (Exception ex){
+                logger.error(ex);
+            }
+        }
+        ReportResponseDTO response = new ReportResponseDTO();
+        try {
+            reportService.exportToPdf(reportListToPrint, response, "Inventory_Items" + ".pdf");
+        } catch (Exception ex){
+            logger.error(ex);
+        }
         return response;
     }
 
-    public ReportResponseDTO fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public JasperPrint fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
         MaterialLabel label = new MaterialLabel();
@@ -1772,6 +1796,7 @@ public class TCMInventoryMasterService {
         qrCodeString += "EXPIR:" + label.getExpirationDate() + "; ";
         qrCodeString += "R/T S/L:" + label.getRemainingRoomMinutes() + " Min";
         label.setQrCode(qrCodeString);
+        label.setWorkOrder(request.getWorkOrder());
         labelContents.add(label);
 
         JRBeanCollectionDataSource ncLabelDataSource = new JRBeanCollectionDataSource(labelContents);
@@ -1782,11 +1807,7 @@ public class TCMInventoryMasterService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        String split[] = request.getInventoryItemNumber().split("/");
-        reportService.exportToPdf(jasperPrint, response,  split[0] + "_" + split[1] + ".pdf");
-
-        return response;
+        return jasperPrint;
     }
 
     private void populateMassUpdateInventoryProperty(TcmInventory inventory, TCMInventoryMassUpdateRequestDTO req) {

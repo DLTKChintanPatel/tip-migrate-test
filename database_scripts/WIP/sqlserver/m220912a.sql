@@ -1,38 +1,44 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
-    mods by: Enosis
-       date: 09/12/2022
+    mods by: Enosis Solutions
+       date: 07/09/2022
    versions: 10.0.0.17
-      issue: TWJ-7739
-       desc: Add new column WORK_CENTER in SPC_SESSION table
+      issue: TWJ-7728
+       desc: Change Grouping key for RI Project Description in Q_TYPE_FIELDS
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm220912a'
 DECLARE @res int
-DECLARE @ex int
+DECLARE @projectDescID int
+DECLARE @productSubGroupOrder int
+SELECT @filename = 'm220912a'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
-if @res = 1
-Begin
-  PRINT 'skipped ' + @filename
-  RETURN
-End
+EXECUTE @res = update_BEGIN_step @p_update_filename = @filename, @p_version = '10.0.0.17';
+IF @res = 1
+BEGIN
+	PRINT 'skipped ' + @filename 
+	RETURN
+END
 Else
-Begin
+BEGIN
 	PRINT 'execute ' + @filename
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	SET @ex = dbo.columnExists('SPC_SESSION', 'WORK_CENTER');
-	IF @ex < 1
-	BEGIN
-		ALTER TABLE SPC_SESSION ADD WORK_CENTER NVARCHAR(30);
-	END;
+	
+	SELECT @projectDescID = ID FROM Q_FIELD 
+		WHERE DISPLAY_KEY = 'PROJECT_DESCRIPTION' AND GROUPING_KEY = 'SI_INFO_GROUP' AND ID < 100000;
+	
+	IF @projectDescID > 0
+    BEGIN
+	  UPDATE Q_TYPE_FIELDS SET GROUPING_KEY = 'RI_INFO_GROUP'
+	  WHERE Q_FIELD_ID = @projectDescID;
+    End; 
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
-  execute update_end_step @p_update_filename = @filename;
-end
-go
+	EXECUTE update_END_step @p_update_filename = @filename;
+END
+GO

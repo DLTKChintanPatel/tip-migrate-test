@@ -1,4 +1,4 @@
-// LINT_TAG 14F6F1DFB1F74810C0110D683E3E42D9AD848DCA27A1D66AC2DED41E1CCC4B4D
+// LINT_TAG A4D680AD223B8257C6A068D6FC93A961F394F6902B1B30C5FC57113A468E3FE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,6 @@ import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryValidatePoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcmInventoryListMassCompeletionRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmReQualificationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
@@ -45,6 +44,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TCMInventoryReportRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
@@ -60,7 +60,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -404,8 +403,8 @@ public class TCMInventoryMasterController {
         return response;
     }
 
-    @RequestMapping(value = "/tcm/getLabel", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadLabel(@ModelAttribute TcmLabelDTO req) {
+    @RequestMapping(value = "/tcm/getLabel", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadLabel(@RequestBody TCMInventoryReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {
