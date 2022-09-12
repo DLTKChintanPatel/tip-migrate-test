@@ -17,10 +17,10 @@ export interface NcTaskPlanDTO {
     taskPlanMtsn?: number;
     attachGrpTaskPlan?: number;
     isTaskPlanTextRevised?: string;
-    taskComplete?: string;
+    taskComplete?: string|boolean;
     dateCompleted?: string;
     completedBy?: string;
-    inspectComplete?: string;
+    inspectComplete?: string|boolean;
     dateInspected?: string;
     inspectedBy?: string;
     revision?: number;

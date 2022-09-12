@@ -1159,7 +1159,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "attachmentSaveEvent":     this.saveDispositionAttachments.bind(this),
                 "ngChangeEvent":           this.updateDispositionText.bind(this),
                 "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoFormDiscposition.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoFormDisposition.bind(this),
                 "helpdoc_key":             "INSTRUCTIONS"
             },
             {
@@ -1176,7 +1176,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "attachmentSaveEvent":     this.saveInvestigationAttachments.bind(this),
                 "ngChangeEvent":           this.updateInvestigationText.bind(this),
                 "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoFormDiscposition.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoFormDisposition.bind(this),
                 "helpdoc_key":             "INVESTIGATION"
             },
         ];
@@ -5095,7 +5095,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.dataModified();
     }
 
-    openZoomMemoFormDiscposition: TipQaUiEvent = (e, element) => {
+    openZoomMemoFormDisposition: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
         this.zoomMemoForm.openZoomMemoForm(element)
     }

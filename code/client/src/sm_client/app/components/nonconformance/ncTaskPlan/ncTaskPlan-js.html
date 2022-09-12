@@ -1,0 +1,170 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="NCTaskPlanParentId" class="white-bk">
+        <div class="tipitem">
+            <div class="row pull-right">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveAndNavBack()">{{vm.vari[0].SAVE_CLOSE}}</button>
+                <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-mousedown="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button> -->
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.openNcTaskCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.openTaskPlanTemplatesGrid()">{{vm.vari[0].TASK_PLAN_TEMPLATES}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.deleteTasks()">{{vm.vari[0].DELETE_TASKS}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.reSeqDisable" ng-click="vm.resequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
+            </div>
+        </div>
+        <div class="tipitem margin-betn-divs" style="margin-top: 40px;">
+            <tipgrid id="taskPlanGrid" 
+                gridcontainer="vm.ncTaskPlanGridContainer" 
+                gridconfig="vm.ncTaskPlanGridConfig" 
+                results="vm.ncTaskPlanGridData" 
+                gridcanedit="vm.gridCanEdit"
+                stategenericname="vm.ncTaskPlanGridGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTaskPlanGridContainer]"
+                lang="vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                savestate="vm.saveGridConfigOkClick"
+                deletestate="vm.onGridConfigDeleteClick"
+                pagescope="vm">
+            </tipgrid>
+        </div>
+        <div class="tipitem margin-betn-divs">
+            <div class="row">
+                <div class="slimAttachmentBar col-md-6 col-sm-12" id="dispTextArea">
+                    <div ng-attr-title="{{vm.vari[0].DISP_TASK_INSTR}}">
+                        <span>
+                        <label class="wrap-lablel" style="width:95px">{{vm.vari[0].DISP_TASK_INSTR}}</label>
+                        <label ng-click="vm.openZoomMemoForm(vm.taskElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </span>
+                        <!-- <textarea id="taskPlanTextArea" ng-disabled="vm.disableTextArea(true)" class="form-control" rows="6" ng-model="vm.taskPlanText" ng-change="vm.updateTaskPlanText()" ></textarea> -->
+                        <div id="commentsTextContainerTaskPlan" dx-html-editor="vm.getEditorConfigForTaskPlan()"></div>
+                        <attachmentbar class="dropdown" settings="vm.dispoTaskInsAttachSettings" save-parent="vm.saveTaskPlanAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+                <div class="slimAttachmentBar col-md-6 col-sm-12" id="resultsTextArea">
+                    <div ng-attr-title="{{vm.vari[0].RESULTS}}">
+                        <span>
+                        <label class="wrap-lablel" style="width:95px">{{vm.vari[0].RESULTS}}</label>
+                        <label ng-click="vm.openZoomMemoForm(vm.resultElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </span>
+                        <!-- <textarea  class="form-control" ng-disabled="vm.disableTextArea(false)" rows="6" ng-model="vm.resultsText" ng-change="vm.updateResultText()" ></textarea> -->
+                        <div id="commentsTextContainerResultText" dx-html-editor="vm.getEditorConfigForResultText()"></div>
+                        <attachmentbar class="dropdown" settings="vm.resultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal2" id="warningMessNcTask" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Insert Task Model -->
+<div class="modal" id="NcTaskCodeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_CODES_FOR_NC}}</h5>
+                <div class="pull-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertTaskByNcTaskCodes()">Insert</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.ncTaskCodesGridContainer" gridconfig="vm.ncTaskCodesGridConfig" results="vm.ncTaskCodesGridData"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <div id="commentsTextContainerTaskCodeSelect" dx-html-editor="vm.getEditorConfigForTaskCodeSelect()"></div>
+                                <attachmentbar class="dropdown" settings="vm.ncTaskPlanCodeAttachSettings"></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Task plan templates model -->
+<div class="modal" id="taskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+                <div class="pull-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertTasksUsingTemplate()">Insert</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateUpperGridContainer" gridconfig="vm.taskPlanTemplateUpperGridConfig" results="vm.taskPlanTemplates"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <div id="commentsTextContainerTemplateSelect" dx-html-editor="vm.getEditorConfigForTemplateSelect()"></div>
+                                <attachmentbar class="dropdown" settings="vm.ncTaskTemplateCodeAttachSettings"></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Empty closure comment warn modal-->
+<div class="modal" id="warnOnEmptyComment" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].warningMessage }} {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}">
+                {{vm.warningMessage}}
+                <br/>
+                {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.doNavBack ? vm.saveAndNavBack(true, vm.continueWithoutAssignTo) : vm.saveTaskPlans(true, false, true, vm.continueWithoutAssignTo)" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Empty Assigned To warn modal-->
+<div class="modal" id="warnOnEmptyAssignedTo" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].warningMessage }} {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}">
+                {{vm.warningMessage}}
+                <br/>
+                {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.doNavBack ? vm.saveAndNavBack(vm.continueWithoutResultComment, true) : vm.saveTaskPlans(true, false, vm.continueWithoutResultComment, true)" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.loginId"></tipreassigneefindform>
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>

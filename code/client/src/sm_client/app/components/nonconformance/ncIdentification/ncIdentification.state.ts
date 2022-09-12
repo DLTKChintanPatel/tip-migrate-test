@@ -4,5 +4,16 @@ import { NcIdentificationComponent } from "./ncIdentification.component";
 export const ncIdentificationState: Ng2StateDeclaration = {
   name: "app.nonconformance.ncidentification",
   url: "/ncidentification",
-  component: NcIdentificationComponent
+  component: NcIdentificationComponent,
+  params: {
+    "ncType":               null,   //Used on create of new NC
+    "ncsn":                 null,
+    "stateToReturn":        null,
+    "reverse":              false,
+    "isCreateFromOtherMod": false,
+    "ncDataInfo":           null,
+    "fromModule":           null,
+    "parentncsn":           null,
+    "goToApprovals":        false
+  }
 };

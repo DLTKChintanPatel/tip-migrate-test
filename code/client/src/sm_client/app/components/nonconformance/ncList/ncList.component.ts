@@ -100,10 +100,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		super('ncList', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
     
 
-        if (uiRouter.globals.current.params) {
-            this.passedQuery = uiRouter.globals.current.params.data.params;
-            $log.info("passedQuery: ", this.passedQuery);
-        }
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUserOrAdmin = this.userData.restrictSupplier == null;
@@ -173,6 +169,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
     ngOnInit(): void {
         super.onInit();
 
+        if (this.uiRouter.globals.params) {
+            this.passedQuery = this.uiRouter.globals.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             let ncTypeCode = this.domain.ncData.ncType;
             let ncTypeRevision = this.domain.ncData.ncTypeRev;

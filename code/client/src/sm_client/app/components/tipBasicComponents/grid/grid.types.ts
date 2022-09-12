@@ -84,7 +84,7 @@ export type TipGridConfig<TRowData> = {
     cacheEnabled?: DxDataGridComponent["cacheEnabled"];
     columnAutoWidth?: DxDataGridComponent["columnAutoWidth"];
     columnResizingMode?: DxDataGridComponent["columnResizingMode"];
-    customizeColumns?: (columns: Array<DxGridColumn<TRowData>>) => any;
+    customizeColumns?: (columns: Array<DxGridColumn<TRowData>>, refreshColumnOnly?: boolean) => any;
 	focusedRowEnabled?: DxDataGridComponent["focusedRowEnabled"];
     hoverStateEnabled?: DxDataGridComponent["hoverStateEnabled"];
     height?: DxDataGridComponent["height"];

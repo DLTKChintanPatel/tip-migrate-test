@@ -4,5 +4,8 @@ import { NcCauseCorrectiveActionComponent } from "./ncCauseCorrectiveAction.comp
 export const NcCauseCorrectiveActionState: Ng2StateDeclaration = {
   name: "app.nonconformance.nccausecorrectiveaction",
   url: "/nccausecorrectiveaction",
-  component: NcCauseCorrectiveActionComponent
+  component: NcCauseCorrectiveActionComponent,
+  params: {
+    "reverse":        false
+  }
 };

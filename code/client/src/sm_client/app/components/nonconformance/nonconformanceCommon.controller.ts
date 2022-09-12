@@ -46,7 +46,6 @@ import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { NcSQMListDTO } from "../../common/dataservice/dto/ncSQMListDTO.model";
-import { StepOrderFindFormComponent } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
 import { TipGridColumn, TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -73,6 +72,8 @@ export interface NcTaskPlanExtended extends NcTaskPlanDTO {
     isEditable?: boolean;
     taskCompleteIsEditable?: boolean;
     inspectCompleteIsEditable?: boolean;
+    isTaskCompleting?: boolean;
+    isTaskReopening?: boolean;
 }
 export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];

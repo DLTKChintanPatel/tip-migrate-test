@@ -4,5 +4,10 @@ import { NcDispositionComponent } from "./ncDisposition.component";
 export const NcDispositionState: Ng2StateDeclaration = {
   name: "app.nonconformance.ncdisposition",
   url: "/ncdisposition",
-  component: NcDispositionComponent
+  component: NcDispositionComponent,
+  params: {
+    "reverse":       false,
+    "currentNumber": null,
+    "ncsn":          null,
+  }
 };

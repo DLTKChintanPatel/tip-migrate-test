@@ -31,7 +31,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     @Input() forceCloseOperationWhenNoData: boolean;
     @Input() parentScope: any;
     @Input() supplierRestObj: any;
-    @Input() approvalOnly: any;
+    @Input() approvalOnly: boolean;
     @Input() showCCLoginFld: boolean;
     @Input() parentType: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
