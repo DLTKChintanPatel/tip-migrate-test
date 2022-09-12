@@ -1,4 +1,4 @@
-// LINT_TAG F0F399696B084A43CCB050F12A1F59339B5FC478E2C99079AABC2590A6FE1D80
+// LINT_TAG 61FF4DE51ACFE3279DBC8CD058C453097CB0A388AE08CA550398742AF8C086FF
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,9 +10,9 @@ import memoTextFindForm from "../../common/memoTextFindForm/memoTextFindForm";
 import infoDrilldownForm from "../../common/infoDrilldownForm/infoDrilldownForm";
 import skillValidation from "../../common/skillValidation/skillValidation";
 import skillLevelOverride from "../../common/skillLevelOverride/skillLevelOverride";
-import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFindForm';
 import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import critRecMeasurementsPopUp  from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp';
+import critAssetUsageEntry  from '../../common/critAssetUsageEntry/critAssetUsageEntry';
 
 let receivingInspectionCriteria = angular.module('receivingInspectionCriteria', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
@@ -21,9 +21,9 @@ let receivingInspectionCriteria = angular.module('receivingInspectionCriteria', 
     infoDrilldownForm.name,
     skillValidation.name,
     skillLevelOverride.name,
-    assetNumberFindForm.name,
     messageDialogBox.name,
-    critRecMeasurementsPopUp.name
+    critRecMeasurementsPopUp.name,
+    critAssetUsageEntry.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

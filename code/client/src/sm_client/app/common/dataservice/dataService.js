@@ -1,4 +1,4 @@
-// LINT_TAG F9FACF53B7456E3ED868409653C0F2936CB76D98EFD964A64A3079E20509251D
+// LINT_TAG E08C38706F1733AAB2D8F8FB6AE6AC475A9DB5A7EE6B00D356A62DF69CD532CE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11145,6 +11145,46 @@ class DataService {
 
     removeAgentServers(params) {
         return this.doPut('interface/removeAgentServers', params);
+    }
+
+    getRiAssteRecordedHistList(params) {
+        return this.doPut('ri/assetsrecordedHistList', params);
+    }
+
+    saveToolUsageList(params) {
+        return this.doPut("ri/saveToolUsageList", params);
+    }
+
+    getRiMultiCriteriaReqToolList(params) {
+        return this.doPut("ri/getRiMultiCriteriaReqToolList", params);
+    }
+
+    deleteMultipleToolUsage(params) {
+        return this.doPut("ri/deleteMultipleToolUsage", params);
+    }
+
+    ipSaveToolList(params) {
+        return this.doPut('IPInspection/saveToolList', params, true);
+    }
+
+    ipDeleteToolList(params) {
+        return this.doPut('IPInspection/deleteToolList', params, true);
+    }
+
+    gtSaveToolList(params) {
+        return this.doPut('GTInspection/saveToolList', params, true);
+    }
+
+    gtDeleteToolList(params) {
+        return this.doPut('GTInspection/deleteToolList', params, true);
+    }
+
+    getGtAssteRecordedHistList(params) {
+        return this.doPut('gt/assetsRecordedHistList', params, true);
+    }
+
+    getIpAssteRecordedHistList(params) {
+        return this.doPut('ip/assetsRecordedHistList', params, true);
     }
 
     static factory($q, $http, restService) {

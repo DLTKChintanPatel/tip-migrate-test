@@ -1,4 +1,4 @@
-// LINT_TAG A919CE5013D564322DE3E427B1A3EC50248F11659068AA60F6A5684E63FF16F2
+// LINT_TAG 51ED241E0DF5E70863E533E1ADFC08170FAFE0481DD555183558F281E3B29CEE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -20,10 +20,11 @@ import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFi
 // import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import critRecMeasurementsPopUp  from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp';
+import critAssetUsageEntry  from '../../common/critAssetUsageEntry/critAssetUsageEntry';
 
 let ipInspectInspect = angular.module('ipinspectinspect', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'commoncriteriafindform', 'memotextfindform', 'infodrilldownform', skillValidation.name, assetNumberFindForm.name,
-    messageDialogBox.name, skillLevelOverride.name, critRecMeasurementsPopUp.name
+    messageDialogBox.name, skillLevelOverride.name, critRecMeasurementsPopUp.name, critAssetUsageEntry.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

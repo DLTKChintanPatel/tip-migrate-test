@@ -1,4 +1,4 @@
-// LINT_TAG CD944A5A6A74148BCAA8946D9F27FB41A55F34CB32BEDB6744DECD2ED9E20268
+// LINT_TAG 5C4555E388215E9CF828B77AE80ECC5EB5BFC1C0041A41D33DA63939C925A750
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -37,34 +37,6 @@ class ReceivingInspectionCriteriaService {
 
     listFindingCodes(params) {
         return this.dataService.listFindingCodes(params).then(result => result.data);
-    }
-
-    riDeleteToolUsage(toolNum, criteriaToolUsageData, riToolUsageData) {
-        let index = -1;
-        for (let i = 0;
-            (i < criteriaToolUsageData.length) && (index == -1); i++) {
-            if (criteriaToolUsageData[i].toolNum === toolNum) {
-                index = i;
-            }
-        }
-        if (index > -1) {
-            criteriaToolUsageData.splice(index, 1); //Delete tool from local array.
-        }
-        index = -1;
-        for (let i = 0;
-            (i < riToolUsageData.length) && (index == -1); i++) {
-            if (riToolUsageData[i].toolNum === toolNum) {
-                index = i;
-            }
-        }
-        if (index > -1) {
-            let currentPromise =  this.dataService.riDeleteToolUsage(riToolUsageData[index]).then(result => result.data); //Delete from database.
-            riToolUsageData.splice(index, 1); //Delete tool from tool storage array.
-            return currentPromise;
-        }
-        return new Promise((resolve, reject) => {
-            resolve();
-        });
     }
 
     riInspectionSave(params) {
@@ -660,20 +632,6 @@ class ReceivingInspectionCriteriaService {
         }
         ];
         return columns;
-    }
-
-    getRIToolUsageColumns(lang) {
-        return [ {
-            "alignment":    "center",
-            "allowEditing": false,
-            "caption":      lang.TOOL_NUMBER,
-            "dataField":    'toolNum'
-        }, {
-            "alignment":    "center",
-            "allowEditing": false,
-            "caption":      lang.DESCRIPTION,
-            "dataField":    'toolNumDesc'
-        } ];
     }
 
     getRiFaiColumns(lang, $scope, $compile) {

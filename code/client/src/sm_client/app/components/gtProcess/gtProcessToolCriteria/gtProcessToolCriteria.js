@@ -1,4 +1,4 @@
-// LINT_TAG FAAF99F6AD3F2B566AF3E6973983B5B6053DE4278FBF23C82124C78D635AB395
+// LINT_TAG EC3B8AA16E1700435232E83F97049C0131048C2E9F2579EE4B58D41A8256E793
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,9 +13,11 @@ import MemoTextFindForm from '../../common/memoTextFindForm/memoTextFindForm';
 import CommonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 import assetNumberFindForm from '../../common/assetNumberFindForm/assetNumberFindForm';
 import skillLevelOverride from "../../common/skillLevelOverride/skillLevelOverride";
+import critAssetUsageEntry  from '../../common/critAssetUsageEntry/critAssetUsageEntry';
 
 let gtProcessToolCriteria = angular.module('gtprocesstoolcriteria', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', MemoTextFindForm.name, CommonCriteriaFindForm.name, assetNumberFindForm.name, skillLevelOverride.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', MemoTextFindForm.name, CommonCriteriaFindForm.name, assetNumberFindForm.name, skillLevelOverride.name,
+    critAssetUsageEntry.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
