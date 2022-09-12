@@ -1,4 +1,4 @@
-// LINT_TAG FBB7EF9C99182C3A66AA746E80CAC69064D55098C566004E3DBBC2751A007671
+// LINT_TAG F7E480BA0F2AE3B9B9C5BC2DDFA21C8ECD3B35EB51EDBA4F752832C306181C64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1972,29 +1972,31 @@ public class TCMInventoryMasterService {
         buList.add(req.getBusinessUnit());
         List<Long> materialAllocationPkList = req.getImMaterialAllocationPkList();
         List<ViewAllocationDTO>updatedInfo = new ArrayList<>();
+
         for(Long materialAllocationPk : materialAllocationPkList) {
             ViewAllocationDTO respObj = new ViewAllocationDTO();
             ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByPk(materialAllocationPk);
+
             if(!isNull(imMaterialAllocation)) {
                 populateImMateAllocOfMassUpdateByNewValue(imMaterialAllocation, req);
                 populateResponseObjectOfMassUpdateByImMat(respObj, imMaterialAllocation);
                 tcmInventoryDAO.saveOrUpdateMaterialAllocation(imMaterialAllocation, false);
+
                 if(!isNull(imMaterialAllocation.getSnLowerLevelPk())){
-                    SnLowerLevelExt snLowerLevelExt = itemDAO.getSnLowerLevelExt(imMaterialAllocation.getSnLowerLevelPk());
-                    if(!isNull(snLowerLevelExt)) {
+                    SnLowerLevel snLowerLevel = itemDAO.getSnLowerLevelByPk(imMaterialAllocation.getSnLowerLevelPk());
+                    if(!isNull(snLowerLevel) && !isNull(snLowerLevel.getSnLowerLevelExt())) {
                         if(!isNull(req.getNewShelfLifeExpirationDate())) {
-                            snLowerLevelExt.setShelfLifeExpiration(req.getNewShelfLifeExpirationDate());
+                            snLowerLevel.getSnLowerLevelExt().setShelfLifeExpiration(req.getNewShelfLifeExpirationDate());
                         }
                         if( !isNull(req.getNewShelfLifeWipExpirationDate())) {
-                            snLowerLevelExt.setShelfLifeWipExpiration(req.getNewShelfLifeWipExpirationDate());
+                            snLowerLevel.getSnLowerLevelExt().setShelfLifeWipExpiration(req.getNewShelfLifeWipExpirationDate());
                         }
-                        if(!isNull(snLowerLevelExt.getSnLowerLevel())){
-                            snLowerLevelExt.getSnLowerLevel().setWhoModified(userInfo.getLoginId());
-                            snLowerLevelExt.getSnLowerLevel().setDateModified(dateUtils.getCurrentUTCDate());
-                        }
-                        itemDAO.saveOrUpdateSnLowerLevelExt(snLowerLevelExt, false);
+                        snLowerLevel.setWhoModified(userInfo.getLoginId());
+                        snLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
+                        traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(snLowerLevel);
                     }
                 }
+
                 if(!isNull(imMaterialAllocation.getTransactionSn())){
                     TcmTransaction transactionRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(imMaterialAllocation.getTransactionSn(), buList);
                     if(!isNull(transactionRecord)){
@@ -2003,9 +2005,12 @@ public class TCMInventoryMasterService {
                         temperatureControlledMaterialDAO.saveOrUpdateTcmTransactionRecord(transactionRecord, false);
                     }
                 }
+
                 updatedInfo.add(respObj);
+
             }
         }
+
         response.setViewAllocationList(updatedInfo);
         return response;
     }
