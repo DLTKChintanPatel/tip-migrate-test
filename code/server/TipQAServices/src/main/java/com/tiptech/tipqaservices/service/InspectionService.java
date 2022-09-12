@@ -1,4 +1,4 @@
-// LINT_TAG 4A36EE6FD1364BFA428A94F3C4E82012981A260112631CF69A9338067240D9AC
+// LINT_TAG EA78F01A55C73B262097DE7B324943463476CF7209BB9A5A5059E29F3DDEFC68
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1517,7 +1517,8 @@ public class InspectionService {
                 for (int i = 0; i < oldSerials.size(); i++) {
                     boolean doDelete = true;
                     for (int j = 0; j < list.size(); j++) {
-                        if (oldSerials.get(i).getSerialNum().equals(list.get(j).getSerialNum())) {
+                        String oldSerialNum = oldSerials.get(i).getSerialNum();
+                        if ( !isNullorEmpty(oldSerialNum) && oldSerialNum.equals(list.get(j).getSerialNum())) {
                             doDelete = false;
                             list.remove(j);
                             break;
