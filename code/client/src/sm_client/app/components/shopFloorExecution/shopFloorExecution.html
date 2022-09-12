@@ -285,7 +285,7 @@
         <!-- for witness, remove operationStatus== 'S' if not needed-->
         <button id="witnessButton" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.domain.selectedWorkOrderData || vm.domain.readonlyOpSteps || vm.domain.readonlyGroupOpStep || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-hide="vm.userData.businessUnitObj.activateOpWitness != 'T'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableGroupManagement() || vm.domain.readonlyOpSteps"  ng-click="vm.groupManagementClicked()" ng-hide="vm.userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vm.vari[0].GROUP_MANAGEMENT }}</button>
-	    <button id="reverseButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableReverseFunction()"  ng-click="vm.performReversedOperationStatusFromStarted()"> {{ vm.vari[0].REVERSE }}</button>
+	    <button id="reverseButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableReverseFunction()"  ng-click="vm.performReverse()"> {{ vm.vari[0].REVERSE }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button id="multiTimeClockOnButton" class="btn btn-md btn-sm" 
                 ng-class="vm.domain.sfeClockState && vm.domain.sfeClockState.transactType == 'I' ? 'btn-primary' : 'btn-default'" 

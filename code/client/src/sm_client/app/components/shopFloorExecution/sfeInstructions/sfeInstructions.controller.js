@@ -1,4 +1,4 @@
-// LINT_TAG F74D29B256F96C1FCE42BD017190C2963C8250FF5C18AB5DCBE58912D5457B13
+// LINT_TAG D9CBDBC982AEAAE2FD6E4286C79E9CE4EDD0EEF7301AE34C91F8670B15A0DD64
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -177,7 +177,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.domain.setSfeInstructionData( data );
                     this.setSpecificInstructions();
                     this.getSavedElementsInstData();
-                    this.loadSnTransHist();
+                    this.loadSnTransHist(null).then( data => {
+                        this.dataCaptureIndex = this.domain.snTransHistSnList.length - 1;
+                    });
                 } );
             this.setInstructionHeader();
         } else {
@@ -942,35 +944,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         }
     }
 
-    loadSnTransHist() {
-        this.snTransHistSnList = [];
-        if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
-            let currentOp = this.domain.currentOperationInfo;
-            let params = {
-                "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-                "businessUnit": this.userData.businessUnit,
-                "operation":    currentOp.woOperationStepRecord.operationCode,
-                "stepOrder":    currentOp.woOperationStepRecord.stepOrder,
-                "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
-                "controlMfg":   currentOp.operation.opControlManufacturing
-            };
-            return this.dataService.getSnTransHistForWoStep(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#warningModalParent").modal("show");
-                } else {
-                    if (data.data.snTransHist && data.data.snTransHist.length > 0) {
-                        this.snTransHistSnList = data.data.snTransHist.map((record) => {
-                            return record.snsn;
-                        });
-                    }
-                    this.snTransHistSnList.push(0);
-                    this.dataCaptureIndex = this.snTransHistSnList.length - 1;
-                }
-            });
-        }
-    }
-
     firstSpec () {
         if (this.instructionData.instructionData.length > 1) {
             this.currentIndex = -1;
@@ -1547,38 +1520,38 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     allowPrevInstDataCapture () {
-        return ( this.snTransHistSnList && !this.domain.customElementsUpdated && this.dataCaptureIndex > 0 ) ? true : false;
+        return ( this.domain.snTransHistSnList && !this.domain.customElementsUpdated && this.dataCaptureIndex > 0 ) ? true : false;
     }
 
     allowNextInstDataCapture () {
-        return ( this.snTransHistSnList && !this.domain.customElementsUpdated && this.dataCaptureIndex < ( this.snTransHistSnList.length - 1 ) ) ? true : false;
+        return ( this.domain.snTransHistSnList && !this.domain.customElementsUpdated && this.dataCaptureIndex < ( this.domain.snTransHistSnList.length - 1 ) ) ? true : false;
     }
 
     prevRecordInstDataCapture() {
-        if (this.snTransHistSnList && this.snTransHistSnList.length > 1 && this.dataCaptureIndex > 0) {
+        if (this.domain.snTransHistSnList && this.domain.snTransHistSnList.length > 1 && this.dataCaptureIndex > 0) {
             this.dataCaptureIndex--;
-            this.setRecordInstDataCapture(this.snTransHistSnList[this.dataCaptureIndex]);
+            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex]);
         }
     }
 
     nextRecordInstDataCapture() {
-        if (this.snTransHistSnList && this.snTransHistSnList.length > 1 && this.dataCaptureIndex < this.snTransHistSnList.length - 1) {
+        if (this.domain.snTransHistSnList && this.domain.snTransHistSnList.length > 1 && this.dataCaptureIndex < this.domain.snTransHistSnList.length - 1) {
             this.dataCaptureIndex++;
-            this.setRecordInstDataCapture(this.snTransHistSnList[this.dataCaptureIndex]);
+            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex]);
         }
     }
 
     firstRecordInstDataCapture() {
-        if (this.snTransHistSnList && this.snTransHistSnList.length > 1) {
+        if (this.domain.snTransHistSnList && this.domain.snTransHistSnList.length > 1) {
             this.dataCaptureIndex = 0;
-            this.setRecordInstDataCapture(this.snTransHistSnList[this.dataCaptureIndex]);
+            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex]);
         }
     }
 
     lastRecordInstDataCapture() {
-        if (this.snTransHistSnList && this.snTransHistSnList.length > 1) {
-            this.dataCaptureIndex = this.snTransHistSnList.length - 1;
-            this.setRecordInstDataCapture(this.snTransHistSnList[this.dataCaptureIndex]);
+        if (this.domain.snTransHistSnList && this.domain.snTransHistSnList.length > 1) {
+            this.dataCaptureIndex = this.domain.snTransHistSnList.length - 1;
+            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex]);
         }
     }
 
