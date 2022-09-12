@@ -1,4 +1,4 @@
-// LINT_TAG 452B05E60D6432296E60095097725F6BBE9BC2B9F6B853E278BBDF59BBBD812B
+// LINT_TAG BA7615171EE993EA730424DA43F1822795DE894BB54BB92C96911CD07D239D0A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
@@ -167,5 +167,13 @@ public class RiToolUsageDAO extends BaseDAO {
         int cnt = query.executeUpdate();
 
         return cnt;
+    }
+
+    @Transactional
+    public List<RiResultToolUsageHist> getRiAssteRecordedHistList(Long risn, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "risn", risn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(RiResultToolUsageHist.class, conditions);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 34D1B41E944E4E9CB11BCDDCD17D0B12DAE18CE8CC97424F7FA0DEED03E9AB9D
+// LINT_TAG D0C41F46080CB14FC065393811DCA078F0E6479EC358F6ED1658D0E7A69785A7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
@@ -7,12 +7,23 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsageHist;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.RIAssetUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiAssetUsageListSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteMultipleAssetsRecordedRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiResultToolUsageHistResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiResultToolUsageHistRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.RiToolUsageSaveResponseDTO;
 import org.apache.commons.beanutils.BeanUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import javax.transaction.Transactional;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -31,6 +42,12 @@ public class RiToolUsageService {
     @Autowired
     private GtMasterDAO gtMasterDAO;
 
+    @Autowired
+    private BusinessUnitService businessUnitService;
+
+    @Autowired
+    SessionFactory sessionFactory;
+
     public RiToolUsageSaveResponseDTO saveTool(RiToolUsageDTO req) throws Exception {
         RiToolUsageSaveResponseDTO resp = new RiToolUsageSaveResponseDTO();
         RiResultToolUsage riResultToolUsage = new RiResultToolUsage();
@@ -48,6 +65,26 @@ public class RiToolUsageService {
         resp.setRiToolUsage(req);  //return new values to caller.
         return resp;
     }
+    @Transactional
+    public RIAssetUsageListResponseDTO saveAssetList(RiAssetUsageListSaveRequestDTO request) throws Exception {
+        RIAssetUsageListResponseDTO response = new RIAssetUsageListResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        response.setRiToolUsageDTOList(new ArrayList<>());
+        for (RiResultToolUsage toolUsage : request.getRiResultToolUsageList()) {
+            RiToolUsageDTO riToolUsageDTO = new RiToolUsageDTO();
+            toolUsage.setReasonModified("I");
+            toolUsage.setRevision(1L);
+            toolUsage.setDateUsed(dateUtils.getCurrentUTCDate());
+            toolUsage = riToolUsageDAO.saveTool(session, toolUsage);
+            BeanUtils.copyProperties(riToolUsageDTO, toolUsage);
+            GtMaster gtMaster = gtMasterDAO.getGtMaster(session, request.getBusinessUnit(), toolUsage.getToolNum());
+            if(gtMaster != null) {
+                riToolUsageDTO.setToolFamily(gtMaster.getToolFamily());
+            }
+            response.getRiToolUsageDTOList().add(riToolUsageDTO);
+        }
+        return response;
+    }
 
     public void deleteTool(RiToolUsageDTO req) throws Exception {
         RiResultToolUsageHist riResultToolUsageHist = new RiResultToolUsageHist();
@@ -58,5 +95,19 @@ public class RiToolUsageService {
         riResultToolUsageHist.setRevision(riResultToolUsage.getRevision() + 1L);
         riResultToolUsageHist.setDateUsed(dateUtils.getCurrentUTCDate());
         riToolUsageDAO.deleteTool(riResultToolUsage, riResultToolUsageHist);
+    }
+
+    public void deleteMultipleTool(DeleteMultipleAssetsRecordedRequestDTO request) throws Exception {
+        for (RiToolUsageDTO tool : request.getRiToolUsageDTOList()) {
+            deleteTool(tool);
+        }
+    }
+
+    public RiResultToolUsageHistResponseDTO getRiAssteRecordedHistList(RiResultToolUsageHistRequestDTO request){
+        RiResultToolUsageHistResponseDTO response = new RiResultToolUsageHistResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<RiResultToolUsageHist> riResultToolUsageHistList = riToolUsageDAO.getRiAssteRecordedHistList(request.getRisn(), businessUnitList);
+        response.setRiResultToolUsageHistList(riResultToolUsageHistList);
+        return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 2CBDA054B3038F2183926066857F6325BFCAAE6523DB25AAE1E27C91475A222C
+// LINT_TAG FB2F3EE7E9E766E11B6248A24F52AC958FEB47B5F9A8F79E2B69EFFADE535CD3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -193,6 +193,8 @@ import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
 import com.tiptech.tipqadatamodel.dto.as9102form2DTO;
 import com.tiptech.tipqadatamodel.dto.as9102form3DTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaMultiReqToolListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaReqToolDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -1035,10 +1037,10 @@ public class ReceivingInspectionService {
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
         }
-        if(sampleSize.compareTo(lotQty) > 0) {
+        if(sampleSize != null && sampleSize.compareTo(lotQty) > 0) {
             sampleSize = lotQty;
         }
-        if(sampleSize.compareTo(BigDecimal.ZERO) < 0) {
+        if(sampleSize != null && sampleSize.compareTo(BigDecimal.ZERO) < 0) {
             sampleSize = BigDecimal.ZERO;
         }
         return sampleSize;
@@ -8312,6 +8314,31 @@ public class ReceivingInspectionService {
         List<RiCritRequiredTools> results = riCriteriaDAO.getRiCriteriaReqToolList(request.getCritCode(),
                 request.getCritRev(), request.getCritSn(), request.getBusinessUnit());
         response.setRiCritRequiredToolsList(results);
+        return response;
+    }
+
+    public RiCriteriaReqToolListResponseDTO getRiMultiCriteriaReqToolList(RiCriteriaMultiReqToolListRequestDTO request){
+        RiCriteriaReqToolListResponseDTO response = new RiCriteriaReqToolListResponseDTO();
+        List<String> critCodeList = request.getRiCriteriaReqToolDTOList().stream()
+                .map(RiCriteriaReqToolDTO::getCritCode)
+                .collect(Collectors.toList());
+        List<Long> critSnList = request.getRiCriteriaReqToolDTOList().stream()
+                .map(RiCriteriaReqToolDTO::getCritSn)
+                .collect(Collectors.toList());
+        List<Long> critRevList = request.getRiCriteriaReqToolDTOList().stream()
+                .map(RiCriteriaReqToolDTO::getCritRev)
+                .collect(Collectors.toList());
+        List<RiCritRequiredTools> results = riCriteriaDAO.getRiMultiCriteriaReqToolList(critCodeList, critRevList, critSnList, request.getBusinessUnit());
+        List<RiCritRequiredTools> filteredList = new ArrayList<>();
+        for(RiCriteriaReqToolDTO tool: request.getRiCriteriaReqToolDTOList()) {
+            List<RiCritRequiredTools> res = results.stream().filter(requiredTool ->
+                            requiredTool.getCritCode().equals(tool.getCritCode()) && requiredTool.getCritSn() == tool.getCritSn()
+                            && requiredTool.getCritRev() == tool.getCritRev()).collect(Collectors.toList());
+            if (res != null && res.size() > 0){
+                filteredList.addAll(res);
+            }
+        }
+        response.setRiCritRequiredToolsList(filteredList);
         return response;
     }
 

@@ -967,7 +967,7 @@ public class TCMInventoryMasterService {
                 materialAllocation.setPartNumber(gItemMasterRecord.getPartNumber());
                 materialAllocation.setPartDesc(gItemMasterRecord.getPartDesc());
                 materialAllocation.setInventoryItemNumber(inventory.getInventoryItemNumber());
-                materialAllocation.setInventoryStatus(tCMInventoryStatus.getStatus());
+                materialAllocation.setInventoryStatus(tCMInventoryStatus.getTitle());
                 materialAllocation.setBusinessUnit(request.getBusinessUnit());
                 materialAllocation.setLotCode(inventory.getLotCode());
                 materialAllocation.setContainer(inventory.getContainer());
@@ -1689,6 +1689,7 @@ public class TCMInventoryMasterService {
         sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId")
 //                .add("AND")
 //                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
+                .add(" AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ")
                 .add(" AND TCM_TRANSACTION.BUSINESS_UNIT = :businessUnit ");
         MaterialInfoResponseDTO response = new MaterialInfoResponseDTO();
         Session session = sessionFactory.openSession();

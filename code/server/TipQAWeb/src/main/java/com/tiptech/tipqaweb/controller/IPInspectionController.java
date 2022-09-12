@@ -1,4 +1,4 @@
-// LINT_TAG 20D5C079D4E8677C79F4ACAA95E1177C8D61FA893131157812BDCADF43757906
+// LINT_TAG 20D5C079D4E8677C79F4ACAA95E1177C8D61FA893131157812BDCADF43757946
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -28,6 +28,11 @@ import com.tiptech.tipqadatamodel.dto.IpSkipLotListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpAssetUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpAssetUsageListSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteAssetsListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpResultToolUsageHistResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpResultToolUsageHistRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.service.InspectionService;
@@ -468,6 +473,22 @@ public class IPInspectionController {
         return resp;
     }
 
+    @RequestMapping(value = "/IPInspection/saveToolList", method = RequestMethod.PUT)
+    public IpAssetUsageListResponseDTO ipSaveToolList(@RequestBody IpAssetUsageListSaveRequestDTO req) {
+        IpAssetUsageListResponseDTO resp = null;
+        try {
+            if (req != null) {
+                resp = ipToolUsageService.saveAssetList(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new IpAssetUsageListResponseDTO();
+            resp.setMessage(th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+
     @RequestMapping(value = "/IPInspection/deleteTool", method = RequestMethod.PUT)
     public BaseDTO ipDeleteTool(@RequestBody IpToolUsageDTO req) {
         BaseDTO resp = null;
@@ -482,6 +503,39 @@ public class IPInspectionController {
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return resp;
+    }
+
+    @RequestMapping(value = "/IPInspection/deleteToolList", method = RequestMethod.PUT)
+    public BaseDTO ipDeleteToolList(@RequestBody DeleteAssetsListRequestDTO req) {
+        BaseDTO resp = null;
+        try {
+            if (req != null) {
+                ipToolUsageService.deleteToolList(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new BaseDTO();
+            resp.setMessage(th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+
+    @RequestMapping(value = "ip/assetsRecordedHistList", method = RequestMethod.PUT)
+    public IpResultToolUsageHistResponseDTO getIpAssteRecordedHistList(@RequestBody IpResultToolUsageHistRequestDTO req) {
+        IpResultToolUsageHistResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = ipToolUsageService.getGtAssteRecordedHistList(req);
+            }
+        } catch (Throwable e) {
+            response = new IpResultToolUsageHistResponseDTO();
+            logger.error(e.getMessage(), e);
+            String message = org.apache.commons.lang.StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 
     @RequestMapping(value = "ip/pwAdmin", method = RequestMethod.PUT)
