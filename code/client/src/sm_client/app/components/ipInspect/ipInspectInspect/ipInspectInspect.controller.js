@@ -1,4 +1,4 @@
-// LINT_TAG 306DA8E630F5C6E794499AE297865E0C4815F52A78125A2A2508449880F98BCB
+// LINT_TAG FBD225FCE956A6344C2120464EE15C2830F401FA44DEB1AEAB816F207E62493E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -13,6 +13,7 @@ import { checkSkillValidation } from '../../common/skillValidation/skillValidati
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.controller';
 import { openSkillLevelOverride } from "../../common/skillLevelOverride/skillLevelOverride.controller";
+import { openAssetUsageEntry } from '../../common/critAssetUsageEntry/critAssetUsageEntry.controller';
 
 var inputElem = null;
 
@@ -1629,216 +1630,6 @@ class IpInspectInspectController extends IpInspectController {
         this.processResultsRemarks( this.ipInspectInspectionGridData[this.selectedRowIndex] );
         this.ipInspectInspectionGridData[this.selectedRowIndex].isTextRevised = true;
         this.processResultsRemarks( this.ipInspectInspectionGridData[this.selectedRowIndex] );
-    }
-
-    getIPRecordToolsGridSettings () {
-        $log.info( 'IpInspectionDetailController.getIPRecordToolsGridSettings()' );
-
-        this.ipToolUsageGridConfiguration = this.getIpToolUsageGridConfig( this.vari[0] );
-        this.RIToolListingGridConfiguration = this.getRIToolListingGridConfig(this);
-        //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
-        //focus on the window is shown instead of using auto focus in the html
-        $( '#ipRecordTools' ).on( 'shown.bs.modal', function () {
-            $( '#txtToolNumber' ).focus();
-            // $('#ipToolUsageGridContainer').dxDataGrid('instance').option('height', 300);
-        } );
-        //mwi 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
-        //keys to process the tool number entered in the text box
-        $( document ).delegate( '#txtToolNumber', 'keydown', ( e ) => {
-            var keyCode = e.keyCode || e.which;
-            if ( keyCode == 9 || keyCode == 13 ) {
-                e.preventDefault(); //stops the tab key from moving to the next field
-                // if(!this.recordIsViewOnly){
-                this.addTool();
-                // }
-            }
-        } );
-    }
-
-    ipRecordToolsClick () {
-        this.getIPRecordToolsGridSettings();
-        //JPC 8/18/16 ID#31946
-        //Filter by current criteria.
-        let rows = getGridInstance( this.ipInspectInspectionGridContainer ).getSelectedRowsData();
-        let currRow = rows[0];
-        this.criteriaToolUsageData = this.ipToolUsageData.filter( row => {
-            return ( row.critCode === currRow.critCode ) && ( row.critSn === currRow.critSN ) && ( row.critType === currRow.critType );
-        } );
-        this.reqToolListingData = this.critRequiredTools.filter( row => {
-            return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSN) && (row.critRev === currRow.critRev) && (row.businessUnit === currRow.businessUnit);
-        });
-        this.reqToolSatisfied();
-        $log.info( "criteriaToolUsageData", this.criteriaToolUsageData );
-        //modal is already launched by button click.
-    }
-
-    reqToolSatisfied() {
-        this.normalizeAllReqAsset();
-        if (this.criteriaToolUsageData.length > 0 && this.reqToolListingData.length > 0) {
-            this.compareToolNumAndAssetNum();
-        }
-    }
-
-    normalizeAllReqAsset() {
-        this.reqToolListingData.forEach(item => {
-            item.req_satisfied = false;
-        });
-    }
-
-    compareToolNumAndAssetNum() {
-        for (let item of this.criteriaToolUsageData) {
-            let flag = false;
-            for (let item2 of this.reqToolListingData) {
-                if (item.toolNum == item2.assetName && item2.assetType === 'N' && item2.req_satisfied == false) {
-                    item2.req_satisfied = true;
-                    flag = true;
-                    break;
-                }
-            }
-            if (!flag) {
-                this.compareToolFamilyAndAssetFamily(item);
-            }
-        }
-    }
-
-    compareToolFamilyAndAssetFamily(element) {
-        for (let item of this.reqToolListingData) {
-            if (element.toolFamily != null && element.toolFamily == item.assetName && item.assetType === 'F' && item.req_satisfied == false) {
-                item.req_satisfied = true;
-                break;
-            }
-        }
-    }
-
-    getIpToolUsageGridConfig ( lang ) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectService.getIpToolUsageColumns( lang, this.$scope, this.$compile );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
-        gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            "editing.allowUpdating": 'vm.gridcanedit',
-        };
-        gridConfig.height = 300;
-        // let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            this.gridInstance = getGridInstance( this.ipToolUsageGridContainer );
-            var keys = this.gridInstance.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-            }
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-        };
-        return gridConfig;
-    }
-
-    getRIToolListingGridConfig (self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getRIToolGridColumns( self.vari[0] );
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'req_satisfied') {
-                    col.cellTemplate = (container, options) => {
-                        if (options.data.req_satisfied) {
-                            container.append(self.$compile(`<i class="glyphicon glyphicon-ok
-                         noMargin pull-right" style="color:green"></i>`)(self.scope));
-                        } else {
-                            container.append(self.$compile(`<i class=" glyphicon glyphicon-remove
-                            noMargin pull-right" style="color:red"></i>`)(self.scope));
-                        }
-                    };
-                }
-            });
-        };
-        gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            "editing.allowUpdating": 'vm.gridcanedit',
-        };
-        gridConfig.height = 300;
-        return gridConfig;
-    }
-    getRIToolGridColumns(lang) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'assetName',
-                "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'req_satisfied',
-                "caption":   "Req Satisfied"
-            } ];
-        return columns;
-    }
-
-    addTool () { //Validate entered Tool Number and save.
-        if ( this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated ) {
-            this.toolNumEntry.toolNum = lodash.toUpper( this.toolNumEntry.toolNum );
-            this.validateAndSaveToolNumberEntry();
-        }
-    }
-
-    validateAndSaveToolNumberEntry () {
-        //Check for duplicate entry for this criteria.
-        this.toolNumEntry.toolBeingValidated = true;
-        this.ipInspectService.validateToolNumber( this.toolNumEntry.toolNum, this.selectedCriteria, this.ipToolUsageData, this.inspectionData.gSkillsToEmpList, this.inspectionData.ipTypeObj.gageValidate, this.vari[0] ).then( validation => {
-            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
-            $( '#txtToolNumber' ).focus();
-            this.focusId = "txtToolNumber";
-            if ( !validation.validated ) {
-                this.toolNumEntry.toolBeingValidated = false;
-                let warningMessage = validation.message.replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
-                if ( validation.askToContinue ) {
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.saveToolNumEntered();
-                        }
-                        this.doFocus();
-                    });
-                } else {
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.toolNumEntry.toolNum = "";
-                    this.toolNumEntry.toolNumDesc = "";
-                }
-            } else {
-                this.saveToolNumEntered();
-            }
-        } );
-    }
-
-    saveToolNumEntered () {
-        this.ipInspectService.saveToolNumEntered( this.toolNumEntry, this.selectedCriteria, this.inspectionData.ipRec.ipsn, this.inspectionData.ipRec.businessUnit, this.userData.loginId, this.ipToolUsageData, this.criteriaToolUsageData ).then( () => {
-            let dataGrid = getGridInstance( this.ipToolUsageGridContainer );
-            dataGrid.refresh();
-            this.reqToolSatisfied();
-            this.toolNumEntry.toolBeingValidated = false;
-            $( '#txtToolNumber' ).focus();
-        } );
-        this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
-        this.toolNumEntry.toolNumDesc = "";
-    }
-
-    deleteTool () {
-        let rows = getGridInstance( this.ipToolUsageGridContainer ).getSelectedRowsData();
-        let toolRow = rows[0];
-        if ( toolRow ) {
-            this.ipInspectService.deleteTool( toolRow.toolNum, this.criteriaToolUsageData, this.ipToolUsageData );
-            this.reqToolSatisfied();
-        }
     }
 
     addRemainingMeasurement () {
@@ -3649,6 +3440,10 @@ class IpInspectInspectController extends IpInspectController {
                 self.attributeUpdate(modifiedRow);
             }
         }
+    }
+
+    openAssetUsageEntryModal() {
+        openAssetUsageEntry(this, "IP");
     }
 }
 

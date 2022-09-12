@@ -1,4 +1,4 @@
-// LINT_TAG 289CBAFFE0E51FF6FEB92A5C18222A1C14C03DF2EE89CD80A953AB367634C522
+// LINT_TAG 269129B85DC795738CBB5E4753F572EC46ACA6190C5492E48FB23711103FB46E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1308,7 +1308,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     if (this.ncType.activateDis == 'T' && (this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD')) {
                         this.lookUpUIElementById.detailTaskPlanReq.isVisible = false;
                     } else  if (this.ncLineItem.detailTaskPlanReq === 'T' && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)
-                        && this.isVisibleDetailTaskPlanReq()) {
+                        && this.isVisibleDetailTaskPlanReq() && !(this.ncType.activatePre === 'T' && this.ncType.activateTaskPlanningDis === 'T')) {
                         this.ncLineItem.ncDesc = this.getNcDescText();
                         this.ncLineItem.isTextRevised = 'T';
                     } else if (this.ncLineItem.ncDesc && (this.ncLineItem.ncDesc.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN) || this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
@@ -2422,7 +2422,7 @@ class ncDiscrepancyController extends NonconformanceController {
             "ncsn":                       this.ncRecord.ncsn,
             "businessUnit":               this.userData.businessUnit,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
+            "locateCode":                 this.ncRecord.ncLocation ? this.ncRecord.ncLocation : "",
             "loginId":                    this.userData.loginId,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
             "userAcceptedAllWarnings":    this.acceptedWarning,
@@ -5432,14 +5432,14 @@ class ncDiscrepancyController extends NonconformanceController {
     }
     detailTaskPlanReqValue(disposition) {
         if (!this.isVisibleDetailTaskPlanReq()) return 'F';
-        return (this.ncType.activatePre === 'F') ? 'F'
-            : ((this.ncType.activateTaskPlanningDis === 'T') ? 'T'
-                : (this.ncType.activateDis === 'F' && this.checkDispositionCodeTaskPlanRelExists(disposition, this.ncTypeTaskPlanTemplates) === 'T') ? 'T' : 'F');
+        return (this.ncType.activatePre === 'T' && this.ncType.activateTaskPlanningDis === 'T') ? 'T'
+            : (this.ncType.activateDis === 'F' && this.checkDispositionCodeTaskPlanRelExists(disposition, this.ncTypeTaskPlanTemplates) === 'T') ? 'T' : 'F';
     }
     changeDisposition() {
         this.ncLineItem.detailTaskPlanReq = this.detailTaskPlanReqValue(this.ncLineItem.disposition);
         if (this.ncLineItem.detailTaskPlanReq === 'T'
-        && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates))  {
+        && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)
+        && !(this.ncType.activatePre === 'T' && this.ncType.activateTaskPlanningDis === 'T'))  {
             this.ncLineItem.ncDesc = this.getNcDescText();
             this.ncLineItem.isTextRevised = 'T';
         } else if (this.ncLineItem.ncDesc && (this.ncLineItem.ncDesc.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN) || this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
