@@ -8,19 +8,19 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row pull-right">
-                            <div class="col-sm-1 text-right">
-                                <label>{{vm.vari[0].CRITERIA_CODE}}</label>
-                            </div>
-                            <div class="col-sm-3">
-                                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
-                            </div>
                             <div class="col-sm-1 text-right" ng-if="vm.isMachineFromIp">
                                 <label >{{vm.vari[0].WORK_CENTER}}</label>
                             </div>
                             <div class="col-sm-3" ng-if="vm.isMachineFromIp" >
                                 <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off">
                             </div>
-                            <div class="col-sm-4 pull-right">
+                            <div  ng-class="{'text-right col-sm-1 ': vm.isMachineFromIp, 'text-right col-sm-3': !vm.isMachineFromIp}">
+                                <label>{{vm.vari[0].CRITERIA_CODE}}</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
+                            </div>
+                            <div  ng-class="{'col-sm-4': vm.isMachineFromIp, 'col-sm-6': !vm.isMachineFromIp}">
                                 <button class="btn" title="Beginning" ng-disabled="!vm.allowFirstRecord()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                                 <button class="btn" title="Back" ng-disabled="!vm.allowPrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                                 <button class="btn" title="Forward" ng-disabled="!vm.allowNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>

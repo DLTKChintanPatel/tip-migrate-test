@@ -1,4 +1,4 @@
-// LINT_TAG FFFFBC761572D02A00C94005DB96E6146B0CF88E751B69E1BCFE81A5A4589C43
+// LINT_TAG 3EAAC2224B07B1CB9EC02BEBA9C46768FAA3469B6841611AD5E8944B22751134
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -190,7 +190,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.sfeClockWarningShownOnStateChange = false;
         this.ignoreActionItemValidationWhenCompleting = false;
         this.domain.completionMemoTextCache = null;
-        this.spcCritSn = null;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {

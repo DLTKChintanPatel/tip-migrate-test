@@ -1,4 +1,4 @@
-// LINT_TAG 275B5143BA886BC1DFEEFAEDC4A25683A556156F7FB37AFC2DB43F1DDEB50756
+// LINT_TAG BA3D48121865170AB72B853217875AB98E668357DF2815183BEC10CAF83A44A8
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsController from './spcPastResultsDetails.controller';
@@ -104,7 +104,7 @@ export function openStandaloneSpcPastResultsDetails(params) {
             if (success) {
                 standaloneController.loadData(params).then((success1) => {
                     if (success1) {
-                        angular.element('#standaloneSpcPartResultsDetails').modal('show');
+                        angular.element('#standalonewSpcPartResultsDetails').modal('show');
                         standaloneController.clearValues();
                         standaloneController.loadChartData();
                         standaloneController.setupCharts();
