@@ -29,7 +29,7 @@ BEGIN
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
 		BEGIN
-			execute immediate 'ALTER TABLE G_BUSINESS_UNIT_EXT ADD SFE_CLOCK_ON_AUTO_PROMPT VARCHAR2(1 CHAR) DEFAULT 'T'';
+			execute immediate 'ALTER TABLE G_BUSINESS_UNIT_EXT ADD SFE_CLOCK_ON_AUTO_PROMPT VARCHAR2(1 CHAR) DEFAULT ''T''';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;
