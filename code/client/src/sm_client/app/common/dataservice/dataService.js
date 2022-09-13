@@ -1,4 +1,4 @@
-// LINT_TAG 68902AC127ADDB296FD8E8080C68E39CA541F762C280D180A45BA1EA829E0B4C
+// LINT_TAG F5FFE249FC0961E5CAA8D874EDD984B90BD0F2127C6B53D1B05BD2EB1846445
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11147,6 +11147,45 @@ class DataService {
         return this.doPut('interface/removeAgentServers', params);
     }
 
+    getRiAssteRecordedHistList(params) {
+        return this.doPut('ri/assetsrecordedHistList', params);
+    }
+
+    saveToolUsageList(params) {
+        return this.doPut("ri/saveToolUsageList", params);
+    }
+
+    getRiMultiCriteriaReqToolList(params) {
+        return this.doPut("ri/getRiMultiCriteriaReqToolList", params);
+    }
+
+    deleteMultipleToolUsage(params) {
+        return this.doPut("ri/deleteMultipleToolUsage", params);
+    }
+
+    ipSaveToolList(params) {
+        return this.doPut('IPInspection/saveToolList', params, true);
+    }
+
+    ipDeleteToolList(params) {
+        return this.doPut('IPInspection/deleteToolList', params, true);
+    }
+
+    gtSaveToolList(params) {
+        return this.doPut('GTInspection/saveToolList', params, true);
+    }
+
+    gtDeleteToolList(params) {
+        return this.doPut('GTInspection/deleteToolList', params, true);
+    }
+
+    getGtAssteRecordedHistList(params) {
+        return this.doPut('gt/assetsRecordedHistList', params, true);
+    }
+
+    getIpAssteRecordedHistList(params) {
+        return this.doPut('ip/assetsRecordedHistList', params, true);
+    }
     getAgentsAdministrationInfo(params) {
         return this.doPut('interface/getAgentsAdministrationInfo', params);
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 3DFC23CDE07C14A6795863A7DFBAEFEBFE65B62DA28BCF364248998BC424DB8F
+// LINT_TAG 6CBF35D3CDE943E5E684459A44F4F265CC55C8BCB5365BD06EBE3F66FB3F06
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -116,7 +116,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "virtual",
         };
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
@@ -405,13 +405,6 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "allowEditing": false,
-                "caption":      lang.WHO_MODIFIED,
-                "cssClass":     'readonly'
-            },
-            {
                 "alignment":        'center',
                 "dataField":        'locateCode',
                 "allowEditing":     isLocationVisible,
@@ -419,7 +412,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "editCellTemplate": function(cellElement, cellInfo) {
                     $("<div class='cell-findform-editbox'>")
                         .dxTextBox({
-                            "value":     cellInfo.data.title,
+                            "value":     cellInfo.data.locateCode,
                             "inputAttr": {
                                 'style': "text-transform: uppercase"
                             },
@@ -433,6 +426,13 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                         .appendTo(cellElement);
                     cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
                 }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "allowEditing": false,
+                "caption":      lang.WHO_MODIFIED,
+                "cssClass":     'readonly'
             }
         ];
         return columns;
