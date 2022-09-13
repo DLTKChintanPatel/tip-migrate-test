@@ -1,10 +1,7 @@
-// LINT_TAG FEB4ECB65767E0B263D67478A56DFC7B401A7965C83A8D1B91EB192782A3964B
+// LINT_TAG 87CE2AC57BFBC19080688311FAAF46EDBDC866773EC4AB45620C455B01E06821
 package com.tiptech.tipqadatamodel.dto;
-import java.io.IOException;
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
-import java.sql.SQLException;
 
 
 public class SFEDashboardNcActivityDataDTO  extends BaseDTO implements Serializable {
@@ -15,6 +12,9 @@ public class SFEDashboardNcActivityDataDTO  extends BaseDTO implements Serializa
     private String responsible;
     private Date dateCreated;
     private String workOrder;
+    private String businessUnit;
+    private String ncStatus;
+    private String taskCode;
 
     public SFEDashboardNcActivityDataDTO() {
     }
@@ -27,6 +27,9 @@ public class SFEDashboardNcActivityDataDTO  extends BaseDTO implements Serializa
         this.responsible = (String) element[4];
         this.dateCreated = (Date)element[5];
         this.workOrder = (String) element[6];
+        this.businessUnit = (String) element[7];
+        this.ncStatus = (String) element[8];
+        this.taskCode = (String) element[9];
     }
 
     public String getNcNumber() {
@@ -83,5 +86,29 @@ public class SFEDashboardNcActivityDataDTO  extends BaseDTO implements Serializa
 
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
+
+    public String getTaskCode() {
+        return taskCode;
+    }
+
+    public void setTaskCode(String taskCode) {
+        this.taskCode = taskCode;
     }
 }

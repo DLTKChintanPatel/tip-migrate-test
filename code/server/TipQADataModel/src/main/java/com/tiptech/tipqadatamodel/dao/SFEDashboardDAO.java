@@ -1,4 +1,4 @@
-// LINT_TAG 7FF7BC41498CC36C283602E25EC5F3EC1A00AD310905D0A54F034010ACFED68F
+// LINT_TAG 49C37EFD8BC718D4F294A6B986F2F5B4A7006C9DF63FA728764FA21FB00A6EB
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -283,9 +283,12 @@ public class SFEDashboardDAO extends BaseDAO {
         List<SFEDashboardNcActivityDataDTO> recentNcActivityList = null;
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT distinct NONCONFORM.NCNUMBER,NONCONFORM.OPERATION_CODE,NONCONFORM.NC_PN AS PART_NUMBER,NONCONFORM.NC_INSPECTOR AS AUTHOR, \n");
-        sql.append("NONCONFORM.NC_WHO_RESP AS RESPONSIBLE,NONCONFORM.NC_DATE_CREAT AS DATE_CREATED,NONCONFORM.WORK_ORDER \n");
+        sql.append("NONCONFORM.NC_WHO_RESP AS RESPONSIBLE,NONCONFORM.NC_DATE_CREAT AS DATE_CREATED,NONCONFORM.WORK_ORDER, NONCONFORM.BUSINESS_UNIT, \n");
+        sql.append("NONCONFORM.NC_STATUS, NTP.TASK_CODE \n");
         sql.append("FROM NONCONFORM \n");
         sql.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
+        sql.append("LEFT JOIN NC_TASK_PLAN NTP ON NTP.NCSN = NONCONFORM.NCSN AND NTP.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND  \n");
+        sql.append("NONCONFORM.NC_STATUS = 'WCL' AND NTP.TASK_COMPLETE = 'F' AND NTP.ASSIGN_TO = :loginId  \n");
         sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND ( NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId ) \n");
         sql.append("AND " + getQueryStringForFilterByInterval("NONCONFORM.NC_DATE_CREAT", interval));
 
