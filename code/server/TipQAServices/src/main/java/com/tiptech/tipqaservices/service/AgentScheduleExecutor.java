@@ -1,4 +1,4 @@
-// LINT_TAG AF509A9D2F94D0C324204275321448C18446CBB823F39AF5DB342EA0C47CFF42
+// LINT_TAG FD03E0D77524E02233ACAC81883C0FBC887D69E23B2630FFFF235145B00538CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +115,7 @@ public class AgentScheduleExecutor implements Runnable {
             return;
         }
         AgentScheduleDTO scheduleInfo = null;
+        HashSet<String> listOfAgentsToBeProcessed = new HashSet<>();
         for (AgentInfoDTO agent : agents) {    
             try {
 
@@ -142,6 +143,7 @@ public class AgentScheduleExecutor implements Runnable {
                         agent.getInterfaceType()
                 );
                 String k = c.getKey();
+                listOfAgentsToBeProcessed.add(k);
                 logger.log(Level.DEBUG, "The KEY for this agent is : "+k);
                 boolean shouldSkipProcessing = (EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agent.getAgentStatus()))
                         || (Strings.isBlank(scheduleType) || Strings.isBlank(scheduleInterval))
@@ -224,6 +226,12 @@ public class AgentScheduleExecutor implements Runnable {
                 } catch (Exception e) {
                     logger.error("Exception Occured in AgentScheduleExecutor: Schedule Info --> "+scheduleInfo +", Agent Info --> "+agent, e);
                 } 
+        }
+        for(String agentsOfScheduleScope: threadMap.keySet()) {
+            if(!listOfAgentsToBeProcessed.contains(agentsOfScheduleScope)) {
+                threadMap.get(agentsOfScheduleScope).cancel(true);
+                threadMap.remove(agentsOfScheduleScope);
+            }
         }
 
     }

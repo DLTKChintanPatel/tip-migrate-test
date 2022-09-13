@@ -1,4 +1,4 @@
-// LINT_TAG A5BE6EFA5C995FAE31B7153908F154B668588EF49E8E4FA2D5D1F2A80E6BD5C0
+// LINT_TAG ADCDA75739CA6846A496B4A441D6F0DE86FCD255CB92E58772B01A2674ECDD8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -590,6 +590,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
         sql.append(" WHERE TCM_TRANSACTION.TRANSACTION_SN = :transactionSn ");
+        sql.append(" AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
         sql.append(" AND TCM_INVENTORY.BUSINESS_UNIT IN ( :buList ) ");
         
         Session session = sessionFactory.getCurrentSession();

@@ -1,4 +1,4 @@
-// LINT_TAG CD22CB08EFC1B36DC02897031B0D98E8ABB385E7E33D86FB7472EDAEF57657FD
+// LINT_TAG 841970B3748E666CB9E2DF07E0A6015B3E7A55D879EDB47418BEDFCB9C8517B6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3862,7 +3862,7 @@ public class NotificationTemplateService {
     private boolean sendApqEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
                                  boolean escalation, ApqRecord apqRecord, TEmailOptions emailOptions, String rtype,
                                  String comments, Set<String> primaryLogins, Set<String> ccLogins,
-                                 Map<String, String> emailByLogin, ApqTaskPlan taskPlanRecord, boolean forApprovals){
+                                 Map<String, String> emailByLogin, ApqTaskPlan taskPlanRecord, boolean forApprovals) throws ExecutionException, InterruptedException {
         if (!primaryLogins.isEmpty()) {
             //Format assigned to
             String formattedWhoResp = "";
@@ -4062,7 +4062,7 @@ public class NotificationTemplateService {
     private boolean sendCmEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
                                  boolean escalation, CmRecord cmRecord, TEmailOptions emailOptions, String rtype,
                                  String comments, Set<String> primaryLogins, Set<String> ccLogins,
-                                 Map<String, String> emailByLogin, CmTaskPlan taskPlanRecord, boolean forApprovals){
+                                 Map<String, String> emailByLogin, CmTaskPlan taskPlanRecord, boolean forApprovals) throws ExecutionException, InterruptedException {
         if (!primaryLogins.isEmpty()) {
             //Format assigned to
             String formattedWhoResp = "";
@@ -4246,7 +4246,7 @@ public class NotificationTemplateService {
                                  String loginId, List<String> events, String businessUnit,
                                  TEmailOptions emailOptions, String rtype,
                                  Set<String> primaryLogins, Set<String> ccLogins,
-                                 Map<String, String> emailByLogin){
+                                 Map<String, String> emailByLogin) throws ExecutionException, InterruptedException {
         if (!primaryLogins.isEmpty() && !isNull(notificationTemplate)) {
             //Format assigned to
 //            String formattedWhoResp = "";
@@ -4762,7 +4762,7 @@ public class NotificationTemplateService {
     private boolean sendFmeEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
                                  boolean escalation, FmeRecord fmeRecord, TEmailOptions emailOptions, String rtype,
                                  String comments, Set<String> primaryLogins, Set<String> ccLogins,
-                                 Map<String, String> emailByLogin, FmeTaskPlanDTO taskPlanRecord, boolean forApprovals){
+                                 Map<String, String> emailByLogin, FmeTaskPlanDTO taskPlanRecord, boolean forApprovals) throws ExecutionException, InterruptedException {
         if (!primaryLogins.isEmpty() && !isNull(notificationTemplate)) {
             //Format assigned to
             String formattedWhoResp = "";
@@ -4790,7 +4790,7 @@ public class NotificationTemplateService {
     private boolean sendRskEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
                                  boolean escalation, RskRecord rskRecord, TEmailOptions emailOptions, String rtype,
                                  String comments, Set<String> primaryLogins, Set<String> ccLogins,
-                                 Map<String, String> emailByLogin, RskTaskPlanDTO taskPlanRecord, boolean forApprovals){
+                                 Map<String, String> emailByLogin, RskTaskPlanDTO taskPlanRecord, boolean forApprovals) throws ExecutionException, InterruptedException {
         if (!primaryLogins.isEmpty() && !isNull(notificationTemplate)) {
             //Format assigned to
             String formattedWhoResp = "";
@@ -4814,12 +4814,20 @@ public class NotificationTemplateService {
             return true;
         }
     }
-
+    
     private boolean sendCommonRecordEmail(GNotificationTemplate notificationTemplate, String templateDescription,
                                           Set<String> primaryLogins, Set<String> ccLogins,
                                           Map<String, String> emailByLogin,
                                           String recordType, String whoResp, String recipientType, String moduleNumber,
-                                          TEmailOptions emailOptions, boolean escalation) {
+                                          TEmailOptions emailOptions, boolean escalation) throws ExecutionException, InterruptedException {
+        return sendCommonRecordEmail(null, notificationTemplate, templateDescription, primaryLogins, ccLogins, emailByLogin, recordType, whoResp, recipientType, moduleNumber, emailOptions, escalation);
+    }
+
+    private boolean sendCommonRecordEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
+                                          Set<String> primaryLogins, Set<String> ccLogins,
+                                          Map<String, String> emailByLogin,
+                                          String recordType, String whoResp, String recipientType, String moduleNumber,
+                                          TEmailOptions emailOptions, boolean escalation) throws ExecutionException, InterruptedException {
 
         String sep = System.lineSeparator();
         String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -4855,12 +4863,20 @@ public class NotificationTemplateService {
 
         GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, recipientCode, recipientType, primlog,
                 cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
-
-        sendEmailAndInsertLogEmail(emailMsg,
-                today,
-                getEmailErrorTextHeader(templateDescription, recordType, moduleNumber, recipientCode),
-                getEmailSuccessfulMessage(templateDescription, recordType, moduleNumber, recipientCode),
-                emailOptions);
+        
+        if(session != null) {
+            sendEmailAndInsertLogEmail(session, emailMsg,
+                    today,
+                    getEmailErrorTextHeader(templateDescription, recordType, moduleNumber, recipientCode),
+                    getEmailSuccessfulMessage(templateDescription, recordType, moduleNumber, recipientCode),
+                    emailOptions);
+        } else {
+            sendEmailAndInsertLogEmail(emailMsg,
+                    today,
+                    getEmailErrorTextHeader(templateDescription, recordType, moduleNumber, recipientCode),
+                    getEmailSuccessfulMessage(templateDescription, recordType, moduleNumber, recipientCode),
+                    emailOptions);
+        }
 
         return allFit && allFitCc;
     }
@@ -5779,8 +5795,8 @@ public class NotificationTemplateService {
                 emailByLogin, nameByLogin,
                 primaryLogins, ccLogins,
                 moduleName, false, false);
-
-        result = sendCommonRecordEmail(notificationTemplate, notificationTemplate.getDescription(), primaryLogins,
+        
+        result = sendCommonRecordEmail(session, notificationTemplate, notificationTemplate.getDescription(), primaryLogins,
                 ccLogins, emailByLogin, recordType, toId, rType, recordNumber, emailOptions, escalation);
 
         response = new Pair<>(result, primaryLogins);
@@ -5789,6 +5805,7 @@ public class NotificationTemplateService {
         return response;
     }
 
+    @Transactional
     public void sendActionItemReassignmentEmail(ActionItem actionItem) throws Exception {
         GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
         String templateDescription = businessUnitObj.getgBusinessUnitExt().getSfeActionItemEmailTemplate();
@@ -5802,13 +5819,14 @@ public class NotificationTemplateService {
         SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
         PropertyHelper.copyProperties(actionItem, sfeNotificationDTO);
 
+        Session session = sessionFactory.getCurrentSession();
         writeEmailRecordForSfeWoOperationSteps(
                 sfeNotificationDTO,
                 actionItem.getAssignedTo(),
                 templateDescription,
                 businessUnitObj.getBusinessUnit(),
                 EnumTypes.MODULE_NAME.SFE.toString(),
-                recordType, recordNumber, false, null
+                recordType, recordNumber, false, session
         );
     }
 }

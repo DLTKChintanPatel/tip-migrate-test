@@ -192,8 +192,8 @@ public class BusinessUnitDTO{
     private String mrpDispositionCode;
     private Long purgeDbRecordsOlderThan;
     private String allowClockMultipleOp;
-
     private GBusinessUnitExt gBusinessUnitExt;
+    private String sfeDisableClockOnPrompt;
      
      // Non db field for tree list AC
      private String parentId;
@@ -1563,6 +1563,13 @@ public class BusinessUnitDTO{
 
     public void setgBusinessUnitExt(GBusinessUnitExt gBusinessUnitExt) {
         this.gBusinessUnitExt = gBusinessUnitExt;
+    }
+    public String getSfeDisableClockOnPrompt() {
+        return sfeDisableClockOnPrompt;
+    }
+
+    public void setSfeDisableClockOnPrompt(String sfeDisableClockOnPrompt) {
+        this.sfeDisableClockOnPrompt = sfeDisableClockOnPrompt;
     }
 
     @Override

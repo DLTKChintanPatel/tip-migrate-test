@@ -1,4 +1,4 @@
-// LINT_TAG 6412ADB3DA1789368FF37D02B103BCF016018C06BAE7B9EAB3815BB25557D75C
+// LINT_TAG B84A5EBCD6B6865A27E02A15B54BFC1A3637B05664694A6D9CBA55154DD73EED
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -193,6 +193,8 @@ import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
 import com.tiptech.tipqadatamodel.dto.as9102form2DTO;
 import com.tiptech.tipqadatamodel.dto.as9102form3DTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaMultiReqToolListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaReqToolDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -985,24 +987,26 @@ public class ReceivingInspectionService {
                 } else {
                     autoLevel = gAutoLevelDAO.getAutoLevel(currentLevel, businessUnit);
                 }
-                switch(autoLevel.getPlanCode()) {
-                    case "%":
-                        pq = new BigDecimal(autoLevel.getPercentQty());
-                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100));
-                        break;
-                    case "F":
-                        sampleSize = new BigDecimal(autoLevel.getPercentQty());
-                        break;
-                    default:
-                        currentLevel = autoLevel.getPlanCode();
-                        letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
-                        if(session != null) {
-                            gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, currentLevel, letter, null);
-                        } else {
-                            gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, currentLevel, letter, null);
-                        }
-                        sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
-                        break;
+                if (autoLevel != null) {
+                    switch (autoLevel.getPlanCode()) {
+                        case "%":
+                            pq = new BigDecimal(autoLevel.getPercentQty());
+                            sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100));
+                            break;
+                        case "F":
+                            sampleSize = new BigDecimal(autoLevel.getPercentQty());
+                            break;
+                        default:
+                            currentLevel = autoLevel.getPlanCode();
+                            letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
+                            if (session != null) {
+                                gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, currentLevel, letter, null);
+                            } else {
+                                gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, currentLevel, letter, null);
+                            }
+                            sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
+                            break;
+                    }
                 }
                 break;
             case "Z14":
@@ -1033,10 +1037,10 @@ public class ReceivingInspectionService {
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
         }
-        if(sampleSize.compareTo(lotQty) > 0) {
+        if(sampleSize != null && sampleSize.compareTo(lotQty) > 0) {
             sampleSize = lotQty;
         }
-        if(sampleSize.compareTo(BigDecimal.ZERO) < 0) {
+        if(sampleSize != null && sampleSize.compareTo(BigDecimal.ZERO) < 0) {
             sampleSize = BigDecimal.ZERO;
         }
         return sampleSize;
@@ -1429,6 +1433,7 @@ public class ReceivingInspectionService {
         response.setDeliveryDateDetail(deliveryDateDetail);
         response.setTransactList(tlist);
         response.setModelNumber(aux.getModelNumber());
+        response.setTraceByInventoryItemNumber(aux.getTraceByInventoryItemNumber());
         response.setProjectDesc(aux.getProjectDesc());
         if (!isNull(riRecord.getDateRec()) && !isNull(riRecord.getPartNumber())) {
             GItemMaster gItemMaster = itemDAO.getGItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
@@ -8309,6 +8314,31 @@ public class ReceivingInspectionService {
         List<RiCritRequiredTools> results = riCriteriaDAO.getRiCriteriaReqToolList(request.getCritCode(),
                 request.getCritRev(), request.getCritSn(), request.getBusinessUnit());
         response.setRiCritRequiredToolsList(results);
+        return response;
+    }
+
+    public RiCriteriaReqToolListResponseDTO getRiMultiCriteriaReqToolList(RiCriteriaMultiReqToolListRequestDTO request){
+        RiCriteriaReqToolListResponseDTO response = new RiCriteriaReqToolListResponseDTO();
+        List<String> critCodeList = request.getRiCriteriaReqToolDTOList().stream()
+                .map(RiCriteriaReqToolDTO::getCritCode)
+                .collect(Collectors.toList());
+        List<Long> critSnList = request.getRiCriteriaReqToolDTOList().stream()
+                .map(RiCriteriaReqToolDTO::getCritSn)
+                .collect(Collectors.toList());
+        List<Long> critRevList = request.getRiCriteriaReqToolDTOList().stream()
+                .map(RiCriteriaReqToolDTO::getCritRev)
+                .collect(Collectors.toList());
+        List<RiCritRequiredTools> results = riCriteriaDAO.getRiMultiCriteriaReqToolList(critCodeList, critRevList, critSnList, request.getBusinessUnit());
+        List<RiCritRequiredTools> filteredList = new ArrayList<>();
+        for(RiCriteriaReqToolDTO tool: request.getRiCriteriaReqToolDTOList()) {
+            List<RiCritRequiredTools> res = results.stream().filter(requiredTool ->
+                            requiredTool.getCritCode().equals(tool.getCritCode()) && requiredTool.getCritSn() == tool.getCritSn()
+                            && requiredTool.getCritRev() == tool.getCritRev()).collect(Collectors.toList());
+            if (res != null && res.size() > 0){
+                filteredList.addAll(res);
+            }
+        }
+        response.setRiCritRequiredToolsList(filteredList);
         return response;
     }
 

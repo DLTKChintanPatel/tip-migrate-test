@@ -1,4 +1,4 @@
-// LINT_TAG FF9CA2BE7D872120F17112B359EFA47DA451CC15FE653BCD812E7E1F221FEB37
+// LINT_TAG 2352A14A50477C80528D7953503BE9A19CD614D72C4239E912E5A90BFB27DF2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
@@ -1111,6 +1111,16 @@ public class RiCriteriaDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<RiCritRequiredTools> response = queryList(RiCritRequiredTools.class, conditions);
+        return response;
+    }
+
+    public List<RiCritRequiredTools> getRiMultiCriteriaReqToolList(List<String> critCodeList, List<Long> critRevList, List<Long> critSnList, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "critCode", critCodeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "critRev", critRevList));
+        conditions.add(new QueryCondition(ConditionType.IN, "critSn", critSnList));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<RiCritRequiredTools> response = queryList(RiCritRequiredTools.class, conditions);
         return response;
