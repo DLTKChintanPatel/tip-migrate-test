@@ -1,4 +1,4 @@
-// LINT_TAG B8E104576A56D5F056F105176F4C1682F8E5A785F8908684194D35BAD6EB43AE
+// LINT_TAG 5554C3BA88AF6505C6416DB2F16C138F8B0933C7088A679B283FAB4F1C975D1C
 
 package com.tiptech.tipqaservices.service;
 
@@ -5093,21 +5093,6 @@ public class NonconformanceService {
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 approvalsWithoutDuplicates.add(approvalGroups.getApprovalGroup());
             }
-            if(!approvalsWithoutDuplicates.contains(approvalGroups.getApprovalGroup()) &&
-                    ((approvalGroups.getLocateCode() != null && approvalGroups.getLocateCode().equals("")) || (aNonconformance.getNcLocation() != null && aNonconformance.getNcLocation().equals(approvalGroups.getLocateCode())))) {
-                NcAppr ncAppr = new NcAppr();
-                ncAppr.setNcsn(aNonconformance.getNcsn());
-                ncAppr.setPresp(approvalGroups.getApprovalGroup());
-                if (approvalGroups.getDisposition() != null) {
-                    GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(approvalGroups.getDisposition(), businessUnitList);
-                    ncAppr.setMarkNoNaAppr(gDispositionCode.getMarkNoNaAppr());
-                }
-                ncAppr.setRevision(aNonconformance.getNcRev());
-                ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                ncAppr.setAsmntOrder(approvalGroups.getAsmntOrder());
-                nonconformanceDAO.saveNcAppr(ncAppr);
-                approvalsWithoutDuplicates.add(approvalGroups.getApprovalGroup());
-            }
         }
     }
 
@@ -5603,8 +5588,6 @@ public class NonconformanceService {
                     if(isNull(aNonconformance.getNcDateAppr())){
                         aNonconformance.setNcDateAppr(dbDate);
                     }
-                    //Create out bound record on close
-                    doMrbUploadClose(aNonconformance);
                 } else if (!clsOpen && ncTypeHistObj.getPventClsWOpnCa().equals("T")){
                     if(!isCaClosed(aNonconformance)){
                     response.setMessage("CLOSE_CA");
@@ -5635,8 +5618,6 @@ public class NonconformanceService {
                             if(isNull(aNonconformance.getNcDateAppr())){
                                 aNonconformance.setNcDateAppr(dbDate);
                             }
-                            //Create out bound record on close
-                            doMrbUploadClose(aNonconformance);
                         }else{
                             if (ncTypeHistObj.getPrevCloseNotCheckedIn().equals("M")) {
                             response.setMessage("CLOSE_CA");
@@ -8160,6 +8141,7 @@ public class NonconformanceService {
     
     public List<RiTransact> doRiModLinkTraceableClose(Nonconform nonconformRec, RiRecord riRecord, List<String> businessUnitList){
         List<RiTransact> riTransactList = new ArrayList<>();
+        List<RiTransact> riTransactOriginalList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
         boolean serialNum = false;
         List<NcSerialDataDTO> ncSerialClsList = nonconformanceLineDAO.getOrderedNCSerialClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
         for(NcSerialDataDTO serialCls : ncSerialClsList) {
@@ -8193,8 +8175,7 @@ public class NonconformanceService {
                 latestLongTraceCode = receivingInspectionService.getLatestLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), oldList);
             }
 
-            List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
-            for( RiTransact riTrans : riTransact) {
+            for( RiTransact riTrans : riTransactOriginalList) {
                 //get full closure traceable list
                 BigDecimal remainingQty = riTrans.getQtySn();
                 List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByModLink(nonconformRec.getNcsn(), "RI", riTrans.getRiTransactSn(), nonconformRec.getBusinessUnit());
@@ -8236,6 +8217,15 @@ public class NonconformanceService {
                     }
 
                 }
+            }
+        }
+        for(RiTransact riTrans: riTransactOriginalList) {
+            RiTransact riTransInNewList = riTransactList.stream()
+                    .filter(riTransSingle -> riTrans.getRiTransactPk() == (riTransSingle.getRiTransactPk()))
+                    .findAny()
+                    .orElse(null);
+            if (isNull(riTransInNewList)) {
+                riTransactList.add(riTrans);
             }
         }
         return riTransactList;
@@ -8620,11 +8610,9 @@ public class NonconformanceService {
                     doSnModLinkVoid(ncRec);
                     break;
                 case "IP":
-                    long ipsn = 0;
                     //Find all IP_RESULT record where NC exist and clear them
                     List<IpResult> ipResults = inspectionDAO.getIpResultPerNcsn(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
                     for(IpResult result : ipResults) {
-                        ipsn = result.getIpsn();
                         result.setChildNcsn(null);
                         result.setRevision(result.getRevision() + 1l);
                         inspectionDAO.saveIpResult(session, result);

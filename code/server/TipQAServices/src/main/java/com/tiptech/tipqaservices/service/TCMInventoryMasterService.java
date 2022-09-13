@@ -1,4 +1,4 @@
-// LINT_TAG F5CB7BAF1B6ECA6FAD44C2440F1934FE038EF7B1ADA2CDD95C09A3E7993024F0
+// LINT_TAG 2186AA15F4B95A0ED80F5D300EDF1E603239FED364F96574CC375CB11CCE0DFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,6 +127,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TCMInventoryReportRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
@@ -165,15 +166,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.StringJoiner;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static java.lang.Long.max;
@@ -687,8 +680,26 @@ public class TCMInventoryMasterService {
                     for(RiTransact trans : transList) {
                         transQty = transQty.add(trans.getQtySn());
                     }
-                    List<RiTransact> rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
-                    if((riRecord.getLotQty().compareTo(transQty) == -1 || riRecord.getLotQty().compareTo(transQty) == 0) && (isNull(rTrans) || rTrans.isEmpty())){
+                    List<String> traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
+                    boolean fromHost =  "T".equals(riRecord.getFromHost()) && traceFromHost.contains("LOT");
+                    boolean invalidForRIFromHost = false;
+                    List<RiTransact> rTrans;
+
+                    if(!fromHost) {
+                        rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
+                    } else {
+                        rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber());
+                        if(rTrans.size() > 0) {
+                            RiTransact rTran = rTrans.get(0);
+                            if(!StringHelper.isNullorEmpty(rTran.getInventoryItemNumber()) && (rTran.getQtySn().compareTo(BigDecimal.ONE) == 0 || riRecord.getLotQty().compareTo(transQty) == -1)) {
+                                invalidForRIFromHost = true;
+                            }
+                        } else {
+                            invalidForRIFromHost = true;
+                        }
+                    }
+
+                    if((riRecord.getLotQty().compareTo(transQty) == -1 || riRecord.getLotQty().compareTo(transQty) == 0) && (isNull(rTrans) || rTrans.isEmpty()) || invalidForRIFromHost){
                         response.setMessage("RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT");
                     }
                 }
@@ -698,6 +709,7 @@ public class TCMInventoryMasterService {
     }
     
     public void performRiRelatedUpdates(Session session, TCMInventorySaveOrUpdateResponseDTO response, TcmInventory tcmInventory, boolean isNew) throws Exception, Throwable{
+        boolean firstInventoryNumber = false;
         if(!StringHelper.isNullorEmpty(tcmInventory.getReceiverNumber())){
 //            List<String> buList = businessUnitService.getBusinessUnitList(tcmInventory.getBusinessUnit());
             RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(session, tcmInventory.getReceiverNumber(), tcmInventory.getBusinessUnit(), "A");
@@ -707,7 +719,12 @@ public class TCMInventoryMasterService {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
                 else{
-                     List<RiTransact> riTransList = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), isNew ? "" : tcmInventory.getInventoryItemNumber());
+                     List<String> traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
+                     boolean fromHost =  "T".equals(riRecord.getFromHost()) && traceFromHost.contains("LOT");
+
+                     List<RiTransact> riTransList = new ArrayList<>();
+
+                     firstInventoryNumber = checkInventoryRIFromHost(riTransList, fromHost, session, riRecord, tcmInventory, isNew);
 
                      if(isNull(riTransList) || riTransList.isEmpty()){
                          this.insertRiTransactRecord(session, tcmInventory, riRecord);
@@ -728,7 +745,7 @@ public class TCMInventoryMasterService {
                              rTrans.setHostOrderNumber(getHostOrderNumberForRiTransact(rTrans));
                          }
 
-                         if(isNew) {
+                         if(isNew && !firstInventoryNumber) {
                              int res = rTrans.getQtySn().compareTo(BigDecimal.ONE);
                              if (res == 0) {
                                  rTrans.setRevision(rTrans.getRevision() + 1);
@@ -759,11 +776,30 @@ public class TCMInventoryMasterService {
                              rTrans.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
                              riTransactDAO.saveRiTransact(session, rTrans);
                              this.updateTcmInventoryRecDis(session, tcmInventory, rTrans);
+
                          }
                      }
                 }
             }
         }
+    }
+
+    private boolean checkInventoryRIFromHost(List<RiTransact> riTransList, boolean fromHost, Session session, RiRecord riRecord, TcmInventory tcmInventory, boolean isNew) {
+        List<RiTransact> riTransList1 = new ArrayList<>();
+        if(fromHost) {
+            riTransList1 = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber());
+        } else {
+            riTransList1 =  riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), isNew ? "" : tcmInventory.getInventoryItemNumber());
+        }
+
+        riTransList.addAll(riTransList1);
+        if(riTransList.size() > 0 && fromHost) {
+            RiTransact riTransact = riTransList.get(0);
+            if(StringHelper.isNullorEmpty(riTransact.getInventoryItemNumber())) {
+                return true;
+            }
+        }
+        return false;
     }
     
     private void insertRiTransactRecord(Session session, TcmInventory tcmInventory, RiRecord riRecord) throws SQLException, Exception, Throwable{
@@ -930,7 +966,7 @@ public class TCMInventoryMasterService {
                 materialAllocation.setPartNumber(gItemMasterRecord.getPartNumber());
                 materialAllocation.setPartDesc(gItemMasterRecord.getPartDesc());
                 materialAllocation.setInventoryItemNumber(inventory.getInventoryItemNumber());
-                materialAllocation.setInventoryStatus(tCMInventoryStatus.getStatus());
+                materialAllocation.setInventoryStatus(tCMInventoryStatus.getTitle());
                 materialAllocation.setBusinessUnit(request.getBusinessUnit());
                 materialAllocation.setLotCode(inventory.getLotCode());
                 materialAllocation.setContainer(inventory.getContainer());
@@ -1647,6 +1683,7 @@ public class TCMInventoryMasterService {
         sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId")
 //                .add("AND")
 //                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
+                .add(" AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ")
                 .add(" AND TCM_TRANSACTION.BUSINESS_UNIT = :businessUnit ");
         MaterialInfoResponseDTO response = new MaterialInfoResponseDTO();
         Session session = sessionFactory.openSession();
@@ -1670,7 +1707,7 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    public ReportResponseDTO generateTcmLabel(TcmLabelDTO request) throws JRException, IOException, Exception {
+    public ReportResponseDTO generateTcmLabel(TCMInventoryReportRequestDTO request) throws JRException, IOException, Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
 //        request.getMaterialExpirationDate().setHours(23);
@@ -1684,11 +1721,33 @@ public class TCMInventoryMasterService {
         else{
             compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "MaterialLabelReportWithExtended.jasper";
         }
-        response = this.fillTcmLabel(compiledReportFilePath, request);
+        if(!request.getInventoryList().isEmpty()) {
+            response = generateMultipleInventoryLabelInSingleReport(compiledReportFilePath, request.getInventoryList());
+        }
+        return response;
+    }
+    public ReportResponseDTO generateMultipleInventoryLabelInSingleReport(String compiledReportFilePath, List<TcmLabelDTO> request){
+        List<JasperPrint> reportListToPrint = new ArrayList();
+        for(TcmLabelDTO inventoryItem : request){
+            try {
+                JasperPrint jasperPrint = this.fillTcmLabel(compiledReportFilePath, inventoryItem);
+                if(jasperPrint != null){
+                    reportListToPrint.add(jasperPrint);
+                }
+            } catch (Exception ex){
+                logger.error(ex);
+            }
+        }
+        ReportResponseDTO response = new ReportResponseDTO();
+        try {
+            reportService.exportToPdf(reportListToPrint, response, "Inventory_Items" + ".pdf");
+        } catch (Exception ex){
+            logger.error(ex);
+        }
         return response;
     }
 
-    public ReportResponseDTO fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public JasperPrint fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
         MaterialLabel label = new MaterialLabel();
@@ -1737,6 +1796,7 @@ public class TCMInventoryMasterService {
         qrCodeString += "EXPIR:" + label.getExpirationDate() + "; ";
         qrCodeString += "R/T S/L:" + label.getRemainingRoomMinutes() + " Min";
         label.setQrCode(qrCodeString);
+        label.setWorkOrder(request.getWorkOrder());
         labelContents.add(label);
 
         JRBeanCollectionDataSource ncLabelDataSource = new JRBeanCollectionDataSource(labelContents);
@@ -1747,11 +1807,7 @@ public class TCMInventoryMasterService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        String split[] = request.getInventoryItemNumber().split("/");
-        reportService.exportToPdf(jasperPrint, response,  split[0] + "_" + split[1] + ".pdf");
-
-        return response;
+        return jasperPrint;
     }
 
     private void populateMassUpdateInventoryProperty(TcmInventory inventory, TCMInventoryMassUpdateRequestDTO req) {

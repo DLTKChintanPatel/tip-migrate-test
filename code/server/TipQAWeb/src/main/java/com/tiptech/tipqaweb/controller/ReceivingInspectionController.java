@@ -1,4 +1,4 @@
-// LINT_TAG 294B6898BC109EFBAE3AE46AA8442C2E92D8EBF777D437616B25CAACA7A53F0D
+// LINT_TAG 4E68581A3CA3BC5BA89184ABB860FD9EFBFA1E631B36DE51B5238CAE9D28312D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -31,6 +31,13 @@ import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveRiSubTierAssociationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RIAssetUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteMultipleAssetsRecordedRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiAssetUsageListSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiResultToolUsageHistResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiResultToolUsageHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaMultiReqToolListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
@@ -69,7 +76,6 @@ import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiFaiReportRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMassReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMassReassignResponseDTO;
@@ -644,6 +650,24 @@ public class ReceivingInspectionController {
         return response;
     }
 
+    @RequestMapping(value = "ri/saveToolUsageList", method = RequestMethod.PUT)
+    public RIAssetUsageListResponseDTO saveRiToolUsageList(@RequestBody RiAssetUsageListSaveRequestDTO req) {
+        RIAssetUsageListResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = riToolUsageService.saveAssetList(req);
+            } else if(req == null) {
+                response = new RIAssetUsageListResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new RIAssetUsageListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "ri/deleteToolUsage", method = RequestMethod.PUT)
     public SuccessDTO deleteRiToolUsage(@RequestBody RiToolUsageDTO req) {
         SuccessDTO response = new SuccessDTO();
@@ -657,6 +681,40 @@ public class ReceivingInspectionController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/deleteMultipleToolUsage", method = RequestMethod.PUT)
+    public SuccessDTO deleteMultipleRiToolUsage(@RequestBody DeleteMultipleAssetsRecordedRequestDTO req) {
+        SuccessDTO response = new SuccessDTO();
+        try {
+            if(req != null) {
+                riToolUsageService.deleteMultipleTool(req);
+                response.setSuccess(true);
+            } else if(req == null) {
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/assetsrecordedHistList", method = RequestMethod.PUT)
+    public RiResultToolUsageHistResponseDTO getRiAssteRecordedHistList(@RequestBody RiResultToolUsageHistRequestDTO req) {
+        RiResultToolUsageHistResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = riToolUsageService.getRiAssteRecordedHistList(req);
+            }
+        } catch (Throwable e) {
+            response = new RiResultToolUsageHistResponseDTO();
+            logger.error(e.getMessage(), e);
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
@@ -1179,6 +1237,22 @@ public class ReceivingInspectionController {
         try{
             if(request != null && request.validate()){
                 response = receivingInspectionService.getRiCriteriaReqToolList(request);
+            }
+        } catch (Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiCriteriaReqToolListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/getRiMultiCriteriaReqToolList", method = RequestMethod.PUT)
+    public RiCriteriaReqToolListResponseDTO getRiMultiCriteriaReqToolList(@RequestBody RiCriteriaMultiReqToolListRequestDTO request){
+        RiCriteriaReqToolListResponseDTO response = null;
+        try{
+            if(request != null){
+                response = receivingInspectionService.getRiMultiCriteriaReqToolList(request);
             }
         } catch (Exception e){
             logger.error("Exception Occured : " + e.getMessage(), e);
