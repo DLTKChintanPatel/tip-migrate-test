@@ -11186,6 +11186,13 @@ class DataService {
     getIpAssteRecordedHistList(params) {
         return this.doPut('ip/assetsRecordedHistList', params, true);
     }
+    getAgentsAdministrationInfo(params) {
+        return this.doPut('interface/getAgentsAdministrationInfo', params);
+    }
+
+    saveAgentsAdministrationInfo(params) {
+        return this.doPut('interface/saveAgentsAdministrationInfo', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
