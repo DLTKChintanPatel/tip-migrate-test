@@ -1,4 +1,4 @@
-// LINT_TAG 9036CCB46A7AA9F0DBC9A9EA263157B3F4DC75250DE1770C45148E3772F3322D
+// LINT_TAG 2C6EC2A59636656298FAE5299D37CDEF922C4C4B469C855FBFBE4D894007A9D6
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -40,6 +40,8 @@ class SfeListController extends ShopFloorExecutionController {
             "context":         this
         };
         this.domain.fullScreenDisable = true;
+        this.domain.stepsToDisable = [];
+        this.domain.stepsToColorGroups = [];
         let self = this;
         $scope.$on('tip:logout', () => {
             $log.info("sfeList tip:logout");

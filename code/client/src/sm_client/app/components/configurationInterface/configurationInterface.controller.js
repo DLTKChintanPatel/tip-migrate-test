@@ -1,4 +1,4 @@
-// LINT_TAG 8B62F46142D73088E53127CED2B08E11893F6B5A5B3DFDB9AD7C985B28D845EE
+// LINT_TAG FBB73B01D047F7756B3BB32C9D8DEF4A92F1E774D9FEEA0ED750C87F338DA9DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -105,6 +105,7 @@ class configurationInterfaceController extends ComponentController {
         if (!this.domain.recordEdited) {
             let params = agent;
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType && row.interfaceType == agent.interfaceType)[0];
+            this.domain.disableAgent = (lodash.get(this.domain.currentSelectedAgent, "enableAgent") == 'F') ? true : false;
             let nameToUrl = {
                 "agentLog":          'app.configurationinterface.agentlog',
                 "schedule":          'app.configurationinterface.schedule',

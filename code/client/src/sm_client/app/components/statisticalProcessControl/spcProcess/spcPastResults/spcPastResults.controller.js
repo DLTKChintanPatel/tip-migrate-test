@@ -1,4 +1,4 @@
-// LINT_TAG 1518ABC1CA5D06816D1D3DFC0D1DD5E1CC1EE598A29C4242BD6A9FC34EE29653
+// LINT_TAG AED0E81E4CC32503927C70F096A6E8E14A139D563CF96910445226C21338D392
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -27,7 +27,7 @@ class SpcPastResultsController extends ComponentController {
             this.dataService.setCaReturning(false);
         }, 0);
 
-        this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302 !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
+        this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302.accessType !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
         $log.info("SpcPastResults:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
@@ -219,6 +219,7 @@ class SpcPastResultsController extends ComponentController {
                             "caPn":              this.domain.currentSelectedRecord.partNumber,
                             "caPnRev":           this.domain.currentSelectedRecord.partRevision,
                             "workOrder":         this.domain.currentSelectedRecord.workOrder,
+                            "workCenter":        this.domain.currentSelectedRecord.workCenter,
                             "caCommodity":       itemMaster.commRefNum,
                             "caBuyer":           itemMaster.partBuyer,
                             "planner":           itemMaster.partPlanner,

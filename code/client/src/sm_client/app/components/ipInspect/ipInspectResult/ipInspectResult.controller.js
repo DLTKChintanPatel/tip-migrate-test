@@ -1,4 +1,4 @@
-// LINT_TAG D4B589EC911EC2ABCD103E0479BC44906FB6EEA32C75018623C21E334B5B8EA9
+// LINT_TAG BEC3D37E405CDE1222CEE54BFA6369C09B65B1A64FA256E102B751B26E4A681F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1442,7 +1442,8 @@ class IpInspectResultController extends IpInspectController {
                     "machine":       'FROMIP',
                     "businessUnit":  this.inspectionData.ipRec.businessUnit,
                     "modLinkSn":     this.inspectionData.ipRec.ipsn,
-                    "modLinkFrom":   'IP'
+                    "modLinkFrom":   'IP',
+                    "workCenter":    this.inspectionData.ipRec.workCenter,
                 },
                 "businessUnit": this.inspectionData.ipRec.businessUnit,
                 "isNew":        true
@@ -3585,14 +3586,26 @@ class IpInspectResultController extends IpInspectController {
 
     actuallyViewSpcPastResults() {
         this.findFormLoaded.spcPastResultsDetails = true;
+        let spcCritSn =  this.getCritSnForSpc();
         this.timeout(() => {
             let params = {
-                "partNumber":   this.inspectionData.ipRec.partNumber,
-                "machine":      'FROMIP',
-                "businessUnit": this.inspectionData.ipRec.businessUnit
+                "partNumber":    this.inspectionData.ipRec.partNumber,
+                "machine":       'FROMIP',
+                "businessUnit":  this.inspectionData.ipRec.businessUnit,
+                "workCenter":    this.inspectionData.ipRec.workCenter,
+                "operationCode": this.inspectionData.ipRec.operationCode,
+                "critSn":        spcCritSn
             };
             openStandaloneSpcPastResultsDetails(params);
         }, 0);
+    }
+
+    getCritSnForSpc() {
+        let critSn = [];
+        for (let i = 0;i < this.specificCriteriaDTOList.length;i++) {
+            critSn.push(this.specificCriteriaDTOList[i].spcCritSn);
+        }
+        return critSn;
     }
 
     openTraceableHistory() {
