@@ -1663,18 +1663,54 @@ class RiskManagementController extends ComponentController {
         );
     }
 
+    getDefaultContacts( rskRecord) {
+        if ( rskRecord && rskRecord.rskSupplier ) {
+            let params = {
+                "supplier":     rskRecord.rskSupplier,
+                "siteCode":     this.isNullOrEmpty( rskRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : rskRecord.siteCode,
+                "businessUnit": rskRecord.businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessRsk').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+    
     reassignRskPrompt() {
         let rskRecord = this.domain.getRskRecord();
         let rskType = angular.copy(this.domain.rskData.rskType);
-        if (!this.isNullOrEmpty(rskRecord.rsksn)) {
-            this.lockRsk(rskRecord.rsksn).then(() => {
-                if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
-                    setTimeout(() => {
-                        angular.element('#reassignModel').modal('show');
-                        openReassignModal(rskType, this, "RSK", this.domain.rskPwadmin.allowReassignEmailCc == 'T');
-                    }, 0);
-                }
-            });
+        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
+            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+            angular.element('#warningMessFme').modal('show');
+        } else {
+            if (!this.isNullOrEmpty(rskRecord.rsksn)) {
+                this.lockRsk(rskRecord.rsksn).then(() => {
+                    if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
+                        let supplierRestObj = null;
+                        if (this.userData.restrictSupplier) {
+                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, rskRecord.rskSupplier, rskRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            } else {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, rskRecord.rskSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            }
+                        }
+                        setTimeout(() => {
+                            angular.element('#reassignModel').modal('show');
+                            openReassignModal(rskType, this, "RSK", this.domain.rskPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
+                        }, 0);
+                    }
+                });
+            }
         }
     }
 

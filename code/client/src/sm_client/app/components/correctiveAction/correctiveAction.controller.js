@@ -1096,9 +1096,9 @@ class CorrectiveActionController extends ComponentController {
                         this.findFormLoaded.reassign = true;
                         if (this.userData.restrictSupplier) {
                             if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.caData.caResults.caSupplier, this.domain.caData.caResults.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, this.caRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                             } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.caData.caResults.caSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                             }
                         }
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM

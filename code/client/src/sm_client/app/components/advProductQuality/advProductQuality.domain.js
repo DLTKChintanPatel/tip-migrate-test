@@ -23,6 +23,7 @@ class AdvProductQualityDomain {
         this.apqData = {};
         this.categoryList = [];
         this.riskAssessmentLevelList = [];
+        this.defaultContacts = [];
         this.currentTab = "";
         this.clear ();
     }

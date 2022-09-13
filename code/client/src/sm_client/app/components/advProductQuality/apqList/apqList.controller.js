@@ -193,6 +193,9 @@ class ApqListController extends AdvProductQualityController {
                         $log.info("single");
                         if (e.data) {
                             self.setCurrentRecord(e.data);
+                            if (self.userData.restrictSupplier) {
+                                self.getDefaultContacts(e.data);
+                            }
                         }
                     }, 400);
                 }

@@ -1766,18 +1766,54 @@ class ChangeManagementController extends ComponentController {
         );
     }
 
+    getDefaultContacts( cmRecord) {
+        if ( cmRecord && cmRecord.cmSupplier ) {
+            let params = {
+                "supplier":     cmRecord.cmSupplier,
+                "siteCode":     this.isNullOrEmpty( cmRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : cmRecord.siteCode,
+                "businessUnit": cmRecord.businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessCm').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+
     reassignCmPrompt() {
         let cmRecord = this.domain.getCmRecord();
         let cmType = angular.copy(this.domain.cmData.cmType);
-        if (!this.isNullOrEmpty(cmRecord.cmsn)) {
-            this.lockCm(cmRecord.cmsn).then(() => {
-                if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
-                    this.timeout(() => {
-                        angular.element('#reassignModel').modal('show');
-                        openReassignModal(cmType, this, "CM");
-                    }, 0);
-                }
-            });
+        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
+            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+            angular.element('#warningMessFme').modal('show');
+        } else {
+            if (!this.isNullOrEmpty(cmRecord.cmsn)) {
+                this.lockCm(cmRecord.cmsn).then(() => {
+                    if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
+                        let supplierRestObj = null;
+                        if (this.userData.restrictSupplier) {
+                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, cmRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            } else {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            }
+                        }
+                        this.timeout(() => {
+                            angular.element('#reassignModel').modal('show');
+                            openReassignModal(cmType, this, "CM", false, supplierRestObj);
+                        }, 0);
+                    }
+                });
+            }
         }
     }
 
