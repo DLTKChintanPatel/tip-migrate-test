@@ -20,14 +20,14 @@ export type QueryBuilderConfig = {
      * Each field will have a QueryBuilderField type object and saved against a key
      * Example: Show Task Plan checkbox in APQ
      */
-    addCol?: Map<string, QueryBuilderField>;
+    addCol?: {[key: string]: QueryBuilderField;}
     disableQuickFind?: boolean;
 }
 
 export type QueryBuilderField = {
     display?: string|boolean;
     label?: string;
-    val?: boolean | string;
+    val?: any;
     [key: string]: any;
 } 
 

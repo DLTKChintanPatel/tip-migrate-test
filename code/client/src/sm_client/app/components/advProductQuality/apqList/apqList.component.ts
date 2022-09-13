@@ -36,7 +36,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     filter: any;
     sortOptions: any;
     autoload: boolean;
-    addCol: Map<string, QueryBuilderField>;
+    addCol: {[key: string]: QueryBuilderField;}
     queryArg: QueryBuilderConfig;
     apqListGridConfig: TipGridConfig<ApqListResultDTO>;
     apqListGridHelper: GridHelper;
@@ -69,12 +69,13 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
 
         $log.info("autoload: ", this.autoload);
 
-        this.addCol = new Map();
-        this.addCol.set("showTaskPlanningDetail", {
-            "display": true,
-            "label":   'SHOW_TASK_PLANNING_DETAIL',
-            "val":     this.domain.showTaskPlanningDetail
-        });
+        this.addCol = {
+            "showTaskPlanningDetail": {
+                "display": true,
+                "label":   'SHOW_TASK_PLANNING_DETAIL',
+                "val":     this.domain.showTaskPlanningDetail
+            }
+        };
 
         this.queryArg = {
             "queryType":    'APQ',

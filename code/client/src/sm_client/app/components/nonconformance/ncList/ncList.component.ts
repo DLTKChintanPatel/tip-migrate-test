@@ -66,7 +66,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     ncListGridHelper: GridHelper;
     @ViewChild(GridComponent) ncListGrid: GridComponent;
     autoLoad: boolean;
-    addCol: Map<string, QueryBuilderField>;
+    addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
     ncListGridData: NcSQMListDTO[];
     gridCanExport: boolean;
@@ -147,10 +147,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
         
 
         this.autoLoad = (this.domain.getNcList().length > 0 || this.passedQuery || this.isLineItemUpdate());
-        this.addCol = new Map();
-        this.addCol.set("showLine", { "val": false, "display": "SHOW_LINE_DET" });
-        this.addCol.set("showTrace", {"val": false, "display": "SHOW_TRACE"});
-        this.addCol.set("limitToLevelOne", {"val": undefined, "display": "LIMIT_TO_LEVEL_ONE"});
+        this.addCol = {
+            "showLine": { "val": false, "display": "SHOW_LINE_DET" },
+            "showTrace": {"val": false, "display": "SHOW_TRACE"},
+            "limitToLevelOne": {"val": undefined, "display": "LIMIT_TO_LEVEL_ONE"}
+        };
         this.queryArg = {
             "queryType":    'NC',
             "accessName":   '',
@@ -169,8 +170,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     ngOnInit(): void {
         super.onInit();
 
-        if (this.uiRouter.globals.params) {
-            this.passedQuery = this.uiRouter.globals.params;
+        if (this.uiRouter.globals.params.data) {
+            this.passedQuery = this.uiRouter.globals.params.data.params;
             $log.info("passedQuery: ", this.passedQuery);
         }
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
@@ -542,7 +543,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
-        this.domain.showLine = this.queryArg.addCol.get("showLine").val as boolean;
+        this.domain.showLine = this.queryArg.addCol["showLine"].val as boolean;
         this.domain.lineItemUpdated = false;
         this.domain.lastQuery = params;
         if (params) {
