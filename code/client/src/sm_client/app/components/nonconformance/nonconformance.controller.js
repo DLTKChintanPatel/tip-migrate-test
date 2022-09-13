@@ -1,4 +1,4 @@
-// LINT_TAG FCEB5522C58D8A6D29BA0981C8DDFD8CBC36A005000D3D2E7FFEC4510442B6EE
+// LINT_TAG 189ADD37111774DF3E8DA404D9B96256316E6CD96A9C22B1B255C5B94498158B
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2282,13 +2282,17 @@ class NonconformanceController extends ComponentController {
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
             this.domain.previousState = null;
-        } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
-            let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
+        } else if (this.domain.stateToReturn) {
             let stateToGo = this.domain.stateToReturn;
-            this.$state.go(stateToGo, params);
+            if (this.domain.getNcData().ncRecord.modLinkFrom && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
+                let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
+                this.$state.go(stateToGo, params);
+                this.domain.siState = null;
+            } else {
+                this.$state.go(stateToGo);
+            }
             this.domain.stateToReturn = null;
             this.domain.previousState = null;
-            this.domain.siState = null;
         } else {
             if (this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
                 if (this.isEditingRecord()) {
