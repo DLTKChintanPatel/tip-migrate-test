@@ -120,6 +120,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     ncTaskCodesGridData: NcTaskCode[];
     ncTaskCodesGridConfig: TipGridConfig<NcTaskCode>;
     gridKey: NcTaskPlanExtended;
+    thisContext: any;
 
 	constructor(public dataService: DataService, public uiRouter: UIRouter,
 		public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -128,7 +129,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		private ncTaskPlanService: NcTaskPlanService) {
 		super('ncTaskPlan', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
        
-
+            this.thisContext = this;
 	}
 
 	ngOnInit(): void {
@@ -301,6 +302,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin);
         gridConfig.editing = {
             "mode": 'cell',
+            "allowUpdating": this.gridCanEdit
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -374,12 +376,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.oldRow = selectedRow;
                     if (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated) {
                         promise = this.saveTaskPlans(true);
-                    } else {
-                        promise = Promise.resolve();
                     }
-                } else {
-                    promise = Promise.resolve();
                 }
+            } 
+
+            if(!promise) {
+                promise = Promise.resolve();
             }
 
             promise.then(() => {
@@ -412,6 +414,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         };
         gridConfig.onRowUpdated = (e) =>{
             $log.info('onRowUpdated', e);
+            this.isRowUpdated = true;
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
                 super.lockNc(this.ncRecord.ncsn);
             }
@@ -560,8 +563,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     } else {
                         e.cellElement.className = '';
                     }
-                }
-                else if (e.column.dataField === 'taskComplete') {
+                } else if (e.column.dataField === 'taskComplete') {
                     if (e.data.taskPlanType.toLowerCase() == "t" || e.data.taskPlanType.toLowerCase() == "b") {
                         if (e.data.taskCompleteIsEditable) {
                             e.cellElement.classList.add('ge-blue-background');
@@ -569,6 +571,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     } else {
                         e.cellElement.className = '';
                     }
+                } else if (e.column.dataField === 'ncLetter') {
+                    e.cellElement.classList.add('tip-blue-background');
                 }
             }
         };
@@ -1284,6 +1288,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRowsByIndexes([e.rowIndex]);
                 let ncTaskCodeRowData = e.data;
                 this.ncTaskPlanCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
             }
@@ -1580,7 +1585,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
     }
 
-	drilldownRespFor(index: number): void {
+	drilldownAssignedTo(index: number): void {
         let datagrid = this.ncTaskPlanGrid.getGridInstance();
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
@@ -1603,5 +1608,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         this.saveTaskPlans(true, false, continueWithoutResultComment, continueWithoutAssignTo);
                 }
             });
+    }
+
+    canEditAssignTo(data: NcTaskPlanExtended) {
+        return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit;
     }
 }

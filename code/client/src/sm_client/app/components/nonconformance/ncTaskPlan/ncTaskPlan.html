@@ -22,6 +22,10 @@
                     {
                         templateName: 'assignToViewTemplate',
                         template: assignToViewTemplate
+                    },
+                    {
+                        templateName: 'assignToEditTemplate',
+                        template: assignToEditTemplate
                     }]"
             ></tip-grid-angular>
         </div>
@@ -166,7 +170,7 @@
     <div class="cell-findform-editbox">
         {{options.data.assignTo}}
         <i *ngIf="options.data.assignTo" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
-        <i *ngIf="options.data.isEditable == true && self.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit" 
+        <i *ngIf="canEditAssignTo(options.data)" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
     </div>
 </ng-template>

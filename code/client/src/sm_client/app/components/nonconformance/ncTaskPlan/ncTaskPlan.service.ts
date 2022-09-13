@@ -17,6 +17,7 @@ import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/nc
 export class NcTaskPlanService {
     memoTextCache: Map<string, MemoResponseDTO>
     constructor(private angularDataService: AngularDataService) {
+        this.memoTextCache = new Map();
     }
 
     getMemoText(request: MemoRequestDTO) {
@@ -75,9 +76,9 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'ncLetter',
                 "caption":      lang["NC_LETTER"],
-                "cellTemplate":  (container, options) => { // TODO Migration
-                    container.addClass('tip-blue-background');
-                    container[0].innerText = options.data.ncLetter ? options.data.ncLetter : "Z";
+                "calculateCellValue":  (data) => {
+                    let cellvalue = data.ncLetter ? data.ncLetter : "Z";
+                    return cellvalue;
                 }
             },
             {
