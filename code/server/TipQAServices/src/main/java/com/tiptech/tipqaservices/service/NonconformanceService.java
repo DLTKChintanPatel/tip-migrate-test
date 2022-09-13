@@ -1,4 +1,4 @@
-// LINT_TAG 6A3151BC2ADC31DC1B5CC22D3029F6F21051E3CC7DD789BB9E7B900FB5A35AD3
+// LINT_TAG 5554C3BA88AF6505C6416DB2F16C138F8B0933C7088A679B283FAB4F1C975D1C
 
 package com.tiptech.tipqaservices.service;
 
@@ -8141,7 +8141,7 @@ public class NonconformanceService {
     
     public List<RiTransact> doRiModLinkTraceableClose(Nonconform nonconformRec, RiRecord riRecord, List<String> businessUnitList){
         List<RiTransact> riTransactList = new ArrayList<>();
-        List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
+        List<RiTransact> riTransactOriginalList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
         boolean serialNum = false;
         List<NcSerialDataDTO> ncSerialClsList = nonconformanceLineDAO.getOrderedNCSerialClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
         for(NcSerialDataDTO serialCls : ncSerialClsList) {
@@ -8175,7 +8175,7 @@ public class NonconformanceService {
                 latestLongTraceCode = receivingInspectionService.getLatestLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), oldList);
             }
 
-            for( RiTransact riTrans : riTransact) {
+            for( RiTransact riTrans : riTransactOriginalList) {
                 //get full closure traceable list
                 BigDecimal remainingQty = riTrans.getQtySn();
                 List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByModLink(nonconformRec.getNcsn(), "RI", riTrans.getRiTransactSn(), nonconformRec.getBusinessUnit());
@@ -8219,12 +8219,12 @@ public class NonconformanceService {
                 }
             }
         }
-        for(RiTransact riTrans: riTransact) {
-            boolean alreadyAddedInRiList = !((riTransactList.stream()
+        for(RiTransact riTrans: riTransactOriginalList) {
+            RiTransact riTransInNewList = riTransactList.stream()
                     .filter(riTransSingle -> riTrans.getRiTransactPk() == (riTransSingle.getRiTransactPk()))
                     .findAny()
-                    .orElse(null)) == null);
-            if (!alreadyAddedInRiList) {
+                    .orElse(null);
+            if (isNull(riTransInNewList)) {
                 riTransactList.add(riTrans);
             }
         }
