@@ -1,4 +1,4 @@
-// LINT_TAG D9CBDBC982AEAAE2FD6E4286C79E9CE4EDD0EEF7301AE34C91F8670B15A0DD64
+// LINT_TAG 29A02B427412806249B7FBAB0EEC4BCF5C247E9D3805B5D0D0B11524F5856017
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -177,7 +177,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.domain.setSfeInstructionData( data );
                     this.setSpecificInstructions();
                     this.getSavedElementsInstData();
-                    this.loadSnTransHist(null).then( data => {
+                    this.loadSnTransHist(null).then( () => {
                         this.dataCaptureIndex = this.domain.snTransHistSnList.length - 1;
                     });
                 } );

@@ -1,4 +1,4 @@
-// LINT_TAG CE5B31263EB0831DC3BCAD21974AC361B34320686B937AD6A3D76D6865209FAC
+// LINT_TAG 3784C66FF21D7E1BEF84AC2619B9B22B85ED0200DC9AFB0805BF05D1637EA96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19067,16 +19067,15 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableReverseFunction() {
-        return this.objectIsEmpty(this.domain.currentOperationInfo) || this.objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord) || this.domain.disableReverseFunction ||
-            this.checkingForStatertedOperation() || this.checkingForCompletedOperation();
+        return this.objectIsEmpty(this.domain.currentOperationInfo) || this.objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord) ||
+            this.domain.disableReverseFunction || this.checkingForStatertedOperation() || this.checkingForCompletedOperation();
     }
 
     checkingForStatertedOperation() {
         if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus !== 'S') {
             return false;
         }
-        return !(this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'S' &&
-            this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' &&
+        return !(this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' &&
             this.domain.sfePwAdmin.allowReverseStartedOpStep === 'T' && this.domain.snTransHistSnList.length <= 1);
     }
 
@@ -19084,8 +19083,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus !== 'C') {
             return false;
         }
-        return !(this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'C' &&
-            this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' &&
+        return !(this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' &&
             this.domain.sfePwAdmin.allowReverseCompletedOpStep === 'T');
     }
 
