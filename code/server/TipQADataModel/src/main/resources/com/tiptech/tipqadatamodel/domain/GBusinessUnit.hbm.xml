@@ -700,6 +700,11 @@
                 <comment>Allow an user to clock on multiple operation at the same time</comment>
             </column>
         </property>
+        <property name="sfeDisableClockOnPrompt" type="string">
+            <column length="1" name="SFE_DISABLE_CLOCK_ON_PROMPT" default="'F'">
+                <comment>Allow user to disable the clock on prompt's when performing tasks within Shop Floor Execution module.</comment>
+            </column>
+        </property>
         <one-to-one name="gBusinessUnitExt" cascade="all"/>
      </class>
 
