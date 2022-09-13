@@ -1,4 +1,4 @@
-// LINT_TAG 75B3DD0BFD0AAFCD713F6D9A444C9BE6BE23741D2F12CC1AC1B13312F221BC85
+// LINT_TAG E05F8429214FA6680587A96261A107E1398A4D8FC4F295E9537E761324CC82CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,9 @@ import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapReqDTO;
 import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapRespDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.AgentsAdministrationRequestDTO;
+import com.tiptech.tipqaservices.dto.AgentsAdministrationResponseDTO;
+import com.tiptech.tipqaservices.dto.AgentsAdministrationSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
@@ -802,6 +805,37 @@ public class InterfaceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AgentServersResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getAgentsAdministrationInfo", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentsAdministrationResponseDTO getAgentsAdministrationInfo(@RequestBody AgentsAdministrationRequestDTO request) {
+        AgentsAdministrationResponseDTO response = new AgentsAdministrationResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.getAgentsAdministrationInfo(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/saveAgentsAdministrationInfo", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO saveAgentsAdministrationInfo(@RequestBody AgentsAdministrationSaveRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if (request != null && request.validate()) {
+                interfaceService.saveAgentsAdministrationInfo(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
         return response;
