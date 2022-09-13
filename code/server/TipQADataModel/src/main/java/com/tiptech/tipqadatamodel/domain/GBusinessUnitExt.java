@@ -21,7 +21,7 @@ public class GBusinessUnitExt {
     private String activateAcByProgCode;
     private String enableExternalLink;
     private String agentServer;
-    private String sfeDisableClockOnPrompt
+    private String sfeDisableClockOnPrompt;
 
     @JsonIgnore
     private GBusinessUnit gBusinessUnit;
