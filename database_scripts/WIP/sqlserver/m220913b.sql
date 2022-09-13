@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 09/05/2022
+       date: 09/13/2022
    versions: 10.0.0.17
       issue: TWJ-8237
        desc: Updating G_AGENT_STATUS_V by adding  column ENABLE_AGENT
@@ -10,7 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm220912a'
+select @filename = 'm220913b'
 DECLARE @ex int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';

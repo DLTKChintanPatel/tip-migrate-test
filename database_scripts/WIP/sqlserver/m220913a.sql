@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 09/05/2022
+       date: 09/13/2022
    versions: 10.0.0.17
       issue: TWJ-8237
        desc: 1. Add new column INTERFACE_AGENT_ADMINSTRATOR in AC_PWADMIN table
@@ -10,7 +10,7 @@
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm220905a'
+select @filename = 'm220913a'
 DECLARE @res int
 
 DECLARE @ex int

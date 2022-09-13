@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 09/05/2022
+       date: 09/13/2022
    versions: 10.0.0.17
       issue: TWJ-8237
        desc: 1. Add new column INTERFACE_AGENT_ADMINSTRATOR in AC_PWADMIN table
@@ -15,7 +15,7 @@ DECLARE
 	column_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o220905a';
+  filename := 'o220913a';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
