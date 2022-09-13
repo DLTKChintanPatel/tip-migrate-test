@@ -755,7 +755,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vm.vari[0].ENABLE}}:</label>
-                                    <input type="checkbox" ng-model="agentAdminInfo.enableAgent" ng-true-value="'T'" ng-false-value="'F'" >
+                                    <input type="checkbox" ng-model="agentAdminInfo.enableAgent" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateAgentAdministration()">
                                 </div>
                             </div>
                     </div> 
@@ -766,7 +766,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label>{{vm.vari[0].ENABLE}}:</label>
-                                <input type="checkbox" ng-model="agentAdminInfo.enableAgent" ng-true-value="'T'" ng-false-value="'F'" >
+                                <input type="checkbox" ng-model="agentAdminInfo.enableAgent" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateAgentAdministration()">
                             </div>
                         </div>
                     </div> 
@@ -774,10 +774,10 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SAVE}}"
-                     ng-disabled="vm.viewOnlyUser" ng-click="vm.saveAgentAdministration()">
+                     ng-disabled="vm.viewOnlyUser || !vm.agentAdministrationUpdated" ng-click="vm.saveAgentAdministration()">
                     <div style="width: 35px;">{{vm.vari[0].SAVE}}</div>
                 </button>
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                <button type="button" class="btn btn-default" ng-click="vm.cancelAgentAdministration()" ng-attr-title="{{vm.vari[0].CANCEL}}">
                     <div style="width: 35px;">{{vm.vari[0].CANCEL}}</div>
                 </button>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG DF961965D3E98D1FF70A4630316EF7EED8A2749D45E3F8CC029AE41BD41D436F
+// LINT_TAG 56A7B60981BCA679BFC37B8BDDFE8CF14D819F2FBE61F96F5951420090BCE00C
 'use strict';
 import lodash from 'lodash';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -19,6 +19,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.acPwadmin = {};
         this.isProfileEditable = true;
         this.allowProfileAdd = true;
+        this.agentAdministrationUpdated = false;
         this.screenIsViewOnly =
             !this.userData.menuAccessMap.ACtsAcBumInterface487 ||
             this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != "E";
@@ -829,8 +830,17 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 angular.element("#agentAdministrationModal").modal("hide");
+                this.agentAdministrationUpdated = false;
             }
         });
+    }
+
+    updateAgentAdministration() {
+        this.agentAdministrationUpdated = true;
+    }
+    cancelAgentAdministration() {
+        this.agentAdministrationUpdated = false;
+        angular.element("#agentAdministrationModal").modal("hide");
     }
 }
 
