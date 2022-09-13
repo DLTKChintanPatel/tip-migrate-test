@@ -1,10 +1,11 @@
 
 import DataService from "../../../../../sm_client/app/common/dataservice/dataService";
-import dxDataGrid, { Column } from 'devextreme/ui/data_grid';
+import dxDataGrid, { Column, ToolbarItem } from 'devextreme/ui/data_grid';
 import { TipDxListHelper } from "../abstracts/tip-dx-list-helper";
 import lodash from "lodash";
 import { TipGridColumn } from "./grid.types";
 import { GridComponent } from "./grid.component";
+import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
 
 export class GridHelper extends TipDxListHelper{
     constructor(dataService: DataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
@@ -113,5 +114,19 @@ export class GridHelper extends TipDxListHelper{
             dataGrid.refresh();
             dataGrid.repaint();
         }
+    }
+
+    static activatePivotGrid(lang: Map<string, string>, component?: TipPivotGridComponent): ToolbarItem {
+        return {
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang["PIVOT_GRID"],
+                "icon":    "toolbox",
+                "onClick": () => {
+                    component.showPivotGrid();
+                }
+            }
+        };
     }
 }

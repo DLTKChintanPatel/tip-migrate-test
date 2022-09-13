@@ -10,6 +10,8 @@ import dxTreeList from "devextreme/ui/tree_list";
 import { DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
 import lodash from 'lodash'
 import dxPivotGrid from "devextreme/ui/pivot_grid";
+import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 export type CommonStateStoringConfig = {
     enabled?: DxoStateStoringComponent["enabled"];

@@ -517,6 +517,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
         });
 
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
         // Migration TODO will have to test
         // gridConfig.customizeExportData = (columns, rows) => {
         //     // this is a deprecated method, but continuing with this as system does not have ExcelJS package
