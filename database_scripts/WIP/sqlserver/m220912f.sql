@@ -5,7 +5,7 @@
        date: 09/12/2022
    versions: 10.0.0.17
       issue: TWJ-8319
-       desc: Add new column SFE_DISABLE_CLOCK_ON_PROMPT in G_BUSINESS_UNIT table for use with new 
+       desc: Add new column SFE_DISABLE_CLOCK_ON_PROMPT in G_BUSINESS_UNIT_EXT table for use with new 
 	         parameter to disable SFE clock on modal prompts. Populates new column with default value of 'F'.
 */
 
@@ -26,10 +26,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	SET @ex = dbo.columnExists('G_BUSINESS_UNIT', 'SFE_DISABLE_CLOCK_ON_PROMPT');
+	SET @ex = dbo.columnExists('G_BUSINESS_UNIT_EXT', 'SFE_DISABLE_CLOCK_ON_PROMPT');
 	IF @ex < 1
 	BEGIN
-		ALTER TABLE G_BUSINESS_UNIT ADD SFE_DISABLE_CLOCK_ON_PROMPT NVARCHAR(1) DEFAULT 'F';
+		ALTER TABLE G_BUSINESS_UNIT_EXT ADD SFE_DISABLE_CLOCK_ON_PROMPT NVARCHAR(1) DEFAULT 'F';
 	END;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

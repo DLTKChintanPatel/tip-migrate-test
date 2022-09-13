@@ -205,7 +205,6 @@ public class GBusinessUnit  extends DomainBase {
      //Extenstion
 
     private GBusinessUnitExt gBusinessUnitExt;
-    private String sfeDisableClockOnPrompt;
 
     public Long getEscLevelLimit() {
         return escLevelLimit;
@@ -1442,13 +1441,6 @@ public class GBusinessUnit  extends DomainBase {
 
     public void setgBusinessUnitExt(GBusinessUnitExt gBusinessUnitExt) {
         this.gBusinessUnitExt = gBusinessUnitExt;
-    }
-    public String getSfeDisableClockOnPrompt() {
-        return sfeDisableClockOnPrompt;
-    }
-
-    public void setSfeDisableClockOnPrompt(String sfeDisableClockOnPrompt) {
-        this.sfeDisableClockOnPrompt = sfeDisableClockOnPrompt;
     }
 
 }

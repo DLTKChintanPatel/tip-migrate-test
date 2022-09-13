@@ -5,7 +5,7 @@
        date: 09/12/2022
    versions: 10.0.0.17
       issue: TWJ-8319
-       desc: Add new column SFE_DISABLE_CLOCK_ON_PROMPT in G_BUSINESS_UNIT table for use with new 
+       desc: Add new column SFE_DISABLE_CLOCK_ON_PROMPT in G_BUSINESS_UNIT_EXT table for use with new 
 	         parameter to disable SFE clock on modal prompts. Populates new column with default value of 'F'.
 */
 
@@ -29,7 +29,7 @@ BEGIN
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
 		BEGIN
-			execute immediate 'ALTER TABLE G_BUSINESS_UNIT ADD SFE_DISABLE_CLOCK_ON_PROMPT VARCHAR2(1 CHAR) DEFAULT 'F'';
+			execute immediate 'ALTER TABLE G_BUSINESS_UNIT_EXT ADD SFE_DISABLE_CLOCK_ON_PROMPT VARCHAR2(1 CHAR) DEFAULT 'F'';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;
