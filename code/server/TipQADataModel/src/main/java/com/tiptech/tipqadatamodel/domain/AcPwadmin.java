@@ -1,4 +1,4 @@
-// LINT_TAG B80453D15F8D371F18C278D3BEAB75F6A85C2852CE57D5C2ABFD09A406F5CE9B
+// LINT_TAG C740B79D866662FFD6D3C95F8AD78C35DDBA4B24D1240BE9F248E3674C62BB5A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -31,7 +31,7 @@ public class AcPwadmin  extends DomainBase implements Pwadmin {
     }
 
     
-    public void update(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit, String alwApprScheduleRecPurge, String alwAddEditInterfaceProfile, String alwDeleteInterfaceProfile, String alwAccessConfigureSchema, String alwApplyView, String alwPreviewViewResults) {
+    public void update(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit, String alwApprScheduleRecPurge, String alwAddEditInterfaceProfile, String alwDeleteInterfaceProfile, String alwAccessConfigureSchema, String alwApplyView, String alwPreviewViewResults,String interfaceAgentAdministrator) {
        this.acPwadminPk = acPwadminPk;
        this.securityGroup = securityGroup;
        this.businessUnit = businessUnit;
@@ -42,6 +42,7 @@ public class AcPwadmin  extends DomainBase implements Pwadmin {
        this.alwAccessConfigureSchema = alwAccessConfigureSchema;
        this.alwApplyView = alwApplyView;
        this.alwPreviewViewResults = alwPreviewViewResults;
+       this.interfaceAgentAdministrator = interfaceAgentAdministrator;
 //       this.personnelAccess = personnelAccess;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 6A9D4D355957F8EDD9CBF2B4F9A43856B75A4DC6EED28090E691841CA01D511C
+// LINT_TAG 43BB3A3A04A733235F7829D1D53E229969A7D2BFD86510375A3066B9ACA5AE20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3503,12 +3503,12 @@ public class InterfaceService {
     }
 
     public void saveAgentsAdministrationInfo(AgentsAdministrationSaveRequestDTO request) throws Exception {
-        List<Long> agentOptionsPk = request.getAgentAdministrationInfoList().stream()
+        List<Long> agentOptionsPkList = request.getAgentAdministrationInfoList().stream()
                 .map(element -> element.getAgentOptionsPk()).collect(Collectors.toList());
-        List<GAgentOptions> agentOptionsList = interfaceDAO.getGAgentOptions(agentOptionsPk);
+        List<GAgentOptions> agentOptionsList = interfaceDAO.getGAgentOptions(agentOptionsPkList);
         List<GAgentOptions> agentOptionsToSave = new ArrayList<>();
         List<AgentAdministrationDTO> agentAdminInfoList = request.getAgentAdministrationInfoList();
-        List<Long> gAgentStatusPk = new ArrayList<>();
+        List<Long> gAgentStatusPkListForUpdatingScheduler = new ArrayList<>();
         for (AgentAdministrationDTO agentAdminInfo : agentAdminInfoList) {
             GAgentOptions gAgentOptions = agentOptionsList.stream()
             .filter(obj -> agentAdminInfo.getAgentOptionsPk().equals(obj.getAgentOptionsPk()))
@@ -3518,17 +3518,18 @@ public class InterfaceService {
                 gAgentOptions.setEnableAgent(agentAdminInfo.getEnableAgent());
                 agentOptionsToSave.add(gAgentOptions);
                 if ("T".equals(gAgentOptions.getEnableAgent())) {
-                    gAgentStatusPk.add(agentAdminInfo.getAgentStatusPk());
+                    gAgentStatusPkListForUpdatingScheduler.add(agentAdminInfo.getAgentStatusPk());
                 }
             }
         }
 
         interfaceDAO.saveOrUpdateObjectList(agentOptionsToSave);
-        List<AgentInfoDTO> agentInfoDTOList =  interfaceDAO.getAgentsInfoByStatusPk(gAgentStatusPk);
-        for (AgentInfoDTO agentInfoDTO: agentInfoDTOList) {
-            updateAgentsStatus(agentInfoDTO);
+        if (gAgentStatusPkListForUpdatingScheduler.size() > 0) {
+            List<AgentInfoDTO> agentInfoDTOList =  interfaceDAO.getAgentsInfoByStatusPk(gAgentStatusPkListForUpdatingScheduler);
+            for (AgentInfoDTO agentInfoDTO: agentInfoDTOList) {
+                updateAgentsStatus(agentInfoDTO,true);
+            }
         }
-
     }
 
     public AgentEnableDisableResponseDTO getAgentsEnableDisableCondition(AgentEnableDisableRequestDTO request) {
@@ -3538,7 +3539,7 @@ public class InterfaceService {
         return response;
     }
 
-    public void updateAgentsStatus(AgentInfoDTO agentInfo) throws Exception {
+    public void updateAgentsStatus(AgentInfoDTO agentInfo, Boolean isUpdatingAgentAdminInfo) throws Exception {
         GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
         logger.log(Level.DEBUG, "GAGENT Status is :"+status);
         if (status != null &&
@@ -3549,7 +3550,9 @@ public class InterfaceService {
             String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
             status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentUTCDate()));
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-            status.setLastRunTime(dateUtils.getCurrentUTCDate());
+            if (!isUpdatingAgentAdminInfo) {
+                status.setLastRunTime(dateUtils.getCurrentUTCDate());
+            }
             logger.log(Level.DEBUG, "UPDATED GAGENT Status is :"+status);
             agentStatusDAO.update(status);
         }

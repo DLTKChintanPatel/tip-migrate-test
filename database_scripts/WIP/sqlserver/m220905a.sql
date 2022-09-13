@@ -36,7 +36,7 @@ Begin
 	SET @ex = dbo.columnExists('G_AGENT_OPTIONS', 'ENABLE_AGENT');
 	IF @ex < 1
 	BEGIN
-		ALTER TABLE G_AGENT_OPTIONS ADD ENABLE_AGENT NVARCHAR(1) DEFAULT ('T') WITH VALUES;
+		ALTER TABLE G_AGENT_OPTIONS ADD ENABLE_AGENT NVARCHAR(1) DEFAULT ('T') NOT NULL;
 	END;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

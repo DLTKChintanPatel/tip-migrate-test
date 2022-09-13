@@ -1,4 +1,4 @@
-// LINT_TAG 51E574950CA46CE0680CB61849ED9625CE17FB38566EA07519492B9F6422713
+// LINT_TAG 20C4506DFA0462974D0535356C3730518103AC0E4910618D49F14C638B6B7D5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -475,7 +475,8 @@ public class InterfaceDAO extends BaseDAO {
         sql.append("AGENT_OPTIONS_PK, ");
         sql.append("AGENT_OPTIONS, ");
         sql.append("REVISED_BY, ");
-        sql.append("DATE_REVISED ");
+        sql.append("DATE_REVISED, ");
+        sql.append("ENABLE_AGENT ");
 		sql.append("from G_AGENT_STATUS_V ");
 		sql.append("where BUSINESS_UNIT = :businessUnit ");
 		sql.append("  and SERVICE_TYPE = :serviceType ");
@@ -520,7 +521,8 @@ public class InterfaceDAO extends BaseDAO {
         sql.append("AGENT_OPTIONS_PK, ");
         sql.append("AGENT_OPTIONS, ");
         sql.append("REVISED_BY, ");
-        sql.append("DATE_REVISED ");
+        sql.append("DATE_REVISED, ");
+        sql.append("ENABLE_AGENT ");
 		sql.append("from G_AGENT_STATUS_V ");
 		sql.append("where BUSINESS_UNIT = :businessUnit ");
 		sql.append("and AGENT_TYPE = :agentType ");
@@ -602,10 +604,9 @@ public class InterfaceDAO extends BaseDAO {
             sql.append("V.AGENT_OPTIONS_PK, ");
             sql.append("V.AGENT_OPTIONS, ");
             sql.append("V.REVISED_BY, ");
-            sql.append("V.DATE_REVISED ");
+            sql.append("V.DATE_REVISED, ");
+            sql.append("V.ENABLE_AGENT ");
             sql.append(" from G_AGENT_STATUS_V V");
-            sql.append(" left join G_AGENT_OPTIONS aop ");
-            sql.append(" on aop.AGENT_OPTIONS_PK = V.AGENT_OPTIONS_PK ");
             sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
             sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");
             sql.append(" AND EX_BU.BUSINESS_UNIT_REV = (select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT WHERE BUSINESS_UNIT = V.BUSINESS_UNIT) ");
@@ -626,11 +627,10 @@ public class InterfaceDAO extends BaseDAO {
             sql.append("V.AGENT_OPTIONS, ");
             sql.append("V.REVISED_BY, ");
             sql.append("V.DATE_REVISED, ");
+            sql.append("V.ENABLE_AGENT, ");
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V");
-            sql.append(" left join G_AGENT_OPTIONS aop ");
-            sql.append(" on aop.AGENT_OPTIONS_PK = V.AGENT_OPTIONS_PK ");
             sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
             sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");
             sql.append(" AND EX_BU.BUSINESS_UNIT_REV = (select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT WHERE BUSINESS_UNIT = V.BUSINESS_UNIT) ");
@@ -657,11 +657,10 @@ public class InterfaceDAO extends BaseDAO {
             sql.append("V.AGENT_OPTIONS, ");
             sql.append("V.REVISED_BY, ");
             sql.append("V.DATE_REVISED, ");
+            sql.append("V.ENABLE_AGENT, ");
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append("from G_AGENT_STATUS_V V");
-            sql.append(" left join G_AGENT_OPTIONS aop" );
-            sql.append(" on aop.AGENT_OPTIONS_PK = V.AGENT_OPTIONS_PK ");
             sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
             sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");
             sql.append(" AND EX_BU.BUSINESS_UNIT_REV = (select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT WHERE BUSINESS_UNIT = V.BUSINESS_UNIT) ");
@@ -671,7 +670,7 @@ public class InterfaceDAO extends BaseDAO {
             sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
         }
 
-        sql.append("   and aop.ENABLE_AGENT = 'T' ");
+        sql.append("   and V.ENABLE_AGENT = 'T' ");
         if (mrpType != null) {
             sql.append("  and V.SERVICE_TYPE = :mrpType ");
         }
@@ -719,7 +718,7 @@ public class InterfaceDAO extends BaseDAO {
         return response;
     }
 
-    public List<AgentInfoDTO> getAgentsInfoByStatusPk(List<Long> pk) throws SQLException, IOException {
+    public List<AgentInfoDTO> getAgentsInfoByStatusPk(List<Long> pkList) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -737,13 +736,14 @@ public class InterfaceDAO extends BaseDAO {
         sql.append("AGENT_OPTIONS_PK, ");
         sql.append("AGENT_OPTIONS, ");
         sql.append("REVISED_BY, ");
-        sql.append("DATE_REVISED ");
+        sql.append("DATE_REVISED, ");
+        sql.append("ENABLE_AGENT ");
 		sql.append("from G_AGENT_STATUS_V ");
 		sql.append("where AGENT_STATUS_PK IN (:agentStatusPk) ");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("agentStatusPk", pk);
+        query.setParameter("agentStatusPk", pkList);
 
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
@@ -801,6 +801,7 @@ public class InterfaceDAO extends BaseDAO {
             sql.append("V.AGENT_OPTIONS, ");
             sql.append("V.REVISED_BY, ");
             sql.append("V.DATE_REVISED, ");
+            sql.append("V.ENABLE_AGENT, ");
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
@@ -1055,7 +1056,8 @@ public class InterfaceDAO extends BaseDAO {
         sql.append("AGENT_OPTIONS_PK, ");
         sql.append("AGENT_OPTIONS, ");
         sql.append("REVISED_BY, ");
-        sql.append("DATE_REVISED ");
+        sql.append("DATE_REVISED, ");
+        sql.append("ENABLE_AGENT ");
         sql.append("from G_AGENT_STATUS_V ");
         sql.append("  where BUSINESS_UNIT = :businessUnit ");
         sql.append("  and SERVICE_TYPE = :serviceType ");
@@ -1549,13 +1551,13 @@ public class InterfaceDAO extends BaseDAO {
 
 
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("select agop.AGENT_OPTIONS_PK, \n");
-        sql.append("agop.ENABLE_AGENT, \n");
-        sql.append("agsv.AGENT_TYPE, \n");
-        sql.append("agsv.AGENT_STATUS_PK\n");
-        sql.append("from G_AGENT_OPTIONS agop \n");
-        sql.append("Left Join G_AGENT_STATUS_V agsv \n");
-        sql.append("on agop.AGENT_OPTIONS_PK=agsv.AGENT_OPTIONS_PK \n");
+        sql.append("select AGENT_OPTIONS_PK, \n");
+        sql.append("ENABLE_AGENT, \n");
+        sql.append("AGENT_TYPE, \n");
+        sql.append("AGENT_STATUS_PK,\n");
+        sql.append("INTERFACE_TYPE\n");
+        sql.append("from\n");
+        sql.append("G_AGENT_STATUS_V \n");
         sql.append("where BUSINESS_UNIT = :businessUnit \n");
         sql.append("  and SERVICE_TYPE = :serviceType \n");
 
@@ -1571,9 +1573,9 @@ public class InterfaceDAO extends BaseDAO {
         }
         return response;
     }
-    public List<GAgentOptions> getGAgentOptions(List<Long> agentOptionsPk) {
+    public List<GAgentOptions> getGAgentOptions(List<Long> agentOptionsPkList) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "agentOptionsPk", agentOptionsPk));
+        conditions.add(new QueryCondition(ConditionType.IN, "agentOptionsPk", agentOptionsPkList));
         return queryList(GAgentOptions.class, conditions);
     }
 }

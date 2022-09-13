@@ -1,4 +1,4 @@
-// LINT_TAG D30E90363947911552B98F785C2AA0B170D852454D2C29D83791246A953620C3
+// LINT_TAG 6000C128975BE795A06E93F81EFAEF66A3F27F136CDE49A8C98759B64D7A8B3A
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -8,6 +8,7 @@ public class AgentAdministrationDTO {
     private String enableAgent;
     private String agentType;
     private Long agentStatusPk;
+    private String interfaceType;
 
     public AgentAdministrationDTO() {
 
@@ -19,6 +20,7 @@ public class AgentAdministrationDTO {
         this.enableAgent = (String) queryResult[indx++];
         this.agentType = (String) queryResult[indx++];
         this.agentStatusPk = ((BigDecimal)queryResult[indx++]).longValue();
+        this.interfaceType = (String) queryResult[indx++];
     }
 
     public Long getAgentOptionsPk() {
@@ -51,5 +53,13 @@ public class AgentAdministrationDTO {
 
     public void setAgentStatusPk(Long agentStatusPk) {
         this.agentStatusPk = agentStatusPk;
+    }
+
+    public String getInterfaceType() {
+        return interfaceType;
+    }
+
+    public void setInterfaceType(String interfaceType) {
+        this.interfaceType = interfaceType;
     }
 }

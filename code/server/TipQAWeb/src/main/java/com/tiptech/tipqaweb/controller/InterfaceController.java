@@ -1,4 +1,4 @@
-// LINT_TAG 7072FA035290CF22A1607968D744DB8B6F821D194AE5E41DFA8DBD17A7847D61
+// LINT_TAG E05F8429214FA6680587A96261A107E1398A4D8FC4F295E9537E761324CC82CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,8 +36,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ActiveDirectoryConnectionTestReqDTO;
 import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapReqDTO;
 import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapRespDTO;
-import com.tiptech.tipqaservices.dto.AgentEnableDisableRequestDTO;
-import com.tiptech.tipqaservices.dto.AgentEnableDisableResponseDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AgentsAdministrationRequestDTO;
@@ -838,22 +836,6 @@ public class InterfaceController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/interface/getAgentsEnableDisableCondition", method = RequestMethod.PUT)
-    public @ResponseBody
-    AgentEnableDisableResponseDTO getAgentsEnableDisableCondition(@RequestBody AgentEnableDisableRequestDTO request) {
-        AgentEnableDisableResponseDTO response = new AgentEnableDisableResponseDTO();
-        try {
-            if (request != null && request.validate()) {
-                response = interfaceService.getAgentsEnableDisableCondition(request);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-
             response.setMessage(e.getMessage());
         }
         return response;
