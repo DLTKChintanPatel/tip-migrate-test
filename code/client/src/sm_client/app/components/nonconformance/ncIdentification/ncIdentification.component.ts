@@ -375,6 +375,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         this.isFromNcUIConfig = false;
         this.ncTypeSetupDomain = ncTypeSetupDomain;
+        this.domain.updateNcType = this.updateNcType.bind(this);
     }
 
     ngOnInit(): void {
@@ -1093,7 +1094,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             super.ncDataWasSaved();
                             if (this.domain.isShopFloorNc) {
                                 this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
-                                //TODO Migration find out way to broadCast from root
+                                //TODO Migration Need to test if it works
                                 this.tipSharedService.rootScope.$broadcast('UPDATE_STEP_NC_STATUS');
                             } else {
                                 if (this.stateParams.isCreateFromOtherMod) {

@@ -140,6 +140,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.ncData = {};
 		this.ncRecord = {};
         this.ncType = {};
+        this.domain.updateNcType = this.updateNcType.bind(this);
 	}
 
     ngOnInit(): void {
@@ -1744,7 +1745,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     openZoomMemoFormClosure: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     setEditorConfigForStandardCls(): void {

@@ -349,6 +349,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncRecord = {};
         this.ncType = {};
         this.ncPwAdmin = {};
+        this.domain.updateNcType = this.updateNcType.bind(this);
 	}
 
 	ngOnInit(): void {

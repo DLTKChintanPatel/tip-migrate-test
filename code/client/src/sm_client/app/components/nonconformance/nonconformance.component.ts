@@ -1595,15 +1595,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
         gridConfig.height = 350;
         if (splitLetter) {
-            gridConfig.onCellPrepared = (e) => {
-                $log.info('onCellPrepared', e);
-                // TODO Migration
-                // if (e.rowType === "data" && e.column.command === 'select' && self.disabledValues.indexOf(e.data.ncLetter) > -1) {
-                //     var instance = e.cellElement.find('.dx-select-checkbox').dxCheckBox("instance");
-                //     instance.option("disabled", true);
-                //     e.cellElement.off();
-                // }
-            };
             gridConfig.onSelectionChanged = (e) => {
                 $log.info('onSelectionChanged', e);
                 this.splitSelectCount = e.selectedRowsData.length;

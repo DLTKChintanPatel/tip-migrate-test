@@ -648,7 +648,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     /**Save custom element data in DB*/
     saveCustomElementsData(ncLetter: string, ncLine: number, updatingParentNc: boolean, docRevision?: number): Promise<void> {
-        let dataToSave = this.createCustomElemenetDataDto();
+        let dataToSave = this.createCustomElementDataDto();
         for (let i = 0; i < dataToSave.length; ++i) {
             dataToSave[i].docRevision = docRevision;
         }
@@ -675,7 +675,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     /**Creat custom element data dto for save request*/
-    createCustomElemenetDataDto(): NcCustomElementDataDTO[] {
+    createCustomElementDataDto(): NcCustomElementDataDTO[] {
         let customElementDataDTO: NcCustomElementDataDTO[] = [];
         if (this.customElementData) {
             //TODO: Time duration element for NC
@@ -843,7 +843,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
-                // TODO MIGRATION: this.updateNcType(this); 
+                this.domain.updateNcType(); 
             };
         }
         elementToView.isRequiredIconVisible = true;
@@ -883,7 +883,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
         }
         elementToView.ngChangeEvent = this.dataModified.bind(this);
-        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
+        elementToView.zoomMemoEvent = this.zoomMemoEvent.bind(this);
         elementToView.bindValue = element.elementId;
         elementToView.bindValue2 = element.elementId + 'ev2';
         elementToView.bindValue3 = element.elementId + 'ev3';
@@ -899,11 +899,15 @@ export class NonconformanceCommonController extends BaseComponentController {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            //TODO MIGRATION elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
+            elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
             elementToView.attachmentSaveEvent = this.dataModified.bind(this);
         }
 
 		return elementToView;
+    }
+
+    zoomMemoEvent(e: Event, element: TipQaUiElement) {
+        this.openZoomMemoForm(element.dataSource[element.bindValue]);
     }
 
     openZoomMemoForm(text: string): void {

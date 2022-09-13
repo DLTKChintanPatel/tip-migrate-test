@@ -296,6 +296,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncPwAdmin = {};
         this.popup75Obj = {};
         this.popup75ObjHeader = {};
+        this.domain.updateNcType = this.updateNcType.bind(this);
 	}
 
 	ngOnInit(): void {

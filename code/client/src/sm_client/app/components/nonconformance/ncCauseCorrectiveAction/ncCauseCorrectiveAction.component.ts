@@ -95,6 +95,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.isFromNcUIConfig = false;
         this.defaultContacts = [];
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+        this.domain.updateNcType = this.updateNcType.bind(this);
 	}
 
 	ngOnInit(): void {		

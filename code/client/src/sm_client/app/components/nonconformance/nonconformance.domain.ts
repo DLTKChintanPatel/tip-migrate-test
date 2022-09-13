@@ -97,6 +97,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     currentIndexOfSerialForTcUpdate: number;
     updateTcModalOpened: boolean;
     updateConfigFromModalPromise: () => void;
+    updateNcType: () => void;
     TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL: string;
     REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
     REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
