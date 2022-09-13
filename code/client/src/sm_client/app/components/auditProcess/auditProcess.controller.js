@@ -52,7 +52,7 @@ class AuditProcessController extends ComponentController {
         }
         this.loadAndPopulateCodesInDomain();
         this.setPwadmin(self);
-
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         $log.info("this.$state: ", this.$state);
 
         super.activate();
