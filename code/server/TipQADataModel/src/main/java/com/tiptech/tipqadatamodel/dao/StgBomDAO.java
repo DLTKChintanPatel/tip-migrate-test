@@ -1,4 +1,4 @@
-// LINT_TAG 15A0C698EC3337B57812282CB59B3DF14D56A6CE9311AD5E7641E27943500AC4
+// LINT_TAG DF9BB6617F6D82DBA174D3EC95D7A6D3D74D0935709DF2BDE03CCC8950E669CD
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -108,6 +108,8 @@ public class StgBomDAO {
                 }
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved bomUpper: " + bomUpper.getUlPartNumber(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail:" + bomUpper, logs);
 
                 tx.commit();
             }
@@ -165,6 +167,8 @@ public class StgBomDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved bomLower: " + bomLower.getLlPartNumber(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail:"  + bomLower, logs);
             }
             response = true;
         }

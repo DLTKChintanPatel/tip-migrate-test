@@ -1,4 +1,4 @@
-// LINT_TAG 41D850EB4A8E466C80596FCE2C12337DEDFDD4AEAEE715D8C2B41B38FBDBEF37
+// LINT_TAG 524A171E2B519574EC67AA519DDF7227760D19F1423ADBFB0C89A84DCD2C3FE9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -16,17 +16,18 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgVendorDAO")
 @Transactional
@@ -80,6 +81,8 @@ public class StgVendorDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Vendor: " + stgVendor.getVNumber(),logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgVendor,logs);
             }
             response = true;
         }
@@ -159,6 +162,8 @@ public class StgVendorDAO {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: "
                                 + stgVendorSites.getSiteCode(),logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgVendorSites,logs);
             }
             response = true;
         }

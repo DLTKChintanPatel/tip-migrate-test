@@ -1,4 +1,4 @@
-// LINT_TAG B9C623C4C3BA26A1F100D5E902AE2CFA63651C4D9A867AB12ED644B923D97339
+// LINT_TAG 8ABA2217DF0C4032202D9A1ED20C243066EF346F429F74427A6CC64A4514C2CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,6 +87,8 @@ public class StgWoPickListDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order Pick List : " + stgWoPickList.getWorkOrder(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgWoPickList, logs);
             }
             response = true;
         } 

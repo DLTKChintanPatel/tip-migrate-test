@@ -1,4 +1,4 @@
-// LINT_TAG 99395B84FA1F1830B5240B07BC3CE98E0F0649C463CBEFFEA9C55599CB435415
+// LINT_TAG 18D1E62BB5049A95CBD6C8E083D9DE4257532445B8C534E133AA67D0000E0BEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,7 @@ public class StgWoCustomerDAO {
                 tx.commit();
                 
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved work order customer id: " + stgWoCustomer.getCustomerId());
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: " + stgWoCustomer);
 
             }
             response = true;
