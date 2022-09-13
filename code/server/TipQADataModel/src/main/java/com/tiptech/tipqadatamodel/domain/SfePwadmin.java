@@ -1,4 +1,4 @@
-// LINT_TAG 119347D63BE7335FB17E4055A0C81C468DC8E19B4FE725B44C230D62C5562ED9
+// LINT_TAG 3C7C351B2D16BD375D5DD9C5AD85FFBEA9AC97CA53AEEB7B28B9C86B6D114320
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -255,7 +255,13 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
 
     @Override
     public String toString() {
-        return "SfePwadmin{" + "sfePwadminPk=" + sfePwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", businessUnit=" + businessUnit + ", allowViewWorkOrderNotes=" + allowViewWorkOrderNotes + ", allowViewNonconformTab=" + allowViewNonconformTab + ", workAssignmentsByDept=" + workAssignmentsByDept + ", workAssignmentsSupBy=" + workAssignmentsSupBy + ", shopFloorInspection=" + shopFloorInspection + ", shopFloorManufacturing=" + shopFloorManufacturing + ", shopFloorOther=" + shopFloorOther + ", allowViewAllWorkOrderTime=" + allowViewAllWorkOrderTime + '}';
+        return "SfePwadmin{" + "sfePwadminPk=" + sfePwadminPk + ", securityGroup=" + securityGroup + ", " +
+                "modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", businessUnit=" + businessUnit +
+                ", allowViewWorkOrderNotes=" + allowViewWorkOrderNotes + ", allowViewNonconformTab=" + allowViewNonconformTab +
+                ", workAssignmentsByDept=" + workAssignmentsByDept + ", workAssignmentsSupBy=" + workAssignmentsSupBy +
+                ", shopFloorInspection=" + shopFloorInspection + ", shopFloorManufacturing=" + shopFloorManufacturing +
+                ", shopFloorOther=" + shopFloorOther + ", allowViewAllWorkOrderTime=" + allowViewAllWorkOrderTime +
+                ", allowReverseStartedOpStep=" + allowReverseStartedOpStep + ", allowReverseCompletedOpStep=" + allowReverseCompletedOpStep + '}';
     }
     
     

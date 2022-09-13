@@ -191,8 +191,8 @@
       </column>
     </property>
     <property name="isStepReversedFromComplete" type="string">
-      <column length="1" name="IS_STEP_REVERSED_FROM_COMPLETE" default="F">
-        <comment>Is a operation step is reversed back to status Started from status Complete</comment>
+      <column length="1" name="IS_STEP_REVERSED_FROM_COMPLETE" default="'F'">
+        <comment>Indicates whether an operation step is reversed from status completed to started at least once</comment>
       </column>
     </property>
 

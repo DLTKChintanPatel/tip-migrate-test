@@ -1,4 +1,4 @@
-// LINT_TAG 1E5048B81AC765527E57AEFB8DA122ED96BD580349503D76DFFF7DA0B8B0DB2F
+// LINT_TAG 1DD410C18265D1B1C225CD6CFCE4C1401E6ABCC0C37F58CAFA59D27D24FCF8A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7481,7 +7481,7 @@ public class ShopFloorService {
 
         if ("S".equals(req.getOperationStatus())) {
             //Delete associated data segment batches and transactions
-            findAndDeleteAllAssocaitedBatchRecordsAndTransactionsForAStep(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), now);
+            findAndDeleteAllAssocaitedBatchRecordsAndTransactionsForAStep(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), now, minStepSn);
         } else if("C".equals(req.getOperationStatus())) {
             //Update Batch Status
             updateBatchStatusForAStep(minStepSn, req.getBusinessUnit(), now, "O");
@@ -7510,8 +7510,8 @@ public class ShopFloorService {
         return response;
     }
 
-    public void findAndDeleteAllAssocaitedBatchRecordsAndTransactionsForAStep(String workOrder, String operationCode, long stepOrder, long stepOrderSub, String businessUnit, Date now) throws Exception {
-        long minStepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit);
+    public void findAndDeleteAllAssocaitedBatchRecordsAndTransactionsForAStep(String workOrder, String operationCode, long stepOrder,
+                                                                              long stepOrderSub, String businessUnit, Date now, long minStepSn) throws Exception {
         List<Object> recordsToBeDeleted = new ArrayList<>();
 
         //Fetch Batch info

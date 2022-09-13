@@ -1,4 +1,4 @@
-// LINT_TAG DD208336E0697D8F5AA068361195B1F9668AC3AE03388BBE9E68C47A66A6EF31
+// LINT_TAG 22388500A51D0BD0C4B4313E526BAD756CC1711AE00F55C91BDC731C2FF54D45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -263,6 +263,7 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
                 ", qtyAccepted=" + qtyAccepted +
                 ", altOperation='" + altOperation + '\'' +
                 ", fromHost='" + fromHost + '\'' +
+                ", isStepReversedFromComplete='" + isStepReversedFromComplete + '\'' +
                 '}';
     }
 }
