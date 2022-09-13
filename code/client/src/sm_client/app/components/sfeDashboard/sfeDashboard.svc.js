@@ -1,4 +1,4 @@
-// LINT_TAG 7378D8690578AD283FA288BE8D1501FEEF9E8927B7EA62411BE7674898A69407
+// LINT_TAG 6727DE7912F9509B9E910940726B9714B7305AEB616DF6147B5B26133B53EEDA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -149,7 +149,7 @@ class SfeDashboardService  {
             {
                 "alignment": 'center',
                 "dataField": 'clockOff',
-                "dataType":  'Date',
+                "dataType":  'datetime',
                 "caption":   lang.CLOCK_OFF,
             },
         ];
@@ -250,9 +250,40 @@ class SfeDashboardService  {
         let Operator;
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'ncNumber',
-                "caption":   lang.NONCONFORMANCE_NUMBER
+                "alignment":    'center',
+                "dataField":    'ncNumber',
+                "caption":      lang.NONCONFORMANCE_NUMBER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.ncNumber);
+                    if (options.data.ncNumber) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "queryType":           "NC",
+                                    "isEnabledDoneButton": true,
+                                    "stateToReturn":       'app.dashboard'
+                                };
+
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    115,
+                                            "operationValue": "3",
+                                            "criteriaValue":  [ options.data.ncNumber ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.nonconformance.nclist';
+                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -284,6 +315,25 @@ class SfeDashboardService  {
                 "alignment": 'center',
                 "dataField": 'workOrder',
                 "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncStatus',
+                "caption":   lang.NC_STATUS
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'taskPlan',
+                "dataType":           'boolean',
+                "caption":            lang.TASK_PLAN,
+                "calculateCellValue": (data) => {
+                    return (data.taskCode != null && data.taskCode != '' && data.taskCode != undefined);
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption":   lang.TASK_CODE
             }
         ];
 
