@@ -1,4 +1,4 @@
-// LINT_TAG B0AB4052A9F4D0E2461C2B22AC39B52CF78095518B0A6FE36E6A3AA2910A4A6C
+// LINT_TAG B133DCD81BF7F634AC19B01C9A354103EABBAB773D2BD347479327A4C33F82AA
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -448,7 +448,9 @@ class DmEvaluationController extends dmProcessController {
             this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
                     this.focusId = "programCode";
-                    this.warningClickOk();
+                    if (this.warningClickOk != null) {
+                        this.warningClickOk();
+                    }
                 }
             });
         } else {
@@ -485,7 +487,9 @@ class DmEvaluationController extends dmProcessController {
                 savedDataWarningMsgs = [];
 
                 this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.warningClickOk();
+                    if (this.warningClickOk != null) {
+                        this.warningClickOk();
+                    }
                 });
             } else {
                 // If there are Warnings, user must accept them to continue
@@ -513,7 +517,9 @@ class DmEvaluationController extends dmProcessController {
                         this.showNextWarningMessage(savedDataWarningMsgs);
                     } else {
                         this.focusId = fieldName;
-                        this.doFocus();
+                        if (this.warningClickOk != null) {
+                            this.warningClickOk();
+                        }
                     }
                 });
         } else {

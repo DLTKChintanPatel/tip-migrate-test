@@ -1,4 +1,4 @@
-// LINT_TAG 93A001C7A9647DB97FE3568369A83089C0A7CEF299083F104B6D468502BEC1D2
+// LINT_TAG F2CC2687D43E1E81D7E48D12908F6A63B9F5CC27CAFE3C725F84B5C72BEA14EB
 'use strict';
 
 import $log from 'hlog';
@@ -722,20 +722,6 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             .then(data => {
                 return data.docTitle;
             });
-    }
-
-    warningClickOk() {
-        this.doFocus();
-    }
-
-    doFocus() {
-        if (this.focusId) { //set focus for validation.
-            let self = this;
-            setTimeout(function () {
-                $('#' + self.focusId).focus();
-                self.focusId = "";
-            }, 300);
-        }
     }
 }
 
