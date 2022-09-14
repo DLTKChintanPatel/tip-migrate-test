@@ -1,4 +1,4 @@
-// LINT_TAG 517C89F503473F9C4F4B96186686B145D108BA440729EA96B83FAF8D2A354671
+// LINT_TAG 93A001C7A9647DB97FE3568369A83089C0A7CEF299083F104B6D468502BEC1D2
 'use strict';
 
 import $log from 'hlog';
@@ -424,32 +424,36 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     }
 
     saveRelationChanges() {
-        let subObject = [];
-        let selectedRecord = {};
-        selectedRecord = angular.copy(this.selectedRelation);
-        delete selectedRecord.dmStatus;
-        subObject.push(selectedRecord);
-        let params = {
-            "dmsn":            this.domain.dmData.dmRecord.dmsn,
-            "businessUnit":    this.domain.dmData.dmRecord.businessUnit,
-            "dmChildDocsList": subObject
-        };
-
-        if (selectedRecord.childDmsn) {
-            this.dataService.saveOrUpdateDmChildDocument(params).then( results => {
-                $log.info("saveOrUpdateDmChildDocument: ", results);
-                let data = results.data;
-                if (data.message) {
-                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.isCreatingNewRelation = false;
-                    this.domain.relationDataEdited = false;
-                    this.domain.dmData.childDocs = data.childDocs;
-                    this.loadGridData();
-                }
-            });
+        if (!this.domain.saveDataDisable) {
+            this.saveData();
         } else {
-            this.messageDialogBoxService.show("ENTER_VALID_GROUP_ID", this.enums.MESSAGE_DIALOG_BOX.OK);
+            let subObject = [];
+            let selectedRecord = {};
+            selectedRecord = angular.copy(this.selectedRelation);
+            delete selectedRecord.dmStatus;
+            subObject.push(selectedRecord);
+            let params = {
+                "dmsn":            this.domain.dmData.dmRecord.dmsn,
+                "businessUnit":    this.domain.dmData.dmRecord.businessUnit,
+                "dmChildDocsList": subObject
+            };
+
+            if (selectedRecord.childDmsn) {
+                this.dataService.saveOrUpdateDmChildDocument(params).then( results => {
+                    $log.info("saveOrUpdateDmChildDocument: ", results);
+                    let data = results.data;
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.isCreatingNewRelation = false;
+                        this.domain.relationDataEdited = false;
+                        this.domain.dmData.childDocs = data.childDocs;
+                        this.loadGridData();
+                    }
+                });
+            } else {
+                this.messageDialogBoxService.show("ENTER_VALID_GROUP_ID", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         }
     }
 
@@ -665,10 +669,10 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             params.filename = this.domain.dmData.attachedDocuments[0].filename;
         }
         params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
+        params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
         this.dataService.saveOrUpdateDmDocument(params).then(data => {
             if (data.data.message && data.data.message != "AUTO_PROCESS") {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#warningMess").modal("show");
+                this.handleValidationErrors(data.data.message);
             } else if (data.data.dmDocument) {
                 if (!this.domain.dmData.dmRecord.dmsn) {
                     this.domain.dmResults.push(data.data.dmDocument);
@@ -685,7 +689,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                 // if (data.data.message && data.data.message === "AUTO_PROCESS") {
                 //     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
                 // }
-                if (this.relationDataEdited) {
+                if (this.domain.relationDataEdited) {
                     this.saveRelationChanges();
                 }
             }
@@ -718,6 +722,20 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             .then(data => {
                 return data.docTitle;
             });
+    }
+
+    warningClickOk() {
+        this.doFocus();
+    }
+
+    doFocus() {
+        if (this.focusId) { //set focus for validation.
+            let self = this;
+            setTimeout(function () {
+                $('#' + self.focusId).focus();
+                self.focusId = "";
+            }, 300);
+        }
     }
 }
 
