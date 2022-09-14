@@ -7571,6 +7571,7 @@ ALLOW_DM_CATEGORY_DROPDOWN_SELECTION=Allow DM Category dropdown selection
 WCA_COST_OF_QUALITY=WCA - Cost of Quality
 ALLOW_USER_TO_VIEW_ALL_TIME_CHARGES_AGAINST_A_WORK_ORDER=Allow user to view all Time Charges against a Work Order for this Security Group.
 DISABLE_SFE_CLOCK_ON_PROMPT=Auto-Clock prompt the user to clock on when selecting a Shop Floor function
+SFE_AUTO_CLOCK_DISABLED=Warning: removing the Auto-Clock prompt shall leave the responsibility of collecting Shop Floor time charges to the individual users. Do you wish to continue?
 SFE_CURRENT_WORK_ORDER_TOGGLE=Current Work Order Charges Only
 WEIGHTED_SCORE=Weighted Score
 ENABLE_LANGUAGE=Enable Language
