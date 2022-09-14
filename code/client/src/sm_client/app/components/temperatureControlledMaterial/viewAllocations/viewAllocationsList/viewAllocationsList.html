@@ -135,14 +135,12 @@
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vm.vari[0].REMAINING_ROOM_MINUTES}}</label>
-                        <input type="text" validate-number ng-model="vm.newRemainingRoomMinutes"
-                            onkeypress="return ((event.charCode > 47 && event.charCode < 58) && (this.value.length < 10));"
+                        <input type="text" validate-number min="0" max="9999999999" ng-model="vm.newRemainingRoomMinutes"
                             class="form-control" style="width:80%">
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vm.vari[0].REMAINING_COOLER_MINUTES}}</label>
-                        <input type="text" validate-number ng-model="vm.newRemainingCoolerMinutes" 
-                            onkeypress="return ((event.charCode > 47 && event.charCode < 58) && (this.value.length < 10))"
+                        <input type="text" validate-number min="0" max="9999999999" ng-model="vm.newRemainingCoolerMinutes" 
                             class="form-control" style="width:80%">
                     </div>
                 </div>
