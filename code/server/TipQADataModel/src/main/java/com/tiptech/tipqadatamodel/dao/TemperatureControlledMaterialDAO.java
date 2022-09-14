@@ -1,4 +1,4 @@
-// LINT_TAG CFB0DC1F5AECFBB3D92DE3EDC62B5960E99D633CB9F0B75C5217851F76CFC3DE
+// LINT_TAG 8B07FAC14A568E09C00A713AEB1B65D7F37C0CFA067609D6663EC363C1B2D926
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -482,7 +482,6 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return querySingle(TcmTransaction.class, conditions);
     }
 
-    @Transactional
     public void saveOrUpdateTcmTransactionRecord(TcmTransaction transactionRecord, boolean isRecordNew) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();

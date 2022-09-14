@@ -1,4 +1,4 @@
-// LINT_TAG F7E480BA0F2AE3B9B9C5BC2DDFA21C8ECD3B35EB51EDBA4F752832C306181C64
+// LINT_TAG 5D1E329C85EA4A87DA48E1A3C91F961DFA11BE3285A3E2904149DF189A542805
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1978,31 +1978,40 @@ public class TCMInventoryMasterService {
             ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByPk(materialAllocationPk);
 
             if(!isNull(imMaterialAllocation)) {
-                populateImMateAllocOfMassUpdateByNewValue(imMaterialAllocation, req);
+                boolean isUpdated = populateImMateAllocOfMassUpdateByNewValue(imMaterialAllocation, req);
                 populateResponseObjectOfMassUpdateByImMat(respObj, imMaterialAllocation);
-                tcmInventoryDAO.saveOrUpdateMaterialAllocation(imMaterialAllocation, false);
+                if(isUpdated) {
+                    tcmInventoryDAO.saveOrUpdateMaterialAllocation(imMaterialAllocation, false);
+                }
 
                 if(!isNull(imMaterialAllocation.getSnLowerLevelPk())){
                     SnLowerLevel snLowerLevel = itemDAO.getSnLowerLevelByPk(imMaterialAllocation.getSnLowerLevelPk());
                     if(!isNull(snLowerLevel) && !isNull(snLowerLevel.getSnLowerLevelExt())) {
+                        isUpdated = false;
                         if(!isNull(req.getNewShelfLifeExpirationDate())) {
                             snLowerLevel.getSnLowerLevelExt().setShelfLifeExpiration(req.getNewShelfLifeExpirationDate());
+                            isUpdated = true;
                         }
                         if( !isNull(req.getNewShelfLifeWipExpirationDate())) {
                             snLowerLevel.getSnLowerLevelExt().setShelfLifeWipExpiration(req.getNewShelfLifeWipExpirationDate());
+                            isUpdated = true;
                         }
-                        snLowerLevel.setWhoModified(userInfo.getLoginId());
-                        snLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
-                        traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(snLowerLevel);
+                        if(isUpdated){
+                            snLowerLevel.setWhoModified(userInfo.getLoginId());
+                            snLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
+                            traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(snLowerLevel);
+                        }
                     }
                 }
 
                 if(!isNull(imMaterialAllocation.getTransactionSn())){
                     TcmTransaction transactionRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(imMaterialAllocation.getTransactionSn(), buList);
                     if(!isNull(transactionRecord)){
-                        populateTcmTransOfMassUpdateByNewValue(transactionRecord, req);
+                        isUpdated = populateTcmTransOfMassUpdateByNewValue(transactionRecord, req);
+                        if(isUpdated) {
+                            temperatureControlledMaterialDAO.saveOrUpdateTcmTransactionRecord(transactionRecord, false);
+                        }
                         populateResponseObjectOfMassUpdateByTrans(respObj, transactionRecord);
-                        temperatureControlledMaterialDAO.saveOrUpdateTcmTransactionRecord(transactionRecord, false);
                     }
                 }
 
@@ -2020,7 +2029,7 @@ public class TCMInventoryMasterService {
         respObj.setRoomTemperatureExpirationDate(transactionRecord.getRoomTemperatureExpirationDate());
     }
 
-    public void populateTcmTransOfMassUpdateByNewValue(TcmTransaction transactionRecord, TCMViewAllocationMassUpdateRequestDTO req) {
+    public boolean populateTcmTransOfMassUpdateByNewValue(TcmTransaction transactionRecord, TCMViewAllocationMassUpdateRequestDTO req) {
         boolean isUpdated = false;
         if(!isNull(req.getNewRemainingRoomMinutes())) {
             transactionRecord.setRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
@@ -2042,6 +2051,7 @@ public class TCMInventoryMasterService {
             transactionRecord.setRevisedBy(userInfo.getLoginId());
             transactionRecord.setDateRevised(dateUtils.getCurrentUTCDate());
         }
+        return isUpdated;
     }
 
     public void populateResponseObjectOfMassUpdateByImMat(ViewAllocationDTO respObj, ImMaterialAllocation imMaterialAllocation){
@@ -2053,7 +2063,7 @@ public class TCMInventoryMasterService {
         respObj.setShelfLifeWipExpirationDate(imMaterialAllocation.getShelfLifeWipExpirationDate());
     }
 
-    public void populateImMateAllocOfMassUpdateByNewValue(ImMaterialAllocation imMaterialAllocation, TCMViewAllocationMassUpdateRequestDTO req){
+    public boolean populateImMateAllocOfMassUpdateByNewValue(ImMaterialAllocation imMaterialAllocation, TCMViewAllocationMassUpdateRequestDTO req){
         boolean isUpdated = false;
         if(!isNull(req.getNewCoolerExpirationDate())) {
             imMaterialAllocation.setCoolerExpirationDate(req.getNewCoolerExpirationDate());
@@ -2082,6 +2092,7 @@ public class TCMInventoryMasterService {
             imMaterialAllocation.setWhoModified(userInfo.getLoginId());
             imMaterialAllocation.setDateModified(dateUtils.getCurrentUTCDate());
         }
+        return isUpdated;
     }
     
     public GetPnByTcmInventoryResponseDTO getPartNumListByInventoryNum(TcmInventoryBaseReqDTO request){
