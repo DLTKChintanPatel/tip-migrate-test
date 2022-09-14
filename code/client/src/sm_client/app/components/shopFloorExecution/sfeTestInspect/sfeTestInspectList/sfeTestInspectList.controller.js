@@ -1,4 +1,4 @@
-// LINT_TAG 34B2B2D5FBD56269E28C33C4CA8CD4AE5FA7031439409FE626F14EA065344A78
+// LINT_TAG CDF1B5F9EAC4E1E479F4AFBEDA366D456F4B69A7C4B9EA6A9CF2CD2BA7097E5D
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -176,7 +176,9 @@ class SfeTestInspectListController extends SfeTestInspectController {
             this.performClockOn();
         } else {
             this.checkClockOn();
-            this.createTestInspect();
+            if (!this.skipCreatingTestInspect) {
+                this.createTestInspect();
+            }
         }
     }
 
@@ -187,6 +189,11 @@ class SfeTestInspectListController extends SfeTestInspectController {
     }
 
     checkClockOn () {
+        this.skipCreatingTestInspect = false;
+        if (!this.validateLessSerialNumerOnWorkOrder()) {
+            this.skipCreatingTestInspect = true;
+            return;
+        }
         this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
         angular.element( "#tiClockMessYesNo" ).modal( "show" );
     }

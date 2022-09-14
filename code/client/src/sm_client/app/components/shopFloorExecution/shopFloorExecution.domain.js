@@ -1,4 +1,4 @@
-// LINT_TAG BEEEA76144053312CF7C5326FCBBE23E80210E7139CCA66AAF4BBA5FCA84B0FE
+// LINT_TAG B0095C11BFFFAFE39811D763F31D889CAF0E5E1C4DF553B4DFED15482B2AEF4F
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -309,6 +309,12 @@ class ShopFloorExecutionDomain {
 
     setRevisionChangeWarningInitializationInProgress(inProgress) {
         this.revisionChangeWarningInitializationInProgress = inProgress;
+    }
+
+    getPreventionMessageForLessSerialOnAWorkOrder() {
+        let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", this.workOrderSerialNumbers ? this.workOrderSerialNumbers.length : 0);
+        message = message.replace("%2%", this.selectedWorkOrderData.orderQty);
+        return message;
     }
 
     static factory () {

@@ -1,4 +1,4 @@
-// LINT_TAG 5C5069688A473966BC2A44F9FB6123EEC473B72ED466C4659624B14FC1AD903D
+// LINT_TAG 559DDFB92B90567FDB14937E8753A784EAF70C4BB74DE4391BF909AD5BBFC133
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -953,6 +953,9 @@ class NcListController extends NonconformanceController {
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
                     this.doExtendChecks = true;
                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                        if (result.lessSerialValidationFailed) {
+                            return;
+                        }
                         this.alreadyWarnedForClockOn = true;
                         if ( result.clockedOn ) {
                             this.getClockState();
