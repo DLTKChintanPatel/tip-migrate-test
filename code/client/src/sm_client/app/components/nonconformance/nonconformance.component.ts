@@ -49,7 +49,6 @@ import { NcKeyDataDTO } from '../../common/dataservice/dto/ncKeyDataDTO.model';
 import Query from "devextreme/data/query"
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { NcTypeSetupDomain } from './ncAdministration/ncTypeSetup/ncTypeSetup.domain';
 import { NcCreateAndUpdateRequestDTO } from '../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model';
 import { StepOrderFindFormComponent, StepOrderFindFormEventType } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
@@ -212,9 +211,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
-    }
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.domain.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChild(StepOrderFindFormComponent) set stepOrderFindFormInit(element: StepOrderFindFormComponent) {
         this.domain.stepOrderFindForm.componentSetter(element)

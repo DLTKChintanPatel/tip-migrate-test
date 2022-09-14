@@ -14,6 +14,7 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { NcDiscrepancyComponent } from "./ncDiscrepancy.component";
 import { NcDiscrepancyState } from "./ncDiscrepancy.state";
+import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 
 @NgModule({
     imports: [
@@ -30,6 +31,7 @@ import { NcDiscrepancyState } from "./ncDiscrepancy.state";
         PartNumberFindFormModule,
         CorrectiveActionFindFormModule,
         ReassigneeFindFormModule,
+        DataSegmentFindFormModule,
         UIRouterModule.forChild({
           states: [
             NcDiscrepancyState

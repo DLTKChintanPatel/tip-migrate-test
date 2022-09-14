@@ -62,6 +62,7 @@ import { NcTaskPlanDTO } from "../../common/dataservice/dto/ncTaskPlanDTO.model"
 import { NcTaskPlanTemplateResponseDTO } from "../../common/dataservice/dto/ncTaskPlanTemplateResponseDTO.model";
 import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NcCreateAndUpdateRequestDTO } from "../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
+import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 
 
 export type NcLineItem = Ncline | NclineD | NclineC | NclineCls;
@@ -166,6 +167,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     } = {}
 	internalUser: boolean;
 	ncWorkflowUpdated: boolean = false;
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
 	constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
 		public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -1221,12 +1223,12 @@ export class NonconformanceCommonController extends BaseComponentController {
     updateRecordsToElementsRelation(): void {
         let elementSpecData: ElementSpecificDataDTO[] = [];
         for (let element in this.lookUpUIElementById) {
-            if (this.lookUpUIElementById[element].isCustomElement) {
+            if (this.lookUpUIElementById.get(element).isCustomElement) {
                 let spec: ElementSpecificDataDTO = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                spec.isLocked = this.lookUpUIElementById[element].isLocked ? "T" : "F";
-                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
+                spec.elementId = (this.lookUpUIElementById.get(element).elementId) as number;
+                spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                spec.isLocked = this.lookUpUIElementById.get(element).isLocked ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById.get(element).canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -1402,7 +1404,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     addDataSegment(): void {
-        this.domain.dataSegmentFindForm.loadComponent()
+        this.dataSegmentFindForm.loadComponent()
             .then(element => {
                 let findFormParams = {
                     "appliesTo": "NC"
@@ -1822,7 +1824,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     setCustomElementsReadOnlyLogic(isReadOnly: boolean): void {
         if (this.lookUpUIElementById) {
             for (var key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById[key] && this.lookUpUIElementById.get(key).isCustomElement) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
                     this.lookUpUIElementById.get(key).isReadOnly = isReadOnly;
                     if (this.lookUpUIElementById.get(key).elementType == 'attachmentbarWithTextarea') {
                         this.lookUpUIElementById.get(key).attachmentSettings.isViewOnly = isReadOnly;

@@ -971,7 +971,6 @@
 <tip-nc-subscription [vari]="vari" *ngIf="ncSubscriptionComponent.componentLoaded"></tip-nc-subscription>
 <tip-step-order-find-form [lang]="vari[0]" *ngIf="domain.stepOrderFindForm.componentLoaded" (onOkClicked)="domain.stepOrderOkClick($event)"></tip-step-order-find-form>
 <tip-serial-assign-find-form [lang]="vari[0]" [partNumValue]="" [woValue]="" *ngIf="serialAssignFindForm.componentLoaded" (onOkClicked)="serialAssignFindFormGridClickOK($event)"></tip-serial-assign-find-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="domain.dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"

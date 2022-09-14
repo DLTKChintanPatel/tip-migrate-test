@@ -39,6 +39,7 @@ import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusResponseDTO.model";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 
 @Component({
     selector: 'nc-cause-corrective-action',
@@ -50,6 +51,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element)
+    }
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     doProcessToNextStatus: boolean;
     assignToTemp: string;

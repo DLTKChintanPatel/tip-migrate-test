@@ -80,6 +80,7 @@ import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/nc
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -132,6 +133,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
+    }
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element)
     }
 
 	stateName: string;

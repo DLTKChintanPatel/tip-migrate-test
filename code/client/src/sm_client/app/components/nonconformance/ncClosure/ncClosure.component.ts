@@ -45,6 +45,7 @@ import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/doma
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 
 interface NcSerialClosure extends NcSerialMaster {
     serialNumber?: string;
@@ -72,7 +73,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element)
+    }
+
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsPopupView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
@@ -1921,4 +1925,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 	}
 	
 
+    // addDataSegment(): void {
+    //     this.dataSegmentFindForm.loadComponent()
+    //         .then(element => super.testAddDataSegment(element))
+    // }
 }

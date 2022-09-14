@@ -82,6 +82,7 @@ import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExt
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 
 interface NcSerialDisposition extends NcSerialMaster {
     serialNumber?: string;
@@ -154,7 +155,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element)
+    }
     
 	
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -1371,7 +1374,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     return el.id != element;
                 });
                 this.NCDrawerView.push(elmentToMove);
-                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+                this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
     }
@@ -1403,7 +1406,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.investigationAttachSettings.isViewOnly;
             for (let i = 0; i < this.NCDrawerView.length; i++) {
                 //this flag is needed to skip the validation of those which are moved to drawer
-                this.lookUpUIElementById[this.NCDrawerView[i].id].isHidden = true;
+                this.lookUpUIElementById.get(this.NCDrawerView[i].id).isHidden = true;
             }
         } else {
             setTimeout(() => this.enableDisableFields(), 0);

@@ -13,6 +13,7 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { NcDispositionComponent } from "./ncDisposition.component";
 import { NcDispositionState } from "./ncDisposition.state";
+import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 
 @NgModule({
     imports: [
@@ -28,6 +29,7 @@ import { NcDispositionState } from "./ncDisposition.state";
         TipZoomMemoFormModule,
         PartNumberFindFormModule,
         ReassigneeFindFormModule,
+        DataSegmentFindFormModule,
         UIRouterModule.forChild({
           states: [
             NcDispositionState

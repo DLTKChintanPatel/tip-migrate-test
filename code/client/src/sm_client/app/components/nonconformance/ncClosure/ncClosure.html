@@ -44,7 +44,7 @@
         </tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
-                connectWith="#NCDiscrepancyParentId .tipitem" 
+                connectWith="#NCClosureId .tipitem" 
                 className="row tipitem margin-betn-divs"
                 [(list)]="generalView"
                 [options]="sortableOptionsGeneralView"
@@ -60,7 +60,7 @@
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <tip-ui-sortable
-                connectWith="#NCDiscrepancyParentId .tipitem" 
+                connectWith="#NCClosureId .tipitem" 
                 className="row tipitem margin-betn-divs"
                 [(list)]="standardView"
                 [options]="sortableOptionsStandardView"
@@ -82,7 +82,7 @@
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <tip-ui-sortable
-                connectWith="#NCDiscrepancyParentId .tipitem" 
+                connectWith="#NCClosureId .tipitem" 
                 className="row tipitem margin-betn-divs"
                 [(list)]="popupView"
                 [options]="sortableOptionsPopupView"
@@ -443,3 +443,4 @@
 </div>
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

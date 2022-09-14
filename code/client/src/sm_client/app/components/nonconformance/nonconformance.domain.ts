@@ -21,7 +21,6 @@ import { NclineD } from '../../common/dataservice/domain/nclineD.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { StepOrderFindFormComponent } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
-import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { ExtendedNonconformanceDTO } from './nonconformanceCommon.controller';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
@@ -116,7 +115,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     parentNcData: Nonconform;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
-    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     stepOrderOkClick: Function;
     displayLabelID: {
         "supplier":     string;
