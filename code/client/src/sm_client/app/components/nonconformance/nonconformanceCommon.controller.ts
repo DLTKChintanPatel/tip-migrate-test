@@ -882,6 +882,8 @@ export class NonconformanceCommonController extends BaseComponentController {
                 }
             }
         }
+        elementToView.dataSourceName = (isForAuditTrail == true) ? 'auditCustomElementDataObj' : 'customElementData';
+        elementToView.dataSource = (isForAuditTrail == true) ? this.auditCustomElementDataObj : this.customElementData;
         elementToView.ngChangeEvent = this.dataModified.bind(this);
         elementToView.zoomMemoEvent = this.zoomMemoEvent.bind(this);
         elementToView.bindValue = element.elementId;
