@@ -1,4 +1,4 @@
-// LINT_TAG 24B885CF5FE3EB4EB1736D100BF54C7248BCDBC056411695C4C3586CED355FCE
+// LINT_TAG 90C622FF27C3195C5CA698A82F7C2630ABB47A0944AE014B4542D13560ACC0C2
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -85,6 +85,9 @@ class DmApprovalsController extends dmProcessController {
                 }
             }
         });
+        if (this.userData.restrictSupplier) {
+            this.getDefaultContacts(this.domain.dmData);
+        }
         this.applyMenuItemAccess();
         this.setApprovalData();
     }

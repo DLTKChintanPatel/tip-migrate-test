@@ -12,6 +12,7 @@ class AuditProcessDomain {
         this.locationCodes = [];
         this.fracasIdentifierList = [];
         this.factoryCodes = [];
+        this.defaultContacts = [];
         this.currentAuditRecordIndex = 0;
         this.lockedSn = 0;
         this.amPwadmin = null;

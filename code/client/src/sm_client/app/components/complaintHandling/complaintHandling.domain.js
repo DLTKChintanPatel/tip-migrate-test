@@ -25,6 +25,7 @@ class ComplaintHandlingDomain {
         this.reassignEnabled = false;
         this.lockedChsn = 0;
         this.allAttachmentBarSettings = [];
+        this.defaultContacts = [];
         this.shouldAutoAllocateSerial = false;
     }
 

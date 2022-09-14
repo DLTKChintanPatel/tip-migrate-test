@@ -1,4 +1,4 @@
-// LINT_TAG 8F157EB9F8B247EA22602BF8C97A5EDC5373385EE7D184C973167B37E44F3AF5
+// LINT_TAG F5FFE249FC0961E5CAA8D874EDD984B90BD0F2127C6B53D1B05BD2EB1846445
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11185,6 +11185,13 @@ class DataService {
 
     getIpAssteRecordedHistList(params) {
         return this.doPut('ip/assetsRecordedHistList', params, true);
+    }
+    getAgentsAdministrationInfo(params) {
+        return this.doPut('interface/getAgentsAdministrationInfo', params);
+    }
+
+    saveAgentsAdministrationInfo(params) {
+        return this.doPut('interface/saveAgentsAdministrationInfo', params);
     }
 
     static factory($q, $http, restService) {

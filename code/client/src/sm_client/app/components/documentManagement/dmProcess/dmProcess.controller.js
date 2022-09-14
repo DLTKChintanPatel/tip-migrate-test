@@ -64,6 +64,7 @@ class dmProcessController extends ComponentController {
         }
         this.domain.userHasViewAccessDmType = this.getUserHasViewAccess(this);
         this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
 
         super.activate();
         let self = this;
@@ -1776,11 +1777,48 @@ class dmProcessController extends ComponentController {
         angular.element("#reassignCommentsModal").modal("show");
     }
 
+    getDefaultContacts( dmData) {
+        if ( dmData && dmData.suppliers && dmData.suppliers.length > 0 ) {
+            let params = {
+                "supplier":     dmData.suppliers[0].supplier,
+                "siteCode":     this.isNullOrEmpty( dmData.suppliers[0].siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : dmData.suppliers[0].siteCode,
+                "businessUnit": dmData.suppliers[0].businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessCm').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+
     assigneeLoginIdFindForm() {
         this.domain.findFormLoaded.tipreassigneefindform = true;
+        let supplierRestObj = null;
+        if (this.userData.restrictSupplier) {
+            let supplier = null;
+            let siteCode = null;
+            if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
+                supplier =  this.domain.dmData.suppliers[0].supplier;
+                siteCode =  this.domain.dmData.suppliers[0].siteCode;
+            }
+            if (this.userData.businessUnitObj && this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, supplier, siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+            } else {
+                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, supplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+            }
+        }
         this.timeout(() => {
             angular.element("#findAssigneeModel").modal("show");
-            openReassignModal("DM", this, "DM");
+            openReassignModal("DM", this, "DM", false, supplierRestObj);
         }, 0);
     }
 

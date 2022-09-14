@@ -15,8 +15,8 @@ var viewLoginIdOnly = false;
 var multiSelect = false;
 var isApproval = false;
 var funcModule = "";
-var supplier = "";
-var siteCode = "";
+var supplier = null;
+var siteCode = null;
 var includeInternalContact = false;
 var timeout;
 var thisScope;
@@ -987,6 +987,8 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     parentScope = pageScope;
     fromModuleScreen = fromModule;
     isApproval = false;
+    includeInternalContact = false;
+    showNoInternalContactsHint = false;
     funcModule = fromModule;
     thisScope.personOnlyFindForm = false;
     if (pageScope.userData.restrictSupplier) {
@@ -994,6 +996,8 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
         defaultContacts = pageScope.domain.defaultContacts;
         if (defaultContacts && defaultContacts.length > 0) {
             selectContact = defaultContacts[0].id;
+        } else {
+            thisScope.showNoInternalContactsHint = true;
         }
     }
     if (supplierRestObj) {
@@ -1082,6 +1086,7 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
 export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly, selectionModeMultiple, supplierRestObj) {
     parentScope = pageScope;
     fromModuleScreen = fromModule;
+    includeInternalContact = false;
     isApproval = true;
     switch (fromModule) {
         case "NC_APPROVALS":
