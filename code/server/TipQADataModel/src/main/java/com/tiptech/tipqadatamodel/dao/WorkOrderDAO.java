@@ -1434,9 +1434,9 @@ public class WorkOrderDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql);
         if (allowQueryLbu) {
             query.setParameter("businessUnit", businessUnit);
-        } else {
-            query.setParameter("businessUnitList", businessUnitList);
         }
+        query.setParameter("businessUnitList", businessUnitList);
+
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
 //        query.setParameter("planNumber", planNumber);
