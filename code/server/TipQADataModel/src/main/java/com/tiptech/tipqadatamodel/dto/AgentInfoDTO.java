@@ -112,7 +112,9 @@ public class AgentInfoDTO {
         this.agentOptions = jsonToTypeOptions(AgentOptions.class, this.agentOptionsString);
         this.revisedBy = (String)queryResult[13];
         this.dateRevised = (Date)queryResult[14];
-        this.enableAgent = (String) queryResult[15];
+        if (queryResult.length > 15) {
+            this.enableAgent = (String) queryResult[15];
+        }
         if (queryResult.length > 16) {
             this.mrpVersion = (String)queryResult[16];
         }
