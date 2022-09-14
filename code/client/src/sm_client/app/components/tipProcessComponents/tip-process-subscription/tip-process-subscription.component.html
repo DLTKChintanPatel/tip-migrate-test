@@ -55,7 +55,7 @@
 
 <ng-template #loginEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onLoginCellValueChanged(options, $event)" [inputAttr]="{'style': 'text-transform: lowercase'}">
+        <dx-text-box [readOnly]="parentInfo.allowSubscribeAllLogin != 'T'" [value]="options.value" [maxLength]="8" (onValueChanged)="onLoginCellValueChanged(options, $event)" [inputAttr]="{'style': 'text-transform: lowercase'}">
         </dx-text-box>
         <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
     </div>

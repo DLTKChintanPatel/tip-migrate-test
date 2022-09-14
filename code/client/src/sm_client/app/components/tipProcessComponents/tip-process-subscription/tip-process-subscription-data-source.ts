@@ -3,6 +3,7 @@ import { SubscriptionParentInfo } from "./tip-process-subscription.component";
 
 export interface SubscriptionRelationRecord {
     loginid?: string;
+    loginId?: string
     businessUnit?: string;
     dateModified?: string;
     whoModified?: string;

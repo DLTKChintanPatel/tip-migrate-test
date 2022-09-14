@@ -71,6 +71,7 @@ import { NCTypeTaskPLanTemplateRequestDTO } from '../../common/dataservice/dto/n
 import { NcTypeTaskPlanTemplate } from '../../common/dataservice/domain/ncTypeTaskPlanTemplate.model';
 import { NcSubscriptionInfoDTO } from '../../common/dataservice/dto/ncSubscriptionInfoDTO.model';
 import { NcProcessReport } from '../../common/dataservice/domain/ncProcessReport.model';
+import { NcSubscriptionComponent } from './nc-subscription/nc-subscription.component';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -213,7 +214,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.auditTrailComponent.componentSetter(element);
     }
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.domain.dataSegmentFindForm.componentSetter(element)
+        this.domain.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChild(StepOrderFindFormComponent) set stepOrderFindFormInit(element: StepOrderFindFormComponent) {
         this.domain.stepOrderFindForm.componentSetter(element)
@@ -224,6 +225,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element)
+    }
+    
+    ncSubscriptionComponent = new LazyLoadedChildHelper<NcSubscriptionComponent>();
+    @ViewChild(NcSubscriptionComponent) set ncSubscriptionComponentInit(element: NcSubscriptionComponent) {
+        this.ncSubscriptionComponent.componentSetter(element);
     }
     constructor(public dataService: DataService, public uiRouter: UIRouter,
         public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -3193,5 +3199,16 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (selectedRow[0] && selectedRow[0].serialnum) {
             this.domain.updateTcModalRecord.replaceSerialNumber = selectedRow[0].serialnum;
         }
+    }
+
+    showNcSubscription() {
+        this.ncSubscriptionComponent.loadComponent()
+            .then(element => {
+                element.openNcSubscriptionPrompt(
+                    this.domain.getNcData().ncRecord,
+                    this.domain.getPwAdmin(),
+                    this.domain.supplierRestrictionObj.supplierRestricted
+                );
+            });
     }
 }

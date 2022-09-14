@@ -60,7 +60,7 @@
             <button class="btn btn-sm btn-primary" type="button" name="button" (click)="splitNcPrompt()" [disabled]="!isSplitEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].SPLIT_NC}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].PO_DISTRIBUTION}}" (click)="getPurchasingDetailInfo() || ncStatus == 'VD'" [disabled]="!isPurchasingDetailEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].PO_DISTRIBUTION}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse() || !domain.relatedNcTypeAllowsEdit" (click)="reverseNc()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
-            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!allowSubscription() || domain.headerInfo.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit" (click)="showNcSubscription()">{{vari[0].SUBSCRIPTION}}</button> -->
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!allowSubscription() || domain.headerInfo.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit" (click)="showNcSubscription()">{{vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].MODIFY_KEY_DATA}}" [disabled]="!allowModifyKeyData() || !domain.relatedNcTypeAllowsEdit" (click)="showModifyKeyData()">{{vari[0].MODIFY_KEY_DATA}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="domain.headerInfo.ncStatus == 'VD' && openWorkflowModal()">{{vari[0].WORKFLOW}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openNcLetterModal()" >{{vari[0].LINE_LETTER_DETAILS}}</button>
@@ -968,6 +968,7 @@
 <tip-sfe-clock [lang]="vari[0]"></tip-sfe-clock>
 
 
+<tip-nc-subscription [vari]="vari" *ngIf="ncSubscriptionComponent.componentLoaded"></tip-nc-subscription>
 <tip-step-order-find-form [lang]="vari[0]" *ngIf="domain.stepOrderFindForm.componentLoaded" (onOkClicked)="domain.stepOrderOkClick($event)"></tip-step-order-find-form>
 <tip-serial-assign-find-form [lang]="vari[0]" [partNumValue]="" [woValue]="" *ngIf="serialAssignFindForm.componentLoaded" (onOkClicked)="serialAssignFindFormGridClickOK($event)"></tip-serial-assign-find-form>
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="domain.dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

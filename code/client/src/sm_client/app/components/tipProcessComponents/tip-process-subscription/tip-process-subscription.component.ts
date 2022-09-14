@@ -37,6 +37,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
     @Input() headerTitle: string;
     @Input() gridContainer: string;
     @Input() gridGenericName: string;
+    @Input() loginIdFieldName: string = 'loginid';
     @Input() dataSource: TipProcessSubscriptionDataSource<SubscriptionRelationRecord, SubscriptionParentInfo>;
     enums = new Enums();
     processSubscriptionGridHelper: GridHelper
@@ -132,7 +133,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
-                "dataField": 'loginid',
+                "dataField": this.loginIdFieldName,
                 "caption":   lang.LOGIN_ID,
                 "cellTemplate": 'loginViewTemplate',
                 "editCellTemplate": 'loginEditTemplate'
@@ -292,7 +293,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
             if (e.parentType === 'dataRow') {
                 if ( this.modified && !this.dataSource.areSameRecord(e.row.data, this.modifiedRow) ) {
                     e.editorOptions.disabled = true;
-                } else if (e.dataField === 'loginid') {
+                } else if (e.dataField === this.loginIdFieldName) {
                     if (this.parentInfo.allowSubscribeAllLogin != 'T') {
                         e.editorOptions.disabled = true;
                     } else {
@@ -353,7 +354,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         options.setValue(e.value ? e.value.toLowerCase() : '');
         this.modified = true;
         this.modifiedRow = lodash.cloneDeep(this.currentGridResults[this.currentSubscriptionIndex]);
-        this.modifiedRow.loginid = e.value ? e.value.toLowerCase() : '';
+        this.modifiedRow[this.loginIdFieldName] = e.value ? e.value.toLowerCase() : '';
         this.getLoginIdAdditionalValues(e.value.toLowerCase());
     }
 
@@ -423,7 +424,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                     this.savedRow = lodash.cloneDeep(this.processSubscriptionGridData[index]);
                 }
             }
-            this.processSubscriptionGridData[index].loginid = rows[0].loginId;
+            this.processSubscriptionGridData[index][this.loginIdFieldName] = rows[0].loginId;
             this.processSubscriptionGridData[index].email = rows[0].email;
             this.processSubscriptionGridData[index].phone = rows[0].phone;
             this.processSubscriptionGridData[index].phoneExtension = rows[0].phoneExtension;
@@ -483,7 +484,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         if (!this.modified) {
             if (this.parentInfo.allowSubscribeAllLogin != 'T') {
                 for (let row of this.processSubscriptionGridData) {
-                    if (this.userData.loginId === row.loginid) {
+                    if (this.userData.loginId === row[this.loginIdFieldName]) {
                         return false;
                     }
                 }
@@ -501,7 +502,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                 if (keys.length > 0 && this.parentInfo.allowSubscribeAllLogin != 'T') {
                     let index = dataGrid.getRowIndexByKey(keys[0]);
                     let row = this.currentGridResults[index];
-                    return row && row.loginid === this.userData.loginId;
+                    return row && row[this.loginIdFieldName] === this.userData.loginId;
                 }
                 return keys.length > 0;
             }
@@ -510,7 +511,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
     }
 
     canSaveSubscription () {
-        return this.modified && this.modifiedRow.loginid;
+        return this.modified && this.modifiedRow[this.loginIdFieldName];
     }
 
     canCancelSubscription () {
@@ -522,6 +523,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         let newSubscriptionRecord: SubscriptionRelationRecord = {
             "subscriptionIdent":         '',
             "loginid":                   this.parentInfo.allowSubscribeAllLogin != 'T' ? this.userData.loginId : '',
+            "loginId":                   this.parentInfo.allowSubscribeAllLogin != 'T' ? this.userData.loginId : '',
             "firstName":                 '',
             "lastName":                  '',
             "deptNum":                   '',
@@ -547,7 +549,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         setTimeout(() => {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.currentGridResults.length - 1), false);
             if (this.parentInfo.allowSubscribeAllLogin != 'T') {
-                this.getLoginIdAdditionalValues(newSubscriptionRecord.loginid);
+                this.getLoginIdAdditionalValues(newSubscriptionRecord[this.loginIdFieldName]);
             }
         }, 200);
     }
@@ -560,7 +562,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                 this.userData.businessUnit)
             .then(data => {
                 if (data) {
-                    let index = this.processSubscriptionGridData.findIndex(item => item.loginid === this.modifiedRow.loginid);
+                    let index = this.processSubscriptionGridData.findIndex(item => item[this.loginIdFieldName] === this.modifiedRow[this.loginIdFieldName]);
                     if (index != -1) {
                         this.processSubscriptionGridData[index] = data;
                     }

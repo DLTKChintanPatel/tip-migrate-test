@@ -26,6 +26,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import { NcApprovalsModule } from "./ncApprovals/ncApprovals.module";
 import { NcClosureModule } from "./ncClosure/ncClosure.module";
 import { NcTaskPlanModule } from "./ncTaskPlan/ncTaskPlan.module";
+import { NcSubscriptionModule } from "./nc-subscription/nc-subscription.module";
 
 @NgModule({
     imports: [
@@ -53,6 +54,7 @@ import { NcTaskPlanModule } from "./ncTaskPlan/ncTaskPlan.module";
         NcApprovalsModule,
         NcClosureModule,
         NcTaskPlanModule,
+        NcSubscriptionModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState
