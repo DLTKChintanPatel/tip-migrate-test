@@ -8647,6 +8647,10 @@ class DataService {
         return this.doPut('im/getViewAllocationQueryList', params);
     }
 
+    massUpdateViewAllocationList(params) {
+        return this.doPut('im/massUpdateViewAllocationList', params);
+    }
+
     saveOrUpdateInventory(params) {
         return this.doPut('tcm/saveOrUpdateInventory', params);
     }
