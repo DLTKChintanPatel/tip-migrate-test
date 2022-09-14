@@ -157,7 +157,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.domain.clear();
             this.domain.setNcType(this.ncTypeSetupDomain.ncType);
             this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
-            this.setLanguageFromUiConfiguration();
         }
         
         this.setIsStatusViewOnly(false);
@@ -219,6 +218,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         }
         this.setEditorConfigForStandardCls();
+        if (this.stateName.includes('nctypesetupuiconfig')) {
+            this.setLanguageFromUiConfiguration();
+        }
     }
 
     setLanguageFromUiConfiguration(): void {

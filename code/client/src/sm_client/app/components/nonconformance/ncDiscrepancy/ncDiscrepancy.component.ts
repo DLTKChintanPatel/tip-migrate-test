@@ -342,7 +342,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.domain.clear();
             this.domain.setNcType(this.ncTypeSetupDomain.ncType);
             this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
-            this.setLanguageFromUiConfiguration();
         }
         this.initAttachmentBars();
 
@@ -404,6 +403,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCDiscrepancyParentId", false);
+        }
+
+        if (this.stateName.includes('nctypesetupuiconfig')) {
+            this.setLanguageFromUiConfiguration();
         }
         this.loadData();    
 	}

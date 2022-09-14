@@ -141,9 +141,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (this.uiRouter.globals.params.reverse) {
             this.handleReverse();
         }
-		if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("NCCauseParentId", false);
-        }
 	}
 	
 	ngOnDestroy(): void {
@@ -151,7 +148,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	}
 	
 	ngAfterViewInit(): void {
-		
+        if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("NCCauseParentId", false);
+        }
         this.setIsStatusViewOnly(false);
         this.loadData();
 	}

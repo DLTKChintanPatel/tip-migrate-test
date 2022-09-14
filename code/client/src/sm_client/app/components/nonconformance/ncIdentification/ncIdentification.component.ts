@@ -475,7 +475,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     setLanguageFromUiConfiguration(): void {
-        const lang = lodash.get(this, "nctypesetupdomain.localizationService.modifiedLang", null);
+        const lang = lodash.get(this, "ncTypeSetupDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }

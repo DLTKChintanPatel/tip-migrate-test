@@ -367,7 +367,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.domain.clear();
             this.domain.setNcType(this.ncTypeSetupDomain.ncType);
             this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
-            this.setLanguageFromUiConfiguration();
         }
 		
         this.getDefectCodes().then(data => {
@@ -447,6 +446,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.setEditorConfigForActionNeededMemoAudit();
         this.setEditorConfigForActionTakenMemoAudit();
         this.setEditorConfig();
+        if (this.stateName.includes('nctypesetupuiconfig')) {
+            this.setLanguageFromUiConfiguration();
+        }
         
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCDispositionId", false);
