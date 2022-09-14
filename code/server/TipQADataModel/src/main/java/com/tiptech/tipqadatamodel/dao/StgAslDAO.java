@@ -1,4 +1,4 @@
-// LINT_TAG 249502DEE94D4063A6B4691DBE41E2578F71612E4F4B5279F6CAE96B4DADD646
+// LINT_TAG 803E61073F2959B9CD43E451028730AF8313FF2BA2954AE391AE5F4B8BB77BF0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -93,6 +93,7 @@ public class StgAslDAO  {
                 tx.commit();
                 
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved asl: "+  asl.getId());
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: "+  asl);
                     
                 response = true;
             }

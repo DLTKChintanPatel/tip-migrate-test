@@ -1,4 +1,4 @@
-// LINT_TAG 1C38C617CE83DC850365F98BD165FC64DD1783859C07C31025E291C4441FCD2A
+// LINT_TAG 8D92BC650C1DA79454C45CC771967494B81DCE0BF110A68847A7E6DC16A503A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -592,8 +592,8 @@ public class SpcDAO extends BaseDAO {
         if (!isNull(request.getSessionSn())) {
             sb.append("      AND S.SESSION_SN = :sessionSn\n");
         }
-        if (!isNull(request.getCritSn())) {
-            sb.append("      AND N.CRIT_SN = :critSn\n");
+        if (request.getCritSn() != null && !request.getCritSn().isEmpty()) {
+            sb.append("      AND N.CRIT_SN IN (:critSn)\n");
         }
         if (!isNullorEmpty(request.getWorkOrder())) {
             if (request.getWorkOrder().contains("%") || request.getWorkOrder().contains("_")) {
@@ -666,7 +666,7 @@ public class SpcDAO extends BaseDAO {
         if (!isNull(request.getSessionSn())) {
             query.setParameter("sessionSn", request.getSessionSn());
         }
-        if (!isNull(request.getCritSn())) {
+        if (request.getCritSn() != null && !request.getCritSn().isEmpty()) {
             query.setParameter("critSn", request.getCritSn());
         }
         if (!isNullorEmpty(request.getWorkOrder())) {
@@ -851,7 +851,8 @@ public class SpcDAO extends BaseDAO {
         sb.append("       " + eitherOr + "(C.ATTACHMENT_GRP, CC.ATTACHMENT_GRP) AS ATTACHMENT_GRP, \n");
         sb.append("       WR.XBAR_9_SUCC_IN_ZONE_C AS XBAR_9_SUCC_IN_ZONE_C, \n");
         sb.append("       WR.RANGE_9_SUCC_IN_ZONE_C AS RANGE_9_SUCC_IN_ZONE_C, \n");
-        sb.append("       CC.CRIT_CODE AS CRIT_CODE2\n");
+        sb.append("       CC.CRIT_CODE AS CRIT_CODE2, \n");
+        sb.append("       S.WORK_CENTER AS WORK_CENTER\n");
         sb.append("FROM SPC_SESSION S LEFT JOIN SPC_RESULT R ON\n");
         sb.append("         S.BUSINESS_UNIT = R.BUSINESS_UNIT\n");
         sb.append("     AND S.SESSION_SN = R.SESSION_SN\n");
@@ -870,8 +871,8 @@ public class SpcDAO extends BaseDAO {
         if (!isNull(request.getSessionSn())) {
             sb.append("      AND S.SESSION_SN = :sessionSn\n");
         }
-        if (!isNull(request.getCritSn())) {
-            sb.append("      AND R.CRIT_SN = :critSn\n");
+        if (request.getCritSn() != null && !request.getCritSn().isEmpty()) {
+            sb.append("      AND R.CRIT_SN IN (:critSn)\n");
         }
         if (!isNullorEmpty(request.getWorkOrder())) {
             if (request.getWorkOrder().contains("%") || request.getWorkOrder().contains("_")) {
@@ -937,13 +938,22 @@ public class SpcDAO extends BaseDAO {
         if (!isNull(request.getStepOrderSub())) {
             sb.append("      AND X.STEP_ORDER_SUB = :stepOrderSub\n");
         }
+        if (!isNullorEmpty(request.getWorkCenter())) {
+            if (request.getWorkCenter().contains("%") || request.getWorkCenter().contains("_")) {
+                if (!"%".equals(request.getWorkCenter())) {
+                    sb.append("      AND S.WORK_CENTER LIKE :workCenter\n");
+                }
+            } else {
+                sb.append("      AND S.WORK_CENTER = :workCenter\n");
+            }
+        }
         sb.append("ORDER BY R.RESULT_ID\n");
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnits", businessUnits);
         if (!isNull(request.getSessionSn())) {
             query.setParameter("sessionSn", request.getSessionSn());
         }
-        if (!isNull(request.getCritSn())) {
+        if (request.getCritSn() != null && !request.getCritSn().isEmpty()) {
             query.setParameter("critSn", request.getCritSn());
         }
         if (!isNullorEmpty(request.getWorkOrder()) && !"%".equals(request.getWorkOrder())) {
@@ -978,6 +988,9 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNull(request.getStepOrderSub())) {
             query.setParameter("stepOrderSub", request.getStepOrderSub());
+        }
+        if (!isNull(request.getWorkCenter())) {
+            query.setParameter("workCenter", request.getWorkCenter());
         }
         if (limit > 0) {
             query.setMaxResults(limit);
@@ -1076,6 +1089,7 @@ public class SpcDAO extends BaseDAO {
                 if(isNull(dto.getCritCode())) {
                     dto.setCritCode((String) result[75]);
                 }
+                dto.setWorkCenter((String) result[76]);
                 response.add(dto);
             }
             return response;

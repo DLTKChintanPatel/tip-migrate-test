@@ -75,6 +75,11 @@
         <property name="agentServer" type="string">
             <column length="64" name="AGENT_SERVER"/>
         </property>
+        <property name="sfeClockOnAutoPrompt" type="string">
+            <column length="1" name="SFE_CLOCK_ON_AUTO_PROMPT" default="'T'">
+                <comment>Allow user to disable the clock on prompt's when performing tasks within Shop Floor Execution module.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

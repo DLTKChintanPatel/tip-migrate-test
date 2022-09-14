@@ -1,4 +1,4 @@
-// LINT_TAG 25E9C71405C8D109F24D7CB865749561147B1010C96716D944A4B2D876118460
+// LINT_TAG 3B169C51B917B48390BA935632FED77426C11EB4FDE9E3B23297DE152525FFC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -15,14 +15,15 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
-import org.hibernate.Transaction;
-import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgDepartmentDAO")
 @Transactional
@@ -88,6 +89,8 @@ public class StgDepartmentDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Department record: " + stgDepartment.getDeptCode(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved record Detail: " + stgDepartment, logs);
             }
             response = true;
         } catch (Exception e) {
