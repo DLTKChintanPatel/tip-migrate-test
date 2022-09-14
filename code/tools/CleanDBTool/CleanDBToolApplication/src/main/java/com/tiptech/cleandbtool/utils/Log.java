@@ -1,3 +1,4 @@
+// LINT_TAG B178995EAC14A178A3A1D69861E3903939CFF1C1831617AAD6BA27156C846B40
 package com.tiptech.cleandbtool.utils;
 
 
@@ -19,6 +20,9 @@ public class Log {
         text = "  "+ text+"\n";
         (new Thread() {
             public void run(String text) {
+                if (exc != null) {
+                    text += "\n" + ExceptionUtils.getStackTrace(exc);
+                }
                 executingController.updateDetailsLogScreen(text);
                 String currentDate = dateFormatter.format(new Date());
                 String logFolderPath = Utils.getAppdataDirectory() +"\\Logs";
@@ -36,9 +40,6 @@ public class Log {
                 File logFile = new File(logFilePath);
                 try {
                     BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(logFile, logFile.exists()));
-                    if (exc != null) {
-                        text += "\n" + ExceptionUtils.getStackTrace(exc);
-                    }
                     if(logFile.exists()) {
                         bufferedWriter.append(text);
                     }

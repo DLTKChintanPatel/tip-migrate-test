@@ -1,4 +1,4 @@
-// LINT_TAG DCCA19A94DA84E980B8BABAB087762D390BF7C217C0DD2DC5105C9421A96E372
+// LINT_TAG C1CFD66E3B715C772E8294BB9E2CD4C91EA038C497221C214874BB02DC4BA3EE
 package com.tiptech.cleandbtool.repositories;
 
 import com.tiptech.cleandbtool.controllers.LogDetailForDataConversion;
@@ -27,7 +27,7 @@ public class DataConversionToolRepository {
     public List<String> getBusinessUnitList() throws Exception {
         List<String> businessUnitList = new ArrayList<>();
         Connection connection = databaseConnection.makeConnection(connectionSettings);
-        String sqlQuery = "SELECT DISTINCT gbu.BUSINESS_UNIT FROM G_BUSINESS_UNIT gbu \n";
+        String sqlQuery = "SELECT DISTINCT gbu.BUSINESS_UNIT FROM G_BUSINESS_UNIT gbu";
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
@@ -63,12 +63,12 @@ public class DataConversionToolRepository {
             while (rs.next()) {
                 rowCount = rs.getInt("TOTAL");
             }
-            LogDetailForDataConversion.appendLog("Completed: Checking if original value exists in base table: " + tableName);
+            LogDetailForDataConversion.appendLog("Completed: Checking if original value exists in base table: " + tableName + "\n");
             connection.close();
         } catch (Exception e) {
             e.printStackTrace();
             LogDetailForDataConversion.appendLog(e.getMessage(), e);
-            LogDetailForDataConversion.appendLog("Failed: Checking if original value exists in base table: " + tableName);
+            LogDetailForDataConversion.appendLog("Failed: Checking if original value exists in base table: " + tableName + "\n");
             connection.close();
         }
         return rowCount;
@@ -76,9 +76,14 @@ public class DataConversionToolRepository {
 
     public String getWhereConditionSqlString(List<String> columnNames, List<String> conditionValues) {
         int idx = 0;
+        int numberOfCol = columnNames.size();
         StringBuilder sb = new StringBuilder();
         for (String column : columnNames) {
-            sb.append(String.format(" AND %s = %s\n", column, "\'" + conditionValues.get(idx++) + "\'"));
+            if (idx == numberOfCol - 1) {
+                sb.append(String.format("  AND %s = %s", column, "\'" + conditionValues.get(idx++) + "\'"));
+            } else {
+                sb.append(String.format("  AND %s = %s\n", column, "\'" + conditionValues.get(idx++) + "\'"));
+            }
         }
         return sb.toString();
     }
@@ -87,12 +92,12 @@ public class DataConversionToolRepository {
         int idx = 0;
         int numberOfCol = columnNames.size();
         StringBuilder sb = new StringBuilder();
-        sb.append(" SET");
+        sb.append("  SET");
         for (String column : columnNames) {
             if (idx == numberOfCol - 1) {
-                sb.append(String.format(" %s = %s\n", column, "\'" + newValues.get(idx++) + "\'"));
+                sb.append(String.format("  %s = %s\n", column, "\'" + newValues.get(idx++) + "\'"));
             } else {
-                sb.append(String.format(" %s = %s,\n", column, "\'" + newValues.get(idx++) + "\'"));
+                sb.append(String.format("  %s = %s,\n", column, "\'" + newValues.get(idx++) + "\'"));
             }
         }
         return sb.toString();
@@ -113,7 +118,7 @@ public class DataConversionToolRepository {
                  dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(logString);
                  executeUpdateWithNewValues(statement, tableName, columnNames,
                          originalValues, newValues, businessUnit);
-                 dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Completed: " + logString);
+                 dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Completed: " + logString + "\n");
              }
              connection.commit();
              connection.close();
@@ -131,7 +136,7 @@ public class DataConversionToolRepository {
             }
             String rollBackLog = getRollbackLogString(originalValues, newValues);
             dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Failed: " + logString);
-            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(rollBackLog);
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(rollBackLog + "\n");
             failedLogsToAppendEndOfLogFile.add(rollBackLog);
         }
     }
@@ -141,7 +146,7 @@ public class DataConversionToolRepository {
                                             String businessUnit) throws SQLException {
         String updateQuery = "UPDATE :tableName\n" +
                 getSetSqlString(columnNames, newValues) +
-                " WHERE BUSINESS_UNIT = :businessUnit " +
+                "  WHERE BUSINESS_UNIT = :businessUnit " +
                 getWhereConditionSqlString(columnNames, conditionValues);
 
         updateQuery = updateQuery.replaceAll(":tableName", tableName);
