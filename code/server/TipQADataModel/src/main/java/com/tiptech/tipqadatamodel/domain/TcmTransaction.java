@@ -1,4 +1,4 @@
-// LINT_TAG 1B0CD9615E25A64BE59B0C86254ABDD0229C262259C7EA122D56C2EC8DC23FA4
+// LINT_TAG 4A1FB40BD6678444487487BD379378E03727C984BC607E71DC9C040835690E89
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -58,6 +58,9 @@ public class TcmTransaction extends DomainBase {
     private String stockRoomLocation;
     private String partNumber;
     private String workOrder;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date shelfLifeWipExpirationDate;
 
     public TcmTransaction() {
     }
@@ -348,5 +351,13 @@ public class TcmTransaction extends DomainBase {
 
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
+    }
+
+    public Date getShelfLifeWipExpirationDate() {
+        return shelfLifeWipExpirationDate;
+    }
+
+    public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
+        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
     }
 }
