@@ -75,6 +75,7 @@ class ComplaintHandlingController extends ComponentController {
             this.initLanguage($timeout);
         }
 
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         this.processParams = {};
 
         super.activate();
@@ -1292,13 +1293,21 @@ class ComplaintHandlingController extends ComponentController {
         this.chRecord = (this.domain.chData && this.domain.chData.chRecord) ? this.domain.chData.chRecord : this.chRecord;
         this.chType = (this.domain.chData && this.domain.chData.chTypeObject) ? this.domain.chData.chTypeObject : this.chType;
         if (!this.isNullOrEmpty(this.chRecord.chsn)) {
-            if (this.userData.restrictSupplier && this.defaultContacts.length == 0) {
+            if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0) )  {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessCh').modal('show');
             } else {
                 this.lockCh(this.chRecord.chsn).then (data =>{
                     if (this.chRecord.chsn == this.domain.lockedChsn && !this.domain.lockedByOther) {
+                        let supplierRestObj = null;
                         this.domain.findFormLoaded.tipreassigneefindform = true;
+                        if (this.userData.restrictSupplier) {
+                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.chRecord.chSupplier, this.chRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            } else {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.chRecord.chSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            }
+                        }
                         setTimeout(() => {
                             angular.element('#reassignModel').modal('show');
                             openReassignModal(this.chType, this, "CH",  this.domain.getPwadmin().allowReassignEmailCc == 'T');

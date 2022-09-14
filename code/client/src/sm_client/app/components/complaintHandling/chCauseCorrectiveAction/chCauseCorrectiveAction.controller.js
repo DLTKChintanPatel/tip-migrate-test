@@ -47,7 +47,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
 
             this.setLanguageFromUiConfiguration();
         }
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.hasDependency = true;
         this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
         this.setIsStatusViewOnly( false );
@@ -1181,9 +1181,9 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                     angular.element( '#warningMessChCause' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        self.defaultContacts[0] = data.data.contactList[0];
+                        self.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            self.defaultContacts[1] = data.data.contactList[1];
+                            self.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }

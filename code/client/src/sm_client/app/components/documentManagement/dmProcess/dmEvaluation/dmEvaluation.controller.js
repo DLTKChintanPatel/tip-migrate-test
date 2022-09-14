@@ -40,6 +40,10 @@ class DmEvaluationController extends dmProcessController {
         this.$compile = $compile;
         this.win = $window;
         this.additionalColumns = [];
+        if (this.userData.restrictSupplier) {
+            this.getDefaultContacts(this.domain.dmData);
+        }
+        
         this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
             if (!this.objectIsEmpty(data)) {
                 if (data.message) {

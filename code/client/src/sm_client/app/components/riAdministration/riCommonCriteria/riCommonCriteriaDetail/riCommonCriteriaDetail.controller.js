@@ -1,4 +1,4 @@
-// LINT_TAG 687DE8439E67ABC434998A31455A94439F0065318F290E09DAC2979E0D1C076A
+// LINT_TAG 4D3D42D1F510E3FE13D4302CB3D071392CBB8D517E25E74C2D16286EC5F67F
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -285,7 +285,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     enableDisableMeasurmentReq () {
         this.measurementReqDisable = this.domain.selectedListRow.measurementType == 'A';
-        this.domain.selectedListRow.measurementReq = this.domain.selectedListRow.measurementType == 'A' ? "F" : this.domain.selectedListRow.measurementType;
+        this.domain.selectedListRow.measurementReq = this.domain.selectedListRow.measurementType == 'A' ? "F" : this.domain.selectedListRow.measurementReq;
         this.defaultPreloadDataCaptureInfo();
         this.setDfltMachineDataTestName();
         this.dataChanged();

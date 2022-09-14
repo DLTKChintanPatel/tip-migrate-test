@@ -140,6 +140,9 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             if (this.isIdentificationViewOnly()) {
                 this.setScreenViewOnly();
             }
+            if (this.userData.restrictSupplier && !this.isFromUIConfig) {
+                this.getDefaultContacts(this.cmRecord);
+            }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.cmSupplier.isReadOnly", false));
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });

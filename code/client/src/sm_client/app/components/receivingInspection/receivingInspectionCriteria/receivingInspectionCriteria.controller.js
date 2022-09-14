@@ -1,4 +1,4 @@
-// LINT_TAG 7547B386CBCB36616846FED769181C1428699DB0B8B7F26A5F9BD02EDF943E74
+// LINT_TAG 11B5521253F426E89279572227F474A4ED18821F196BBD079AA37D8B81322738
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -459,7 +459,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     attributeUpdate (row) {
-        if (row.measurementType == 'A' && row.sampleSize > 1 && this.countRIResultRows(row.riResultPk) == 1) {
+        if ( row.sampleSize > 1 && this.countRIResultRows(row.riResultPk) == 1 ) {
             if (row.failQty && row.failQty > 0) {
                 row.attribute = 'FAIL';
             } else if (row.passQty && row.passQty > 0) {
@@ -684,6 +684,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 //     e.cancel = true;
                 //     return;
                 // }
+                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                    && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementReq == 'T'))
+                    && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                    e.cancel = true;
+                    return;
+                }
+                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                    && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementReq == 'T'))
+                    && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                    e.cancel = true;
+                    return;
+                }
                 if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                     // e.editorOptions.disabled = true;
                     e.cancel = true;
@@ -868,6 +880,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     });
                     if (opStatus && opStatus.suppressCriteriaMeasureRi == 'T') {
                         overrideNoEdit = true;
+                    }
+                    if (e.data.measurementType === 'V' && e.data.measurementReq === 'F' && !overrideNoEdit) {
+                        e.cancel = true;
                     }
                 }
             }

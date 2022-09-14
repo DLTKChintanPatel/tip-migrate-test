@@ -1667,18 +1667,54 @@ class AdvProductQualityController extends ComponentController {
         );
     }
 
+    getDefaultContacts( apqRecord) {
+        if ( apqRecord && apqRecord.apqSupplier ) {
+            let params = {
+                "supplier":     apqRecord.apqSupplier,
+                "siteCode":     this.isNullOrEmpty( apqRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : apqRecord.siteCode,
+                "businessUnit": apqRecord.businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessApq').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+
     reassignApqPrompt() {
         let apqRecord = this.domain.getApqRecord();
         let apqType = angular.copy(this.domain.apqData.apqType);
-        if (!this.isNullOrEmpty(apqRecord.apqsn)) {
-            this.lockApq(apqRecord.apqsn).then(() => {
-                if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
-                    setTimeout(() => {
-                        angular.element('#reassignModel').modal('show');
-                        openReassignModal(apqType, this, "APQ", this.domain.apqPwadmin.allowReassignEmailCc == 'T');
-                    }, 0);
-                }
-            });
+        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
+            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+            angular.element('#warningMessFme').modal('show');
+        } else {
+            if (!this.isNullOrEmpty(apqRecord.apqsn)) {
+                this.lockApq(apqRecord.apqsn).then(() => {
+                    if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
+                        let supplierRestObj = null;
+                        if (this.userData.restrictSupplier) {
+                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, apqRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            } else {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            }
+                        }
+                        setTimeout(() => {
+                            angular.element('#reassignModel').modal('show');
+                            openReassignModal(apqType, this, "APQ", this.domain.apqPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
+                        }, 0);
+                    }
+                });
+            }
         }
     }
 

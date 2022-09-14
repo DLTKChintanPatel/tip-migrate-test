@@ -123,6 +123,9 @@ class FmeIdentificationController extends FailureModeEffectsController {
             if (this.isIdentificationViewOnly()) {
                 this.setScreenViewOnly();
             }
+            if (this.userData.restrictSupplier && !this.isFromUIConfig) {
+                this.getDefaultContacts(this.fmeRecord);
+            }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.fmeSupplier.isReadOnly", false));
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });

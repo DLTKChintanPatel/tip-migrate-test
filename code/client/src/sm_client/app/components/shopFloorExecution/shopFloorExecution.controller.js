@@ -1,4 +1,4 @@
-// LINT_TAG CB5D2262389DDBC8BE47B2747F6F8FE1FC030EC9B4BC10E0D40D4DA8A65E49EA
+// LINT_TAG 62BD1702A29D70F6F05EE034B17ADEF8EE3DD761A7E7D15A1848624520DE952C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1495,7 +1495,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
-        if (!self.domain.prevWo || (self.domain.prevWo && self.domain.prevWo != self.domain.selectedWorkOrderData.workOrder)) { 
+        if (!self.domain.prevWo || (self.domain.prevWo && self.domain.prevWo != self.domain.selectedWorkOrderData.workOrder)) {
             self.domain.stepsToDisable = [];
             self.domain.stepsToColorGroups = [];
         }
@@ -8972,25 +8972,35 @@ class ShopFloorExecutionController extends ComponentController {
                 });
         }
     }
-
-    viewPastResultsEvent() {
+    viewPastResultsEvent(element) {
+        let spcCritSnForSpcPastResults;
+        spcCritSnForSpcPastResults = element ? element.spcCritSn : null;
         if (this.priorStepIncompleteForSingleQtyWO()) {
             this.preventPriorCheckOnCustomElement();
             return;
         } else if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus == 'C') {
-            this.actuallyViewSpcPastResults();
+            this.actuallyViewSpcPastResults(spcCritSnForSpcPastResults);
         } else {
-            angular.element('#viewSpcPastResultsWarningMessYesNo').modal('show');
+            let warningMessage = this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA;
+            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.actuallyViewSpcPastResults(spcCritSnForSpcPastResults);
+                }
+            });
         }
     }
 
-    actuallyViewSpcPastResults() {
+    actuallyViewSpcPastResults(spcCritSnForSpcPastResults) {
+        this.domain.spcModalLoaded = true;
         let params = {
-            "partNumber":   this.domain.selectedWorkOrderData.partNumber,
-            "machine":      'FROSFE',
-            "businessUnit": this.userData.businessUnit
+            "partNumber":    this.domain.selectedWorkOrderData.partNumber,
+            "machine":       'FROSFE',
+            "businessUnit":  this.userData.businessUnit,
+            "operationCode": this.domain.selectedWorkOrderData.operationCode,
+            "critSn":        spcCritSnForSpcPastResults ? [ spcCritSnForSpcPastResults ] : [],
+            "workCenter":    this.domain.selectedWorkOrderData.workCenter,
+
         };
-        this.formLoaded.spcpastresultsdetails = true;
         this.timeout(() => {
             openStandaloneSpcPastResultsDetails(params);
         }, 100);
@@ -9094,7 +9104,8 @@ class ShopFloorExecutionController extends ComponentController {
                     "partNumber":    this.domain.selectedWorkOrderData.partNumber,
                     "machine":       'FROSFE',
                     "businessUnit":  this.userData.businessUnit,
-                    "modLinkFrom":   'SFE'
+                    "modLinkFrom":   'SFE',
+                    "workCenter":    this.domain.selectedWorkOrderData.workCenter,
                 },
                 "businessUnit": this.userData.businessUnit,
                 "isNew":        true
@@ -9230,7 +9241,8 @@ class ShopFloorExecutionController extends ComponentController {
                         "machine":       'FROSFE',
                         "businessUnit":  this.userData.businessUnit,
                         // modLinkSn: modLinkSn,
-                        "modLinkFrom":   'SFE'
+                        "modLinkFrom":   'SFE',
+                        "workCenter":    this.domain.selectedWorkOrderData.workCenter
                     },
                     "businessUnit": this.userData.businessUnit,
                     "isNew":        true

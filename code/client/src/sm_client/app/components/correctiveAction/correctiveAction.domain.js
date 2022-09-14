@@ -30,6 +30,7 @@ class CorrectiveActionDomain {
         this.allAttachmentBarSettings = [];
         this.caProcessTypeList = [];
         this.caTypeToCaProcessReportList = [];
+        this.defaultContacts = [];
     }
 
     clear () {
