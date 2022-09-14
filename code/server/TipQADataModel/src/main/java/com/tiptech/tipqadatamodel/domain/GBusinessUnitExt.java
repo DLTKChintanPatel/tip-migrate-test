@@ -22,6 +22,8 @@ public class GBusinessUnitExt {
     private String enableExternalLink;
     private String agentServer;
 
+    private String sfeClockOnAutoPrompt;
+
     @JsonIgnore
     private GBusinessUnit gBusinessUnit;
 
@@ -143,5 +145,12 @@ public class GBusinessUnitExt {
 
     public void setAgentServer(String agentServer) {
         this.agentServer = agentServer;
+    }
+    public String getSfeClockOnAutoPrompt() {
+        return sfeClockOnAutoPrompt;
+    }
+
+    public void setSfeClockOnAutoPrompt(String sfeClockOnAutoPrompt) {
+        this.sfeClockOnAutoPrompt = sfeClockOnAutoPrompt;
     }
 }

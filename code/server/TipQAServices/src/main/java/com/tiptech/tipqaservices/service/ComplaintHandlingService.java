@@ -1,4 +1,4 @@
-// LINT_TAG 87FD5452976AA0C50B92B9895BE69824BC2609CECC38530F5C1AB84F08102676
+// LINT_TAG 970C1F5B211ECFB917923D3D43E6C539F6A42F7441D4491A8B47CBB04C54E45D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1790,7 +1790,7 @@ public class ComplaintHandlingService {
         }
         if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_PRODUCT_STD ")) {
             joins.add("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
-            joins.add("LEFT JOIN G_PROJECT ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT AND CH_PRODUCT_STD.PROJECT = G_PROJECT.PROJECT");
+            joins.add("LEFT JOIN G_PROJECT ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT AND CH_PRODUCT_STD.PROJECT = G_PROJECT.PROJECT  AND CH_PRODUCT_STD.BUSINESS_UNIT = G_PROJECT.BUSINESS_UNIT");
         }
         if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_PRODUCT_MED ")) {
             joins.add("LEFT JOIN CH_PRODUCT_MED ON CH_PRODUCT_MED.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_MED.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_MED.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
@@ -1816,6 +1816,12 @@ public class ComplaintHandlingService {
         if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_CCA ")) {
             joins.add("LEFT JOIN CH_CCA ON CH_CCA.CHSN = CH_PRODUCT.CHSN AND CH_CCA.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_CCA.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
         }
+    }
+    
+    private void addProjectJoin(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+        joins.add("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
+        joins.add("LEFT JOIN G_PROJECT ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT AND CH_PRODUCT_STD.PROJECT = G_PROJECT.PROJECT AND CH_PRODUCT_STD.BUSINESS_UNIT = G_PROJECT.BUSINESS_UNIT");
     }
     
     private void addDetail(QueryOptionsDTO qOptions) {
@@ -2520,6 +2526,8 @@ public class ComplaintHandlingService {
         if("DET".equals(radioChoice)) {
             addDetailJoins(qOptions);
             addDetail(qOptions);
+        } else {
+            addProjectJoin(qOptions);
         }
 
         logger.debug("queryList special: " + Long.toString(System.currentTimeMillis()));

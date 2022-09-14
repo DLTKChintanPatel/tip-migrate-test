@@ -1,4 +1,4 @@
-// LINT_TAG 4A36EE6FD1364BFA428A94F3C4E82012981A260112631CF69A9338067240D9AC
+// LINT_TAG AAA9E65F06FE6F6EF53C0FA09544C87F8FBDC354FB66F3717A3B9C5D2F54D9F7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1517,7 +1517,8 @@ public class InspectionService {
                 for (int i = 0; i < oldSerials.size(); i++) {
                     boolean doDelete = true;
                     for (int j = 0; j < list.size(); j++) {
-                        if (oldSerials.get(i).getSerialNum().equals(list.get(j).getSerialNum())) {
+                        String oldSerialNum = oldSerials.get(i).getSerialNum();
+                        if ( !isNullorEmpty(oldSerialNum) && oldSerialNum.equals(list.get(j).getSerialNum())) {
                             doDelete = false;
                             list.remove(j);
                             break;
@@ -4261,6 +4262,7 @@ public class InspectionService {
         dto.setOriginatingBusinessUnit(ipResult.getOriginatingBusinessUnit());
         dto.setfCriterion(ipResult.getfCriterion());
         dto.setkCriterion(ipResult.getkCriterion());
+        dto.setMeasurementRequired("T".equals(crit.getMeasurementReq()));
 
         dto.setSampleSize(sampleSize);
 

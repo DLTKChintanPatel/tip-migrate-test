@@ -1,4 +1,4 @@
-// LINT_TAG 1437AC299FE85A17067EFED56A6C40D91420A9650F9ACABE48434F416001CAF3
+// LINT_TAG FFEB6F645826EDC397A5735B60DA8C7C3C636741F21416B8B1BD64633BB31C67
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -57,6 +57,7 @@ public class StgLotTransactionsDAO {
                 }
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Lot Transaction Record  : " + logMessage, logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail  : " + stgLotTransactions, logs);
             }
             response = true;
         } catch (Exception e) {

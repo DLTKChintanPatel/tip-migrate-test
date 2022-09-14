@@ -57,6 +57,12 @@
         <comment>Allow User to Preview View Results.</comment>
       </column>
     </property>
+
+    <property name="interfaceAgentAdministrator" type="string">
+      <column length="1"  name="INTERFACE_AGENT_ADMINSTRATOR" not-null="false" default="'F'">
+        <comment>Allow User to view Agent Administration.</comment>
+      </column>
+    </property>
 <!--    <property name="personnelAccess" type="Long">
       <column name="PERSONNEL_ACCESS"  precision="10" scale="0">
         <comment>Personnel Access: When set to 0, the parameter limits query access to the Training system only by the individual's Personnel ID in his/ her department.

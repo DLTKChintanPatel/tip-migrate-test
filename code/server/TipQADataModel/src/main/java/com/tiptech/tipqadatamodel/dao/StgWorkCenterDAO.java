@@ -1,4 +1,4 @@
-// LINT_TAG 52A325DBD7B1FCA7D586ED1509E9F0F134623EFF1BC41A7AAA76B12A0EFE9706
+// LINT_TAG 4B9B4F77C4DC63F91E3F164EF895931C7ECF8688E0506DC3AE2712AA9BAB860D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -90,6 +90,8 @@ public class StgWorkCenterDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Work Center record: " + stgWorkCenter.getWorkCenter(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgWorkCenter, logs);
             }
             response = true;
         } catch (Exception e) {

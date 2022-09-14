@@ -1,4 +1,4 @@
-// LINT_TAG FD0F7982FB80BE27F93A79629CB56A2F3FC95EB291CF1AF9FC47F7ECAA0A7662
+// LINT_TAG C740B79D866662FFD6D3C95F8AD78C35DDBA4B24D1240BE9F248E3674C62BB5A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -23,6 +23,7 @@ public class AcPwadmin  extends DomainBase implements Pwadmin {
      private String alwAccessConfigureSchema;
      private String alwApplyView;
      private String alwPreviewViewResults;
+     private String interfaceAgentAdministrator;
 //     private Long personnelAccess;
 
     public AcPwadmin() {
@@ -30,7 +31,7 @@ public class AcPwadmin  extends DomainBase implements Pwadmin {
     }
 
     
-    public void update(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit, String alwApprScheduleRecPurge, String alwAddEditInterfaceProfile, String alwDeleteInterfaceProfile, String alwAccessConfigureSchema, String alwApplyView, String alwPreviewViewResults) {
+    public void update(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit, String alwApprScheduleRecPurge, String alwAddEditInterfaceProfile, String alwDeleteInterfaceProfile, String alwAccessConfigureSchema, String alwApplyView, String alwPreviewViewResults,String interfaceAgentAdministrator) {
        this.acPwadminPk = acPwadminPk;
        this.securityGroup = securityGroup;
        this.businessUnit = businessUnit;
@@ -41,6 +42,7 @@ public class AcPwadmin  extends DomainBase implements Pwadmin {
        this.alwAccessConfigureSchema = alwAccessConfigureSchema;
        this.alwApplyView = alwApplyView;
        this.alwPreviewViewResults = alwPreviewViewResults;
+       this.interfaceAgentAdministrator = interfaceAgentAdministrator;
 //       this.personnelAccess = personnelAccess;
     }
     
@@ -129,7 +131,15 @@ public class AcPwadmin  extends DomainBase implements Pwadmin {
     public void setAlwPreviewViewResults(String alwPreviewViewResults) {
         this.alwPreviewViewResults = alwPreviewViewResults;
     }
-    
+
+    public String getInterfaceAgentAdministrator() {
+        return interfaceAgentAdministrator;
+    }
+
+    public void setInterfaceAgentAdministrator(String interfaceAgentAdministrator) {
+        this.interfaceAgentAdministrator = interfaceAgentAdministrator;
+    }
+
     @Override
     public String toString() {
         return "AcPwadmin{" + "acPwadminPk=" + acPwadminPk + ", securityGroup=" + securityGroup + ", businessUnit=" + businessUnit + ", alwFullOrLimitedLoginEdit=" + alwFullOrLimitedLoginEdit + ", alwApprScheduleRecPurge=" + alwApprScheduleRecPurge + '}';
