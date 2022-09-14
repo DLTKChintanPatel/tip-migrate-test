@@ -128,6 +128,7 @@ import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryReportRequestDTO;
+import com.tiptech.tipqaservices.dto.TCMViewAllocationMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
@@ -1132,7 +1133,12 @@ public class TCMInventoryMasterService {
                 TcmTransaction transactionRecord = processTransactionOutForMaterialAllocations(inventory,materialAllocation,curDate);
                 tcmInventoryDAO.saveOrUpdate(transactionRecord);
                 materialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
-
+                if(!isNull(inventory.getShelfLifeExpirationDate())) {
+                    materialAllocation.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
+                }
+                if(!isNull(inventory.getShelfLifeWipExpirationDate())) {
+                    materialAllocation.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
+                }
                 logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
                         + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
                         + " which status is " + tCMInventoryStatus.getStatus());
@@ -1958,6 +1964,135 @@ public class TCMInventoryMasterService {
         }
         response.setUpdatedInfo(updatedInfo);
         return response;
+    }
+
+    public ViewAllocationQueryResponseDTO massUpdateViewAllocationList(TCMViewAllocationMassUpdateRequestDTO req) throws Throwable {
+        ViewAllocationQueryResponseDTO response = new ViewAllocationQueryResponseDTO();
+        List<String> buList = new ArrayList<>();
+        buList.add(req.getBusinessUnit());
+        List<Long> materialAllocationPkList = req.getImMaterialAllocationPkList();
+        List<ViewAllocationDTO>updatedInfo = new ArrayList<>();
+
+        for(Long materialAllocationPk : materialAllocationPkList) {
+            ViewAllocationDTO respObj = new ViewAllocationDTO();
+            ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByPk(materialAllocationPk);
+
+            if(!isNull(imMaterialAllocation)) {
+                boolean isUpdated = populateImMateAllocOfMassUpdateByNewValue(imMaterialAllocation, req);
+                populateResponseObjectOfMassUpdateByImMat(respObj, imMaterialAllocation);
+                if(isUpdated) {
+                    tcmInventoryDAO.saveOrUpdateMaterialAllocation(imMaterialAllocation, false);
+                }
+
+                if(!isNull(imMaterialAllocation.getSnLowerLevelPk())){
+                    SnLowerLevel snLowerLevel = itemDAO.getSnLowerLevelByPk(imMaterialAllocation.getSnLowerLevelPk());
+                    if(!isNull(snLowerLevel) && !isNull(snLowerLevel.getSnLowerLevelExt())) {
+                        isUpdated = false;
+                        if(!isNull(req.getNewShelfLifeExpirationDate())) {
+                            snLowerLevel.getSnLowerLevelExt().setShelfLifeExpiration(req.getNewShelfLifeExpirationDate());
+                            isUpdated = true;
+                        }
+                        if( !isNull(req.getNewShelfLifeWipExpirationDate())) {
+                            snLowerLevel.getSnLowerLevelExt().setShelfLifeWipExpiration(req.getNewShelfLifeWipExpirationDate());
+                            isUpdated = true;
+                        }
+                        if(isUpdated){
+                            snLowerLevel.setWhoModified(userInfo.getLoginId());
+                            snLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
+                            traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(snLowerLevel);
+                        }
+                    }
+                }
+
+                if(!isNull(imMaterialAllocation.getTransactionSn())){
+                    TcmTransaction transactionRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(imMaterialAllocation.getTransactionSn(), buList);
+                    if(!isNull(transactionRecord)){
+                        isUpdated = populateTcmTransOfMassUpdateByNewValue(transactionRecord, req);
+                        if(isUpdated) {
+                            temperatureControlledMaterialDAO.saveOrUpdateTcmTransactionRecord(transactionRecord, false);
+                        }
+                        populateResponseObjectOfMassUpdateByTrans(respObj, transactionRecord);
+                    }
+                }
+
+                updatedInfo.add(respObj);
+
+            }
+        }
+
+        response.setViewAllocationList(updatedInfo);
+        return response;
+    }
+
+    public void populateResponseObjectOfMassUpdateByTrans(ViewAllocationDTO respObj, TcmTransaction transactionRecord) {
+        respObj.setRemainingRoomMinutes(transactionRecord.getRemainingRoomMinutes());
+        respObj.setRoomTemperatureExpirationDate(transactionRecord.getRoomTemperatureExpirationDate());
+    }
+
+    public boolean populateTcmTransOfMassUpdateByNewValue(TcmTransaction transactionRecord, TCMViewAllocationMassUpdateRequestDTO req) {
+        boolean isUpdated = false;
+        if(!isNull(req.getNewRemainingRoomMinutes())) {
+            transactionRecord.setRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
+            isUpdated = true;
+        }
+        if(!isNull(req.getNewRoomTempExpirationDate())) {
+            transactionRecord.setRoomTemperatureExpirationDate(req.getNewRoomTempExpirationDate());
+            isUpdated = true;
+        }
+        if(!isNull(req.getNewShelfLifeExpirationDate())) {
+            transactionRecord.setShelfLifeExpirationDate(req.getNewShelfLifeExpirationDate());
+            isUpdated = true;
+        }
+        if( !isNull(req.getNewShelfLifeWipExpirationDate())) {
+            transactionRecord.setShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
+            isUpdated = true;
+        }
+        if(isUpdated) {
+            transactionRecord.setRevisedBy(userInfo.getLoginId());
+            transactionRecord.setDateRevised(dateUtils.getCurrentUTCDate());
+        }
+        return isUpdated;
+    }
+
+    public void populateResponseObjectOfMassUpdateByImMat(ViewAllocationDTO respObj, ImMaterialAllocation imMaterialAllocation){
+        respObj.setImMaterialAllocationPk(imMaterialAllocation.getImMaterialAllocationPk());
+        respObj.setCoolerExpirationDate(imMaterialAllocation.getCoolerExpirationDate());
+        respObj.setRemainingCoolerMinutes(imMaterialAllocation.getRemainingCoolerMinutes());
+        respObj.setMatHandlingExpLifeDate(imMaterialAllocation.getMatHandlingExpLifeDate());
+        respObj.setShelfLifeExpirationDate(imMaterialAllocation.getShelfLifeExpirationDate());
+        respObj.setShelfLifeWipExpirationDate(imMaterialAllocation.getShelfLifeWipExpirationDate());
+    }
+
+    public boolean populateImMateAllocOfMassUpdateByNewValue(ImMaterialAllocation imMaterialAllocation, TCMViewAllocationMassUpdateRequestDTO req){
+        boolean isUpdated = false;
+        if(!isNull(req.getNewCoolerExpirationDate())) {
+            imMaterialAllocation.setCoolerExpirationDate(req.getNewCoolerExpirationDate());
+            isUpdated = true;
+        }
+
+        if(!isNull(req.getNewRemainingCoolerMinutes())) {
+            imMaterialAllocation.setRemainingCoolerMinutes((req.getNewRemainingCoolerMinutes()));
+            isUpdated = true;
+        }
+        if(!isNull(req.getNewMatHandLifeExpirationDate())){
+            imMaterialAllocation.setMatHandlingExpLifeDate(req.getNewMatHandLifeExpirationDate());
+            isUpdated = true;
+        }
+
+        if(!isNull(req.getNewShelfLifeExpirationDate())) {
+            imMaterialAllocation.setShelfLifeExpirationDate(req.getNewShelfLifeExpirationDate());
+            isUpdated = true;
+        }
+
+        if( !isNull(req.getNewShelfLifeWipExpirationDate())) {
+            imMaterialAllocation.setShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
+            isUpdated = true;
+        }
+        if(isUpdated) {
+            imMaterialAllocation.setWhoModified(userInfo.getLoginId());
+            imMaterialAllocation.setDateModified(dateUtils.getCurrentUTCDate());
+        }
+        return isUpdated;
     }
     
     public GetPnByTcmInventoryResponseDTO getPartNumListByInventoryNum(TcmInventoryBaseReqDTO request){

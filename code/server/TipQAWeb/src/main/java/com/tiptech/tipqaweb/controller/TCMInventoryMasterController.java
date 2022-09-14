@@ -45,6 +45,7 @@ import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryReportRequestDTO;
+import com.tiptech.tipqaservices.dto.TCMViewAllocationMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
@@ -395,6 +396,22 @@ public class TCMInventoryMasterController {
                 response = tcmInventoryMasterService.getViewAllocationQueryList(request);
             }
         } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "im/massUpdateViewAllocationList", method = RequestMethod.PUT)
+    public ViewAllocationQueryResponseDTO massUpdateInventoryList(@RequestBody TCMViewAllocationMassUpdateRequestDTO req) {
+        ViewAllocationQueryResponseDTO response = new ViewAllocationQueryResponseDTO();
+        try {
+            if(req != null && req.validate()) {
+                response = tcmInventoryMasterService.massUpdateViewAllocationList(req);
+            }
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response.setMessage(message);

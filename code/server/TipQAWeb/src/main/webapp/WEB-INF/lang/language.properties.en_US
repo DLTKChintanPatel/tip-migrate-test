@@ -11470,3 +11470,7 @@ RECORD_ASSET_HISTORY = Record Asset History
 REASON_MODIFIED = Reason Modified
 VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED = A valid Asset Number and one or more selected Inspection Criteria records are required to Record an Asset.
 INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE = The Inventory Item Number entered is not in an 'OUT' state and cannot be transacted. Do you wish to continue?
+THE_NUMBER_OF_SERIAL_NUMBERS_ASSIGNED_IS_LESS_THAN_THE_WORK_ORDER_QUANTITY = The Number of Serial Numbers assigned (%1%) is less than the Work Order Quantity (%2%). Please contact the Administrator
+ALLOW_USER_TO_PERFORM_ALLOCATED_MATERIAL_MASS_UPDATES = Allow User to Perform Allocated Material Mass Updates
+ALLOCATION_RECORD_MASS_UPDATE = Allocation Record Mass Update
+MIXED_STATUS_TYPE = The selected rows have mixed Status Type values and cannot be updated as a group. Please re-select records with a single Status Type for updating.

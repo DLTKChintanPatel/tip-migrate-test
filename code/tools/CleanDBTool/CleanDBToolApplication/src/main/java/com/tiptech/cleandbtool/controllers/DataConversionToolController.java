@@ -1,4 +1,4 @@
-// LINT_TAG A9430F9662EC7E5CBF3C8E0A75B0EB0D5780A50099F954B207E5E8FEEDFDB0E2
+// LINT_TAG A475651551B9EB9636BEB7F110DA7C97E4109E08C8869FA7EF66A4CD848B5D4B
 package com.tiptech.cleandbtool.controllers;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
@@ -243,7 +243,7 @@ public class DataConversionToolController implements CommonTaskIF {
                     Thread.sleep(100);
                     if (detailedLogScreenText.length() > 0) {
                         Platform.runLater(() -> {
-                            logDetailsController.populateLog(detailedLogScreenText.toString() + "\n");
+                            logDetailsController.populateLog(detailedLogScreenText.toString());
                             detailedLogScreenText.setLength(0);
                         });
                     }
