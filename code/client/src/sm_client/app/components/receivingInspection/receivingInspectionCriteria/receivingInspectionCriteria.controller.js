@@ -1,4 +1,4 @@
-// LINT_TAG 11B5521253F426E89279572227F474A4ED18821F196BBD079AA37D8B81322738
+// LINT_TAG 9065C8498FB1DC0C1E00D79400FA6F772DE5C4CBDA64B351BF2FFEF8D3D741F7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -809,10 +809,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
 
                             if (e.dataField == "passQty") {
-                                self.showWarningForPassFail(e, args, self, 'passQty');
+                                if (e.row.data.measurementType == "V") {
+                                    self.showWarningForPassFail(e, args, self, "passQty");
+                                } else {
+                                    self.updateValue(e, args, self, "passQty");
+                                }
                             }
                             if (e.dataField == "failQty") {
-                                self.showWarningForPassFail(e, args, self, 'failQty');
+                                if (e.row.data.measurementType == "V") {
+                                    self.showWarningForPassFail(e, args, self, "failQty");
+                                } else {
+                                    self.updateValue(e, args, self, "failQty");
+                                }
                             }
                             if (e.dataField == "operationStatus") {
                                 $log.info('onValueChanged', args);
@@ -2629,6 +2637,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         for (let c = 0; c < this.domain.RICriteriaListData.length; c++) {
             if (this.domain.RICriteriaListData[c].riResultPk == data.riResultPk) {
                 this.criteriaStatusUpdate(this.domain.RICriteriaListData[c]);
+                this.attributeUpdate(this.domain.RICriteriaListData[c]);
             }
         }
     }
