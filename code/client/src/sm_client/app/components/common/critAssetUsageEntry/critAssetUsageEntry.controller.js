@@ -1,4 +1,4 @@
-// LINT_TAG 6BDDEB01EBD04FEA9DACE4465560115213FBBC78063CDF0F11F5DF0514935D21
+// LINT_TAG D9E23B5808D1840937DC7AAEF212008A3BF71528315BB8CAEAC741E0A91AA071
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -590,7 +590,7 @@ class AssetUsageEntryController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang.DESCRIPTION,
+                "caption":   lang.CRITERIA_DESC,
             },
             {
                 "alignment": 'center',

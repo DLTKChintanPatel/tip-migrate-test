@@ -734,21 +734,21 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" >{{vm.vari[0].STEP_ORDER}}</label>
-                            <input type="text" id="woQty" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrder" readonly ng-focus="vm.helpModalListener(vm.vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:12')"/>
+                            <input type="text" id="woQty" class="form-control" ng-model="vm.domain.shopDataInfo.stepOrder" readonly ng-focus="vm.helpModalListener(vm.vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:12')"/>
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].STEP_ORDER_DESCRIPTION}}</label>
-                            <input type="text" validate-number id="workingQty" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc" ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
+                            <input type="text" validate-number id="workingQty" class="form-control" ng-model="vm.domain.shopDataInfo.stepOrderDesc" ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
-                            <input type="text" id="batchNumber" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" readonly/>
+                            <input type="text" id="batchNumber" class="form-control" ng-model="vm.domain.shopDataInfo.stepOrderSub" readonly/>
                         </div>
                         <div class="col-md-3">
                             <div class = "row">
                                 <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
                                     <label class="ng-binding wrap-lablel"> <strong>{{vm.vari[0].OPERATION_CODE}} </strong> </label>
-                                    <input type="text" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.operationCode" class="form-control" capitalize = "true" readonly>
+                                    <input type="text" ng-model="vm.domain.shopDataInfo.operationCode" class="form-control" capitalize = "true" readonly>
                                 </div>
                             </div>
                         </div>
@@ -2039,7 +2039,7 @@
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipzoommemoform>
 <!-- <tipsfeclock lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipsfeclock> -->
 <tipinventoryitemnumberfindform lang="vm.vari[0]" ng-if="vm.formLoaded.inventoryitemnumber" pagescope="vm"></tipinventoryitemnumberfindform>
-<tipspcpastresultsdetails lang='vm.vari[0]' ng-if="vm.formLoaded.spcpastresultsdetails" pagescope='vm'></tipspcpastresultsdetails>
+<tipspcpastresultsdetails lang='vm.vari[0]' ng-if="vm.domain.spcModalLoaded" pagescope='vm'></tipspcpastresultsdetails>
 <tipmaterialexpirationwarningmessages lang="vm.vari[0]" pagescope="vm"></tipmaterialexpirationwarningmessages>
 <tipassetnumberfindform lang="vm.vari[0]" ng-if="vm.formLoaded.assetnumber" pagescope="vm"></tipassetnumberfindform>
 

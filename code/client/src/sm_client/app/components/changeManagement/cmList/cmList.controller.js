@@ -203,6 +203,9 @@ class CmListController extends ChangeManagementController {
                     self.getDataAndGo(e.data);
                 } else {
                     self.setCurrentRecord(e.data);
+                    if (self.userData.restrictSupplier) {
+                        self.getDefaultContacts(e.data);
+                    }
                 }
             }
         };

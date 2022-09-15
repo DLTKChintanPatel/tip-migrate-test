@@ -1,4 +1,4 @@
-// LINT_TAG 40D96E1D34E01C4BA3ECFD6E40D3EFB20ACDE12FF8E80A19BDB58CEC4036C5DA
+// LINT_TAG 627B3E7FFB0E251121C372D28F102D74FFEFA83693AB13067B370CBB4B278CF4
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -321,7 +321,7 @@ class CharManagementController extends ComponentController {
         }
     }
 
-    deleteOrRectivateRecord(deleting) {
+    deleteOrReactivateRecord(deleting) {
         let self = this;
         let message;
         if (deleting) {
@@ -353,7 +353,7 @@ class CharManagementController extends ComponentController {
                     if (self.domain.currentSelectedRecord.isComplete === 'T') {
                         this.completedDrawingDeleteOrReactivate = true;
                     } else {
-                        self.removePartNumberFromDeselectListOfBubbles(self.domain.currentSelectedRecord.gCharMngmntPartNumRel, self, self.domain.activePartNumRelList);
+                        self.removePartNumberFromDeselectListOfBubbles(self.domain.currentSelectedRecord.gCharMngmntPartNumRel, self.domain.formViewScope, self.domain.activePartNumRelList);
                     }
                     self.saveRecord(self.domain.currentSelectedRecord, {
                         "savePartNumberRelList": true,
@@ -403,7 +403,7 @@ class CharManagementController extends ComponentController {
         if (lodash.size(this.domain.charManagementListGridData) == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.currentRecordIndex = -1;
-            if (!this.$state.current.name.includes("charmanagementformview")) {
+            if (this.$state.current.name.includes("charmanagementformview")) {
                 this.navigateToQuery();
             }
         } else {
@@ -633,9 +633,9 @@ class CharManagementController extends ComponentController {
                 bubble.bubbleState = lodash.size(lodash.get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])) > 0
                     ? bubble.bubbleState : "N";
                 if (bubble.bubbleState === "N") {
-                    let bubbleElement = this.getBubbleElement(bubble.bubbleNo);
-                    this.colorCircle(bubbleElement.circle, this.activeBubbleColor);
-                    this.stage.update();
+                    let bubbleElement = formViewScope.getBubbleElement(bubble.bubbleNo);
+                    formViewScope.colorCircle(bubbleElement.circle, this.activeBubbleColor);
+                    formViewScope.stage.update();
                     bubble.bubbleAdditionalProperties.deselectedPartNumberPkList = lodash.filter(partNumList, (rec) => {
                         return !lodash
                             .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])

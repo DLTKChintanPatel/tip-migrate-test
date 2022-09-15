@@ -1,4 +1,4 @@
-// LINT_TAG BFE942D77A434410F58CF9A642CBFEC9DD818A5FCD6C6CB65DA6EBB74C99D2F2
+// LINT_TAG 62BD1702A29D70F6F05EE034B17ADEF8EE3DD761A7E7D15A1848624520DE952C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -910,7 +910,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.setQuickQueryEntry(true);
         this.domain.selectedWorkOrderData = {};
         this.domain.clearRevisionChangeWarningData();
-        this.QEValue = this.QEValue.toUpperCase().trim();
+        this.QEValue = this.getQEValueForQuery(fromDashboard, dashboardParams);
         this.domain.current.showRouteOperations = fromDashboard ? true : this.domain.current.showRouteOperations;
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
@@ -1495,8 +1495,10 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
-        self.domain.stepsToDisable = [];
-        self.domain.stepsToColorGroups = [];
+        if (!self.domain.prevWo || (self.domain.prevWo && self.domain.prevWo != self.domain.selectedWorkOrderData.workOrder)) {
+            self.domain.stepsToDisable = [];
+            self.domain.stepsToColorGroups = [];
+        }
 
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         self.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(rowData.holdStepOrder) && this.isNullOrEmpty(rowData.holdStepOrderSub)) ||
@@ -1766,12 +1768,16 @@ class ShopFloorExecutionController extends ComponentController {
 
     populateStepsToColorForGroups() {
         if (this.domain.completeGroupListingData && this.domain.completeGroupListingData.length > 0) {
-            let mappedOpListGroupedNotCompleted = this.domain.completeGroupListingData.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
-            this.domain.stepsToColorGroups.push(...mappedOpListGroupedNotCompleted);
-            for (let i = 0; i < this.domain.completeGroupListingData.length; i++) {
-                this.domain.stepsToDisable.push(this.domain.completeGroupListingData[i].stepSn);
+            let self = this;
+            let listFilteredByWO = self.domain.completeGroupListingData.filter(function (wo) {
+                return ((!self.domain.selectedWorkOrderData.workOrder || wo.workOrder == self.domain.selectedWorkOrderData.workOrder) && wo.groupStatus == "O");
+            });
+            let mappedOpListGroupedNotCompleted = listFilteredByWO.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
+            self.domain.stepsToColorGroups.push(...mappedOpListGroupedNotCompleted);
+            for (let i = 0; i < listFilteredByWO.length; i++) {
+                self.domain.stepsToDisable.push(listFilteredByWO[i].stepSn);
             }
-            this.refreshSfeOperationQuickGrid();
+            self.refreshSfeOperationQuickGrid();
         }
     }
 
@@ -2869,6 +2875,18 @@ class ShopFloorExecutionController extends ComponentController {
             }
             this.domain.shopDataOpenedFromGroupManagement = !this.objectIsEmpty(groupManagementInfo);
             angular.element("#shopDataModal").modal("show");
+            this.domain.shopDataInfo = {};
+            if (groupManagementInfo) {
+                this.domain.shopDataInfo.stepOrder = groupManagementInfo.stepOrder;
+                this.domain.shopDataInfo.stepOrderDesc = groupManagementInfo.stepOrderDesc;
+                this.domain.shopDataInfo.stepOrderSub = groupManagementInfo.stepOrderSub;
+                this.domain.shopDataInfo.operationCode = groupManagementInfo.operationCode;
+            } else {
+                this.domain.shopDataInfo.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+                this.domain.shopDataInfo.stepOrderDesc = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc;
+                this.domain.shopDataInfo.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
+                this.domain.shopDataInfo.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+            }
             setTimeout(() => {
                 this.focusSpecificTabOfShopDataModal(this.domain.shopDataOpenedFromGroupManagement);
             }, 1);
@@ -8954,25 +8972,35 @@ class ShopFloorExecutionController extends ComponentController {
                 });
         }
     }
-
-    viewPastResultsEvent() {
+    viewPastResultsEvent(element) {
+        let spcCritSnForSpcPastResults;
+        spcCritSnForSpcPastResults = element ? element.spcCritSn : null;
         if (this.priorStepIncompleteForSingleQtyWO()) {
             this.preventPriorCheckOnCustomElement();
             return;
         } else if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus == 'C') {
-            this.actuallyViewSpcPastResults();
+            this.actuallyViewSpcPastResults(spcCritSnForSpcPastResults);
         } else {
-            angular.element('#viewSpcPastResultsWarningMessYesNo').modal('show');
+            let warningMessage = this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA;
+            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.actuallyViewSpcPastResults(spcCritSnForSpcPastResults);
+                }
+            });
         }
     }
 
-    actuallyViewSpcPastResults() {
+    actuallyViewSpcPastResults(spcCritSnForSpcPastResults) {
+        this.domain.spcModalLoaded = true;
         let params = {
-            "partNumber":   this.domain.selectedWorkOrderData.partNumber,
-            "machine":      'FROSFE',
-            "businessUnit": this.userData.businessUnit
+            "partNumber":    this.domain.selectedWorkOrderData.partNumber,
+            "machine":       'FROSFE',
+            "businessUnit":  this.userData.businessUnit,
+            "operationCode": this.domain.selectedWorkOrderData.operationCode,
+            "critSn":        spcCritSnForSpcPastResults ? [ spcCritSnForSpcPastResults ] : [],
+            "workCenter":    this.domain.selectedWorkOrderData.workCenter,
+
         };
-        this.formLoaded.spcpastresultsdetails = true;
         this.timeout(() => {
             openStandaloneSpcPastResultsDetails(params);
         }, 100);
@@ -9076,7 +9104,8 @@ class ShopFloorExecutionController extends ComponentController {
                     "partNumber":    this.domain.selectedWorkOrderData.partNumber,
                     "machine":       'FROSFE',
                     "businessUnit":  this.userData.businessUnit,
-                    "modLinkFrom":   'SFE'
+                    "modLinkFrom":   'SFE',
+                    "workCenter":    this.domain.selectedWorkOrderData.workCenter,
                 },
                 "businessUnit": this.userData.businessUnit,
                 "isNew":        true
@@ -9212,7 +9241,8 @@ class ShopFloorExecutionController extends ComponentController {
                         "machine":       'FROSFE',
                         "businessUnit":  this.userData.businessUnit,
                         // modLinkSn: modLinkSn,
-                        "modLinkFrom":   'SFE'
+                        "modLinkFrom":   'SFE',
+                        "workCenter":    this.domain.selectedWorkOrderData.workCenter
                     },
                     "businessUnit": this.userData.businessUnit,
                     "isNew":        true
@@ -13321,13 +13351,12 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     }
                     if (!transOut && !bypassTransOut) {
-                        this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.selectInventoryItemNumber(true);
-                            } else {
-                                return;
                             }
-                        }));
+                        });
+                        return;
                     }
                     // if (lotCodeList.indexOf(this.currentSelectedTransactionModalRecord.lotNumber) == -1) {
                     //     this.domain.messageDialogBoxService.show(this.getVariMessage('LOT_CODE_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -16036,8 +16065,8 @@ class ShopFloorExecutionController extends ComponentController {
 
                     this.domain.startLoginId += this.domain.selectedGroupManagementWoTabListingRow.startLoginId ? this.domain.selectedGroupManagementWoTabListingRow.startLoginId : "";
                     this.domain.stopLoginId += this.domain.selectedGroupManagementWoTabListingRow.stopLoginId ? this.domain.selectedGroupManagementWoTabListingRow.stopLoginId : "";
-                    this.domain.startDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.startDateTime ? this.frmtDateDetailedToDate(this.domain.selectedGroupManagementWoTabListingRow.startDateTime, true) : "";
-                    this.domain.stopDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.stopDateTime ? this.frmtDateDetailedToDate(this.domain.selectedGroupManagementWoTabListingRow.stopDateTime, true) : "";
+                    this.domain.startDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.startDateTime ? this.dateToFrmtDateDetailedCorrectHours(this.domain.selectedGroupManagementWoTabListingRow.startDateTime, true) : "";
+                    this.domain.stopDateTime +=  this.domain.selectedGroupManagementWoTabListingRow.stopDateTime ? this.dateToFrmtDateDetailedCorrectHours(this.domain.selectedGroupManagementWoTabListingRow.stopDateTime, true) : "";
 
                     if (this.domain.serializedGroup && (this.objectIsEmpty(this.domain.selectedOperationRecordForGroupCreation)
                         || this.domain.selectedOperationRecordForGroupCreation.operationCode != this.domain.groupManagementWoGridData[0].operationCode)) {
@@ -21078,6 +21107,14 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableOpCodeSerializedGroupCreateRow() {
         return this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0;
+    }
+
+    getQEValueForQuery(fromDashboard, dashboardParams) {
+        let QEValue = this.QEValue.toUpperCase().trim();
+        if (fromDashboard && dashboardParams.QEValue) {
+            QEValue = dashboardParams.QEValue.toUpperCase().trim();
+        }
+        return QEValue;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9C4DE4427D1E4B2B7B2F84273AA3E6A5BF78233E704274352EF94FDDF9130134
+// LINT_TAG F811B593F51ED839E2F7A46AD3E73F8FD0BD416CE653036906A7154AAE400979
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1390,7 +1390,11 @@ class NonconformanceController extends ComponentController {
                     if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
                         let supplierRestObj = null;
                         if (this.userData.restrictSupplier) {
-                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            } else {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            }
                         }
                         this.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
@@ -2282,13 +2286,17 @@ class NonconformanceController extends ComponentController {
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
             this.domain.previousState = null;
-        } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
-            let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
+        } else if (this.domain.stateToReturn) {
             let stateToGo = this.domain.stateToReturn;
-            this.$state.go(stateToGo, params);
+            if (this.domain.getNcData().ncRecord.modLinkFrom && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
+                let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
+                this.$state.go(stateToGo, params);
+                this.domain.siState = null;
+            } else {
+                this.$state.go(stateToGo);
+            }
             this.domain.stateToReturn = null;
             this.domain.previousState = null;
-            this.domain.siState = null;
         } else {
             if (this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
                 if (this.isEditingRecord()) {

@@ -1,4 +1,4 @@
-// LINT_TAG D593EF192307C7E5753849DD761537E100FC0CFF52F1AA1C8F4FFD5D540E06D9
+// LINT_TAG 191DA835747B9F9D42B4BC0A503B716BC4D0582755328532236CBCD847E0242B
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -1090,7 +1090,8 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
-        return this.dataService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs).then(res => res.data);
+        let businessUnit = this.domain.currentSupplier.businessUnit;
+        return this.dataService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs, businessUnit).then(res => res.data);
     }
 
     showUploadErrorMessage(errorUploadingFiles) {

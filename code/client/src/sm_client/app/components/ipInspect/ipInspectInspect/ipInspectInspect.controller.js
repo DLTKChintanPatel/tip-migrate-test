@@ -1,4 +1,4 @@
-// LINT_TAG EE9B688D90E03151AF86085F2297A2C2E34D357BF4B87ECDCE6ED2CC076D03C0
+// LINT_TAG 84C1AC1EF216525AA50D746F5E21C36883814532B9CD7A173B12E6C2971B1782
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -454,6 +454,18 @@ class IpInspectInspectController extends IpInspectController {
                 //     e.cancel = true;
                 //     return;
                 // }
+                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                    && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementRequired))
+                    && self.countResultRows(e.row.data.pk) == 1)) {
+                    e.cancel = true;
+                    return;
+                }
+                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                    && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementRequired))
+                    && self.countResultRows(e.row.data.pk) == 1)) {
+                    e.cancel = true;
+                    return;
+                }
                 if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
                     e.editorOptions.onFocusIn = function (e1) {
                         if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.pk)) {
@@ -583,10 +595,18 @@ class IpInspectInspectController extends IpInspectController {
                         }
 
                         if ( e.dataField == "passQty" ) {
-                            self.showWarningForPassFail(e, args, self, "passQty");
+                            if (e.row.data.measurementType == "V") {
+                                self.showWarningForPassFail(e, args, self, "passQty");
+                            } else {
+                                self.updateValue(e, args, self, "passQty");
+                            }
                         }
                         if ( e.dataField == "failQty" ) {
-                            self.showWarningForPassFail(e, args, self, "failQty");
+                            if (e.row.data.measurementType == "V") {
+                                self.showWarningForPassFail(e, args, self, "failQty");
+                            } else {
+                                self.updateValue(e, args, self, "failQty");
+                            }
                         }
                         if ( e.dataField == "operationStatus" ) {
                             $log.info( 'onValueChanged', args );
@@ -698,6 +718,11 @@ class IpInspectInspectController extends IpInspectController {
                 // if (self.inspectionData.ipRec.isSerialized == 'T' && !overrideNoEdit) {
                 //     e.cancel = true;
                 // }
+                if (((e.data.measurementType === 'V' && !e.data.measurementRequired)
+                    || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1)))
+                    && !overrideNoEdit) {
+                    e.cancel = true;
+                }
             }
             // this.timeout(() => {
             //     e.component.selectRows([ e.data ], false);
@@ -982,7 +1007,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     attributeUpdate (row) {
-        if (row.measurementType == 'A' && row.sampleSize > 1 && this.countResultRows(row.pk) == 1) {
+        if ( row.sampleSize > 1 && this.countResultRows(row.pk) == 1 ) {
             if (row.failQty && row.failQty > 0) {
                 row.attribute = 'FAIL';
             } else if (row.passQty && row.passQty > 0) {
@@ -2334,6 +2359,7 @@ class IpInspectInspectController extends IpInspectController {
         for (let c = 0; c < this.ipInspectInspectionGridData.length; c++) {
             if (this.ipInspectInspectionGridData[c].pk == data.pk) {
                 this.criteriaStatusUpdate(this.ipInspectInspectionGridData[c]);
+                this.attributeUpdate(this.ipInspectInspectionGridData[c]);
             }
         }
         if (differ) {

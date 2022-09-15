@@ -49,7 +49,7 @@ class chClosureController extends ComplaintHandlingController {
         }
 
         this.hasClosureTabEditAccess = this.setClosureEditAccess();
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.chLineItemOrig = {};
         this.userAcceptedAllWarnings = false;
 
@@ -995,9 +995,9 @@ class chClosureController extends ComplaintHandlingController {
                     angular.element( '#warningMessChClose' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }

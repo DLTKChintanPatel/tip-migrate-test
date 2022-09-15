@@ -1,4 +1,4 @@
-// LINT_TAG A45467CF76AD798350F8543DFE3CE513386D33907B159119CBAE343B2351742F
+// LINT_TAG BEEEA76144053312CF7C5326FCBBE23E80210E7139CCA66AAF4BBA5FCA84B0FE
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -90,6 +90,7 @@ class ShopFloorExecutionDomain {
         this.reloadExistingGridData = false;
         this.eligibleForPerformingReverse = false;
         this.singleModalDialogInstance = null;
+        this.spcModalLoaded = false;
     }
 
     clear () {
@@ -103,6 +104,7 @@ class ShopFloorExecutionDomain {
         this.highestLetter = '';
         this.woNotificationSet = {};
         this.customElementAttachmentBarSettings = [];
+        this.spcModalLoaded = false;
     }
 
     clearData () {
