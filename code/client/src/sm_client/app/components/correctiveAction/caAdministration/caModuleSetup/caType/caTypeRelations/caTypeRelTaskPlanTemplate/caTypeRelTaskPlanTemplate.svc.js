@@ -1,4 +1,4 @@
-// LINT_TAG 9B7E5E2B8FB41DE14723850167BE1CA5B7ED2040C3679032DD9E483F517DDE6C
+// LINT_TAG 2483FAD26D29C986EA0B9371D0508C51881A4A11703ED5FBDC2296C7E5C3C6F9
 'use strict';
 
 class CaTypeRelTaskPlanTemplateService {
@@ -29,6 +29,20 @@ class CaTypeRelTaskPlanTemplateService {
                 "alignment":    'center',
                 "dataField":    'templateDesc',
                 "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

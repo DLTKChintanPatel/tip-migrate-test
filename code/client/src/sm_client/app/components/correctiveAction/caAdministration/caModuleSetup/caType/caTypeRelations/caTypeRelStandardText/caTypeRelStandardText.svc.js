@@ -1,4 +1,4 @@
-// LINT_TAG A8EF24E359CA6764E58D4B4EBFBE354477DE49891FD2228F00FBAB8F673A68A7
+// LINT_TAG 5DCDF8C3CB3787BE417BEFAB5F7A6498D77AB9E267F772E97442FA0894CE3A2F
 'use strict';
 
 class CaTypeRelStandardTextService {
@@ -29,6 +29,13 @@ class CaTypeRelStandardTextService {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

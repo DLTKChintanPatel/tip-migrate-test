@@ -1,4 +1,4 @@
-// LINT_TAG F82FDE6F6BE6FB5B7668AAF04160AF9148C7C3B797E0F59D06E415EC6C2D3892
+// LINT_TAG 16AD3DFD37DB6EC2A429DFFCD827B450275B5EC712BB811E402D629463D1851C
 'use strict';
 
 class CaTypeRelFactoryCodeService {
@@ -36,6 +36,13 @@ class CaTypeRelFactoryCodeService {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

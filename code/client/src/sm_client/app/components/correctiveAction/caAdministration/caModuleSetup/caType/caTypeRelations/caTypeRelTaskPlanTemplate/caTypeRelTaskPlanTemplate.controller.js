@@ -1,4 +1,4 @@
-// LINT_TAG A0C0FF20F4C285AC71C7E31BA25A7EF891EEB759A0FE1D99A4DD1FD59FBD287
+// LINT_TAG DFE391D4855120162B6AE70908C14C83FCE8F11F801559D1D193D50587D070F5
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -185,6 +185,7 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridTaskPlanTemplateFindForm(${options.rowIndex})">`;
@@ -233,6 +234,7 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
         if (selectedRow && selectedRow.templateName) {
             this.selectedRelation.templateName = selectedRow.templateName;
             this.selectedRelation.templateDesc = selectedRow.templateDesc;
+            this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
             this.domain.relationDataEdited = true;
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B9CD86D8489B01CD3417D802CE19FC51E06222E3DC9C4CD75CC575F94C9D609F
+// LINT_TAG 6EAA78F901DA7940CD61C52E79C276785D7135FF7A52FC0CFB499C63283AAF7
 'use strict';
 
 class CaTypeRelProcessCodeService {
@@ -36,6 +36,13 @@ class CaTypeRelProcessCodeService {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

@@ -1,4 +1,4 @@
-// LINT_TAG F935624443D39665A265ABCA52FDBD150CCF9C87F088EFB05D0B4F862B2F3B6
+// LINT_TAG 45E0B9F3441195B2F1D30C07BD1162DEF27B04CD3AF365B7D0B5E4E0C10F6BFE
 'use strict';
 
 class CaTypeRelApprovalGroupService {
@@ -65,6 +65,13 @@ class CaTypeRelApprovalGroupService {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

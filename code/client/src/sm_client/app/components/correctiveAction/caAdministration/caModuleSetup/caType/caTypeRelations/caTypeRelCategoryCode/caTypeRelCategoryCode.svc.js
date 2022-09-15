@@ -1,4 +1,4 @@
-// LINT_TAG C11744771AC31DFDAE234507E0341B182D005B6E06F3C7647DABE3C72738E777
+// LINT_TAG 15E11C973DF047271B35C928C983B21ADC0962801AAE064F3E1B8F022326A09A
 'use strict';
 
 class CaTypeRelCategoryCodeService {
@@ -36,6 +36,13 @@ class CaTypeRelCategoryCodeService {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

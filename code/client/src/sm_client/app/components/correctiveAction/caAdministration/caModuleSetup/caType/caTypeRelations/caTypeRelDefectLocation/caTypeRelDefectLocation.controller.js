@@ -1,4 +1,4 @@
-// LINT_TAG 82ADE73C31D6E28F232A30B8B4EBB9B1608498FAFF5DFACC91DA182A11EFDF3C
+// LINT_TAG 2F37C195213C1139C3E182C848EB25BD21D84F81881B40F2ACA6F6F6898B2F71
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -185,6 +185,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridDefectLocationFindForm(${options.rowIndex})">`;

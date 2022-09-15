@@ -1,4 +1,4 @@
-// LINT_TAG D579944D5709834BE68EEBC98BB57918142FBC137DBE07A0A77D34E0E0662499
+// LINT_TAG FB5CC0FECBED4ABA3731A8D4D77BBB7F3AC167A90490C189869DF64B678471A0
 'use strict';
 
 class CaTypeRelCorrectiveActionService {
@@ -36,6 +36,13 @@ class CaTypeRelCorrectiveActionService {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
