@@ -1,4 +1,4 @@
-// LINT_TAG E4434FB71B758D4431CFD39C3C2C1FD71AD8115957BA39D1EECFB564C1274242
+// LINT_TAG 7E2A8446444989455F3A6607ABA87C9917D34A9CBFD20D1A545DA3AA3F09845
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7743,13 +7743,20 @@ public class InterfaceToTipQaDataService {
                             savePersonnelOrAcidsBum = tmPersonnelBumDAO.saveOrUpdateTmPersonnelBum(tmPersonnelBum,
                                     bumNewRecord, logId, agentInfo, logs);
 
-                            /*Inserting into TmPersonnelBumAudit*/
-                            TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
-                            copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnelBum));
-                            tmPersonnelBumAudit.setAllowBuAccess(tmPersonnelBum.getAllowBuAccess());
-                            Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
-                            tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit,
-                                    tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
+                            if (savePersonnelOrAcidsBum) {
+                                /*Inserting into TmPersonnelBumAudit*/
+                                TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
+                                copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnelBum));
+                                tmPersonnelBumAudit.setAllowBuAccess(tmPersonnelBum.getAllowBuAccess());
+                                Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
+                                try {
+                                    tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit,
+                                            tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
+                                } catch (Exception e) {
+                                    errorMessage = "Error: Failed to save TmPersonnelBumAudit - PISN: " + tmPersonnelBumAudit.getPisn() + ", Rivision: " + tmPersonnelBumAudit.getRevision();
+                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                                }
+                            }
 
                             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
                                     || EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
