@@ -353,7 +353,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, {"reload": this.stateInfoService.getCurrentState()});
         });
 		
-		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
+            //Called from UI config tab of NC Type Setup
             this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, {"reload": this.stateInfoService.getCurrentState()});
         });
 

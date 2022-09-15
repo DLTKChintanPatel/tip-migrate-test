@@ -118,7 +118,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
 
-		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
+            //Called from UI config tab of NC Type Setup
             this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
 
