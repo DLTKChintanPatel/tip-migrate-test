@@ -1,4 +1,4 @@
-// LINT_TAG 539E9401577A4A6BA141680F2498A3FB393D8C93A6B7D9A92CF16063CAF10B5A
+// LINT_TAG 23F6FE65AF766F466217318B61C3000B852798A9154171095D51508EC30F60C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,6 +61,7 @@ public class AgentInfoDTO {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date lastImportDate;
+    private String enableAgent;
 
     public AgentInfoDTO() {
 
@@ -111,12 +112,14 @@ public class AgentInfoDTO {
         this.agentOptions = jsonToTypeOptions(AgentOptions.class, this.agentOptionsString);
         this.revisedBy = (String)queryResult[13];
         this.dateRevised = (Date)queryResult[14];
-        if (queryResult.length > 15) {
-            this.mrpVersion = (String)queryResult[15];
-        }
+        this.enableAgent = (String) queryResult[15];
         if (queryResult.length > 16) {
-            this.mrpDateRevised = (Date) queryResult[16];
+            this.mrpVersion = (String)queryResult[16];
         }
+        if (queryResult.length > 17) {
+            this.mrpDateRevised = (Date) queryResult[17];
+        }
+
     }
 
     public  <T> T jsonToTypeOptions(Class<T> classType, String options) throws IOException, SQLException {
@@ -299,6 +302,14 @@ public class AgentInfoDTO {
     
     public Date getLastImportDate() {
         return lastImportDate;
+    }
+
+    public String getEnableAgent() {
+        return enableAgent;
+    }
+
+    public void setEnableAgent(String enableAgent) {
+        this.enableAgent = enableAgent;
     }
 
     public void setLastImportDate(Date lastImportDate) {

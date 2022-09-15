@@ -1,4 +1,4 @@
-// LINT_TAG 8F12AA224B72D0DAA3EC9C8E84D6DDFB771F0C66FD25B4BF673D6368C6081744
+// LINT_TAG 4ADBBD76E05F29760386592B028DA53DA98A546CE66A8EF35FA2042078DAD86F
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
@@ -362,5 +362,4 @@ public class StgWorkOrder extends StgMasterBase {
     public String toString() {
         return "StgWorkOrder{" + "workOrderId=" + workOrderId + ", workOrder=" + workOrder + ", partNumber=" + partNumber + ", orderQty=" + orderQty + ", project=" + project + ", planner=" + planner + ", partRevision=" + partRevision + ", partStdCost=" + partStdCost + ", bomConfigId=" + bomConfigId + ", productGroup=" + productGroup + ", productSubgroup=" + productSubgroup + ", fracasIdentifier=" + fracasIdentifier + ", actualCost=" + actualCost + ", workSupervisor=" + workSupervisor + ", workOrderType=" + workOrderType + ", acctClassCode=" + acctClassCode + ", repairNumber=" + repairNumber + ", workOrderStatus=" + workOrderStatus + ", warehouse=" + warehouse + ", totalIncurredCost=" + totalIncurredCost + ", contract=" + contract + ", jobDate=" + jobDate + ", schCompleteDate=" + schCompleteDate + ", configEffDate=" + configEffDate + ", completionSubinventory=" + completionSubinventory + ", projectId=" + projectId + ", taskId=" + taskId + ", planningGroup=" + planningGroup + ", mrpRouteRev=" + mrpRouteRev + ", alternate=" + alternate + ", hostWorkOrderPriority=" + hostWorkOrderPriority +'}';
     }
-    
 }

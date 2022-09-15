@@ -1,4 +1,4 @@
-// LINT_TAG CFC6EA215A4DBC869CC77B233D89CFEDD494CE32AB4DFADC1B5B5EC1A4ECEE9A
+// LINT_TAG C8CB0A26D991A9B76F6226B75DE8A28CC38FE545FA6EE6E37737BC86B9C1CBFA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,7 @@ public class StgCommCodeDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved commodity: " + commCode.getCommRefNum(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: " + commCode, logs);
             }
             response = true;
         } 

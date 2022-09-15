@@ -1,4 +1,4 @@
-// LINT_TAG 796B3E138C99DD665BC02334AB34AC6ECE66689461CA57901CBE9FEF698AE05E
+// LINT_TAG 1DA7785E6DE3CAE014ADF68A17CBD1D65BC213D70013255D2AECE00C41D7621C
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -86,6 +86,8 @@ public class StgPoLineDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Po Line: "
                 + poLine.getPoLine() + " Po Number" + poLine.getPoNumber(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: "
+                        + poLine, logs);
 
             }
             response = true;
@@ -159,6 +161,8 @@ public class StgPoLineDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved StgClauseCode" + stgClauseCode.getClauseCode(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail" + stgClauseCode, logs);
             }
             response = true;
         }
@@ -196,6 +200,8 @@ public class StgPoLineDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Stg Po Line Item Clause Code: " + stgPoLineItemClause.getPoLineItemClauseId(),logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgPoLineItemClause,logs);
             }
             response = true;
         }

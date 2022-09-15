@@ -1,4 +1,4 @@
-// LINT_TAG ADF7F40563C94EAEC10257AECA1CC5547F3C670996E5FC99A985D6ED1E71ED1D
+// LINT_TAG A12ADD6116DC32F51A1D197AEDD96309ED99094677CE04B2A1210607D52B2B04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -152,6 +152,8 @@ public class StgRoutingDAO extends BaseDAO{
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Routing: " + stgRouting.getRouteCode(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgRouting, logs);
 
             }
             response = true;

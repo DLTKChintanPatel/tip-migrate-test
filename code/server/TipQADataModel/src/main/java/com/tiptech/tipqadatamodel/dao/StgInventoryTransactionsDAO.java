@@ -1,4 +1,4 @@
-// LINT_TAG 1249F77BD9FDDB1A36371E88DB91D07DE7E81D242180379A2E95C5567D3B873F
+// LINT_TAG C4B57CD17FB3AEBFD70A7A48BD2E90E144A35B9AC38A1BEE95B81DE6F2308509
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
@@ -77,6 +77,7 @@ public class StgInventoryTransactionsDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Inventory Transaction Record  : " + logMessage, logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: " + stgInventoryTransaction, logs);
             }
             response = true;
         } catch (Exception e) {

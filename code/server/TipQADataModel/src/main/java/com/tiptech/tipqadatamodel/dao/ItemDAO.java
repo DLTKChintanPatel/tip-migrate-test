@@ -1,4 +1,4 @@
-// LINT_TAG 4CC6F16C66F3159645F23115D767B5345AE183F875942DEEF1F22EB82691E44E
+// LINT_TAG 60948C0E6BCEE1D9E367E856D908908B2751742F62ED8B6BBEF81935DF29595D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -4665,6 +4665,13 @@ public class ItemDAO extends BaseDAO {
             snLowerLevelExt.setTraceByInventoryItemNumber("F");
         }
         return snLowerLevelExt;
+    }
+    @Transactional
+    public SnLowerLevel getSnLowerLevelByPk(long snLowerLevelPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snLowerLevelPk", snLowerLevelPk));
+        SnLowerLevel snLowerLevel = querySingle(SnLowerLevel.class, conditions);
+        return snLowerLevel;
     }
 
     @Transactional

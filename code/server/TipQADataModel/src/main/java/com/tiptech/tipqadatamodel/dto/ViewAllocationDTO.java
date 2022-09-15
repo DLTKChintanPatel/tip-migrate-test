@@ -1,4 +1,4 @@
-// LINT_TAG B2B527D75E07F11214495919DE2C5E005448217BE94BDCF03C8E733EF85170F
+// LINT_TAG 10EEB9126833521330B0927F4C0D494C7CBD4586371A97C48394893BD5BD5E56
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -173,5 +173,7 @@ public class ViewAllocationDTO {
         i ++;
         this.dateRevised = (Date)element[i++];
         this.remRoomMinAtCure =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.inventoryItemNumber = (String)element[i];
     }
 }

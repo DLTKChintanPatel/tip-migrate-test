@@ -1,4 +1,4 @@
-// LINT_TAG D4BDCF8259594436B48C626EC71845184243C4AE9CD8D8F124DA33C976B6E2D9
+// LINT_TAG B8883F7A86D50D5446CBC3FBD2D33A7E147EF5A1E514309F337C75AF1279F630
 package com.tiptech.cleandbtool.services;
 
 import com.tiptech.cleandbtool.controllers.DataConversionToolController;
@@ -94,9 +94,9 @@ public class DataConversionProcessService {
                 Profile.Section currentHeaderSection = iniFile.get(curHeaderName);
                 AllTableColumnNameResponseDTO tableColumnNameDTOList = getTableAndColumnNames(currentHeaderSection);
                 List<OriginalAndNewValuesDTO> dataFromCSVFile = csvFileWithCorrespondingDataMap.get(csvFileName);
-                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Begin " + curHeaderName + " Conversion");
+                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Begin " + curHeaderName + " Conversion\n");
                 processDataConversion(dataFromCSVFile, tableColumnNameDTOList, totalNumberOfDataInAllCSVFiles, swingWorker);
-                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Complete " + curHeaderName + " Conversion");
+                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Complete " + curHeaderName + " Conversion\n");
             }
         } catch (Exception ex) {
             ex.printStackTrace();
@@ -201,8 +201,8 @@ public class DataConversionProcessService {
                 } else {
                     String log = "Skipping ";
                     log += String.join(", ", originalValuesOnly);
-                    log += "due to missing combination in base table " + tableName;
-                    dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(log);
+                    log += " due to missing combination in base table " + tableName;
+                    dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(log + "\n");
                 }
             } else {
                 // we attempt to data convert with no validations if base table don't exist
