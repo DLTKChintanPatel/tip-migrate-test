@@ -1,4 +1,4 @@
-// LINT_TAG 6727DE7912F9509B9E910940726B9714B7305AEB616DF6147B5B26133B53EEDA
+// LINT_TAG 53046189BD55CB5462353350F44A40049C76E1E29E540F21CB5873CD69089B57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -398,18 +398,21 @@ class SfeDashboardService  {
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "alignment":    'center',
+                "dataField":    'operationCode',
+                "allowEditing": false,
+                "caption":      lang.OPERATION_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER,
+                "alignment":    'center',
+                "dataField":    'partNumber',
+                "allowEditing": false,
+                "caption":      lang.PART_NUMBER,
             },
             {
                 "alignment":    'center',
                 "dataField":    'workOrder',
+                "allowEditing": false,
                 "caption":      lang.WORK_ORDER,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.workOrder);
@@ -431,50 +434,59 @@ class SfeDashboardService  {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'skillsRequired',
-                "caption":   lang.SKILLS_REQUIRED,
+                "alignment":    'center',
+                "dataField":    'skillsRequired',
+                "allowEditing": false,
+                "caption":      lang.SKILLS_REQUIRED,
             },
             {
-                "alignment": 'center',
-                "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "alignment":    'center',
+                "dataField":    'workCenter',
+                "allowEditing": false,
+                "caption":      lang.WORK_CENTER
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateCompletionSchedule',
-                "dataType":  'date',
-                "caption":   lang.DATE_COMPLETION_SCHEDULED
+                "alignment":    'center',
+                "dataField":    'dateCompletionSchedule',
+                "dataType":     'date',
+                "allowEditing": false,
+                "caption":      lang.DATE_COMPLETION_SCHEDULED
             },
             {
-                "alignment": 'center',
-                "dataField": 'sfePriority',
-                "caption":   lang.SFE_PRIORITY
+                "alignment":    'center',
+                "dataField":    'sfePriority',
+                "allowEditing": false,
+                "caption":      lang.SFE_PRIORITY
             },
             {
-                "alignment": 'center',
-                "dataField": 'orderQty',
-                "caption":   lang.ORDER_QTY
+                "alignment":    'center',
+                "dataField":    'orderQty',
+                "allowEditing": false,
+                "caption":      lang.ORDER_QTY
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrderDesc',
-                "caption":   lang.STEP_ORDER_DESC
+                "alignment":    'center',
+                "dataField":    'stepOrderDesc',
+                "allowEditing": false,
+                "caption":      lang.STEP_ORDER_DESC
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "allowEditing": false,
+                "caption":      lang.STEP_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrderSub',
-                "caption":   lang.STEP_ORDER_SUB
+                "alignment":    'center',
+                "dataField":    'stepOrderSub',
+                "allowEditing": false,
+                "caption":      lang.STEP_ORDER_SUB
             },
             {
-                "alignment": 'center',
-                "dataField": 'prioritySequence',
-                "caption":   lang.PRIORITY_SEQUENCE
+                "alignment":    'center',
+                "dataField":    'prioritySequence',
+                "allowEditing": false,
+                "caption":      lang.PRIORITY_SEQUENCE
             }
 
         ];
