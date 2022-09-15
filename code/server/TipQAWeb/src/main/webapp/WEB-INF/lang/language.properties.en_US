@@ -11477,3 +11477,4 @@ MIXED_STATUS_TYPE = The selected rows have mixed Status Type values and cannot b
 DATE_SKILL_EXTENDED = Date Skill Extended
 TASK_PLAN_ASSIGNED_TO = Task Plan Assigned To
 DELETE_TYPE_WITH_RELATIONS_CONFIRM = The type and all the corresponding relations using this type would be deleted. Please confirm.
+DELETE_RECORD_WITH_RELATIONS_CONFIRM = The record and all the corresponding relations using this record would be deleted. Please confirm.
