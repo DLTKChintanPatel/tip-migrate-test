@@ -1,4 +1,4 @@
-// LINT_TAG 4D369D7B0A27979F1D0E3E67ABCB93DA9A02BA1EE0097D882606CB83E7F1A345
+// LINT_TAG 7A3653EEDA777C24D81CA39BA2C84031A5A25C00626F8E91F7873576CB0E4FCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -172,6 +172,7 @@ public class StgOperationDAO {
                 tx.commit();
                
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Operation: " + stgOperation.getOperationId());
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: " + stgOperation);
 
             }
             response = true;

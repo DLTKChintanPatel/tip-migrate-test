@@ -1,4 +1,4 @@
-// LINT_TAG 2A44BA6CCE47646DFB38809E10BAA0FA0E94D74746F7B3A99DCB513816140BBA
+// LINT_TAG E1C202300C8749204C52C4BAEC5CC321EB7EDD2D781FA5008A3FADA970C03E25
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1434,9 +1434,9 @@ public class WorkOrderDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql);
         if (allowQueryLbu) {
             query.setParameter("businessUnit", businessUnit);
-        } else {
-            query.setParameter("businessUnitList", businessUnitList);
         }
+        query.setParameter("businessUnitList", businessUnitList);
+
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
 //        query.setParameter("planNumber", planNumber);

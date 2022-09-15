@@ -1,4 +1,4 @@
-// LINT_TAG 113005231546D78C4FF645D109E23A9D745AAC034473C8C8FDA8AC7F518A36D2
+// LINT_TAG 1206A5D688999684BEB2E337FA57E658C42ADAD14FBBAC0418337C804FB6F876
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,6 +81,8 @@ public class StgCustomerDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Customer: " + stgCustomer.getCustomerId(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgCustomer, logs);
             }
             response = true;
         }
@@ -147,6 +149,8 @@ public class StgCustomerDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved CustomerSites: " + stgCustomerSites.getCustomerNumber(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgCustomerSites, logs);
             }
             response = true;
         }
@@ -229,6 +233,8 @@ public class StgCustomerDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved CustomerSiteContacts: " + stgCustomerSiteContacts.getCustomerSiteContactsId(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgCustomerSiteContacts, logs);
             }
             response = true;
         }

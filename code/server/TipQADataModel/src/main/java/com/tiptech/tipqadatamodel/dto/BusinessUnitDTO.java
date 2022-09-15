@@ -192,7 +192,6 @@ public class BusinessUnitDTO{
     private String mrpDispositionCode;
     private Long purgeDbRecordsOlderThan;
     private String allowClockMultipleOp;
-
     private GBusinessUnitExt gBusinessUnitExt;
      
      // Non db field for tree list AC

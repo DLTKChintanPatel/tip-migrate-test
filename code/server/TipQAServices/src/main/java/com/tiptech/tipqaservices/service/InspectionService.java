@@ -1,4 +1,4 @@
-// LINT_TAG EA78F01A55C73B262097DE7B324943463476CF7209BB9A5A5059E29F3DDEFC68
+// LINT_TAG AAA9E65F06FE6F6EF53C0FA09544C87F8FBDC354FB66F3717A3B9C5D2F54D9F7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4262,6 +4262,7 @@ public class InspectionService {
         dto.setOriginatingBusinessUnit(ipResult.getOriginatingBusinessUnit());
         dto.setfCriterion(ipResult.getfCriterion());
         dto.setkCriterion(ipResult.getkCriterion());
+        dto.setMeasurementRequired("T".equals(crit.getMeasurementReq()));
 
         dto.setSampleSize(sampleSize);
 

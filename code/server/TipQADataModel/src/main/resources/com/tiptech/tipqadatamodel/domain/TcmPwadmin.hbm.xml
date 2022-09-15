@@ -42,6 +42,9 @@
         <property name="allowEntryRemRoomMins" type="string">
             <column name="ALLOW_ENTRY_REM_ROOM_MINS" length="1" not-null="true" default="'F'"/>
         </property>
+        <property name="allowAllocatedMaterialMassUpdate" type="string">
+            <column name="ALLOW_ALLOC_MATE_MASS_UPDATE" length="1" not-null="true" default="'F'"/>
+        </property>
     </class>
 
   <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG 9B95096A270DC0170E8BED16C04A3531342573AE6FB22678A11CDCBA1F03A75C
+// LINT_TAG 82E2DBA5AF09103F8E252362119AFE6C99FC277F4C218A17A7A98E882A2F28BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,11 +11,12 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
+import java.util.List;
 
 public class SpcPointListRequestDTO extends BaseRequestDTO {
 
     private Long sessionSn;
-    private Long critSn;
+    private List<Long> critSn;
     private String workOrder;
     private String receiverNum;
     private String partNumber;
@@ -38,11 +39,11 @@ public class SpcPointListRequestDTO extends BaseRequestDTO {
         this.sessionSn = sessionSn;
     }
 
-    public Long getCritSn() {
+    public List<Long> getCritSn() {
         return critSn;
     }
 
-    public void setCritSn(Long critSn) {
+    public void setCritSn(List<Long> critSn) {
         this.critSn = critSn;
     }
 
