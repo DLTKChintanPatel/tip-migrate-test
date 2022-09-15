@@ -1,4 +1,4 @@
-// LINT_TAG 1CB08843299FD276FA1071AB44941BE2A803C3941735C49567910A5DA21D5923
+// LINT_TAG 7BB7E09991ED9164BDD2F0036D9D9504DB3DC006B8055FB1423BA30716E015DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1455,6 +1455,7 @@ public class CorrectiveActionReportService {
         CaProcessReportFullDTO caProcessReportRecord = correctiveActionDAO.getCaProcessReport(request.getCaRptType(),
                 businessUnits);
         if (!isNull(caProcessReportRecord)) {
+            deleteCaTypeReportTypeRelRecords(request.getCaRptType(), request.getBusinessUnit());
             correctiveActionDAO.deleteCaProcessReportRecord(caProcessReportRecord.getCaRptType(),
                     caProcessReportRecord.getBusinessUnit());
         } else {
@@ -2387,5 +2388,10 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
             dateRangeString = fromDateString + " To " + toDateString;
         }
         return dateRangeString;
+    }
+
+    public void deleteCaTypeReportTypeRelRecords(String caRptType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caRptType, "caRptType", CaTypeRptTypeRel.class);
     }
 }
