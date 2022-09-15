@@ -1,4 +1,4 @@
-// LINT_TAG 27D53E97710B5F10DFB4FD041E4266B5ED69E53347EDDA5E0220D3F4BCFCE5C4
+// LINT_TAG 5627995ABF4D1489BC473CEE353EDAA4457269A0558EBFCA4D49A9C6A4C50533
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -36,7 +36,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -179,32 +178,21 @@ public class RskTypeDAO extends BaseDAO {
     }
 
     public List<RskTypeApprGroupRelDTO> getRskTypeApprGroupRelList(Session session, String type, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT RSK_APPROVALS.RSK_TYPE, ");
-        sql.append(" RSK_APPROVALS.GROUP_ID, ");
-        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
-        sql.append(" RSK_APPROVALS.ASMNT_ORDER, ");
-        sql.append(" RSK_APPROVALS.BUSINESS_UNIT, ");
-        sql.append(" RSK_APPROVALS.ORIG_BUSINESS_UNIT, ");
-        sql.append(" RSK_APPROVALS.LOCATE_CODE, ");
-        sql.append(" RSK_APPROVALS.DATE_MODIFIED, ");
-        sql.append(" RSK_APPROVALS.WHO_MODIFIED, ");
-        sql.append(" RSK_APPROVALS.RSK_APPROVALS_PK ");
-        sql.append(" FROM RSK_APPROVALS RSK_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON RSK_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" WHERE RSK_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND RSK_APPROVALS.RSK_TYPE = :type ");
-        sql.append(" ORDER BY RSK_APPROVALS.ASMNT_ORDER \n");
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RskTypeApprGroupRelDTO> criteria = builder.createQuery(RskTypeApprGroupRelDTO.class);
+        Root<RskApprovals> rskApprovalsRoot = criteria.from(RskApprovals.class);
+        Root<GApprGroups> gApprGroupsRoot = criteria.from(GApprGroups.class);
 
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("type", type);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(rskApprovalsRoot.get("rskType"), type));
+        predicates.add(builder.in(rskApprovalsRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(rskApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(rskApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
 
-        List<Object[]> queryList = query.list();
-        List<RskTypeApprGroupRelDTO> response = new ArrayList<>();
-        if (queryList != null && !queryList.isEmpty()) {
-            response = queryList.stream().map(entry -> new RskTypeApprGroupRelDTO(entry)).collect(Collectors.toList());
-        }
-        return response;
+        criteria.multiselect(rskApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(rskApprovalsRoot.get("asmntOrder")));
+
+        return session.createQuery(criteria).getResultList();
     }
 
     public RskApprovals getRskTypeApprGroupRel(String type, String groupId, List<String> businessUnitList) {
@@ -217,41 +205,33 @@ public class RskTypeDAO extends BaseDAO {
 
 
     public RskTypeApprGroupRelDTO getRskTypeApprGroupRelWithDetail(String type, String groupId, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT RSK_APPROVALS.RSK_TYPE, ");
-        sql.append(" RSK_APPROVALS.GROUP_ID, ");
-        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
-        sql.append(" RSK_APPROVALS.ASMNT_ORDER, ");
-        sql.append(" RSK_APPROVALS.BUSINESS_UNIT, ");
-        sql.append(" RSK_APPROVALS.ORIG_BUSINESS_UNIT, ");
-        sql.append(" RSK_APPROVALS.LOCATE_CODE, ");
-        sql.append(" RSK_APPROVALS.DATE_MODIFIED, ");
-        sql.append(" RSK_APPROVALS.WHO_MODIFIED, ");
-        sql.append(" RSK_APPROVALS.RSK_APPROVALS_PK ");
-        sql.append(" FROM RSK_APPROVALS RSK_APPROVALS ");
-        sql.append(" LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON RSK_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" WHERE RSK_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND RSK_APPROVALS.RSK_TYPE = :type ");
-        sql.append(" AND RSK_APPROVALS.GROUP_ID = :groupId ");
-        sql.append(" ORDER BY RSK_APPROVALS.ASMNT_ORDER \n");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("type", type);
-        query.setParameter("groupId", groupId);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RskTypeApprGroupRelDTO> criteria = builder.createQuery(RskTypeApprGroupRelDTO.class);
+        Root<RskApprovals> rskApprovalsRoot = criteria.from(RskApprovals.class);
+        Root<GApprGroups> gApprGroupsRoot = criteria.from(GApprGroups.class);
 
-        List<Object[]> queryList = query.list();
-        Object[] queryResponse = null;
-        if (queryList.size() > 1) {
-            queryResponse = queryList.stream().filter(x -> x[4].equals(businessUnitList.get(0))).findFirst().orElse(null);
-            if (queryResponse == null) {
-                queryResponse = queryList.get(0);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(rskApprovalsRoot.get("rskType"), type));
+        predicates.add(builder.in(rskApprovalsRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(rskApprovalsRoot.get("groupId"), groupId));
+        predicates.add(builder.equal(rskApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(rskApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
+
+        criteria.multiselect(rskApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(rskApprovalsRoot.get("asmntOrder")));
+
+        List<RskTypeApprGroupRelDTO> queryList  = session.createQuery(criteria).getResultList();
+        RskTypeApprGroupRelDTO response = new RskTypeApprGroupRelDTO();
+
+        if(!queryList.isEmpty()) {
+            response = queryList.stream().filter(x -> x.getBusinessUnit().equals(businessUnitList.get(0))).findFirst().orElse(null);
+            if(isNull(response)) {
+                response = queryList.get(0);
             }
-        } else if(!queryList.isEmpty()) {
-            queryResponse = queryList.get(0);
         }
-        return queryResponse == null ? null : new RskTypeApprGroupRelDTO(queryResponse);
+
+        return response;
     }
 
     public List<RskTypeCaTypeRel> getRskTypeRelCaTypeList(String rskType, List<String> businessUnitList) {
@@ -410,26 +390,17 @@ public class RskTypeDAO extends BaseDAO {
     }
 
     public List<RskTypePotAreaOfImpactRelDTO> getRskTypePotAreaOfImpactRelList(String rskType, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT RSK_TYPE_POT_AREA_OF_IMPACT.RSK_TYPE, ");
-        sql.append(" RSK_TYPE_POT_AREA_OF_IMPACT.POTENTIAL_AREAS_OF_IMPACT_NAME, ");
-        sql.append(" RSK_TYPE_POT_AREA_OF_IMPACT.BUSINESS_UNIT, ");
-        sql.append(" RSK_TYPE_POT_AREA_OF_IMPACT.RSK_TYPE_POT_AREA_OF_IMPACT_PK ");
-        sql.append(" FROM RSK_TYPE_POT_AREA_OF_IMPACT ");
-        sql.append(" WHERE RSK_TYPE_POT_AREA_OF_IMPACT.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND RSK_TYPE_POT_AREA_OF_IMPACT.RSK_TYPE = (:rskType) ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("rskType", rskType);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RskTypePotAreaOfImpactRelDTO> criteria = builder.createQuery(RskTypePotAreaOfImpactRelDTO.class);
+        Root<RskTypePotAreaOfImpact> root = criteria.from(RskTypePotAreaOfImpact.class);
 
-        List<Object[]> queryList = query.list();
-        List<RskTypePotAreaOfImpactRelDTO> response = new ArrayList<>();
-        if (queryList != null && !queryList.isEmpty()) {
-            response = queryList.stream().map(entry -> new RskTypePotAreaOfImpactRelDTO(entry)).collect(Collectors.toList());
-        }
-        return response;
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("rskType"), rskType));
+
+        criteria.multiselect(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).getResultList();
     }
 
     public RskProcessReport getRskProcessReport(String rskRptType, List<String> buList) {
@@ -580,5 +551,12 @@ public class RskTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", revision));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(session, RskTypeHist.class, conditions);
+    }
+
+    public RskPotAreaOfImpact getPotentialAreasOfImpact(String potAreaOfImpactName, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "potAreaOfImpactName", potAreaOfImpactName));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(RskPotAreaOfImpact.class, conditions);
     }
 }

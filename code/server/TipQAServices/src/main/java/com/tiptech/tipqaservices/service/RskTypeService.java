@@ -1,4 +1,4 @@
-// LINT_TAG 3EFE872CE08DFD7060DD58DAD396D1D1F732023D42AC8F6EDD49C58643731DB7
+// LINT_TAG 2EFE4BEBF3D2A841FF138AA758CAB5A6B96F2D26A326A7D06BF7373368C2720B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
+import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
+import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
@@ -313,6 +315,8 @@ public class RskTypeService {
         Date now = dateUtils.getCurrentUTCDate();
         updateRecord.setDateRevised(now);
         updateRecord.setRevisedBy(userInfo.getLoginId());
+        CaType caType = caTypeDAO.getCaType(businessUnitList, updateRecord.getCaType());
+        updateRecord.setOrigBusinessUnit(caType.getBusinessUnit());
         rskTypeDAO.saveOrUpdate(updateRecord);
         response.setRskTypeCaTypeRelRecord(rskTypeDAO.getRskCaType(
                 request.getRskTypeCaTypeRelRecord().getRskType(),
@@ -371,6 +375,8 @@ public class RskTypeService {
         Date now = dateUtils.getCurrentUTCDate();
         record.setDateRevised(now);
         record.setRevisedBy(userInfo.getLoginId());
+        RskProcessReport rskProcessReport = rskTypeDAO.getRskProcessReport(record.getReportSetupType(), businessUnitList);
+        record.setOrigBusinessUnit(rskProcessReport.getBusinessUnit());
         rskTypeDAO.saveOrUpdate(request.getRskTypeRptTypeRel());
         response.setRskTypeProcessReportRelRecord(rskTypeDAO.getRskReportType(record.getRskType(), record.getReportSetupType(), businessUnitList));
         return response;
@@ -483,6 +489,8 @@ public class RskTypeService {
             response.setMessage("RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_NAME_NOT_FOUND");
             return response;
         }
+        RskPotAreaOfImpact rskPotAreaOfImpact = rskTypeDAO.getPotentialAreasOfImpact(newRecord.getPotentialAreasOfImpactName(), businessUnitList);
+        newRecord.setOrigBusinessUnit(rskPotAreaOfImpact.getBusinessUnit());
         rskTypeDAO.saveOrUpdate(newRecord);
         response.setRskTypePotAreaOfImpactRelRecord(newRecord);
         return response;

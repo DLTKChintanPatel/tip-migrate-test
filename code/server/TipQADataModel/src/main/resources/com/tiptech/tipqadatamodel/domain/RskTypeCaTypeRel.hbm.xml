@@ -43,6 +43,11 @@
                 <comment>Date/Time the record has been modified by a user or system.</comment>
             </column>
         </property>
+        <property name="origBusinessUnit" type="string">
+            <column name="ORIG_BUSINESS_UNIT" length="3">
+                <comment>The Business Unit CA Type originates from.</comment>
+            </column>
+        </property>
 
     </class>
 
