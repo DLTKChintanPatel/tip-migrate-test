@@ -1,4 +1,4 @@
-// LINT_TAG A34FEE48DD354DD2C688F5335E482602E047379C5183543A4B0D1F91113F2D2
+// LINT_TAG 23016F93AF4E9DAB5B18EB3BE997024436D1F2D26AACD9DBBDA5F1208D38C45
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -44,6 +44,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.gridcanedit = true;
         this.pdfWidth = 0;
         this.pdfHeight = 0;
+        this.domain.formViewScope = this;
 
         if (this.domain.fileRef) {
             self.loadFile(self);
