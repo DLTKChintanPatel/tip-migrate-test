@@ -1,4 +1,4 @@
-// LINT_TAG 87CE2AC57BFBC19080688311FAAF46EDBDC866773EC4AB45620C455B01E06821
+// LINT_TAG 8C5817D855CBD19ABC3BEDAAFAEF929BA4A1F4EDD62D544819355776403EE3CC
 package com.tiptech.tipqadatamodel.dto;
 import java.io.Serializable;
 import java.util.Date;
@@ -15,6 +15,7 @@ public class SFEDashboardNcActivityDataDTO  extends BaseDTO implements Serializa
     private String businessUnit;
     private String ncStatus;
     private String taskCode;
+    private String taskPlanAssignTo;
 
     public SFEDashboardNcActivityDataDTO() {
     }
@@ -30,6 +31,7 @@ public class SFEDashboardNcActivityDataDTO  extends BaseDTO implements Serializa
         this.businessUnit = (String) element[7];
         this.ncStatus = (String) element[8];
         this.taskCode = (String) element[9];
+        this.taskPlanAssignTo = (String) element[10];
     }
 
     public String getNcNumber() {
@@ -110,5 +112,13 @@ public class SFEDashboardNcActivityDataDTO  extends BaseDTO implements Serializa
 
     public void setTaskCode(String taskCode) {
         this.taskCode = taskCode;
+    }
+
+    public String getTaskPlanAssignTo() {
+        return taskPlanAssignTo;
+    }
+
+    public void setTaskPlanAssignTo(String taskPlanAssignTo) {
+        this.taskPlanAssignTo = taskPlanAssignTo;
     }
 }
