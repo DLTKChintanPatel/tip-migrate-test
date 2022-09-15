@@ -7750,13 +7750,20 @@ public class InterfaceToTipQaDataService {
                             savePersonnelOrAcidsBum = tmPersonnelBumDAO.saveOrUpdateTmPersonnelBum(tmPersonnelBum,
                                     bumNewRecord, logId, agentInfo, logs);
 
-                            /*Inserting into TmPersonnelBumAudit*/
-                            TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
-                            copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnelBum));
-                            tmPersonnelBumAudit.setAllowBuAccess(tmPersonnelBum.getAllowBuAccess());
-                            Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
-                            tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit,
-                                    tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
+                            if (savePersonnelOrAcidsBum) {
+                                /*Inserting into TmPersonnelBumAudit*/
+                                TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
+                                copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnelBum));
+                                tmPersonnelBumAudit.setAllowBuAccess(tmPersonnelBum.getAllowBuAccess());
+                                Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
+                                try {
+                                    tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit,
+                                            tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
+                                } catch (Exception e) {
+                                    errorMessage = "Error: Failed to save TmPersonnelBumAudit - PISN: " + tmPersonnelBumAudit.getPisn() + ", Rivision: " + tmPersonnelBumAudit.getRevision();
+                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logs);
+                                }
+                            }
 
                             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
                                     || EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
