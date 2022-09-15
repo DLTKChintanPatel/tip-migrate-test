@@ -10,16 +10,16 @@ class acSecurityGroupGtTypeRelService {
     getListGridColumns ( lang, userData) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'gtype',
-                "caption":      lang.TOOL_TYPE,
+                "alignment":     'center',
+                "dataField":     'gtype',
+                "caption":       lang.TOOL_TYPE,
                 //"validationRules": [{ type: "required" }],
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
-                "alignment":    'center',
-                "dataField":    'stockRoom',
-                "caption":      lang.STOCK_ROOM,
+                "alignment":     'center',
+                "dataField":     'stockRoom',
+                "caption":       lang.STOCK_ROOM,
                 //"validationRules": [{ type: "required" }],
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
@@ -36,7 +36,7 @@ class acSecurityGroupGtTypeRelService {
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "dataType" : 'date'
+                "dataType":     'date'
             },
             {
                 "alignment":    'center',
@@ -54,5 +54,5 @@ class acSecurityGroupGtTypeRelService {
     }
 }
 
-acSecurityGroupGtTypeRelService.factory.$inject = ['dataService'];
+acSecurityGroupGtTypeRelService.factory.$inject = [ 'dataService' ];
 export default acSecurityGroupGtTypeRelService;

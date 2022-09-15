@@ -10,9 +10,9 @@ class acSecurityGroupDispCdRelService {
     getListGridColumns ( lang, userData) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'disCode',
-                "caption":      lang.DISPOSITION_CODE,
+                "alignment":     'center',
+                "dataField":     'disCode',
+                "caption":       lang.DISPOSITION_CODE,
                 //"validationRules": [{ type: "required" }],
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
@@ -36,7 +36,7 @@ class acSecurityGroupDispCdRelService {
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "dataType" : 'date'
+                "dataType":     'date'
             },
             {
                 "alignment":    'center',
@@ -54,5 +54,5 @@ class acSecurityGroupDispCdRelService {
     }
 }
 
-acSecurityGroupDispCdRelService.factory.$inject = ['dataService'];
+acSecurityGroupDispCdRelService.factory.$inject = [ 'dataService' ];
 export default acSecurityGroupDispCdRelService;

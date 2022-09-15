@@ -1,4 +1,4 @@
-// LINT_TAG 57CE3AB03A520BAF900BB989337825782EE1B015528F1E301A1E8BAD6F9B94B4
+// LINT_TAG 30BC76E104E2171452AC9F6955ECF516AFD4329F4A976A3F8F29BF7F431DDB8D
 'use strict';
 
 class ChTypeRelCaTypeService {
@@ -25,28 +25,28 @@ class ChTypeRelCaTypeService {
     getGridColumns(lang, caTypeLookUpData) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'caType',
-                caption: lang.CA_TYPE,
-                lookup: {
-                    dataSource: caTypeLookUpData
+                "alignment": 'center',
+                "dataField": 'caType',
+                "caption":   lang.CA_TYPE,
+                "lookup":    {
+                    "dataSource": caTypeLookUpData
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
-                cssClass: 'readonly'
+                "alignment":    'center',
+                "dataField":    'description',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass: 'readonly'
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
@@ -55,5 +55,5 @@ class ChTypeRelCaTypeService {
     }
 }
 
-ChTypeRelCaTypeService.factory.$inject = ['dataService'];
+ChTypeRelCaTypeService.factory.$inject = [ 'dataService' ];
 export default ChTypeRelCaTypeService;

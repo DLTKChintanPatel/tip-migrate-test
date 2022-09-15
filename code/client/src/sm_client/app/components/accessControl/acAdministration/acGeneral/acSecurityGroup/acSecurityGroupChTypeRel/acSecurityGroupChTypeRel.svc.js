@@ -10,9 +10,9 @@ class acSecurityGroupChTypeRelService {
     getListGridColumns ( lang, userData) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'chType',
-                "caption":      lang.CH_TYPE,
+                "alignment":     'center',
+                "dataField":     'chType',
+                "caption":       lang.CH_TYPE,
                 //"validationRules": [{ type: "required" }],
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
@@ -24,61 +24,61 @@ class acSecurityGroupChTypeRelService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'allowCreate',
-                "caption":      lang.ALLOW_ABILITY_TO_CREATE,
-                "allowEditing": true,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'allowCreate',
+                "caption":            lang.ALLOW_ABILITY_TO_CREATE,
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.allowCreate == 'T' || data.allowCreate == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'allowEdit',
-                "caption":      lang.ALLOW_ABILITY_TO_EDIT,
-                "allowEditing": true,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'allowEdit',
+                "caption":            lang.ALLOW_ABILITY_TO_EDIT,
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.allowEdit == 'T' || data.allowEdit == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'allowView',
-                "caption":      lang.ALLOW_ABILITY_TO_VIEW,
-                "allowEditing": true,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'allowView',
+                "caption":            lang.ALLOW_ABILITY_TO_VIEW,
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.allowView == 'T' || data.allowView == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'allowClose',
-                "caption":      lang.ALLOW_ABILITY_TO_CLOSE,
-                "allowEditing": true,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'allowClose',
+                "caption":            lang.ALLOW_ABILITY_TO_CLOSE,
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.allowClose == 'T' || data.allowClose == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
@@ -96,7 +96,7 @@ class acSecurityGroupChTypeRelService {
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "dataType" : 'date'
+                "dataType":     'date'
             },
             {
                 "alignment":    'center',
@@ -114,5 +114,5 @@ class acSecurityGroupChTypeRelService {
     }
 }
 
-acSecurityGroupChTypeRelService.factory.$inject = ['dataService'];
+acSecurityGroupChTypeRelService.factory.$inject = [ 'dataService' ];
 export default acSecurityGroupChTypeRelService;

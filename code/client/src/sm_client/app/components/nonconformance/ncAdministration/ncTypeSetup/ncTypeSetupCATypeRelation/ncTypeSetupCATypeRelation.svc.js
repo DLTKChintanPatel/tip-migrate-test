@@ -1,4 +1,4 @@
-// LINT_TAG A2814F35A2D11A64EF0B7ED8EA963131A3F5B5208FAC86D1F220E7065BA4D643
+// LINT_TAG 473352AC46D0E810F0337DB88FC23117E03D657948E2F40B324DADBC139060B
 'use strict';
 
 class ncTypeSetupCATypeRelationService {
@@ -17,21 +17,21 @@ class ncTypeSetupCATypeRelationService {
     getNcTypeSetupCaTypeRelationGridColumns ( lang ) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'type',
-                "caption":   lang.CA_TYPE,
+                "alignment":    'center',
+                "dataField":    'type',
+                "caption":      lang.CA_TYPE,
                 "allowEditing": true,
             },
             {
-                "alignment": 'center',
-                "dataField": 'typeDesc',
-                "caption":   lang.DESCRIPTION,
+                "alignment":    'center',
+                "dataField":    'typeDesc',
+                "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
             },
             {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT,
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
             },
         ];
@@ -43,5 +43,5 @@ class ncTypeSetupCATypeRelationService {
     }
 }
 
-ncTypeSetupCATypeRelationService.factory.$inject = ['dataService'];
+ncTypeSetupCATypeRelationService.factory.$inject = [ 'dataService' ];
 export default ncTypeSetupCATypeRelationService;
