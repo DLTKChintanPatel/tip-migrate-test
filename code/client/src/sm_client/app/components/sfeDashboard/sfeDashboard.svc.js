@@ -1,4 +1,4 @@
-// LINT_TAG 53046189BD55CB5462353350F44A40049C76E1E29E540F21CB5873CD69089B57
+// LINT_TAG C82EB1B664B8A40BD9BB1806BF0ADAEE1900FF4D6AD5DC25FF01F7081B71754F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -320,6 +320,11 @@ class SfeDashboardService  {
                 "alignment": 'center',
                 "dataField": 'ncStatus',
                 "caption":   lang.NC_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanAssignTo',
+                "caption":   lang.TASK_PLAN_ASSIGNED_TO
             },
             {
                 "alignment":          'center',
