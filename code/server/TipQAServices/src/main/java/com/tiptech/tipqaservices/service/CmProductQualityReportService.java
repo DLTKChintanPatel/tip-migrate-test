@@ -1,10 +1,11 @@
-// LINT_TAG 9A10B7575D20B429C46678A2D21F99D049BE50B6F20467A6CD7858EF6BC36015
+// LINT_TAG D281A9236E6C5F3ADB2586453BA045CE8BADD38CC043D276ECF2080F3D301216
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.CmProcessReport;
 import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -45,6 +46,9 @@ public class CmProductQualityReportService extends BaseDAO {
 
     @Autowired
     private CmTypeDAO cmTypeDAO;
+
+    @Autowired
+    private UtilDAO utilDAO;
 
     public CmProcessReportListResponseDTO getCmProcessReportList(BaseRequestDTO request) {
         CmProcessReportListResponseDTO response = new CmProcessReportListResponseDTO();
@@ -113,7 +117,7 @@ public class CmProductQualityReportService extends BaseDAO {
 
     public void deleteCmTypeReportTypeRelRecords(String cmRptType, String businessUnit) {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
-        List<CmTypeRptTypeRel> cmTypeRptTypeRelList = cmTypeDAO.getCmTypeRelData(businessUnitList, cmRptType, "cmRptType", CmTypeRptTypeRel.class);
+        List<CmTypeRptTypeRel> cmTypeRptTypeRelList = utilDAO.getRelationData(businessUnitList, cmRptType, "cmRptType", CmTypeRptTypeRel.class);
         cmTypeDAO.deleteObjects(cmTypeRptTypeRelList);
     }
 }
