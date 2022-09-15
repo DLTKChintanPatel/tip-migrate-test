@@ -1,7 +1,9 @@
-// LINT_TAG C2FFB4C96932DCA6F76734269B64712BEF3269452E6ADC5C7B4ADFB8580B5F0D
+// LINT_TAG 27D53E97710B5F10DFB4FD041E4266B5ED69E53347EDDA5E0220D3F4BCFCE5C4
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
+import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskType;
@@ -544,13 +546,13 @@ public class RskTypeDAO extends BaseDAO {
         return recordMap;
     }
 
-    public <T> void deleteRskTypeRelations(List<String> businessUnitList, String rskType, String typeField, Class<T> className) {
+    public <T> void deleteRskTypeRelations(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, typeField, rskType));
+            conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
             List<T> relations = queryList(className, conditions, session);
             if (relations != null && !relations.isEmpty()) {

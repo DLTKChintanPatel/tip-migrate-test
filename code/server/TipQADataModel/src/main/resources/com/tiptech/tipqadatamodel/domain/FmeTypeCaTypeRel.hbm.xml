@@ -3,7 +3,7 @@
 
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel" optimistic-lock="version" table="FME_TYPE_CA_TYPE_REL">
-        <comment>FME Type to FME Report Type Relation table.</comment>
+        <comment>FME Type to CA Type Relation table.</comment>
         <id name="fmeTypeCaTypeRelPk" type="long">
             <column name="FME_TYPE_CA_TYPE_REL_PK" precision="10" scale="0"/>
             <generator class="native">

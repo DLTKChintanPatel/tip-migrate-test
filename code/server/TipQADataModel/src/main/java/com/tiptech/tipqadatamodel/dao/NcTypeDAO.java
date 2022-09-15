@@ -1,4 +1,4 @@
-// LINT_TAG FBEA30BC2B4BF408FB6BF3AFA0DB658C1E4E50B70072B6C22EC2CB024C76E4C9
+// LINT_TAG 655FF4D361808EAD0761655C13DE20644A08B9C93884E23874B8F614FE985854
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1428,13 +1428,13 @@ public class NcTypeDAO extends BaseDAO {
         return recordMap;
     }
 
-    public <T> void deleteNcTypeRelations(List<String> businessUnitList, String ncType, String typeField, Class<T> className) {
+    public <T> void deleteNcTypeRelations(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, typeField, ncType));
+            conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
             List<T> relations = queryList(className, conditions, session);
             if (relations != null && !relations.isEmpty()) {

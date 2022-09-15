@@ -1,4 +1,4 @@
-// LINT_TAG B73BCB1406C59F3242E9E2CE5413AA89DEFEE94E516ABE3F608B56354D0FDB6D
+// LINT_TAG F556149633C6F53729D28AB4F9F26F160DBE89B5F8AB9A71F14689922CE99A4C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
@@ -425,13 +425,13 @@ public class FmeTypeDAO extends BaseDAO {
         return recordMap;
     }
 
-    public <T> void deleteFmeTypeRelations(List<String> businessUnitList, String fmeType, String typeField, Class<T> className) {
+    public <T> void deleteFmeTypeRelations(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, typeField, fmeType));
+            conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
             List<T> relations = queryList(className, conditions, session);
             if (relations != null && !relations.isEmpty()) {
