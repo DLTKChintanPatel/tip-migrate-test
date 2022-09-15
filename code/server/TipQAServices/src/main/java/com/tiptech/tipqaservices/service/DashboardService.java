@@ -1,4 +1,4 @@
-// LINT_TAG 6AB08259EA4DECC060BA5F0E205F5BF62C6C2E305F78569424EC60CAF36BE991
+// LINT_TAG 1A3E2966BE34FD00A077A5CB6D29467CD5355869DC3F40E725C3501759CBD49E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardTrendDataDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -1383,7 +1384,12 @@ public class DashboardService {
         if(logins != null && !logins.isEmpty()) {
             Map<String,Map<String,Integer>> mapMap;
             Map<String,Integer> userMap;
-            
+            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            List<LoginIdSupplierAccessDTO> loginIdSupplierAccessDTOs = accessControlDAO.getLoginIdSupplierAccess(req.getLoginid(), req.getBusinessUnit(), buList);
+            List<String> suppliers = new ArrayList<>();
+            loginIdSupplierAccessDTOs.forEach(item -> {
+                suppliers.add(item.getSupplier());
+            });
             List<String> allowedApprovalGroupsList = null;
             if(acIdsBums != null ) {
                 for(AcIdsBum user : acIdsBums) {
@@ -1414,7 +1420,7 @@ public class DashboardService {
                 }
             }
             
-            mapMap = gDashboardAssignedUsersDAO.getAssignedNcCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedNcCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
@@ -1426,7 +1432,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getApprNcCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getApprNcCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
@@ -1438,7 +1444,7 @@ public class DashboardService {
                 }
             }
             
-            mapMap = gDashboardAssignedUsersDAO.getAssignedToNcTaskCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedToNcTaskCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
@@ -1450,7 +1456,7 @@ public class DashboardService {
                 }
             }
             
-            mapMap = gDashboardAssignedUsersDAO.getAssignedCaCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedCaCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
@@ -1462,7 +1468,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getApprCaCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getApprCaCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
@@ -1474,7 +1480,7 @@ public class DashboardService {
                 }
             }
             
-            mapMap = gDashboardAssignedUsersDAO.getAssignedToCaTaskCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedToCaTaskCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
@@ -1510,7 +1516,7 @@ public class DashboardService {
                 }
             }
             
-            mapMap = gDashboardAssignedUsersDAO.getAssignedAmCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedAmCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
@@ -1558,7 +1564,7 @@ public class DashboardService {
                 }
             }
             
-            mapMap = gDashboardAssignedUsersDAO.getAssignedApqCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedApqCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
@@ -1569,7 +1575,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getApprAPQCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getApprAPQCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
@@ -1580,7 +1586,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getAssignedToApqTaskCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedToApqTaskCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
@@ -1591,7 +1597,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getAssignedRskCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedRskCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
@@ -1602,7 +1608,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getApprRskCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getApprRskCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
@@ -1613,7 +1619,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getAssignedToRskTaskCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedToRskTaskCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
@@ -1624,7 +1630,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getAssignedFmeCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedFmeCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
@@ -1635,7 +1641,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getApprFmeCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getApprFmeCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
@@ -1646,7 +1652,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getAssignedToFmeTaskCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedToFmeTaskCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
@@ -1657,7 +1663,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getAssignedCmCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedCmCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
@@ -1668,7 +1674,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getApprCmCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getApprCmCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
@@ -1679,7 +1685,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getAssignedToCmTaskCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getAssignedToCmTaskCounts(session, logins, suppliers);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
