@@ -228,6 +228,11 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             this.domain.resetNcType(this.userData);
             this.domain.localizationService?.cancelChanges();
             this.domain.dispatchEvent('CANCEL_DATA');
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            if (this.uiRouter.globals.current.name.includes('uiconfig')) {
+                this.domain.dispatchEvent('RECORD_CHANGED');
+            }
         });
     }
 

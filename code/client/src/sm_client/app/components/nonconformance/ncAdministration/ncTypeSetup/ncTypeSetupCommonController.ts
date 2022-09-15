@@ -61,6 +61,8 @@ export class NcTypeSetupCommonController extends BaseComponentController {
 
     dataModified() {
         this.domain.saveDataDisable = false;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
     }
 
     isLanguageEdited() {
