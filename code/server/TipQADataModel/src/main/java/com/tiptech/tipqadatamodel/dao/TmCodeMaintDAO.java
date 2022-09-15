@@ -1,4 +1,4 @@
-// LINT_TAG 9C4AA1D57A26A190F37DEB356828583E37790E9C3F7D9865D34C2243AFA754D7
+// LINT_TAG 91217F9162240512F311C090DEBA909091B0F1EA6F4D50DA5BCA1ABEE80644B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -220,7 +220,7 @@ public class TmCodeMaintDAO extends BaseDAO{
         return list;
     }
 
-    public List<SkillPersonnelDataDTO> getSkillPersonnelList(FindFormSkillPersonnelRequestDTO request, String securityGroup) {
+    public List<SkillPersonnelDataDTO> getSkillPersonnelList(FindFormSkillPersonnelRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
         List<SkillPersonnelDataDTO> skillPersonnelList = null;
         StringBuilder sql = new StringBuilder(2048);

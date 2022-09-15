@@ -1,4 +1,4 @@
-// LINT_TAG 4B6DF44228EB47EC60487A1AA1FC276B98AA52D23530517C3A7DBDBAA5305552
+// LINT_TAG 1301D96E0E00E2F5D6BE6C8AEF1E2AE7C24D72313A10286499E074515CE888CB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -125,7 +125,7 @@ public class SFEDashboardService {
         if (!StringHelper.isNullorEmpty(request.getOperator())) {
             FindFormSkillPersonnelRequestDTO skillPersonnelRequestDTO = new FindFormSkillPersonnelRequestDTO();
             skillPersonnelRequestDTO.setBusinessUnit(request.getBusinessUnit());
-            List<SkillPersonnelDataDTO> skillPersonnelDataList = tmCodeMaintDAO.getSkillPersonnelList(skillPersonnelRequestDTO, null);
+            List<SkillPersonnelDataDTO> skillPersonnelDataList = tmCodeMaintDAO.getSkillPersonnelList(skillPersonnelRequestDTO);
             isOperatorExist = skillPersonnelDataList.stream().map(SkillPersonnelDataDTO::getLoginId).toList().contains(request.getOperator());
         }
         if (!isOperatorExist) {
