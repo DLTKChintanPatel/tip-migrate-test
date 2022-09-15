@@ -1,4 +1,4 @@
-// LINT_TAG 141C1F28148F22CE1A29CDEE8E83D82001850F12C9D9EBFA8F725C08F6A26D65
+// LINT_TAG BA637450526DFFC4A268902BFCE38B40F5C5246062D920A8C0FDFA0230B523C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,6 @@ import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
-import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;

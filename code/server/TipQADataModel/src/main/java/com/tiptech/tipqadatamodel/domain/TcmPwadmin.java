@@ -1,4 +1,4 @@
-// LINT_TAG 197F6D78812300FFB40F8125DBBA0171F0E4B22810174ADB9B80D57D065D6500
+// LINT_TAG D00559228E97125EC68CB94C295804B94E1DB9E7BEC2187E8F970D5DA058AAD9
 package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
@@ -16,6 +16,7 @@ public class TcmPwadmin extends DomainBase implements Pwadmin {
     private String allowTransAllocLabWork;
     private String allowEntryShelflifeExpdate;
     private String allowEntryRemRoomMins;
+    private String allowAllocatedMaterialMassUpdate;
 
     public TcmPwadmin() {
     }
@@ -125,8 +126,11 @@ public class TcmPwadmin extends DomainBase implements Pwadmin {
         this.allowEntryRemRoomMins = allowEntryRemRoomMins;
     }
 
-  
-    
-    
+    public String getAllowAllocatedMaterialMassUpdate() {
+        return allowAllocatedMaterialMassUpdate;
+    }
 
+    public void setAllowAllocatedMaterialMassUpdate(String allowAllocatedMaterialMassUpdate) {
+        this.allowAllocatedMaterialMassUpdate = allowAllocatedMaterialMassUpdate;
+    }
 }

@@ -1,14 +1,10 @@
-// LINT_TAG 7F9CFD3983CAE1737501A2FF305DA4E24E67E9DA86D0F408A3A61F8443F2C24B
+// LINT_TAG 520879D6CDD2AFE029C9249841E884AB6E939AA365FC9083831977A493A72F3
 /*
 * To change this license header, choose License Headers in Project Properties.
 * To change this template file, choose Tools | Templates
 * and open the template in the editor.
 */
 package com.tiptech.tipqadatamodel.dto;
-
-
-import java.math.BigDecimal;
-import java.util.Date;
 
 /**
 *
@@ -28,6 +24,7 @@ public class SFEDashboardSaveOperatorRequestDTO extends BaseRequestDTO{
    private long stepSn;
    private String businessUnit;
    private String whoModifiedStep;
+   private boolean fromSfeDashboard;
 
     public Long getWorkOrderOperationStepsPk() {
         return workOrderOperationStepsPk;
@@ -133,5 +130,13 @@ public class SFEDashboardSaveOperatorRequestDTO extends BaseRequestDTO{
 
     public void setStepSn(long stepSn) {
         this.stepSn = stepSn;
+    }
+
+    public boolean isFromSfeDashboard() {
+        return fromSfeDashboard;
+    }
+
+    public void setFromSfeDashboard(boolean fromSfeDashboard) {
+        this.fromSfeDashboard = fromSfeDashboard;
     }
 }
