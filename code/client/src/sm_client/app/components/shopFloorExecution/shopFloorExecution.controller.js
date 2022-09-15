@@ -910,7 +910,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.setQuickQueryEntry(true);
         this.domain.selectedWorkOrderData = {};
         this.domain.clearRevisionChangeWarningData();
-        this.QEValue = this.QEValue.toUpperCase().trim();
+        this.QEValue = this.getQEValueForQuery(fromDashboard, dashboardParams);
         this.domain.current.showRouteOperations = fromDashboard ? true : this.domain.current.showRouteOperations;
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
@@ -21107,6 +21107,14 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableOpCodeSerializedGroupCreateRow() {
         return this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0;
+    }
+
+    getQEValueForQuery(fromDashboard, dashboardParams) {
+        let QEValue = this.QEValue.toUpperCase().trim();
+        if (fromDashboard && dashboardParams.QEValue) {
+            QEValue = dashboardParams.QEValue.toUpperCase().trim();
+        }
+        return QEValue;
     }
 }
 

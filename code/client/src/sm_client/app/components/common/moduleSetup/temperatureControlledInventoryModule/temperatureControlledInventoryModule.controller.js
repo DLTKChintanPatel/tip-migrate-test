@@ -1,4 +1,4 @@
-// LINT_TAG 35EA8B0E88B62E726822EBAFA2A705A3407EB9ED249723885428893600383C3C
+// LINT_TAG F63DD75CB00FAF60F8EA940D0905E8A066C5149DEED4B32B526EC067F2CE3039
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -20,11 +20,12 @@ class TemperatureControlledInventoryModuleController {
             'allowInventoryItemSplit',
             'allowTransAllocLabWork',
             'allowEntryShelflifeExpdate',
-            'allowEntryRemRoomMins'
+            'allowEntryRemRoomMins',
+            'allowAllocatedMaterialMassUpdate'
         ];
         currentScope = this;
         this.enums = new Enums();
-                        
+
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -57,10 +58,10 @@ class TemperatureControlledInventoryModuleController {
     initializeData() {
         this.tcmPwadmin = {};
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule
-        }
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    parentScope.domain.currentSelectedModule
+        };
 
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
@@ -85,9 +86,9 @@ class TemperatureControlledInventoryModuleController {
     performUpdate() {
         let tcmPwadmin = this.processRequestForSave(lodash.cloneDeep(this.tcmPwadmin));
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            tcmPwadmin: tcmPwadmin
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "tcmPwadmin":    tcmPwadmin
         };
 
         this.dataService.saveOrUpdateTemperatureControlledInventoryModule(params).then(result => {
