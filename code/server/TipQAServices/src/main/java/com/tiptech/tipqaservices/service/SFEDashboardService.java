@@ -1,4 +1,4 @@
-// LINT_TAG 9022088B472EC3CD8410E5DA006043962B93FC7AAA0F0465652DD9435E658329
+// LINT_TAG 4B6DF44228EB47EC60487A1AA1FC276B98AA52D23530517C3A7DBDBAA5305552
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -8,13 +8,17 @@ import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SFEDashboardDAO;
+import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillPersonnelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SkillPersonnelDataDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardRecentActivityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -74,7 +78,8 @@ public class SFEDashboardService {
     @Autowired
     SFEDashboardDAO sfeDashboardDAO;
 
-
+    @Autowired
+    TmCodeMaintDAO tmCodeMaintDAO;
 
     public SFEDashboardOperatorResponseDTO getOperatorStatus(SFEDashboardOperatorRequestDTO request) {
         SFEDashboardOperatorResponseDTO response = new SFEDashboardOperatorResponseDTO();
@@ -115,8 +120,19 @@ public class SFEDashboardService {
     }
 
     public BaseDTO saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request) throws SQLException {
-        BaseDTO response = null;
-        sfeDashboardDAO.saveSfeOperator(request);
+        BaseDTO response = new BaseDTO();
+        boolean isOperatorExist = true;
+        if (!StringHelper.isNullorEmpty(request.getOperator())) {
+            FindFormSkillPersonnelRequestDTO skillPersonnelRequestDTO = new FindFormSkillPersonnelRequestDTO();
+            skillPersonnelRequestDTO.setBusinessUnit(request.getBusinessUnit());
+            List<SkillPersonnelDataDTO> skillPersonnelDataList = tmCodeMaintDAO.getSkillPersonnelList(skillPersonnelRequestDTO, null);
+            isOperatorExist = skillPersonnelDataList.stream().map(SkillPersonnelDataDTO::getLoginId).toList().contains(request.getOperator());
+        }
+        if (!isOperatorExist) {
+            response.setMessage("INVALID_LOGINID");
+        } else {
+            sfeDashboardDAO.saveSfeOperator(request);
+        }
         return response;
     }
 

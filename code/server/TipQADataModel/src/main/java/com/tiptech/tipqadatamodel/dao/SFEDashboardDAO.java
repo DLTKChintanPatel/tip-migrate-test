@@ -1,4 +1,4 @@
-// LINT_TAG 49C37EFD8BC718D4F294A6B986F2F5B4A7006C9DF63FA728764FA21FB00A6EB
+// LINT_TAG 582CF57F1BC6FE76EF116F01749BDA774E93292317B3B73FEABC4D8A31D00E4A
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -384,16 +385,20 @@ public class SFEDashboardDAO extends BaseDAO {
 
     public Boolean saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request) throws SQLException {
         //TODO change to use StringBuffer for sql creation
-//        BaseDTO response = null;
-
+        String operator = request.getOperator();
         StringBuilder sql = new StringBuilder(512);
-
-        sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS \n"
-                + " SET OPERATOR = :operator \n"
-                + " WHERE  G_WORK_ORDER_OPER_STEPS_PK=:workOrderOperationStepsPk AND BUSINESS_UNIT = :businessUnit");
+        sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS \n");
+        if (StringHelper.isNullorEmpty(operator)) {
+            sql.append("SET OPERATOR = NULL \n");
+        } else {
+            sql.append("SET OPERATOR = :operator \n");
+        }
+        sql.append("WHERE  G_WORK_ORDER_OPER_STEPS_PK=:workOrderOperationStepsPk AND BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("operator", request.getOperator());
+        if (!StringHelper.isNullorEmpty(operator)) {
+            query.setParameter("operator", operator);
+        }
         query.setParameter("workOrderOperationStepsPk", request.getWorkOrderOperationStepsPk());
         query.setParameter("businessUnit", request.getBusinessUnit());
         query.executeUpdate();
