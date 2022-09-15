@@ -1,4 +1,4 @@
-// LINT_TAG 7A38EC41068EFA97323D1E1AD0173B233B74E53D182791EC4B7203943B9C2383
+// LINT_TAG FF0956EC04A59F3BF477CA8128FF7933D9ADF0229B1F96FC2D0CD92CF54F11D9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -132,6 +132,7 @@ public class ApqTypeDAO extends BaseDAO {
         predicates.add(builder.equal(apqApprovalsRoot.get("apqType"), type));
         predicates.add(builder.in(apqApprovalsRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.in(apqApprovalsRoot.get("groupId")).value(groupId));
+        predicates.add(builder.equal(apqApprovalsRoot.get("groupId"), groupId));
         predicates.add(builder.equal(apqApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
         predicates.add(builder.equal(apqApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
 
@@ -331,13 +332,13 @@ public class ApqTypeDAO extends BaseDAO {
         return list;
     }
 
-    public <T> void deleteApqTypeRelations(List<String> businessUnitList, String type, String typeField, Class<T> className) {
+    public <T> void deleteApqTypeRelations(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, typeField, type));
+            conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
             List<T> relations = queryList(className, conditions, session);
             if (relations != null && !relations.isEmpty()) {

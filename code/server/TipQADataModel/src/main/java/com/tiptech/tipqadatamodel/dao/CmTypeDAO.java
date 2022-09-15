@@ -1,4 +1,4 @@
-// LINT_TAG 802B8EA47581C31C643F9B9D97597E92B52B71065803EC16DA01D12826215BAD
+// LINT_TAG DC842748547943D35DA3D70C26A59D35E24E439062EF3DFBB8F5EC336A6617FB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
@@ -151,7 +151,7 @@ public class CmTypeDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(cmApprovalsRoot.get("cmType"), type));
         predicates.add(builder.in(cmApprovalsRoot.get("businessUnit")).value(businessUnitList));
-        predicates.add(builder.in(cmApprovalsRoot.get("groupId")).value(groupId));
+        predicates.add(builder.equal(cmApprovalsRoot.get("groupId"), groupId));
         predicates.add(builder.equal(cmApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
         predicates.add(builder.equal(cmApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
 
