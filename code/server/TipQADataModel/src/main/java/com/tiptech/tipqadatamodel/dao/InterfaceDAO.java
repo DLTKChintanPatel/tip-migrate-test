@@ -1,4 +1,4 @@
-// LINT_TAG 20C4506DFA0462974D0535356C3730518103AC0E4910618D49F14C638B6B7D5B
+// LINT_TAG BE4DBC4AF3510F366881D62F701726077DC63C9E6927AF05B0ACEA20A6946E6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -779,7 +779,8 @@ public class InterfaceDAO extends BaseDAO {
             sql.append("V.AGENT_OPTIONS_PK, ");
             sql.append("V.AGENT_OPTIONS, ");
             sql.append("V.REVISED_BY, ");
-            sql.append("V.DATE_REVISED ");
+            sql.append("V.DATE_REVISED, ");
+            sql.append("V.ENABLE_AGENT ");
             sql.append("from G_AGENT_STATUS_V V");
             sql.append("  where V.BUSINESS_UNIT = :businessUnit ");
             sql.append("  and V.SERVICE_TYPE = :serviceType ");
