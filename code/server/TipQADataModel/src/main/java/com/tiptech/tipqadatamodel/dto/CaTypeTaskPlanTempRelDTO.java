@@ -1,10 +1,13 @@
-// LINT_TAG 12ED4C4C6FE272BD8FB8A2673ACA24CBB68EAADB442EC4E51C2BE4C26187682C
+// LINT_TAG EEA837A0C62626629A547A3105B60B825AEA365E3EFDA2034A49167C3239955E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
+import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -17,6 +20,14 @@ public class CaTypeTaskPlanTempRelDTO {
     private String templateName;
     private String templateDesc;
     private String businessUnit;
+    private String origBusinessUnit;
+
+    public CaTypeTaskPlanTempRelDTO() {}
+
+    public CaTypeTaskPlanTempRelDTO(CaTypeTaskPlanTemplate caTypeTaskPlanTemplate, String templateDesc) {
+        BeanUtils.copyProperties(caTypeTaskPlanTemplate, this);
+        this.templateDesc = templateDesc;
+    }
 
     public long getCaTypeTaskPlanTemplatePk() {
         return caTypeTaskPlanTemplatePk;
@@ -56,6 +67,14 @@ public class CaTypeTaskPlanTempRelDTO {
     
     public void setBusinessUnit(String businessUnit){
         this.businessUnit = businessUnit;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 
     @Override

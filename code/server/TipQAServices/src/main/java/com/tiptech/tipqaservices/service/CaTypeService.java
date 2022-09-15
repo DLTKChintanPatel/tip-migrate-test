@@ -1,4 +1,4 @@
-// LINT_TAG F3F8579F2CBAEB72AD64D5D160E5839071CCC8C7065A076A5EBC97B6AADCFC8F
+// LINT_TAG 45E800CE6D19D1DC68F3998C3BFA43EF05A155FCAB99EBE70225CBC0406202CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,9 @@ import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
@@ -29,6 +31,9 @@ import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.CmTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
@@ -37,7 +42,10 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportTypeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
@@ -100,6 +108,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -327,6 +336,12 @@ public class CaTypeService {
                 response.setMessage("CA_TYPE_APPR_GROUP_REL_NOT_FOUND");
                 return response;
             }
+            CaTypeApprGroupRelDTO existingRec = caTypeDAO.getCaTypeApprGroupRel(newCaApprovalsRecord.getCaType(),
+                    newCaApprovalsRecord.getGroupId(), businessUnits);
+            if (!isNull(existingRec) && utilService.isDuplicateBasedOnPk(existingRec.getCaApprovalsPk(), newCaApprovalsRecord.getCaApprovalsPk())) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_APPR_GROUP_REL");
+                return response;
+            }
         }
         newCaApprovalsRecord.setOrigBusinessUnit(gApprGroups.getBusinessUnit());
         newCaApprovalsRecord.setDateModified(utilDAO.getCurrentUTCDate());
@@ -382,6 +397,12 @@ public class CaTypeService {
                 response.setMessage("CA_TYPE_CATEGORY_CD_REL_NOT_FOUND");
                 return response;
             }
+            CaTypeCategoryCdRelDTO existingRec = caTypeDAO.getCaTypeCategoryCdRel(newCaTypeCategoryCdRelRecord.getCaType(),
+                    newCaTypeCategoryCdRelRecord.getCaCategory(), businessUnits);
+            if (!isNull(existingRec) && utilService.isDuplicateBasedOnPk(existingRec.getCaTypeCategoryCdRelPk(), newCaTypeCategoryCdRelRecord.getCaTypeCategoryCdRelPk())) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_CATEGORY_CD_REL");
+                return response;
+            }
         }
         newCaTypeCategoryCdRelRecord.setOrigBusinessUnit(gCategory.getBusinessUnit());
         caTypeDAO.updateSaveCaTypeCategoryCdRelRecord(newCaTypeCategoryCdRelRecord, request.isIsNew());
@@ -432,6 +453,12 @@ public class CaTypeService {
         } else {
             if(!caTypeDAO.verifyCaTypeCauseCdRelRecord(newCaTypeCauseCdRelRecord)) {
                 response.setMessage("CA_TYPE_CAUSE_CD_REL_NOT_FOUND");
+                return response;
+            }
+            CaTypeCauseCdRelDTO existingRec = caTypeDAO.getCaTypeCauseCdRel(newCaTypeCauseCdRelRecord.getCaType(),
+                    newCaTypeCauseCdRelRecord.getCauseCode(), businessUnits);
+            if (!isNull(existingRec) && utilService.isDuplicateBasedOnPk(existingRec.getCaTypeCcCdRelPk(), newCaTypeCauseCdRelRecord.getCaTypeCcCdRelPk())) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL");
                 return response;
             }
         }
@@ -486,6 +513,12 @@ public class CaTypeService {
                 response.setMessage("CA_TYPE_CORRECT_CD_REL_NOT_FOUND");
                 return response;
             }
+            CaTypeCorrectCdRelDTO existingRec = caTypeDAO.getCaTypeCorrectCdRel(newCaTypeCorrectCdRelRecord.getCaType(),
+                    newCaTypeCorrectCdRelRecord.getCorrectCode(), businessUnits);
+            if (!isNull(existingRec) && utilService.isDuplicateBasedOnPk(existingRec.getCaTypeCaCdRelPk(), newCaTypeCorrectCdRelRecord.getCaTypeCaCdRelPk())) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_CORRECT_CD_REL");
+                return response;
+            }
         }
         newCaTypeCorrectCdRelRecord.setOrigBusinessUnit(caCodeData.getBusinessUnit());
         caTypeDAO.updateSaveCaTypeCorrectCdRelRecord(newCaTypeCorrectCdRelRecord, request.isIsNew());
@@ -536,6 +569,12 @@ public class CaTypeService {
         } else {
             if(!caTypeDAO.verifyCaTypeDefectLocRelRecord(newCaTypeDefectLocRelRecord)) {
                 response.setMessage("CA_TYPE_DEFECT_LOC_REL_NOT_FOUND");
+                return response;
+            }
+            CaTypeDefectLocRelDTO existingRec = caTypeDAO.getCaTypeDefectLocRel(newCaTypeDefectLocRelRecord.getCaType(),
+                    newCaTypeDefectLocRelRecord.getDefectLocation(), businessUnits);
+            if (!isNull(existingRec) && utilService.isDuplicateBasedOnPk(existingRec.getCaTypeDefectLocRelPk(), newCaTypeDefectLocRelRecord.getCaTypeDefectLocRelPk())) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_DEFECT_LOC_REL");
                 return response;
             }
         }
@@ -590,6 +629,12 @@ public class CaTypeService {
                 response.setMessage("CA_TYPE_FACTORY_CD_REL_NOT_FOUND");
                 return response;
             }
+            CaTypeFactoryCdRelDTO existingRec = caTypeDAO.getCaTypeFactoryCdRel(newCaTypeFactoryCdRelRecord.getCaType(),
+                    newCaTypeFactoryCdRelRecord.getFactoryCode(), businessUnits);
+            if (!isNull(existingRec) && utilService.isDuplicateBasedOnPk(existingRec.getCaTypeFactoryCodeRelPk(), newCaTypeFactoryCdRelRecord.getCaTypeFactoryCodeRelPk())) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_FACTORY_CD_REL");
+                return response;
+            }
         }
         newCaTypeFactoryCdRelRecord.setOrigBusinessUnit(factoryCodeData.getBusinessUnit());
         caTypeDAO.updateSaveCaTypeFactoryCdRelRecord(newCaTypeFactoryCdRelRecord, request.isIsNew());
@@ -640,6 +685,12 @@ public class CaTypeService {
         } else {
             if(!caTypeDAO.verifyCaTypeProcessCdRelRecord(newCaTypeProcessCdRelRecord)) {
                 response.setMessage("CA_TYPE_PROCESS_CD_REL_NOT_FOUND");
+                return response;
+            }
+            CaTypeProcessCdRelDTO existingRec = caTypeDAO.getCaTypeProcessCdRel(newCaTypeProcessCdRelRecord.getCaType(),
+                    newCaTypeProcessCdRelRecord.getProcessCode(), businessUnits);
+            if (!isNull(existingRec) && utilService.isDuplicateBasedOnPk(existingRec.getCaTypeProcessCdRelPk(), newCaTypeProcessCdRelRecord.getCaTypeProcessCdRelPk())) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_PROCESS_CD_REL");
                 return response;
             }
         }
@@ -728,6 +779,12 @@ public class CaTypeService {
         CaTypeTaskPlanTemplate newCaTypeTaskPlanTempRelRecord = new CaTypeTaskPlanTemplate();
         String[] excluded = {"templateDesc"};
         BeanUtils.copyProperties(request.getCaTypeTaskPlanTempRelRecord(), newCaTypeTaskPlanTempRelRecord, excluded);
+        List<CaTaskPlanTemplateUpper> caTaskPlanTemplateUpperList = correctiveActionDAO.getCaTaskPlanTemplateUpperList(
+                Collections.singletonList(newCaTypeTaskPlanTempRelRecord.getTemplateName()), businessUnits);
+        if (caTaskPlanTemplateUpperList.isEmpty()) {
+            response.setMessage("PLEASE_ENTER_VALID_TASK_PLAN_TEMP");
+            return response;
+        }
         if(request.isIsNew()) {
             newCaTypeTaskPlanTempRelRecord.setCaTypeTaskPlanTemplatePk(0);
             newCaTypeTaskPlanTempRelRecord.setBusinessUnit(request.getCaTypeTaskPlanTempRelRecord().getBusinessUnit());
@@ -740,7 +797,14 @@ public class CaTypeService {
                 response.setMessage("CA_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
                 return response;
             }
+            CaTypeTaskPlanTempRelDTO existingRec = caTypeDAO.getCaTypeTaskPlanTempRel(newCaTypeTaskPlanTempRelRecord.getCaType(),
+                    newCaTypeTaskPlanTempRelRecord.getTemplateName(), businessUnits);
+            if (!isNull(existingRec) && utilService.isDuplicateBasedOnPk(existingRec.getCaTypeTaskPlanTemplatePk(), newCaTypeTaskPlanTempRelRecord.getCaTypeTaskPlanTemplatePk())) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_TASK_PLAN_TEMP_REL");
+                return response;
+            }
         }
+        newCaTypeTaskPlanTempRelRecord.setOrigBusinessUnit(caTaskPlanTemplateUpperList.get(0).getBusinessUnit());
         caTypeDAO.updateSaveCaTypeTaskPlanTempRelRecord(newCaTypeTaskPlanTempRelRecord, request.isIsNew());
         CaTypeTaskPlanTempRelDTO dto = caTypeDAO.getCaTypeTaskPlanTempRel(request.getCaTypeTaskPlanTempRelRecord().getCaType(), request.getCaTypeTaskPlanTempRelRecord().getTemplateName(), businessUnits);
         response.setCaTypeTaskPlanTempRelRecord(dto);
@@ -776,6 +840,9 @@ public class CaTypeService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<CaTypeRptTypeRel> rptList = caTypeDAO.getCaReportTypeList(businessUnits, request.getCaTypeReportTypeRelRecord().getCaType(), request.getCaTypeReportTypeRelRecord().getCaRptType());
         if(rptList.size() == 0){
+            CaProcessReportFullDTO caProcessReportFullDTO = correctiveActionDAO.getCaProcessReport(
+                    request.getCaTypeReportTypeRelRecord().getCaRptType(), businessUnits);
+            request.getCaTypeReportTypeRelRecord().setOrigBusinessUnit(caProcessReportFullDTO.getBusinessUnit());
             if(request.isIsNew()){
                 caTypeDAO.saveObject(request.getCaTypeReportTypeRelRecord());
             } else {
@@ -802,7 +869,8 @@ public class CaTypeService {
     
     public CaReportTypeRelResponseDTO getCaReportTypeList(CaReportTypeRelRequestDTO request) {
         CaReportTypeRelResponseDTO response = new CaReportTypeRelResponseDTO();
-        response.setCaReportTypeList(caTypeDAO.getCaProcessReport(request.getBusinessUnit()));
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setCaReportTypeList(caTypeDAO.getCaProcessReport(businessUnitList));
         return response;
     }
 }

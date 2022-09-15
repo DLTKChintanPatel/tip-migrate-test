@@ -1,4 +1,4 @@
-// LINT_TAG 200E23B8FF235136160E32486E51C90E268E675C6F09F8E576535234EA64B932
+// LINT_TAG 8726EB9D5CD5E40842C620CABC0440CAC7191306582D46EA6F9AED1CF8B9E04C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -518,6 +518,15 @@ public class UtilService {
         List<String> businessUnitList;
         businessUnitList = businessUnitDAO.getUserAllowedBU(ownerId).stream().distinct().collect(Collectors.toList());
         return businessUnitList;
+    }
+
+    public boolean isDuplicateBasedOnPk(long existingRecordPk, long newRecordPk) {
+        //When user tries to update code of a relation with a code which is already available in another relation,
+        // then application should show duplicate warning message. 
+        //For this reason, when updating code of an existing relation
+        // we need to check if there is another relation with the same code but different primary key. 
+        //Otherwise application will throw ConstraintViolationException.
+        return existingRecordPk != newRecordPk;
     }
 
 }
