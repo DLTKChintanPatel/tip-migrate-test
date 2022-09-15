@@ -1,4 +1,4 @@
-// LINT_TAG FFA3ED3A07491A0E16E69A09A3607C9AD1E2367CDA83DAA9ACC2A3F51CD6C110
+// LINT_TAG 2D3ED39E8C2F0E98229A6C6F6CB4EC0D120D1B510AD4DB5738D4A8D55DB65E41
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -174,6 +174,7 @@ class ChTypeRelSourceCodeController extends ChTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridSourceCodeFindForm(${options.rowIndex})">`;

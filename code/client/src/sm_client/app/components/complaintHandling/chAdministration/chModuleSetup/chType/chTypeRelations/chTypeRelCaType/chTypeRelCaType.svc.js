@@ -1,4 +1,4 @@
-// LINT_TAG 30BC76E104E2171452AC9F6955ECF516AFD4329F4A976A3F8F29BF7F431DDB8D
+// LINT_TAG CA62472738A30CC4C942532CC3BACF667D58613337F57710AF68CAFBA4A685E1
 'use strict';
 
 class ChTypeRelCaTypeService {
@@ -43,6 +43,13 @@ class ChTypeRelCaTypeService {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
