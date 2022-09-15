@@ -4463,9 +4463,13 @@ public class TraceableConfigurationListService {
     }
 
     private void writePdf(String filePath, byte[] pdfData) throws FileNotFoundException, IOException {
-        OutputStream pdfOutStream = new FileOutputStream(filePath);
-        pdfOutStream.write(pdfData);
-        pdfOutStream.close();
+        try {
+            OutputStream pdfOutStream = new FileOutputStream(filePath);
+            pdfOutStream.write(pdfData);
+            pdfOutStream.close();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
     }
     
     private String getCurrentLocalDateTimeStamp() {
@@ -4582,19 +4586,23 @@ public class TraceableConfigurationListService {
     }
 
     public void downloadAttachments(String filePath, String businessUnit, List <AttachmentRequestDTO> attachmentList) throws Exception{
-        for(AttachmentRequestDTO attachmentGroup : attachmentList) {
-            if(attachmentGroup.getAttachmentGrp() == 0) {
-                continue;
-}
-            List <AttachmentResponseDTO> attachmentResponseList = receivingInspectionCodeMaintenanceService.getAttachmentListForReport(
-                    attachmentGroup.getAttachmentGrp(), businessUnit, attachmentGroup.getModuleType());
-            for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-                OutputStream attachmentOutputStream = new FileOutputStream(filePath + "_" + attachmentResponse.getFilename());
-                if(attachmentResponse.getAttachment() != null) {
-                    attachmentOutputStream.write(attachmentResponse.getAttachment());
+        try {
+            for (AttachmentRequestDTO attachmentGroup : attachmentList) {
+                if (attachmentGroup.getAttachmentGrp() == 0) {
+                    continue;
                 }
-                attachmentOutputStream.close();
+                List<AttachmentResponseDTO> attachmentResponseList = receivingInspectionCodeMaintenanceService.getAttachmentListForReport(
+                        attachmentGroup.getAttachmentGrp(), businessUnit, attachmentGroup.getModuleType());
+                for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                    OutputStream attachmentOutputStream = new FileOutputStream(filePath + "_" + attachmentResponse.getFilename());
+                    if (attachmentResponse.getAttachment() != null) {
+                        attachmentOutputStream.write(attachmentResponse.getAttachment());
+                    }
+                    attachmentOutputStream.close();
+                }
             }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
         }
     }
 

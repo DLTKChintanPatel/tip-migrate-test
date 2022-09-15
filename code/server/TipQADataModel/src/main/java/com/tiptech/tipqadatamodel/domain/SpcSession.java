@@ -1,4 +1,4 @@
-// LINT_TAG 300352F36DFA933E1B4BDAA8A1E960755E03CD445E0229915C69D6365CC8E680
+// LINT_TAG 61000B9AC0A509192F869A41823C7F7870FACFDEAD6372A553645846D087C998
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -24,6 +24,7 @@ public class SpcSession  extends DomainBase {
      private String businessUnit;
      private Long modLinkSn;
      private String modLinkFrom;
+     private String workCenter;
 
     public SpcSession() {
     }
@@ -142,9 +143,13 @@ public class SpcSession  extends DomainBase {
         this.modLinkFrom = modLinkFrom;
     }
 
+    public String getWorkCenter() {
+        return workCenter;
+    }
 
-
-
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
 }
 
 

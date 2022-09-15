@@ -1,4 +1,4 @@
-// LINT_TAG 9B854AE1BABAF4F0984C788E528492ADCE6F59476E9DF037089FE7833140A2EE
+// LINT_TAG FBD5E58D57730CD63D33D0E32B549BF36AAD4E785F39A59C7D1EF6319B3C3BF8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiSerial;
@@ -16,16 +16,17 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
-import org.hibernate.Transaction;
-import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgSerialNumDAO")
 @Transactional
@@ -60,6 +61,8 @@ public class StgSerialNumDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Serial Num: Receiver Num " + serialNum.getReceiverNum(),logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + serialNum,logs);
             }
             response = true;
         } catch (Exception e) {

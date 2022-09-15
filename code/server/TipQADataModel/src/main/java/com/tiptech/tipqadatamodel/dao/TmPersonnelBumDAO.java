@@ -1,8 +1,6 @@
-// LINT_TAG E7AC7C044AD009B39F18C8AFFB645E13EE851B60DD801528CF3A812BF3B76C92
+// LINT_TAG 157250A0ABA38F96C4444EB3A7AA0D95866BF00DBD39F4DD8E43D38E69ED7D77
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
-import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBumJob;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
@@ -13,23 +11,21 @@ import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-
-import java.io.IOException;
-import java.sql.SQLException;
-import java.util.ArrayList;
-
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "tmPersonnelBumDAO")
 public class TmPersonnelBumDAO extends BaseDAO {
@@ -173,6 +169,8 @@ public class TmPersonnelBumDAO extends BaseDAO {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         "Saved TmPersonnelBum record Personnel ID: "+ stgPersonnelBumJob.getPersonnelId() +
                                 "  Job Code : " + stgPersonnelBumJob.getJobCode() , logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "Saved Record Detail: "+ stgPersonnelBumJob , logs);
             }
             response = true;
         } catch (Exception e) {

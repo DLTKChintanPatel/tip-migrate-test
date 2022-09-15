@@ -1,4 +1,4 @@
-// LINT_TAG 8A1ED89A9E68FFE8EF32D3F030234D8441C67E44F8B48460C99294BBADC4A2A1
+// LINT_TAG 71122B8D7AD9C8CD10EA8B0B46E1D51C4516EB5563629AC1CD3641FE7489F30C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,10 +15,6 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
-
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -29,6 +25,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -93,6 +92,8 @@ public class StgAltItemDAO extends BaseDAO{
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Alternate Item: Part Number: " + altItem.getPartNumber() + "; Sequence: " + altItem.getAltPartSeqNo()
                                 + "; Mfg. PN: " + altItem.getMfgPartNumber() + "; Supplier PN: " + altItem.getSupplierPartNumber() , logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + altItem , logs);
             }
             response = true;
         }

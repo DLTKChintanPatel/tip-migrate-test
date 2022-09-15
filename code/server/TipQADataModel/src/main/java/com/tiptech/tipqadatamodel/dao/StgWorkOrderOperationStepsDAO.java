@@ -1,4 +1,4 @@
-// LINT_TAG FB441446EDD0CD16F93460C0C7601CA1FE0BBAE8F8674695E44394E50090670B
+// LINT_TAG 142EF3597BFED9A13DBAE1471FA7B56D33D803366D8351C6491607358FA9D204
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,6 +73,8 @@ public class StgWorkOrderOperationStepsDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order Operation Steps: " + stgWorkOrderOperationSteps.getStepOrder() + "/" + stgWorkOrderOperationSteps.getOperationCode(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgWorkOrderOperationSteps, logs);
             }
             response = true;
         } 

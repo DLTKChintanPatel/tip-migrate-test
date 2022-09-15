@@ -1,4 +1,4 @@
-// LINT_TAG CCC4C054FC40B6D3C03A3AAD933D299FF852E88C8854066331C7F428F895773C
+// LINT_TAG 14EA8210D446A772259DD318A43A095421F6ED32557441E58C2A71BE0F5BFEE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,11 +11,12 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
+import java.util.List;
 
 public class SpcSubgroupListRequestDTO extends BaseRequestDTO {
 
     private Long sessionSn;
-    private Long critSn;
+    private List<Long> critSn;
     private String workOrder;
     private String receiverNum;
     private String partNumber;
@@ -28,6 +29,7 @@ public class SpcSubgroupListRequestDTO extends BaseRequestDTO {
     private String employee;
     private Long stepOrder;
     private Long stepOrderSub;
+    private String workCenter;
     
     public Long getSessionSn() {
         return sessionSn;
@@ -37,11 +39,11 @@ public class SpcSubgroupListRequestDTO extends BaseRequestDTO {
         this.sessionSn = sessionSn;
     }
 
-    public Long getCritSn() {
+    public List<Long> getCritSn() {
         return critSn;
     }
 
-    public void setCritSn(Long critSn) {
+    public void setCritSn(List<Long> critSn) {
         this.critSn = critSn;
     }
 
@@ -123,5 +125,13 @@ public class SpcSubgroupListRequestDTO extends BaseRequestDTO {
 
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
     }
 }
