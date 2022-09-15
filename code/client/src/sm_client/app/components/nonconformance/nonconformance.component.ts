@@ -119,11 +119,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	forceReassignContainer: string;
 	splitGridContainer: string;
 	splitLetterContainer: string;
-	ncSubscriptionGridData: NcSubscriptionInfoDTO[] = [];
-	ncSubscriptionGridConfig: any = null;
-	ncSubscriptionModified: boolean = false;
-	ncSubscriptionModifiedRow: any = null;
-	ncSubscriptionSavedRow: any = null;
 	keyDataGridConfig: TipGridConfig<NcKeyDataDTO> = null;
 	keyDataGridData: NcKeyDataDTO[] = [];
 	keyDataCurrentData: NcKeyDataDTO[] = [];
@@ -298,6 +293,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess();
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
+
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+
+        this.tipSharedService.rootScope.$on('CUSTOM_DATE_TIME_MODIFIED', () => {
+            this.dataModified();
+        });
     }
     
     ngAfterViewInit() {

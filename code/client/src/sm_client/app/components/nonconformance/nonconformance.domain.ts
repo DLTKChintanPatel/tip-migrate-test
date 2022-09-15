@@ -32,9 +32,8 @@ export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DA
 export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any> implements DomainInterface {
     ncResults: NcSQMListDTO[]; 
     ncData: ExtendedNonconformanceDTO;
-    siState: any;
+    siState: string;
     ncType: NcTypeExtDTO; 
-    ncSerailMasterList: any; 
     isNcNonTraceble: boolean;
     isNcLotControlled: boolean;
     isNcSerialized: boolean;
@@ -46,7 +45,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     pwAdmin: NcPwadmin;
     processEnabled: boolean;
     reassignEnabled: boolean;
-    lockedNcsn: any;
+    lockedNcsn: number;
     modLinkList: string[];
     allSelectedListRows: NcSQMListDTO[]; 
     currentSelectedLetter: string; 
@@ -190,7 +189,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.headerInfo = {};
         this.ncData = {};
         this.ncRecord = {};
-        this.ncSerailMasterList = {};
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
@@ -264,11 +262,11 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return this.ncData;
     }
 
-    setSiStateData(result: any): void {
+    setSiStateData(result: string): void {
         this.siState = result;
     }
 
-    getSiStateData(): any {
+    getSiStateData(): string {
         return this.siState;
     }
 
@@ -286,14 +284,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 
     getIsStateFromNcUIConfig(): boolean {
         return this.isStateFromNcUIConfig;
-    }
-
-    getNcSerialMasterList(): any {
-        return this.ncSerailMasterList;
-    }
-
-    setNcSerialMasterList(list: any): void {
-        this.ncSerailMasterList = list;
     }
 
     setIsNcSerialized(isNcSerialized: boolean): void {
