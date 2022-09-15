@@ -1,4 +1,4 @@
-// LINT_TAG E47C3DE70C7C23A339A88E37BE7002FDBEEEA351A36296C37315E6756215923B
+// LINT_TAG 23F6FE65AF766F466217318B61C3000B852798A9154171095D51508EC30F60C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,9 +112,7 @@ public class AgentInfoDTO {
         this.agentOptions = jsonToTypeOptions(AgentOptions.class, this.agentOptionsString);
         this.revisedBy = (String)queryResult[13];
         this.dateRevised = (Date)queryResult[14];
-        if (queryResult.length > 15) {
-            this.enableAgent = (String) queryResult[15];
-        }
+        this.enableAgent = (String) queryResult[15];
         if (queryResult.length > 16) {
             this.mrpVersion = (String)queryResult[16];
         }
