@@ -23,6 +23,18 @@
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
+                    <label >{{vm.vari[0].WORK_CENTER}}</label>
+                </div>
+                <div class="col-sm-9 input-group add-on has-feedback">
+                    <input type="text" list="workCenterMRUList" class="form-control input" ng-model="vm.domain.query.workCenter" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:1')">
+                    <datalist id="workCenterMRUList">
+                        <option ng-repeat="mruData in vm.workCenterMRUValues" value="{{mruData}}"></option>
+                    </datalist>
+                    <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-3 text-right">
                     <label >{{vm.vari[0].RECEIVER_NUMBER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
@@ -101,6 +113,8 @@
                     <input type="text" validate-number step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrderSub" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:9')">
                 </div>
             </div>
+
+
         </div>
         <div class="col-sm-4">
             <div class="pull-right">
@@ -117,3 +131,4 @@
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
 <tipmachinecodefindform lang="vm.vari[0]" pagescope="vm"></tipmachinecodefindform>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm" ></tipworkcenterfindform>

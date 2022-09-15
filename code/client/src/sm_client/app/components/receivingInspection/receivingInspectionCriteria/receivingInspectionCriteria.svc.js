@@ -1,4 +1,4 @@
-// LINT_TAG 5C4555E388215E9CF828B77AE80ECC5EB5BFC1C0041A41D33DA63939C925A750
+// LINT_TAG B0A98A3BB6457C5A931C45A1FF1E39AD892522E28BBB68F87DB3635146C7A9D2
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -266,14 +266,10 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.PASS_FAIL,
             "cellTemplate": function ( container, options ) {
                 container[0].innerText = options.data.attribute;
-                if ( options.data.measurementType != 'A' ) {
-                    container.addClass('readonly');
-                } else {
-                    if (options.data.attribute == 'PASS') {
-                        container.addClass('tip-green-background');
-                    } else if (options.data.attribute == 'FAIL') {
-                        container.addClass('tip-red-background');
-                    }
+                if (options.data.attribute == 'PASS') {
+                    container.addClass('tip-green-background');
+                } else if (options.data.attribute == 'FAIL') {
+                    container.addClass('tip-red-background');
                 }
             },
             "allowEditing": allowEdit

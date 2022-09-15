@@ -134,6 +134,9 @@ class RskIdentificationController extends RiskManagementController {
             if (this.isIdentificationViewOnly()) {
                 this.setScreenViewOnly();
             }
+            if (this.userData.restrictSupplier && !this.isFromUIConfig) {
+                this.getDefaultContacts(this.rskRecord);
+            }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.rskSupplier.isReadOnly", false));
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });

@@ -1,4 +1,4 @@
-// LINT_TAG 7E566A1364149D54F2AC37695306912D68B9C288809B2E7DE76997D83D8F78FF
+// LINT_TAG 762FB7484313B3A48A47ED484242BC3F969FF2F350D2794FC7F3F7B36C17DCF4
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';

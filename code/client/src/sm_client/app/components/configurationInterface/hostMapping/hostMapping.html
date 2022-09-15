@@ -2,20 +2,20 @@
     <div class="row" ng-if="vm.mrpType == 'ORACLE'">
         <div class="col-xs-8 col-md-8">
             <label>{{vm.vari[0].ORACLE_EBS_ORGANIZATION_CODE}}</label>
-            <input type="text" ng-model="vm.hostOrganization" class="form-control" ng-disabled="vm.screenIsViewOnly"
+            <input type="text" ng-model="vm.hostOrganization" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                 ng-change="vm.valueChanged()"  name="none" autocomplete="off"/>
             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
         </div>
         <div class="col-xs-2 col-md-2">
             <label>{{vm.vari[0].MASTER_ORGANIZATION_CODE}}</label>
-            <input type="text" ng-model="vm.masterOrganizationCode" class="form-control" ng-disabled="vm.screenIsViewOnly"
+            <input type="text" ng-model="vm.masterOrganizationCode" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
             onkeypress="return event.charCode != 59"
             ng-change="vm.valueChanged()"  name="none" autocomplete="off"/>
             <span class="help-block">{{vm.vari[0].SINGLE_ORGANIZATION_WARNING}}</span>
         </div>
         <div class="col-xs-3 col-md-3">
             <label>{{vm.vari[0].OUTBOUND_TRANSACTION_OWNER}}</label>
-            <input type="number" id="transactionOwner" ng-model="vm.transactionOwner" class="form-control" ng-disabled="vm.screenIsViewOnly"
+            <input type="number" id="transactionOwner" ng-model="vm.transactionOwner" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
             ng-change="vm.valueChanged()" onkeypress="return event.charCode != 46" min="-9223372036854775808" max="9223372036854775807"/> 
         </div>
         <div class="col-xs-2 col-md-2">
@@ -27,7 +27,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label>{{vm.vari[0].DELTEK_COMPANY_ID}}</label>
-                    <input type="text" ng-model="vm.CompanyID" class="form-control" ng-disabled="vm.screenIsViewOnly"
+                    <input type="text" ng-model="vm.CompanyID" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                         ng-change="vm.valueChanged()"  name="none" autocomplete="off"/>
                 </div>
             </div>
@@ -36,7 +36,7 @@
                 <div class="row">
                     <div class="col-md-12 form-inline">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMBER_OF_LEFTMOST_CHARACTERS_FOR_ORGANIZATION_ID_FILTER}}">{{vm.vari[0].NUMBER_OF_LEFTMOST_CHARACTERS_FOR_ORGANIZATION_ID_FILTER}}</label>
-                        <input type="text" validate-number class="form-control" min="1" max="9999999999" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.NLCharsForOrgFilter">
+                        <input type="text" validate-number class="form-control" min="1" max="9999999999" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" ng-model="vm.NLCharsForOrgFilter">
                     </div>
                     <div class="col-md-12" style="margin-top: 10px">
                         <tipgrid gridcontainer="vm.gridAgentOrganizationIdContainer"

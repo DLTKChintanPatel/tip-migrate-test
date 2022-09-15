@@ -1711,18 +1711,54 @@ class FailureModeEffectsController extends ComponentController {
         );
     }
 
+    getDefaultContacts( fmeRecord) {
+        if ( fmeRecord && fmeRecord.fmeSupplier ) {
+            let params = {
+                "supplier":     fmeRecord.fmeSupplier,
+                "siteCode":     this.isNullOrEmpty( fmeRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : fmeRecord.siteCode,
+                "businessUnit": fmeRecord.businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessCaIdent').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+
     reassignFmePrompt() {
         let fmeRecord = this.domain.getFmeRecord();
         let fmeType = angular.copy(this.domain.fmeData.fmeType);
         if (!this.isNullOrEmpty(fmeRecord.fmesn)) {
-            this.lockFme(fmeRecord.fmesn).then(() => {
-                if (this.getRecordLockedInCurrentSession() == fmeRecord.fmesn) {
-                    setTimeout(() => {
-                        angular.element('#reassignModel').modal('show');
-                        openReassignModal(fmeType, this, "FME", this.domain.fmePwadmin.allowReassignEmailCc == 'T');
-                    }, 0);
-                }
-            });
+            if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
+                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                angular.element('#warningMessFme').modal('show');
+            } else {
+                this.lockFme(fmeRecord.fmesn).then(() => {
+                    if (this.getRecordLockedInCurrentSession() == fmeRecord.fmesn) {
+                        let supplierRestObj = null;
+                        if (this.userData.restrictSupplier) {
+                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, fmeRecord.fmeSupplier, fmeRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            } else {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, fmeRecord.fmeSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            }
+                        }
+                        setTimeout(() => {
+                            angular.element('#reassignModel').modal('show');
+                            openReassignModal(fmeType, this, "FME", this.domain.fmePwadmin.allowReassignEmailCc == 'T', supplierRestObj);
+                        }, 0);
+                    }
+                });
+            }
         }
     }
 

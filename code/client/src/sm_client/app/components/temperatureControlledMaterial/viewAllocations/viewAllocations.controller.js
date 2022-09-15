@@ -1,4 +1,4 @@
-// LINT_TAG DA57F4C0AED150BDDDFFDDB0ED96A92B382ACFC9D8BFA0EDEB888C10501C70F5
+// LINT_TAG AE223175AC91803A7093DA062F55253EEDA13462FAFD0BE295905AE4E2D15FEE
 'use strict';
 import $log from 'hlog';
 import JsBarcode from 'jsbarcode';
@@ -16,6 +16,7 @@ class ViewAllocationsController extends ComponentController {
         this.viewAllocationsService = viewAllocationsService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
+        this.getPwAdmin();
         this.timeout = $timeout;
         if ( !this.vari ) {
             this.initLanguage( $timeout );

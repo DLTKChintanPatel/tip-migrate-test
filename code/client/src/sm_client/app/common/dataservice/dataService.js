@@ -1,4 +1,4 @@
-// LINT_TAG E08C38706F1733AAB2D8F8FB6AE6AC475A9DB5A7EE6B00D356A62DF69CD532CE
+// LINT_TAG 46A8284BFE37E9C47D4584CE35089B759A5E924DD1ABAFFC515885AA1346A723
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8647,6 +8647,10 @@ class DataService {
         return this.doPut('im/getViewAllocationQueryList', params);
     }
 
+    massUpdateViewAllocationList(params) {
+        return this.doPut('im/massUpdateViewAllocationList', params);
+    }
+
     saveOrUpdateInventory(params) {
         return this.doPut('tcm/saveOrUpdateInventory', params);
     }
@@ -9503,8 +9507,8 @@ class DataService {
         return this.doPut('getAllGtPwadminList', params);
     }
 
-    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
-        return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs });
+    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P', businessUnit) {
+        return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs, businessUnit });
     }
 
     updateAttachmentWithMultipart(file, additionalAttributes, hideLoadPanel) {
@@ -11185,6 +11189,13 @@ class DataService {
 
     getIpAssteRecordedHistList(params) {
         return this.doPut('ip/assetsRecordedHistList', params, true);
+    }
+    getAgentsAdministrationInfo(params) {
+        return this.doPut('interface/getAgentsAdministrationInfo', params);
+    }
+
+    saveAgentsAdministrationInfo(params) {
+        return this.doPut('interface/saveAgentsAdministrationInfo', params);
     }
 
     static factory($q, $http, restService) {

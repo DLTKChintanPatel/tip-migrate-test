@@ -1,4 +1,4 @@
-// LINT_TAG 189ADD37111774DF3E8DA404D9B96256316E6CD96A9C22B1B255C5B94498158B
+// LINT_TAG F811B593F51ED839E2F7A46AD3E73F8FD0BD416CE653036906A7154AAE400979
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1390,7 +1390,11 @@ class NonconformanceController extends ComponentController {
                     if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
                         let supplierRestObj = null;
                         if (this.userData.restrictSupplier) {
-                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            } else {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            }
                         }
                         this.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM

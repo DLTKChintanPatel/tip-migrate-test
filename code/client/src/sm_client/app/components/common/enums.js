@@ -1,4 +1,4 @@
-// LINT_TAG 74EC0AA12416F3DD16DF826F749C9C1339B28C1730BA859BBDB6F18DA53FF3D7
+// LINT_TAG AB5D6F49E246EE6D3DD3162D99D85D16C54097E8208A8EF3B09E506703BDB3EC
 'use strict';
 
 class Enums {
@@ -1239,6 +1239,8 @@ class Enums {
         //View Allocations
         this.VIEW_ALLOCATIONS_GRID_LIST_CONTAINER = "viewAllocationssGridListContainer";
         this.VIEW_ALLOCATIONS_GRID_LIST_GENERIC_NAME = "viewAllocationsGridListGenericName";
+        this.VIEW_ALLOCATIONS_MASS_GRID_LIST_CONTAINER = "viewAllocationssMassGridListContainer";
+        this.VIEW_ALLOCATIONS_MASS_GRID_LIST_GENERIC_NAME = "viewAllocationsrMassListGenericName";
 
         //RI InventoryList
         this.RI_INVENTORY_LIST_GRID_CONTAINER = "riInventoryListGridContainer";

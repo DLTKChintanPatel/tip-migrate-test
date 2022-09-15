@@ -133,6 +133,9 @@ class ApqIdentificationController extends AdvProductQualityController {
             if (this.isIdentificationViewOnly()) {
                 this.setScreenViewOnly();
             }
+            if (this.userData.restrictSupplier && !this.isFromUIConfig) {
+                this.getDefaultContacts(this.apqRecord);
+            }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.apqSupplier.isReadOnly", false));
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });

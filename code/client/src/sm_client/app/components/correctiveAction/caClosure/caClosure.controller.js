@@ -27,7 +27,7 @@ class CaClosureController extends CorrectiveActionController {
 
         this.domain.sName = $state.current.name;
 
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
 
         if (this.$state.current.name.includes('catypeuiconfig')) {
             this.isFromCaUIConfig = true;
@@ -1342,9 +1342,9 @@ class CaClosureController extends CorrectiveActionController {
                     angular.element( '#warningMessCaClo' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }

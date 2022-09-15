@@ -151,6 +151,9 @@ class dmReleaseController extends dmProcessController {
         this.loadDmReleaseGridWithData();
         this.setDocumentAsPerDmSetUp();
         this.loadCommentData(this.domain.dmData.dmRecord);
+        if (this.userData.restrictSupplier) {
+            this.getDefaultContacts(this.domain.dmData);
+        }
     }
 
     initAttachmentBars() {
