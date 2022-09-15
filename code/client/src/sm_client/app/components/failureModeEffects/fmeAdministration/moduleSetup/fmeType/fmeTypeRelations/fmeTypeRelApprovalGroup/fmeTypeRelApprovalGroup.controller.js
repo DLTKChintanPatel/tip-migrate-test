@@ -1,4 +1,4 @@
-// LINT_TAG 9111A9F4000C12CAB20CC69C00CEC301728541225E116302672601260B384298
+// LINT_TAG B99BD1A86EC94810989415D6EF24E8DB0D967F4A1ACF634D5547F2A77C6D5A4C
 'use strict';
 
 import $log from 'hlog';
@@ -227,6 +227,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                                 "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridApprovalGroupFindForm(${options.rowIndex})">`;
@@ -259,6 +260,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})">`;
@@ -439,19 +441,24 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
             "fmeTypeApprGroupRelRecord": this.selectedRelation
         };
         if (params.fmeTypeApprGroupRelRecord.groupId) {
+            if (this.gridData.map(item => {
+                return item.groupId;
+            }).indexOf(this.selectedRelation.groupId) != this.gridData.map(item => {
+                return item.groupId;
+            }).lastIndexOf(this.selectedRelation.groupId)) {
+                let warningMessage = this.vari[0].DUPLICATE;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             this.fmeTypeRelApprovalGroupService.updateSaveFmeApprGroupRelRecord(params).then(data => {
                 if (data.message) {
-                    if (data.message != 'DUPLICATE') {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.timeout(() => {
-                                let dataGrid = getGridInstance(this.gridContainer);
-                                dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "groupId"));
-                                dataGrid.editCell(this.selectedRelationIndex, 'groupId');
-                            }, 100);
-                        });
-                    }
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.timeout(() => {
+                            let dataGrid = getGridInstance(this.gridContainer);
+                            dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "groupId"));
+                            dataGrid.editCell(this.selectedRelationIndex, 'groupId');
+                        }, 100);
+                    });
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
