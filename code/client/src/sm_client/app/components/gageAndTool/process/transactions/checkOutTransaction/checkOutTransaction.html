@@ -5,11 +5,9 @@
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-2">
+        <div class="col-md-2 has-feedback"> 
             <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
             <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
-        </div>
-        <div class="col-md-2 has-feedback"> 
             <input id="checkOutTransactionRequestEmployee" tabindex=1 type="text" class="form-control" maxlength="8" ng-model="vm.domain.header.loginId"
                 ng-blur="vm.getRequestEmployee()" ng-change="vm.requestEmployeeChanged()" name="checkOutTransactionRequestEmployee" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:0')">
@@ -19,19 +17,19 @@
             </span>
         </div>
         <div class="col-md-2">
-            <!-- <label ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label> -->
+            <label ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.header.firstName" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2">
-            <!-- <label ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label> -->
+            <label ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.header.lastName" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2">
-            <!-- <label ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label> -->
+            <label ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.header.deptNum" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2">
-            <!-- <label ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label> -->
+            <label ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.header.workShift" readonly name="none" autocomplete="off">
         </div>
     </div>
