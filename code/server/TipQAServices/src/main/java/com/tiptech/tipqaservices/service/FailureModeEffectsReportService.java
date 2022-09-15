@@ -1,4 +1,4 @@
-// LINT_TAG 36588FB287476D20DA346A4FEAEF2949E37BFDE7ADCD664ECAD50AAAD16F7BE
+// LINT_TAG B04F77EFA7265BFECF97CCF15376B14676A04EBB4F60CC2B27315AD1843931FA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -140,8 +140,9 @@ public class FailureModeEffectsReportService extends BaseDAO {
     public FmeProcessReportUpdateSaveResponseDTO updateSaveFmeProcessReportRecord(
             FmeProcessReportUpdateSaveRequestDTO request) {
         FmeProcessReportUpdateSaveResponseDTO response = new FmeProcessReportUpdateSaveResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getFmeProcessReportRecord().getBusinessUnit());
         FmeProcessReport fmeProcessReportRecord = fmeProcessReportDAO.getFmeProcessReportRecordData(
-                request.getFmeProcessReportRecord().getFmeRptType(), request.getFmeProcessReportRecord().getBusinessUnit());
+                request.getFmeProcessReportRecord().getFmeRptType(), businessUnits);
         FmeProcessReport newFmeProcessReportRecord = new FmeProcessReport();
         if (request.isIsNew()) {
             if (!isNull(fmeProcessReportRecord)) {
