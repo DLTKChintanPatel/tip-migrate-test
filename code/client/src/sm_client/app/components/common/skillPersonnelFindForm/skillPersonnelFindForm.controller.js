@@ -1,4 +1,4 @@
-// LINT_TAG F46AFE255AE7CB94984E45DECAE8201C453DB0A41AA3531F61375C81F23BBCC
+// LINT_TAG D77C1788B28D6A940B715C05172E93CA6F3B79B8E7AEA36095187FD0894F6AB0
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -119,20 +119,20 @@ class SkillPersonnelFindFormController {
     getSkillPersonnelListGridColumns(lang) {
         this.columns = [
             {
-                "alignment": 'center',
-                "dataField": 'loginId',
-                "caption":   lang.LOGINID,
-            },
-            {
                 "alignment":    'center',
-                "dataField":    'skillLevel',
-                "caption":      lang.SKILL_LEVEL,
+                "dataField":    'loginId',
+                "caption":      lang.LOGINID,
                 "cellTemplate": (container, options) => {
-                    container[0].innerText = options.data.skillLevel;
+                    container[0].innerText = options.data.loginId;
                     if (skillParams.isFromSfeDashboard && skillInit.isSkillExpired(options.data.dateSkillExpires)) {
                         container.addClass('tip-red-background');
                     }
                 }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
