@@ -4773,7 +4773,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let gridConfig = GridComponent.getGridDefaultConfig(this.traceByLotGridContainer);
         gridConfig.columns = this.ncIdentificationService.getTraceByLotGridColumns(this.vari[0], this.isTraceBySerial);
         gridConfig.editing = {
-            "mode": 'cell'
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.height = 200;
         gridConfig.onContentReady = (e) => {
@@ -6648,12 +6649,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     changeDocumentType(confirm?:boolean): void {
         hideModal('#NcTypeChange');
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.changeDocumentType(true);
-                } 
-            });
         if ( confirm ) {
             let dataGrid = this.ncTypeUpdateListGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -6729,7 +6724,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             let currentDate = new Date(result);
             ncHoldRelParams.dateModified = dateToFrmtDateDetailed(currentDate);
             this.holdOrrelNc(ncHoldRelParams);
-            this.showHoldWarning();
         });
     }
 
@@ -6748,7 +6742,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             let currentDate = new Date(result);
             ncHoldRelParams.dateModified = dateToFrmtDateDetailed(currentDate);
             this.holdOrrelNc(ncHoldRelParams);
-            this.showHoldWarning(true);
         });
     }
 
