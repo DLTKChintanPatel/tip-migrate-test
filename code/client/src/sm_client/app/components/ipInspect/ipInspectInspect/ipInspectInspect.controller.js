@@ -1,4 +1,4 @@
-// LINT_TAG 50EFB3A17504D984C561B32012637F7B2F8196AD86897DB19C709E8D06B4524
+// LINT_TAG 84C1AC1EF216525AA50D746F5E21C36883814532B9CD7A173B12E6C2971B1782
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -595,10 +595,18 @@ class IpInspectInspectController extends IpInspectController {
                         }
 
                         if ( e.dataField == "passQty" ) {
-                            self.showWarningForPassFail(e, args, self, "passQty");
+                            if (e.row.data.measurementType == "V") {
+                                self.showWarningForPassFail(e, args, self, "passQty");
+                            } else {
+                                self.updateValue(e, args, self, "passQty");
+                            }
                         }
                         if ( e.dataField == "failQty" ) {
-                            self.showWarningForPassFail(e, args, self, "failQty");
+                            if (e.row.data.measurementType == "V") {
+                                self.showWarningForPassFail(e, args, self, "failQty");
+                            } else {
+                                self.updateValue(e, args, self, "failQty");
+                            }
                         }
                         if ( e.dataField == "operationStatus" ) {
                             $log.info( 'onValueChanged', args );
@@ -2351,6 +2359,7 @@ class IpInspectInspectController extends IpInspectController {
         for (let c = 0; c < this.ipInspectInspectionGridData.length; c++) {
             if (this.ipInspectInspectionGridData[c].pk == data.pk) {
                 this.criteriaStatusUpdate(this.ipInspectInspectionGridData[c]);
+                this.attributeUpdate(this.ipInspectInspectionGridData[c]);
             }
         }
         if (differ) {
