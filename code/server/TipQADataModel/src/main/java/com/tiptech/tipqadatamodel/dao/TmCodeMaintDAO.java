@@ -1,4 +1,4 @@
-// LINT_TAG 91217F9162240512F311C090DEBA909091B0F1EA6F4D50DA5BCA1ABEE80644B2
+// LINT_TAG B4B9779E412B8DED17ADA8748FF80DC7AE245D51D98CBA13C163D0C1E3854AEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -231,10 +231,15 @@ public class TmCodeMaintDAO extends BaseDAO{
         sql.append("SELECT DISTINCT LOGINID,SKILL_LEVEL,BUSINESS_UNIT, \n");
         sql.append("R_STATUS,DATE_SKILL_OBTAINED,DATE_SKILL_EXPIRES, DATE_EXTENDED \n");
         sql.append("FROM G_SKILLS_TO_EMP WHERE BUSINESS_UNIT = :businessUnit AND LOGINID IS NOT NULL\n");
+        if (!request.isFromSfeDashboard()) {
+            sql.append(" AND SKILL_LEVEL = :skillLevel\n");
+        }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", request.getBusinessUnit());
-
+        if (!request.isFromSfeDashboard()) {
+            query.setParameter("skillLevel", request.getSkillLevel());
+        }
         //Execute query and get response:
         List<Object[]> queryResult = query.list();
         skillPersonnelList = new ArrayList<>();
