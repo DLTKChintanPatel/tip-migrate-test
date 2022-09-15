@@ -1,4 +1,4 @@
-// LINT_TAG 12DF52558CB3DE2EF516A88AA3476B1D377E810B764C900570FC73E21B7E5693
+// LINT_TAG 75BAEDE8F7A39AB043A4C70B95CE27AA2237709B0A919852D656E5FC65AE110C
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -152,7 +152,8 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
         for (var i = 0; i < this.caTypeList.length ; i++) {
             if (row.type == this.caTypeList[i].type) {
                 row.typeDesc = this.caTypeList[i].typeDesc;
-                row.businessUnit = this.caTypeList[i].businessUnit;
+                row.businessUnit = this.userData.businessUnit;
+                row.origBusinessUnit = this.caTypeList[i].businessUnit;
                 break;
             } else {
                 row.typeDesc = "";

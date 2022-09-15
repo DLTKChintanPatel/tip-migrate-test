@@ -1,4 +1,4 @@
-// LINT_TAG 473352AC46D0E810F0337DB88FC23117E03D657948E2F40B324DADBC139060B
+// LINT_TAG EC8CC743CA066B3D8A7AF6A729AF129216CF4F48A96D5E61CBF8F516C1712945
 'use strict';
 
 class ncTypeSetupCATypeRelationService {
@@ -34,6 +34,13 @@ class ncTypeSetupCATypeRelationService {
                 "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

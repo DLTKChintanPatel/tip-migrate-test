@@ -1,5 +1,5 @@
 
-// LINT_TAG 76AAD988E70DA5C4932D55512A6199E5B0B20AD8CF2A379793C7CB0BEACA869D
+// LINT_TAG 34C269CD40AEA2B6CA6D25ACE6DACB5136B9920A2F8002DC87644DC91DAECFDF
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -85,8 +85,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         });
 
         $scope.$on('DELETE_NEW_TEMPLATE', function (event, arg) {
-            self.deleteCaCodeData();
             self.DeleteCaCodeUpperData = true;
+            self.deleteCaCodeData();
         });
 
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
@@ -242,7 +242,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     }
 
     deleteTaskPlanUpper() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM;
         angular.element('#yesNoCaCodeWarningModal').modal('show');
         this.DeleteCaCodeUpperData = true;
     }
@@ -347,7 +347,11 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     }
 
     deleteCaCodeData() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        if (this.DeleteCaCodeUpperData) {
+            this.warningMessage = this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM;
+        } else {
+            this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        }
         angular.element('#yesNoCaCodeWarningModal').modal('show');
     }
 
@@ -357,6 +361,10 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         } else {
             this.deleteCaCode();
         }
+    }
+
+    modelClickNo() {
+        this.DeleteCaCodeUpperData = false;
     }
 
     deleteCaCode() {

@@ -1,4 +1,4 @@
-// LINT_TAG 74BDD40131CA08087C728A9210C419B5E6776D276322EB1B978A07EE6C96F83D
+// LINT_TAG D07D5B2E62C0CE38972AE54EA2DF43ACB14014CF89226DEDE5693E079DDD2985
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -89,8 +89,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         });
 
         $scope.$on('DELETE_NEW_TEMPLATE', function (event, arg) {
-            self.deleteTaskCodeData();
             self.DeleteTaskCodeUpperData = true;
+            self.deleteTaskCodeData();
         });
 
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
@@ -318,7 +318,11 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     }
 
     deleteTaskCodeData() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        if (this.DeleteTaskCodeUpperData) {
+            this.warningMessage = this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM;
+        } else {
+            this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        }
         angular.element('#yesNoTaskCodeWarningModal').modal('show');
     }
 
@@ -328,6 +332,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         } else {
             this.deleteTaskCode();
         }
+    }
+
+    modelClickNo() {
+        this.DeleteTaskCodeUpperData = false;
     }
 
     deleteTaskCode() {
