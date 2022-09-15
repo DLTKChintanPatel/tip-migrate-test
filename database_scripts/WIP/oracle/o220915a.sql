@@ -16,7 +16,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o220915zz';
+  filename := 'o220915a';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
