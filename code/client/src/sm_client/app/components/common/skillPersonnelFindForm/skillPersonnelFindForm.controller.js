@@ -1,4 +1,4 @@
-// LINT_TAG D77C1788B28D6A940B715C05172E93CA6F3B79B8E7AEA36095187FD0894F6AB0
+// LINT_TAG 12B4D70EC19B3B8535C689314B3D0577A7B9B096643B70D8D69C85C4471253C2
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -194,10 +194,10 @@ class SkillPersonnelFindFormController {
     findSkillPersonnel() {
         this.skillPersonnelListGridData = [];
         let params = {
-            "skillLevel":         skillParams.skillLevel,
-            "businessUnit":       skillParams.businessUnit,
-            "operationType":      skillParams.operationType,
-            "isFromSfeDashboard": skillParams.isFromSfeDashboard
+            "skillLevel":       skillParams.skillLevel,
+            "businessUnit":     skillParams.businessUnit,
+            "operationType":    skillParams.operationType,
+            "fromSfeDashboard": skillParams.isFromSfeDashboard
         };
         this.dataService.findSkillPersonnelList(params).then(data =>{
             if (data.data.message) {

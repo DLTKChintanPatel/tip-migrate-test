@@ -1,4 +1,4 @@
-// LINT_TAG D3B182AE5488CCCC124C72AC327E961B27DBE8F75F47F9853BAD4859D56E6797
+// LINT_TAG AEBC8ABF3337589F8E857DE6F62F70B69EA8E7E24AFB045D10D1A2185E5C15FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -523,7 +523,8 @@ class SfeDashboardController extends ComponentController {
             "partNumber":                this.currentSelectedWorkAssignmentRecord.partNumber,
             "stepOrder":                 this.currentSelectedWorkAssignmentRecord.stepOrder ? this.currentSelectedWorkAssignmentRecord.stepOrder : 0,
             "stepOrderSub":              this.currentSelectedWorkAssignmentRecord.stepOrderSub ? this.currentSelectedWorkAssignmentRecord.stepOrderSub : 0,
-            "whoModifiedStep":           this.userData.loginId
+            "whoModifiedStep":           this.userData.loginId,
+            "fromSfeDashboard":          true
             // "operatorData":  this.selectedRow
         };
         this.sfedashboardService.saveSfeOperator(request).then(data => {
