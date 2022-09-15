@@ -1,12 +1,14 @@
-// LINT_TAG F5DDC846FCAE2E3CF1F2D2ED3337C9515B93F1A8DC64AD5AE9663050D6453EA7
+// LINT_TAG 7ABB0CC99C335D56F2835E9754E3E4E4C634FDFB5E4CADBE219147E31DAEBB45
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
+import com.tiptech.tipqadatamodel.dao.FmeProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
+import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
@@ -87,6 +89,9 @@ public class FmeTypeService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    FmeProcessReportDAO fmeProcessReportDAO;
 
     public FmeTypeResponseDTO getFmeTypeList(BaseRequestDTO request) {
         FmeTypeResponseDTO response = new FmeTypeResponseDTO();
@@ -199,13 +204,7 @@ public class FmeTypeService {
             response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
             return response;
         }
-        if (approvalRecord.getFmeApprovalsPk() == 0) {
-            FmeApprovals existingRecord = fmeTypeDAO.getFmeTypeApprGroupRel(request.getFmeTypeApprGroupRelRecord().getFmeType(), request.getFmeTypeApprGroupRelRecord().getGroupId(), businessUnitList);
-            if (!isNull(existingRecord)) {
-                response.setMessage("DUPLICATE");
-                return response;
-            }
-        } else if (isNull(fmeTypeDAO.getFmeApprovalsByPk(approvalRecord.getFmeApprovalsPk()))) {
+        if (approvalRecord.getFmeApprovalsPk() != 0 && isNull(fmeTypeDAO.getFmeApprovalsByPk(approvalRecord.getFmeApprovalsPk()))) {
             response.setMessage("FME_TYPE_APPR_GROUP_REL_NOT_FOUND");
             return response;
         }
@@ -249,6 +248,8 @@ public class FmeTypeService {
         Date now = dateUtils.getCurrentUTCDate();
         record.setDateModified(now);
         record.setWhoModified(userInfo.getLoginId());
+        FmeProcessReport fmeProcessReport = fmeProcessReportDAO.getFmeProcessReportRecordData(record.getFmeRptType(), businessUnitList);
+        record.setOrigBusinessUnit(fmeProcessReport.getBusinessUnit());
         fmeTypeDAO.saveOrUpdate(request.getFmeTypeReportTypeRelRecord());
         response.setFmeTypeReportTypeRelRecord(fmeTypeDAO.getFmeReportType(record.getFmeType(), record.getFmeRptType(), businessUnitList));
         return response;
@@ -284,6 +285,8 @@ public class FmeTypeService {
         Date now = dateUtils.getCurrentUTCDate();
         record.setDateModified(now);
         record.setWhoModified(userInfo.getLoginId());
+        CaType caType = caTypeDAO.getCaType(businessUnitList, record.getCaType());
+        record.setOrigBusinessUnit(caType.getBusinessUnit());
         fmeTypeDAO.saveOrUpdate(request.getFmeTypeCaTypeRelRecord());
         response.setFmeTypeCaTypeRelRecord(fmeTypeDAO.getFmeCaType(record.getFmeType(), record.getCaType(), businessUnitList));
         return response;

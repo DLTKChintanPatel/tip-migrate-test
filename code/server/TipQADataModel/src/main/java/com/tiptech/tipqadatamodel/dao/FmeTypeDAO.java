@@ -1,4 +1,4 @@
-// LINT_TAG F556149633C6F53729D28AB4F9F26F160DBE89B5F8AB9A71F14689922CE99A4C
+// LINT_TAG C78C771AEE2C69851BFB28B4F18D91C358504ACEDCB3E016B54C751545545C1D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.FmeTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.dto.caRelationDTO;
@@ -19,12 +20,15 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -111,79 +115,51 @@ public class FmeTypeDAO extends BaseDAO {
     }
 
     public List<FmeTypeApprGroupRelDTO> getFmeTypeApprGroupRelList(Session session, String type, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT FME_APPROVALS.FME_TYPE, ");
-        sql.append(" FME_APPROVALS.GROUP_ID, ");
-        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
-        sql.append(" FME_APPROVALS.ASMNT_ORDER, ");
-        sql.append(" FME_APPROVALS.BUSINESS_UNIT, ");
-        sql.append(" FME_APPROVALS.ORIG_BUSINESS_UNIT, ");
-        sql.append(" FME_APPROVALS.LOCATE_CODE, ");
-        sql.append(" FME_APPROVALS.DATE_MODIFIED, ");
-        sql.append(" FME_APPROVALS.WHO_MODIFIED, ");
-        sql.append(" FME_APPROVALS.FME_APPROVALS_PK ");
-        sql.append(" FROM FME_APPROVALS FME_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON FME_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
-        sql.append(" WHERE FME_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND FME_APPROVALS.FME_TYPE = :type ");
-        sql.append(" ORDER BY FME_APPROVALS.ASMNT_ORDER \n");
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<FmeTypeApprGroupRelDTO> criteria = builder.createQuery(FmeTypeApprGroupRelDTO.class);
+        Root<FmeApprovals> fmeApprovalsRoot = criteria.from(FmeApprovals.class);
+        Root<GApprGroups> gApprGroupsRoot = criteria.from(GApprGroups.class);
 
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("type", type);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(fmeApprovalsRoot.get("fmeType"), type));
+        predicates.add(builder.in(fmeApprovalsRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(fmeApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(fmeApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
 
-        List<Object[]> queryList = query.list();
-        List<FmeTypeApprGroupRelDTO> response = new ArrayList<>();
-        if (queryList != null && !queryList.isEmpty()) {
-            response = queryList.stream().map(entry -> new FmeTypeApprGroupRelDTO(entry)).collect(Collectors.toList());
-        }
-        return response;
-    }
-
-    public FmeApprovals getFmeTypeApprGroupRel(String type, String groupId, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "fmeType", type));
-        conditions.add(new QueryCondition(ConditionType.EQ, "groupId", groupId));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return querySingle(FmeApprovals.class, conditions);
+        criteria.multiselect(fmeApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(fmeApprovalsRoot.get("asmntOrder")));
+        
+        return session.createQuery(criteria).getResultList();
     }
 
     public FmeTypeApprGroupRelDTO getFmeTypeApprGroupRelWithDetail(String type, String groupId, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT FME_APPROVALS.FME_TYPE, ");
-        sql.append(" FME_APPROVALS.GROUP_ID, ");
-        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
-        sql.append(" FME_APPROVALS.ASMNT_ORDER, ");
-        sql.append(" FME_APPROVALS.BUSINESS_UNIT, ");
-        sql.append(" FME_APPROVALS.ORIG_BUSINESS_UNIT, ");
-        sql.append(" FME_APPROVALS.LOCATE_CODE, ");
-        sql.append(" FME_APPROVALS.DATE_MODIFIED, ");
-        sql.append(" FME_APPROVALS.WHO_MODIFIED, ");
-        sql.append(" FME_APPROVALS.FME_APPROVALS_PK ");
-        sql.append(" FROM FME_APPROVALS FME_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON FME_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
-        sql.append(" WHERE FME_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND FME_APPROVALS.FME_TYPE = :type ");
-        sql.append(" AND FME_APPROVALS.GROUP_ID = :groupId ");
-        sql.append(" ORDER BY FME_APPROVALS.ASMNT_ORDER \n");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("type", type);
-        query.setParameter("groupId", groupId);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<FmeTypeApprGroupRelDTO> criteria = builder.createQuery(FmeTypeApprGroupRelDTO.class);
+        Root<FmeApprovals> fmeApprovalsRoot = criteria.from(FmeApprovals.class);
+        Root<GApprGroups> gApprGroupsRoot = criteria.from(GApprGroups.class);
 
-        List<Object[]> queryList = query.list();
-        Object[] queryResponse = null;
-        if (queryList.size() > 1) {
-            queryResponse = queryList.stream().filter(x -> x[4].equals(businessUnitList.get(0))).findFirst().orElse(null);
-            if (queryResponse == null) {
-                queryResponse = queryList.get(0);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(fmeApprovalsRoot.get("fmeType"), type));
+        predicates.add(builder.in(fmeApprovalsRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(fmeApprovalsRoot.get("groupId"), groupId));
+        predicates.add(builder.equal(fmeApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(fmeApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
+
+        criteria.multiselect(fmeApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(fmeApprovalsRoot.get("asmntOrder")));
+
+        List<FmeTypeApprGroupRelDTO> queryList  = session.createQuery(criteria).getResultList();
+        FmeTypeApprGroupRelDTO response = new FmeTypeApprGroupRelDTO();
+
+        if(!queryList.isEmpty()) {
+            response = queryList.stream().filter(x -> x.getBusinessUnit().equals(businessUnitList.get(0))).findFirst().orElse(null);
+            if(isNull(response)) {
+                response = queryList.get(0);
             }
-        } else if(!queryList.isEmpty()) {
-            queryResponse = queryList.get(0);
         }
-        return queryResponse == null ? null : new FmeTypeApprGroupRelDTO(queryResponse);
+
+        return response;
     }
 
     public List<FmeTypeRptTypeRel> getFmeTypeReportTypeRelList(String fmeType, List<String> businessUnitList) {

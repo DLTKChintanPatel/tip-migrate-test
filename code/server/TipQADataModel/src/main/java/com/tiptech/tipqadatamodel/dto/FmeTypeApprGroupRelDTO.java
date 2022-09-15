@@ -1,10 +1,12 @@
-// LINT_TAG DFB6EA52A872485AD6B37DA74A5CEA5C4AC44354A86A5909658C836CDFE94534
+// LINT_TAG E84483CD112921978627C7E20C43C555475DD9A5C7FA218C4212CA9396383A5
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.FmeApprovals;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import org.springframework.beans.BeanUtils;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -40,6 +42,11 @@ public class FmeTypeApprGroupRelDTO {
         this.dateModified = (Date) element[i++];
         this.whoModified = (String) element[i++];
         this.fmeApprovalsPk = (element[i] != null) ? ((BigDecimal) element[i]).longValue() : 0;
+    }
+
+    public FmeTypeApprGroupRelDTO(FmeApprovals fmeApprovals, String groupDesc) {
+        BeanUtils.copyProperties(fmeApprovals, this);
+        this.groupDesc = groupDesc;
     }
 
     public long getFmeApprovalsPk() {
