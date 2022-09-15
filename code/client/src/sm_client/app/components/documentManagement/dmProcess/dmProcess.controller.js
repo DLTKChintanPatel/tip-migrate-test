@@ -1,4 +1,4 @@
-// LINT_TAG 1F0BACF4C9B95EAF7448456F1EDEDEFF84E61D261CD49ABC526142BB3B7C1C3C
+// LINT_TAG A7652B177F394F525825DFE7DCB26CD711B1A911E190C2173D7DB3BA883F2AE3
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -559,7 +559,8 @@ class dmProcessController extends ComponentController {
     }
 
     uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
-        return this.dataService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs).then(res => res.data);
+        let businessUnit = this.domain.dmData.dmRecord.businessUnit;
+        return this.dataService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs, businessUnit).then(res => res.data);
     }
 
     validateDocument() {
