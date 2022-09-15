@@ -1,4 +1,4 @@
-// LINT_TAG C82EB1B664B8A40BD9BB1806BF0ADAEE1900FF4D6AD5DC25FF01F7081B71754F
+// LINT_TAG C9D1078E620E90077D2B55C189DA7BD07820274CA0702B9E9F4B20B44CC8B34A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -85,7 +85,7 @@ class SfeDashboardService  {
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params.menuAccessMap = 'SFEfrmSfeProcess822';
-                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                                thisSvc.navigateToScreen(self, self.userData.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
                     }
