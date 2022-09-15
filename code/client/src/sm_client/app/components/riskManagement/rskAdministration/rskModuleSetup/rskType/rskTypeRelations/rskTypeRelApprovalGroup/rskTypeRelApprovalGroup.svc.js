@@ -1,4 +1,4 @@
-// LINT_TAG 488B99E1CA0300F3B70817ABC1E4E4B9FC046E927352F754A756AE6000F3D382
+// LINT_TAG F4911868FDC46F0D4328BDB725BCDCA3A2C39E1AD3680D10059CE44A5BFE76C8
 'use strict';
 
 class RskTypeRelApprovalGroupService {
@@ -65,6 +65,13 @@ class RskTypeRelApprovalGroupService {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
