@@ -1,10 +1,11 @@
-// LINT_TAG 5F8A0CE09BD78B8EBFA2C8EBEB7ACADE09FD003A29ACE9274AEA72C53B9781A2
+// LINT_TAG 9B3384DD20D63FF658A31EA4C267FCA63B72E7458489F4E1A8B04EC99D66C297
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
@@ -28,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.NcStdDspToFct;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
@@ -174,6 +176,9 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private UtilDAO utilDAO;
 
     public ContractListResponseDTO getContractList(ContractListRequestDTO request) {
         ContractListResponseDTO response = new ContractListResponseDTO();
@@ -579,6 +584,10 @@ public class NonconformanceGeneralService extends BaseDAO {
     }
 
     public void deleteTaskPlanUpperData(NcTaskPlanTemplateNameDeleteRequestDTO request) {
+        NcTaskPlanTemplateUpper ncTaskPlanTemplateUpper = utilDAO.getRecordByPk(request.getNcTaskPlanTemplateUppPk(),
+                "ncTaskPlanTemplateUppPk", NcTaskPlanTemplateUpper.class);
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(ncTaskPlanTemplateUpper.getBusinessUnit());
+        ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncTaskPlanTemplateUpper.getTemplateName(), "templateName", NcTypeTaskPlanTemplate.class);
         nonconformanceGeneralDAO.deleteNcTaskPlanUpperData(request.getNcTaskPlanTemplateUppPk());
         nonconformanceGeneralDAO.deleteAllNcTaskUpperDataFromLower(request.getTemplateUlsn());
     }
