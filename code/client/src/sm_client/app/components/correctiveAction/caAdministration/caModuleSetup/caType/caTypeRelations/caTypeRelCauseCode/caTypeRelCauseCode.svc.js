@@ -1,4 +1,4 @@
-// LINT_TAG 5EB3F55947B7755830D918F9096E9D7580C0419346B0BE7007468DE26DD16E85
+// LINT_TAG 459C9F49BD3860DDBE7E3208926C9C085E4FE2EF2951A5260E5921292EB8F169
 'use strict';
 
 class CaTypeRelCauseCodeService {
@@ -22,25 +22,25 @@ class CaTypeRelCauseCodeService {
         let self = this;
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'causeCode',
-                caption: lang.CAUSE_CODE
+                "alignment": 'center',
+                "dataField": 'causeCode',
+                "caption":   lang.CAUSE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'causeLongDesc',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'causeLongDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
@@ -49,5 +49,5 @@ class CaTypeRelCauseCodeService {
     }
 }
 
-CaTypeRelCauseCodeService.factory.$inject = ['dataService'];
+CaTypeRelCauseCodeService.factory.$inject = [ 'dataService' ];
 export default CaTypeRelCauseCodeService;

@@ -1,4 +1,4 @@
-// LINT_TAG F774416A2350E4B81EA4B01B6647B98BA459C743313D471F4CEDFC81458810CA
+// LINT_TAG F935624443D39665A265ABCA52FDBD150CCF9C87F088EFB05D0B4F862B2F3B6
 'use strict';
 
 class CaTypeRelApprovalGroupService {
@@ -22,9 +22,9 @@ class CaTypeRelApprovalGroupService {
         let self = this;
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'groupId',
-                caption: lang.APPROVAL_GROUP
+                "alignment": 'center',
+                "dataField": 'groupId',
+                "caption":   lang.APPROVAL_GROUP
             },
             {
                 "alignment": 'center',
@@ -33,42 +33,42 @@ class CaTypeRelApprovalGroupService {
                 "dataType":  'number'
             },
             {
-                alignment: 'center',
-                dataField: 'groupDesc',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'groupDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'locateCode',
-                caption: lang.LOCATION_CODE,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'locateCode',
+                "caption":      lang.LOCATION_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                dataType : 'date',
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'dateModified',
+                "caption":      lang.DATE_REVISED,
+                "dataType":     'date',
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
@@ -104,5 +104,5 @@ class CaTypeRelApprovalGroupService {
     }
 }
 
-CaTypeRelApprovalGroupService.factory.$inject = ['dataService'];
+CaTypeRelApprovalGroupService.factory.$inject = [ 'dataService' ];
 export default CaTypeRelApprovalGroupService;

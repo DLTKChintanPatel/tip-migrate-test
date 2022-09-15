@@ -1,4 +1,4 @@
-// LINT_TAG 80ECE57CA01D7D68866515166FD803D92ED69BF05B76B14CC0C78AD7122D8472
+// LINT_TAG 5ED83DBECA89BA2A5024A23E190451269492342C070D655BDB9479649EC1987B
 'use strict';
 
 class CaTypeRelDefectLocationService {
@@ -22,25 +22,25 @@ class CaTypeRelDefectLocationService {
         let self = this;
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'defectLocation',
-                caption: lang.DEFECT_LOCATION
+                "alignment": 'center',
+                "dataField": 'defectLocation',
+                "caption":   lang.DEFECT_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'defectLocDesc',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'defectLocDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
@@ -49,5 +49,5 @@ class CaTypeRelDefectLocationService {
     }
 }
 
-CaTypeRelDefectLocationService.factory.$inject = ['dataService'];
+CaTypeRelDefectLocationService.factory.$inject = [ 'dataService' ];
 export default CaTypeRelDefectLocationService;

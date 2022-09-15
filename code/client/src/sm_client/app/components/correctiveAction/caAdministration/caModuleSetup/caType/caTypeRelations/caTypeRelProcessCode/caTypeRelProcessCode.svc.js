@@ -1,4 +1,4 @@
-// LINT_TAG AE1A6E0C7BB4EF157C030EFAD03B4ADD3DB3B30607B10F16BDCFA088ED58CA07
+// LINT_TAG B9CD86D8489B01CD3417D802CE19FC51E06222E3DC9C4CD75CC575F94C9D609F
 'use strict';
 
 class CaTypeRelProcessCodeService {
@@ -21,25 +21,25 @@ class CaTypeRelProcessCodeService {
     getGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'processCode',
-                caption: lang.PROCESS_CODE
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.PROCESS_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'processDesc',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'processDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
@@ -48,5 +48,5 @@ class CaTypeRelProcessCodeService {
     }
 }
 
-CaTypeRelProcessCodeService.factory.$inject = ['dataService'];
+CaTypeRelProcessCodeService.factory.$inject = [ 'dataService' ];
 export default CaTypeRelProcessCodeService;

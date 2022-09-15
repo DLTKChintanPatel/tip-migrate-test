@@ -1,4 +1,4 @@
-// LINT_TAG 6CB61E0E110484402B07B97A985B9AE9D4FE9E9BB17C451F93A50748E210E4B8
+// LINT_TAG A8EF24E359CA6764E58D4B4EBFBE354477DE49891FD2228F00FBAB8F673A68A7
 'use strict';
 
 class CaTypeRelStandardTextService {
@@ -21,18 +21,18 @@ class CaTypeRelStandardTextService {
     getGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'messagenum',
-                caption: lang.STANDARD_TEXT
+                "alignment": 'center',
+                "dataField": 'messagenum',
+                "caption":   lang.STANDARD_TEXT
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
@@ -41,5 +41,5 @@ class CaTypeRelStandardTextService {
     }
 }
 
-CaTypeRelStandardTextService.factory.$inject = ['dataService'];
+CaTypeRelStandardTextService.factory.$inject = [ 'dataService' ];
 export default CaTypeRelStandardTextService;
