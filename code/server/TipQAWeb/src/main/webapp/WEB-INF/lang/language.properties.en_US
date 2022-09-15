@@ -11476,3 +11476,4 @@ ALLOCATION_RECORD_MASS_UPDATE = Allocation Record Mass Update
 MIXED_STATUS_TYPE = The selected rows have mixed Status Type values and cannot be updated as a group. Please re-select records with a single Status Type for updating.
 DATE_SKILL_EXTENDED = Date Skill Extended
 TASK_PLAN_ASSIGNED_TO = Task Plan Assigned To
+DELETE_TYPE_WITH_RELATIONS_CONFIRM = The type and all the corresponding relations using this type would be deleted. Please confirm.
