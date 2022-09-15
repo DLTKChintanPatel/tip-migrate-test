@@ -1,4 +1,4 @@
-// LINT_TAG AF32E1190A4F9B090BF4D508C4B687EBCA4C8A43317D048B938A37927DDA50FE
+// LINT_TAG 4E572ACC43AF4481C00033980A4E08B850221920248FE11AEAC884EBB7E6CB18
 'use strict';
 
 import $log from 'hlog';
@@ -232,6 +232,7 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
                         this.gridData[index] = data.apqTypeReportTypeRelRecord;
+                        this.selectedRelation = this.gridData[index];
                     } else {
                         this.gridData.push(data.apqTypeReportTypeRelRecord);
                     }
