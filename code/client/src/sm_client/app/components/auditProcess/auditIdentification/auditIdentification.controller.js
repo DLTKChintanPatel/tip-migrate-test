@@ -52,7 +52,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.auditIdentificationService = auditIdentificationService;
         this.params = this.domain.getAuditIdentificationParams();
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : $stateParams.stateToReturn;
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.processCodeListData = [];
         this.partGroupListData = [];
         this.commodityCodeListData = [];
@@ -2397,11 +2397,11 @@ class AuditIdentificationController extends AuditProcessController {
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     angular.element('#warningMess').modal('show');
                 } else {
-                    self.defaultContacts = [];
+                    self.domain.defaultContacts = [];
                     if ( data.data.contactList.length > 0 ) {
-                        self.defaultContacts[0] = data.data.contactList[0];
+                        self.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            self.defaultContacts[1] = data.data.contactList[1];
+                            self.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
@@ -2415,17 +2415,25 @@ class AuditIdentificationController extends AuditProcessController {
             angular.element('#warningMess').modal('show');
             return;
         }
-        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.defaultContacts || this.defaultContacts.length == 0)) {
+        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
             this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
             angular.element('#warningMess').modal('show');
             return;
         }
         this.lockAudit(this.amRecord.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
+                let supplierRestObj = null;
                 this.findFormLoaded.reassign = true;
+                if (this.userData.restrictSupplier) {
+                    if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                        supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, this.amRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    } else {
+                        supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    }
+                }
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element('#reassignModel').modal('show');
-                    openReassignModal(this.amRecord.auditType, this, "AM");
+                    openReassignModal(this.amRecord.auditType, this, "AM", false, supplierRestObj);
                 }, 0);
             } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);

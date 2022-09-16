@@ -1,9 +1,10 @@
-// LINT_TAG 1518ABC1CA5D06816D1D3DFC0D1DD5E1CC1EE598A29C4242BD6A9FC34EE29653
+// LINT_TAG 72BDE8684AB9C3B3213E8FD3AA4AB8ADC300E02E3074AF21B54AF2562C4C5B33
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
+import lodash from 'lodash';
 
 class SpcPastResultsController extends ComponentController {
     constructor(name, spcPastResultsService, dataService, $state, spcPastResultsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -27,7 +28,7 @@ class SpcPastResultsController extends ComponentController {
             this.dataService.setCaReturning(false);
         }, 0);
 
-        this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302 !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
+        this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302.accessType !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
         $log.info("SpcPastResults:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
@@ -219,6 +220,7 @@ class SpcPastResultsController extends ComponentController {
                             "caPn":              this.domain.currentSelectedRecord.partNumber,
                             "caPnRev":           this.domain.currentSelectedRecord.partRevision,
                             "workOrder":         this.domain.currentSelectedRecord.workOrder,
+                            "workCenter":        this.domain.currentSelectedRecord.workCenter,
                             "caCommodity":       itemMaster.commRefNum,
                             "caBuyer":           itemMaster.partBuyer,
                             "planner":           itemMaster.partPlanner,
@@ -263,10 +265,10 @@ class SpcPastResultsController extends ComponentController {
                     "offset":       caType.defaultContainDays
                 };
                 return this.dataService.getNextDateInRange(params).then(data => {
-                    return data.data.nextDateInRange ? this.frmtDateToDate(data.data.nextDateInRange) : null;
+                    return data.data.nextDateInRange;
                 });
             } else {
-                return Promise.resolve(new Date());
+                return Promise.resolve(this.dateToFrmtDate(new Date()));
             }
         } else {
             return Promise.resolve(null);
@@ -342,14 +344,17 @@ class SpcPastResultsController extends ComponentController {
                         }
                     ];
                     let params_ = {
-                        "caLineDList":   calineDList,
-                        "casn":          caRecord.casn,
-                        "businessUnit":  this.userData.businessUnit,
-                        "loginId":       this.userData.loginId,
-                        "correct":       caRecord,
+                        "caLineDList":  calineDList,
+                        "casn":         caRecord.casn,
+                        "businessUnit": this.userData.businessUnit,
+                        "loginId":      this.userData.loginId,
+                        "correct":      {
+                            ...lodash.cloneDeep(caRecord),
+                            "nextEscDate": caRecord.nextEscDate ? this.dateToFrmtDate(caRecord.nextEscDate) : null,
+                        },
                         "riskInitiated": false
                     };
-                    //                  this.dataService.setCaData(data);
+                    //               this.dataService.setCaData(data);
                     // this.dataService.setCaReturnState(this.$state.current.name);
                     this.dataService.saveCaDiscrepancy(params_).then(() => {
                         this.$state.go('app.correctiveaction.caidentification', { "caParams": data, "caReturnState": this.$state.current.name } );

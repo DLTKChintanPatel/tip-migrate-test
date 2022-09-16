@@ -1,4 +1,4 @@
-// LINT_TAG D60BC0DDCD09CDF6FBE25469114D357F0A55319384C0F0BE785DC9697EDDED53
+// LINT_TAG 96CC3A3F25D954357EC82D795483FC19930683821385D3F52B7D7FC47A7699BD
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -170,6 +170,9 @@ class IpInspectListController extends IpInspectController {
                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
                         this.domain.alreadyWarnedForClockOn = true;
                         $log.info("ipOpenSfeClockOnCheck", result.clockedOn);
+                        if (result.lessSerialValidationFailed) {
+                            return;
+                        }
                         if ( result.clockedOn ) {
                             this.getClockState();
                         }

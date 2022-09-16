@@ -1,4 +1,4 @@
-// LINT_TAG 948B2241B730F6040FA7DD2EA227E4AC25B2BD06B0D5CCD6025E46DE7B4E34F9
+// LINT_TAG EABEF5E5CE447DEFA6AB1E811B4DAEE4A27C0C85EF0F4A670FF5CF1A5C183A65
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,6 +11,7 @@ import partNumberFindForm from '../../../../common/partNumberFindForm/partNumber
 import operationFindForm from '../../../../common/operationFindForm/operationFindForm';
 import machineCodeFindForm from '../../../../common/machineCodeFindForm/machineCodeFindForm';
 import loginIdFindForm from './../../../../common/loginIdFindForm/loginIdFindForm';
+import workCenterFindForm from './../../../../common/workCenterFindForm/workCenterFindForm';
 
 let spcPastResultsQuery = angular.module('app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
@@ -19,7 +20,8 @@ let spcPastResultsQuery = angular.module('app.statisticalprocesscontrol.spcpastr
     partNumberFindForm.name,
     operationFindForm.name,
     machineCodeFindForm.name,
-    loginIdFindForm.name
+    loginIdFindForm.name,
+    workCenterFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

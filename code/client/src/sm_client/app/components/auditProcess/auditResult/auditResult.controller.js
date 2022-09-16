@@ -39,7 +39,7 @@ class AuditResultController extends AuditProcessController {
         this.state = $state;
         this.stateParams = $stateParams;
         this.stateName = $state.current.name;
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.unsavedDataIsOk = false;
         this.dataChanged = false;
         this.$scope = $scope;
@@ -2656,9 +2656,9 @@ class AuditResultController extends AuditProcessController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
@@ -2672,17 +2672,25 @@ class AuditResultController extends AuditProcessController {
             angular.element('#warningMess').modal('show');
             return;
         }
-        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.defaultContacts || this.defaultContacts.length == 0)) {
+        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
             this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
             angular.element('#warningMess').modal('show');
             return;
         }
         this.lockAudit(this.uiDataSource.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
+                let supplierRestObj = null;
                 this.findFormLoaded.reassign = true;
+                if (this.userData.restrictSupplier) {
+                    if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                        supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, this.amRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    } else {
+                        supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    }
+                }
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element('#reassignModel').modal('show');
-                    openReassignModal(this.uiDataSource.auditType, this, "AM");
+                    openReassignModal(this.uiDataSource.auditType, this, "AM", false, supplierRestObj);
                 }, 0);
             } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);

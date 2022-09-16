@@ -1,4 +1,4 @@
-// LINT_TAG 118C6E91F6190A55DC8489D92E9BD1C89F839C96A352F4354E900DFE51B48A89
+// LINT_TAG 17BF5F8DAE41CEA222E51415F35F411048EF90FD8010C4B9130CBEBBB7DAC686
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -586,6 +586,12 @@ class TcmTransactionOutController extends ComponentController {
                 "dataType":     'date',
                 "allowEditing": false,
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION_DATE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'locationCode',
+                "allowEditing": false,
+                "caption":      lang.LOCATION_CODE
             },
         ];
         return columns;

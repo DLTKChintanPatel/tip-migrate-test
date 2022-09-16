@@ -69,7 +69,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.oldCaValues = new Map();
         this.userClickedOkayForChDescWarning = [];
         this.userClickedOkayForEventProblemWarning = [];
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.assignGridData = [];
         this.internalUser = this.userData.restrictSupplier ? false : true;
         this.textLoadedSet = new Set();
@@ -818,9 +818,9 @@ class ChEvaluationController extends ComplaintHandlingController {
                     angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }

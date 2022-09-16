@@ -1,4 +1,4 @@
-// LINT_TAG 7353DA58A654881E6D5047B1440C5960350C7B1810B9F57289F3CA44B0D1DAD1
+// LINT_TAG 157CD16560A3FD327566341BEF3FA55C52E3F3F3CA90F47D95503F779277600B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -300,6 +300,9 @@ class SFEClockController extends ComponentController {
 
     sfeClockMultiOn() {
         $log.info("sfeClockMultiOn");
+        if (this.timeChargeType == 'L' && !this.validateLessSerialOnSelectedWorkOrderBeforeClockingOn()) {
+            return;
+        }
         if (this.checkAuthenticationMulti()) {
             this.dataService.getCurrentDBTime()
                 .then(result => this.insertNewClockedInRecordInGrid(result.data.currentDate));
@@ -1566,23 +1569,36 @@ class SFEClockController extends ComponentController {
             }
         }, 0);
     }
+
+    validateLessSerialOnSelectedWorkOrderBeforeClockingOn() {
+        if (this.sfeDomain.selectedWoHasLessSerialThanOrderQty) {
+            this.messageDialogBoxService.show(this.sfeDomain.getPreventionMessageForLessSerialOnAWorkOrder(), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
 }
 
 export function runClockOn(userId, domain, pageScope, fromGroupManagement) {
     $log.info("performClockOn");
+    let defaultResolveObj = {
+        "userId":    this.userId,
+        "message":   null,
+        "clockedOn": false
+    };
     if (fromGroupManagement) {
         //there is no requirement for clock on group managemnent
-        return Promise.resolve({
-            "userId":    this.userId,
-            "message":   null,
-            "clockedOn": false
-        });
+        return Promise.resolve(defaultResolveObj);
     }
     parentScope = pageScope;
     scthis.setSfeDomain(domain);
     scthis.setUserId(userId);
     scthis.vari = pageScope.vari;
     scthis.userData = pageScope.userData;
+    if (!scthis.validateLessSerialOnSelectedWorkOrderBeforeClockingOn()) {
+        defaultResolveObj.lessSerialValidationFailed = true;
+        return Promise.resolve(defaultResolveObj);
+    }
     if (pageScope.userData.businessUnitObj.allowClockMultipleOp == 'T') {
         //Run multi
         return scthis.clockOn(true);

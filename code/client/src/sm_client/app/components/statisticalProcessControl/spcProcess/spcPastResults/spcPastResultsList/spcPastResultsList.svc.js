@@ -1,4 +1,4 @@
-// LINT_TAG 7388F58F4EA2EEEDF9F94ED06647C2DABA13B0DD610AEFDBD147D14D7F5A3977
+// LINT_TAG 58325F85377DEA5B4A69286059ED6F503DB102D994E7F512BCDBACC589E9654F
 'use strict';
 
 class SpcPastResultsListService {
@@ -9,132 +9,127 @@ class SpcPastResultsListService {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'sessionSn',
-                caption: lang.SPC_SESSION
+                "alignment": 'center',
+                "dataField": 'sessionSn',
+                "caption":   lang.SPC_SESSION
             },
             {
-                alignment: 'center',
-                dataField: 'machine',
-                caption: lang.MACHINE_CODE
+                "alignment": 'center',
+                "dataField": 'machine',
+                "caption":   lang.MACHINE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'receiverNum',
-                caption: lang.RECEIVER
+                "alignment": 'center',
+                "dataField": 'receiverNum',
+                "caption":   lang.RECEIVER
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'partDesc',
-                caption: lang.PART_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang.PART_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'operationCode',
-                caption: lang.OPERATION_CODE
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'stepOrder',
-                caption: lang.STEP_ORDER
+                "alignment": 'center',
+                "dataField": 'employee',
+                "caption":   lang.EMPLOYEE
             },
             {
-                alignment: 'center',
-                dataField: 'stepOrderSub',
-                caption: lang.SUB_STEP_ORDER
+                "alignment": 'center',
+                "dataField": 'employeeName',
+                "caption":   lang.EMPLOYEE_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'employee',
-                caption: lang.EMPLOYEE
+                "alignment": 'center',
+                "dataField": 'sessionDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_OF_SESSION
             },
             {
-                alignment: 'center',
-                dataField: 'employeeName',
-                caption: lang.EMPLOYEE_NAME
+                "alignment": 'center',
+                "dataField": 'critCode',
+                "caption":   lang.CRITERIA_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'sessionDate',
-                dataType : 'date',
-                caption: lang.DATE_OF_SESSION
+                "alignment": 'center',
+                "dataField": 'critDesc',
+                "caption":   lang.CRITERIA_CODE_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'critCode',
-                caption: lang.CRITERIA_CODE
+                "alignment": 'center',
+                "dataField": 'critRev',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'critDesc',
-                caption: lang.CRITERIA_CODE_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'aql',
+                "caption":   lang.AQL
             },
             {
-                alignment: 'center',
-                dataField: 'critRev',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'specMin',
+                "caption":   lang.MINIMUM
             },
             {
-                alignment: 'center',
-                dataField: 'aql',
-                caption: lang.AQL
+                "alignment": 'center',
+                "dataField": 'target',
+                "caption":   lang.TARGET
             },
             {
-                alignment: 'center',
-                dataField: 'specMin',
-                caption: lang.MINIMUM
+                "alignment": 'center',
+                "dataField": 'specMax',
+                "caption":   lang.MAXIMUM
             },
             {
-                alignment: 'center',
-                dataField: 'target',
-                caption: lang.TARGET
+                "alignment": 'center',
+                "dataField": 'units2',
+                "caption":   lang.UNIT_OF_MEASURE
             },
             {
-                alignment: 'center',
-                dataField: 'specMax',
-                caption: lang.MAXIMUM
+                "alignment": 'center',
+                "dataField": 'xlcl',
+                "caption":   lang.X_BAR_LOWER_LIMIT
             },
             {
-                alignment: 'center',
-                dataField: 'units2',
-                caption: lang.UNIT_OF_MEASURE
+                "alignment": 'center',
+                "dataField": 'xucl',
+                "caption":   lang.X_BAR_UPPER_LIMIT
             },
             {
-                alignment: 'center',
-                dataField: 'xlcl',
-                caption: lang.X_BAR_LOWER_LIMIT
+                "alignment": 'center',
+                "dataField": 'rlcl',
+                "caption":   lang.RANGE_LOWER_LIMIT
             },
             {
-                alignment: 'center',
-                dataField: 'xucl',
-                caption: lang.X_BAR_UPPER_LIMIT
+                "alignment": 'center',
+                "dataField": 'rucl',
+                "caption":   lang.RANGE_UPPER_LIMIT
             },
             {
-                alignment: 'center',
-                dataField: 'rlcl',
-                caption: lang.RANGE_LOWER_LIMIT
-            },
-            {
-                alignment: 'center',
-                dataField: 'rucl',
-                caption: lang.RANGE_UPPER_LIMIT
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
             },
             // {
             //     alignment: 'center',
             //     dataField: 'chartType',
             //     caption: lang.CHART_STYLE
             // }
-        ]
+        ];
 
         return columns;
     }
@@ -144,5 +139,5 @@ class SpcPastResultsListService {
     }
 }
 
-SpcPastResultsListService.factory.$inject = ['dataService'];
+SpcPastResultsListService.factory.$inject = [ 'dataService' ];
 export default SpcPastResultsListService;

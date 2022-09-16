@@ -19,6 +19,7 @@
                         class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="!vm.allowMassUpdate()" ng-click="vm.massUpdateOpen()" >{{vm.vari[0].MASS_UPDATE}}</button>
             </div>
         </div>
     </div>
@@ -75,6 +76,105 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mass Update modal -->
+<div class="modal" id="viewAllocationsMassUpdateModal" tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">{{vm.vari[0].ALLOCATION_RECORD_MASS_UPDATE}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
+                        <tip-date-field type="date" class-name="form-control" ng-model="vm.newShelfLifeExpirationDate"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            show-message-in-modal="true"
+                        ></tip-date-field>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].ROOM_TEMP_EXPIRATION}}</label>
+                        <tip-date-field type="date" class-name="form-control" ng-model="vm.newRoomTempExpirationDate"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            show-message-in-modal="true"
+                        ></tip-date-field>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].COOLER_EXPIRATION_DATE}}</label>
+                        <tip-date-field type="date" class-name="form-control" ng-model="vm.newCoolerExpirationDate"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            show-message-in-modal="true"
+                        ></tip-date-field>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].MATERIAL_HANDLING_LIFE_EXPIRATION_DATE}}</label>
+                        <tip-date-field type="date" class-name="form-control" ng-model="vm.newMatHandLifeExpirationDate"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            show-message-in-modal="true"
+                        ></tip-date-field>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
+                        <tip-date-field type="date" class-name="form-control" ng-model="vm.newShelfLifeWipExpirationDate"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            show-message-in-modal="true"
+                        ></tip-date-field>
+                    </div>
+                    <div class = "col-md-3">
+                        <label class="formText">{{vm.vari[0].REMAINING_ROOM_MINUTES}}</label>
+                        <input type="text" validate-number min="0" max="9999999999" ng-model="vm.newRemainingRoomMinutes"
+                            class="form-control" style="width:80%">
+                    </div>
+                    <div class = "col-md-3">
+                        <label class="formText">{{vm.vari[0].REMAINING_COOLER_MINUTES}}</label>
+                        <input type="text" validate-number min="0" max="9999999999" ng-model="vm.newRemainingCoolerMinutes" 
+                            class="form-control" style="width:80%">
+                    </div>
+                </div>
+                <div class = "row margin-btn-rows">
+                    <div class = "col-md-12">
+                        <div class="divider py-1 bg-dark"><hr></div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class = "col-md-12">
+                        <div>
+                            <tipgrid    
+                                gridcontainer="vm.viewAllocationsMassListGridContainer"
+                                gridconfig="vm.viewAllocationsMassListGridConfig"
+                                results="vm.selectedRowsDataForMassUpdate"
+                                stategenericname="vm.viewAllocationsMassListGenericName"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.viewAllocationsMassListGridContainer]"
+                                lang="vm.vari[0]"
+                                securitygroups="vm.securityGroups"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm">
+                            </tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.massUpdateClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
             </div>
         </div>
     </div>

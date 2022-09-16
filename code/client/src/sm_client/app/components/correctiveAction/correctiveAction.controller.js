@@ -1086,16 +1086,24 @@ class CorrectiveActionController extends ComponentController {
         this.caRecord = this.domain.getCaRecord();
         this.caType = this.domain.getCaType();
         if ( !this.isNullOrEmpty( this.domain.selectedListRow.casn ) ) {
-            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+            if ( this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0) ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element( '#warningMessCa' ).modal( 'show' );
             } else {
                 this.lockCa(this.domain.selectedListRow.casn).then(data => {
                     if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
+                        let supplierRestObj = null;
                         this.findFormLoaded.reassign = true;
+                        if (this.userData.restrictSupplier) {
+                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, this.caRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            } else {
+                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            }
+                        }
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element( '#reassignModel' ).modal( 'show' );
-                            openReassignModal( this.caType, this, "CA", this.domain.getCaPwadmin().allowReassignEmailCc == 'T');
+                            openReassignModal( this.caType, this, "CA", this.domain.getCaPwadmin().allowReassignEmailCc == 'T', supplierRestObj);
                         }, 0);
                     } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
