@@ -1,4 +1,4 @@
-// LINT_TAG B1BB782AF10F941B4CBBB82F4E43B5CC4A7C8EBC7CCF7480E5EC97B159D86048
+// LINT_TAG B46AC931528CE9C9C57EBE96A541F2A4293615710CA1E8275231D3824A463734
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1505,7 +1505,9 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setPartNumber((String) item[9]);
             row.setShelfLifeExpirationDate((Date) item[10]);
             row.setShelfLifeWipExpirationDate((Date) item[11]);
-            row.setRemainingRoomMinutes(((Number) item[12]).longValue());
+            if(!isNullOrEmpty(item[12])) {
+                row.setRemainingRoomMinutes(((Number) item[12]).longValue());
+            }
             row.setStatus((String) item[13]);
             response.add(row);
         }
