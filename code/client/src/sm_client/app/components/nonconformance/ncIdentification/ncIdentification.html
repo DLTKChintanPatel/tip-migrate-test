@@ -846,7 +846,7 @@
 <tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
 <tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" moduleType="NC" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" [lookupParams]="operationFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-number-find-form #partNumberFindFormIdent [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-product-group-find-form [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
 <tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
 <tip-program-find-form [lang]="vari[0]" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>

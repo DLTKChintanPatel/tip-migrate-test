@@ -19,7 +19,7 @@ import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/t
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import NonconformanceService from "../nonconformance.service";
-import { ExtendedNonconformanceDTO, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedNonconformanceDTO, NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import { NcCauseCorrectiveActionService } from "./ncCauseCorrectiveAction.service";
 import $log from 'hlog';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -78,7 +78,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	dataLoading: boolean;
 	generalView: TipQaUiElement[];
 	ncDomainData: ExtendedNonconformanceDTO;
-	ncLineItemOrig: any;
+	ncLineItemOrig: NcLineItem;
 	isStatusViewOnly: boolean;
     origIdx: number;
     nextStatusAssignee: string;
@@ -1404,7 +1404,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                             return false;
                         }
                     }
-                    this.dataService.childNcCreating = false;
+                    this.dataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";

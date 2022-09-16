@@ -847,25 +847,25 @@
                 <hr/>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="removeLlSerialNumber" />
+                        <input name="updateOption" type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="removeLlSerialNumber" />
                         <label>{{vm.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="removeAndReplaceLlSerialNumber" />
+                        <input name="updateOption" type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="removeAndReplaceLlSerialNumber" />
                         <label>{{vm.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="removeAndReplaceLlPartAndSerialNumber" />
+                        <input name="updateOption" type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="removeAndReplaceLlPartAndSerialNumber" />
                         <label>{{vm.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="doNotUpdate" />
+                        <input name="updateOption" type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="doNotUpdate" />
                         <label>{{vm.vari[0].DO_NOT_UPDATE_THE_CONFIGURATION_AT_THIS_TIME}}</label>
                     </div>
                 </div>

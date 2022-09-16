@@ -73,7 +73,7 @@ export class NcSubscriptionDataSource implements TipProcessSubscriptionDataSourc
         return this.getNcSubscription(record.ncsn, record.loginId, businessUnit);
     }
 
-    async deleteSubscriptionRelation(record: NcSubscriptionInfoDTO): Promise<any> {
+    async deleteSubscriptionRelation(record: NcSubscriptionInfoDTO): Promise<void> {
         let params: NcSubscriptionDeleteRequestDTO = {
             "ncsn": record.ncsn,
             "loginId": record.loginId,

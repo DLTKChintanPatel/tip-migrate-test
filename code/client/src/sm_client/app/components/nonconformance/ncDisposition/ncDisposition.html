@@ -1028,7 +1028,7 @@
     </div>
 </div>
 
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-number-find-form #partNumberFindFormDisp [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 

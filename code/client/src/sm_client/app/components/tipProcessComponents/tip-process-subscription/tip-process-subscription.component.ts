@@ -20,6 +20,7 @@ import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { SubscriptionRelationRecord, TipProcessSubscriptionDataSource } from "./tip-process-subscription-data-source";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
  
 export type SubscriptionParentInfo = {
     siteCode?: any;
@@ -327,7 +328,11 @@ export class TipProcessSubscriptionComponent implements OnInit {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (this.modified === false) {
-                this.currentSubscriptionIndex = this.currentGridResults.findIndex(row => this.dataSource.areSameRecord(e.selectedRowsData[0], row));
+                if (listNullOrEmpty(e.selectedRowsData[0])) {
+                    this.currentSubscriptionIndex = this.currentGridResults.findIndex(row => this.dataSource.areSameRecord(e.selectedRowsData[0], row));
+                } else {
+                    e.component.selectRowsByIndexes([0]);
+                }
             } else {
                 e.component.selectRowsByIndexes([this.currentSubscriptionIndex]);
             }

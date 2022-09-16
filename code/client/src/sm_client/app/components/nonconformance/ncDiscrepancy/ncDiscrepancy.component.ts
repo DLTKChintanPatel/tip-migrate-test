@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { StateParams, UIRouter } from "@uirouter/core";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
-import { NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
@@ -123,7 +123,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 	
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-	@ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+	@ViewChild("partNumberFindFormDisc") set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
     }
     correctiveActionFindForm = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
@@ -169,9 +169,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	processClick: boolean = false;
 	creatingNC: boolean = false;
 	currentNumber: number;
-	caChanged: Set<any> = new Set();
-	textLoadedSet: Set<any> = new Set();
-	investTextLoadedSet: Set<any> = new Set();
+	caChanged: Set<number> = new Set();
+	textLoadedSet: Set<number> = new Set();
+	investTextLoadedSet: Set<number> = new Set();
 	oldCaValues: Map<number, string> = new Map();
 	userClickedOkayForNcDescWarning: number[] = [];
 	userClickedOkayForNcInvestWarning: number[] = [];
@@ -207,13 +207,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	standardView: TipQaUiElement[];
 	subAssyView: TipQaUiElement[];
     inactiveDefectCode: GDefectCodes;
-    ncLineItemOrig: any;
+    ncLineItemOrig: NcLineItem;
     userCanEdit: boolean;
     isNcNonTraceable: boolean;
     currentLineIndex: number;
     llBomListGridConfig: TipGridConfig<SnBomLower>;
     llBomListGridData: SnBomLower[];
-    onProcess: any;
+    onProcess: boolean;
     origIdx: number;
     showOverWriteTaskPlan: boolean;
     checkForTaskPlan: boolean;
@@ -1161,15 +1161,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
             let currentNumber = 0;
             if (this.currentNumber && this.currentNumber > -1) {
-                this.ncLineItem = this.getNCLine(this.currentNumber);
+                this.ncLineItem = this.getNCLineDiscrepancy(this.currentNumber);
             } else {
                 if (this.domain.currentSelectedLetter) {
                     currentNumber = this.getNumberFromLetter(this.domain.currentSelectedLetter);
                 }
-                this.ncLineItem = this.getNCLine(currentNumber);
+                this.ncLineItem = this.getNCLineDiscrepancy(currentNumber);
                 if (this.objectIsEmpty(this.ncLineItem)) {
                     currentNumber = 0;
-                    this.ncLineItem = this.getNCLine(currentNumber);
+                    this.ncLineItem = this.getNCLineDiscrepancy(currentNumber);
                 }
             }
             this.checkModifyNcline();
@@ -1618,7 +1618,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.focusId = "";
         if (index < this.ncData.nclines.length) {
             this.currentLetterScope.currentNumber = index;
-            this.ncLineItem = this.getNCLine(index);
+            this.ncLineItem = this.getNCLineDiscrepancy(index);
 
             if (this.isRequired("causeCode", this.ncLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED)) {
                 this.checkModifyNcline();
@@ -1766,7 +1766,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
         } else {
             this.currentLetterScope.currentNumber = this.origIdx;
-            this.ncLineItem = this.getNCLine(this.currentLetterScope.currentNumber);
+            this.ncLineItem = this.getNCLineDiscrepancy(this.currentLetterScope.currentNumber);
             this.loadCustomElementsData(this.ncLineItem.ncLetter);
             this.checkModifyNcline();
             this.updateViews();
@@ -1949,7 +1949,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
                                     return this.saveCustomElementsData(this.ncLineItem.ncLetter, null, null, docRevision).then(() => {
                                         this.ncData.nclines = data.ncLineList;
-                                        this.ncLineItem = this.getNCLine(this.currentLetterScope.currentNumber);
+                                        this.ncLineItem = this.getNCLineDiscrepancy(this.currentLetterScope.currentNumber);
                                         this.resetMemoTextFlags();
                                         this.domain.lineItemUpdated = true;
                                         super.ncDataWasSaved();
@@ -2042,12 +2042,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.ncType = data.ncType;
                         this.domain.setNcType(this.ncType);
                         this.domain.ncTypeObject = this.ncType;
-                        this.dataService.tempNcType = this.ncType;
-                        this.dataService.tempNcData = this.ncData;
-                        this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                        this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                        this.dataService.childNcCreating = true;
-                        this.dataService.priviousState = this.stateInfoService.getCurrentState();
+                        this.dataService.nonconformSavedData.tempNcType = this.ncType;
+                        this.dataService.nonconformSavedData.tempNcData = this.ncData;
+                        this.dataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                        this.dataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                        this.dataService.nonconformSavedData.childNcCreating = true;
+                        this.dataService.nonconformSavedData.previousState = this.stateInfoService.getCurrentState();
                         this.domain.stateToReturn = this.stateInfoService.getCurrentState();
                         this.navigateToIdentification(null, true);
                     }
@@ -2157,12 +2157,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (pass) {
                 this.domain.setNcType(ncType);
                 this.domain.ncTypeObject = ncType;
-                this.dataService.tempNcType = this.ncType;
-                this.dataService.tempNcData = this.ncData;
-                this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                this.dataService.childNcCreating = true;
-                this.dataService.priviousState = this.stateInfoService.getCurrentState();
+                this.dataService.nonconformSavedData.tempNcType = this.ncType;
+                this.dataService.nonconformSavedData.tempNcData = this.ncData;
+                this.dataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                this.dataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                this.dataService.nonconformSavedData.childNcCreating = true;
+                this.dataService.nonconformSavedData.previousState = this.stateInfoService.getCurrentState();
                 this.domain.stateToReturn = this.stateInfoService.getCurrentState();
                 this.navigateToIdentification(null, true);
             }
@@ -2337,7 +2337,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
         // No need to hit the server if we can't edit the data
         if (this.isStatusViewOnly) {
-            this.ncLineItem = this.getNCLine(index);
+            this.ncLineItem = this.getNCLineDiscrepancy(index);
             this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
             this.domain.currentSelectedLine = -1;
             this.loadCustomElementsData(this.ncLineItem.ncLetter);
@@ -2345,7 +2345,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.getAllocatedBasedOnLetter();
         } else {
             this.saveData(null, true, true).then(() => {
-                this.ncLineItem = this.getNCLine(index);
+                this.ncLineItem = this.getNCLineDiscrepancy(index);
                 this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                 this.domain.currentSelectedLine = -1;
                 this.loadCustomElementsData(this.ncLineItem.ncLetter);
@@ -2561,7 +2561,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (this.currentLetterScope.currentNumber > 0) {
                 this.currentLetterScope.currentNumber--;
             }
-            this.ncLineItem = this.getNCLine(this.currentLetterScope.currentNumber);
+            this.ncLineItem = this.getNCLineDiscrepancy(this.currentLetterScope.currentNumber);
             this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
             this.domain.currentSelectedLine = -1;
             this.loadCustomElementsData(this.ncLineItem.ncLetter);
@@ -2603,7 +2603,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
     }
 
-    getNCLine(index: number): Ncline {
+    getNCLineDiscrepancy(index: number): Ncline {
         if (index > -1) {
             if (this.ncData.nclines && this.ncData.nclines.length > 0) {
                 this.currentLetterScope.currentNumber = index;
@@ -2814,11 +2814,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     resetMemoTextFlags(): void {
         if (this.ncData.nclines) {
             for (let i = 0; i < this.ncData.nclines.length; i++) {
-                this.ncData.nclines[i].isTextRevised = this.ncData.nclines[i].addLineAuto ? this.ncData.nclines[i].isTextRevised : 'F';
+                this.ncData.nclines[i].isTextRevised = this.ncLineItem.addLineAuto ? this.ncData.nclines[i].isTextRevised : 'F';
                 this.ncData.nclines[i].isAttachmentRevised = 'F';
                 this.ncData.nclines[i].isInvestTextRevised = 'F';
                 this.ncData.nclines[i].isInvestAttachmentRevised = 'F';
-                this.ncData.nclines[i].addLineAuto = false;
+                this.ncLineItem.addLineAuto = false;
             }
         }
     }
@@ -3614,7 +3614,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             return false;
                         }
                     }
-                    this.dataService.childNcCreating = false;
+                    this.dataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
@@ -5388,10 +5388,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     updateNcLineItem(): void {
         if (this.currentNumber && this.currentNumber > -1) {
-            this.ncLineItem = this.getNCLine(this.currentNumber);
+            this.ncLineItem = this.getNCLineDiscrepancy(this.currentNumber);
         } else {
             if (this.currentLetterScope.currentNumber > -1) {
-                this.ncLineItem = this.getNCLine(this.currentLetterScope.currentNumber);
+                this.ncLineItem = this.getNCLineDiscrepancy(this.currentLetterScope.currentNumber);
             }
         }
         this.populateCodes();

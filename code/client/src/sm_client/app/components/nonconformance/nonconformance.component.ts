@@ -37,20 +37,17 @@ import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 import { NcReverseRequestDTO } from '../../common/dataservice/dto/ncReverseRequestDTO.model';
 import { GApprGroupsToLoginRel } from '../../common/dataservice/domain/gApprGroupsToLoginRel.model';
-import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TraceableElementDTO } from '../../common/dataservice/dto/traceableElementDTO.model';
 import { NonconformSplitTraceRequestDTO } from '../../common/dataservice/dto/nonconformSplitTraceRequestDTO.model';
 import { NonconformSplitLetterRequestDTO } from '../../common/dataservice/dto/nonconformSplitLetterRequestDTO.model';
-import { NcTypeExtDTO } from '../../common/dataservice/dto/ncTypeExtDTO.model';
 import { NcKeyDataDTO } from '../../common/dataservice/dto/ncKeyDataDTO.model';
 import Query from "devextreme/data/query"
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { NcTypeSetupDomain } from './ncAdministration/ncTypeSetup/ncTypeSetup.domain';
-import { NcCreateAndUpdateRequestDTO } from '../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model';
 import { StepOrderFindFormComponent, StepOrderFindFormEventType } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
 import { SerialAssignFindFormComponent, SerialAssignFindFormEventType } from '../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component';
 import { NclineListDTO } from '../../common/dataservice/dto/nclineListDTO.model';
@@ -60,17 +57,11 @@ import { BaseNonconformanceDTO } from '../../common/dataservice/dto/baseNonconfo
 import { PurchasingDetailRequestDTO } from '../../common/dataservice/dto/purchasingDetailRequestDTO.model';
 import { PurchasingDetailReceipt } from '../../common/dataservice/domain/purchasingDetailReceipt.model';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
-import { GetUpperLevelForUpdateFromNcRequestDTO } from '../../common/dataservice/dto/getUpperLevelForUpdateFromNcRequestDTO.model';
-import { SnUpperLevel } from '../../common/dataservice/domain/snUpperLevel.model';
-import { UpdateTraceableConfigurationFromNcRequestDTO } from '../../common/dataservice/dto/updateTraceableConfigurationFromNcRequestDTO.model';
-import { NcBaseDTO } from '../../common/dataservice/dto/ncBaseDTO.model';
-import { NcTaskPlanTemplateResponseDTO } from '../../common/dataservice/dto/ncTaskPlanTemplateResponseDTO.model';
 import { NonconformanceDTO } from '../../common/dataservice/dto/nonconformanceDTO.model';
-import { NCTypeTaskPLanTemplateRequestDTO } from '../../common/dataservice/dto/nCTypeTaskPLanTemplateRequestDTO.model';
-import { NcTypeTaskPlanTemplate } from '../../common/dataservice/domain/ncTypeTaskPlanTemplate.model';
-import { NcSubscriptionInfoDTO } from '../../common/dataservice/dto/ncSubscriptionInfoDTO.model';
 import { NcProcessReport } from '../../common/dataservice/domain/ncProcessReport.model';
 import { NcSubscriptionComponent } from './nc-subscription/nc-subscription.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { listNullOrEmpty } from '../../utils/listUtils';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -168,7 +159,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     disabledValues: string[];
     deselecting: boolean;
     splitToSingle: string;
-    keyDataNcsn: number;
     nctypesetupdomain: NcTypeSetupDomain;
     isWorkflowReadOnly: boolean;
     originalNCDrawerView: TipQaUiElement[];
@@ -208,14 +198,18 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.auditTrailComponent.componentSetter(element);
     }
     @ViewChild(StepOrderFindFormComponent) set stepOrderFindFormInit(element: StepOrderFindFormComponent) {
-        this.domain.stepOrderFindForm.componentSetter(element)
+        this.domain.stepOrderFindForm.componentSetter(element);
     }
     serialAssignFindForm = new LazyLoadedChildHelper<SerialAssignFindFormComponent>();
     @ViewChild(SerialAssignFindFormComponent) set serialAssignFindFormInit(element: SerialAssignFindFormComponent) {
-        this.serialAssignFindForm.componentSetter(element)
+        this.serialAssignFindForm.componentSetter(element);
+    }
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    @ViewChild("partNumberFindFormParent") set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(element);
     }
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
-        this.domain.tipSfeClockComponent.componentSetter(element)
+        this.domain.tipSfeClockComponent.componentSetter(element);
     }
     
     ncSubscriptionComponent = new LazyLoadedChildHelper<NcSubscriptionComponent>();
@@ -1063,11 +1057,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
-    // TODO: Migration
-    // childNcCreationDone() {
-    //     this.dataService.childNcCreating = false;
-    //     this.$state.go(this.dataService.priviousState);
-    // }
+    childNcCreationDone() {
+        this.dataService.nonconformSavedData.childNcCreating = false;
+        this.uiRouter.stateService.go(this.dataService.nonconformSavedData.previousState);
+    }
 
     setRecord(record): void {
         if (record) {
@@ -1982,7 +1975,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
     
-    // TODO: Migration
+    // TODO: Migration after sfe is done
     // fullScreenModal() {
     //     if (angular.element('#pageContent').hasClass("no-margin")) {
     //         angular.element("#stickySidebar").show();
@@ -2138,7 +2131,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     showModifyKeyData(): void {
-        if (this.keyDataNcsn) {
+        if (this.domain.headerInfo.keyDataNcsn) {
             this.lockNc(this.domain.ncData.ncsn).then( data => {
                 if (this.domain.lockedNcsn == this.domain.ncData.ncsn) {
                     if (!this.keyDataGridConfig) {
@@ -2149,7 +2142,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.keyDataModifiedRow = null;
                     this.keyDataSavedRow = null;
                     let params = {
-                        "ncsn":         this.keyDataNcsn,
+                        "ncsn":         this.domain.headerInfo.keyDataNcsn,
                         "businessUnit": this.userData.businessUnit
                     };
                     this.nonconformanceService.getNcKeyData(params).subscribe(data => {
@@ -2227,6 +2220,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
+            let keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && !listNullOrEmpty(this.keyDataGridData)) {
+                e.component.selectRowsByIndexes([0]);
+            }
         };
         gridConfig.onRowUpdating = (e) => {
             if (!this.keyDataModified && !this.keyDataSavedRow) {
@@ -2246,7 +2243,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     e.editorOptions.disabled = true;
                 } else {
                     e.editorOptions.disabled = false;
-                    e.editorOptions.addClass( "uppercase" );
+                    e.editorOptions.classList.add( "uppercase" );
                 }
             }
         };
@@ -3170,21 +3167,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     //     }, 0);
     // }
 
-    // TODO Migration
+    
     openPartNumberFindFromUpdateTC() {
-        // this.domain.findFormLoaded.partNumber = true;
-        // this.domain.updateTcModalRecord.isFromUpdateTcModal = true;
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     openPartNumberFindForm( this, true );
-        // }, 0);
+        this.domain.updateTcModalRecord.isFromUpdateTcModal = true;
+        this.partNumberFindForm.loadComponent().then(element => element.showFindForm());
     }
 
-    partNumberFindFormGridClickOK (selectedRow) {
-        // hideModal('#partNumberQuery');
-        // if (this.domain.updateTcModalRecord.isFromUpdateTcModal) {
-        //     this.domain.updateTcModalRecord.replacePartNumber = selectedRow[0].partNumber;
-        //     this.domain.updateTcModalRecord.isFromUpdateTcModal = false;
-        // }
+    partNumberFindFormGridClickOK (selectedRow: PartNumberFindFormEvent) {
+        if (this.domain.updateTcModalRecord.isFromUpdateTcModal) {
+            this.domain.updateTcModalRecord.replacePartNumber = selectedRow[0].partNumber;
+            this.domain.updateTcModalRecord.isFromUpdateTcModal = false;
+        }
     }
 
     openSerialAssignFindForm(): void {

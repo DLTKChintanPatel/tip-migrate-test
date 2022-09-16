@@ -1,8 +1,8 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { StateParams, UIRouter } from "@uirouter/core";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
-import { ExtendedNonconform, ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
@@ -313,7 +313,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        // gridConfig.keyExpr = 'tpsn'; TODO Migration, remove after being sure
         gridConfig.onCellClick = (clickedCell) =>{
             $log.info('onCellClick ', clickedCell);
             if (clickedCell.columnIndex != 0) { //Exclude multi select checkbox
@@ -352,10 +351,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (keys.length == 0 || (keys.length == 1 && keys[0] == 0)) {
                 e.component.selectRowsByIndexes([0]);
             }
-            // TODO Migration
-            // if (this.ncPwAdmin.allowTaskPlanSequence == "T" && !this.recordIsViewOnly) {
-            //     this.initDragging(e.element, this);
-            // } 
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);

@@ -24,6 +24,7 @@ import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUti
 import { firstValueFrom } from '../utils/observableUtils';
 import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SaveLayoutRequestDTO } from '../common/dataservice/dto/saveLayoutRequestDTO.model';
+import { SupplierRestrictionObj } from '../types/tipBasicTypes';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -64,7 +65,7 @@ class BaseComponentController {
     selectedGridColumnsWithOriginalOrder: any;
     rootScope: any;
     private eventQueueServiceSubscriptions: Subscription[];
-    supplierRestrictionObj: any;
+    supplierRestrictionObj: SupplierRestrictionObj;
 
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, 
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
@@ -1128,7 +1129,7 @@ class BaseComponentController {
         });
     }
 
-    getSupplierRestrictionInformation() {
+    getSupplierRestrictionInformation(): SupplierRestrictionObj {
         this.supplierRestrictionObj = {};
         if (!this.userData) {
             return this.supplierRestrictionObj;

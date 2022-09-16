@@ -27,6 +27,7 @@ import { NcApprovalsModule } from "./ncApprovals/ncApprovals.module";
 import { NcClosureModule } from "./ncClosure/ncClosure.module";
 import { NcTaskPlanModule } from "./ncTaskPlan/ncTaskPlan.module";
 import { NcSubscriptionModule } from "./nc-subscription/nc-subscription.module";
+import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 
 @NgModule({
     imports: [
@@ -55,6 +56,7 @@ import { NcSubscriptionModule } from "./nc-subscription/nc-subscription.module";
         NcClosureModule,
         NcTaskPlanModule,
         NcSubscriptionModule,
+        PartNumberFindFormModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

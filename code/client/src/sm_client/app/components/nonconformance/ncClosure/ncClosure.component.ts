@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { StateParams, UIRouter } from "@uirouter/core";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
-import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
@@ -102,7 +102,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     screenPerm: boolean;
     traceGridData: NcSerialClosure[] = [];
     assignGridData: NcSerialClosure[]  = [];
-    ncLineItemOrig: any = {};
+    ncLineItemOrig: NcLineItem = {};
     ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[] = [];
     ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[] = [];
     userAcceptedAllWarnings: boolean = false;
@@ -531,13 +531,13 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             if (this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0) {
                 let currentNumber = 0;
                 if (currentNumber > -1) {
-                    this.ncLineItem = this.getNCLine(currentNumber);
+                    this.ncLineItem = this.getNCLineCls(currentNumber);
                     this.currentLetterScope.currentNumber = currentNumber;
                 } else {
                     if (this.domain.currentSelectedLetter) {
                         currentNumber = this.getCurrentSelectedLetterIndex();
                     }
-                    this.ncLineItem = this.getNCLine(currentNumber);
+                    this.ncLineItem = this.getNCLineCls(currentNumber);
                     this.currentLetterScope.currentNumber = currentNumber;
                 }
                 this.currentLetterScope.highestLine = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].letterAndLine;
@@ -610,7 +610,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.origIdx = this.currentLetterScope.currentNumber;
         for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
             this.currentLetterScope.currentNumber = i;
-            this.ncLineItem = this.getNCLine(i);
+            this.ncLineItem = this.getNCLineCls(i);
             if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F') {
                 this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -661,7 +661,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
         if (this.currentLetterScope.currentNumber != this.origIdx) {
             this.currentLetterScope.currentNumber = this.origIdx;
-            this.ncLineItem = this.getNCLine(this.currentLetterScope.currentNumber);
+            this.ncLineItem = this.getNCLineCls(this.currentLetterScope.currentNumber);
         }
         this.processToNextNcStatus();
         return true;
@@ -710,7 +710,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             this.dataLoading = true;
                             this.domain.lineItemUpdated = true;
                             this.checkIfTaskPlanExist();
-                            this.ncLineItem = this.getNCLine(this.currentLetterScope.currentNumber);
+                            this.ncLineItem = this.getNCLineCls(this.currentLetterScope.currentNumber);
                             this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
                             this.domain.setNcData(this.ncData);
                             this.updateWithNcRecord(this.ncData.ncRecord);
@@ -870,7 +870,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             }
         } else {
             for (let i = 0; i < this.ncData.nclines.length; i++) {
-                if ((this.ncData.nclines[i].ncletter + "1") == letterAndLine) {
+                if ((this.ncData.nclines[i].ncLetter + "1") == letterAndLine) {
                     lineQty = this.ncData.nclines[i].lineQty;
                     break;
                 }
@@ -895,7 +895,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             // No need to hit the server if nothing changed
             if (this.domain.isNcUpdating) {
                 this.saveData().then(() => {
-                    this.ncLineItem = this.getNCLine(index);
+                    this.ncLineItem = this.getNCLineCls(index);
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                     this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                     this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
@@ -903,7 +903,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.updateViews();
                 });
             } else {
-                this.ncLineItem = this.getNCLine(index);
+                this.ncLineItem = this.getNCLineCls(index);
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                 this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
@@ -939,7 +939,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.updateViews();
     }
 
-    getNCLine(index: number): NclineCls {
+    getNCLineCls(index: number): NclineCls {
         this.resetMemoTextFlags();
         let result = {};
         this.currentLetterScope.currentNumber = -1;
@@ -1706,7 +1706,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             return false;
                         }
                     }
-                    this.dataService.childNcCreating = false;
+                    this.dataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
@@ -1867,13 +1867,13 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
-    getNcLineDofCurrentCls(): boolean {
+    getNcLineDofCurrentCls(): NcLineItem {
         let ncLineDList = lodash.get(this, 'domain.ncData.nclinesD', []);
         let currentClsNcLineD = ncLineDList.find(item => item.ncLetter == this.ncLineItem.ncLetter && item.lineNumber == this.ncLineItem.lineNumber);
         return !isNullOrUndefined(currentClsNcLineD) ? currentClsNcLineD : {};
     }
 
-    isEligibleToInitUpdateConfigFromClosure(ncType: NcTypeExtDTO, ncLineItem: any): boolean {
+    isEligibleToInitUpdateConfigFromClosure(ncType: NcTypeExtDTO, ncLineItem: NcLineItem): boolean {
         let dispCodeList = lodash.get(this, 'domain.ncData.ncPreDispCodes', []);
         return this.isEligibleToInitUpdateTC(ncLineItem, dispCodeList) && lodash.get(ncType, 'allowConfigUpdateWcl', null) == 'T';
     }

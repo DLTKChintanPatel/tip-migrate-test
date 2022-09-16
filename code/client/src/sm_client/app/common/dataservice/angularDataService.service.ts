@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import DataService from './dataService';
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { tap, catchError, map } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
@@ -1165,6 +1165,8 @@ import { GetNcTypeToDefectCodeListResponseDTO } from './dto/getNcTypeToDefectCod
 import { CreateUpdateDeleteNcTypeToDefectCodeRequestDTO } from './dto/createUpdateDeleteNcTypeToDefectCodeRequestDTO.model';
 import { GetNcTypeToDispCodeListResponseDTO } from './dto/getNcTypeToDispCodeListResponseDTO.model';
 import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from './dto/createUpdateDeleteNcTypeToDispCodeRequestDTO.model';
+import { ObserveOnOperator } from 'rxjs/internal/operators/observeOn';
+import { NonconformanceCleanupRequestDTO } from './dto/nonconformanceCleanupRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1263,8 +1265,15 @@ export class AngularDataService {
             }),
         );
     }
+
+    getDummyObservable<T>() {
+        return new Observable<HttpResponse<T>>((observer) => {
+            observer.next(new HttpResponse<T>());
+            observer.complete();
+        });
+    }
     //Make the put a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-    doSyncPut(api, queryData, hideLoadPanel?) {
+    doSyncPut<T>(api: string, queryData?: any, hideLoadPanel: boolean = false) {
         const url = this.getBaseApiUrl() + api;
         const queryJson = JSON.stringify(queryData);
         $log.info('DataService::doSyncPut Url and parameters: ', [ url, queryData ]);
@@ -1292,9 +1301,10 @@ export class AngularDataService {
                 return error;
             }
         });
+        return this.getDummyObservable<T>();
     }
 
-    doPut<T>(api: any, queryData?: any, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
+    doPut<T>(api: string, queryData?: any, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
         return defer(() => {
             const url = this.getBaseApiUrl() + api;
             let ms = new Date().getTime();
@@ -3311,7 +3321,7 @@ export class AngularDataService {
     }
     unLockRecord(qryParams: RecordLockingRequestDTO, sync: boolean) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            this.doSyncPut('unLockRecord', qryParams, false);
+            this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
         } else {
             return this.doPut<RecordLockingResponseDTO>('unLockRecord', qryParams);
         }
@@ -4189,12 +4199,11 @@ export class AngularDataService {
     }
 
     saveNcTaskPlans(params: NcTaskPlanUpdateDTO, hideLoadPanel?: boolean, sync?: boolean) {
-        //TODO Migration
-        // if (sync) {
-        //     return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
-        // } else {
+        if (sync) {
+            return this.doSyncPut<NcTaskPlanListDTO>('nc/saveNcTaskPlans', params, hideLoadPanel);
+        } else {
             return this.doPut<NcTaskPlanListDTO>('nc/saveNcTaskPlans', params, hideLoadPanel);
-        // }
+        }
     }
 
     nonconformanceTaskLoad(nonconformanceTaskLoadRequestDto: NonconformanceTaskLoadRequestDTO) {
@@ -4380,21 +4389,19 @@ export class AngularDataService {
     }
 
     saveDispositionManagerData(ncDispositionManagerSaveRequestDTO: DispositionManagerRequestDTO, cleanup: boolean = false) {
-        // TODO Migration
-        // if (cleanup) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-        //     return this.doSyncPut('saveDispositionManagerData/cleanup', ncDispositionManagerSaveRequestDTO); //cleanup performs closureSave, unlock and logout.
-        // } else {
+        if (cleanup) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut<DispositionManagerResponseDTO>('saveDispositionManagerData/cleanup', ncDispositionManagerSaveRequestDTO); //cleanup performs closureSave, unlock and logout.
+        } else {
             return this.doPut<DispositionManagerResponseDTO>('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);
-        // }
+        }
     }
 
     nonconformanceUpdate(request: NonconformanceDTO, cleanup: boolean = false) {
-        // TODO Migration
-        // if (cleanup) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-        //     return this.doSyncPut('Nonconformances/cleanup', request); //cleanup performs save (update), unlock and logout.
-        // } else {
+        if (cleanup) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut<NonconformanceDTO>('Nonconformances/cleanup', request); //cleanup performs save (update), unlock and logout.
+        } else {
             return this.doPut<NonconformanceDTO>('Nonconformances/Update', request);
-        // }
+        }
     }
 
     insertDisposition(ncDispositionManagerSaveRequestDTO: NcDispositionManagerSaveRequestDto) {
@@ -4581,7 +4588,7 @@ export class AngularDataService {
 
     unlockNc(params: NonconformanceGetRequestDTO, cleanup: boolean) {
         if (cleanup) {
-            return this.doSyncPut('Nonconformances/Unlock', params);
+            return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
         } else {
             return this.doPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
         }
@@ -4876,6 +4883,13 @@ export class AngularDataService {
 
     createUpdateDeleteNcTypeToDispCodeList(params: CreateUpdateDeleteNcTypeToDispCodeRequestDTO) {
         return this.doPut<BaseDTO>('nc/createUpdateDeleteNcTypeToDispCodeList', params);
+    }
+    
+    saveAndCleanupNc(params: NonconformanceCleanupRequestDTO, cleanup: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<BaseDTO>('nc/cleanup', params);
+        }
+        return this.getDummyObservable<BaseDTO>();
     }
 }
 

@@ -691,7 +691,7 @@
 
 <tip-corrective-action-find-form [lang]="vari[0]" *ngIf="correctiveActionFindForm.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
 
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-number-find-form #partNumberFindFormDisc [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 

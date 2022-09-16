@@ -20,14 +20,9 @@ import { GDllForms } from "../../common/dataservice/domain/gDllForms.model";
 import { NcCostPopup } from "../../common/dataservice/domain/ncCostPopup.model";
 import $log from 'hlog';
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
 import { Ncline } from '../../common/dataservice/domain/ncline.model';
-import { NclineD } from '../../common/dataservice/domain/nclineD.model';
-import { NclineC } from '../../common/dataservice/domain/nclineC.model';
-import { NclineCls } from '../../common/dataservice/domain/nclineCls.model';
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateDetailedToDate, frmtDateToDate } from "../../utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from "../../utils/dateUtils";
 import { NcCustomDataSaveRequestDTO } from "../../common/dataservice/dto/ncCustomDataSaveRequestDTO.model";
 import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomElementDataDTO.model";
 import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -63,9 +58,43 @@ import { NcTaskPlanTemplateResponseDTO } from "../../common/dataservice/dto/ncTa
 import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NcCreateAndUpdateRequestDTO } from "../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
+import { SupplierRestrictionObj, TipBooleanType } from "../../types/tipBasicTypes";
+import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
+import { GDispCodes } from "../../common/dataservice/domain/gDispCodes.model";
+import { NclineD } from "../../common/dataservice/domain/nclineD.model";
+import { NclineCls } from "../../common/dataservice/domain/nclineCls.model";
+import { NclineC } from "../../common/dataservice/domain/nclineC.model";
+import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
+import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation.model";
+import { GDefectCodes } from "../../common/dataservice/domain/gDefectCodes.model";
+import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.model";
 
+export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
-export type NcLineItem = Ncline | NclineD | NclineC | NclineCls;
+export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
+    causeCodeList?: GCauseCodes[];
+    ncPreDispCodes?: GDispCodes[];
+    dispositions?: GDispCodes[];
+    ncCauseCodes?: GCauseCodes[];
+    correctCodeList?:  GCaCode[];
+    ncDefectCodes?:  GDefectCodes[];
+    ncDefectLocations?:  string[];
+    ncProcessCodes?:  GProcessCodes[];
+    subtierSupplierList?: string[];
+    serials?: string[];
+    complainCode?: string;
+    causeCodeDescription?: string;
+    defectCodeDescription?: string;
+    preDispCodeDescription?: string;
+    processCodeDescription?: string;
+    description?: string;
+    ncLine?: number;
+    modLinkSN?: number;
+    isTaskPlanEnable?: boolean;
+    addLineAuto?: boolean;
+    childNc?: Nonconform;
+};
 
 export interface NcTaskPlanExtended extends NcTaskPlanDTO {
     inspectCompleteBool?: boolean;
@@ -120,14 +149,14 @@ export type WorkFlowDataType = {
 export class NonconformanceCommonController extends BaseComponentController {
     siState: string;
     ncRecord: ExtendedNonconform = {};
-    ncLineItem: any;
+    ncLineItem: NcLineItem;
     gDllFormsRec: GDllForms;
     popup67Obj: NcCostPopup;
     goingToStateWithoutSaving: string;
     goingToStateParam: any;
     alreadyWarnedForClockOn: boolean;
     doExtendChecks: boolean;
-    defaultContacts: any[];
+    defaultContacts: SupplierContactDTO[];
     currentWorkflow: WorkFlowDataType;
 	ncTypeListGenericName: string;
 	customElementData: any;
@@ -161,7 +190,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         fromModule?: string,
         approvalOnly?:boolean,
         selectionModeMultiple?: boolean,
-        supplierRestObj?: any,
+        supplierRestObj?: SupplierRestrictionObj,
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {}
@@ -328,7 +357,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
-    getNCLine(lines, currentLetter: string) {
+    getNCLine(lines: NcLineAny[], currentLetter: string) {
         if (currentLetter != '') {
             if (lines && lines.length > 0) {
                 return lines.find(line => line.ncLetter === currentLetter);
@@ -337,7 +366,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         return {};
     }
 
-    getNCLineIndex(lines, currentLetter: string) {
+    getNCLineIndex(lines: NcLineAny[], currentLetter: string) {
         if (lines && lines.length > 0) {
             for (let i = 0; i < lines.length; i++) {
                 return lines.findIndex(line => line.ncLetter === currentLetter);
@@ -363,7 +392,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
-    getHighestNCLine(lines) {
+    getHighestNCLine(lines: NcLineAny[]) {
         if (lines && lines.length > 0) {
             let largestNCLineIndex = 0;
             for (let i = 0; i < lines.length; i++) {
@@ -467,10 +496,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
-    saveAndCleanup(request: any, cleanup: boolean) {
-        //TODO Migration do sync put
+    saveAndCleanup(request: any, cleanup: boolean): void {
         this.ncDataWasSaved();
-        return this.dataService.saveAndCleanupNc(request, cleanup);
+        this.tipSharedService.angularDataService.saveAndCleanupNc(request, cleanup);
     }
 
     resetEditFlags() {
@@ -727,12 +755,12 @@ export class NonconformanceCommonController extends BaseComponentController {
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.customElementData[key] ? frmtDateDetailedToDate(this.customElementData[key], true) : null;
+                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
                         case 'timeControlled'://TODO
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
                             // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
-                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            // data.elapsedTime = this.customElementData.get(key)? this.frmtDateDetailedToDate( this.customElementData.get(key), true ) : null;
                             break;
                         default:
                             break;
@@ -1020,7 +1048,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: NcCustomData[], validationOnly?: boolean, moduleName?: string, isfromOtherModule?: boolean): any {
-        let customElementData = validationOnly ? new Map() : this.customElementData;
+        let customElementData = validationOnly ? {} : this.customElementData;
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let key in this.lookUpUIElementById) {
@@ -1139,7 +1167,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         return attachmentSetting;
     }
 
-    loadCustomElementsDataForValidation(ncLines: any[]): Promise<void> {
+    loadCustomElementsDataForValidation(ncLines: NcLineAny[]): Promise<void> {
         var promiseList = [];
         let elementIdList = [];
         if (this.lookUpUIElementById) {
@@ -1160,7 +1188,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
 
-    loadCustomElementDataForLine(lineIndex: number, elementIdList: number[], ncLines: any[], ncLetter: string, ncLine: number): Promise<void> {
+    loadCustomElementDataForLine(lineIndex: number, elementIdList: number[], ncLines: NcLineAny[], ncLetter: string, ncLine: number): Promise<void> {
         if ( lineIndex > -1 && ncLines.length > lineIndex && elementIdList.length > 0 ) {
             return this.getCustomElementsDataByLetterForValidation(elementIdList, ncLetter, ncLine);
         } else {
@@ -1497,7 +1525,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         return dispCodeRelExist;
     }
 
-    getDocRevision(ncLineItem: any, ncLineList: any[]): any {
+    getDocRevision(ncLineItem: NcLineItem, ncLineList: NcLineAny[]): number {
         let docRevision = 0;
         if (ncLineItem && ncLineList) {
             for (let i = 0; i < ncLineList.length; i++) {
@@ -1521,13 +1549,13 @@ export class NonconformanceCommonController extends BaseComponentController {
         && lodash.get(this, 'userData.menuAccessMap.SNfrmSnConfiguration5.accessType', null) == 'E';
     }
 
-    isDispositionPromptForConfigUpdate(ncLineItem: NcLineItem, dispCodeList: any): boolean {
+    isDispositionPromptForConfigUpdate(ncLineItem: NcLineItem, dispCodeList: GDispCodes[]): boolean {
         let dispositionCode = lodash.get(ncLineItem, 'disposition');
         let dispCodeObj = dispCodeList.find(item => item.disCode == dispositionCode);
         return dispCodeObj && dispCodeObj.promptForConfigUpdate == 'T';
     }
 
-    isEligibleToInitUpdateTC(ncLineItem: any, dispCodeList: any): boolean  {
+    isEligibleToInitUpdateTC(ncLineItem: NcLineItem, dispCodeList: GDispCodes[]): boolean  {
         return this.checkCommonEligibilityToUpdateConfig()
         && ncLineItem && ncLineItem.dispPn && ncLineItem.dispPnSn
         && this.isDispositionPromptForConfigUpdate(ncLineItem, dispCodeList);
@@ -1744,7 +1772,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             });
     }
 
-    checkIfSupplierNeeded(currentLineItem: NcLineItem, causeCodeList: any[], causeCodePopName: string): boolean {
+    checkIfSupplierNeeded(currentLineItem: NcLineItem, causeCodeList: GCauseCodes[], causeCodePopName: string): boolean {
         if (this.ncType.typeSrRate == 'T' && this.ncType.alwChargeSupplierCauseCode == 'F') {
             let causeCodesWithChargeSup = causeCodeList.filter(row => row.causeCode == currentLineItem[causeCodePopName] && row.chargeV == 'T');
             if (causeCodesWithChargeSup.length > 0 && !this.ncRecord.ncSupplier) {

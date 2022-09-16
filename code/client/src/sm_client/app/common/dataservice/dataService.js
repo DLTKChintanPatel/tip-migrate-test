@@ -47,11 +47,14 @@ class DataService {
         this.editedFiles = [];
         this.checkedInFiles = [];
         this.deleteOnUnload = true;
-        this.childNcCreating = false;
-        this.tempNcData = {};
-        this.previousState = null;
-        this.tempNcType = null;
-        this.priviousState = "";
+        
+        this.nonconformSavedData = {
+            "childNcCreating":  false,
+            "tempNcData":       {},
+            "previousState":    null,
+            "tempNcType":       null
+
+        }
     }
 
     deleteFilesFromDirectory () {

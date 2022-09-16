@@ -53,7 +53,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     ncPwAdmin: NcPwadmin;
     selectedCheckedStatus: string = null;
-    clickTimer: any = null;
+    clickTimer: number = null;
     lastRowCLickedId: number = null;
     formattingConditions: any[] = [];
     loadPivotGrid: boolean;
@@ -74,7 +74,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     hidePhysicalAccountability: boolean;
     disablePhysicalAccountability: boolean;
     ncMapSource: DataSource;
-    ncRowData: any;
+    ncRowData: NcSQMListDTO;
     autoSelectFirst: boolean;
     physAcctStatus: string;
     physAcctObj: {locationCode?: string; loginId?: string; clearLocation?: boolean; paComments?: string; clearComments?: boolean};
