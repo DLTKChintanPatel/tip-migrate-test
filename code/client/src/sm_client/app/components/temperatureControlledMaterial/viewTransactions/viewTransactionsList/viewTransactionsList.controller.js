@@ -1,4 +1,4 @@
-// LINT_TAG E976A0129666FF7BDE029C06455A8101863FDC6FF188250A3073EB5B95D5FA91
+// LINT_TAG E0ADA60DAD8EE72000AFB9233C96AA1F1A9DA2717A48886BAF1B26A187153445
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -468,7 +468,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
 
     printSheet() {
         let params = {
-            "transactionSn": this.domain.currentSelectedRecord.transactionSn,
+            "transactionSn": this.domain.currentSelectedRecord.transactionSn.toString(),
             "businessUnit":  this.userData.businessUnit
         };
         return downloadFileFromServer('PUT', 'label/printBondingMaterialLabel', params);
