@@ -1,4 +1,4 @@
-// LINT_TAG B17C6825EBAA38814F518F4BF668F50C66BB30F06768CA6AC7618BA09FB4CCB9
+// LINT_TAG 2CBD75578BFF48A264E305BA6B6CB4A2154303B0027ED12B0BD8565FF3AD56C8
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1686,7 +1686,7 @@ class TraceableResultController extends RIResultController {
     }
 
     updateTraceablityDisabled() {
-        let traceFromHost = this.domain.modifiedRiIdentRec.riRecord.traceFromHost.split(',');
+        let traceFromHost = this.isNullOrEmpty(lodash.get(this.domain, 'modifiedRiIdentRec.riRecord.traceFromHost', '')) ? '' : this.domain.modifiedRiIdentRec.riRecord.traceFromHost.split(',');
         return this.fieldReadOnly || this.domain.lockedByOther ||
             ((this.getInspStatus() != 'S') && !this.allowEditSerialNumberForClosedRecord() && ( !traceFromHost.find(item => item.trim() == "LOT") || this.domain.riIdentRec.traceByInventoryItemNumber != 'T'));
     }
