@@ -1,4 +1,4 @@
-// LINT_TAG AAA9E65F06FE6F6EF53C0FA09544C87F8FBDC354FB66F3717A3B9C5D2F54D9F7
+// LINT_TAG AD9821D9139F82EBF660F79CD97A22161444362B51774AC4939CD656204575AB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1536,13 +1536,15 @@ public class InspectionService {
                 if((!isNull(req.getIsInitiating()) && req.getIsInitiating())){
                     if( isNull(transactionDAO.getIpTransactListByIpAndTrace(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), t.getSerialNum(), t.getLotCode(), t.getHeatCode(), t.getDateCode()))){
                         IpTransact ipTransact = new IpTransact();
-                        BeanUtils.copyProperties( ipTransact, t );
+                        String[] ignoredProperties = {"ipTransactPk"};
+                        copyProperties(t , ipTransact, ignoredProperties);
                         transactionDAO.saveIpTransact( ipTransact );
                     }
                 }
                 else{
                     IpTransact ipTransact = new IpTransact();
-                    BeanUtils.copyProperties( ipTransact, t );
+                    String[] ignoredProperties = {"ipTransactPk"};
+                    copyProperties(t , ipTransact, ignoredProperties);
                     transactionDAO.saveIpTransact( ipTransact );
                 }
             }
