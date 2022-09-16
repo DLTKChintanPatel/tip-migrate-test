@@ -1,4 +1,4 @@
-// LINT_TAG D29476AFD3060B03195670A086D680C9854A6DD08FC5B067186D22B0F2439F00
+// LINT_TAG 5A388AE772E2353C2E66EFF418DEA9B99A6CB8D5D99EECE620B39AA3DBF60F53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1812,8 +1812,6 @@ public class TCMInventoryMasterService {
         label.setPoNumber(poNumber);
 
         label.setReceiverNumber(StringHelper.isNullorEmpty(request.getReceiverNumber()) ? "-" : request.getReceiverNumber());
-        label.setDateReceiverCompleted(StringHelper.isNullorEmpty(request.getDateOfReceiptCompletion()) ? "-" : request.getDateOfReceiptCompletion());
-        
         String dateOfReceipt = "-";
         if (!StringHelper.isNullorEmpty(request.getReceiverNumber())) {
             RiRecord receiver = receivingDAO.getRiRecordByReceiverNumber(request.getReceiverNumber(), businessUnitList);
@@ -1830,6 +1828,7 @@ public class TCMInventoryMasterService {
         String stockRoomLocation = "-";
         String transactionSN = "-";
         String comment = "-";
+        String dateReceiverCompleted = "-";
         if (!StringHelper.isNullorEmpty(request.getInventoryItemNumber())) {
             TcmInventory tcmInventory = tcmInventoryDAO.getInventoryByItemNumber(request.getInventoryItemNumber(), request.getPartNumber(), businessUnitList);
             if (tcmInventory != null) {
@@ -1846,6 +1845,11 @@ public class TCMInventoryMasterService {
                     transactionSN = tcmInventory.getTransactionSn().toString();
                 }
 
+                if(tcmInventory != null && tcmInventory.getDateReceiverCompleted() != null) {
+                    df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+                    dateReceiverCompleted = df.format(getTimeZoneConvertedDate(tcmInventory.getDateReceiverCompleted()));
+                }
+
                 String memoText = getMemoHtmlForTCM(tcmInventory.getCommentMtsn(), request.getBusinessUnit());
                 if (!StringHelper.isNullorEmpty(memoText)) {
                     comment = memoText;
@@ -1856,6 +1860,7 @@ public class TCMInventoryMasterService {
         label.setStockRoomLocation(stockRoomLocation);
         label.setTransactionSN(transactionSN);
         label.setComments(comment);
+        label.setDateReceiverCompleted(dateReceiverCompleted);
     }
 
     public JasperPrint fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
@@ -1892,12 +1897,12 @@ public class TCMInventoryMasterService {
 
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         logger.debug("Inv Date: "+ request.getDateOfInventory());
-        String dateOfInventory = ((inventoryDate == null) ? "-" : df.format(inventoryDate));
+        String dateOfInventory = ((inventoryDate == null) ? "-" : df.format(getTimeZoneConvertedDate(inventoryDate)));
         label.setDateOfInventory(dateOfInventory);
         label.setContainer(StringHelper.isNullorEmpty(request.getContainer()) ? "-" : request.getContainer());
         label.setDescription(StringHelper.isNullorEmpty(request.getDescription()) ? "-" : request.getDescription());
         Date printDate = dateUtils.getCurrentUTCDate();
-        label.setDate(df.format(printDate));
+        label.setDate(df.format(getTimeZoneConvertedDate(printDate)));
         label.setRemainingRoomMinutes(request.getRemainingRoomMinutes() != null ? request.getRemainingRoomMinutes() : "-");
         String qrCodeString = "";
         qrCodeString += "PN:" + label.getPartNumber() + "; ";
@@ -2280,7 +2285,7 @@ public class TCMInventoryMasterService {
         label.setContainer(StringHelper.isNullorEmpty(materialLabelInfo.getContainerCode()) ? "-" : materialLabelInfo.getContainerCode());
         label.setDescription(StringHelper.isNullorEmpty(materialLabelInfo.getDescription()) ? "-" : materialLabelInfo.getDescription());
         Date printDate = dateUtils.getCurrentUTCDate();
-        label.setDate(df.format(printDate));
+        label.setDate(df.format(getTimeZoneConvertedDate(printDate)));
         String remainingRoomMinutes = "-";
         if (materialLabelInfo.getRemainingRoomMinutes() != null){
             remainingRoomMinutes = materialLabelInfo.getRemainingRoomMinutes().toString() + " minutes";
@@ -2334,8 +2339,9 @@ public class TCMInventoryMasterService {
         label.setComments(StringHelper.isNullorEmpty(comment) ? "-" : comment);
 
         String dateReceiverCompleted = "-";
+        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if(materialLabelInfo.getDateReceiverCompleted() != null){
-            dateReceiverCompleted = df.format(materialLabelInfo.getDateReceiverCompleted());
+            dateReceiverCompleted = df.format(getTimeZoneConvertedDate(materialLabelInfo.getDateReceiverCompleted()));
         }
         label.setDateReceiverCompleted(dateReceiverCompleted);
 
@@ -2427,7 +2433,7 @@ public class TCMInventoryMasterService {
         label.setContainer(StringHelper.isNullorEmpty(materialLabelInfo.getContainerCode()) ? "-" : materialLabelInfo.getContainerCode());
         label.setDescription(StringHelper.isNullorEmpty(materialLabelInfo.getDescription()) ? "-" : materialLabelInfo.getDescription());
         Date printDate = dateUtils.getCurrentUTCDate();
-        label.setDate(df.format(printDate));
+        label.setDate(df.format(getTimeZoneConvertedDate(printDate)));
         String remainingRoomMinutes = "-";
         if (materialLabelInfo.getRemainingRoomMinutes() != null){
             remainingRoomMinutes = materialLabelInfo.getRemainingRoomMinutes().toString() + " minutes.";
@@ -2480,8 +2486,9 @@ public class TCMInventoryMasterService {
         label.setComments(StringHelper.isNullorEmpty(comment) ? "-" : comment);
 
         String dateReceiverCompleted = "-";
+        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if(materialLabelInfo.getDateReceiverCompleted() != null){
-            dateReceiverCompleted = df.format(materialLabelInfo.getDateReceiverCompleted());
+            dateReceiverCompleted = df.format(getTimeZoneConvertedDate(materialLabelInfo.getDateReceiverCompleted()));
         }
         label.setDateReceiverCompleted(dateReceiverCompleted);
         

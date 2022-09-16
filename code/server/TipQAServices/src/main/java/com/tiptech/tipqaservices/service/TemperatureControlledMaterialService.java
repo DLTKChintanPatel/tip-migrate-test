@@ -1,4 +1,4 @@
-// LINT_TAG CF7BCA361395954E56C3825435F8BCC8DDDF333C95D8F646CC7F62149215B3E
+// LINT_TAG 420E3CBBB648BDEA365D1307150E7A2E3436C550C17C39B795FCA9833A8940FF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1079,12 +1079,12 @@ public class TemperatureControlledMaterialService {
         label.setContainer(isNullorEmpty(bondingMaterialInfo.getContainer()) ? "-" : bondingMaterialInfo.getContainer());
         label.setDescription(isNullorEmpty(bondingMaterialInfo.getPartDesc()) ? "-" : bondingMaterialInfo.getPartDesc());
         Date printDate = dateUtils.getCurrentUTCDate();
-        label.setDate(df.format(printDate));
+        label.setDate(df.format(getTimeZoneConvertedDate(printDate)));
         label.setPreReleaseNumber(isNullorEmpty(bondingMaterialInfo.getPreReleaseNumber()) ? "-" : bondingMaterialInfo.getPreReleaseNumber());
         label.setReceiverDisposition(isNullorEmpty(bondingMaterialInfo.getReceiverDisposition()) ? "-" : bondingMaterialInfo.getReceiverDisposition());
         String dateReceiverComplete = "-";
         if(bondingMaterialInfo.getDateReceiverCompleted() != null){
-            dateReceiverComplete = df.format(bondingMaterialInfo.getDateReceiverCompleted());
+            dateReceiverComplete = df.format(getTimeZoneConvertedDate(bondingMaterialInfo.getDateReceiverCompleted()));
         }
         label.setDateReceiverCompleted(dateReceiverComplete);
         label.setInspectedBy(isNullorEmpty(bondingMaterialInfo.getInspectedBy()) ? "-" : bondingMaterialInfo.getInspectedBy());
