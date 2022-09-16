@@ -1,4 +1,4 @@
-// LINT_TAG 43702E3401BBF5CD9BDBD1A62E83ED2296BDC92423E880095272EE99C1488BFE
+// LINT_TAG 4A702D3599D768CEED83F9CFBD2B96EF7175F4AD614C4C51F8A20A92DBA4419C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1893,7 +1893,9 @@ class IpInspectIdentController extends IpInspectController {
                     self.domain.inspectDetails = data;
                     self.domain.inspectDetails.ipRec.orderDate = self.frmtDateToDate(self.domain.inspectDetails.ipRec.orderDate);
                     self.domain.inspectDetails.ipRec.dueDate = self.frmtDateToDate(self.domain.inspectDetails.ipRec.dueDate);
+                    self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
                     self.domain.origDetails = angular.copy( self.domain.inspectDetails );
+                    self.assignViewDataSources( self.criticalView, self.adminDrawerView );
                     this.saveCustomElementsData().then(() => {
                         self.domain.setFlagChange( false );
                         this.unlockIP( false );

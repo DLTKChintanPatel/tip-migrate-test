@@ -1,4 +1,4 @@
-// LINT_TAG F5FFE249FC0961E5CAA8D874EDD984B90BD0F2127C6B53D1B05BD2EB1846445
+// LINT_TAG 46A8284BFE37E9C47D4584CE35089B759A5E924DD1ABAFFC515885AA1346A723
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8647,6 +8647,10 @@ class DataService {
         return this.doPut('im/getViewAllocationQueryList', params);
     }
 
+    massUpdateViewAllocationList(params) {
+        return this.doPut('im/massUpdateViewAllocationList', params);
+    }
+
     saveOrUpdateInventory(params) {
         return this.doPut('tcm/saveOrUpdateInventory', params);
     }
@@ -9503,8 +9507,8 @@ class DataService {
         return this.doPut('getAllGtPwadminList', params);
     }
 
-    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
-        return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs });
+    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P', businessUnit) {
+        return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs, businessUnit });
     }
 
     updateAttachmentWithMultipart(file, additionalAttributes, hideLoadPanel) {

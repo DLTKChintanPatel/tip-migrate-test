@@ -27,6 +27,7 @@ class DmProcessDomain {
         this.sessionVariables = null;
         this.gridSettings = {};
         this.loginIdGridData = [];
+        this.defaultContacts = [];
         this.loginIdDefer = null;
 
         this.dmData = {

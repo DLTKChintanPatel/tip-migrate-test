@@ -1,4 +1,4 @@
-// LINT_TAG 56BD7481A12CE9A05EFC0B8E88D7F0F1C6C6C822D0A55C20C85DD63846D9A37E
+// LINT_TAG AAA37B45B594195EF0D647871D2FBE9C70DC219FD701F2B9C21A128F804D5299
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -813,75 +813,6 @@ class DmParentDocumentController extends dmEvaluationController {
                 });
             }
         });
-    }
-
-    handleValidationErrors(message) {
-        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
-            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
-                    this.focusId = "programCode";
-                    this.warningClickOk();
-                }
-            });
-        } else {
-            let savedDataWarningMsgs = [];
-            this.userAcceptedAllWarnings = false;
-
-            let errors = JSON.parse(message);
-            let validData = true;
-            let str = "";
-            let errorMsg = "";
-            for (let i = 0; i < errors.length; i++) {
-                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
-                    validData = false;
-                    let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
-
-                    // element.drawRedBorder = true;
-                    str = this.vari[0].ENTER_VALID_VARIABLE;
-                    errorMsg += str.replace("%1%", this.vari[0][element.displayLabelID]) + '\n';
-                    this.focusId = errors[i].fieldName;
-                    // if (this.focusId == "") {
-                    //     this.focusId = errors[i].fieldName;
-                    // }
-                } else {
-                    savedDataWarningMsgs.push( errors[i].fieldName );
-                }
-            }
-
-            if (!validData) {
-                // If there are Errors, user cannot continue.
-                savedDataWarningMsgs = [];
-
-                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.warningClickOk();
-                });
-            } else {
-                // If there are Warnings, user must accept them to continue
-                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
-                    this.showNextWarningMessage(savedDataWarningMsgs);
-                }
-            }
-        }
-    }
-
-    showNextWarningMessage(savedDataWarningMsgs) {
-        if (savedDataWarningMsgs.length) {
-            let fieldName = savedDataWarningMsgs.pop();
-            let errorMsg = this.vari[0].YES_NO_VARIABLE;
-            errorMsg = errorMsg.replace("%1%", this.vari[0][this.getElementByBindValueForValidationOnly(fieldName).displayLabelID]);
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.showNextWarningMessage(savedDataWarningMsgs);
-                    } else {
-                        this.focusId = fieldName;
-                        this.doFocus();
-                    }
-                });
-        } else {
-            this.userAcceptedAllWarnings = true;
-            this.saveData();
-        }
     }
 
     initAttachmentBars() {
@@ -2551,28 +2482,6 @@ class DmParentDocumentController extends dmEvaluationController {
             }
             this.setElementState("programCode", "F", lodash.get(this, "domain.dmData.dmType.dmTypeExt.programValidate", "F"), "F");
         }
-    }
-
-    getElementByBindValueForValidationOnly(bindValue) {
-        if (bindValue == "factoryCode") {
-            return this.lookUpUIElementById["factoryCode"];
-        }
-        if (bindValue == "project") {
-            return this.lookUpUIElementById["project"];
-        }
-        if (bindValue == "contract") {
-            return this.lookUpUIElementById["contract"];
-        }
-        if (bindValue == "priorityRating") {
-            return this.lookUpUIElementById["priorityRating"];
-        }
-        if (bindValue == "dmCategory") {
-            return this.lookUpUIElementById["dmCategory"];
-        }
-        if (bindValue == "programCode") {
-            return this.lookUpUIElementById["programCode"];
-        }
-        return {};
     }
 
     drawAsterisks() {

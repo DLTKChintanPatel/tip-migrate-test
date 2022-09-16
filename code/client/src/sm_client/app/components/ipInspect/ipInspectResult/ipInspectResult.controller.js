@@ -1,4 +1,4 @@
-// LINT_TAG BEC3D37E405CDE1222CEE54BFA6369C09B65B1A64FA256E102B751B26E4A681F
+// LINT_TAG 4DB85B6893F2F991E06A68335FF3EE70B031F015033D2D0B783922DDD547DEAC
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3602,8 +3602,13 @@ class IpInspectResultController extends IpInspectController {
 
     getCritSnForSpc() {
         let critSn = [];
+        let mp = new Map();
         for (let i = 0;i < this.specificCriteriaDTOList.length;i++) {
-            critSn.push(this.specificCriteriaDTOList[i].spcCritSn);
+            let sn = this.specificCriteriaDTOList[i].spcCritSn;
+            if (!mp.has(sn)) {
+                mp.set(sn, 1);
+                critSn.push(sn);
+            }
         }
         return critSn;
     }

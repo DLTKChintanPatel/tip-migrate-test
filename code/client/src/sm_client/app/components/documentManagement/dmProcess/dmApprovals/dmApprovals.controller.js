@@ -85,6 +85,9 @@ class DmApprovalsController extends dmProcessController {
                 }
             }
         });
+        if (this.userData.restrictSupplier) {
+            this.getDefaultContacts(this.domain.dmData);
+        }
         this.applyMenuItemAccess();
         this.setApprovalData();
     }

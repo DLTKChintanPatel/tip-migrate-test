@@ -1,4 +1,4 @@
-// LINT_TAG CEB796940DD345016276050D624DF537D5E81532F2BC2DF1960C07F671EEB036
+// LINT_TAG 9065C8498FB1DC0C1E00D79400FA6F772DE5C4CBDA64B351BF2FFEF8D3D741F7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -459,7 +459,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     attributeUpdate (row) {
-        if (row.measurementType == 'A' && row.sampleSize > 1 && this.countRIResultRows(row.riResultPk) == 1) {
+        if ( row.sampleSize > 1 && this.countRIResultRows(row.riResultPk) == 1 ) {
             if (row.failQty && row.failQty > 0) {
                 row.attribute = 'FAIL';
             } else if (row.passQty && row.passQty > 0) {
@@ -684,6 +684,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 //     e.cancel = true;
                 //     return;
                 // }
+                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                    && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementReq == 'T'))
+                    && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                    e.cancel = true;
+                    return;
+                }
+                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                    && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementReq == 'T'))
+                    && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                    e.cancel = true;
+                    return;
+                }
                 if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                     // e.editorOptions.disabled = true;
                     e.cancel = true;
@@ -797,10 +809,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
 
                             if (e.dataField == "passQty") {
-                                self.showWarningForPassFail(e, args, self, 'passQty');
+                                if (e.row.data.measurementType == "V") {
+                                    self.showWarningForPassFail(e, args, self, "passQty");
+                                } else {
+                                    self.updateValue(e, args, self, "passQty");
+                                }
                             }
                             if (e.dataField == "failQty") {
-                                self.showWarningForPassFail(e, args, self, 'failQty');
+                                if (e.row.data.measurementType == "V") {
+                                    self.showWarningForPassFail(e, args, self, "failQty");
+                                } else {
+                                    self.updateValue(e, args, self, "failQty");
+                                }
                             }
                             if (e.dataField == "operationStatus") {
                                 $log.info('onValueChanged', args);
@@ -868,6 +888,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     });
                     if (opStatus && opStatus.suppressCriteriaMeasureRi == 'T') {
                         overrideNoEdit = true;
+                    }
+                    if (e.data.measurementType === 'V' && e.data.measurementReq === 'F' && !overrideNoEdit) {
+                        e.cancel = true;
                     }
                 }
             }
@@ -2614,6 +2637,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         for (let c = 0; c < this.domain.RICriteriaListData.length; c++) {
             if (this.domain.RICriteriaListData[c].riResultPk == data.riResultPk) {
                 this.criteriaStatusUpdate(this.domain.RICriteriaListData[c]);
+                this.attributeUpdate(this.domain.RICriteriaListData[c]);
             }
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 3B4E8A4F6E98138631F2E3B8B4FBB22571689998A2637EA01995287A1A9318F4
+// LINT_TAG 23019AF822726BC81AE1F79B3A6C66C44B21AD89806B2127BD112DBA02CC0EF0
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -31,6 +31,10 @@ let tcDetail = angular.module( 'tcDetail', [
                 "url":    '/tcdetail',
                 "params": {
                     "serialNum":      null,
+                    "lotCode":        null,
+                    "dateCode":       null,
+                    "traceCode":      null,
+                    "heatCode":       null,
                     "partNumber":     null,
                     "workOrder":      null,
                     "receiverNumber": null,

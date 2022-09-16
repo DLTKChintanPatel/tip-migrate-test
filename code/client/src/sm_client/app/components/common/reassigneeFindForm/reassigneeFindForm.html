@@ -236,6 +236,9 @@
                 <div id="findAssigneeQueryResult" class="tabcontent white-bk" style="display: block !important"
                     ng-keyup="$event.keyCode == 13 && vm.assigneeGridClickOK()">
                     <div class="row margin-btn-rows">
+                        <div ng-if = "vm.showNoInternalContactsHint" class="pull-left" style="display: block !important">
+                            <label class="wrap-lablel" style="width:170px;color:red;" >{{vm.vari[0].REASSIGN_NO_INTERNAL_CONTACT_WARN}}</label>
+                        </div>
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" ng-click="vm.findAssigneeModalClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
                             <button type="button" id="assgineeGridClickOK" class="btn btn-primary" data-dismiss="modal" ng-keyup="$event.keyCode == 13 && vm.assigneeGridClickOK()" ng-click="vm.assigneeGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            

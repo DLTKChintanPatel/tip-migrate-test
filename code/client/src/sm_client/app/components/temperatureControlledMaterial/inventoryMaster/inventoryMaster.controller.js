@@ -1,4 +1,4 @@
-// LINT_TAG 1C939902538C0C391FDFC3DB21D8D831B42DF60E01424687FD17D7C53B5F917
+// LINT_TAG AB35A4513E2E8DABD6516838A87D4D17F46E4D9D152D334136D036392AE65D48
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -136,7 +136,11 @@ class InventoryMasterController extends ComponentController {
             params.materialExpirationDate = this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate ? moment(this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '';
             params.businessUnit = this.userData.businessUnit;
             params.remainingRoomMinutes = this.selectedInventoryData[inventoryItem].remainingRoomMinutes === null ? '' : this.selectedInventoryData[inventoryItem].remainingRoomMinutes;
-            params.workOrder = this.selectedInventoryData[inventoryItem].workOrder;
+            params.workOrder = this.selectedInventoryData[inventoryItem].workOrder ? this.selectedInventoryData[inventoryItem].workOrder : '';
+            params.poLineNumber = this.selectedInventoryData[inventoryItem].poLineNumber;
+            params.poNumber = this.selectedInventoryData[inventoryItem].poNumber;
+            params.receiverNumber = this.selectedInventoryData[inventoryItem].receiverNumber ? this.selectedInventoryData[inventoryItem].receiverNumber : '';
+            params.dateOfReceiptCompletion = this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : '';
             inventoryList.push(params);
         }
         return inventoryList;

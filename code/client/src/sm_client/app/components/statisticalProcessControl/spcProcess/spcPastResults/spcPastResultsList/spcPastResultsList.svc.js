@@ -1,4 +1,4 @@
-// LINT_TAG EEC1DAE289DCF2EF8CB810F475E9DCC69BC9B7BC5D3196190E9CBA64849B841A
+// LINT_TAG 58325F85377DEA5B4A69286059ED6F503DB102D994E7F512BCDBACC589E9654F
 'use strict';
 
 class SpcPastResultsListService {
@@ -42,16 +42,6 @@ class SpcPastResultsListService {
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',

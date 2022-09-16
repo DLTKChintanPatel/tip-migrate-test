@@ -751,7 +751,7 @@
                     <div class="row" ng-repeat="agentAdminInfo in vm.agentAdministrationInfoList | filter: { interfaceType: 'TOQA' }">
                             <div class="col-md-12">
                                 <div class="col-md-4">
-                                    <label>{{agentAdminInfo.agentType}}:</label>
+                                    <label>{{agentAdminInfo.agentType == 'Contract'? 'Project' : agentAdminInfo.agentType}}:</label>
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vm.vari[0].ENABLE}}:</label>
@@ -762,7 +762,7 @@
                     <div class="row" ng-repeat="agentAdminInfo in vm.agentAdministrationInfoList | filter: { interfaceType: 'QATO' }">
                         <div class="col-md-12">
                             <div class="col-md-4">
-                                <label>{{agentAdminInfo.agentType}}:</label>
+                                <label>{{agentAdminInfo.agentType== 'MaterialTransactions'? 'Material Transactions' : agentAdminInfo.agentType}}:</label>
                             </div>
                             <div class="col-md-6">
                                 <label>{{vm.vari[0].ENABLE}}:</label>
