@@ -162,7 +162,7 @@ class SfeListController extends ShopFloorExecutionController {
 
         if ($stateParams.data) {
             let params = $stateParams.data.params;
-            this.domain.QEChoice = "SN";
+            this.domain.QEChoice = params.QEChoice;
             this.qeQueryBegin(true, params);
         }
     }

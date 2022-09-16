@@ -1,4 +1,4 @@
-// LINT_TAG 559DDFB92B90567FDB14937E8753A784EAF70C4BB74DE4391BF909AD5BBFC133
+// LINT_TAG 932C694F32AD7E4F7469947BD69A80417868F3D442399C31830540F803D125E3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -11,6 +11,7 @@ import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindFor
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
 import moment from 'moment';
+import lodash from 'lodash';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService) {
@@ -161,6 +162,7 @@ class NcListController extends NonconformanceController {
         }
         this.hidePhysicalAccountability = true;
         this.disablePhysicalAccountability = true;
+        this.domain.stateToReturn = lodash.get($stateParams, 'data.params.isEnabledDoneButton') ? lodash.get($stateParams, 'data.params.stateToReturn') : null;
 
         //this.loadNcListGrid();
 
