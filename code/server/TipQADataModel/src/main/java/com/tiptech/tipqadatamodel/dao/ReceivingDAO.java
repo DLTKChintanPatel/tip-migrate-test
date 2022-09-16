@@ -4295,4 +4295,12 @@ public class ReceivingDAO extends BaseDAO {
         }
     }
 
+    @Transactional
+    public RiRecord getRiRecordByReceiverNumber(String receiverNumber, List<String> businessunitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessunitList));
+        return querySingle(RiRecord.class, conditions);
+    }
+
 }
