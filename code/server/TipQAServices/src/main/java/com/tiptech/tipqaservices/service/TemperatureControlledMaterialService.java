@@ -1,4 +1,4 @@
-// LINT_TAG 2CD78A6E587258A4149449A3979047AE3D694AB9D8450A921F8D8A43BFE23217
+// LINT_TAG B709829F9102F085EB6AC8DC6DC4AB934C5B8A612EA9834149049D7CF814C950
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -40,11 +40,13 @@ import com.tiptech.tipqadatamodel.dto.WOMaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolNumRequestDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
@@ -74,6 +76,7 @@ import org.springframework.stereotype.Service;
 import javax.servlet.ServletContext;
 import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -229,11 +232,20 @@ public class TemperatureControlledMaterialService {
                 response.setMessage("PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER");
             }
         } else {
+            TcmTransaction tcmTransaction = new TcmTransaction();
             for (IMInventoryTransactionRecordDTO record : inventoryRecordList) { // only one record
                 List<TCMInventoryStatus> tcmInventoryStatusList = tcmInventoryStatusDAO.getInventoryStatusByStatusList(record.getInventoryStatus(), withParentBuList);
                 TCMInventoryStatus tcmInventoryStatusRecord = null;
                 if(tcmInventoryStatusList != null && !tcmInventoryStatusList.isEmpty())  {
                     tcmInventoryStatusRecord = tcmInventoryStatusList.get(0);
+                }
+                
+                if(!isNull(record.getTransactionSn())) {
+                    tcmTransaction = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(record.getTransactionSn().longValue(), withParentBuList);
+                    if (!isNull(tcmTransaction)) {
+                        record.setLocationCode(tcmTransaction.getLocationCode());
+                        record.setStockRoomLocation(tcmTransaction.getStockRoomLocation());
+                    }
                 }
                 // ignore validation for bad Material Allocation data.
                 if (!"WorkOrder".equals(req.getTransactionType()) || ( "WorkOrder".equals(req.getTransactionType()) && (record.getTransactionSn() != null && record.getTransactionSn() != 0))) {
@@ -1038,7 +1050,7 @@ public class TemperatureControlledMaterialService {
         TcmBondingMaterialLabelDTO bondingMaterialInfo = this.getBondingMaterialInformation(request);
         BondingMaterialLabel label = new BondingMaterialLabel();
 
-        label.setLotCode(bondingMaterialInfo.getLotCode());
+        label.setLotCode(isNullorEmpty(bondingMaterialInfo.getLotCode()) ? "-" : bondingMaterialInfo.getLotCode());
         if(bondingMaterialInfo.getSupplier() == null || bondingMaterialInfo.getSupplier().equals("")) {
             label.setManufacturer(request.getBusinessUnit());
         }
@@ -1101,9 +1113,9 @@ public class TemperatureControlledMaterialService {
         }
         label.setMinimumWarmUpMinutes(Double.toString(minimumWarmUpMinutues) + " minutes");
         try{
-        Date minDate = dateUtils.addOrSubtractSeconds(bondingMaterialInfo.getOutDate(), minimumWarmUpMinutues.intValue()*60);
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-        label.setMinDate(df.format(getTimeZoneConvertedDate(minDate)));
+            Date minDate = dateUtils.addOrSubtractSeconds(bondingMaterialInfo.getOutDate(), minimumWarmUpMinutues.intValue()*60);
+            df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+            label.setMinDate(df.format(getTimeZoneConvertedDate(minDate)));
         } catch(Exception e) {
             label.setMinDate("-");
         }
@@ -1121,6 +1133,44 @@ public class TemperatureControlledMaterialService {
         //label.setQrCode(materialLabelInfo.etQrCode());
         label.setQrCode(qrCodeString);
         label.setWorkOrder(isNullorEmpty(bondingMaterialInfo.getWorkOrder()) ? "-" : bondingMaterialInfo.getWorkOrder());
+        
+        String poNumber = "-";
+        if (isNullorEmpty(bondingMaterialInfo.getPoNumber())) {
+            poNumber = bondingMaterialInfo.getPoNumber() + "/" + bondingMaterialInfo.getPoLineNumber();
+        }
+        label.setPoNumber(poNumber);
+        
+        label.setReceiverNumber(isNullorEmpty(bondingMaterialInfo.getReceiverNumber()) ? "-" : bondingMaterialInfo.getReceiverNumber());
+
+        df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateOfManufacture = "-";
+        if(bondingMaterialInfo.getDateOfManufacture() != null) {
+            dateOfManufacture = df.format(bondingMaterialInfo.getDateOfManufacture());
+        }
+        label.setDateOfManufacture(dateOfManufacture);
+        
+        String dateOfReceipt = "-";
+        if(bondingMaterialInfo.getDateOfReceipt() != null) {
+            dateOfReceipt = df.format(bondingMaterialInfo.getDateOfReceipt());
+        }
+        label.setDateOfReceipt(dateOfReceipt);
+
+        String accumulatedTime = "-";
+        if (!isNull(bondingMaterialInfo.getRoomLifeMinutes()) && !isNull(bondingMaterialInfo.getRemainingRoomMinutes())) {
+            BigDecimal accumulatedTimeInBigDecimal = (bondingMaterialInfo.getRoomLifeMinutes().subtract(bondingMaterialInfo.getRemainingRoomMinutes()));
+            accumulatedTime = accumulatedTimeInBigDecimal.toString() + " minutes(" +
+                    (accumulatedTimeInBigDecimal.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " hours)";
+        }
+        label.setAccumulatedTime(accumulatedTime);
+
+        label.setRoomLifeMinutes(isNull(bondingMaterialInfo.getRoomLifeMinutes()) ? "-" : bondingMaterialInfo.getRoomLifeMinutes().toString());
+        label.setMaterialHandlingMinutes(isNull(bondingMaterialInfo.getMaterialHandlingMinutes()) ? "-" : bondingMaterialInfo.getMaterialHandlingMinutes().toString());
+        label.setStockRoomLocation(isNullorEmpty(bondingMaterialInfo.getStockRoomLocation()) ? "-" : bondingMaterialInfo.getStockRoomLocation());
+        label.setTransactionSN(isNull(bondingMaterialInfo.getTransactionSN()) ? "-" : bondingMaterialInfo.getTransactionSN().toString());
+
+        String comment = getMemoHtmlForTCM(bondingMaterialInfo.getCommentMtsn(), request.getBusinessUnit());
+        label.setComments(isNullorEmpty(comment) ? "-" : comment); 
+        
         labelContents.add(label);
         JRBeanCollectionDataSource bondingMaterialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
         Map parameters = new HashMap();
@@ -1313,6 +1363,23 @@ public class TemperatureControlledMaterialService {
         TcmExcludedLocationCodeResponseDTO response = new TcmExcludedLocationCodeResponseDTO();
         response.setLocateCodeList(temperatureControlledMaterialDAO.getExcludedLocationCodeList(req.getBusinessUnit(), req.getRevision()));
         return response;
+    }
+
+    private String getMemoHtmlForTCM(BigDecimal mtsn, String businessUnit) {
+        if(mtsn == null) {
+            return null;
+        }
+        return getMemoHtmlForTCM(mtsn.longValue(), businessUnit);
+    }
+    private String getMemoHtmlForTCM(long mtsn, String businessUnit) {
+        if(mtsn == 0) {
+            return null;
+        }
+        String htmlText = memoService.getMemoText(new MemoRequestDTO("TCM", "A", mtsn), businessUnit, false).getMemoHtml();
+        if(htmlText != null) {
+            htmlText = StringHelper.filterMemoTextForPdf(htmlText);
+        }
+        return htmlText;
     }
     
 }
