@@ -1,9 +1,10 @@
-// LINT_TAG AED0E81E4CC32503927C70F096A6E8E14A139D563CF96910445226C21338D392
+// LINT_TAG 72BDE8684AB9C3B3213E8FD3AA4AB8ADC300E02E3074AF21B54AF2562C4C5B33
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
+import lodash from 'lodash';
 
 class SpcPastResultsController extends ComponentController {
     constructor(name, spcPastResultsService, dataService, $state, spcPastResultsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -264,10 +265,10 @@ class SpcPastResultsController extends ComponentController {
                     "offset":       caType.defaultContainDays
                 };
                 return this.dataService.getNextDateInRange(params).then(data => {
-                    return data.data.nextDateInRange ? this.frmtDateToDate(data.data.nextDateInRange) : null;
+                    return data.data.nextDateInRange;
                 });
             } else {
-                return Promise.resolve(new Date());
+                return Promise.resolve(this.dateToFrmtDate(new Date()));
             }
         } else {
             return Promise.resolve(null);
@@ -343,14 +344,17 @@ class SpcPastResultsController extends ComponentController {
                         }
                     ];
                     let params_ = {
-                        "caLineDList":   calineDList,
-                        "casn":          caRecord.casn,
-                        "businessUnit":  this.userData.businessUnit,
-                        "loginId":       this.userData.loginId,
-                        "correct":       caRecord,
+                        "caLineDList":  calineDList,
+                        "casn":         caRecord.casn,
+                        "businessUnit": this.userData.businessUnit,
+                        "loginId":      this.userData.loginId,
+                        "correct":      {
+                            ...lodash.cloneDeep(caRecord),
+                            "nextEscDate": caRecord.nextEscDate ? this.dateToFrmtDate(caRecord.nextEscDate) : null,
+                        },
                         "riskInitiated": false
                     };
-                    //                  this.dataService.setCaData(data);
+                    //               this.dataService.setCaData(data);
                     // this.dataService.setCaReturnState(this.$state.current.name);
                     this.dataService.saveCaDiscrepancy(params_).then(() => {
                         this.$state.go('app.correctiveaction.caidentification', { "caParams": data, "caReturnState": this.$state.current.name } );
