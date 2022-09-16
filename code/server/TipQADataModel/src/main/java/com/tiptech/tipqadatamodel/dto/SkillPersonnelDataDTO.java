@@ -1,4 +1,4 @@
-// LINT_TAG 46958127D1BBC9FD8464AF6A686648D9F71606B70D19CD38738CB62A1FCE50E5
+// LINT_TAG 7797ABE133A4BD680F321C54AD99187888F9B0E8AC7CEA7351C8A505FBB6C528
 package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -15,10 +15,13 @@ public class SkillPersonnelDataDTO  extends BaseDTO implements Serializable {
     private String rstatus;
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
-    private Date date_skill_obtained;
+    private Date dateSkillObtained;
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
-    private Date date_skill_expired;
+    private Date dateSkillExpires;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date dateExtended;
 
     public SkillPersonnelDataDTO() {
     }
@@ -28,8 +31,8 @@ public class SkillPersonnelDataDTO  extends BaseDTO implements Serializable {
         this.skillLevel = (String) element[1];
         this.businessUnit = (String) element[2];
         this.rstatus = (String) element[4];
-        this.date_skill_obtained = (Date) element[5];
-        this.date_skill_expired = (Date) element[6];
+        this.dateSkillObtained = (Date) element[5];
+        this.dateSkillExpires = (Date) element[6];
     }
 
     public String getLoginId() {
@@ -64,19 +67,27 @@ public class SkillPersonnelDataDTO  extends BaseDTO implements Serializable {
         this.rstatus = rstatus;
     }
 
-    public Date getDate_skill_obtained() {
-        return date_skill_obtained;
+    public Date getDateSkillObtained() {
+        return dateSkillObtained;
     }
 
-    public void setDate_skill_obtained(Date date_skill_obtained) {
-        this.date_skill_obtained = date_skill_obtained;
+    public void setDateSkillObtained(Date dateSkillObtained) {
+        this.dateSkillObtained = dateSkillObtained;
     }
 
-    public Date getDate_skill_expired() {
-        return date_skill_expired;
+    public Date getDateSkillExpires() {
+        return dateSkillExpires;
     }
 
-    public void setDate_skill_expired(Date date_skill_expired) {
-        this.date_skill_expired = date_skill_expired;
+    public void setDateSkillExpires(Date dateSkillExpires) {
+        this.dateSkillExpires = dateSkillExpires;
+    }
+
+    public Date getDateExtended() {
+        return dateExtended;
+    }
+
+    public void setDateExtended(Date dateExtended) {
+        this.dateExtended = dateExtended;
     }
 }

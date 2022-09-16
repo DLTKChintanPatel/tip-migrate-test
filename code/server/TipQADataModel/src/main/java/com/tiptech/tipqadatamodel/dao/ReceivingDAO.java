@@ -1,4 +1,4 @@
-// LINT_TAG 246C5319E10D4B1D51289ECFB89AE871939C94F48F1A3023E817D6EB61F6284E
+// LINT_TAG 4BCE58FA9E75650D977F7861CF3741C0641B5838853FE783E7B340AE9068DEE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2067,7 +2067,11 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    END\n");
         sql.append("  FROM SN_UPPER_LEVEL\n");
         sql.append("  WHERE (UL_PART_NUMBER = RI_TRANSACT.PART_NUMBER)\n");
-        sql.append("  AND (UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.BEGINNING_SN is null AND (UL_SERIAL_NUMBER is null or UL_SERIAL_NUMBER = '')) OR UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.DATE_CODE is null AND (UL_DATE_CODE is null or UL_DATE_CODE = '')) OR UL_DATE_CODE = RI_TRANSACT.DATE_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.LOT_CODE is null AND (UL_LOT_CODE is null or UL_LOT_CODE = '')) OR UL_LOT_CODE = RI_TRANSACT.LOT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.HEAT_CODE is null AND (UL_HEAT_CODE is null or UL_HEAT_CODE = '')) OR UL_HEAT_CODE = RI_TRANSACT.HEAT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.TRACE_CODE is null AND (UL_TRACE_CODE is null or UL_TRACE_CODE = '')) OR UL_TRACE_CODE = RI_TRANSACT.TRACE_CODE)\n");
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
@@ -2222,7 +2226,11 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    END\n");
         sql.append("  FROM SN_UPPER_LEVEL\n");
         sql.append("  WHERE (UL_PART_NUMBER = RI_TRANSACT.PART_NUMBER)\n");
-        sql.append("  AND (UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.BEGINNING_SN is null AND (UL_SERIAL_NUMBER is null or UL_SERIAL_NUMBER = '')) OR UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.DATE_CODE is null AND (UL_DATE_CODE is null or UL_DATE_CODE = '')) OR UL_DATE_CODE = RI_TRANSACT.DATE_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.LOT_CODE is null AND (UL_LOT_CODE is null or UL_LOT_CODE = '')) OR UL_LOT_CODE = RI_TRANSACT.LOT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.HEAT_CODE is null AND (UL_HEAT_CODE is null or UL_HEAT_CODE = '')) OR UL_HEAT_CODE = RI_TRANSACT.HEAT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.TRACE_CODE is null AND (UL_TRACE_CODE is null or UL_TRACE_CODE = '')) OR UL_TRACE_CODE = RI_TRANSACT.TRACE_CODE)\n");
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
@@ -3603,7 +3611,11 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    END\n");
         sql.append("  FROM SN_UPPER_LEVEL\n");
         sql.append("  WHERE (UL_PART_NUMBER = RI_TRANSACT.PART_NUMBER)\n");
-        sql.append("  AND (UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.BEGINNING_SN is null AND (UL_SERIAL_NUMBER is null or UL_SERIAL_NUMBER = '')) OR UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.DATE_CODE is null AND (UL_DATE_CODE is null or UL_DATE_CODE = '')) OR UL_DATE_CODE = RI_TRANSACT.DATE_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.LOT_CODE is null AND (UL_LOT_CODE is null or UL_LOT_CODE = '')) OR UL_LOT_CODE = RI_TRANSACT.LOT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.HEAT_CODE is null AND (UL_HEAT_CODE is null or UL_HEAT_CODE = '')) OR UL_HEAT_CODE = RI_TRANSACT.HEAT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.TRACE_CODE is null AND (UL_TRACE_CODE is null or UL_TRACE_CODE = '')) OR UL_TRACE_CODE = RI_TRANSACT.TRACE_CODE)\n");
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
