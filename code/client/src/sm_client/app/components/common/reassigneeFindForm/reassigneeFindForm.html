@@ -97,22 +97,36 @@
                             <div class="row">
                                 <div class="col-sm-5 ">
                                     <label ng-attr-title="{{vm.vari[0].APPROVAL_GROUP }}" class="fixed-length">
-                                        <input type="radio" ng-model="vm.searchBy" ng-disabled = "vm.personOnlyFindForm" value="apprGroup" checked> {{ vm.vari[0].APPROVAL_GROUP }}
+                                        <input type="radio" ng-model="vm.searchBy" value="apprGroup" checked> {{ vm.vari[0].APPROVAL_GROUP }}
                                     </label>
                                 </div>
                             </div>
                             <div class="row ">
                                 <div class="col-sm-5 ">
                                     <label ng-attr-title="{{vm.vari[0].COMMODITY_CODE }}" class="fixed-length">
-                                        <input type="radio" ng-model="vm.searchBy" ng-disabled = "vm.personOnlyFindForm" value="commCode"> {{ vm.vari[0].COMMODITY_CODE }}
+                                        <input type="radio" ng-model="vm.searchBy" ng-disabled = "vm.personAndApprovalOnlyFindForm" value="commCode"> {{ vm.vari[0].COMMODITY_CODE }}
                                     </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-5 ">
                                     <label ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL_NUM }}" class="fixed-length">
-                                        <input type="radio" ng-model="vm.searchBy" ng-disabled = "vm.personOnlyFindForm" value="endUsePartOrModelNum"> {{
+                                        <input type="radio" ng-model="vm.searchBy" ng-disabled = "vm.personAndApprovalOnlyFindForm" value="endUsePartOrModelNum"> {{
                                         vm.vari[0].END_USE_PART_MODEL_NUM }}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-5 ">
+                                    <label ng-attr-title="{{vm.vari[0].SUPPLIER }}" class="fixed-length">
+                                        <input type="radio" ng-model="vm.searchBy" ng-disabled = "vm.emptySupplier()" value="supplier"> {{ vm.vari[0].SUPPLIER }}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-5 ">
+                                    <label ng-attr-title="{{vm.vari[0].CUSTOMER_CONTACT }}" class="fixed-length">
+                                        <input type="radio" ng-model="vm.searchBy" ng-disabled = "vm.emptySupplier()" value="customerContact"> {{ vm.vari[0].CUSTOMER_CONTACT }}
                                     </label>
                                 </div>
                             </div>
@@ -195,6 +209,29 @@
                                         <input type="text" class="form-control" ng-model="vm.assigneeFindForm.description" name="none" autocomplete="off">
                                     </div>
                                 </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-sm-4">
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <button type="button" class="btn btn-primary" ng-click="vm.clickAddSupplier()" ng-disabled="vm.emptySupplier() || vm.restrictedUser()" ng-attr-title="{{vm.vari[0].ADD_SUPPLIER}}">{{vm.vari[0].ADD_SUPPLIER }}</button>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-sm-4">
+                                        <label ng-attr-title="{{vm.vari[0].SUPPLIER_NUMBER }}" class="fixed-length">{{vm.vari[0].SUPPLIER_NUMBER }}</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input type="text" class="form-control input-sm" ng-model="vm.assigneeFindForm.approvalsSupplierNumber"  name="none" autocomplete="off" readonly><span ng-click="vm.clickFindModel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-sm-4">
+                                        <label ng-attr-title="{{vm.vari[0].SITE_CODE }}" class="fixed-length">{{vm.vari[0].SITE_CODE }}</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input type="text" class="form-control" ng-model="vm.assigneeFindForm.approvalsSiteCode"  name="none" autocomplete="off" readonly>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-sm-12 " ng-if="vm.searchBy == 'commCode'"> 
@@ -228,6 +265,76 @@
                                 </div>
                                 <div class="col-sm-8">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.title"  name="none" autocomplete="off">                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 " ng-if="vm.searchBy == 'supplier'">
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-4">
+                                    <label ng-attr-title="{{vm.vari[0].SUPPLIER_NUMBER }}" class="fixed-length">{{vm.vari[0].SUPPLIER_NUMBER }}</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control input-sm" ng-model="vm.assigneeFindForm.supplier"  name="none" autocomplete="off" readonly></span>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-4">
+                                    <label ng-attr-title="{{vm.vari[0].SITE_CODE }}" class="fixed-length">{{vm.vari[0].SITE_CODE }}</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" ng-model="vm.assigneeFindForm.siteCode"  name="none" autocomplete="off" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 " ng-if="vm.searchBy == 'customerContact'"> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-12">
+                                    <label>{{ vm.vari[0].SELECT_CONTACT_FOR_ASSIGNMENT }}</label>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                </div>
+                                <div class="col-sm-3">
+                                    <label ng-attr-title="{{vm.vari[0].LOGIN_ID }}" class="fixed-length">{{vm.vari[0].LOGIN_ID }}</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label ng-attr-title="{{vm.vari[0].FIRST_NAME }}" class="fixed-length">{{vm.vari[0].FIRST_NAME }}</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label ng-attr-title="{{vm.vari[0].LAST_NAME }}" class="fixed-length">{{vm.vari[0].LAST_NAME }}</label>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label ng-attr-title="{{vm.vari[0].PRIMARY_CUSTOMER_CONTACT }}" class="fixed-length">
+                                        <input type="radio" ng-model="vm.assigneeFindForm.primaryOrSecondary" ng-disabled="vm.disablePrimary" value="primary"> {{ vm.vari[0].PRIMARY_CUSTOMER_CONTACT }}
+                                    </label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <input type="text" class="form-control input-sm" ng-model="vm.assigneeFindForm.primaryCustomerLoginId" name="none" autocomplete="off" readonly>
+                                </div>
+                                <div class="col-sm-3">
+                                    <input type="text" class="form-control input-sm" ng-model="vm.assigneeFindForm.primaryCustomerFirstName" name="none" autocomplete="off" readonly>
+                                </div>
+                                <div class="col-sm-3">
+                                    <input type="text" class="form-control input-sm" ng-model="vm.assigneeFindForm.primaryCustomerLastName" name="none" autocomplete="off" readonly>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label ng-attr-title="{{vm.vari[0].SECONDARY_CUSTOMER_CONTACT }}" class="fixed-length">
+                                        <input type="radio" ng-model="vm.assigneeFindForm.primaryOrSecondary" ng-disabled="vm.disableSecondary" value="secondary"> {{ vm.vari[0].SECONDARY_CUSTOMER_CONTACT }}
+                                    </label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <input type="text" class="form-control input-sm" ng-model="vm.assigneeFindForm.secondaryCustomerLoginId" name="none" autocomplete="off" readonly>
+                                </div>
+                                <div class="col-sm-3">
+                                    <input type="text" class="form-control input-sm" ng-model="vm.assigneeFindForm.secondaryCustomerFirstName" name="none" autocomplete="off" readonly>
+                                </div>
+                                <div class="col-sm-3">
+                                    <input type="text" class="form-control input-sm" ng-model="vm.assigneeFindForm.secondaryCustomerLastName" name="none" autocomplete="off" readonly>
                                 </div>
                             </div>
                         </div>

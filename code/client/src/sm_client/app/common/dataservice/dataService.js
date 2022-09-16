@@ -1,4 +1,4 @@
-// LINT_TAG 46A8284BFE37E9C47D4584CE35089B759A5E924DD1ABAFFC515885AA1346A723
+// LINT_TAG E7F6E5918325463BCD33BAA0761F97958EF1138AEE2A6ED26724D4DB14253C88
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11196,6 +11196,10 @@ class DataService {
 
     saveAgentsAdministrationInfo(params) {
         return this.doPut('interface/saveAgentsAdministrationInfo', params);
+    }
+
+    getDefaultContactsWithNames(params) {
+        return this.doPut('sm/getDefaultContactsWithNames', params);
     }
 
     static factory($q, $http, restService) {

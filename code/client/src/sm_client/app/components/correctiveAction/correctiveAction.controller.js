@@ -1,4 +1,4 @@
-// LINT_TAG 23FEF99BC51A27208C2D4B38852AAE09BCA2A2E2C7A2D9A12C9ACE0BD4FF23EB
+// LINT_TAG A3A53E8530D9627C128A41159AEF10F1008424EB5406F9117A8CD61BE90EDC09
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1094,12 +1094,10 @@ class CorrectiveActionController extends ComponentController {
                     if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
                         let supplierRestObj = null;
                         this.findFormLoaded.reassign = true;
-                        if (this.userData.restrictSupplier) {
-                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, this.caRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            }
+                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, this.caRecord.siteCode, true, true, true);
+                        } else {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, null, true, true, true);
                         }
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element( '#reassignModel' ).modal( 'show' );

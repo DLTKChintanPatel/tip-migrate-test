@@ -1,4 +1,4 @@
-// LINT_TAG 5DE92A04AD34AAA113773C33F037DA9CDC8E792007A297D55B94ABE5C8563667
+// LINT_TAG 75E2EB94813BF1F8E9C5F86F3D3286A3DEEE4F405E05BA571262D582543F9F56
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -123,6 +123,8 @@ class ReassigneeFindFormController {
             if (parentScope.approvalGroupFindFormGridClickCancel) {
                 parentScope.approvalGroupFindFormGridClickCancel();
             }
+        } else if (parentScope.userData.restrictSupplier) {
+            angular.element('#reassignModel').modal('hide');
         } else {
             angular.element('#reassignModel').modal('show');
         }
@@ -133,8 +135,8 @@ class ReassigneeFindFormController {
         angular.element('#approvalGroupListTab').trigger('click');
         this.assigneeRowData = {};
         let apprGroup;
-        this.assigneeFindForm.supplier = supplier;
-        this.assigneeFindForm.siteCode = siteCode;
+        // this.assigneeFindForm.supplier = supplier;
+        // this.assigneeFindForm.siteCode = siteCode;
         this.assigneeFindForm.includeInternalContact = includeInternalContact;
         if ( this.assigneeFindForm.loginId ) {
             this.dataService.addMRUEntry( "loginIdMRU", this.assigneeFindForm.loginId  );
@@ -154,6 +156,8 @@ class ReassigneeFindFormController {
             "isSearchByApprGrp":               this.searchBy == 'apprGroup' ? true : false,
             "isSearchByCommCode":              this.searchBy == 'commCode' ? true : false,
             "isSearchByEndUsePartModelNumber": this.searchBy == 'endUsePartOrModelNum' ? true : false,
+            "isSearchBySupplier":              this.searchBy == 'supplier' ? true : false,
+            "isSearchByCustomerContact":       this.searchBy == 'customerContact' ? true : false,
             "departmentNumber":                this.assigneeFindForm.departmentNumber,
             "loginId":                         this.assigneeFindForm.loginId,
             "apprGrp":                         apprGroup,
@@ -165,11 +169,21 @@ class ReassigneeFindFormController {
             "commodityCode":                   this.assigneeFindForm.commodityCode,
             "title":                           this.assigneeFindForm.title,
             "endUsePartNum":                   this.assigneeFindForm.endUsePartNum,
-            "siteCode":                        this.assigneeFindForm.siteCode,
-            "supplier":                        this.assigneeFindForm.supplier,
-            "includeInternalContact":          this.assigneeFindForm.includeInternalContact,
+            "siteCode":                        this.restrictedUser() && this.searchBy != 'supplier' ? '' : this.assigneeFindForm.siteCode,
+            "supplier":                        this.restrictedUser() && this.searchBy != 'supplier' ? '' : this.assigneeFindForm.supplier,
+            "includeInternalContact":          this.restrictedUser() ? '' : this.assigneeFindForm.includeInternalContact,
             "supplierSiteCodeMap":             this.userData.supplierSiteCodeMap
         };
+        if (params.isSearchByCustomerContact) {
+            if (this.assigneeFindForm.primaryOrSecondary == 'primary') {
+                params.loginId = this.assigneeFindForm.primaryCustomerLoginId;
+            } else if (this.assigneeFindForm.primaryOrSecondary == 'secondary') {
+                params.loginId = this.assigneeFindForm.secondaryCustomerLoginId;
+            }
+        } else if (params.isSearchByApprGrp) {
+            params.supplier = this.assigneeFindForm.approvalsSupplierNumber;
+            params.siteCode = this.assigneeFindForm.approvalsSiteCode;
+        }
         this.dataService.findAssigneeList(params).then(data => {
             if (data.data.message) {
                 this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -795,6 +809,9 @@ class ReassigneeFindFormController {
                     parentScope.reassignPersonGroup(this.newWhoResp);
                 } else if (fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
+                } else if (parentScope.userData.restrictSupplier) {
+                    angular.element('#findAssigneeModel').modal('hide');
+                    parentScope.approvalGroupClickOk(assigneeRowData);
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
@@ -981,6 +998,63 @@ class ReassigneeFindFormController {
     modelNumberFindFormGrindClickCancel() {
         angular.element('#approvalGroupQueryTab').trigger('click');
     }
+
+    emptySupplier() {
+        return this.isNullOrEmpty(this.supplier);
+    }
+
+    restrictedUser() {
+        return parentScope.userData.restrictSupplier ? true : false;
+    }
+
+    clickAddSupplier() {
+        this.assigneeFindForm.approvalsSupplierNumber = this.assigneeFindForm.supplier;
+        this.assigneeFindForm.approvalsSiteCode = this.assigneeFindForm.siteCode;
+    }
+
+    getContactDetails() {
+        this.contactList = [];
+        this.assigneeFindForm.secondaryCustomerLoginId = '';
+        this.assigneeFindForm.secondaryCustomerFirstName = '';
+        this.assigneeFindForm.secondaryCustomerLastName = '';
+        this.assigneeFindForm.primaryCustomerLoginId = '';
+        this.assigneeFindForm.primaryCustomerFirstName = '';
+        this.assigneeFindForm.primaryCustomerLastName = '';
+        this.assigneeFindForm.primaryOrSecondary = '';
+        this.disablePrimary = true;
+        this.disableSecondary = true;
+        let params = {
+            "supplier":     this.assigneeFindForm.supplier,
+            "siteCode":     this.assigneeFindForm.siteCode,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dataService.getDefaultContactsWithNames(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.contactList = data.data.contactList ? data.data.contactList : [];
+                if (this.contactList.length == 0) {
+                    this.messageDialogBoxService.show(this.vari[0].NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.Ok);
+                    this.findAssigneeModalClickCancel();
+                } else {
+                    if (this.contactList.length > 1 || !this.contactList[0].primary) {
+                        let index = this.contactList[0].primary ? 1 : 0;
+                        this.assigneeFindForm.secondaryCustomerLoginId = this.contactList[index].id;
+                        this.assigneeFindForm.secondaryCustomerFirstName = this.contactList[index].firstName;
+                        this.assigneeFindForm.secondaryCustomerLastName = this.contactList[index].lastName;
+                        this.assigneeFindForm.primaryOrSecondary = 'secondary';
+                        this.disableSecondary = false;
+                    } else {
+                        this.assigneeFindForm.primaryCustomerLoginId = this.contactList[0].id;
+                        this.assigneeFindForm.primaryCustomerFirstName = this.contactList[0].firstName;
+                        this.assigneeFindForm.primaryCustomerLastName = this.contactList[0].lastName;
+                        this.assigneeFindForm.primaryOrSecondary = 'primary';
+                        this.disablePrimary = false;
+                    }
+                }
+            }
+        });
+    }
 }
 
 export function openReassignModal(parentType, pageScope, fromModule, showCCLoginFld, supplierRestObj) {
@@ -990,9 +1064,9 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     includeInternalContact = false;
     showNoInternalContactsHint = false;
     funcModule = fromModule;
-    thisScope.personOnlyFindForm = false;
+    thisScope.personAndApprovalOnlyFindForm = false;
     if (pageScope.userData.restrictSupplier) {
-        thisScope.personOnlyFindForm =   true;
+        thisScope.personAndApprovalOnlyFindForm =   true;
         defaultContacts = pageScope.domain.defaultContacts;
         if (defaultContacts && defaultContacts.length > 0) {
             selectContact = defaultContacts[0].id;
@@ -1005,6 +1079,12 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
         siteCode = supplierRestObj.siteCode;
         includeInternalContact = supplierRestObj.includeInternalContact;
     }
+    thisScope.assigneeFindForm.supplier = supplier ? supplier : '';
+    thisScope.assigneeFindForm.siteCode = siteCode ? siteCode : '';
+    thisScope.assigneeFindForm.approvalsSupplierNumber = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.supplier : '';
+    thisScope.assigneeFindForm.approvalsSiteCode = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.siteCode : '';
+    thisScope.contactList = [];
+    thisScope.getContactDetails();
     thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
     thisScope.clearFields();
@@ -1109,7 +1189,7 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     }
     thisScope.searchBy = "person";
     thisScope.forceCloseOperationWhenNoData = false;
-    thisScope.personOnlyFindForm =  parentScope.userData.restrictSupplier ? true : false;
+    thisScope.personAndApprovalOnlyFindForm =  parentScope.userData.restrictSupplier ? true : false;
     thisScope.hideSearchOn = false;
     viewApprovalGroupOnly = approvalOnly;
     if (supplierRestObj) {
