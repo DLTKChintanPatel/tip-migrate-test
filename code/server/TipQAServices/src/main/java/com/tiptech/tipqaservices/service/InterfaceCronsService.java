@@ -1,4 +1,4 @@
-// LINT_TAG 113D5A1E722195CE60E4E454A46D707593BAE315B49FBFD52727125939291D9C
+// LINT_TAG 5D88912E01B296BBF8FC1C8B341F4B9A6E8E5BB4AA258942CCB8D52F13646088
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -132,6 +133,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.sql.SQLException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -3265,12 +3267,13 @@ public class InterfaceCronsService extends InterfaceERPService {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean response = false;
         String agentName = "LaborDataSync";
+        GHostTableDates hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "LaborData", null);
         try {
             GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             
             boolean isFoundProperResopnseFromAPI = false;
             Document responseDocument  = null;
-            ExternalApiConnectionResponseDTO externalApiConResponse = getResponseCodeFromExternalAPI(agentInfo, businessUnitObj);
+            ExternalApiConnectionResponseDTO externalApiConResponse = getResponseCodeFromExternalAPI(agentInfo, businessUnitObj, hostDate);
             HttpURLConnection connection = externalApiConResponse.getConnection();
             if (externalApiConResponse.getResponseCode() == 200) {
                 try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(connection.getInputStream(), "utf-8"))) {
@@ -3312,7 +3315,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             }
             connection.disconnect();
             if (isFoundProperResopnseFromAPI) {
-                List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI = getUserIdAndClockOutListingFromApiResponse(responseDocument);
+                List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI = getUserIdAndClockOutListingFromApiResponse(responseDocument, hostDate);
                 List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList = getUserIdAndClockoutTimeList(userIdAndClockoutListFromAPI, agentInfo.getBusinessUnit());
 
                 clockOutRecordsFromTipQA(userIdAndClockoutTimeDTOList, businessUnitObj, agentInfo, logId, logs);
@@ -3332,29 +3335,42 @@ public class InterfaceCronsService extends InterfaceERPService {
         return response;
     }
     
-    public List<UserIdAndClockoutTimeDTO> getUserIdAndClockOutListingFromApiResponse(Document responseDocument) throws ParseException {
+    public List<UserIdAndClockoutTimeDTO> getUserIdAndClockOutListingFromApiResponse(Document responseDocument,  GHostTableDates hostDate) throws ParseException {
         List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI = new ArrayList<>();
         Elements dataElementsHead =  responseDocument.getElementsByClass("data").get(0).getElementsByTag("tbody");
+       List<Date>clockOutDate = new ArrayList<>();
         if(!dataElementsHead.isEmpty()) {
             Elements dataElements = dataElementsHead.get(0).getElementsByTag("tr");
+
             for(int dataElementIndex = 0; dataElementIndex < dataElements.size(); dataElementIndex++) {
                 Element rowElement = dataElements.get(dataElementIndex);
                 Elements columnElements = rowElement.getElementsByTag("td");
                 if(columnElements != null && !columnElements.isEmpty()) {
                     String userId = columnElements.get(0).ownText();
                     Date clockOutTime = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.0").parse(columnElements.get(3).ownText());
+                    clockOutDate.add(clockOutTime);
                     UserIdAndClockoutTimeDTO userIdAndClockOutTimeDto = new UserIdAndClockoutTimeDTO(userId, clockOutTime);
                     userIdAndClockoutListFromAPI.add(userIdAndClockOutTimeDto);
                 }
             }
         }
+        Date maximumDate = dateUtils.getGreatestDate(clockOutDate);
+        if(maximumDate == null){
+            maximumDate = dateUtils.getDateForMissingGHostTableDate();
+        }
+        try {
+            interfaceDAO.setAgentHostTableDate(hostDate, maximumDate, hostDate.getDateModified(), null);
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
         return userIdAndClockoutListFromAPI;
     }
-    
 
-    public ExternalApiConnectionResponseDTO getResponseCodeFromExternalAPI(AgentInfoDTO agentInfo, GBusinessUnit buObject) throws Exception {
+
+
+    public ExternalApiConnectionResponseDTO getResponseCodeFromExternalAPI(AgentInfoDTO agentInfo, GBusinessUnit buObject,  GHostTableDates hostDate) throws Exception {
         ExternalApiConnectionResponseDTO connectionResponseDTO = new ExternalApiConnectionResponseDTO();
-        String cronApiUrlExtension = getLabourSyncCronApiUrlExtension(agentInfo);
+        String cronApiUrlExtension = getLabourSyncCronApiUrlExtension(agentInfo,  hostDate);
         HttpURLConnection con = getHttpConnectionForLabourSyncApiCall(buObject, cronApiUrlExtension);
         connectionResponseDTO.setResponseCode(con.getResponseCode());
         connectionResponseDTO.setConnection(con);
@@ -3375,10 +3391,12 @@ public class InterfaceCronsService extends InterfaceERPService {
         return con;
     }
     
-    private String getLabourSyncCronApiUrlExtension(AgentInfoDTO agentInfoDTO) {
+    private String getLabourSyncCronApiUrlExtension(AgentInfoDTO agentInfoDTO, GHostTableDates hostDate) {
+        SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd%20HH:mm:ss");
+        String date = df.format(hostDate.getDateModified());
         String cronApiUrlExtenstion = PropertyUtil.getSystemPropertiesValue("LABOUR_SYNC_CRON_API_EXTENSION");
         cronApiUrlExtenstion = cronApiUrlExtenstion.replace("*reportName*", PropertyUtil.getSystemPropertiesValue("LABOUR_SYNC_CRON_REPORT_NAME"));
-        cronApiUrlExtenstion = cronApiUrlExtenstion.replace("*adhocField1*", getDateForLabourSyncApiParams(agentInfoDTO));
+        cronApiUrlExtenstion = cronApiUrlExtenstion.replace("*adhocField1*", date);
         return cronApiUrlExtenstion;
     }
     

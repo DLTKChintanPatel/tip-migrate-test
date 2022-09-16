@@ -1,4 +1,4 @@
-// LINT_TAG 95D4A86D75C9CBCCED158E711FEBBE990DEC5AE7EC3A4D8073DD32130BC9F636
+// LINT_TAG FD1A16E6C970E7D30293F4FD888D1A5EEDAD88B68CF17D71E63FF65C8C9ED8F9
 package com.tiptech.tipqadatamodel.dto;
 
 public class TcmLabelDTO extends BaseRequestDTO{
@@ -13,6 +13,10 @@ public class TcmLabelDTO extends BaseRequestDTO{
     private String materialExpirationDate;
     private String remainingRoomMinutes;
     private String workOrder;
+    private String poNumber;
+    private String poLineNumber;
+    private String receiverNumber;
+    private String dateOfReceiptCompletion;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -99,5 +103,37 @@ public class TcmLabelDTO extends BaseRequestDTO{
 
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public String getPoLineNumber() {
+        return poLineNumber;
+    }
+
+    public void setPoLineNumber(String poLineNumber) {
+        this.poLineNumber = poLineNumber;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+
+    public String getDateOfReceiptCompletion() {
+        return dateOfReceiptCompletion;
+    }
+
+    public void setDateOfReceiptCompletion(String dateOfReceiptCompletion) {
+        this.dateOfReceiptCompletion = dateOfReceiptCompletion;
     }
 }
