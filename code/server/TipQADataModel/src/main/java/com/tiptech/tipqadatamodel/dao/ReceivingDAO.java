@@ -1,4 +1,4 @@
-// LINT_TAG 21D9E8833877EA5F9583DA18A6C560321FA3973C7964492730ACC6881B2E7B86
+// LINT_TAG 6D5C42EAC09A2C007E74E27DBFCA940DFE53DD3C6FC532FECCF16DAF6925716B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4286,7 +4286,7 @@ public class ReceivingDAO extends BaseDAO {
     @Transactional
     public RiRecord getRiRecordByReceiverNumber(String receiverNumber, List<String> businessunitList) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", receiverNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNumber));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessunitList));
         return querySingle(RiRecord.class, conditions);
     }
