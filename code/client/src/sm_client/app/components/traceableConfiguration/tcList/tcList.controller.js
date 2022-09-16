@@ -1,4 +1,4 @@
-// LINT_TAG 2E897448DB43AE9D86FC01E4F2F3F89D993F1BAB5F9C438D5F4DDE182EF4641E
+// LINT_TAG 6B75120C27AE8C8C2675A84F5153761D4823E774DB04418FA826F6DA629390A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -772,6 +772,9 @@ class TcListController extends TraceableConfigurationController {
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
                     this.doExtendChecks = true;
                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                        if (result.lessSerialValidationFailed) {
+                            return;
+                        }
                         this.alreadyWarnedForClockOn = true;
                         if ( result.clockedOn ) {
                             this.getClockState();
