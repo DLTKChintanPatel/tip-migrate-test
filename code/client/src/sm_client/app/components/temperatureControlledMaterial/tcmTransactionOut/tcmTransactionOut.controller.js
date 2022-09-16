@@ -1,4 +1,4 @@
-// LINT_TAG 92C16F50B6090B153D45F4E1BC721AD4DA7C32814BD8F897F3ABE0720204BFC1
+// LINT_TAG 17BF5F8DAE41CEA222E51415F35F411048EF90FD8010C4B9130CBEBBB7DAC686
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -589,9 +589,9 @@ class TcmTransactionOutController extends ComponentController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'stockRoomLocation',
+                "dataField":    'locationCode',
                 "allowEditing": false,
-                "caption":      lang.STOCK_ROOM_LOCATION
+                "caption":      lang.LOCATION_CODE
             },
         ];
         return columns;
