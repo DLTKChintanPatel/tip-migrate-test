@@ -1,4 +1,4 @@
-// LINT_TAG F41A14AAA6096EDE24D2E16A821BEB22A8869A787D0676872F9E2CC6D9AA801E
+// LINT_TAG 117D04B3423C35A2E962A71EAB00B6D91FB6485234217C88989A1BF6C4742D64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ public class FindFormSkillPersonnelRequestDTO extends BaseRequestDTO{
     private String skillLevel;
     private String businessUnit;
     private String operationType;
+    private boolean fromSfeDashboard;
 
     public String getSkillLevel() {
         return skillLevel;
@@ -39,5 +40,13 @@ public class FindFormSkillPersonnelRequestDTO extends BaseRequestDTO{
 
     public void setOperationType(String operationType) {
         this.operationType = operationType;
+    }
+
+    public boolean isFromSfeDashboard() {
+        return fromSfeDashboard;
+    }
+
+    public void setFromSfeDashboard(boolean fromSfeDashboard) {
+        this.fromSfeDashboard = fromSfeDashboard;
     }
 }

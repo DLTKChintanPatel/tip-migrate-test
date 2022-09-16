@@ -1,12 +1,10 @@
-// LINT_TAG 61CCF6E75A450FA60F939DEBE5AFD2B229CE93E8F2CC68CEBAA814B6A66E7512
+// LINT_TAG 36CD491AB0A8F32E6423B2F6B578FC863B9C0BF98052E96EC1D270F824180ABB
 package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -26,6 +24,8 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
     private BigDecimal duration;
     private BigDecimal standard;
     private BigDecimal timeSpentPercentage;
+    private BigDecimal operationHours;
+    private String businessUnit;
 
     public SFEDashboardRecentActivityDataDTO() {
     }
@@ -50,6 +50,8 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
             this.standard = ( element[7] != null ) ? (BigDecimal) element[7] : BigDecimal.ZERO;
         }
         this.timeSpentPercentage =( element[8] != null ) ? (BigDecimal) element[8] : BigDecimal.ZERO;
+        this.operationHours = ( element[9] != null ) ? (BigDecimal) element[9] : BigDecimal.ZERO;
+        this.businessUnit = (String) element[10];
     }
 
     public String getOperator() {
@@ -122,5 +124,21 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
 
     public void setStepOrder(BigDecimal stepOrder) {
         this.stepOrder = stepOrder;
+    }
+
+    public BigDecimal getOperationHours() {
+        return operationHours;
+    }
+
+    public void setOperationHours(BigDecimal operationHours) {
+        this.operationHours = operationHours;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 }

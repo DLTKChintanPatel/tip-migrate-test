@@ -1,4 +1,4 @@
-// LINT_TAG 6DA057542C143C5BBEA41E6DC758E3504C7197899277C1BCA39A3B9A20B2F11E
+// LINT_TAG 5F05453967A192270B352B2DA0F91F7810BD70ECC49AA4B60A4B0CFB88B91960
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -22,6 +23,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 //import com.tiptech.tipqaservices.dto.SFEDashboardSaveOperatorRequestDTO;
 
@@ -31,15 +33,10 @@ public class SFEDashboardDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(SFEDashboardDAO.class);
     final static String KEY_SEPARATOR = "#";
-    String Interval = "3M";
-    public void getSFEDashboardOperatorList(String loginId, String businessUnit, String interval, Map<String, Integer> checkLoginId, List<SFEDashboardOperatorDataDTO> operatorList) {
-
-//        try {
+    public void getSFEDashboardOperatorListForSfeClock(String loginId, String businessUnit, Set<String> alreadyIncludedLoginId, List<SFEDashboardOperatorDataDTO> operatorList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
 
-
-        Interval = interval;
         sql.append("SELECT * FROM ( \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append("SELECT Z.LOGINID, AI.FIRSTNAME + ' ' + AI.LASTNAME as OPERATOR_NAME, \n");
@@ -53,12 +50,16 @@ public class SFEDashboardDAO extends BaseDAO {
             sql.append("ISNULL(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
             sql.append("case when ISNULL(W.OPERATION_HOURS,0) = 0 then 0 else \n");
             sql.append("CAST(Z.DURATION/(ISNULL(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
+            sql.append("CASE WHEN Z.MAX_CLOCKOUT='2999-12-31' THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
+            sql.append("ISNULL(W.OPERATION_HOURS,0) AS operationHours, \n");
             sql.append("ROW_NUMBER() OVER(PARTITION BY Z.LOGINID, AI.FIRSTNAME + ' ' + AI.LASTNAME ORDER BY Z.MAX_CLOCKIN DESC) AS RN \n");
         }
         else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("COALESCE(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
             sql.append("case when COALESCE(W.OPERATION_HOURS,0) = 0 then 0 else \n");
             sql.append("CAST(Z.DURATION/(COALESCE(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
+            sql.append("Z.MAX_CLOCKIN, CASE WHEN Z.MAX_CLOCKOUT=TO_DATE('2999-12-31', 'YYYY-MM-DD') THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
+            sql.append("COALESCE(W.OPERATION_HOURS,0) AS operationHours, \n");
             sql.append("ROW_NUMBER() OVER(PARTITION BY Z.LOGINID ORDER BY Z.MAX_CLOCKIN DESC) AS RN \n");
         }
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS W \n");
@@ -76,31 +77,6 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("LEAD(CLOCK_IN_OUT_TIME) OVER(PARTITION BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB ORDER BY CLOCK_IN_OUT_TIME)  AS CLOCKOUT \n");
         sql.append("FROM SFE_CLOCK \n");
         sql.append("WHERE BUSINESS_UNIT=:businessUnit \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            if ("3M".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETUTCDATE()) \n");
-            } else if ("7D".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETUTCDATE()) \n");
-            } else if ("24H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETUTCDATE()) \n");
-            } else if ("8H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETUTCDATE()) \n");
-            } else {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETUTCDATE()) \n");
-            }
-        }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            if ("3M".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE), -3)  \n");
-            } else if ("7D".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 7)  \n");
-            } else if ("24H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 1)  \n");
-            } else if ("8H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) -8/24)  \n");
-            } else {
-                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE), -3)  \n");
-            }
-        }
         sql.append(") X \n");
         sql.append("WHERE TRANSACT_TYPE='I' \n");
         sql.append("GROUP BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB) Z \n");
@@ -121,7 +97,7 @@ public class SFEDashboardDAO extends BaseDAO {
 
         for (Object[] element : queryResult) {
             SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO(element);
-            checkLoginId.put((String) element[0],1);
+            alreadyIncludedLoginId.add((String) element[0]);
             addDurationForWorkOrderStep(record, durationSumForSpecificStep);
             operatorList.add(record);
         }
@@ -130,15 +106,10 @@ public class SFEDashboardDAO extends BaseDAO {
             operation.setDuration(durationSumForSpecificStep.get(getKeyForUniqueStep(operation)));
             setPercentageConsumed(operation);
         }
-//        } catch (Exception ex) {
-//            logger.error("Unable to load all fields from the database.", ex);
-//            throw ex;
-//        }
-
     }
 
     //Get all operators that do not have records in SFE_CLOCK but have records in G_OPERATION_WORK_STEPS table.
-    public void getSFEDashboardOperatorListForNonSfeClock (String loginId, String businessUnit, Map<String, Integer> checkLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
+    public void getSFEDashboardOperatorListForNonSfeClock (String loginId, String businessUnit, Set<String> alreadyIncludedLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -147,7 +118,8 @@ public class SFEDashboardDAO extends BaseDAO {
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             concatOperator = "||";
         }
-        sql.append("SELECT ai.loginId, ai.FIRSTNAME " + concatOperator + " ' ' " + concatOperator + " ai.LASTNAME as OPERATOR_NAME ,gwoos.OPERATION_CODE , gwoos.WORK_ORDER ,  gwo.PART_NUMBER, gwoos.STEP_ORDER, gwoos.STEP_ORDER_SUB, gwoos.OPERATOR \n" +
+        sql.append("SELECT ai.loginId, ai.FIRSTNAME " + concatOperator + " ' ' " + concatOperator + " ai.LASTNAME as OPERATOR_NAME ,gwoos.OPERATION_CODE , gwoos.WORK_ORDER ,  gwo.PART_NUMBER, gwoos.STEP_ORDER, gwoos.STEP_ORDER_SUB, gwoos.OPERATOR, \n" +
+                "gwoos.OPERATION_HOURS \n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS gwoos  \n" +
                 "INNER JOIN (\n" +
                 "    SELECT OPERATOR , MAX(STEP_SN) STEP_SN \n" +
@@ -168,7 +140,7 @@ public class SFEDashboardDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
 
         for(Object[] element: queryResult) {
-            if(checkLoginId.containsKey((String)element[0]) == false) {
+            if (!alreadyIncludedLoginId.contains((String)element[0])) {
                 SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO();
                 record.setOperator((String) element[0]);
                 record.setOperatorName((String)element[1]);
@@ -180,14 +152,15 @@ public class SFEDashboardDAO extends BaseDAO {
                 record.setTimeSpentPercentage(BigDecimal.ZERO);
                 record.setDuration(BigDecimal.ZERO);
                 record.setStandard(BigDecimal.ZERO);
+                record.setOperationHours(element[7] != null ? ((BigDecimal) element[7]) : BigDecimal.ZERO);
                 operatorList.add(record);
-                checkLoginId.put((String) element[0], 1);
+                alreadyIncludedLoginId.add((String) element[0]);
             }
         }
     }
 
     //Get all operators that do not have records in the SFE_CLOCK and G_OPERATION_WORK_STEPS table.
-    public void getSFEDashboardOperatorListForOnlyOperator (String loginId, Map<String, Integer> checkLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
+    public void getSFEDashboardOperatorListForOnlyOperator (String loginId, Set<String> alreadyIncludedLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
 
@@ -203,13 +176,14 @@ public class SFEDashboardDAO extends BaseDAO {
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list();
         for(Object[] element: queryResult) {
-            if(checkLoginId.containsKey((String)element[0]) == false) {
+            if (!alreadyIncludedLoginId.contains((String) element[0])) {
                 SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO();
                 record.setOperator((String) element[0]);
                 record.setOperatorName((String)element[1]);
                 record.setTimeSpentPercentage(BigDecimal.ZERO);
                 record.setDuration(BigDecimal.ZERO);
                 record.setStandard(BigDecimal.ZERO);
+                record.setOperationHours(BigDecimal.ZERO);
                 operatorList.add(record);
             }
         }
@@ -240,7 +214,7 @@ public class SFEDashboardDAO extends BaseDAO {
         return record.getWorkOrder() + KEY_SEPARATOR + record.getOperatorCode() + KEY_SEPARATOR + record.getStepOrder() + KEY_SEPARATOR + record.getStepOrderSub();
     }
 
-    public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId, String businessUnit) {
+    public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId, String businessUnit, String interval) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardRecentActivityDataDTO> recentActivityList = null;
         StringBuilder sql = new StringBuilder(2048);
@@ -252,15 +226,18 @@ public class SFEDashboardDAO extends BaseDAO {
             sql.append("Z.DURATION , \n");
             sql.append("ISNULL(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
             sql.append("case when ISNULL(W.OPERATION_HOURS,0) = 0 then 0 else \n");
-            sql.append("CAST(Z.DURATION/(ISNULL(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA \n");
+            sql.append("CAST(Z.DURATION/(ISNULL(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
+            sql.append("ISNULL(W.OPERATION_HOURS,0) AS operationHours, \n");
         }
         else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("Z.MAX_CLOCKIN, CASE WHEN Z.MAX_CLOCKOUT=TO_DATE('2999-12-31', 'YYYY-MM-DD') THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
             sql.append("Z.DURATION , \n");
             sql.append("COALESCE(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
             sql.append("case when COALESCE(W.OPERATION_HOURS,0) = 0 then 0 else \n");
-            sql.append("CAST(Z.DURATION/(COALESCE(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA \n");
+            sql.append("CAST(Z.DURATION/(COALESCE(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
+            sql.append("COALESCE(W.OPERATION_HOURS,0) AS operationHours, \n");
         }
+        sql.append("W.BUSINESS_UNIT \n");
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS W \n");
         sql.append("INNER JOIN ( \n");
         sql.append("SELECT LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB,\n");
@@ -278,31 +255,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("LEAD(CLOCK_IN_OUT_TIME) OVER(PARTITION BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB ORDER BY CLOCK_IN_OUT_TIME)  AS CLOCKOUT \n");
         sql.append("FROM SFE_CLOCK \n");
         sql.append(" WHERE BUSINESS_UNIT=:businessUnit \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            if ("3M".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
-            } else if ("7D".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
-            } else if ("24H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
-            } else if ("8H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
-            } else {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
-            }
-        }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            if ("3M".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
-            } else if ("7D".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 7)  \n");
-            } else if ("24H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 1)  \n");
-            } else if ("8H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE -8/24)  \n");
-            } else {
-                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
-            }
-        }
+        sql.append(" AND " + getQueryStringForFilterByInterval("CLOCK_IN_OUT_TIME", interval));
         sql.append(") X \n");
         sql.append("WHERE TRANSACT_TYPE='I' \n");
         sql.append("GROUP BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB) \n");
@@ -326,15 +279,19 @@ public class SFEDashboardDAO extends BaseDAO {
         return recentActivityList;
     }
 
-    public List<SFEDashboardNcActivityDataDTO> getSFEDashboardNcActivityList(String loginId, String businessUnit) {
+    public List<SFEDashboardNcActivityDataDTO> getSFEDashboardNcActivityList(String loginId, String businessUnit, String interval) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardNcActivityDataDTO> recentNcActivityList = null;
-//        try {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT distinct NONCONFORM.NCNUMBER,NONCONFORM.OPERATION_CODE,NONCONFORM.NC_PN AS PART_NUMBER,NONCONFORM.NC_INSPECTOR AS AUTHOR, \n");
-        sql.append("NONCONFORM.NC_WHO_RESP AS RESPONSIBLE,NONCONFORM.NC_DATE_CREAT AS DATE_CREATED,NONCONFORM.WORK_ORDER \n");
-        sql.append("FROM NONCONFORM  INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
-        sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND  NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId \n");
+        sql.append("NONCONFORM.NC_WHO_RESP AS RESPONSIBLE,NONCONFORM.NC_DATE_CREAT AS DATE_CREATED,NONCONFORM.WORK_ORDER, NONCONFORM.BUSINESS_UNIT, \n");
+        sql.append("NONCONFORM.NC_STATUS, NTP.TASK_CODE, NTP.ASSIGN_TO \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
+        sql.append("LEFT JOIN NC_TASK_PLAN NTP ON NTP.NCSN = NONCONFORM.NCSN AND NTP.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND  \n");
+        sql.append("NONCONFORM.NC_STATUS = 'WCL' AND NTP.TASK_COMPLETE = 'F' AND NTP.ASSIGN_TO = :loginId  \n");
+        sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND ( NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId ) \n");
+        sql.append("AND " + getQueryStringForFilterByInterval("NONCONFORM.NC_DATE_CREAT", interval));
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
@@ -347,21 +304,16 @@ public class SFEDashboardDAO extends BaseDAO {
             SFEDashboardNcActivityDataDTO record = new SFEDashboardNcActivityDataDTO(element);
             recentNcActivityList.add(record);
         }
-//        } catch (Exception ex) {
-//            logger.error("Unable to load all fields from the database.", ex);
-//            throw ex;
-//        }
         return recentNcActivityList;
     }
 
     public List<SFEDashboardSkillsDataDTO> getSFEDashboardSkillsList(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardSkillsDataDTO> recentSkillsList = null;
-//        try {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT DISTINCT GKE.SKILL_LEVEL AS SKILL,GKE.DATE_SKILL_OBTAINED AS DATE_OBTAINED,GKE.DATE_SKILL_EXPIRES AS DATE_EXPIRES, \n");
-        sql.append("TP.NEXT_ASSESSMENT_DATE FROM TM_PERSONNEL TP \n");
+        sql.append("TP.NEXT_ASSESSMENT_DATE, GKE.DATE_EXTENDED FROM TM_PERSONNEL TP \n");
         sql.append("LEFT JOIN G_SKILLS_TO_EMP GKE ON GKE.LOGINID = TP.LOGINID \n");
         sql.append("WHERE TP.LOGINID = :loginId and GKE.BUSINESS_UNIT=:businessUnit   \n");
 
@@ -376,10 +328,6 @@ public class SFEDashboardDAO extends BaseDAO {
             SFEDashboardSkillsDataDTO record = new SFEDashboardSkillsDataDTO(element);
             recentSkillsList.add(record);
         }
-//        } catch (Exception ex) {
-//            logger.error("Unable to load all fields from the database.", ex);
-//            throw ex;
-//        }
         return recentSkillsList;
     }
 
@@ -389,7 +337,8 @@ public class SFEDashboardDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT DISTINCT WOS.G_WORK_ORDER_OPER_STEPS_PK, WOS.OPERATOR,WOS.OPERATION_CODE, WO.PART_NUMBER,WO.WORK_ORDER,GOS.SKILL_LEVEL,WOS.WORK_CENTER, \n");
-        sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE,WOS.LAUNCH_EXTERNAL_TYPE \n");
+        sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE,WOS.LAUNCH_EXTERNAL_TYPE, \n");
+        sql.append("WOS.BUSINESS_UNIT \n");
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
         sql.append("LEFT JOIN G_WORK_ORDERS WO ON  WOS.WORK_ORDER =WO.WORK_ORDER AND WOS.BUSINESS_UNIT = WO.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN SFE_PRIORITY SP ON WO.WORK_ORDER = SP.WORK_ORDER AND WOS.BUSINESS_UNIT = SP.BUSINESS_UNIT \n");
@@ -428,6 +377,7 @@ public class SFEDashboardDAO extends BaseDAO {
             record.setStepOrderSub((element[12] != null) ? ((BigDecimal) element[12]).longValue() : 0L);
             record.setPrioritySequence((element[13] != null) ? ((BigDecimal) element[13]).longValue() : 0L);
             record.setOperationType((String) element[14]);
+            record.setBusinessUnit((String) element[15]);
             workAssignmentsList.add(record);
         }
         return workAssignmentsList;
@@ -435,20 +385,54 @@ public class SFEDashboardDAO extends BaseDAO {
 
     public Boolean saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request) throws SQLException {
         //TODO change to use StringBuffer for sql creation
-//        BaseDTO response = null;
-
+        String operator = request.getOperator();
         StringBuilder sql = new StringBuilder(512);
-
-        sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS \n"
-                + " SET OPERATOR = :operator \n"
-                + " WHERE  G_WORK_ORDER_OPER_STEPS_PK=:workOrderOperationStepsPk AND BUSINESS_UNIT = :businessUnit");
+        sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS \n");
+        if (StringHelper.isNullorEmpty(operator)) {
+            sql.append("SET OPERATOR = NULL \n");
+        } else {
+            sql.append("SET OPERATOR = :operator \n");
+        }
+        sql.append("WHERE  G_WORK_ORDER_OPER_STEPS_PK=:workOrderOperationStepsPk AND BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("operator", request.getOperator());
+        if (!StringHelper.isNullorEmpty(operator)) {
+            query.setParameter("operator", operator);
+        }
         query.setParameter("workOrderOperationStepsPk", request.getWorkOrderOperationStepsPk());
         query.setParameter("businessUnit", request.getBusinessUnit());
         query.executeUpdate();
         return true;
+    }
+
+    private String getQueryStringForFilterByInterval(String columnName, String interval) {
+        StringBuilder sb = new StringBuilder();
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            if ("3M".equals(interval)) {
+                sb.append(String.format(" %s >= DATEADD(MONTH, -3, GETUTCDATE()) \n", columnName));
+            } else if ("7D".equals(interval)) {
+                sb.append(String.format(" %s >= DATEADD(DAY, -7, GETUTCDATE()) \n", columnName));
+            } else if ("24H".equals(interval)) {
+                sb.append(String.format(" %s >= DATEADD(DAY, -1, GETUTCDATE()) \n", columnName));
+            } else if ("8H".equals(interval)) {
+                sb.append(String.format(" %s >= DATEADD(HOUR, -8, GETUTCDATE()) \n", columnName));
+            } else {
+                sb.append(String.format(" %s >= DATEADD(DAY, -7, GETUTCDATE()) \n", columnName));
+            }
+        }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            if ("3M".equals(interval)) {
+                sb.append(String.format(" %s >= ADD_MONTHS(CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE), -3) \n", columnName));
+            } else if ("7D".equals(interval)) {
+                sb.append(String.format(" %s >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 7) \n", columnName));
+            } else if ("24H".equals(interval)) {
+                sb.append(String.format(" %s >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 1) \n", columnName));
+            } else if ("8H".equals(interval)) {
+                sb.append(String.format(" %s >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) -8/24) \n", columnName));
+            } else {
+                sb.append(String.format(" %s >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 7) \n", columnName));
+            }
+        }
+        return sb.toString();
     }
 }
 

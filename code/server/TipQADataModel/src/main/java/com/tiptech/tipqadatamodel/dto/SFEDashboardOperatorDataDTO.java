@@ -1,4 +1,4 @@
-// LINT_TAG 3B1CB2A9B7377EE7CDC0541D5F13B62B73EE63A62667F0350BDA0D0C2D76C5F6
+// LINT_TAG D6DD3302BC8909D3CA80395ADC407833DBA524901250F95B8F96DA0B8B171E1A
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.util.Date;
 
 public class SFEDashboardOperatorDataDTO extends BaseDTO implements Serializable {
@@ -26,6 +25,8 @@ public class SFEDashboardOperatorDataDTO extends BaseDTO implements Serializable
     private BigDecimal duration;
     private BigDecimal standard;
     private BigDecimal timeSpentPercentage;
+    private BigDecimal operationHours;
+    private Date clockOff;
 
     public SFEDashboardOperatorDataDTO() {
     }
@@ -45,6 +46,8 @@ public class SFEDashboardOperatorDataDTO extends BaseDTO implements Serializable
         }
         this.standard = ( element[9] != null ) ? (BigDecimal) element[9] : BigDecimal.ZERO;
         this.timeSpentPercentage =( element[10] != null ) ? (BigDecimal) element[10] : BigDecimal.ZERO;
+        this.clockOff = element[11] != null ? (Date) element[11] : null;
+        this.operationHours = element[12] != null ? (BigDecimal) element[12] : null;
     }
 
     public String getOperator() {
@@ -133,5 +136,21 @@ public class SFEDashboardOperatorDataDTO extends BaseDTO implements Serializable
 
     public void setTimeSpentPercentage(BigDecimal timeSpentPercentage) {
         this.timeSpentPercentage = timeSpentPercentage;
+    }
+
+    public BigDecimal getOperationHours() {
+        return operationHours;
+    }
+
+    public void setOperationHours(BigDecimal operationHours) {
+        this.operationHours = operationHours;
+    }
+
+    public Date getClockOff() {
+        return clockOff;
+    }
+
+    public void setClockOff(Date clockOff) {
+        this.clockOff = clockOff;
     }
 }
