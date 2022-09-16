@@ -1,4 +1,4 @@
-// LINT_TAG BE80D19AFF1C213FCE9E134819DBB41E92B5FD11949FEF6C6E2DD939A6C8C991
+// LINT_TAG D29476AFD3060B03195670A086D680C9854A6DD08FC5B067186D22B0F2439F00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2687,13 +2687,13 @@ public class TCMInventoryMasterService {
         return transactionRecord;
     }
 
-    private String getMemoHtmlForTCM(BigDecimal mtsn, String businessUnit) {
+    public String getMemoHtmlForTCM(BigDecimal mtsn, String businessUnit) {
         if(mtsn == null) {
             return null;
         }
         return getMemoHtmlForTCM(mtsn.longValue(), businessUnit);
     }
-    private String getMemoHtmlForTCM(long mtsn, String businessUnit) {
+    public String getMemoHtmlForTCM(long mtsn, String businessUnit) {
         if(mtsn == 0) {
             return null;
         }

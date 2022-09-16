@@ -1,4 +1,4 @@
-// LINT_TAG B709829F9102F085EB6AC8DC6DC4AB934C5B8A612EA9834149049D7CF814C950
+// LINT_TAG CF7BCA361395954E56C3825435F8BCC8DDDF333C95D8F646CC7F62149215B3E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -40,13 +40,11 @@ import com.tiptech.tipqadatamodel.dto.WOMaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolNumRequestDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
@@ -1135,7 +1133,7 @@ public class TemperatureControlledMaterialService {
         label.setWorkOrder(isNullorEmpty(bondingMaterialInfo.getWorkOrder()) ? "-" : bondingMaterialInfo.getWorkOrder());
         
         String poNumber = "-";
-        if (isNullorEmpty(bondingMaterialInfo.getPoNumber())) {
+        if (!isNullorEmpty(bondingMaterialInfo.getPoNumber())) {
             poNumber = bondingMaterialInfo.getPoNumber() + "/" + bondingMaterialInfo.getPoLineNumber();
         }
         label.setPoNumber(poNumber);
@@ -1168,7 +1166,7 @@ public class TemperatureControlledMaterialService {
         label.setStockRoomLocation(isNullorEmpty(bondingMaterialInfo.getStockRoomLocation()) ? "-" : bondingMaterialInfo.getStockRoomLocation());
         label.setTransactionSN(isNull(bondingMaterialInfo.getTransactionSN()) ? "-" : bondingMaterialInfo.getTransactionSN().toString());
 
-        String comment = getMemoHtmlForTCM(bondingMaterialInfo.getCommentMtsn(), request.getBusinessUnit());
+        String comment = tcmInventoryMasterService.getMemoHtmlForTCM(bondingMaterialInfo.getCommentMtsn(), request.getBusinessUnit());
         label.setComments(isNullorEmpty(comment) ? "-" : comment); 
         
         labelContents.add(label);
@@ -1364,22 +1362,4 @@ public class TemperatureControlledMaterialService {
         response.setLocateCodeList(temperatureControlledMaterialDAO.getExcludedLocationCodeList(req.getBusinessUnit(), req.getRevision()));
         return response;
     }
-
-    private String getMemoHtmlForTCM(BigDecimal mtsn, String businessUnit) {
-        if(mtsn == null) {
-            return null;
-        }
-        return getMemoHtmlForTCM(mtsn.longValue(), businessUnit);
-    }
-    private String getMemoHtmlForTCM(long mtsn, String businessUnit) {
-        if(mtsn == 0) {
-            return null;
-        }
-        String htmlText = memoService.getMemoText(new MemoRequestDTO("TCM", "A", mtsn), businessUnit, false).getMemoHtml();
-        if(htmlText != null) {
-            htmlText = StringHelper.filterMemoTextForPdf(htmlText);
-        }
-        return htmlText;
-    }
-    
 }
