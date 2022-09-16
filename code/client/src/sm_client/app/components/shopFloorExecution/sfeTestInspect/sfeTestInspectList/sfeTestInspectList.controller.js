@@ -1,4 +1,4 @@
-// LINT_TAG CDF1B5F9EAC4E1E479F4AFBEDA366D456F4B69A7C4B9EA6A9CF2CD2BA7097E5D
+// LINT_TAG 2C5CDC0F8F2CDBD3733AFC3B0701432C017CFF6B3F5C260EFE126067F2986C81
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -219,6 +219,9 @@ class SfeTestInspectListController extends SfeTestInspectController {
     }
 
     performClockOn () {
+        if (!this.validateLessSerialNumerOnWorkOrder()) {
+            return;
+        }
         if ( this.domain.clockState && this.domain.clockState.transactType == "I" && !this.checkMatchStep() ) {
             //Already clokcked on to other operation
             let warningMessage = this.vari[0].CLOCK_OFF_WARNING_MSG;
