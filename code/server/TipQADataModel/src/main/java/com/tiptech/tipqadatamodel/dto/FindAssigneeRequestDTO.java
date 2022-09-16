@@ -1,4 +1,4 @@
-// LINT_TAG E69EE945C2AB78CA9580EE62D017DF77440CAFFE7A93370F8B50D12665D10DD3
+// LINT_TAG B6138E88AEE56E3F1BB43B549C981C7776D7080936D00816DFBCBDC1C7BFF5A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,8 @@ public class FindAssigneeRequestDTO {
     private boolean isSearchByApprGrp;
     private boolean isSearchByCommCode;
     private boolean isSearchByEndUsePartModelNumber;
+    private boolean isSearchBySupplier;
+    private boolean isSearchByCustomerContact;
     private String businessUnit;
     private String loginId;
     private String apprGrp;
@@ -60,6 +62,22 @@ public class FindAssigneeRequestDTO {
 
     public void setIsSearchByEndUsePartModelNumber(boolean isSearchByEndUsePartModelNumber) {
         this.isSearchByEndUsePartModelNumber = isSearchByEndUsePartModelNumber;
+    }
+
+    public boolean isSearchBySupplier() {
+        return isSearchBySupplier;
+    }
+
+    public void setSearchBySupplier(boolean searchBySupplier) {
+        isSearchBySupplier = searchBySupplier;
+    }
+
+    public boolean isSearchByCustomerContact() {
+        return isSearchByCustomerContact;
+    }
+
+    public void setSearchByCustomerContact(boolean searchByCustomerContact) {
+        isSearchByCustomerContact = searchByCustomerContact;
     }
 
     public String getBusinessUnit() {

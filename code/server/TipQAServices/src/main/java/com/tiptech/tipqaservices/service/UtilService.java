@@ -1,4 +1,4 @@
-// LINT_TAG 200E23B8FF235136160E32486E51C90E268E675C6F09F8E576535234EA64B932
+// LINT_TAG 751C6C2D1AB28F67546D0C8858FA1E3DE31728379FA2BFFB74A387EAFF32F47C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,14 @@ public class UtilService {
             fName.append(name);
         }
         return fName.toString();
+    }
+
+    public AcIds loginDetails(String name, String bu) {
+        if ( name == null ) {
+            return null;
+        }
+        AcIds acIds = userDAO.getAcIds(name);
+        return acIds;
     }
     
     public boolean hasSupplierSiteCodeAccess(String supplier, String siteCode) {
