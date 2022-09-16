@@ -1677,7 +1677,7 @@ class TraceableResultController extends RIResultController {
     }
 
     updateTraceablityDisabled() {
-        let traceFromHost = this.domain.modifiedRiIdentRec.riRecord.traceFromHost.split(',');
+        let traceFromHost = this.domain.modifiedRiIdentRec.riRecord.traceFromHost ? this.domain.modifiedRiIdentRec.riRecord.traceFromHost.split(',') : "";
         return this.fieldReadOnly || this.domain.lockedByOther ||
             ((this.getInspStatus() != 'S') && !this.allowEditSerialNumberForClosedRecord() && ( !traceFromHost.find(item => item.trim() == "LOT") || this.domain.riIdentRec.traceByInventoryItemNumber != 'T'));
     }
