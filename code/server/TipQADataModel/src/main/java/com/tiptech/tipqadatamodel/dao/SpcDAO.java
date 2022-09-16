@@ -1,4 +1,4 @@
-// LINT_TAG 8D92BC650C1DA79454C45CC771967494B81DCE0BF110A68847A7E6DC16A503A5
+// LINT_TAG E34A4E24DEB9F5D58BDAF7F61DE001C2039CC5CCFAF9D87FC4C0A99F5F8C1FB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -989,7 +989,7 @@ public class SpcDAO extends BaseDAO {
         if (!isNull(request.getStepOrderSub())) {
             query.setParameter("stepOrderSub", request.getStepOrderSub());
         }
-        if (!isNull(request.getWorkCenter())) {
+        if (!isNullorEmpty(request.getWorkCenter())) {
             query.setParameter("workCenter", request.getWorkCenter());
         }
         if (limit > 0) {
