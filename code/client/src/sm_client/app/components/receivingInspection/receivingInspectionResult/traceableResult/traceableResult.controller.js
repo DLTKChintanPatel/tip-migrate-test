@@ -1,4 +1,4 @@
-// LINT_TAG 2D2FD1B6383EFE3659C9D543FF0A99D0F6BD40F1159662AB86F02E7C58EB1F48
+// LINT_TAG B17C6825EBAA38814F518F4BF668F50C66BB30F06768CA6AC7618BA09FB4CCB9
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1022,11 +1022,16 @@ class TraceableResultController extends RIResultController {
 
     navigateToTc(selectedRow) {
         let params = {
-            "serialNum":  selectedRow.beginningSn,
-            "partNumber": this.domain.modifiedRiIdentRec.riRecord.partNumber,
-            "snSetup":    this.snSetup,
-            "snPwadmin":  this.snPwadmin,
-            "accessType": "E"
+            "serialNum":      selectedRow.beginningSn,
+            "lotCode":        selectedRow.lotCode,
+            "dateCode":       selectedRow.dateCode,
+            "traceCode":      selectedRow.traceCode,
+            "heatCode":       selectedRow.heatCode,
+            "receiverNumber": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+            "partNumber":     this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "snSetup":        this.snSetup,
+            "snPwadmin":      this.snPwadmin,
+            "accessType":     "E"
         };
         // if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
         //     this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
@@ -1096,11 +1101,11 @@ class TraceableResultController extends RIResultController {
                 this.tccData.quantity = selectedRows[key].qtySn ? selectedRows[key].qtySn : 1;
             }
         }
-        this.tccData.lotCode = '';
+        this.tccData.lotCode = selectedRows[0].lotCode;
         this.tccData.serialListToSkipValidation = [];
-        this.tccData.dateCode = '';
-        this.tccData.heatCode = '';
-        this.tccData.traceCode = '';
+        this.tccData.dateCode = selectedRows[0].dateCode;
+        this.tccData.heatCode = selectedRows[0].heatCode;
+        this.tccData.traceCode = selectedRows[0].traceCode;
         this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         this.tccData.receiverNum = this.domain.modifiedRiIdentRec.riRecord.receiverNum;
         if (this.snSetup && this.snSetup.activateTraceItemConfig == 'T') {
@@ -1315,7 +1320,11 @@ class TraceableResultController extends RIResultController {
                 // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
                 for (let responseRows in data.receiverSerialNumberList) {
                     for (let rows in self.domain.RITraceableResultData) {
-                        if (self.domain.RITraceableResultData[rows].beginningSn === data.receiverSerialNumberList[responseRows].beginningSn) {
+                        if (self.domain.RITraceableResultData[rows].beginningSn == data.receiverSerialNumberList[responseRows].beginningSn &&
+                            self.domain.RITraceableResultData[rows].lotCode == data.receiverSerialNumberList[responseRows].lotCode &&
+                            self.domain.RITraceableResultData[rows].heatCode == data.receiverSerialNumberList[responseRows].heatCode &&
+                            self.domain.RITraceableResultData[rows].dateCode == data.receiverSerialNumberList[responseRows].dateCode &&
+                            self.domain.RITraceableResultData[rows].traceCode == data.receiverSerialNumberList[responseRows].traceCode) {
                             self.domain.RITraceableResultData[rows].configCreated = data.receiverSerialNumberList[responseRows].configCreated;
                         }
                     }
