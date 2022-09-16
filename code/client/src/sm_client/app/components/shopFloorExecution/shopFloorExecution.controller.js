@@ -1,4 +1,4 @@
-// LINT_TAG CEBE3DF6BE737A4F152156880DB09A284A99111A24A82E6B0D81D940D01EA5C4
+// LINT_TAG C37550C53CBE032ACFF2DE59172CB2294AD952A7D312B2AF2E4FD7853DCBB873
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4588,16 +4588,32 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
+    validateOpenNcBeforeCompletingOperation(operationStepObj, isStepAlreadyReversedFromComplete) {
+        if (!this.domain.workOrderSerializable && !isStepAlreadyReversedFromComplete) {
+            if (operationStepObj.openNcCount > 0) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        }
+        return true;
+    }
+
     completions(completeAll, ignoreReqToolValidation, groupManagementInfo) {
         // if(this.priorStepOrdersIncomplete()) {
         //     return;
         // }
+        this.isStepAlreadyReversedFromComplete = lodash(this, "domain.currentOperationInfo.woOperationStepRecord.isStepReversedFromComplete", "F") === "T"
+            ? true : false;
+
+        completeAll = completeAll  || this.isStepAlreadyReversedFromComplete;
+        ignoreReqToolValidation = ignoreReqToolValidation || this.isStepAlreadyReversedFromComplete;
+        this.ignoreActionItemValidationWhenCompleting = this.ignoreActionItemValidationWhenCompleting || this.isStepAlreadyReversedFromComplete;
+
         this.domain.completionMemoTextCache = [];
-        if (!this.domain.workOrderSerializable) {
-            if (this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0 : groupManagementInfo.openNcCount > 0) {
-                this.domain.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
+        if (!this.validateOpenNcBeforeCompletingOperation(this.objectIsEmpty(groupManagementInfo)
+            ? this.domain.currentOperationInfo.woOperationStepRecord : groupManagementInfo,
+        this.isStepAlreadyReversedFromComplete)) {
+            return;
         }
 
         if (!this.ignoreActionItemValidationWhenCompleting) {
@@ -4643,48 +4659,51 @@ class ShopFloorExecutionController extends ComponentController {
             }
             allSubPromises.push(this.getSavedElementsDataAll(null, groupManagementInfo, true));
             Promise.all(allSubPromises).then(() => {
-                this.prevalidate(this.domain.workOrderSerialNumbers, completeAll, groupManagementInfo).then(() => {
-                    if (this.domain.workOrderSerializable) {
-                        if (completeAll) {
-                            this.domain.notCompletedSerials = this.domain.notCompletedSerials.filter(function (x) {
-                                return !self.domain.scrapStatusBySerial[x];
-                            });
-                            if (!this.completeAllOpenQtyValidation(this.domain.notCompletedSerials.length)) {
-                                return;
-                            }
-                            if (this.domain.notCompletedSerials.length > 0) {
-                                this.completionQty = this.domain.notCompletedSerials.length;
-                                this.completionSerialNumbersValidation(this.domain.notCompletedSerials, completeAll, groupManagementInfo);
-                            }
-                        } else {
-                            if (!this.objectIsEmpty(groupManagementInfo)) {
-                                this.completePartialModalClickOK(completeAll, groupManagementInfo);
-                            } else if ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
-                                this.completePartialModalOpen();
-                            } else {
-                                this.openSelectSerialModal();
-                            }
-                        }
-                    } else {
-                        // Nonserializes WO
-                        //Proceed
-                        if (!this.priorStepOrdersIncomplete(groupManagementInfo, completeAll)) {
+                this.preCompletionValidation(this.domain.workOrderSerialNumbers, completeAll, groupManagementInfo, this.isStepAlreadyReversedFromComplete)
+                    .then(() => {
+                        if (this.domain.workOrderSerializable) {
                             if (completeAll) {
-                                this.getCompletionQty(completeAll);
-                                if (!this.completeAllOpenQtyValidation(this.completionQty)) {
+                                this.domain.notCompletedSerials = this.domain.notCompletedSerials.filter(function (x) {
+                                    return !self.domain.scrapStatusBySerial[x];
+                                });
+                                if (!this.isStepAlreadyReversedFromComplete
+                                    && !this.completeAllOpenQtyValidation(this.domain.notCompletedSerials.length)) {
                                     return;
                                 }
-                                this.completePartialModalClickOK(completeAll);
+                                if (this.domain.notCompletedSerials.length > 0) {
+                                    this.completionQty = this.domain.notCompletedSerials.length;
+                                    this.initiateCompletionSerialNumberValidation(this.domain.notCompletedSerials, completeAll, groupManagementInfo,
+                                        this.isStepAlreadyReversedFromComplete);
+                                }
                             } else {
                                 if (!this.objectIsEmpty(groupManagementInfo)) {
                                     this.completePartialModalClickOK(completeAll, groupManagementInfo);
-                                } else {
+                                } else if ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
                                     this.completePartialModalOpen();
+                                } else {
+                                    this.openSelectSerialModal();
+                                }
+                            }
+                        } else {
+                        // Nonserializes WO
+                        //Proceed
+                            if (this.isStepAlreadyReversedFromComplete || !this.priorStepOrdersIncomplete(groupManagementInfo, completeAll)) {
+                                if (completeAll) {
+                                    this.getCompletionQty(completeAll);
+                                    if (!this.isStepAlreadyReversedFromComplete && !this.completeAllOpenQtyValidation(this.completionQty)) {
+                                        return;
+                                    }
+                                    this.completePartialModalClickOK(completeAll);
+                                } else {
+                                    if (!this.objectIsEmpty(groupManagementInfo)) {
+                                        this.completePartialModalClickOK(completeAll, groupManagementInfo);
+                                    } else {
+                                        this.completePartialModalOpen();
+                                    }
                                 }
                             }
                         }
-                    }
-                });
+                    });
             });
         });
     }
@@ -4931,6 +4950,14 @@ class ShopFloorExecutionController extends ComponentController {
     timeControlledToleranceValidate(customElement, customElementData) {
         let timeDuration = customElementData[customElement.bindValue];
         return this.validateToleranceLevel(timeDuration, customElement.minDuration, customElement.maxDuration);
+    }
+
+    initiateTraceabilityValidateion(serialNumbers, groupManagementInfo, skipTheActualValidation) {
+        if (!skipTheActualValidation) {
+            return this.traceabilityValidation(serialNumbers, groupManagementInfo);
+        } else {
+            return Promise.resolve();
+        }
     }
 
     traceabilityValidation(serialNumbers, groupManagementInfo) {
@@ -5346,6 +5373,13 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completePartialModalClickOK(completeAll, groupManagementInfo) {
+        if (this.isStepAlreadyReversedFromComplete) {
+            this.validateAlreadyCompletedAndReversedStep(null, completeAll, groupManagementInfo);
+            if (this.objectIsEmpty(groupManagementInfo)) {
+                this.hideCompletePartialModal();
+            }
+            return;
+        }
         this.completionQty = completeAll ? this.completionQty
             : this.objectIsEmpty(groupManagementInfo) ? this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture) ? this.domain.currentSelectedBatch.quantity : this.completionQty : groupManagementInfo.groupQuantity;
 
@@ -5358,11 +5392,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.validateCompletionQty(this.completionQty, groupManagementInfo).then(() => {
                 //success
                 if (this.objectIsEmpty(groupManagementInfo)) {
-                    if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
-                        angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
-                    } else {
-                        angular.element("#nonSerializedCompletionModal").modal("hide");
-                    }
+                    this.hideCompletePartialModal();
                 }
                 let serialNumbers = null;
                 if (this.domain.workOrderSerializable && this.domain.currentBatchSerialNumbers
@@ -5378,9 +5408,17 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
+    hideCompletePartialModal() {
+        if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
+            angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
+        } else {
+            angular.element("#nonSerializedCompletionModal").modal("hide");
+        }
+    }
+
     //completion call
     updateCompletionQuantities(serialNumberList, completeAll, groupManagementInfo) {
-        this.traceabilityValidation(serialNumberList, groupManagementInfo).done(() => {
+        this.initiateTraceabilityValidateion(serialNumberList, groupManagementInfo, this.isStepAlreadyReversedFromComplete).done(() => {
             let stepSn = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : groupManagementInfo.stepSn;
             if (stepSn) {
                 let params = {
@@ -5433,7 +5471,7 @@ class ShopFloorExecutionController extends ComponentController {
                             "overrideAttachmentGrp":      operationInfoObj.overrideAttachmentGrp ? operationInfoObj.overrideAttachmentGrp : 0,
                             'isStepReversedFromComplete': operationInfoObj.isStepReversedFromComplete
                         };
-                        this.checkForToolUsage(groupManagementInfo).then(() => {
+                        this.initiateCheckForToolUsage(groupManagementInfo, this.isStepAlreadyReversedFromComplete).then(() => {
                             this.checkForTimeLapseWarning(true, false, completeAll, groupManagementInfo).then(() =>{
                                 this.validateCustomElementData(serialNumberList, this.completionQty, qtyMfg, completeAll, groupManagementInfo).then(() => {
                                     this.operationComletionObject = {
@@ -5463,7 +5501,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (workOrderOperationStep.operationStatus === 'C') {
             this.submitAllSpcData().then(() => {
                 let gridData = this.objectIsEmpty(groupManagementInfo) ? this.domain.originalOperationGridData : groupManagementInfo.allOpStepsForWo;
-                if (this.domain.workOrderSerializable && this.isLastStep(workOrderOperationStep, gridData)) {
+                if (this.domain.workOrderSerializable && this.isLastStep(workOrderOperationStep, gridData) && !this.isStepAlreadyReversedFromComplete) {
                     this.materialAllocationCureValidation(workOrderOperationStep, serialNumberList).then(() => {
                         if (this.failedMatAllocs != null && this.failedMatAllocs.length > 0) {
                             let warningMessage = this.getVariMessage("ONE_OR_MAT_ALLOC_HAS_NOT_BEEN_CURED");
@@ -5517,6 +5555,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
         console.log("updating completion QTY:", params);
         this.dataService.updateCompletionQuantities(params).then(data => {
+            this.isStepAlreadyReversedFromComplete = false;
             console.log("qty completion response:", data);
             if (data.data.message == "NOT_SAVED") {
                 this.warningMessage = "NOT_SAVED";
@@ -5794,6 +5833,20 @@ class ShopFloorExecutionController extends ComponentController {
         return deferred.promise();
     }
 
+    initiateCompletionSerialNumberValidation(serialNumberList, completeAll, groupManagementInfo, isStepAlreadyReversedFromComplete) {
+        if (!isStepAlreadyReversedFromComplete) {
+            return this.completionSerialNumbersValidation(serialNumberList, completeAll, groupManagementInfo);
+        } else {
+            this.validateAlreadyCompletedAndReversedStep(serialNumberList, completeAll, groupManagementInfo);
+        }
+    }
+
+    validateAlreadyCompletedAndReversedStep(serialNumberList, completeAll, groupManagementInfo) {
+        this.validatePreReleaseMaterial(serialNumberList, completeAll, groupManagementInfo).then(() => {
+            this.updateCompletionQuantities(serialNumberList, completeAll, groupManagementInfo);
+        });
+    }
+
     completionSerialNumbersValidation(serialNumberList, completeAll, groupManagementInfo) {
         if (!completeAll && !this.validatePartialQty(serialNumberList.length, groupManagementInfo)) {
             return;
@@ -5903,6 +5956,14 @@ class ShopFloorExecutionController extends ComponentController {
     serialValidateNoClick() {
         if (this.fromGroupManagement && this.completeGroupRow) {
             this.checkForGroupCompletionDeferResolve(this.completeGroupRow, "failed");
+        }
+    }
+
+    initiateCheckForToolUsage(groupManagementInfo, skipTheActualCheck) {
+        if (!skipTheActualCheck) {
+            return this.checkForToolUsage(groupManagementInfo);
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -11615,6 +11676,14 @@ class ShopFloorExecutionController extends ComponentController {
         // }
     }
 
+    preCompletionValidation(serialNumberList, completeAll, groupManagementInfo, isStepAlreadyReversedFromComplete) {
+        if (isStepAlreadyReversedFromComplete) {
+            return Promise.resolve();
+        } else {
+            return this.prevalidate(serialNumberList, completeAll, groupManagementInfo);
+        }
+    }
+
     prevalidate(serialNumberList, completeAll, groupManagementInfo) {
         this.prevalidatePreReleaseMaterial(completeAll, groupManagementInfo);
         $log.info("clockOnValidateSerialNumbers");
@@ -14091,7 +14160,7 @@ class ShopFloorExecutionController extends ComponentController {
     openSelectSerialModal(groupManagementInfo) {
         this.domain.serialNumbers = [];
         this.domain.assignedSerialNumbers = [];
-        this.prevalidate(this.domain.workOrderSerialNumbers, false, groupManagementInfo).then(() => {
+        this.preCompletionValidation(this.domain.workOrderSerialNumbers, false, groupManagementInfo, this.isStepAlreadyReversedFromComplete).then(() => {
             if (this.enableCustomDataCapture || !this.objectIsEmpty(groupManagementInfo)
                 || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
                 if (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0) {
@@ -14173,7 +14242,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (!this.enableCustomDataCapture && (!this.domain.fromSfeInstruction || !this.domain.sfeInstEnableCustomDataCapture)) {
             this.completionQty = serialNumberList.length;
-            this.completionSerialNumbersValidation(serialNumberList, false, groupManagementInfo);
+            this.initiateCompletionSerialNumberValidation(serialNumberList, false, groupManagementInfo, this.isStepAlreadyReversedFromComplete);
         }
     }
 
@@ -21169,7 +21238,6 @@ class ShopFloorExecutionController extends ComponentController {
         }
         return QEValue;
     }
-
 
     validateLessSerialNumerOnWorkOrder() {
         if (this.domain.selectedWoHasLessSerialThanOrderQty) {
