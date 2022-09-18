@@ -1,4 +1,4 @@
-// LINT_TAG FE108AEBF6782890C46FEF327C4F5DE66C086D63B98C24D53580E12C253BE40A
+// LINT_TAG D4005B1B1531EA10F8CF2B680587785A8EED80FE8937CE543B852390054B7489
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ public class GtCommToCritRequestDTO extends BaseRequestDTO{
      private long gtCommToCritPk;
      private boolean isNew;
      private boolean isDeleting;
+     private String origBusinessUnit;
 
     public GtCommToCritRequestDTO() {
     }
@@ -93,6 +94,12 @@ public class GtCommToCritRequestDTO extends BaseRequestDTO{
     public void setCritCodeDesc(String critCodeDesc) {
         this.critCodeDesc = critCodeDesc;
     }
-     
-     
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 }
