@@ -1,4 +1,4 @@
-// LINT_TAG 17DAD7F2178B929AAE03E30959F7FE6A071E144E578B7C06E7F34A83212E424D
+// LINT_TAG 7E85A4D8995257EF3E4B124949852CFD96AD0229772CD848C2B304B49E39F09E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -267,6 +267,7 @@ public class GTaskPlanTemplateService {
                 lowerRecord.setWhoModified(userInfo.getLoginId());
                 lowerRecord.setTaskDesc(currentTaskCode.getTaskDesc());
                 lowerRecord.setTaskPlanMtsn(handleMemoTextForSaveOrUpdateTaskPlanLower(lowerRecord, currentTaskCode, req));
+                lowerRecord.setOrigBusinessUnit(currentTaskCode.getBusinessUnit());
                 if (!"T".equals(relation.getIsUpdating()) && (req.isIsNew() || req.isMultipleInsert())) {
                     ZNextId gTaskPlanTemplateLowerNext = null;
                     gTaskPlanTemplateLowerNext = gTaskPlanTemplateDAO.getNext("G_TASK_PLAN_TEMPLATE_LOWER", lowerRecord.getBusinessUnit(), "TEMPLATE_LLSN");

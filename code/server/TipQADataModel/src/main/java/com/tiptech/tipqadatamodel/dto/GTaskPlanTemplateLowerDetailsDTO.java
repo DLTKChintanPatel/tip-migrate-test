@@ -1,5 +1,9 @@
-// LINT_TAG DE7F4F7D0F7FC39C0AAEE4605B68234334DA94C5EDAE41FAA319780C62358CB4
+// LINT_TAG E2005BB7E4B0C00ECD67968E33508873BDD91BB517D8B641EA15C52C2FD6C7A7
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
+import org.springframework.beans.BeanUtils;
 
 import java.util.Date;
 
@@ -20,6 +24,7 @@ public class GTaskPlanTemplateLowerDetailsDTO {
      private String riskAssessmentReq;
      private String isUpdating;
      private String taskApprovalRequired;
+     private String origBusinessUnit;
 
     public GTaskPlanTemplateLowerDetailsDTO() {
     }
@@ -40,6 +45,14 @@ public class GTaskPlanTemplateLowerDetailsDTO {
         this.header = (element[12] == null) ? "F" : (String) element[12];
         this.riskAssessmentReq = (element[13] == null) ? "F" : (String) element[13];
         this.taskApprovalRequired = ( element[14] == null) ? "F" : (String) element[14];
+    }
+    
+    public GTaskPlanTemplateLowerDetailsDTO(GTaskPlanTemplateLower gTaskPlanTemplateLower, GTaskCode gTaskCode) {
+        BeanUtils.copyProperties(gTaskPlanTemplateLower, this);
+        this.taskCompletion = gTaskCode.getTaskPlanCompletion();
+        this.header = gTaskCode.getHeader();
+        this.riskAssessmentReq = gTaskCode.getRiskAssesmentRequired();
+        this.taskApprovalRequired = gTaskCode.getTaskApprovalRequired();
     }
 
     public String getRiskAssessmentReq() {
@@ -168,5 +181,13 @@ public class GTaskPlanTemplateLowerDetailsDTO {
 
     public void setTaskApprovalRequired(String taskApprovalRequired) {
         this.taskApprovalRequired = taskApprovalRequired;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }
