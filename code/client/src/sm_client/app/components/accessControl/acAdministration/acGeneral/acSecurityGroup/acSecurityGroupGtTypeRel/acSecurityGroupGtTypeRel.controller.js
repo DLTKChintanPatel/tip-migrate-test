@@ -1,4 +1,4 @@
-// LINT_TAG A498482F801F1655F767A58714FDEA14F8C40EDD6F7CEB8BA569CAB88F2CDD56
+// LINT_TAG 771E28E86CDDDFE1C77FB4643746E4174E1B77C63A89F4C407658FEE00DF7A7E
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -388,7 +388,12 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                 }
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
             } else {
-                let warningMessage = this.vari[0].WARN_ENTER_VALID_STOCK_ROOM;
+                let warningMessage;
+                if (this.isNullOrEmptyString(data[i].gtype)) {
+                    warningMessage = this.vari[0].WARN_ENTER_VALID_GT_TYPE;
+                } else {
+                    warningMessage = this.vari[0].WARN_ENTER_VALID_STOCK_ROOM;
+                }
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 exists = true;
                 this.setParamOnError();

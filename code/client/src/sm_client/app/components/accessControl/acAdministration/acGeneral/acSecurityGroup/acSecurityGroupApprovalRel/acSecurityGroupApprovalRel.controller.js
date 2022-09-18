@@ -1,4 +1,4 @@
-// LINT_TAG 1A9F039D14C6B1828CF8C471308388C83559686CB0616C5589F0C5833C04A8B5
+// LINT_TAG 2B2054DC03C4FC5C9B93199C35553FA5D384B50A053069BF8B7C04B6FB6D32BB
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -295,6 +295,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openApprovalGroupFindForm(${options.rowIndex})">`;

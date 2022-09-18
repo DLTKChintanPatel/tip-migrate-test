@@ -1,4 +1,4 @@
-// LINT_TAG 88E2B8EB54ED1DA1B7FD3E600F4CFFFA508FFEFC5BCCA2ADFD71C86BAAEFB89A
+// LINT_TAG F36F93E43B10AC72A7B9C663DD6D73125DB210600B5D72F3A763BFEF7AA17308
 'use strict';
 import $log from 'hlog';
 
@@ -105,6 +105,13 @@ class acSecurityGroupChTypeRelService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

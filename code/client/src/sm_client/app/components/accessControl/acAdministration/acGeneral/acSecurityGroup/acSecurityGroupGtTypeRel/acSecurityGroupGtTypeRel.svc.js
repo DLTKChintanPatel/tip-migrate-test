@@ -1,4 +1,4 @@
-// LINT_TAG D095262C3B216799266099A38B611037493E16823511AC0824D2025124F87F41
+// LINT_TAG A925F8FF252CB922D0F1A4B858BED5B6D8FF3CD6E27505A9198FC688058B6621
 'use strict';
 import $log from 'hlog';
 
@@ -42,6 +42,13 @@ class acSecurityGroupGtTypeRelService {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

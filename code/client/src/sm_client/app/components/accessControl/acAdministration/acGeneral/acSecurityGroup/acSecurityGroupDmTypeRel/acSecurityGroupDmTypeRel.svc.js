@@ -1,4 +1,4 @@
-// LINT_TAG A5BCA66EE1C7757CEE478BA2BBE920727E079138DB2E727D00C9A014ECD10A37
+// LINT_TAG ED608E982B122206FF6F66F82C94C6E7D20BCFDCA6E88C819221DB1631545132
 'use strict';
 import $log from 'hlog';
 
@@ -90,6 +90,13 @@ class acSecurityGroupDmTypeRelService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }
