@@ -1,4 +1,4 @@
-// LINT_TAG 2E18A19AE2FA0AAD2A02350832A9D4C7AB7ECEA95A36AD15071C740E8F4DB481
+// LINT_TAG A5BCA66EE1C7757CEE478BA2BBE920727E079138DB2E727D00C9A014ECD10A37
 'use strict';
 import $log from 'hlog';
 
@@ -18,7 +18,7 @@ class acSecurityGroupDmTypeRelService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'dmTypeDesc' ? 'dmTypeDesc' : null,
+                "dataField":    'dmTypeDesc',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -70,14 +70,14 @@ class acSecurityGroupDmTypeRelService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
