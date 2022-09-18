@@ -1,4 +1,4 @@
-// LINT_TAG A08AC41D2F1A82FD3443A212E5846155E6BA7FAF2E0E3657E8068710160D00AC
+// LINT_TAG 9CCE1535A03A19F214656629242A5B18C02AFF6A047BF69D3A6F60E48DB19FE9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -80,6 +80,9 @@ public class ApqTypeService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+
+    @Autowired
+    private GTaskPlanTemplateDAO gTaskPlanTemplateDAO;
 
     @Autowired
     private ApqProcessReportDAO apqProcessReportDAO;
@@ -303,8 +306,8 @@ public class ApqTypeService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getApqTypeTaskPlanTempRelRecord().getBusinessUnit());
         ApqTaskPlanTmplt newRecord = new ApqTaskPlanTmplt();
         BeanUtils.copyProperties(request.getApqTypeTaskPlanTempRelRecord(), newRecord);
+        ApqTaskPlanTmplt existingRecord = apqTypeDAO.getApqTypeTaskPlanTempRel(request.getApqTypeTaskPlanTempRelRecord().getApqType(), request.getApqTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
         if (request.getApqTypeTaskPlanTempRelRecord().getApqTypeTaskPlanTmpltPk() == 0) {
-            ApqTaskPlanTmplt existingRecord = apqTypeDAO.getApqTypeTaskPlanTempRel(request.getApqTypeTaskPlanTempRelRecord().getApqType(), request.getApqTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
             if (existingRecord != null) {
                 response.setMessage("DUPLICATE_APQ_TYPE_TO_TASK_PLAN_TEMP_REL");
                 return response;
@@ -313,6 +316,16 @@ public class ApqTypeService {
             response.setMessage("APQ_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
             return response;
         }
+        if (!isNull(existingRecord) && utilService.isDuplicateBasedOnPk(existingRecord.getApqTypeTaskPlanTmpltPk(), newRecord.getApqTypeTaskPlanTmpltPk())) {
+            response.setMessage("DUPLICATE_APQ_TYPE_TO_TASK_PLAN_TEMP_REL");
+            return response;
+        }
+        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(businessUnitList, newRecord.getTemplateName(), 0, "A");
+        if (isNull(gTaskPlanTemplateUpper)) {
+            response.setMessage("PLEASE_ENTER_VALID_TASK_PLAN_TEMP");
+            return response;
+        }
+        newRecord.setOrigBusinessUnit(gTaskPlanTemplateUpper.getBusinessUnit());
         apqTypeDAO.saveOrUpdate(newRecord);
         ApqTypeTaskPlanTempRelDTO dto = apqTypeDAO.getApqTypeTaskPlanTempRelWithDetail(request.getApqTypeTaskPlanTempRelRecord().getApqType(), request.getApqTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
         response.setApqTypeTaskPlanTempRelRecord(dto);

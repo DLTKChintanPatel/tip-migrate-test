@@ -7,6 +7,7 @@ public class ApqTaskPlanTmplt extends DomainBase {
     private String apqType;
     private String templateName;
     private String businessUnit;
+    private String origBusinessUnit;
 
     public long getApqTypeTaskPlanTmpltPk() {
         return apqTypeTaskPlanTmpltPk;
@@ -38,5 +39,13 @@ public class ApqTaskPlanTmplt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }
