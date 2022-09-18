@@ -1,10 +1,11 @@
-// LINT_TAG 698F136C6F12FA85F9CA3F5F77649A3FEEF35DEDA3FF136FF849209491261A5D
+// LINT_TAG 925E1B6AC3BCE80D61835E5175AEA9B44BE7D89143D7114584253A5ABED3D2C7
 package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
@@ -28,7 +29,9 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.CriteriaUpdate;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.security.SecureRandom;
 import java.sql.SQLException;
@@ -644,6 +647,25 @@ public class UserDAO extends BaseDAO {
         criteria.set(root.get("dateModified"), dateUtils.getCurrentUTCDate());
         session.createQuery(criteria).executeUpdate();
 
+    }
+
+    public List<String> getLoginIdList(Session session, List<String> loginIds, String businessUnit) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<String> criteria = builder.createQuery(String.class);
+        Root<AcIds> acIdsRoot = criteria.from(AcIds.class);
+        Root<AcIdsBum> acIdsBumRoot = criteria.from(AcIdsBum.class);
+        
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(acIdsRoot.get("loginid")).value(loginIds));
+        predicates.add(builder.equal(acIdsRoot.get("loginid"), acIdsBumRoot.get("loginid")));
+        predicates.add(builder.equal(acIdsBumRoot.get("businessUnit"), businessUnit));
+        
+        criteria.select(acIdsRoot.get("loginid")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).getResultList();
     }
     
 }
