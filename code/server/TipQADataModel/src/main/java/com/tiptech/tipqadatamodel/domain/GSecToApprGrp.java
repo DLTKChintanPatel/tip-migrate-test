@@ -1,4 +1,4 @@
-// LINT_TAG 3597BF530DC486DF1EBFB454F5BBC5DA72F11B3A33E0BC3624AB791CE72C0506
+// LINT_TAG EDFCCFD219C843076A0EB32CE4B552EA93123FD3CEF7ADCC98A2315D0383ED86
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -26,6 +26,7 @@ public class GSecToApprGrp  extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
+    private String origBusinessUnit;
 
     public GSecToApprGrp() {
     }
@@ -82,6 +83,14 @@ public class GSecToApprGrp  extends DomainBase {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }
 
