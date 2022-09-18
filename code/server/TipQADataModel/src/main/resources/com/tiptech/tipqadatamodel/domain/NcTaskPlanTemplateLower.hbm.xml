@@ -71,6 +71,11 @@
     <property name="assignTo" type="string">
       <column length="8" name="ASSIGN_TO"/>
     </property>
+    <property name="origBusinessUnit" type="string">
+      <column name="ORIG_BUSINESS_UNIT" length="3">
+        <comment>The Business Unit Task Code originates from.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

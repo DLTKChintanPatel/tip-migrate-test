@@ -1,4 +1,4 @@
-// LINT_TAG 9B3384DD20D63FF658A31EA4C267FCA63B72E7458489F4E1A8B04EC99D66C297
+// LINT_TAG 189D523B2205BF4E5636E928939572B322DB822FE19CE7C8CBF866BEB786C0F5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -526,6 +526,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                 }
                 NcTaskPlanTemplateLower ncTaskPlanTemplateLower = new NcTaskPlanTemplateLower();
                 PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), ncTaskPlanTemplateLower);
+                ncTaskPlanTemplateLower.setOrigBusinessUnit(ncTaskCodeData.getBusinessUnit());
 //                if(memo Text updateRelation){
                 ncTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("NC", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), 0L));
 //                }

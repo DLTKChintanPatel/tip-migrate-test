@@ -1,4 +1,4 @@
-// LINT_TAG 23562E9D93FF717080F63D8AB6ABE89CCE4C0F09B7BEF0E8CF38930880A2E2AB
+// LINT_TAG 8E7EB284CB44BBB59C78D969EE8523F06ED29ACFA38B4F383FD44C4C4CD82DE5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3550,6 +3550,7 @@ public class CorrectiveActionService extends BaseDAO {
 //                }
                 CaTaskPlanTemplateLower caTaskPlanTemplateLower = new CaTaskPlanTemplateLower();
                 copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
+                caTaskPlanTemplateLower.setOrigBusinessUnit(caCodeData.getBusinessUnit());
 //                if(memo Text updateRelation){
                 caTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("CA", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), 0L));
 //                }
