@@ -1,4 +1,4 @@
-// LINT_TAG 4C3F9A91FC2384117C991CB941B31DEE5DAEBF5A0C4570E0FA155A93FA1524FC
+// LINT_TAG 61C5F5B064C963058ADC5B5156E694437ED98A17F1F64EDF9496A907092F2C07
 'use strict';
 import $log from 'hlog';
 
@@ -81,9 +81,9 @@ class ncTaskPlanTemplateResultService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'assignTo',
-                "caption":      lang.ASSIGNED_TO
+                "alignment": 'center',
+                "dataField": 'assignTo',
+                "caption":   lang.ASSIGNED_TO
             },
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG D07D5B2E62C0CE38972AE54EA2DF43ACB14014CF89226DEDE5693E079DDD2985
+// LINT_TAG 48CF329C18005060D9D2E3008C5561BB01984AFE69AACC5457BB9C28D83D8666
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -751,7 +751,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 });
                 promiseList.push(promise);
             }
-            recordData.businessUnit = self.userData.businessUnit;            
+            recordData.businessUnit = self.userData.businessUnit;
         });
         Promise.all( promiseList ).then( function () {
             self.saveNctaskCodeTemplateData(data);
