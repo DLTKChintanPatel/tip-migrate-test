@@ -1,4 +1,4 @@
-// LINT_TAG DF42878F1C5D97C4C34A59775D552E46A07CF66A8A37774F0E538BAF07C6E5EE
+// LINT_TAG DD40AB0037E9DF79C3B26E04C0C3654D763F83BA1E4C77847AF3E0B976F832FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -464,9 +464,10 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                         self.findDmTaskCodes(options.data.taskCode);
                                     }
                                 });
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:20px; padding-right:6px" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         } else {
@@ -620,7 +621,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     dmTaskCodeFindFormGridClickOK(data) {
         angular.element("#dmTaskCodeQuery").modal('hide');
-        if (this.insertMultiple) {
+        if (this.insertMultiple && this.isValidForMultipleInsert(data)) {
             this.insertMultiple = false;
             this.prepareMultiSelectDataForSaving(data);
         } else {
@@ -848,6 +849,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.changeSelectedRow();
         this.domain.relationRecordEdited = true;
         this.domain.newRecord = true;
+        this.refreshDataGrid();
     }
 
     getSelectedRow() {
@@ -1117,6 +1119,21 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 this.dmTaskCodeFindFormGridClickOK(data.data.dmTaskCodeList);
             }
         });
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+
+        let exist = relationList.some(item => this.gridListData.some(item2 => item2.taskCode == item.taskCode));
+        if (exist) {
+            let warningMessage = this.vari[0].A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
     }
 }
 
