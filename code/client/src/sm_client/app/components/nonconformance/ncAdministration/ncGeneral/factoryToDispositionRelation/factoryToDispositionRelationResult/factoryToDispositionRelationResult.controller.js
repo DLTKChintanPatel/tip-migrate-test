@@ -1,4 +1,4 @@
-// LINT_TAG 559ED7932CDCAEBD73AD848E45E60558ECEDB7F41F9A2F707C23C59729A6F9C6
+// LINT_TAG 4874A7257C5963172F8FB26FDF461C036E777E61885838E0095F8F5BCED8F912
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -183,7 +183,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
     saveDispCommentRelation() {
         let data = [];
         let param = {
-            "ncStdDspToFctPk": 0,
+            "ncStdDspToFctPk": this.selectedRelation.ncStdDspToFctPk,
             "uniquesn":        this.selectedRelation.uniquesn ? this.selectedRelation.uniquesn : 0,
             "shortDesc":       this.selectedRelation.shortDesc,
             "businessUnit":    this.selectedRelation.businessUnit
@@ -391,14 +391,11 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             this.dispCommentNotes = data.memoText;
             this.dispCommentAttachSettings.attachmentGrp = data[0].attachmentGrp;
             this.relationDataEdited = true;
-            this.relationNewRecord = true;
         }
     }
     //Find Form End
 
     saveFactoryToDispositionRel(data) {
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
 
         let params = {
@@ -424,7 +421,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                 }
                 if (!exists) {
                     var FactoryDispRel = {
-                        "ncStdDspToFctPk":  0,
+                        "ncStdDspToFctPk":  data[i].ncStdDspToFctPk ? data[i].ncStdDspToFctPk : 0,
                         "factoryCode":      this.domain.selectedFactory.factoryCode,
                         "uniquesn":         data[i].uniquesn,
                         "shortDesc":        data[i].shortDesc,
@@ -441,18 +438,14 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_DISP_COMMENT_REL_EXIST;
                     angular.element('#factoryToDispCommentRelWarningModal').modal('show');
-                    if (data[i].ncStdDspToFctPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectDispCommentFindForm = false;
-                    }
+                    this.multiSelectDispCommentFindForm = false;
+                    break;
                 }
                 params.factoryCode = this.domain.selectedFactory.factoryCode;
             } else {
                 exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_DISP_COMMENT;
                 angular.element('#factoryToDispCommentRelWarningModal').modal('show');
-                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -465,17 +458,14 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                         angular.element('#factoryToDispCommentRelWarningModal').modal('show');
                         if (this.oldRecord.ncStdDspToFctPk != 0) {
                             this.loadFactoryToDispositionData();
+                            this.clearFlags();
                         }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#factoryToDispCommentRelWarningModal').modal('show');
                     }
                 } else {
-                    if (this.multiSelectDispCommentFindForm) {
-                        this.relationDataEdited = false;
-                        this.relationNewRecord = false;
-                        this.multiSelectDispCommentFindForm = false;
-                    }
+                    this.clearFlags();
                     // this.selectedRelation.textEdited = false;
                     this.factoryToDispositionRelationGridData = result.data.factoryDispositionData;
                     getGridInstance(this.gridListContainer).refresh();
@@ -484,10 +474,12 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         }
     }
 
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+    clearFlags() {
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectDispCommentFindForm = false;
     }
+
     getCurrentDate() {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);

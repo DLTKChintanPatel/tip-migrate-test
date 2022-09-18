@@ -1,4 +1,4 @@
-// LINT_TAG B03ED75DCE28581CD38851900BE169302264E956B202FCDB9D034E60F426D850
+// LINT_TAG 5E08562F7076B71DEB62656604BBF90E691F0AAE0A3D748ABDF13BC47EF1DFE4
 'use strict';
 
 import $log from 'hlog';
@@ -177,6 +177,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridLoginIdFindForm(${options.rowIndex})">`;
@@ -231,7 +232,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
         angular.element('#loginIdQuery').modal('hide');
         if (this.selectMultipleRelation) {
             if (selectedRows && selectedRows.length > 0) {
-                let exist = selectedRows.some(item => this.originalLoginIdApprovalGridData.some(item2 => item2.loginid == item.loginid));
+                let exist = selectedRows.some(item => this.originalLoginIdApprovalGridData.some(item2 => item2.loginid == item.loginId));
                 let relationList = [];
                 if (exist) {
                     let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_APPROVAL_RELATION;

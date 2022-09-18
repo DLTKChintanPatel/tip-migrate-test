@@ -1,4 +1,4 @@
-// LINT_TAG D9AE6ABEC9F4E129E28565E4AA0C7CCC527F201ED2D613F3ADFA6339428397F4
+// LINT_TAG A29B6B4696DE515CA5BA87F46741A5C31BA23E1CCCE8E860C663717E30B724C7
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -162,7 +162,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
     saveDefectDataRelation() {
         let data = [];
         let param = {
-            "gprocessToDefectRelPk": 0,
+            "gprocessToDefectRelPk": this.selectedRelation.gprocessToDefectRelPk,
             "defectCode":            this.selectedRelation.defectCode ? this.selectedRelation.defectCode.toUpperCase() : null,
             "businessUnit":          this.selectedRelation.businessUnit
         };
@@ -309,6 +309,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridDefectCodeFindForm(${options.rowIndex})">`;
@@ -378,15 +379,11 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.domain.recordEdited = true;
-            this.relationNewRecord = true;
         }
     }
     //Find Form End
 
     saveProcessToDefectRel(data) {
-        this.relationDataEdited = false;
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
 
         let params = {
@@ -412,7 +409,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                 }
                 if (!exists) {
                     var ContractLocationRel = {
-                        "gprocessToDefectRelPk": 0,
+                        "gprocessToDefectRelPk": data[i].gprocessToDefectRelPk ? data[i].gprocessToDefectRelPk : 0,
                         "processCode":           this.domain.selectedProcess.processCode,
                         "defectCode":            data[i].defectCode,
                         "whoModified":           this.userData.loginId,
@@ -425,18 +422,14 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_PROCESS_TO_DEFECT_REL_EXIST;
                     angular.element('#processToDefectRelWarningModal').modal('show');
-                    if (data[i].gprocessToDefectRelPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectDefectFindForm = false;
-                    }
+                    this.multiSelectDefectFindForm = false;
+                    break;
                 }
                 params.processCode = this.domain.selectedProcess.processCode;
             } else {
                 exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
                 angular.element('#processToDefectRelWarningModal').modal('show');
-                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -449,23 +442,14 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                         angular.element('#processToDefectRelWarningModal').modal('show');
                         if (this.oldRecord.gprocessToDefectRelPk != 0) {
                             this.loadProcessToDefectData();
+                            this.clearFlags();
                         }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#processToDefectRelWarningModal').modal('show');
                     }
-                    if (!this.multiSelectProgramFindForm) {
-                        this.setParamOnError();
-                    }
                 } else {
-                    if (this.multiSelectDefectFindForm) {
-                        this.relationDataEdited = false;
-                        this.relationDataEdited = false;
-                        this.relationNewRecord = false;
-                        this.multiSelectDefectFindForm = false;
-                    } else {
-                        this.domain.recordEdited = false;
-                    }
+                    this.clearFlags();
                     this.processToDefectRelationGridData = result.data.processDefectData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
@@ -473,10 +457,11 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         }
     }
 
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+    clearFlags() {
+        this.relationDataEdited = false;
+        this.domain.recordEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectDefectFindForm = false;
     }
     getCurrentDate() {
         let currentDate = new Date();
