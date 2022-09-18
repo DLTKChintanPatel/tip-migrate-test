@@ -1,4 +1,4 @@
-// LINT_TAG E9E4C0E71DEB915C3F12D0AD0EED60411EAF9E4176D33E06E8372590B0D32B7E
+// LINT_TAG 81BE8414114F1B3F7D230F37E2DA2EB6ABAD3D2A9371CE7F73DA4329C6AAFDD1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3402,12 +3402,11 @@ public class CommonCodeMaintService {
 
     public LocCodeBinRelResponseDTO locCodeBinRelList(LocCodeBinRelListRequestDTO request) {
         LocCodeBinRelResponseDTO response = new LocCodeBinRelResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GLocToBinLocRel> relation = gLocationCodeDAO.getLocationCodeToBinRel(request.getLocationCode(), request.getBusinessUnit());
         for(GLocToBinLocRel temp : relation) {
             LocCodeBinRelDTO record = new LocCodeBinRelDTO();
             copyProperties(temp, record);
-            GBinLocationCodes binCode = gBinLocationCodesDAO.getBinLocationCode(temp.getBinLocationCode(), businessUnits);
+            GBinLocationCodes binCode = gBinLocationCodesDAO.getBinLocation(temp.getBinLocationCode(), temp.getOrigBusinessUnit());
             record.setDescription(binCode.getBinLocationCodeDesc());
             response.addLocToBinLocRel(record);
         }
