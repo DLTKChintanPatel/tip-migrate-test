@@ -1,5 +1,5 @@
 
-// LINT_TAG 34C269CD40AEA2B6CA6D25ACE6DACB5136B9920A2F8002DC87644DC91DAECFDF
+// LINT_TAG 6EB60730FF168322D134C89042487E923A74CAB3FC2AC2CE8BD49849C9F717D4
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -429,6 +429,10 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     }
 
     saveCaCodeData() {
+        if (!this.isValidToSave()) {
+            return;
+        }
+
         saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
             let data = [];
             let param = {
@@ -592,6 +596,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsReadOnlyforBU) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridCaCodeFindForm(${options.rowIndex})">`;
@@ -713,6 +718,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.LocationGridkey.businessUnit = this.userData.businessUnit;
             this.LocationGridkey.codeEdited = true;
+            this.LocationGridkey.origBusinessUnit = data.businessUnit;
             this.selectedCaCode = this.LocationGridkey;
             this.domain.caCodeDataEdited = true;
             this.templateNameNewRecord = true;
@@ -721,7 +727,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
 
     caCodeFindFormGridMutipleClickOK(data) {
         angular.element('#caCodeQuery').modal('hide');
-        if (this.multiSelectCaCodeFindForm) {
+        if (this.multiSelectCaCodeFindForm && this.isValidForMultipleInsert(data)) {
             this.saveCaCodeTemplateData(data, true);
         }
     }
@@ -893,6 +899,41 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    isValidToSave() {
+        if (this.isNullOrEmptyString(this.selectedCaCode.correctCode)) {
+            this.warningMessage = this.vari[0].ENTER_VALID_CORRECTIVE_ACTION_CODE;
+            angular.element('#caCodeDataWarningModal').modal('show');
+            return false;
+        }
+
+        if (this.templateCaCodeGridData.map(item => {
+            return item.correctCode;
+        }).indexOf(this.selectedCaCode.correctCode) != this.templateCaCodeGridData.map(item => {
+            return item.correctCode;
+        }).lastIndexOf(this.selectedCaCode.correctCode)) {
+            this.warningMessage = this.vari[0].DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST;
+            angular.element('#caCodeDataWarningModal').modal('show');
+            return false;
+        }
+
+        return true;
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+
+        let exist = relationList.some(item => this.templateCaCodeGridData.some(item2 => item2.correctCode == item.correctCode));
+        if (exist) {
+            this.warningMessage = this.vari[0].DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST;
+            angular.element('#caCodeDataWarningModal').modal('show');
+            return false;
+        }
+
+        return true;
     }
 }
 
