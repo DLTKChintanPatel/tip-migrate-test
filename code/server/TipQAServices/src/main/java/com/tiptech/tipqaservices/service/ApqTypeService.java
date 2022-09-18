@@ -1,4 +1,4 @@
-// LINT_TAG 7FDDEAFF68184A2AED73D7836CBDAA5310A6A75BB1866B6773F1D79E1AA8EBE3
+// LINT_TAG A08AC41D2F1A82FD3443A212E5846155E6BA7FAF2E0E3657E8068710160D00AC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -230,7 +230,7 @@ public class ApqTypeService {
             response.setMessage("APQ_TYPE_APPR_GROUP_REL_NOT_FOUND");
             return response;
         }
-        if (!isNull(existingRecord) && approvalRecord.getApqApprovalsPk() != existingRecord.getApqApprovalsPk()) {
+        if (!isNull(existingRecord) && utilService.isDuplicateBasedOnPk(existingRecord.getApqApprovalsPk(), approvalRecord.getApqApprovalsPk())) {
             response.setMessage("DUPLICATE_APQ_TYPE_TO_APPR_GROUP_REL");
             return response;
         }
@@ -267,6 +267,8 @@ public class ApqTypeService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         ApqTypeRptTypeRel existingRecord = apqTypeDAO.getApqReportType(request.getApqTypeReportTypeRelRecord().getApqType(), request.getApqTypeReportTypeRelRecord().getApqRptType(), businessUnitList);
         if (existingRecord != null && existingRecord.getApqTypeRptTypeRelPk() != request.getApqTypeReportTypeRelRecord().getApqTypeRptTypeRelPk()){
+            //When user changes report type of existing relation and then changes it back to previous report type and saves it, then application shouldn't show duplicate warning message
+            //For this reason primary key comparison is added here
             response.setMessage("DUPLICATE_REPORT_TYPE_RELATION");
             return response;
         }
