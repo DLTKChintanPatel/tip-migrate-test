@@ -1,4 +1,4 @@
-// LINT_TAG 189D523B2205BF4E5636E928939572B322DB822FE19CE7C8CBF866BEB786C0F5
+// LINT_TAG DF7254C5B9D7A14EFADFE649FB043055353C1305011A1D4369545BCDC8CA00E8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -132,6 +132,7 @@ import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -258,6 +259,11 @@ public class NonconformanceGeneralService extends BaseDAO {
                 session.close();
             }
         }
+
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
+        }
+        
         ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
         contractListRequestDTO.setContract(request.getContract());
         contractListRequestDTO.setBusinessUnit(request.getBusinessUnit());
@@ -342,6 +348,10 @@ public class NonconformanceGeneralService extends BaseDAO {
             if (session != null) {
                 session.close();
             }
+        }
+
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
         }
 
         ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
@@ -444,6 +454,11 @@ public class NonconformanceGeneralService extends BaseDAO {
                 session.close();
             }
         }
+
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
+        }
+
         DefectLocationListRequestDTO defectLocationListRequestDTO = new DefectLocationListRequestDTO();
         defectLocationListRequestDTO.setDefectLocation(request.getDefectLocation());
         defectLocationListRequestDTO.setBusinessUnit(request.getBusinessUnit());
@@ -671,6 +686,10 @@ public class NonconformanceGeneralService extends BaseDAO {
             }
         }
 
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
+        }
+
         DefectListRequestDTO defectListRequestDTO = new DefectListRequestDTO();
         defectListRequestDTO.setDefectCode(request.getDefectCode());
         defectListRequestDTO.setBusinessUnit(request.getBusinessUnit());
@@ -771,6 +790,10 @@ public class NonconformanceGeneralService extends BaseDAO {
             }
         }
 
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
+        }
+
         FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
         factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
         factoryListRequestDTO.setBusinessUnit(request.getBusinessUnit());
@@ -856,6 +879,10 @@ public class NonconformanceGeneralService extends BaseDAO {
             if (session != null) {
                 session.close();
             }
+        }
+
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
         }
 
         FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
@@ -960,6 +987,11 @@ public class NonconformanceGeneralService extends BaseDAO {
                 session.close();
             }
         }
+
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
+        }
+
         ProcessListRequestDTO processListRequestDTO = new ProcessListRequestDTO();
         processListRequestDTO.setProcessCode(request.getProcessCode());
         processListRequestDTO.setBusinessUnit(request.getBusinessUnit());
@@ -1061,6 +1093,11 @@ public class NonconformanceGeneralService extends BaseDAO {
                 session.close();
             }
         }
+
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
+        }
+
         ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
         programListRequestDTO.setProgramCode(request.getProgramCode());
         programListRequestDTO.setBusinessUnit(request.getBusinessUnit());
@@ -1162,6 +1199,10 @@ public class NonconformanceGeneralService extends BaseDAO {
             }
         }
 
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
+        }
+
         ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
         projectListRequestDTO.setProject(request.getProject());
         projectListRequestDTO.setBusinessUnit(request.getBusinessUnit());
@@ -1217,8 +1258,8 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(NcProgramToLogin rel : request.getNcProgramToLoginRel()) {
-                AcIds loginIdData = userDAO.getAcIds(session, rel.getLoginid());
-                if (!isNull(loginIdData)) {
+                List<String> loginIdList = userDAO.getLoginIdList(session, Collections.singletonList(rel.getLoginid()), rel.getBusinessUnit());
+                if (!loginIdList.isEmpty()) {
                     // need to check for existing relation
                     List<NcProgramToLogin> duplicateCheck =  nonconformanceGeneralDAO.validateProgramNcrData(session, rel.getProgramCode(), rel.getLoginid(), rel.getNcProgramToLoginPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
                     if(duplicateCheck != null && duplicateCheck.size() > 0){
@@ -1247,13 +1288,16 @@ public class NonconformanceGeneralService extends BaseDAO {
                 session.close();
             }
         }
+        
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
+        }
 
         ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
         programListRequestDTO.setProgramCode(request.getProgramCode());
         programListRequestDTO.setBusinessUnit(request.getBusinessUnit());
         programListRequestDTO.setQueryLbu(request.getQueryLbu());
         response = getProgramNcrApprovalData(programListRequestDTO);
-
         return response;
     }
 
@@ -1304,8 +1348,8 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(NcProLog rel : request.getNcProjectToLoginRel()) {
-                AcIds loginIdData = userDAO.getAcIds(session, rel.getLoginid());
-                if (!isNull(loginIdData)) {
+                List<String> loginIdList = userDAO.getLoginIdList(session, Collections.singletonList(rel.getLoginid()), rel.getBusinessUnit());
+                if (!loginIdList.isEmpty()) {
                     // need to check for existing relation
                     List<NcProLog> duplicateCheck =  nonconformanceGeneralDAO.validateProjectNcrData(session, rel.getNcProject(), rel.getLoginid(), rel.getNcProLogPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
                     if(duplicateCheck != null && duplicateCheck.size() > 0){
@@ -1333,6 +1377,10 @@ public class NonconformanceGeneralService extends BaseDAO {
             if (session != null) {
                 session.close();
             }
+        }
+
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
         }
 
         ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
@@ -1435,6 +1483,10 @@ public class NonconformanceGeneralService extends BaseDAO {
             if (session != null) {
                 session.close();
             }
+        }
+
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
         }
 
         FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
