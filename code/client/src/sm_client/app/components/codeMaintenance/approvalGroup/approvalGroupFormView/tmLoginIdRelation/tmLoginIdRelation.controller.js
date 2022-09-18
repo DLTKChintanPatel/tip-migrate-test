@@ -1,4 +1,4 @@
-// LINT_TAG ECA43911CBB68F9007BBF2386516BC4B2624A582B8E45DDF5CC91E112E5E1377
+// LINT_TAG 33F3EA630FB367498553EF2851A349B1D6A2781E9414D2A28CEC8F48D4E00A04
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -89,7 +89,9 @@ class TmLoginIdRelationController extends ApprovalGroupController {
                     this.gridDataCopyBeforeInserting = angular.copy(this.tmLoginIdRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
-            });
+            }); 
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
     }
 
     initDefaultRow() {
@@ -461,6 +463,7 @@ class TmLoginIdRelationController extends ApprovalGroupController {
                     } else {
                         this.multiSelectFindForm = false;
                     }
+                    break;
                 }
                 params.approvalGroup = this.domain.currentSelectedRecord.approvalGroup;
             } else {
