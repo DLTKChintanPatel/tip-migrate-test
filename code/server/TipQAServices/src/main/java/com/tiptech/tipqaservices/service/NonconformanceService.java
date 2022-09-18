@@ -1,4 +1,4 @@
-// LINT_TAG 5554C3BA88AF6505C6416DB2F16C138F8B0933C7088A679B283FAB4F1C975D1C
+// LINT_TAG 3F7185E6B2B273AC916563C3400E6184CE9BABB88911D44F5348D78E13335C26
 
 package com.tiptech.tipqaservices.service;
 
@@ -6686,7 +6686,7 @@ public class NonconformanceService {
                     acIds.setCommentsText(null); 
                 }
             } else if((loginId.equals(loginId.toUpperCase()))) {
-                List<String> buList = businessUnitService.getChildParentBusinessUnitList(bu);
+                List<String> buList = businessUnitService.getBusinessUnitList(bu);
                 GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, loginId);
                 response.setAppGroup(gApprGroupsRecord);
                 if( isNull(gApprGroupsRecord) || !gApprGroupsRecord.getRStatus().equals("A") ){

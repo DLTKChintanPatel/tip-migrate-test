@@ -1,4 +1,4 @@
-// LINT_TAG 644F87FC0B15BBF10D095C7BE68B41E62C31DB65AB0F72B2F05CD61C4EF6911E
+// LINT_TAG 16CC893CD857ADF8C6EA4D6B8A6F8BEA1C8E873002B204429792F238BA61BF3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1107,7 +1107,7 @@ public class DMDocumentService {
         for(DmTypeToAprovals dmTypeToAproval:req.getDmTypeToAprovalsList()){
             dmTypeToAprovals = dmTypeDAO.getDmTypeToAprovals(req.getDmTypeCode(), dmTypeToAproval.getApprovalGroup(),
                     dmTypeToAproval.getBusinessUnit());
-            if (dmTypeToAprovals != null && dmTypeToAproval.getDmTypeToAprovalsPk() == 0) {
+            if (dmTypeToAprovals != null && utilService.isDuplicateBasedOnPk(dmTypeToAproval.getDmTypeToAprovalsPk(), dmTypeToAprovals.getDmTypeToAprovalsPk())) {
                 response.setMessage("DUPLICATE_APPROVALS_CODE");
                 return response;
             } else {
@@ -1115,6 +1115,11 @@ public class DMDocumentService {
                         dmTypeToAproval.getApprovalGroup());
                 if(isNullorEmpty(validInfo.getMessage())){
                     dmTypeToAproval.setDmTypeCode(req.getDmTypeCode());
+                    if(!isNull(validInfo.getAppGroup())) {
+                        dmTypeToAproval.setOrigBusinessUnit(validInfo.getAppGroup().getBusinessUnit());
+                    } else {
+                        dmTypeToAproval.setOrigBusinessUnit(userInfo.getBusinessUnit());
+                    }
                     dmTypeDAO.saveOrUpdateDmTypeToApprovals(dmTypeToAproval);
                     success = dmTypeToAproval.getDmTypeToAprovalsPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
                     response.setMessage(success);
