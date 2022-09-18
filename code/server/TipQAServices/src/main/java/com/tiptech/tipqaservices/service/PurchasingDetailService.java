@@ -1,4 +1,4 @@
-// LINT_TAG FE686B7AA06A1B4FD5E61F82E088328569CD247F17068C86735BC6A343804DB8
+// LINT_TAG 7937B483B3093FFD6EB26E8DFA1BCE6EDA6EE4B6A19B5FE77F1B3279773D7D32
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -140,7 +140,7 @@ public class PurchasingDetailService {
 
     public List<PurchasingDetailClauseListResponseDTO> getPurchasingDetailClauseCodeList(PurchasingDetailClauseListRequestDTO request) throws Exception {
         List<PurchasingDetailClauseListResponseDTO> response;
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
         response = purchasingDetailDao.getClauseCodes(businessUnits);
 
