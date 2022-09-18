@@ -1,7 +1,6 @@
-// LINT_TAG 671E1279C6723763D6B7040580536BC72C83468F3251DFA36F1FD71FFFB842F1
+// LINT_TAG CCAB90D391E7909B441B24D70D2D46A86E1ABDFB69601B19834AA84241FF6DC3
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningApprovalTypeDAO;
@@ -23,7 +22,6 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
-import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
@@ -207,9 +205,6 @@ public class ManufacturingPlanService {
     private DateUtils dateUtils;
     
     @Autowired
-    private AccessControlDAO accessControlDAO;
-    
-    @Autowired
     private GPlanningTypeDAO gPlanningTypeDAO;
     
     @Autowired
@@ -343,10 +338,7 @@ public class ManufacturingPlanService {
                 List<String> loginIds = gdProgramToLoginList.stream()
                         .map(item -> item.getLoginid())
                         .collect(Collectors.toList());
-                List<AcIds> acIds = accessControlDAO.getLoginIdRecords(loginIds);
-                List<String> existingLoginIds = acIds.stream()
-                        .map(item -> item.getLoginid())
-                        .collect(Collectors.toList());
+                List<String> existingLoginIds = userDAO.getLoginIdList(null, loginIds, request.getBusinessUnit());
                 
                 if(existingLoginIds.containsAll(loginIds)) {
                     Date currentDate = dateUtils.getCurrentUTCDate();
@@ -464,9 +456,7 @@ public class ManufacturingPlanService {
                 List<String> loginIds = gdProjectToLoginList.stream()
                         .map(item -> item.getLoginid())
                         .collect(Collectors.toList());
-                List<AcIds> acIds = accessControlDAO.getLoginIdRecords(loginIds);
-                List<String> existingLoginIds = acIds.stream().map(item -> item.getLoginid())
-                        .collect(Collectors.toList());
+                List<String> existingLoginIds = userDAO.getLoginIdList(null, loginIds, request.getBusinessUnit());
                 if(existingLoginIds.containsAll(loginIds)) {
                     Date currentDate = dateUtils.getCurrentUTCDate();
                     gdProjectToLoginList = gdProjectToLoginList.stream().map(item -> {
