@@ -1,4 +1,4 @@
-// LINT_TAG 81D84DCC0DDD30E86CE0653E8F1F36ECEEB9C3CE12EEE644C9F77A7D0FE3B1B6
+// LINT_TAG EC4716E2050167301665BD9B206A69B86B663553EA287CFDA7BAC6B7BA70DED3
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -286,6 +286,7 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openFindForm(${options.rowIndex})">`;
@@ -423,6 +424,7 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
         this.changeSelectedRow();
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
+        this.refreshDataGrid();
     }
 
     openDeleteConfirmModal() {

@@ -1,4 +1,4 @@
-// LINT_TAG 9885111C3DE64CF8805DBE2A2CD30026A6D3171C2FF3361A4D951D53B9B9DCE8
+// LINT_TAG 82E93C37A3AEBDD3734794A4A4469401CFCCA4EE940FD621E3D163DCED37841
 'use strict';
 import $log from 'hlog';
 
@@ -64,12 +64,12 @@ class dmDepartmentToApprovalRelationFormViewService {
                 "allowEditing": false,
                 "dataType":     'date'
             },
-            // {
-            //     "alignment":    'center',
-            //     "dataField":    'origBusinessUnit',
-            //     "caption":      lang.ORIGINATING_BUSINESS_UNIT,
-            //     "allowEditing": false,
-            // },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+            },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
