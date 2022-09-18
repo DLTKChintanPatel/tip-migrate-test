@@ -1,4 +1,4 @@
-// LINT_TAG 409E600DFD39087D844CAD03C05C57214989DB9CABB92D602FB97F3CF6CC8437
+// LINT_TAG 4C13ABCDC1C51D8DC5431DF11CBC0AA5DB5E5CA91FFBA7605E7AF86295B4B0F0
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -203,6 +203,7 @@ class dmCategoryController extends dmTypeController {
                                 }
                             });
                         if (self.domain.dmType.businessUnit == self.userData.businessUnit && !self.isScreenReadOnlyGrid) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openDmCategoryFormView(${options.rowIndex})">`;
@@ -355,6 +356,13 @@ class dmCategoryController extends dmTypeController {
                 "dataField":    'businessUnit',
                 "allowEditing": false,
                 "caption":      lang.BUSINESS_UNIT
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;
@@ -494,6 +502,7 @@ class dmCategoryController extends dmTypeController {
                 "dmTypeCode":       this.domain.dmType.dmTypeCode,
                 "businessUnit":     this.domain.dmType.businessUnit,
                 "dmCategory":       this.categoryDmTypeList[findIndex].dmCategory,
+                "origBusinessUnit": this.categoryDmTypeList[findIndex].origBusinessUnit
             };
             categorylist.push(category);
             if (this.isNullOrEmptyString(category.dmCategory)) {
@@ -597,6 +606,7 @@ class dmCategoryController extends dmTypeController {
             if (selectedRows != null && selectedRows[0] != null) {
                 this.categoryDmTypeList[this.selectedRelationIndex].dmCategory = selectedRows[0].dmCategory;
                 this.categoryDmTypeList[this.selectedRelationIndex].categoryDesc = selectedRows[0].dmCategoryDesc;
+                this.categoryDmTypeList[this.selectedRelationIndex].origBusinessUnit = selectedRows[0].businessUnit;
                 this.dataChangedInGrid();
             }
         } else {
@@ -652,6 +662,7 @@ class dmCategoryController extends dmTypeController {
                 } else {
                     if (data.data.dmCategoryList && data.data.dmCategoryList.length > 0) {
                         this.categoryDmTypeList[this.selectedRelationIndex].categoryDesc = data.data.dmCategoryList[0].dmCategoryDesc;
+                        this.categoryDmTypeList[this.selectedRelationIndex].origBusinessUnit = data.data.dmCategoryList[0].businessUnit;
                         this.invalidDMCategoryCode = false;
                     } else {
                         this.categoryDmTypeList[this.selectedRelationIndex].categoryDesc = "";
