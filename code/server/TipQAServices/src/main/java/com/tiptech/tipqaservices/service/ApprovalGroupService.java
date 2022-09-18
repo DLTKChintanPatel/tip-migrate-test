@@ -1,4 +1,4 @@
-// LINT_TAG BA637450526DFFC4A268902BFCE38B40F5C5246062D920A8C0FDFA0230B523C2
+// LINT_TAG FBD2734D646B9ECA46F047BEEAFAD93528761DD83353708BDB51F67289F8F117
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,6 +58,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -667,8 +668,10 @@ public class ApprovalGroupService {
         String modBy = userInfo.getLoginId();
         Date now = dateUtils.getCurrentUTCDate();
         for (int i = 0; i < req.getRelations().size(); i++) {
-            AcIds loginIdObj = accessControlDao.getLoginId(req.getRelations().get(i).getLoginid());
-            if (!isNull(loginIdObj)) {
+            List<String> loginIdList = userDAO.getLoginIdList(null, Collections.singletonList(req.getRelations().get(i).getLoginid()), 
+                    req.getRelations().get(i).getBusinessUnit());
+            if (!loginIdList.isEmpty()) {
+                AcIds loginIdObj = accessControlDao.getLoginId(req.getRelations().get(i).getLoginid());
                 if(isNullorEmpty(loginIdObj.getEmail()) || "F".equals(this.canLoginIdReceiveEmail(req.getAppliesToModule(), loginIdObj))) {
                     invalidLoginIds.add(loginIdObj.getLoginid());
                     response.setMessage("LOGIN_ID_NOT_CONFIGURED");
