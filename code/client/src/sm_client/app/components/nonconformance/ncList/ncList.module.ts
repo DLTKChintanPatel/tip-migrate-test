@@ -10,6 +10,7 @@ import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query
 import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 import { NcListComponent } from "./ncList.component";
 import { ncListState } from "./ncList.state";
+import { MassReassCommForNcCaModule } from "../../common/massReassCommForNcCaAngular/massReassCommForNcCa.module";
 
 @NgModule({
     imports: [
@@ -21,6 +22,7 @@ import { ncListState } from "./ncList.state";
         LoginIdFindFormModule,
         FormsModule,
         DxCheckBoxModule,
+        MassReassCommForNcCaModule,
         UIRouterModule.forChild({
           states: [
             ncListState

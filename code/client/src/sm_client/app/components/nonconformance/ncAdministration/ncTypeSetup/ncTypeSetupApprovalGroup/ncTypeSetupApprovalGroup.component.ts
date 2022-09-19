@@ -181,13 +181,6 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
 
         // Remove if not necessary
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == 'tempWmptyEditField') {
-                e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
-                    e.row.data.tempWmptyEditField = args.value;
-                    this.domain.relationDataEdited = true;
-                };
-            }
             $log.info( 'onEditorPreparing', e );
             if ( e.parentType != 'filterRow' ) {
                 if ( e.dataField == 'disposition' ) {

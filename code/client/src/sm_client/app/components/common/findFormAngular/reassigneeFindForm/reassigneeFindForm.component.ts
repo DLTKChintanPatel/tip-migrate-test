@@ -1003,7 +1003,7 @@ type PersonApprGrpFindFormDataType = {
     apprGrp?: string
 }
 
-type ReassignParams = {
+export type ReassignParams = {
     
     newWhoResp?: string, 
     reassignComntText?: string, 

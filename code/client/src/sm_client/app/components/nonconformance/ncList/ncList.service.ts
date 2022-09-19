@@ -7,6 +7,7 @@ import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTyp
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -29,6 +30,10 @@ export class NcListService {
 
     updateNcPhysicalAccountability(param: NcMultipleNcsnRequestDTO) {
         return this.angularDataService.updateNcPhysicalAccountability(param).pipe(map(result => result.body));
+    }
+
+    massLockRecords(params: MassRecordLockRequestDTO) {
+        return this.angularDataService.massLockRecords(params);
     }
 
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {

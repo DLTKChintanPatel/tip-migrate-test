@@ -1167,6 +1167,9 @@ import { GetNcTypeToDispCodeListResponseDTO } from './dto/getNcTypeToDispCodeLis
 import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from './dto/createUpdateDeleteNcTypeToDispCodeRequestDTO.model';
 import { ObserveOnOperator } from 'rxjs/internal/operators/observeOn';
 import { NonconformanceCleanupRequestDTO } from './dto/nonconformanceCleanupRequestDTO.model';
+import { MassReassignCommNcCaRequestDTO } from './dto/massReassignCommNcCaRequestDTO.model';
+import { MassReassCommNcCaReesponseDTO } from './dto/massReassCommNcCaReesponseDTO.model';
+import { MassRecordLockRequestDTO } from './dto/massRecordLockRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4891,6 +4894,15 @@ export class AngularDataService {
         }
         return this.getDummyObservable<BaseDTO>();
     }
+
+    perfromNcMassReassCommUpdate(params: MassReassignCommNcCaRequestDTO) {
+        return this.doPut<MassReassCommNcCaReesponseDTO>("cm/performMassReassCommForNcCa", params);
+    }
+
+    massLockRecords(params: MassRecordLockRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>("performMassRecordLock", params, true);
+    }
+
 }
 
  

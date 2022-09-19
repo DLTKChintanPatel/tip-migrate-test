@@ -4,6 +4,6 @@ import { BaseDTO } from "./baseDTO.model";
 
 
 export interface ValidationAssignToDataResponseDTO extends BaseDTO {
-    appGroup?: GApprGroups[];
+    appGroup?: GApprGroups;
     id?: AcIds;
 }

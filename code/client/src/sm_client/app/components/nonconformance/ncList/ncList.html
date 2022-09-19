@@ -159,8 +159,6 @@
 
 <!-- <tipcopymultincform lang='vari[0]' pagescope='vm' *ngIf="copyMultiNcForm.componentLoaded"></tipcopymultincform>
 
-<tipmassreasscommforncca lang='vari[0]' pagescope='vm' *ngIf="massreasscommforncca.componentLoaded"></tipmassreasscommforncca>
-
 <tipsconditionformat lang='vari[0]' pagescope='vm'></tipsconditionformat>  -->
 
 <tip-location-find-form lang="vari[0]" pagescope="vm" moduleType="NC" *ngIf="locationFindForm.componentLoaded" 
@@ -168,3 +166,5 @@
 
 <tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)" (onCancelClicked)="loginIdFindFormGridClickCancel()"></tip-login-id-find-form>
 
+<tip-mass-reass-comm-for-nc-ca [lang]="vari[0]" (onCancelClicked)="cancelMassReassComm()"
+ *ngIf="massReassCommForNcCa.componentLoaded"></tip-mass-reass-comm-for-nc-ca>

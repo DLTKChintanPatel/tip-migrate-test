@@ -34,6 +34,8 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import moment from "moment";
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
+import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 
 @Component({
     templateUrl: './ncList.html',
@@ -80,6 +82,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     physAcctObj: {locationCode?: string; loginId?: string; clearLocation?: boolean; paComments?: string; clearComments?: boolean};
     isDetailView: boolean;
     approvalPassword: string;
+    paramsForRecLock: MassRecordLockRequestDTO;
 
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     locationFormFrom: string;
@@ -91,6 +94,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
+    }
+
+    massReassCommForNcCa = new LazyLoadedChildHelper<MassReassCommForNcCaComponent>();
+    @ViewChild(MassReassCommForNcCaComponent) set massReassCommForNcCaInit(element: MassReassCommForNcCaComponent) {
+        this.massReassCommForNcCa.componentSetter(element);
     }
 
     constructor(public dataService: DataService, public uiRouter: UIRouter,
@@ -919,40 +927,43 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     openMassCommentReass(): void {
-        //TODO Migration: Mass Reassign
+        // TODO Migration: Mass Reassign
         // this.domain.findFormLoaded.massReassComm = true;
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
-        //     selectRows = this.arrayUnique(selectRows);
-        //     if (selectRows.length > 0) {
-        //         let selectedRowData = [];
-        //         this.paramsForRecLock = {
-        //             "recordLokingList": [],
-        //             "operationType":    "LOCK"
-        //         };
-        //         let recListForLockingRecord = [];
-        //         for (let i = 0;i < selectRows.length;i++) {
-        //             let rec = {
-        //                 "ncNumber":     selectRows[i].ncNumber,
-        //                 "ncsn":         selectRows[i].ncsn,
-        //                 "ncStatus":     selectRows[i].ncStatus,
-        //                 "businessUnit": selectRows[i].businessUnit,
-        //                 "ncWhoResp":    selectRows[i].ncWhoResp
-        //             };
-        //             let rec2 = {
-        //                 "lockSN":       selectRows[i].ncsn,
-        //                 "moduleCode":   "NC",
-        //                 "businessUnit": selectRows[i].businessUnit,
-        //                 "loginId":      this.userData.loginId
-        //             };
-        //             selectedRowData.push(rec);
-        //             recListForLockingRecord.push(rec2);
-        //         }
-        //         this.paramsForRecLock.recordLokingList = recListForLockingRecord;
-        //         this.dataService.massLockRecords(this.paramsForRecLock);
-        //         openMassReassCommForNcCa(this, "NC", selectedRowData);
-        //     }
-        // }, 0);
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            // let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
+            let allSelectRows = this.ncListGrid.getGridInstance().getSelectedRowsData();
+            let selectRows = this.arrayUnique(allSelectRows);
+            if (selectRows.length > 0) {
+                let selectedRowData = [];
+                this.paramsForRecLock = {
+                    "recordLokingList": [],
+                    "operationType":    "LOCK"
+                };
+                let recListForLockingRecord = [];
+                for (let i = 0;i < selectRows.length;i++) {
+                    let rec = {
+                        "ncNumber":     selectRows[i].ncNumber,
+                        "ncsn":         selectRows[i].ncsn,
+                        "ncStatus":     selectRows[i].ncStatus,
+                        "businessUnit": selectRows[i].businessUnit,
+                        "ncWhoResp":    selectRows[i].ncWhoResp
+                    };
+                    let rec2 = {
+                        "lockSN":       selectRows[i].ncsn,
+                        "moduleCode":   "NC",
+                        "businessUnit": selectRows[i].businessUnit,
+                        "loginId":      this.userData.loginId
+                    };
+                    selectedRowData.push(rec);
+                    recListForLockingRecord.push(rec2);
+                }
+                this.paramsForRecLock.recordLokingList = recListForLockingRecord;
+                this.ncListService.massLockRecords(this.paramsForRecLock);
+                this.massReassCommForNcCa.loadComponent().then(element => {
+                    element.openMassReassCommForNcCa("NC", selectedRowData);
+                })
+            }
+        }, 0);
     }
 
     arrayUnique(arr: any[]): any[] {
@@ -961,8 +972,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     cancelMassReassComm() {
         //TODO Migration: Mass Reassign
-        // this.paramsForRecLock.operationType = "UNLOCK";
-        // this.dataService.massLockRecords(this.paramsForRecLock);
+        this.paramsForRecLock.operationType = "UNLOCK";
+        this.ncListService.massLockRecords(this.paramsForRecLock).subscribe();
     }
 
     isLineItemUpdate(): boolean {
