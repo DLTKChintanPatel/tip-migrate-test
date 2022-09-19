@@ -1,4 +1,4 @@
-// LINT_TAG 408D7B8BFB09830852243EB1E319268FDF7F603FE377A7DE868279327B29E05A
+// LINT_TAG 626CC8E5E66B71BC3616C6205302492D4A9CF58E91E6CB537D5ADDAE3BEF90D2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -791,7 +791,7 @@ class SmAddressController extends SupplierMasterController {
 
     saveData() {
         $log.info("saveData");
-        if (this.validateSiteCode() && this.validateRequiredField()) {
+        if (this.validateSiteCode() && this.validateRequiredField() && this.validateContactsOnSave()) {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
@@ -1360,6 +1360,16 @@ class SmAddressController extends SupplierMasterController {
                     }
                 });
             }
+        }
+    }
+
+    validateContactsOnSave() {
+        if (this.smRecord.defaultInternalContact2 != null && this.smRecord.defaultInternalContact1 == null) {
+            let warningMessage = this.getVariMessage("ENTER_PRIMARY_CONTACT");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#internalContact').focus();
+            });
+            return;
         }
     }
 
