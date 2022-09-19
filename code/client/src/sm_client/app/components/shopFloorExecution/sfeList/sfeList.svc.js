@@ -1,4 +1,4 @@
-// LINT_TAG 3C816799179736562B3EBB2CEACDDDFC78ED5A98324BE300039122B6A78895C0
+// LINT_TAG F19FF6B9C4A76BA6ED3F52587556912626D26FC8C9102FF5EDD5AD0A3E6D7CFF
 'use strict';
 import $log from 'hlog';
 
@@ -664,6 +664,7 @@ class sfeListService {
             },
             {
                 "alignment": 'center',
+                "dataType":  'datetime',
                 "dataField": 'dateModifiedStep',
                 "caption":   lang.DATE_REVISED
             }
