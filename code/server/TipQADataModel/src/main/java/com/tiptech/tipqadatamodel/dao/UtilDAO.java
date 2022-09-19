@@ -1,4 +1,4 @@
-// LINT_TAG 56F8E3DE5FE978757FF87058970CB6858EC2C5DFCF75EEC6E1687F88FC4E192E
+// LINT_TAG 614195A124E0CE5FA815110F3F86AD2EB511286A934DD074BEF1990B14585C05
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 
@@ -304,6 +305,9 @@ public class UtilDAO extends BaseDAO {
         query.setParameterList("buList", buList);
 
         String serverOfTopBusinessUnit = (String)query.uniqueResult();
+        if(isNullorEmpty(serverOfTopBusinessUnit)) {
+            logger.debug("CRON Default Agent Server not set in BU List: " + buList.toString());
+        }
         return (serverName.equals(serverOfTopBusinessUnit));
     }
     
@@ -316,18 +320,5 @@ public class UtilDAO extends BaseDAO {
             nullOrEmptyCheckSql += "    AND " + fieldName + " <> '' \n";
         }
         return nullOrEmptyCheckSql;
-    }
-    
-    public <T> List<T> getRelationData(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return queryList(className, conditions);
-    }
-
-    public <T> T getRecordByPk(long pkValue, String pkFieldName, Class<T> className) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, pkFieldName, pkValue));
-        return querySingle(className, conditions);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG DB94E3D0C7EA43161EA25D84C333F6DE9702233120E18C1AAD6B31F3499CB306
+// LINT_TAG B46AC931528CE9C9C57EBE96A541F2A4293615710CA1E8275231D3824A463734
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1505,7 +1505,9 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setPartNumber((String) item[9]);
             row.setShelfLifeExpirationDate((Date) item[10]);
             row.setShelfLifeWipExpirationDate((Date) item[11]);
-            row.setRemainingRoomMinutes(((Number) item[12]).longValue());
+            if(!isNullOrEmpty(item[12])) {
+                row.setRemainingRoomMinutes(((Number) item[12]).longValue());
+            }
             row.setStatus((String) item[13]);
             response.add(row);
         }
@@ -1985,6 +1987,15 @@ public class TcmInventoryDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "tcmInventoryPk", inventoryPks));
         return queryList(TcmInventory.class, conditions);
+    }
+
+    @Transactional
+    public TcmInventory getInventoryByItemNumber(String inventoryItemNumber, String partNumber, List<String> businessunitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessunitList));
+        return querySingle(TcmInventory.class, conditions);
     }
 
     @Transactional

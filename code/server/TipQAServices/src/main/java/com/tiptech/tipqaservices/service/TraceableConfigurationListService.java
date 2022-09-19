@@ -1,4 +1,4 @@
-// LINT_TAG B3884C1FD39CED0E9863FED4B751F74028D95FC460AEF4C2CCF145B5420581D7
+// LINT_TAG F7FCE3C3FD641279734C993433CDF07D034EF7B463E4639F7283C001705D4027
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -4751,8 +4751,13 @@ public class TraceableConfigurationListService {
         } else if (requestDTO.getUlsn() != 0) {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), busUnit, businessUnits, requestDTO.getrStatus());
         } else if (requestDTO.getReceiverNumber() != null) {
-            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumber(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());
-        } else if (requestDTO.getWorkOrder() != null && requestDTO.getPartNumber() != null) {
+            if (requestDTO.getLotCode() != null || requestDTO.getDateCode() != null || requestDTO.getHeatCode() != null || requestDTO.getTraceCode() != null) {
+                snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumberAndOthers(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits,
+                        requestDTO.getrStatus(), requestDTO.getLotCode(), requestDTO.getDateCode(), requestDTO.getHeatCode(), requestDTO.getTraceCode());
+            } else {
+                snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumber(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());
+            }
+        } else if (requestDTO.getWorkOrder() != null && requestDTO.getPartNumber() !=/**/ null) {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByWorkOrderAndPartNumber(requestDTO.getWorkOrder(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2D33EC0CE6700715932CF69BE947FA65ED670D80C5C51C65B9E83627FB3D6C48
+// LINT_TAG 895B26F33E4AC7D938E5CCC2F175F3F2B5B491BAADC0D52043B2A4EB18058480
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -542,6 +542,61 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         return response;
     }
+
+    public SnUpperLevelDTO getTraceableConfigurationByReceiverNumberAndOthers(String ulReceiverNumber, String businessUnit, List<String> businessUnitList,String rStatus,
+                                                                              String lotCode, String dateCode, String heatCode, String traceCode) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+        sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :ulReceiverNumber ");
+        if(isNullorEmpty(rStatus)) {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        } else {
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = :rStatus ");
+        }
+
+        if(!isNullorEmpty(lotCode)) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+        }
+        if(!isNullorEmpty(dateCode)) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE = :dateCode ");
+        }
+        if(!isNullorEmpty(heatCode)) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :heatCode ");
+        }
+        if(!isNullorEmpty(traceCode)) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE = :traceCode ");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("ulReceiverNumber", ulReceiverNumber);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+        if(!isNullorEmpty(lotCode)) {
+            query.setParameter("lotCode", lotCode);
+        }
+        if(!isNullorEmpty(dateCode)) {
+            query.setParameter("dateCode", dateCode);
+        }
+        if(!isNullorEmpty(heatCode)) {
+            query.setParameter("heatCode", heatCode);
+        }
+        if(!isNullorEmpty(traceCode)) {
+            query.setParameter("traceCode", traceCode);
+        }
+//        Object[] queryResponse = (Object[]) query.uniqueResult();
+        // Currently we can not determine uniqueness of this query.
+        // In TWJ-8401 we will get the decision on how to ensure uniqueness.
+        Object[] queryResponse = (Object[]) query.list().get(0);
+        SnUpperLevelDTO response = null;
+        if(queryResponse != null){
+            response = new SnUpperLevelDTO(queryResponse);
+        }
+        return response;
+    }
     
     public SnUpperLevelDTO getTraceableConfigurationBySerialNumberAndPartNumber(String ulSerialNumber, String ulPartNumber, String businessUnit, List<String> businessUnitList, String rStatus) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
@@ -740,11 +795,6 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                 saveOrUpdateSnUpperAndLowerLevelSesssion(requestDTO, snUpperLevel, snUpperLevelList, bomLowerList, workOrder, buList, isFromInterface, agentInfo);
             }
             assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder(), isFromInterface);
-            if(!isNullorEmpty(requestDTO.getReceiverNum())) {
-                List<String> singleBuList = new ArrayList();
-                singleBuList.add(requestDTO.getBusinessUnit());
-                riTransacts = receivingDAO.getRiTransactList(requestDTO.getReceiverNum(), singleBuList);
-            }
         } else {
             // create tc record for non serialize IP or RI
             SnUpperLevel snUpperLevel = new SnUpperLevel();
@@ -756,6 +806,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             snUpperLevel.setUlQuantity(requestDTO.getQuantity());
             snUpperLevel.setUlLotCode(requestDTO.getLotCode());
             snUpperLevel.setUlDateCode(requestDTO.getDateCode());
+            snUpperLevel.setUlHeatCode(requestDTO.getHeatCode());
             snUpperLevel.setUlTraceCode(requestDTO.getTraceCode());
             snUpperLevel.setUlOperation(requestDTO.getOperationCode());
             snUpperLevel.setBusinessUnit(requestDTO.getBusinessUnit());
@@ -782,6 +833,12 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                 snUpperLevel.setUlPartRev(requestDTO.getPartRevision());
             }
             saveOrUpdateSnUpperAndLowerLevelSesssion(requestDTO, snUpperLevel, snUpperLevelList, bomLowerList, workOrder, buList, isFromInterface, agentInfo);
+        }
+
+        if(!isNullorEmpty(requestDTO.getReceiverNum())) {
+            List<String> singleBuList = new ArrayList();
+            singleBuList.add(requestDTO.getBusinessUnit());
+            riTransacts = receivingDAO.getRiTransactList(requestDTO.getReceiverNum(), singleBuList);
         }
 
         responseDTO.setSnUpperLevelList(snUpperLevelList);
