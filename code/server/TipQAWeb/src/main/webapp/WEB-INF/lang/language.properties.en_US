@@ -11416,3 +11416,7 @@ ASSET_LIMITATION_FIND_FORM = Asset Limitation Find Form
 ENTER_ASSET_CRITICALITY_CODE=Please enter a Asset Criticality Code before continuing.
 GENERAL_ACTIVATION = General Activation
 AUTO_ASSIGN = Auto Assign
+DEFAULT_ALL_ASSIGNED_TO = Default All Assigned To
+CLEAR_COMMENT = Clear Comment
+USE_INSERT_TAG = Use Insert Tag
+USE_UPDATE_TAG = Use Update Tag
