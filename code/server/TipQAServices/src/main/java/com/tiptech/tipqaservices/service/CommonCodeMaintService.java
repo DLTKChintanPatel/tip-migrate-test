@@ -8387,7 +8387,7 @@ public class CommonCodeMaintService {
 
     public MassReassCommNcCaReesponseDTO performMassReassCommForNcCa(MassReassignCommNcCaRequestDTO request) throws Exception {
         MassReassCommNcCaReesponseDTO response = new MassReassCommNcCaReesponseDTO();
-        switch(request.getModuelType()){
+        switch(request.getModuleType()){
             case "NC":
                 nonconformanceService.performMassReassCommForNc(request, response);
                 break;
