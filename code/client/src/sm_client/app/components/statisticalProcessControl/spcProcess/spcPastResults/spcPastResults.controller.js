@@ -1,4 +1,4 @@
-// LINT_TAG 72BDE8684AB9C3B3213E8FD3AA4AB8ADC300E02E3074AF21B54AF2562C4C5B33
+// LINT_TAG 14EBBEA048215895C277CB18CAF28471957D4B593E47F275529DC3C2E24AA1C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -238,7 +238,7 @@ class SpcPastResultsController extends ComponentController {
                             // partStdCost: itemMaster.partStdCost,
                             // partDescription: itemMaster.partDesc,
                             "businessUnit":      this.userData.businessUnit,
-                            "typeRev":           1
+                            "typeRev":           caType.typeRev
                         },
                         "followupText":         '',
                         "effectivenessText":    '',
