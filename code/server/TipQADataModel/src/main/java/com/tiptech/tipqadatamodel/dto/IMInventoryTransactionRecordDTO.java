@@ -85,6 +85,8 @@ public class IMInventoryTransactionRecordDTO {
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date manufactureDate;
     private Boolean transactionIn;
+    private String stockRoomLocation;
+    private String locationCode;
 
     public IMInventoryTransactionRecordDTO() {
     }
@@ -577,5 +579,21 @@ public class IMInventoryTransactionRecordDTO {
 
     public void setTransactionIn(Boolean transactionIn) {
         this.transactionIn = transactionIn;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
     }
 }

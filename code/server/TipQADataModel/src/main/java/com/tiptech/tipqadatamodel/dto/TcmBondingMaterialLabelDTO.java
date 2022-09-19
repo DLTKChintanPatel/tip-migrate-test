@@ -1,12 +1,13 @@
-// LINT_TAG 9DE91D8C0C1C73219C568B135D7095FEE5D9BEE3C1EC40F82AD6D15217D41632
+// LINT_TAG 615790EB95B5EAA53ED5EC59B212101F711F85646BBE2A10DF73E3F727F4A0E1
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
-import java.math.BigDecimal;
-import java.util.Date;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.util.Date;
 
 @Getter
 @Setter
@@ -49,6 +50,18 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date expirationTime;
     private String workOrder;
+    
+    private String poNumber;
+    private String receiverNumber;
+    @JsonDeserialize(using = UnixDateDeserializer.class)
+    private Date dateOfManufacture;
+    private Date dateOfReceipt;
+    private BigDecimal poLineNumber;
+    private BigDecimal roomLifeMinutes;
+    private BigDecimal materialHandlingMinutes;
+    private String stockRoomLocation;
+    private BigDecimal transactionSN;
+    private BigDecimal commentMtsn;
 
     public TcmBondingMaterialLabelDTO() {
     }
@@ -75,5 +88,15 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.preReleaseNumber = (String) element[i++];
         this.remainingRoomMinutes = (BigDecimal) element[i++];
         this.workOrder = (String) element[i++];
+        this.poNumber = (String) element[i++];
+        this.poLineNumber = (BigDecimal) element[i++];
+        this.receiverNumber = (String) element[i++];
+        this.dateOfManufacture = (Date) element[i++];
+        this.dateOfReceipt = (Date) element[i++];
+        this.roomLifeMinutes = (BigDecimal) element[i++];
+        this.materialHandlingMinutes = (BigDecimal) element[i++];
+        this.stockRoomLocation = (String) element[i++];
+        this.transactionSN = (BigDecimal) element[i++];
+        this.commentMtsn = (BigDecimal) element[i++];
     }
 }

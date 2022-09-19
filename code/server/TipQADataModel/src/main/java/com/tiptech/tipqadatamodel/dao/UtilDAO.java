@@ -1,4 +1,4 @@
-// LINT_TAG A34B1A416265AEEBC78486C651A09528DF9DA983A909AC7230E4C47975C20E1
+// LINT_TAG 614195A124E0CE5FA815110F3F86AD2EB511286A934DD074BEF1990B14585C05
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 
@@ -304,6 +305,9 @@ public class UtilDAO extends BaseDAO {
         query.setParameterList("buList", buList);
 
         String serverOfTopBusinessUnit = (String)query.uniqueResult();
+        if(isNullorEmpty(serverOfTopBusinessUnit)) {
+            logger.debug("CRON Default Agent Server not set in BU List: " + buList.toString());
+        }
         return (serverName.equals(serverOfTopBusinessUnit));
     }
     
