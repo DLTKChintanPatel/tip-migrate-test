@@ -1,4 +1,4 @@
-// LINT_TAG A7EC82075CFE3C0FFE293F85D7DF5A255C173D76B6F5172CAE991DC320873459
+// LINT_TAG AFCD37DF265CCC58BFBE648542C58EA524A9BD17659B3B926AE05E07031D3458
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3819,6 +3819,9 @@ class IpInspectController extends ComponentController {
         this.doExtendChecks = true;
         runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
             $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
+            if (result.lessSerialValidationFailed) {
+                return;
+            }
             if ( result.clockedOn ) {
                 this.getClockState();
             }

@@ -955,6 +955,9 @@ class NcListController extends NonconformanceController {
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
                     this.doExtendChecks = true;
                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                        if (result.lessSerialValidationFailed) {
+                            return;
+                        }
                         this.alreadyWarnedForClockOn = true;
                         if ( result.clockedOn ) {
                             this.getClockState();

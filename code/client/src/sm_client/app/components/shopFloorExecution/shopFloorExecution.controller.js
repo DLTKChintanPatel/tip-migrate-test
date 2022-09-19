@@ -1,4 +1,4 @@
-// LINT_TAG 62BD1702A29D70F6F05EE034B17ADEF8EE3DD761A7E7D15A1848624520DE952C
+// LINT_TAG CEBE3DF6BE737A4F152156880DB09A284A99111A24A82E6B0D81D940D01EA5C4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -412,6 +412,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.WORK_ORDER_FIND_FORM_CONTEXT = {
             "TRACEABILITY_MULTIPLE_WORK_ORDER": "TRACEABILITY_MULTIPLE_WORK_ORDER"
         };
+
+        this.domain.preventionMessageForLessSerialInWoThenRequired = this.getVariMessage("THE_NUMBER_OF_SERIAL_NUMBERS_ASSIGNED_IS_LESS_THAN_THE_WORK_ORDER_QUANTITY");
     }
 
     initializeSfeHeaderInfo() {
@@ -1491,6 +1493,8 @@ class ShopFloorExecutionController extends ComponentController {
         let self = thisScope;
         self.domain.current.recordIndex = rowIndex;
         self.domain.selectedWorkOrderData = rowData;
+        self.domain.selectedWoHasLessSerialThanOrderQty = false;
+        rowData.selectedWoHasLessSerialThanOrderQty = false;
         this.dataService.setSelectedWorkOrderData(rowData);
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
@@ -1853,6 +1857,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.hasBeenOverridden = false;
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
+        self.getWorkOrderSerialNumbers(null, true);
         if (!self.domain.fromSfeInstruction) {
             self.getOperationNotesData();
         }
@@ -2793,6 +2798,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.selectCurrentOperation();
         this.checkForTimeLapseWarning().then(() => {
             runClockOn(this.userData.loginId, this.domain, this).then(result => {
+                if (result.lessSerialValidationFailed) {
+                    return;
+                }
                 $log.info("performClockOn: ", result);
                 let hasOpenNcList = lodash.has(this.domain.currentOperationInfo, 'openNcList');
                 if (result.clockedOn) {
@@ -2870,6 +2878,9 @@ class ShopFloorExecutionController extends ComponentController {
     shopData(groupManagementInfo) {
         runClockOn( this.userData.loginId, this.domain, this,  !this.objectIsEmpty(groupManagementInfo)).then( result => {
             $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
+            if (result.lessSerialValidationFailed) {
+                return;
+            }
             if ( result.clockedOn ) {
                 this.getClockState();
             }
@@ -3924,6 +3935,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     saveToolNumEntered(toolNumEntry, shopToolsGridData) {
+        if (!this.validateLessSerialNumerOnWorkOrder()) {
+            return;
+        }
         //add tool to grid.
         let newTool = {
             "moduleSn":        0,
@@ -3973,6 +3987,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     deleteToolData(toolNum, shopToolsGridData) {
+        if (!this.validateLessSerialNumerOnWorkOrder()) {
+            return;
+        }
         let index = -1;
         for (let i = 0; (i < shopToolsGridData.length) && (index == -1); i++) {
             if (shopToolsGridData[i].toolNum === toolNum) {
@@ -14321,6 +14338,12 @@ class ShopFloorExecutionController extends ComponentController {
                 if (this.domain.workOrderSerializable) {
                     this.domain.workOrderSerialNumbers = data.data.gSerialAssignList;
                     this.domain.notCompletedSerials = data.data.gSerialUnassigned;
+
+                    this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.workOrderSerialNumbers
+                        && this.domain.workOrderSerialNumbers.length < this.domain.selectedWorkOrderData.orderQty;
+
+                    this.updateAlreadySetWorkOrderData(this.domain.selectedWoHasLessSerialThanOrderQty);
+
                     this.domain.scrapStatusBySerial = {};
                     for (let key in data.data.gSerialAssignList) {
                         this.domain.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
@@ -14699,6 +14722,9 @@ class ShopFloorExecutionController extends ComponentController {
     createBatchClicked(groupManagementInfo, isFromSfeInstruction) {
         runClockOn( this.userData.loginId, this.domain, this).then( result => {
             $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+            if (result.lessSerialValidationFailed) {
+                return;
+            }
             if ( result.clockedOn ) {
                 this.refreshSfeOperationQuickGrid();
                 this.getClockState();
@@ -15186,6 +15212,9 @@ class ShopFloorExecutionController extends ComponentController {
     checkTraceability() {
         runClockOn( this.userData.loginId, this.domain, this).then( result => {
             $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+            if (result.lessSerialValidationFailed) {
+                return;
+            }
             if ( result.clockedOn ) {
                 this.getClockState();
             }
@@ -21115,6 +21144,25 @@ class ShopFloorExecutionController extends ComponentController {
             QEValue = dashboardParams.QEValue.toUpperCase().trim();
         }
         return QEValue;
+    }
+
+
+    validateLessSerialNumerOnWorkOrder() {
+        if (this.domain.selectedWoHasLessSerialThanOrderQty) {
+            this.domain.messageDialogBoxService.show(this.domain.getPreventionMessageForLessSerialOnAWorkOrder(),
+                this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
+    updateAlreadySetWorkOrderData(selectedWoHasLessSerialThanOrderQty) {
+        let alreadySetWorkOrderData = this.dataService.getSelectedWorkOrderData();
+        alreadySetWorkOrderData.selectedWoHasLessSerialThanOrderQty = selectedWoHasLessSerialThanOrderQty;
+        alreadySetWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder = () => {
+            return this.domain.getPreventionMessageForLessSerialOnAWorkOrder();
+        };
+        this.dataService.setSelectedWorkOrderData(alreadySetWorkOrderData);
     }
 }
 
