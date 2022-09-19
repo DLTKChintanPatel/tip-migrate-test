@@ -1,4 +1,4 @@
-// LINT_TAG 614195A124E0CE5FA815110F3F86AD2EB511286A934DD074BEF1990B14585C05
+// LINT_TAG BAA023C0CBAB4FFC3B4959EE33335035ADE0D2B2D01D521E47E30931004D0F5F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -320,5 +320,18 @@ public class UtilDAO extends BaseDAO {
             nullOrEmptyCheckSql += "    AND " + fieldName + " <> '' \n";
         }
         return nullOrEmptyCheckSql;
+    }
+    
+    public <T> List<T> getRelationData(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
+    }
+
+    public <T> T getRecordByPk(long pkValue, String pkFieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, pkFieldName, pkValue));
+        return querySingle(className, conditions);
     }
 }
