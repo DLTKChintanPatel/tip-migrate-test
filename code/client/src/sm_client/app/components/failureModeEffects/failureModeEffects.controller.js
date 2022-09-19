@@ -1738,27 +1738,22 @@ class FailureModeEffectsController extends ComponentController {
         let fmeRecord = this.domain.getFmeRecord();
         let fmeType = angular.copy(this.domain.fmeData.fmeType);
         if (!this.isNullOrEmpty(fmeRecord.fmesn)) {
-            if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
-                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element('#warningMessFme').modal('show');
-            } else {
-                this.lockFme(fmeRecord.fmesn).then(() => {
-                    if (this.getRecordLockedInCurrentSession() == fmeRecord.fmesn) {
-                        let supplierRestObj = null;
-                        if (this.userData.restrictSupplier) {
-                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, fmeRecord.fmeSupplier, fmeRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, fmeRecord.fmeSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            }
+            this.lockFme(fmeRecord.fmesn).then(() => {
+                if (this.getRecordLockedInCurrentSession() == fmeRecord.fmesn) {
+                    let supplierRestObj = null;
+                    if (this.userData.restrictSupplier) {
+                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, fmeRecord.fmeSupplier, fmeRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        } else {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, fmeRecord.fmeSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         }
-                        setTimeout(() => {
-                            angular.element('#reassignModel').modal('show');
-                            openReassignModal(fmeType, this, "FME", this.domain.fmePwadmin.allowReassignEmailCc == 'T', supplierRestObj);
-                        }, 0);
                     }
-                });
-            }
+                    setTimeout(() => {
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(fmeType, this, "FME", this.domain.fmePwadmin.allowReassignEmailCc == 'T', supplierRestObj);
+                    }, 0);
+                }
+            });
         }
     }
 
