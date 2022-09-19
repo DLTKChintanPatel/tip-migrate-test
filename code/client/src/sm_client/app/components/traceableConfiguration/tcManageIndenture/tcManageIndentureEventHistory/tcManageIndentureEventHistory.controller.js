@@ -44,7 +44,7 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
         $('#eventTypeModal').on('shown.bs.modal', function () {
             $(document).off('focusin.modal');
         });
-        this.timeout(() => {
+        $timeout(() => {
             this.reloadGrid();
         }, 0);
     }
