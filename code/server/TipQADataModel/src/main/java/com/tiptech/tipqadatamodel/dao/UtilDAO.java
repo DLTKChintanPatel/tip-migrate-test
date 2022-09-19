@@ -1,8 +1,7 @@
-// LINT_TAG 27507F9F88B839D205E82690AD6675F86D87A08B67A9B529568FDFBE85B3840C
+// LINT_TAG A34B1A416265AEEBC78486C651A09528DF9DA983A909AC7230E4C47975C20E1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -203,20 +202,6 @@ public class UtilDAO extends BaseDAO {
             return null;
         }
         return inputValue.longValue();
-    }
-
-    String getSupplierRestrictSqlBySupplierList(List<String> suppliers, String tableName, String supplierColName) {
-        if (isNull(suppliers) || suppliers.isEmpty()) {
-            return "";
-        }
-
-        List<String> suppliersWithQuote = new ArrayList<>();
-        for (String serial : suppliers) {
-            suppliersWithQuote.add(StringHelper.stringToSQLString(serial));
-        }
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append(" AND ").append(getInClause(tableName + "." + supplierColName, suppliersWithQuote));
-        return sql.toString();
     }
 
     String getSupplierRestrictSQL(Map<String, Set<String>> supplierSiteCodeMap, String tableName, String supplierColName, String siteCodeColName) {

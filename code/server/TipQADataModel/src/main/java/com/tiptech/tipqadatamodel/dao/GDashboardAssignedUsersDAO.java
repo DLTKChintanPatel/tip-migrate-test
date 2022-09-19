@@ -1,10 +1,9 @@
-// LINT_TAG BA84C21ACEB59B75D35BFEFE53B3AF08BE1D195A0BA7E1944D2B914E03530109
+// LINT_TAG 5C0848EE0788A22B60D29140DC55276A3BB5A1244D0AF2F9ACFB74250FABD3ED
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -12,10 +11,8 @@ import java.util.Map;
 
 @Repository(value = "GDashboardAssignedUsersDAO")
 public class GDashboardAssignedUsersDAO extends GDashboardDAO {
-    @Autowired
-    private UtilDAO utilDAO;
 
-    public Map<String,Map<String,Integer>> getAssignedNcCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedNcCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -26,7 +23,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "NONCONFORM", "NC_SUPPLIER"));
         sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = NC_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (NC_STATUS <> 'VD') \n");
@@ -42,7 +38,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getApprNcCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getApprNcCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
@@ -53,7 +49,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "N", "NC_SUPPLIER"));
         sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
         sql.append("AND (N.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
         sql.append("AND N.NC_STATUS = 'WA' \n");
@@ -69,7 +64,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getAssignedCaCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedCaCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -80,7 +75,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "CORRECT", "CA_SUPPLIER"));
         sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CA_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
         sql.append("AND (CA_STATUS <> 'VD') \n");
         sql.append("AND (CA_STATUS <> 'CLS') \n");
@@ -96,7 +90,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getApprCaCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getApprCaCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT C.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
@@ -107,7 +101,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "C", "CA_SUPPLIER"));
         sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
         sql.append("AND (C.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
         sql.append("AND C.CA_STATUS = 'WA' \n");
@@ -176,7 +169,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getAssignedAmCounts(Session session, List<String> assignTO, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedAmCounts(Session session, List<String> assignTO) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -187,7 +180,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :assignTOList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "AM_RECORD", "SUPPLIER"));
         sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = ASSIGNED_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (R_STATUS = 'A') \n");
@@ -376,7 +368,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
     }
 */
 
-    public Map<String,Map<String,Integer>> getAssignedApqCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedApqCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -387,7 +379,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "APQ_RECORD", "APQ_SUPPLIER"));
         sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = APQ_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (APQ_STATUS <> 'VD') \n");
@@ -404,7 +395,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getApprAPQCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getApprAPQCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT AR.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
@@ -415,7 +406,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "AR", "APQ_SUPPLIER"));
         sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
         sql.append("AND (AR.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
         sql.append("AND AR.APQ_STATUS = 'WA' \n");
@@ -431,7 +421,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getAssignedToApqTaskCounts(Session session, List<String> assignTo, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedToApqTaskCounts(Session session, List<String> assignTo) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -444,8 +434,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :assignToList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "APQ_RECORD", "APQ_SUPPLIER"));
-        sql.append("AND (APQ_RECORD.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = APQ_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+            sql.append("AND (APQ_RECORD.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = APQ_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
         sql.append("AND (APQ_RECORD.APQ_STATUS <> 'CLS') \n");
@@ -462,7 +451,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getAssignedRskCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedRskCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -473,7 +462,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "RSK_RECORD", "RSK_SUPPLIER"));
         sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = RSK_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (RSK_STATUS <> 'VD') \n");
@@ -490,7 +478,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getApprRskCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getApprRskCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT RR.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
@@ -501,7 +489,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "RR", "RSK_SUPPLIER"));
         sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
         sql.append("AND (RR.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
         sql.append("AND RR.RSK_STATUS = 'WA' \n");
@@ -517,7 +504,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getAssignedToRskTaskCounts(Session session, List<String> assignTo, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedToRskTaskCounts(Session session, List<String> assignTo) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -530,7 +517,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :assignToList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "RSK_RECORD", "RSK_SUPPLIER"));
+
         sql.append("AND (RSK_RECORD.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = RSK_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (RSK_RECORD.RSK_STATUS <> 'VD') \n");
@@ -548,7 +535,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getAssignedFmeCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedFmeCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -559,7 +546,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "FME_RECORD", "FME_SUPPLIER"));
         sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = FME_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (FME_STATUS <> 'VD') \n");
@@ -576,7 +562,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getApprFmeCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getApprFmeCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT FR.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
@@ -587,7 +573,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "FR", "FME_SUPPLIER"));
         sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
         sql.append("AND (FR.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
         sql.append("AND FR.FME_STATUS = 'WA' \n");
@@ -603,7 +588,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getAssignedToFmeTaskCounts(Session session, List<String> assignTo, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedToFmeTaskCounts(Session session, List<String> assignTo) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -616,7 +601,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :assignToList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "FME_RECORD", "FME_SUPPLIER"));
         sql.append("AND (FME_RECORD.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = FME_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (FME_RECORD.FME_STATUS <> 'VD') \n");
@@ -634,7 +618,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getAssignedCmCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedCmCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -645,7 +629,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "CM_RECORD", "CM_SUPPLIER"));
         sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CM_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (CM_STATUS <> 'VD') \n");
@@ -662,7 +645,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getApprCmCounts(Session session, List<String> whoResp, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getApprCmCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT RE.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
@@ -673,7 +656,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :whoRespList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "RE", "CM_SUPPLIER"));
         sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
         sql.append("AND (RE.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
         sql.append("AND RE.CM_STATUS = 'WA' \n");
@@ -689,7 +671,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getAssignedToCmTaskCounts(Session session, List<String> assignTo, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedToCmTaskCounts(Session session, List<String> assignTo) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -702,7 +684,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :assignToList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "CM_RECORD", "CM_SUPPLIER"));
         sql.append("AND (CM_RECORD.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CM_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (CM_RECORD.CM_STATUS <> 'VD') \n");
@@ -720,7 +701,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getAssignedToNcTaskCounts(Session session, List<String> assignTo, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedToNcTaskCounts(Session session, List<String> assignTo) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -732,7 +713,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :assignToList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "NONCONFORM", "NC_SUPPLIER"));
         sql.append("AND (NC_TASK_PLAN.TASK_COMPLETE = 'F') \n");
 
         sql.append("AND (NONCONFORM.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = NC_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
@@ -751,7 +731,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getAssignedToCaTaskCounts(Session session, List<String> assignTo, List<String> suppliers) {
+    public Map<String,Map<String,Integer>> getAssignedToCaTaskCounts(Session session, List<String> assignTo) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -763,7 +743,6 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :assignToList ) \n");
-        sql.append(utilDAO.getSupplierRestrictSqlBySupplierList(suppliers, "CORRECT", "CA_SUPPLIER"));
         sql.append("AND (CA_TASK_PLAN.VERIFIED_BY IS NULL OR CA_TASK_PLAN.VERIFIED_BY = '') \n");
         sql.append("AND (CORRECT.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CA_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
 
