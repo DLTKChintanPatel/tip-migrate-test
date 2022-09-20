@@ -1,22 +1,18 @@
-// LINT_TAG 3710844885FB969C5D5BFB1C7A9B30629C828260DD6EE8B62EC192F4DA25EFBB
+// LINT_TAG C5B97B4F44BA19EF508F8E5CBC3D8BDFBA4FF08A72D5F036847A8D5ED6F6F3C8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 @Repository(value = "GDashboardApprovalGroupUsersDAO")
 public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
-    @Autowired
-    private UtilDAO utilDAO;
-
+    
     public Map<String, Map<String, Integer>> getApprovalGroupNCCounts(Session session, List<String> approvers, String businessUnit, List<String> ncTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
@@ -54,8 +50,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String, Map<String, Integer>> getApprovalGroupNCAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> ncTypes,
-                                                                              Map<String, Set<String>>supplierSiteCodeMap ) {
+    public Map<String, Map<String, Integer>> getApprovalGroupNCAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> ncTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (ncTypes != null && !ncTypes.isEmpty()) {
@@ -72,7 +67,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append("AND N.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (N.NC_STATUS <> 'VD') \n");
             sql.append("AND (N.NC_STATUS <> 'CLS') \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "N", "NC_SUPPLIER", "SITE_CODE"));
             sql.append("GROUP BY N.BUSINESS_UNIT, n.NC_WHO_RESP \n");
 
             LOGGER.debug("getApprovalGroupNCCounts: " + sql.toString());
@@ -168,7 +162,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String, Map<String, Integer>> getApprovalGroupCaAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> caTypes, Map<String, Set<String>> supplierSiteCodeMap) {
+    public Map<String, Map<String, Integer>> getApprovalGroupCaAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> caTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (caTypes != null && !caTypes.isEmpty()) {
@@ -185,7 +179,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append("AND C.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (C.CA_STATUS <> 'VD') \n");
             sql.append("AND (C.CA_STATUS <> 'CLS') \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "C", "CA_SUPPLIER", "SITE_CODE"));
             sql.append("GROUP BY C.BUSINESS_UNIT, C.CA_WHO_RESP \n");
 
             LOGGER.debug("getApprovalGroupCaCounts: " + sql.toString());
@@ -399,7 +392,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
             sql.append("FROM DM_DOCUMENT N \n");
-
             sql.append("INNER JOIN DM_APPR APPR ON APPR.DMSN = N.DMSN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT AND APPR.DOC_REV = N.DOC_REV \n");
             sql.append("WHERE APPR.PRESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -414,7 +406,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
 
             sql.append("AND N.DM_STATUS = 'WA' \n");
-
             sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
 
             LOGGER.debug("getDmCounts: " + sql.toString());
@@ -433,7 +424,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
     }
 
     public Map<String, Map<String, Integer>> getApprovalGroupDmAssignedCounts(Session session, List<String> approvers, String businessUnit,
-                                                                              List<String> dmTypes, Map<String, Set<String>> supplierSiteCodeMap) {
+                                                                              List<String> dmTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (dmTypes != null && !dmTypes.isEmpty()) {
@@ -441,9 +432,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT DD.BUSINESS_UNIT, DD.WHO_RESP, COUNT(1) AS TOTCNT  \n");
             sql.append("FROM DM_DOCUMENT DD  \n");
-            if(supplierSiteCodeMap != null && !supplierSiteCodeMap.isEmpty()) {
-                sql.append("LEFT JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL ON RESTRICT_VEND_REL.DMSN = DD.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = DD.BUSINESS_UNIT \n");
-            }
             sql.append("WHERE DD.WHO_RESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
@@ -453,7 +441,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append("AND DD.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (DD.DM_STATUS <> 'VD') \n");
             sql.append("AND (DD.DM_STATUS <> 'CLS') \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE"));
             sql.append("GROUP BY DD.BUSINESS_UNIT, DD.WHO_RESP \n");
 
             LOGGER.debug("getApprovalGroupDmCounts: " + sql.toString());
@@ -664,7 +651,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String, Map<String, Integer>> getApprovalGroupApqAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> ApqTypes, Map<String, Set<String>> supplierSiteCodeMap) {
+    public Map<String, Map<String, Integer>> getApprovalGroupApqAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> ApqTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (ApqTypes != null && !ApqTypes.isEmpty()) {
@@ -681,7 +668,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append("AND AR.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (AR.APQ_STATUS <> 'VD') \n");
             sql.append("AND (AR.APQ_STATUS <> 'CLS') \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "AR", "APQ_SUPPLIER", "SITE_CODE"));
             sql.append("GROUP BY AR.BUSINESS_UNIT, AR.APQ_WHO_RESP \n");
 
             LOGGER.debug("getApprovalGroupApqCounts: " + sql.toString());
@@ -782,7 +768,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String, Map<String, Integer>> getApprovalGroupCmAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> CmTypes, Map<String, Set<String>> supplierSiteCodeMap) {
+    public Map<String, Map<String, Integer>> getApprovalGroupCmAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> CmTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (CmTypes != null && !CmTypes.isEmpty()) {
@@ -799,7 +785,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append("AND RE.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (RE.CM_STATUS <> 'VD') \n");
             sql.append("AND (RE.CM_STATUS <> 'CLS') \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RE", "CM_SUPPLIER", "SITE_CODE"));
             sql.append("GROUP BY RE.BUSINESS_UNIT, RE.CM_WHO_RESP \n");
 
             LOGGER.debug("getApprovalGroupCmCounts: " + sql.toString());
@@ -901,8 +886,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
     }
 
-    public Map<String, Map<String, Integer>> getApprovalGroupFmeAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> FmeTypes,
-                                                                               Map<String, Set<String>> supplierSiteCodeMap) {
+    public Map<String, Map<String, Integer>> getApprovalGroupFmeAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> FmeTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (FmeTypes != null && !FmeTypes.isEmpty()) {
@@ -919,7 +903,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append("AND FR.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (FR.FME_STATUS <> 'VD') \n");
             sql.append("AND (FR.FME_STATUS <> 'CLS') \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "FR", "FME_SUPPLIER", "SITE_CODE"));
             sql.append("GROUP BY FR.BUSINESS_UNIT, FR.FME_WHO_RESP \n");
 
             LOGGER.debug("getApprovalGroupFmeCounts: " + sql.toString());
@@ -1021,7 +1004,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
     }
 
-    public Map<String, Map<String, Integer>> getApprovalGroupRskAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> rskTypes, Map<String, Set<String>> supplierSiteCodeMap) {
+    public Map<String, Map<String, Integer>> getApprovalGroupRskAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> rskTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (rskTypes != null && !rskTypes.isEmpty()) {
@@ -1038,7 +1021,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append("AND RR.BUSINESS_UNIT = (:bu)\n");
             sql.append("AND (RR.RSK_STATUS <> 'VD') \n");
             sql.append("AND (RR.RSK_STATUS <> 'CLS') \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RR", "RSK_SUPPLIER", "SITE_CODE"));
             sql.append("GROUP BY RR.BUSINESS_UNIT, RR.RSK_WHO_RESP \n");
 
             LOGGER.debug("getApprovalGroupRskCounts: " + sql.toString());
