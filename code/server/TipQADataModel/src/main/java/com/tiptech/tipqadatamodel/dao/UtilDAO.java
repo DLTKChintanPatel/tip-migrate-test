@@ -1,4 +1,4 @@
-// LINT_TAG 614195A124E0CE5FA815110F3F86AD2EB511286A934DD074BEF1990B14585C05
+// LINT_TAG C701CDFF4824806866DAAD0BDAE9C52967F2A977630907429657E3C04C65E5D6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -320,5 +320,94 @@ public class UtilDAO extends BaseDAO {
             nullOrEmptyCheckSql += "    AND " + fieldName + " <> '' \n";
         }
         return nullOrEmptyCheckSql;
+    }
+
+    String getAssignToSuppApprLoginRelSql(String tableName, String supplierColName, String siteCodeColName, String assignToColumnName, boolean siteCodeActivated) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" AND( " + "\n");
+        sql.append(tableName + "." + assignToColumnName + " IN( SELECT AP_REL.APPROVAL_GROUP FROM G_APPR_GROUP_SUPP_REL AP_REL" + "\n");
+        sql.append(" WHERE AP_REL.SUPPLIER_NUMBER = " + tableName + "." + supplierColName + "\n");
+        if(siteCodeActivated) {
+            sql.append(" AND AP_REL.SITE_CODE = " + tableName + "." + siteCodeColName + "\n");
+        }
+        sql.append(" AND AP_REL.BUSINESS_UNIT = " + tableName + ".BUSINESS_UNIT ");
+        sql.append(" ) ");
+        sql.append(" OR " + "\n");
+        sql.append(tableName + "." + assignToColumnName + " IN( SELECT LOG_REL.LOGINID FROM AC_ID_SUPPLIER_REL LOG_REL" + "\n");
+        sql.append(" WHERE LOG_REL.SUPPLIER_NUMBER = " + tableName + "." + supplierColName + "\n");
+        if(siteCodeActivated) {
+            sql.append(" AND LOG_REL.SITE_CODE = " + tableName + "." + siteCodeColName + "\n");
+        }
+        sql.append(" AND LOG_REL.BUSINESS_UNIT = " + tableName + ".BUSINESS_UNIT ");
+        sql.append(" ) ");
+        sql.append(" ) ");
+        return sql.toString();
+    }
+
+    String getAssignToSuppApprLoginRelSqlForModule(String tableName, String assignToColumnName, boolean siteCodeActivated, String loginid, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" ( ");
+        sql.append(tableName + "." + assignToColumnName + " IN ");
+        getLoginidToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append("OR ");
+        sql.append(tableName + "." + assignToColumnName + " IN ");
+        getApprovalGrpToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append(" ) ");
+        return sql.toString();
+    }
+
+    String getAssignToSuppApprLoginRelSqlForTask(String tableName, String taskPlanTable, String snField, String assignToColTaskPlan,
+                                                 String taskCompleteColumn, String acceptedValueForTaskCom, boolean siteCodeActivated, String loginid, String businessUnit) {
+        return  getAssignToSuppApprLoginRelSqlForTask(tableName, taskPlanTable, snField, assignToColTaskPlan, taskCompleteColumn, acceptedValueForTaskCom, siteCodeActivated, loginid, businessUnit, snField);
+    }
+    String getAssignToSuppApprLoginRelSqlForTask(String tableName, String taskPlanTable, String snField, String assignToColTaskPlan,
+                                                 String taskCompleteColumn, String acceptedValueForTaskCom, boolean siteCodeActivated, String loginid, String businessUnit, String baseTableSnField) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("OR ( \n");
+        sql.append(tableName + "." + snField + " IN\n");
+        sql.append("(SELECT\n");
+        sql.append("PROCESS_TAB." + snField + "\n");
+        sql.append("FROM " + tableName +" \n");
+        sql.append("PROCESS_TAB\n");
+        sql.append("JOIN " + taskPlanTable + "\n");
+        sql.append("TASK_TAB\n");
+        sql.append("ON PROCESS_TAB." + baseTableSnField + " = TASK_TAB." + snField + " AND PROCESS_TAB.BUSINESS_UNIT = TASK_TAB.BUSINESS_UNIT\n");
+        sql.append("WHERE \n");
+        if("CORRECT".equals(tableName) || "DM_DOCUMENT".equals(tableName)) {
+            sql.append("TASK_TAB." + taskCompleteColumn + " is null\n");
+            if("DM_DOCUMENT".equals(tableName)) {
+                sql.append(" AND " + "TASK_TAB" + ".MODULE_TYPE" + " = 'DM' \n");
+            }
+        } else {
+            sql.append("TASK_TAB." + taskCompleteColumn + "<>'" + acceptedValueForTaskCom + "'\n");
+        }
+        sql.append("AND (TASK_TAB." + assignToColTaskPlan + " \n");
+        sql.append("IN ");
+        getLoginidToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append("OR\n");
+        sql.append("TASK_TAB." + assignToColTaskPlan + " \n");
+        sql.append("IN ");
+        getApprovalGrpToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append(") )\n");
+        sql.append(")\n");
+        return sql.toString();
+    }
+
+    void getLoginidToSuppRelSql(String loginid, StringBuilder sql, boolean siteCodeActivated, String businessUnit) {
+        sql.append("(SELECT DISTINCT A.LOGINID FROM AC_ID_SUPPLIER_REL A inner join AC_ID_SUPPLIER_REL B\n");
+        sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER \n");
+        if(siteCodeActivated) {
+            sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
+        }
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT AND B.LOGINID = '" + loginid + "' and B.BUSINESS_UNIT = '" + businessUnit + "' ) \n");
+    }
+
+    void getApprovalGrpToSuppRelSql(String loginid, StringBuilder sql, boolean siteCodeActivated, String businessUnit) {
+        sql.append("(SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GROUP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
+        sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER\n");
+        if(siteCodeActivated) {
+            sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
+        }
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT AND B.LOGINID = '" + loginid + "' and B.BUSINESS_UNIT = '" + businessUnit + "' ) \n");
     }
 }

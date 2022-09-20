@@ -1,4 +1,4 @@
-// LINT_TAG 8A134181BB3AA76873D1F25D38A23503D581C42F903B984295C3D16593C84A24
+// LINT_TAG C3EB2B327E3A3F68C67DEE1B7FE15E2C677C1F6040B814807C64EE2DABD2F351
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -815,7 +815,8 @@ public class DMDocumentDAO extends BaseDAO {
     }
     
     public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions,
-                                                       int limit, Map<String, Set<String>> supplierSiteCodeMap) {
+                                                       int limit, Map<String, Set<String>> supplierSiteCodeMap, String loginid,
+                                                            boolean isSupplierRestricted, boolean siteCodeActivated, String businessUnit) {
 
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -944,7 +945,15 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append("\n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE"));
+        if(isSupplierRestricted) {
+            sql.append(" AND ( (\n");
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("DM_DOCUMENT", "WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE"));
+            sql.append(" ) ");
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("DM_DOCUMENT", "G_TASK_PLAN", "SN",
+                    "ASSIGN_TO", "VERIFIED_BY", "T", siteCodeActivated, loginid, businessUnit, "DMSN"));
+            sql.append(" )\n");
+        }
         sql.append("ORDER BY DM_DOCUMENT.DMSN \n");
         
         logger.debug(sql.toString());
