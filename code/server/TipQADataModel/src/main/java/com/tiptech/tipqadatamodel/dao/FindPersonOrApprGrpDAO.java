@@ -1,4 +1,4 @@
-// LINT_TAG 8C0A0B897CE6DFDA2ECD7AE5C92A0FF1158123FAABD6156CF75161D425F5D7EA
+// LINT_TAG 8C158DA26AD60976BED1492830D50FB7C3A8CCB9BC336D7AC8D7B55815D1161B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -243,10 +243,12 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append(
             "   WHERE (AB.LOGINID = AC.LOGINID) \n" +
             "         AND (AC.LOGINID IS NOT NULL)\n");
-        if(req.getIncludeInternalContact()) {
+        boolean siteCodeUsed = false;
+        if(req.getIncludeInternalContact() && !isNullorEmpty(req.getSupplier())) {
             if (isActiveSupplierBySiteCode) {
                 if (!isNullorEmpty(req.getSiteCode())) {
                     sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) OR (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
+                    siteCodeUsed = true;
                 } else {
                     sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber OR VS.V_NUMBER = :supplierNumber ) ");
                 }
@@ -256,6 +258,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         } else if(!isNullorEmpty(req.getSupplier())) {
             if(!isNullorEmpty(req.getSiteCode())) {
                 sql.append(" AND ( SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) ");
+                siteCodeUsed = true;
             } else {
                 sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber ) ");
             }
@@ -318,9 +321,9 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
-        if(!isNullorEmpty(req.getSupplier()) || req.getIncludeInternalContact()) {
+        if(!isNullorEmpty(req.getSupplier()) && req.getIncludeInternalContact()) {
             query.setParameter("supplierNumber", req.getSupplier());
-            if(!isNullorEmpty(req.getSiteCode())) {
+            if(!isNullorEmpty(req.getSiteCode()) && siteCodeUsed) {
                 query.setParameter("siteCode", req.getSiteCode());
             }
         }
@@ -418,12 +421,12 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             "                 G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT)\n " +
             " AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_ESCALATION = 'T')\n " +
             " AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = 'NC')\n " +
-            "   WHERE  (G_APPR_GROUPS.R_STATUS = 'A')\n " +
             " LEFT JOIN G_APPR_GROUP_SUPP_REL SUP\n " +
             "             ON  (G_APPR_GROUPS.APPROVAL_GROUP =\n " +
             "                 SUP.APPROVAL_GROUP)\n " +
             "                AND (G_APPR_GROUPS.BUSINESS_UNIT =\n " +
-            "                 SUP.BUSINESS_UNIT)\n ");
+            "                 SUP.BUSINESS_UNIT)\n " +
+            "WHERE  (G_APPR_GROUPS.R_STATUS = 'A')\n ");
 
         if(!isNullorEmpty(req.getApprGrp())){
             if(req.getApprGrp().contains("%")){
