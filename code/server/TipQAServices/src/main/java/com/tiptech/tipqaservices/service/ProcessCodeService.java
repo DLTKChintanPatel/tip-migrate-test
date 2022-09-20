@@ -1,4 +1,4 @@
-// LINT_TAG 93346599718800F9A71E309295B57BAA495418464BCBC1DF70B08176A65F8321
+// LINT_TAG 861E9492E7C0A4A5E13A991BC006AD09A5CD655116C686F8FDCB6576E3370675
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,13 +20,13 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
-import java.util.ArrayList;
-import java.util.List;
-
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static java.util.Objects.isNull;
 
@@ -107,12 +107,10 @@ public class ProcessCodeService {
                 return response;
             }
         }
-        if(request.isIsNew()){
-            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
-            if(!critExists){
-                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
-                return response;
-            }
+        boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
+        if(!critExists){
+            response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
+            return response;
         }
         if(!StringHelper.isNullorEmpty(request.getWarehouse())) {
             boolean warehouseExists = warehouseDAO.warehouseExists(request.getWarehouse(), businessUnitList);

@@ -1,4 +1,4 @@
-// LINT_TAG CF1E5843CE68834D606979B0AE51B9FAF35155ED0826BB9329B29628089F5E49
+// LINT_TAG C7813DDB251586D07F329B9538304C7FF2836634F1FB2AE06ED50861C4B6BF3A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -2001,6 +2002,12 @@ public class CriteriaDAO extends BaseDAO{
             cr.add(Restrictions.eq("commRefNum", request.getCommRefNum()));
             cr.add(Restrictions.eq("critCode", request.getCritCode()));
             cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+            if(!StringHelper.isNullorEmpty(request.getOperationCode())) {
+                cr.add(Restrictions.eq("operationCode", request.getOperationCode()));
+            }
+            if(!StringHelper.isNullorEmpty(request.getWarehouse())) {
+                cr.add(Restrictions.eq("warehouse", request.getWarehouse()));
+            }
             IpCommToCrit newCommCrit = (IpCommToCrit) cr.uniqueResult();
 
             Criteria cr2 = session.createCriteria(IpCommToCritExt.class);

@@ -1,4 +1,4 @@
-// LINT_TAG E4F499FC2268E93D680FC0963565DC7E7F2CC4FE72F70A8809ECE4668D9E3981
+// LINT_TAG 1F61218EF995C66DDBD899BC6FB7A625370ECFD3DD6B0348686BBD32A16B5CA7
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -789,12 +789,10 @@ public class OperationCodeService {
             response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
             return response;
         }
-        if(request.isIsNew()){
-            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
-            if(!critExists){
-                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
-                return response;
-            }
+        boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
+        if(!critExists){
+            response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
+            return response;
         }
 
         if(!StringHelper.isNullorEmpty(request.getWarehouse())) {
