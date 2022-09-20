@@ -1,4 +1,4 @@
-// LINT_TAG 5D4453386C072EDB6C258E626E9619B3945762D433A66475B0552DCDD9D9695A
+// LINT_TAG BF83321C58570B2E87CBFF2292257920F9A1732B6DDCE9FC7BA0E6BCDACBBD9F
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -26,6 +26,17 @@ public class BondingMaterialLabel {
     private String certificateNumber;
     private String minDate;
     private String workOrder;
+    private String poNumber;
+    private String receiverNumber;
+    private String dateOfManufacture;
+    private String dateOfReceipt;
+    private String roomLifeMinutes;
+    private String materialHandlingMinutes;
+    private String accumulatedTime;
+    private String stockRoomLocation;
+    private String transactionSN;
+    private String comments;
+    
 
     public BondingMaterialLabel() {
     }
@@ -243,5 +254,85 @@ public class BondingMaterialLabel {
 
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+
+    public String getDateOfManufacture() {
+        return dateOfManufacture;
+    }
+
+    public void setDateOfManufacture(String dateOfManufacture) {
+        this.dateOfManufacture = dateOfManufacture;
+    }
+
+    public String getDateOfReceipt() {
+        return dateOfReceipt;
+    }
+
+    public void setDateOfReceipt(String dateOfReceipt) {
+        this.dateOfReceipt = dateOfReceipt;
+    }
+
+    public String getRoomLifeMinutes() {
+        return roomLifeMinutes;
+    }
+
+    public void setRoomLifeMinutes(String roomLifeMinutes) {
+        this.roomLifeMinutes = roomLifeMinutes;
+    }
+
+    public String getMaterialHandlingMinutes() {
+        return materialHandlingMinutes;
+    }
+
+    public void setMaterialHandlingMinutes(String materialHandlingMinutes) {
+        this.materialHandlingMinutes = materialHandlingMinutes;
+    }
+
+    public String getAccumulatedTime() {
+        return accumulatedTime;
+    }
+
+    public void setAccumulatedTime(String accumulatedTime) {
+        this.accumulatedTime = accumulatedTime;
+    }
+
+    public String getTransactionSN() {
+        return transactionSN;
+    }
+
+    public void setTransactionSN(String transactionSN) {
+        this.transactionSN = transactionSN;
+    }
+
+    public String getComments() {
+        return comments;
+    }
+
+    public void setComments(String comments) {
+        this.comments = comments;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
     }
 }

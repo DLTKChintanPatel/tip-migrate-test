@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.ApprGrSuppRelAddDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApprGrSuppRelRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelResponseDTO;

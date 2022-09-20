@@ -1,4 +1,4 @@
-// LINT_TAG FFC7001B0D86BE9B7481FFE8D2A9317C06E1497F83C1BC9DF89B72776828216D
+// LINT_TAG 644F87FC0B15BBF10D095C7BE68B41E62C31DB65AB0F72B2F05CD61C4EF6911E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1465,20 +1465,21 @@ public class DMDocumentService {
      }
 
     public DmCreateAttachmentWithoutContentDTO uploadDmCreateAttachment(MultipartFile file,
-                                                                        String documentStoredAs) throws Exception {
+                                                                        String documentStoredAs,
+                                                                        String businessUnit) throws Exception {
         if(isNullorEmpty(documentStoredAs)) {
             documentStoredAs = "P";
         }
         DmCreateAttachmentDTO request = new DmCreateAttachmentDTO();
         request.setFilename(file.getOriginalFilename());
-        request.setBusinessUnit(userInfo.getBusinessUnit());
+        request.setBusinessUnit(!isNullorEmpty(businessUnit) ? businessUnit : userInfo.getBusinessUnit());
         request.setDocumentStoredAs(documentStoredAs);
         request.setDocument(file.getBytes());
 
         DmCreateAttachmentWithoutContentDTO response = new DmCreateAttachmentWithoutContentDTO();
         response.setFilename(file.getOriginalFilename());
         response.setDmrsn(saveDmDocumentAttach(request));
-        response.setBusinessUnit(userInfo.getBusinessUnit());
+        response.setBusinessUnit(!isNullorEmpty(businessUnit) ? businessUnit : userInfo.getBusinessUnit());
         response.setDocumentStoredAs(documentStoredAs);
         return response;
     }

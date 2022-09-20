@@ -1,10 +1,12 @@
-// LINT_TAG A26773F003C10F018592EC41544DFA38EECAD0F41F0870A497038D838B296D28
+// LINT_TAG 269125270CF0EEF0F6EC8E76D8B9E99D5F9FDFC05D58EA55D009A81DBFC569F7
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -39,6 +41,13 @@ public class ImMaterialAllocation {
     private String partNumber;
     private Long remRoomMinAtCure;
 
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date shelfLifeWipExpirationDate;
+
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
+    private Date shelfLifeExpirationDate;
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
     }
@@ -219,6 +228,22 @@ public class ImMaterialAllocation {
 
     public void setRemRoomMinAtCure(Long remRoomMinAtCure) {
         this.remRoomMinAtCure = remRoomMinAtCure;
+    }
+
+    public Date getShelfLifeWipExpirationDate() {
+        return shelfLifeWipExpirationDate;
+    }
+
+    public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
+        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
+    }
+
+    public Date getShelfLifeExpirationDate() {
+        return shelfLifeExpirationDate;
+    }
+
+    public void setShelfLifeExpirationDate(Date shelfLifeExpirationDate) {
+        this.shelfLifeExpirationDate = shelfLifeExpirationDate;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG 6133E26BC522A594DEBEB14C7BFDFF742FAE8C4494FD333567BFB6860B0C7178
+// LINT_TAG 88259B50028BED8AAAD4B36D0F32D27F41B7D6711CE600F8A13EC4B708E782C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -438,7 +438,7 @@ public class LicenseDAO extends BaseDAO {
             Session session = sessionFactory.getCurrentSession();
             CriteriaBuilder builder = session.getCriteriaBuilder();
             CriteriaQuery<String> criteria = builder.createQuery(String.class);
-            Root<GAuditHourlyCnt> root = criteria.from(GAuditHourlyCnt.class);
+            Root<GAudit> root = criteria.from(GAudit.class);
             criteria.select(root.get("businessUnit"))
                     .where()
                     .distinct(true);

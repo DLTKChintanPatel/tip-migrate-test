@@ -1,4 +1,4 @@
-// LINT_TAG ADCDA75739CA6846A496B4A441D6F0DE86FCD255CB92E58772B01A2674ECDD8B
+// LINT_TAG 66DA61C6FE6230C8C8CA765AD6B983D2B876ACDC36CDDABC1A9C2F1FB4A3B8F7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -19,6 +19,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
@@ -480,6 +481,28 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
         return querySingle(TcmTransaction.class, conditions);
     }
+
+    public void saveOrUpdateTcmTransactionRecord(TcmTransaction transactionRecord, boolean isRecordNew) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            if (isRecordNew) {
+                session.save(transactionRecord);
+            } else {
+                session.update(transactionRecord);
+            }
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+    }
     
     public List<TCMInventoryRecordDTO> getInventoryItemNumberRecords(String inventoryItemNumber, List<String> buList, List<String> withParentBuList) {
         List<TCMInventoryRecordDTO> response = new ArrayList<>();
@@ -571,7 +594,17 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
         sql.append(" 	TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
         sql.append("    TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
-        sql.append(" 	TCM_TRANSACTION.WORK_ORDER ");
+        sql.append(" 	TCM_TRANSACTION.WORK_ORDER, ");
+        sql.append("    TCM_INVENTORY.PO_NUMBER, ");
+        sql.append("    TCM_INVENTORY.PO_LINE, ");
+        sql.append("    TCM_INVENTORY.RECEIVER_NUMBER, ");
+        sql.append("    TCM_INVENTORY.MANUFACTURE_DATE, ");
+        sql.append("    RI_RECORD.DATE_REC, ");
+        sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ");
+        sql.append("    G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_MINUTES, ");
+        sql.append("    TCM_INVENTORY.STOCK_ROOM_LOCATION, ");
+        sql.append("    TCM_TRANSACTION.TRANSACTION_SN, ");
+        sql.append("    TCM_INVENTORY.COMMENT_MTSN ");
         sql.append(" FROM TCM_TRANSACTION  ");
         sql.append(" JOIN TCM_INVENTORY ON  ");
         sql.append(" 	TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
@@ -588,6 +621,10 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" LEFT JOIN G_ITEM_MASTER_EXT ON ( ");
         sql.append(" 	TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
         sql.append(" 	AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :withParentBuList ) ");
+        sql.append(" ) ");
+        sql.append(" LEFT JOIN RI_RECORD ON ( ");
+        sql.append(" 	TCM_INVENTORY.RECEIVER_NUMBER = RI_RECORD.RECEIVER_NUM ");
+        sql.append(" 	AND RI_RECORD.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
         sql.append(" WHERE TCM_TRANSACTION.TRANSACTION_SN = :transactionSn ");
         sql.append(" AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
