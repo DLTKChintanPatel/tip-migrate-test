@@ -1,4 +1,4 @@
-// LINT_TAG ACB141DAB5D5DFE65826A97CE7FB4902AB0EF565829B6F9D44B10650D3384FE1
+// LINT_TAG 678B29DB22219B0E52AB5E71F2D89845DC0898A8A13766FC4595E1DA91346874
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -237,10 +237,8 @@ public class ChangeManagementDAO extends BaseDAO{
             }
             sql.append("AND (CM_RECORD.BUSINESS_UNIT = :businessUnit) \n");
             if(isSupplierRestricted) {
-                sql.append(" AND ( (\n");
+                sql.append(" AND (\n");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("CM_RECORD", "CM_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CM_RECORD", "CM_SUPPLIER", "SITE_CODE"));
-                sql.append(" ) ");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("CM_RECORD", "CM_TASK_PLAN", "CMSN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");

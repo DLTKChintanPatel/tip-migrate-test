@@ -1,4 +1,4 @@
-// LINT_TAG B5A9107C6C8EAE991EB1F753D0983845354560E705C2A79D9624ED1A298051B6
+// LINT_TAG 18365C0A44943096FDE3D5D91BC80F4A8FAB7979CCC375D0B7BEDDAC4DEA5284
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -210,9 +210,6 @@ public class RiskManagementDAO extends BaseDAO {
                 ) {
                     sql.append("AND (RSK_RECORD.RSK_STATUS <> 'VD') \n");
                 }
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    sql.append("AND (RSK_RECORD.RSK_SUPPLIER IN (:rskSupplier)) \n");
-                }
                 if (!isNull(customer) && !customer.isEmpty()) {
                     sql.append("AND (RSK_RECORD.CUSTOMER_NUMBER = :customer) \n");
                 }
@@ -226,10 +223,8 @@ public class RiskManagementDAO extends BaseDAO {
             }
             sql.append("AND (RSK_RECORD.BUSINESS_UNIT = :businessUnit) \n");
             if(isSupplierRestricted) {
-                sql.append(" AND ( (\n");
+                sql.append(" AND ( \n");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("RSK_RECORD", "RSK_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RSK_RECORD", "RSK_SUPPLIER", "SITE_CODE"));
-                sql.append(" ) ");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("RSK_RECORD", "RSK_TASK_PLAN", "RSKSN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");
@@ -251,9 +246,6 @@ public class RiskManagementDAO extends BaseDAO {
             if(getRecordWithOnlyRsksnCondition) {
                 query.setParameter("rsksn", rsksn);
             } else {
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    query.setParameterList("rskSupplier", suppliers);
-                }
 
                 if (!isNull(customer) && !customer.isEmpty()) {
                     query.setParameter("customer", customer);

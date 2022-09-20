@@ -1,4 +1,4 @@
-// LINT_TAG E86829A2C6E110AEA019AF3D83CE34CAB648526A43F56CF27B00125984C8A30D
+// LINT_TAG 706342A8D62DD80C54EE2C57CE202E4581264246426B3E0100012FDCF8FEED3D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -196,9 +196,6 @@ public class AdvProductQualityDAO extends BaseDAO {
                 ) {
                     sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
                 }
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    sql.append("AND (APQ_RECORD.APQ_SUPPLIER IN (:apqSupplier)) \n");
-                }
                 if (!isNull(customer) && !customer.isEmpty()) {
                     sql.append("AND (APQ_RECORD.CUSTOMER_NUMBER = :customer) \n");
                 }
@@ -212,10 +209,8 @@ public class AdvProductQualityDAO extends BaseDAO {
             }
             sql.append("AND (APQ_RECORD.BUSINESS_UNIT = :businessUnit) \n");
             if(isSupplierRestricted) {
-                sql.append(" AND ( (\n");
+                sql.append(" AND ( \n");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("APQ_RECORD", "APQ_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "APQ_RECORD", "APQ_SUPPLIER", "SITE_CODE"));
-                sql.append(" ) ");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("APQ_RECORD", "APQ_TASK_PLAN", "APQSN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");
@@ -236,9 +231,6 @@ public class AdvProductQualityDAO extends BaseDAO {
             if(getRecordWithOnlyApqsnCondition) {
                 query.setParameter("apqsn", apqsn);
             } else {
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    query.setParameterList("apqSupplier", suppliers);
-                }
 
                 if (!isNull(customer) && !customer.isEmpty()) {
                     query.setParameter("customer", customer);

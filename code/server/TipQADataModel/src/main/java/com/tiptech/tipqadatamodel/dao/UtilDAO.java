@@ -1,4 +1,4 @@
-// LINT_TAG 5DACB840FF6B297FBAFC6912635A01C5B3E5EFF53EF13000D6F9D6C46876C5F3
+// LINT_TAG 421AB00FA73F7175218E96C119032A4D0B49C53252B571E9A0B37227DD2831CD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -342,9 +342,9 @@ public class UtilDAO extends BaseDAO {
                                                  String taskCompleteColumn, String acceptedValueForTaskCom, boolean siteCodeActivated, String loginid, String businessUnit, String baseTableSnField) {
         StringBuilder sql = new StringBuilder();
         sql.append("OR ( \n");
-        sql.append(tableName + "." + snField + " IN\n");
+        sql.append(tableName + "." + baseTableSnField + " IN\n");
         sql.append("(SELECT\n");
-        sql.append("PROCESS_TAB." + snField + "\n");
+        sql.append("PROCESS_TAB." + baseTableSnField + "\n");
         sql.append("FROM " + tableName +" \n");
         sql.append("PROCESS_TAB\n");
         sql.append("JOIN " + taskPlanTable + "\n");

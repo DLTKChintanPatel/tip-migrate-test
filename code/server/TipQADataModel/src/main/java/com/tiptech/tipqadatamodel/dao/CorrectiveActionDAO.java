@@ -1,4 +1,4 @@
-// LINT_TAG A40A027F07AD572B326A5AB6CBDCCFBA9D0FEA5127175BB16C81E572543040A8
+// LINT_TAG E3CE70E1E40D5C94D92BD897031C53B32FAE4D30599D0775A4B0AC5F3AA19FDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -808,10 +808,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
 
             if(isSupplierRestricted) {
-                sql.append(" AND ( (\n");
+                sql.append(" AND ( \n");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("CORRECT", "CA_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
-                sql.append(" ) ");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("CORRECT", "CA_TASK_PLAN", "CASN",
                         "ASSIGN_TO", "VERIFIED_BY", "", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");

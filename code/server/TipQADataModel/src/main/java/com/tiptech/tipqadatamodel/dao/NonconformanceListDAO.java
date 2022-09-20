@@ -1,4 +1,4 @@
-// LINT_TAG D76C300C6F206CDF9506D47C9D10AA29461CDC448CD867EC8229194B6EE126EF
+// LINT_TAG CC470023712324CA1A0E83782F5219D77E219C8158BFAAAECB3673E4B18896A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -632,10 +632,8 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("AND (NONCONFORM.CUSTOMER_NUMBER = :customer) \n");
             }
             if(isSupplierRestricted) {
-                sql.append(" AND ( (\n");
+                sql.append(" AND ( \n");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("NONCONFORM", "NC_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
-                sql.append(" ) ");
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("NONCONFORM", "NC_TASK_PLAN", "NCSN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");

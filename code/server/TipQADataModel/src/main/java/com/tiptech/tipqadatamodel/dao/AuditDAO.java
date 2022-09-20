@@ -1,4 +1,4 @@
-// LINT_TAG C4397F377D1E23277F99F9BA4575DB849427E9D2D22450E45F29A51E027E71B6
+// LINT_TAG EC19109124C9CCD0CF5B9BFB0ABBC5F7904355E9FB40F902F3657BD51CC1614A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -807,11 +807,9 @@ public class AuditDAO extends BaseDAO{
             sql.append("AND AM_RECORD.R_STATUS = 'A'\n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "AM_RECORD", "SUPPLIER", "SITE_CODE"));
         if(isSupplierRestricted) {
             sql.append(" AND ( \n");
             sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("AM_RECORD", "ASSIGNED_TO",  siteCodeActivated, loginid, businessUnit));
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "AM_RECORD", "SUPPLIER", "SITE_CODE"));
             sql.append(" )\n");
         }
 
