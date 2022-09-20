@@ -1,4 +1,4 @@
-// LINT_TAG CEBE3DF6BE737A4F152156880DB09A284A99111A24A82E6B0D81D940D01EA5C4
+// LINT_TAG 3DF69BDC1916C92C9FE582DB259438B617E2B523A0C4C1C59BBC66BAF40B911C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18311,6 +18311,15 @@ class ShopFloorExecutionController extends ComponentController {
         if (fieldToBeVerified == 'workOrder') {
             recordFound = this.domain.validStepsCandidateForGroupCreate.filter(record =>
                 record.workOrder == fieldValue);
+
+            let lessSerialValidationFailureMessage = this.validateLessSerialNumberInWorkOrderForGroupManagement(fieldValue,
+                this.domain.groupCreationStepsCandidateDetailInfo);
+            if (!this.isNullOrEmpty(lessSerialValidationFailureMessage)) {
+                validationFailObj.message = lessSerialValidationFailureMessage;
+                deferred.resolve(validationFailObj);
+                return deferred.promise;
+            }
+
             if (recordFound && recordFound.length == 1) {
                 currentSelectedRow.stepOrder = recordFound[0].stepOrder;
                 currentSelectedRow.stepOrderSub = recordFound[0].stepOrderSub;
@@ -21146,10 +21155,23 @@ class ShopFloorExecutionController extends ComponentController {
         return QEValue;
     }
 
+    validateLessSerialNumberInWorkOrderForGroupManagement(workOrderInput, groupManagementCandidateDetailInfo) {
+        let specificWorkOrderCandidates = groupManagementCandidateDetailInfo.filter(candidateDetail => candidateDetail.workOrder.workOrder == workOrderInput);
+        if (lodash.size(specificWorkOrderCandidates) > 0 ) {
+            let workOrderSpecificInfo = specificWorkOrderCandidates[0];
+            let workOrderQty = workOrderSpecificInfo.workOrder.orderQty;
+            let assignedSerialNumbes = lodash.size(workOrderSpecificInfo.gSerialAssignList);
+            if (assignedSerialNumbes < workOrderQty) {
+                return this.domain.getPreventionMessageForLessSerialOnAWorkOrder(assignedSerialNumbes, workOrderQty);
+            }
+        }
+        return null;
+    }
 
-    validateLessSerialNumerOnWorkOrder() {
+    validateLessSerialNumerOnWorkOrder(numberOfAssignedSerials = lodash.size(this.domain.workOrderSerialNumbers),
+        workOrderQty = lodash.get(this, "domain.selectedWorkOrderData.orderQty", 0)) {
         if (this.domain.selectedWoHasLessSerialThanOrderQty) {
-            this.domain.messageDialogBoxService.show(this.domain.getPreventionMessageForLessSerialOnAWorkOrder(),
+            this.domain.messageDialogBoxService.show(this.domain.getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials, workOrderQty),
                 this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }

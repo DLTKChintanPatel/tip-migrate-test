@@ -2672,11 +2672,6 @@ class AuditResultController extends AuditProcessController {
             angular.element('#warningMess').modal('show');
             return;
         }
-        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
-            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-            angular.element('#warningMess').modal('show');
-            return;
-        }
         this.lockAudit(this.uiDataSource.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                 this.findFormLoaded.reassign = true;

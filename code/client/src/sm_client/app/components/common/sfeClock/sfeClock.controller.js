@@ -1,4 +1,4 @@
-// LINT_TAG 157CD16560A3FD327566341BEF3FA55C52E3F3F3CA90F47D95503F779277600B
+// LINT_TAG 842A1B07DA46FA0F4BABEE0E1249A57567A83BCAB94136E791C45402324DC50E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1586,19 +1586,19 @@ export function runClockOn(userId, domain, pageScope, fromGroupManagement) {
         "message":   null,
         "clockedOn": false
     };
+    scthis.setSfeDomain(domain);
+    if (!scthis.validateLessSerialOnSelectedWorkOrderBeforeClockingOn()) {
+        defaultResolveObj.lessSerialValidationFailed = true;
+        return Promise.resolve(defaultResolveObj);
+    }
     if (fromGroupManagement) {
         //there is no requirement for clock on group managemnent
         return Promise.resolve(defaultResolveObj);
     }
     parentScope = pageScope;
-    scthis.setSfeDomain(domain);
     scthis.setUserId(userId);
     scthis.vari = pageScope.vari;
     scthis.userData = pageScope.userData;
-    if (!scthis.validateLessSerialOnSelectedWorkOrderBeforeClockingOn()) {
-        defaultResolveObj.lessSerialValidationFailed = true;
-        return Promise.resolve(defaultResolveObj);
-    }
     if (pageScope.userData.businessUnitObj.allowClockMultipleOp == 'T') {
         //Run multi
         return scthis.clockOn(true);
@@ -1632,6 +1632,9 @@ export function runMultiClock(pageScope, isForExternalDataSend) {
     scthis.vari = pageScope.vari;
     scthis.userData = pageScope.userData;
     scthis.isForExternalDataSend = isForExternalDataSend;
+    if (!isForExternalDataSend) {
+        scthis.timeChargeType = 'L';
+    }
     return scthis.clockMulti(isForExternalDataSend);
 }
 
