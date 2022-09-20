@@ -1,4 +1,4 @@
-// LINT_TAG F39A11E2B680C88F96087494BDFD57059F3EFF863CDD1E209F557ABA41631617
+// LINT_TAG 3245780DF1C74A872DEBEFEC941C96DDAA77BF1A122A5AB54B2EA964BF674FF5
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -389,7 +389,7 @@ class GTMasterToolStatusController extends GTMasterController {
         if ( this.domain.gtMaster && this.domain.gtMaster.toolLimitationMtsn > 0 && this.domain.gtMaster.toolLimitationMtsn != this.domain.gtMaster.toolLimitationMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType":   "GT",
-                "rStatus":      "A",
+                "rStatus":      this.domain.gtMaster.rstatus,
                 "mtsn":         this.domain.gtMaster.toolLimitationMtsn,
                 "businessUnit": this.userData.businessUnit
             };
