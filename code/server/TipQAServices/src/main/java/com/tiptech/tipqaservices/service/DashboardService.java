@@ -1,4 +1,4 @@
-// LINT_TAG 4DD59CBB4FD3B06B5091B27ED4FADA6BFB8AD1792338CFA4469B48B12C076945
+// LINT_TAG E169242D0F4A44192B13308522CFE6BE2497C263758841219D18642CE41C5502
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -994,7 +994,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCaCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), caTypesToView, req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCaCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), caTypesToView);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
@@ -1018,7 +1018,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCaTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCaTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
@@ -1054,7 +1054,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupAmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), amTypesToView, req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupAmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), amTypesToView);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
@@ -1066,7 +1066,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupDmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), dmTypesToView, req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupDmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), dmTypesToView);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
@@ -1090,7 +1090,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupDMTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupDMTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
@@ -1166,7 +1166,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), apqTypesToView, req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), apqTypesToView);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1188,7 +1188,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1199,7 +1199,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), cmTypesToView, req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), cmTypesToView);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1221,7 +1221,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCmTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCmTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1232,7 +1232,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), fmeTypesToView, req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), fmeTypesToView);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1254,7 +1254,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1265,7 +1265,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), rskTypesToView, req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), rskTypesToView);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1276,7 +1276,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1287,7 +1287,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), rskTypesToView, req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), rskTypesToView);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1309,7 +1309,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
