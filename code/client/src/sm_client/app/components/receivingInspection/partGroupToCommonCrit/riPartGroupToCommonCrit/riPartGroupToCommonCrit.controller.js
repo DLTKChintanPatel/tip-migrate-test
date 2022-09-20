@@ -1,4 +1,4 @@
-// LINT_TAG E02D696C6C3FD338E9695A3BFE48D91F317F12169CA5D07B1E33153CC48337E9
+// LINT_TAG 548BDA17175AC5F5FD963BF443FF84F35C2E48A688024322AC1699B0C845C214
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -195,6 +195,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
@@ -236,6 +237,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                             });
 
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
@@ -386,6 +388,9 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 this.locationGridKey.partGroup = this.domain.getCurrentPartGroupData().partGroup;
                 this.relationDataEdited = true;
             } else {
+                if (!this.isValidForMultipleInsert(selectedCriterias)) {
+                    return;
+                }
                 const newCriterias = [];
                 for (let i = 0;i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
@@ -407,7 +412,9 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     }
 
     saveRIPartGroupToCommonCritData() {
-        this.saveRIPartGroupToCommonCritList([ this.currentSelectedRecord ]);
+        if (this.isValidToSave()) {
+            this.saveRIPartGroupToCommonCritList([ this.currentSelectedRecord ]);
+        }
     }
 
     saveRIPartGroupToCommonCritList(criteriaList) {
@@ -517,6 +524,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         this.currentSelectedRecord =  this.riPartGroupToCommonCritListGridData[index];
         let datagrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
         datagrid.selectRowsByIndexes(index);
+        datagrid.refresh();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
@@ -549,6 +557,41 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             this.currentSelectedRecord.warehouse = rowData.warehouse;
             this.relationDataEdited = true;
         }
+    }
+
+    isValidToSave() {
+        if (this.isNullOrEmptyString(this.currentSelectedRecord.critCode)) {
+            let warningMessage = this.vari[0].ENTER_VALID_COMMON_CRITERIA;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        if (this.riPartGroupToCommonCritListGridData.map(item => {
+            return item.critCode;
+        }).indexOf(this.currentSelectedRecord.critCode) != this.riPartGroupToCommonCritListGridData.map(item => {
+            return item.critCode;
+        }).lastIndexOf(this.currentSelectedRecord.critCode)) {
+            let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+
+        let exist = relationList.some(item => this.riPartGroupToCommonCritListGridData.some(item2 => item2.critCode == item.critCode));
+        if (exist) {
+            let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
     }
 }
 

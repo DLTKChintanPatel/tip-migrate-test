@@ -1,4 +1,4 @@
-// LINT_TAG 5A18762F5AE38250E8A15BCDFF0D2D91096502D8D7BF467E78D897CED234960B
+// LINT_TAG 94F4A94C591C017CC5D26449CD114400807DB31A42152B4DDCB5BAEE2D387908
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -180,6 +180,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 }
                             });
                         if (options.component.getKeyByRowIndex(options.rowIndex) == self.currentCriteriaRecord && !self.screenIsViewOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCriteriaForm(${options.rowIndex})">`;
@@ -220,6 +221,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                 }
                             });
                         if (!self.screenIsViewOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
@@ -261,6 +263,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                             });
 
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
@@ -364,6 +367,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         this.timeout(() => {
             getGridInstance(this.partGroupToCommonCriteriaGridContainer).selectRows([ newPartGroupToCommonCrit ], false);
         }, 0);
+        getGridInstance(this.partGroupToCommonCriteriaGridContainer).refresh();
     }
 
     rowCancelChanges() {
@@ -509,6 +513,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             this.currentCriteriaRecord.description = data[0].critDesc;
             this.relationDataEdited = true;
         } else {
+            if (!this.isValidForMultipleInsert(data)) {
+                return;
+            }
+
             for (let i = 0; i < data.length; i++) {
                 var opToCrit = {
                     "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
@@ -575,6 +583,21 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
 
     disableComCritRelDelete() {
         return (!this.domain.currentSelectedPartGroupRecord || this.relationDataEdited  || this.isScreenReadOnly || this.screenIsViewOnly || this.objectIsEmpty(this.currentCriteriaRecord) || this.currentCriteriaRecord.businessUnit != this.userData.businessUnit);
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+
+        let exist = relationList.some(item => this.partGroupToCommonCriteriaGridData.some(item2 => item2.criteriaCode == item.critCode));
+        if (exist) {
+            let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
     }
 }
 

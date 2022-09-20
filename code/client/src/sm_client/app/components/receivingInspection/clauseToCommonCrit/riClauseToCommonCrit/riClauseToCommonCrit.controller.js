@@ -1,4 +1,4 @@
-// LINT_TAG A02A0CFF4F222AFB90556DC764BCBD75EB1AE8F1454B78D5CDB5D541D7FF0538
+// LINT_TAG 17D713C9478AE46633B5F146AB9B50B289702574D8C2F88412C3035BE9F2A7D9
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -204,6 +204,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.canEditRecord()) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
@@ -245,6 +246,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                             });
 
                         if (options.data.businessUnit == self.userData.businessUnit && self.canEditRecord()) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
@@ -373,6 +375,9 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                 this.relationNewRecord = true;
                 this.relationDataEdited = true;
             } else {
+                if (!this.isValidForMultipleInsert(selectedCriterias)) {
+                    return;
+                }
                 const newCriterias = [];
                 for (let i = 0;i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
@@ -415,7 +420,9 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
     }
 
     saveClauseToCommonCritData() {
-        this.saveClauseToCommonCritList([ this.currentSelectedRecord ]);
+        if (this.isValidToSave()) {
+            this.saveClauseToCommonCritList([ this.currentSelectedRecord ]);
+        }
     }
 
     saveClauseToCommonCritList(criteriaList) {
@@ -523,6 +530,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
         this.changeSelectedRow();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
+        this.refreshGrid();
     }
 
     rowCancelChanges() {
@@ -559,6 +567,46 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
     canEditRecord() {
         let currentClauseCode = this.domain.getCurrentClauseCodeData();
         return !this.isScreenReadOnly && !this.objectIsEmpty(currentClauseCode) && currentClauseCode.RStatus === "A";
+    }
+
+    refreshGrid() {
+        let dataGrid = getGridInstance(this.riClauseToCommonCritListGridContainer);
+        dataGrid.refresh();
+    }
+
+    isValidToSave() {
+        if (this.isNullOrEmptyString(this.currentSelectedRecord.critCode)) {
+            let warningMessage = this.vari[0].ENTER_VALID_COMMON_CRITERIA;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        if (this.riClauseToCommonCritListGridData.map(item => {
+            return item.critCode;
+        }).indexOf(this.currentSelectedRecord.critCode) != this.riClauseToCommonCritListGridData.map(item => {
+            return item.critCode;
+        }).lastIndexOf(this.currentSelectedRecord.critCode)) {
+            let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+
+        let exist = relationList.some(item => this.riClauseToCommonCritListGridData.some(item2 => item2.critCode == item.critCode));
+        if (exist) {
+            let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
     }
 }
 
