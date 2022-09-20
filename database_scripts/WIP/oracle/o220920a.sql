@@ -290,6 +290,43 @@ BEGIN
 					NULL;
 		END;
 
+		BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE SN_BOM_LOWER_EXT ADD ORIG_BUSINESS_UNIT VARCHAR2(3 CHAR)';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+		END;
+
+		BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE G_CUSTOMER_PARTS ADD ORIG_BUSINESS_UNIT VARCHAR2(3 CHAR)';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+		END;
+		
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE G_OPERATION_TO_SKILL ADD ORIG_BUSINESS_UNIT VARCHAR2(3 CHAR)';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+		END;
+
+		BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE G_OPERATION_TO_SN_DEFECT ADD ORIG_BUSINESS_UNIT VARCHAR2(3 CHAR)';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+		END;
+
+		BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE G_ROUTE_OPERATION_STEPS ADD ORIG_BUSINESS_UNIT VARCHAR2(3 CHAR)';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+		END;
+
+
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------

@@ -249,6 +249,36 @@ BEGIN
 		ALTER TABLE G_DEPARTMENT_TO_APROVALS_EXT ADD ORIG_BUSINESS_UNIT NVARCHAR(3);
 	END;
 	
+	SET @ex = dbo.columnExists('SN_BOM_LOWER_EXT', 'ORIG_BUSINESS_UNIT');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE SN_BOM_LOWER_EXT ADD ORIG_BUSINESS_UNIT NVARCHAR(3);
+	END;
+	
+	SET @ex = dbo.columnExists('G_CUSTOMER_PARTS', 'ORIG_BUSINESS_UNIT');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE G_CUSTOMER_PARTS ADD ORIG_BUSINESS_UNIT NVARCHAR(3);
+	END;
+	
+	SET @ex = dbo.columnExists('G_OPERATION_TO_SKILL', 'ORIG_BUSINESS_UNIT');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE G_OPERATION_TO_SKILL ADD ORIG_BUSINESS_UNIT NVARCHAR(3);
+	END;
+	
+	SET @ex = dbo.columnExists('G_OPERATION_TO_SN_DEFECT', 'ORIG_BUSINESS_UNIT');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE G_OPERATION_TO_SN_DEFECT ADD ORIG_BUSINESS_UNIT NVARCHAR(3);
+	END;
+	
+	SET @ex = dbo.columnExists('G_ROUTE_OPERATION_STEPS', 'ORIG_BUSINESS_UNIT');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE G_ROUTE_OPERATION_STEPS ADD ORIG_BUSINESS_UNIT NVARCHAR(3);
+	END;
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
