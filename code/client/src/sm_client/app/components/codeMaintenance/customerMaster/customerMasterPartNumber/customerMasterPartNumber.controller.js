@@ -1,4 +1,4 @@
-// LINT_TAG BA906539319972676E596BB70E271AE60C422B01C0E9AFE64C00E5D1D1F29223
+// LINT_TAG 77D44FA639EF7151C5B721603C4B863B18F2B52CF9D883351A83CDCC7833A4C1
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -520,6 +520,10 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.dispCustPartInfo(e.data);
+                } else {
+                    self.selectedPartNumber = e.data;
+                    self.selectedPartNumberIndex = e.dataIndex;
+                    this.changeSelectedRow();
                 }
             }
         };
@@ -550,6 +554,13 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -710,6 +721,11 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         this.curFamily = rows[0];
         this.dispData.partFamily = rows[0].partFamily;
         this.partFamChanged();
+    }
+
+    isDeleteDisable() {
+        return (this.dataEdited === true  || this.screenViewOnly || this.domain.selectedCustomerPartRel.length === 0
+            || this.selectedPartNumber.origBusinessUnit !== this.userData.businessUnit);
     }
 }
 

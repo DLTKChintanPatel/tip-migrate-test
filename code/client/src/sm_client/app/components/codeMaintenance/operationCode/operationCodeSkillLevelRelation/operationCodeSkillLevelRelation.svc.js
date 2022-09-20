@@ -1,4 +1,4 @@
-// LINT_TAG CD4306E0355D519D6260519B0E3D6C4BBD6560C0091C6D669E71E6C2051C60E0
+// LINT_TAG A1A1FBE1D02979602C95F3CDB1F28062D09BBB866E7A9416FE7CC08C897F86F5
 'use strict';
 import $log from 'hlog';
 
@@ -38,6 +38,13 @@ class OperationCodeSkillLevelRelationService {
                 "alignment":    'center',
                 "dataField":    'gOperationToSkill.businessUnit',
                 "caption":      lang.BUSINESS_UNIT
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'gOperationToSkill.origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;
