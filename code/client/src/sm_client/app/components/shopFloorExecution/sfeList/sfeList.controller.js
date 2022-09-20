@@ -101,6 +101,7 @@ class SfeListController extends ShopFloorExecutionController {
             if (self.domain.current.gridData.length > 0) {
                 self.parentScope.sfSessionVarsPromise.then(function () {
                     self.clockStatePromise.then(function () {
+                        self.domain.setQueryType("SFE_WO");
                         defaultSFEQueryPopup(self, runDefault);
                     });
                 });
@@ -118,6 +119,9 @@ class SfeListController extends ShopFloorExecutionController {
                             if (val[2] == 'T' || val[1] == 'T') {
                                 self.domain.setQueryType("SFE_TI");
                             }
+                            if (val[2] == 'F' && val[1] == 'F') {
+                                self.domain.setQueryType("SFE_WO");
+                            }
                         } else if (clock && clock.transactType === "I") {
                             // Run query to get work order info and operation info and nav to instructions
                             //TODO
@@ -130,6 +134,9 @@ class SfeListController extends ShopFloorExecutionController {
                             }
                             if (val[2] == 'T' || val[1] == 'T') {
                                 self.domain.setQueryType("SFE_TI");
+                            }
+                            if (val[2] == 'F' && val[1] == 'F') {
+                                self.domain.setQueryType("SFE_WO");
                             }
                         }
                         defaultSFEQueryPopup(self, runDefault);
