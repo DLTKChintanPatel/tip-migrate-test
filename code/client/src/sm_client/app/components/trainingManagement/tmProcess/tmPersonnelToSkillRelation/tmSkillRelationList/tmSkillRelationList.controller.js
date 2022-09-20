@@ -1,4 +1,4 @@
-// LINT_TAG BA70C54596B9545D5D224DDA066F4AFCD58B892719900CEA4EFD9E8B98624530
+// LINT_TAG 7E5627FEF143FAE85D66151185DA1CCF6EF71CCC31414E67FAF06E7C5F6E5BCA
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -368,26 +368,26 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             // if (!this.domain.dataChanged) {
-                // let promise = this.$q.resolve([]);
-                // if (e.currentDeselectedRowKeys[0]) {
-                //     this.targetRow = e.currentDeselectedRowKeys[0];
-                //     promise = saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                //         this.targetRow = null;
-                //     });
-                // }
-                // promise.then(() => {
-                //     this.timeout(() => {
-                let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
-                if (data) {
-                    self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.indexOf(data) : self.tmSkillRelationListGridData.indexOf(data);
-                } else {
-                    self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.length - 1 : self.tmSkillRelationListGridData.length - 1;
-                }
-                this.newRecIndex = this.selectedRelationIndex;
-                this.selectedSkillRowData = data;
-                this.loadSkillRelatedData();
-                //     }, 0);
-                // });
+            // let promise = this.$q.resolve([]);
+            // if (e.currentDeselectedRowKeys[0]) {
+            //     this.targetRow = e.currentDeselectedRowKeys[0];
+            //     promise = saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            //         this.targetRow = null;
+            //     });
+            // }
+            // promise.then(() => {
+            //     this.timeout(() => {
+            let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
+            if (data) {
+                self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.indexOf(data) : self.tmSkillRelationListGridData.indexOf(data);
+            } else {
+                self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.length - 1 : self.tmSkillRelationListGridData.length - 1;
+            }
+            this.newRecIndex = this.selectedRelationIndex;
+            this.selectedSkillRowData = data;
+            this.loadSkillRelatedData();
+            //     }, 0);
+            // });
             // }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.tmSkillRelationListGridContainer, self.tmSkillRelationListGenericName );
