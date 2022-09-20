@@ -1,4 +1,4 @@
-// LINT_TAG F5FFE249FC0961E5CAA8D874EDD984B90BD0F2127C6B53D1B05BD2EB1846445
+// LINT_TAG 1EAC0EAE355BE169F19300CDF11E152FB46AA31B93BA5FCE23682657D2340066
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11192,6 +11192,18 @@ class DataService {
 
     saveAgentsAdministrationInfo(params) {
         return this.doPut('interface/saveAgentsAdministrationInfo', params);
+    }
+
+    getApprovalGroupSupplierAccessList(params) {
+        return this.doPut('ac/apprGroupSuppAccessList', params);
+    }
+
+    getApprovalGroupSupplierAccessAuditList(params) {
+        return this.doPut('ac/apprGroupSuppAccessAuditList', params);
+    }
+
+    addOrDeleteApprGrSuppRel(params) {
+        return this.doPut('ac/addOrDeleteApprGrSuppRel', params);
     }
 
     static factory($q, $http, restService) {
