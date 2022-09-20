@@ -1,4 +1,4 @@
-// LINT_TAG 9DACEF414A297995267978C1EAF9A6AC6D6D819EFEBA17FED0292B683F29A9BB
+// LINT_TAG D5B59A86DF3DD0950CA6166AD15CD686C91C8E70BC14450CC140BE4D020B28F6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -17,7 +17,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
     @Autowired
     private UtilDAO utilDAO;
 
-    public Map<String, Map<String, Integer>> getApprovalGroupNCCounts(Session session, List<String> approvers, String businessUnit, List<String> ncTypes, Map<String, Set<String>> supplierSiteCodeMap) {
+    public Map<String, Map<String, Integer>> getApprovalGroupNCCounts(Session session, List<String> approvers, String businessUnit, List<String> ncTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (ncTypes != null && !ncTypes.isEmpty()) {
@@ -36,7 +36,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append("AND N.BUSINESS_UNIT = (:bu) \n");
             sql.append("AND N.NC_STATUS = 'WA' \n");
             sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM NC_APPR APPR2 WHERE APPR2.NCSN = APPR.NCSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "N", "NC_SUPPLIER", "SITE_CODE"));
             sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
 
             LOGGER.debug("getApprovalGroupNCCounts: " + sql.toString());
@@ -92,7 +91,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String, Map<String, Integer>> getApprovalGroupNcTaskCounts(Session session, List<String> assignTo, String businessUnit, Map<String, Set<String>>supplierSiteCodeMap) {
+    public Map<String, Map<String, Integer>> getApprovalGroupNcTaskCounts(Session session, List<String> assignTo, String businessUnit) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -110,7 +109,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
         sql.append("AND (NONCONFORM.NC_STATUS <> 'VD') \n");
         sql.append("AND (NONCONFORM.NC_STATUS <> 'CLS') \n");
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
 
         sql.append("GROUP BY NONCONFORM.BUSINESS_UNIT, NC_TASK_PLAN.ASSIGN_TO ");
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6AB08259EA4DECC060BA5F0E205F5BF62C6C2E305F78569424EC60CAF36BE991
+// LINT_TAG 24087E25AB7789F372CE2803A752DD36E4AEDCABC909EA50FF2CB13C15707250
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -912,8 +912,14 @@ public class DashboardService {
         Map<String,Integer> userMap;
 
         List<String> allowedApprovalGroupsList = null;
+        List<String> matchedApprovalGrpWithLoginId = null;
         if(user != null) {
             allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(user.getLoginid(), user.getBusinessUnit(), true);
+            matchedApprovalGrpWithLoginId = manufacturingPlanDAO.getMatchingApprovalGrpListByLoginIdThroughSupplierRelation(user.getLoginid(), user.getBusinessUnit(), true);
+            Set<String> combinedApprovalGroup = new HashSet<>();
+            combinedApprovalGroup.addAll(matchedApprovalGrpWithLoginId);
+            combinedApprovalGroup.addAll(allowedApprovalGroupsList);
+
             List<String> businessUnitList = new ArrayList();
             businessUnitList.add(user.getBusinessUnit());
 
@@ -944,7 +950,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNCCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), ncTypesToView, req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNCCounts(session, combinedApprovalGroup.stream().toList(), user.getBusinessUnit(), ncTypesToView);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
@@ -970,7 +976,7 @@ public class DashboardService {
 
 
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNcTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), req.getSupplierSiteCodeMap());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNcTaskCounts(session, combinedApprovalGroup.stream().toList(), user.getBusinessUnit());
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
