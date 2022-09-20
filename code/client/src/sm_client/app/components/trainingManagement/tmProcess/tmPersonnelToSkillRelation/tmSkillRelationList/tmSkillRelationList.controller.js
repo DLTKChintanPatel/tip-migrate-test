@@ -1,4 +1,4 @@
-// LINT_TAG B3F665B0ECF2C0E23CD65A0B9E3FFB7169CB972119F9542763C1894427C8594F
+// LINT_TAG BA70C54596B9545D5D224DDA066F4AFCD58B892719900CEA4EFD9E8B98624530
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -257,6 +257,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})">`;
