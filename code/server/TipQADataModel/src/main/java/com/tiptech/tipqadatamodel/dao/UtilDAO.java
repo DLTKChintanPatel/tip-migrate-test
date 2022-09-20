@@ -1,4 +1,4 @@
-// LINT_TAG C701CDFF4824806866DAAD0BDAE9C52967F2A977630907429657E3C04C65E5D6
+// LINT_TAG 5DACB840FF6B297FBAFC6912635A01C5B3E5EFF53EF13000D6F9D6C46876C5F3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -320,28 +320,6 @@ public class UtilDAO extends BaseDAO {
             nullOrEmptyCheckSql += "    AND " + fieldName + " <> '' \n";
         }
         return nullOrEmptyCheckSql;
-    }
-
-    String getAssignToSuppApprLoginRelSql(String tableName, String supplierColName, String siteCodeColName, String assignToColumnName, boolean siteCodeActivated) {
-        StringBuilder sql = new StringBuilder();
-        sql.append(" AND( " + "\n");
-        sql.append(tableName + "." + assignToColumnName + " IN( SELECT AP_REL.APPROVAL_GROUP FROM G_APPR_GROUP_SUPP_REL AP_REL" + "\n");
-        sql.append(" WHERE AP_REL.SUPPLIER_NUMBER = " + tableName + "." + supplierColName + "\n");
-        if(siteCodeActivated) {
-            sql.append(" AND AP_REL.SITE_CODE = " + tableName + "." + siteCodeColName + "\n");
-        }
-        sql.append(" AND AP_REL.BUSINESS_UNIT = " + tableName + ".BUSINESS_UNIT ");
-        sql.append(" ) ");
-        sql.append(" OR " + "\n");
-        sql.append(tableName + "." + assignToColumnName + " IN( SELECT LOG_REL.LOGINID FROM AC_ID_SUPPLIER_REL LOG_REL" + "\n");
-        sql.append(" WHERE LOG_REL.SUPPLIER_NUMBER = " + tableName + "." + supplierColName + "\n");
-        if(siteCodeActivated) {
-            sql.append(" AND LOG_REL.SITE_CODE = " + tableName + "." + siteCodeColName + "\n");
-        }
-        sql.append(" AND LOG_REL.BUSINESS_UNIT = " + tableName + ".BUSINESS_UNIT ");
-        sql.append(" ) ");
-        sql.append(" ) ");
-        return sql.toString();
     }
 
     String getAssignToSuppApprLoginRelSqlForModule(String tableName, String assignToColumnName, boolean siteCodeActivated, String loginid, String businessUnit) {
