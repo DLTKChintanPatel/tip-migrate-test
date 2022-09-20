@@ -1,4 +1,4 @@
-// LINT_TAG 3ADE5A65E1112C0D47CFDA3FD45F860443B0038A8EEE8D39ED669FA7430D585
+// LINT_TAG 5B9D6D34BD6AD0DA31E82539CCEB44EFEDA968D05F7B98DB1C4772F135265731
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -7,7 +7,6 @@ import { showInfoDrilldown } from '../infoDrilldownForm/infoDrilldownForm.contro
 import { openCommodityFindForm } from '../commodityFindForm/commodityFindForm.controller';
 import { openModelNumberFindForm } from '../modelNumberFindForm/modelNumberFindForm.controller';
 import Enums from '../enums';
-import { isNull } from 'lodash';
 
 var parentScope = {};
 var fromModuleScreen = "";
@@ -125,7 +124,7 @@ class ReassigneeFindFormController {
             if (parentScope.approvalGroupFindFormGridClickCancel) {
                 parentScope.approvalGroupFindFormGridClickCancel();
             }
-        } else if (parentScope.userData.restrictSupplier) {
+        } else if (this.userData.restrictSupplier) {
             angular.element('#reassignModel').modal('hide');
         } else {
             angular.element('#reassignModel').modal('show');
@@ -189,12 +188,16 @@ class ReassigneeFindFormController {
         }
         this.dataService.findAssigneeList(params).then(data => {
             if (data.data.message) {
-                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+                // this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.assigneeListGridData = data.data.assigneeRecordList;
                 if ((!this.assigneeListGridData || this.assigneeListGridData.length == 0) && this.forceCloseOperationWhenNoData) {
                     angular.element('#findAssigneeModel').modal('hide');
-                    this.messageDialogBoxService.show(this.vari[0].NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                    angular.element('#warningMess').modal('show');
+                    // this.messageDialogBoxService.show(this.vari[0].NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
                 if (fromModuleScreen == "LOGIN_ID" || this.searchBy === 'person' ) {
@@ -493,7 +496,9 @@ class ReassigneeFindFormController {
         };
         this.dataService.getApprGroupsIds(params).then(data => {
             if (data.data.message) {
-                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+                // this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.data.approvalGroupRelOverview && data.data.approvalGroupRelOverview.length > 0) {
                     this.approvalIdsListGridContainer = 'approvalIdsListGridContainer';
@@ -501,7 +506,9 @@ class ReassigneeFindFormController {
                     this.approvalIdsListGridData = data.data.approvalGroupRelOverview;
                     angular.element('#approvalIds').modal('show');
                 } else {
-                    this.messageDialogBoxService.show("INVALID_APPROVAL_SETUP", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage = this.vari[0].INVALID_APPROVAL_SETUP;
+                    angular.element('#warningMess').modal('show');
+                    // this.messageDialogBoxService.show("INVALID_APPROVAL_SETUP", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });
@@ -630,7 +637,7 @@ class ReassigneeFindFormController {
 
     commentTextChanged() {
         if ((fromModuleScreen == "NC" && parentScope.ncType.reasCmntPrmpt == 'T') || (fromModuleScreen == "CH" && parentScope.chType.reasCmntPrmpt == 'T') || (fromModuleScreen == "CA" && parentScope.caType.reasCmntPrmpt == 'T')) {
-            if (parentScope.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier) {
                 if (this.reassignComntText) {
                     this.isNewAssigneeValid = true;
                 } else {
@@ -710,7 +717,7 @@ class ReassigneeFindFormController {
                     this.newWhoResp = assigneeRowData.loginId;
                 }
             }
-            if (parentScope.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier) {
                 angular.element('#reassignModel').modal('hide');
             }
             if (fromModuleScreen.startsWith("QB-")) {
@@ -815,10 +822,14 @@ class ReassigneeFindFormController {
                     parentScope.reassignPersonGroup(this.newWhoResp);
                 } else if (fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
-                } else if (parentScope.userData.restrictSupplier) {
+                } else if (this.userData.restrictSupplier) {
                     angular.element('#findAssigneeModel').modal('hide');
                     angular.element('#reassignModel').modal('hide');
-                    this.reassign();
+                    if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                        this.getAppIds();
+                    } else {
+                        this.reassign();
+                    }
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
@@ -1011,7 +1022,7 @@ class ReassigneeFindFormController {
     }
 
     restrictedUser() {
-        return parentScope.userData.restrictSupplier ? true : false;
+        return this.userData.restrictSupplier ? true : false;
     }
 
     clickAddSupplier() {
@@ -1037,13 +1048,18 @@ class ReassigneeFindFormController {
         };
         this.dataService.getDefaultContactsWithNames(params).then(data => {
             if (data.data.message) {
-                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+                // this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.contactList = data.data.contactList ? data.data.contactList : [];
                 if (this.contactList.length == 0) {
-                    this.messageDialogBoxService.show(this.vari[0].NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.findAssigneeModalClickCancel();
-                    });
+                    this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                    angular.element('#warningMess').modal('show');
+                    this.findAssigneeModalClickCancel();
+                    // this.messageDialogBoxService.show(this.vari[0].NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    //     this.findAssigneeModalClickCancel();
+                    // });
                 } else {
                     if (this.contactList.length > 1 || !this.contactList[0].primary) {
                         let index = this.contactList[0].primary ? 1 : 0;
