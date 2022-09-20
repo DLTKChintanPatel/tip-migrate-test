@@ -28,6 +28,7 @@ import { NcClosureModule } from "./ncClosure/ncClosure.module";
 import { NcTaskPlanModule } from "./ncTaskPlan/ncTaskPlan.module";
 import { NcSubscriptionModule } from "./nc-subscription/nc-subscription.module";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 
 @NgModule({
     imports: [
@@ -57,6 +58,7 @@ import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFi
         NcTaskPlanModule,
         NcSubscriptionModule,
         PartNumberFindFormModule,
+        TipLinkedCaCreationPromptModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

@@ -981,10 +981,9 @@
     (onReassign)="reassignNc($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
 <tip-part-number-find-form #partNumberFindFormParent [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-
+<tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="linkedCaCreationPrompt.componentLoaded" [vari]="vari" (cancelCreationUnlock)="cancelCreationUnlock()"></tip-linked-ca-creation-prompt>
     
 <!-- <tiploginidfindform lang='attr.titlevari[0]' pagescope='vm' *ngIf="attr.titledomain.findFormLoaded.loginId"></tiploginidfindform> -->
-<!-- <tiplinkedcacreationprompt lang='attr.titlevari[0]' pagescope='vm' *ngIf="attr.titledomain.findFormLoaded.linkedCaCreation"></tiplinkedcacreationprompt> -->
 <!-- <tipncworkflowholdstatusprompt lang="attr.titlevari[0]" pagescope="vm" *ngIf="attr.titledomain.findFormLoaded.ncWorkflow"></tipncworkflowholdstatusprompt> -->
     
     

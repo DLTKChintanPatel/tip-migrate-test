@@ -83,6 +83,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../comm
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 interface NcSerialDisposition extends NcSerialMaster {
     serialNumber?: string;
@@ -3010,7 +3011,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             showModal('#letterSelect');
         } else {
             this.selectedLetter  = this.letterList[0];
-            if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
+            if (listNullOrEmpty(this.ncData.nclinesD)) {
                 this.saveData().then(() => {
                     this.addLetter();
                 }).catch(() => {
@@ -3025,7 +3026,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         $log.info('clickAddLeter');
         hideModal('#letterSelect');
         
-        if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
+        if (listNullOrEmpty(this.ncData.nclinesD)) {
             this.saveData().then(() => {
                 this.addLetter();
             }).catch(() => {

@@ -1170,6 +1170,14 @@ import { NonconformanceCleanupRequestDTO } from './dto/nonconformanceCleanupRequ
 import { MassReassignCommNcCaRequestDTO } from './dto/massReassignCommNcCaRequestDTO.model';
 import { MassReassCommNcCaReesponseDTO } from './dto/massReassCommNcCaReesponseDTO.model';
 import { MassRecordLockRequestDTO } from './dto/massRecordLockRequestDTO.model';
+import { FmeTypeCaRelationRequestDTO } from './dto/fmeTypeCaRelationRequestDTO.model';
+import { RskTypeCaRelationRequestDTO } from './dto/rskTypeCaRelationRequestDTO.model';
+import { CmTypeCaRelationRequestDTO } from './dto/cmTypeCaRelationRequestDTO.model';
+import { CmTypeCaRelationResponseDTO } from './dto/cmTypeCaRelationResponseDTO.model';
+import { RskTypeCaRelationResponseDTO } from './dto/rskTypeCaRelationResponseDTO.model';
+import { FmeTypeCaRelationResponseDTO } from './dto/fmeTypeCaRelationResponseDTO.model';
+import { ChCustomDataGetResponseDTO } from './dto/chCustomDataGetResponseDTO.model';
+import { ChCustomDataGetRequestDTO } from './dto/chCustomDataGetRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4903,7 +4911,21 @@ export class AngularDataService {
         return this.doPut<RecordLockingResponseDTO>("performMassRecordLock", params, true);
     }
 
-}
+    getFmeTypeCaRelation(params: FmeTypeCaRelationRequestDTO) {
+        return this.doPut<FmeTypeCaRelationResponseDTO>('fme/getFmeTypeCaRelation', params);
+    }
 
- 
+    getRskTypeCaRelation(params: RskTypeCaRelationRequestDTO) {
+        return this.doPut<RskTypeCaRelationResponseDTO>('rsk/getRskTypeCaRelation', params);
+    }
+
+    getCmTypeCaRelation(params: CmTypeCaRelationRequestDTO) {
+        return this.doPut<CmTypeCaRelationResponseDTO>('cm/getCmTypeCaRelation', params);
+    }
+
+    getSavedCustomElementDataForCh(params: ChCustomDataGetRequestDTO) {
+        return this.doPut<ChCustomDataGetResponseDTO>('ch/dataCapture/getSavedData', params);
+    }
+
+}
 

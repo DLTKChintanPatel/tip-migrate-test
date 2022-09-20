@@ -62,6 +62,7 @@ import { NcProcessReport } from '../../common/dataservice/domain/ncProcessReport
 import { NcSubscriptionComponent } from './nc-subscription/nc-subscription.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { listNullOrEmpty } from '../../utils/listUtils';
+import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -207,6 +208,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild("partNumberFindFormParent") set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
+    }
+    
+    linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
+    @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
+        this.linkedCaCreationPrompt.componentSetter(element);
     }
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
@@ -1166,7 +1172,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (this.documentReversalNcStatus) {
                 this.documentReversalCommentModel = "";
                 this.documentReversalAskComments = this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T';
-                showModal('#documentReversalMess');
+                showModal('#ncDocumentReversalMess');
             }
         }
     }
@@ -1182,10 +1188,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             } else {
-                hideModal('#documentReversalMess');
+                hideModal('#ncDocumentReversalMess');
             }
         } else {
-            hideModal('#documentReversalMess');
+            hideModal('#ncDocumentReversalMess');
         }
         this.doReverseNc(comments);
     }
@@ -1431,7 +1437,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     }
                     if (result) {
                         this.splitByChoices();
-                        if ( !this.canSplitBySerial && !this.canSplitByLot && !this.canSplitByLetter) {
+                        if (!this.canSplitBySerial && !this.canSplitByLot && !this.canSplitByLetter) {
                             result = false;
                         }
                     }
@@ -2007,7 +2013,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
                     if (this.domain.isShopFloorNc) {
-                        this.ncTypeListGridData = this.ncTypeListGridData.filter(function(obj) {
+                        this.ncTypeListGridData = this.ncTypeListGridData.filter((obj) => {
                             if (obj.appliesToShopFloor == 'T') {
                                 return obj;
                             }
@@ -2531,7 +2537,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     createCa(): void {
-        let propertyMap = {
+        let propertyMapObj = {
             "caPn":                 "ncPn",
             "caPnRev":              "ncPnRev",
             "partDescription":      "ncPnDesc",
@@ -2572,10 +2578,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             "salesOrderLineNumber": "salesOrderLineNumber",
             "workSupervisor":       "workSupervisor"
         };
-        let params = {
+        let params: LinkedCaCreationParams = {
             "parentRecord":      this.domain.ncData.ncRecord,     //Object from where you want to copy data to CA identification
             "parentLines":       this.domain.ncData.nclines,       //Object(s) from where you want to copy data to CA Discrepancy
-            "propertyMap":       propertyMap,      //Map which map properties of two module
+            "propertyMap":       new Map<string, string>(Object.entries(propertyMapObj)),      //Map which map properties of two module
             "currentModule":     'NC',           //Module in which you are currently in
             "letterFieldName":   'ncLetter',    //Filed name of letter eg: ncLetter, chLetter
             "allowLetterSelect": true,     //If you want to create CA using multiple letter then true, else false
@@ -2594,12 +2600,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
         this.lockNc(this.domain.ncData.ncRecord.ncsn).then( data => {
             if (this.domain.lockedNcsn == this.domain.ncData.ncRecord.ncsn && !this.domain.lockedByOther) {
-                // TODO Migration
-                // this.domain.findFormLoaded.linkedCaCreation = true;
-                // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                //     
-                //     // openLinkedCaCreationPrompt( this, params);
-                // }, 0);
+                this.linkedCaCreationPrompt.loadComponent().then(element => {
+                    element.openLinkedCaCreationPrompt(params)
+                });
             } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -3181,7 +3184,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     openSerialAssignFindForm(): void {
-        this.serialAssignFindForm.loadComponent().then()
         this.serialAssignFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
