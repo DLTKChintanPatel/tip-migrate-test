@@ -1,4 +1,4 @@
-// LINT_TAG 24087E25AB7789F372CE2803A752DD36E4AEDCABC909EA50FF2CB13C15707250
+// LINT_TAG 4DD59CBB4FD3B06B5091B27ED4FADA6BFB8AD1792338CFA4469B48B12C076945
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardApprovalGroupUsersDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardAssignedUsersDAO;
@@ -31,6 +32,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
@@ -213,6 +215,9 @@ public class DashboardService {
     
     @Autowired
     SupplierDAO supplierDAO;
+
+    @Autowired
+    BusinessUnitDAO businessUnitDao;
 
     public List<DashboardResponseDTO> getQueries(String loginId, String businessUnit) throws SQLException {
         return gDashboardConfigWebDAO.getQueries()
@@ -914,8 +919,9 @@ public class DashboardService {
         List<String> allowedApprovalGroupsList = null;
         List<String> matchedApprovalGrpWithLoginId = null;
         if(user != null) {
+            GBusinessUnit businessUnitObj = businessUnitDao.getGBusinessUnit(req.getBusinessUnit(), session);
             allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(user.getLoginid(), user.getBusinessUnit(), true);
-            matchedApprovalGrpWithLoginId = manufacturingPlanDAO.getMatchingApprovalGrpListByLoginIdThroughSupplierRelation(user.getLoginid(), user.getBusinessUnit(), true);
+            matchedApprovalGrpWithLoginId = manufacturingPlanDAO.getMatchingApprovalGrpListByLoginIdThroughSupplierRelation(user.getLoginid(), user.getBusinessUnit(), "T".equals(businessUnitObj.getActivateSupplierBySiteCode()));
             Set<String> combinedApprovalGroup = new HashSet<>();
             combinedApprovalGroup.addAll(matchedApprovalGrpWithLoginId);
             combinedApprovalGroup.addAll(allowedApprovalGroupsList);
