@@ -11478,3 +11478,4 @@ MIXED_STATUS_TYPE = The selected rows have mixed Status Type values and cannot b
 DATE_SKILL_EXTENDED = Date Skill Extended
 TASK_PLAN_ASSIGNED_TO = Task Plan Assigned To
 REASSIGN_NO_INTERNAL_CONTACT_WARN = No Customer Internal Contacts have been established. Please contact Customer Representative
+ENTER_PRIMARY_CONTACT = Please Enter a Primary Internal Contact
