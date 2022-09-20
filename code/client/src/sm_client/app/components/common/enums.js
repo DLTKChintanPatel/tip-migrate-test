@@ -1,4 +1,4 @@
-// LINT_TAG AB5D6F49E246EE6D3DD3162D99D85D16C54097E8208A8EF3B09E506703BDB3EC
+// LINT_TAG 68BB0DAAD6420BC7E3B140B56B982E68C82B0FA5D64D564B3D57AFE06F730C93
 'use strict';
 
 class Enums {
@@ -2207,6 +2207,12 @@ class Enums {
         // AC Ttile Occupation List
         this.TITLE_OCCUPATION_GRID_CONTAINER = "titleOccupationGridContainer";
         this.TITLE_OCCUPATION_GRID_GENERIC_NAME = "titleOccupationGridGenericName";
+
+        //Approval Group Supplier Access
+        this.APPROVAL_GROUP_SUPPLIER_ACCESS_GRID_CONTAINER = "approvalGroupSupplierAccessGridContainer";
+        this.APPROVAL_GROUP_SUPPLIER_ACCESS_GENERIC_NAME = "approvalGroupSupplierAccessGenericName";
+        this.APPROVAL_GROUP_SUPPLIER_HISTORY_GRID_CONTAINER = "approvalGroupSupplierHistoryGridContainer";
+        this.APPROVAL_GROUP_SUPPLIER_HISTORY_GENERIC_NAME = "approvalGroupSupplierHistoryGenericName";
     }
 }
 

@@ -11202,6 +11202,18 @@ class DataService {
         return this.doPut('sm/getDefaultContactsWithNames', params);
     }
 
+    getApprovalGroupSupplierAccessList(params) {
+        return this.doPut('ac/apprGroupSuppAccessList', params);
+    }
+
+    getApprovalGroupSupplierAccessAuditList(params) {
+        return this.doPut('ac/apprGroupSuppAccessAuditList', params);
+    }
+
+    addOrDeleteApprGrSuppRel(params) {
+        return this.doPut('ac/addOrDeleteApprGrSuppRel', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
