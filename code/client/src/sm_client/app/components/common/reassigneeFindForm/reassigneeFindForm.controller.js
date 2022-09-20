@@ -1,4 +1,4 @@
-// LINT_TAG 93C0707A78A5F4F268EC68BC4A83B65965148465F73980D8CE26DEA9D880EB09
+// LINT_TAG 3ADE5A65E1112C0D47CFDA3FD45F860443B0038A8EEE8D39ED669FA7430D585
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -707,6 +707,9 @@ class ReassigneeFindFormController {
                     this.newWhoResp = assigneeRowData.loginId;
                 }
             }
+            if (parentScope.userData.restrictSupplier) {
+                angular.element('#reassignModel').modal('hide');
+            }
             if (fromModuleScreen.startsWith("QB-")) {
                 parentScope.approvalGroupFindFormGridClickOK(multiResults);
                 return;
@@ -811,7 +814,8 @@ class ReassigneeFindFormController {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (parentScope.userData.restrictSupplier) {
                     angular.element('#findAssigneeModel').modal('hide');
-                    parentScope.approvalGroupClickOk(assigneeRowData);
+                    angular.element('#reassignModel').modal('hide');
+                    this.reassign();
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
