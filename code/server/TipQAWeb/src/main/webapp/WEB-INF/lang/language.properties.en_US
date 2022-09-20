@@ -11481,3 +11481,4 @@ PRIMARY_CUSTOMER_CONTACT = Primary Customer Contact
 SECONDARY_CUSTOMER_CONTACT = Secondary Customer Contact
 ADD_SUPPLIER = Add Supplier
 SELECT_CONTACT_FOR_ASSIGNMENT = Please select a contact for Assignment
+DUPLICATE_SUPPLIER_FOR_APPROVAL_GROUP=A duplicate Supplier already exists for the selected Approval Group. Please re-enter.
