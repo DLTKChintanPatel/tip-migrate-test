@@ -1,4 +1,4 @@
-// LINT_TAG A0433D2B127FD2DD7A4483A7ABC640904809F95EECF4BEF60EFB3468C65CC92E
+// LINT_TAG CD3A08348BB12F9EAB7E976007D729FEB81D32B90A25F5095E02BE49A7FF3A6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -531,13 +531,13 @@ public class DMTypeDAO extends BaseDAO{
         return recordMap;
     }
 
-    public <T> void deleteDmTypeRelations(List<String> businessUnitList, String dmType, String typeField, Class<T> className) {
+    public <T> void deleteDmTypeRelations(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, typeField, dmType));
+            conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
             List<T> relations = queryList(className, conditions, session);
             if(relations != null && !relations.isEmpty()) {
