@@ -1,23 +1,25 @@
-// LINT_TAG 5AA31219897E9D88FE016FB760CD023B78B3577F1D744B598F7CC9DA131B2660
+// LINT_TAG 8D161F33380162A94BE460360A8A58CA496613DCDF0FA047BD5C0845A34A81D9
 package com.tiptech.tipqadatamodel.domain;
 
+import javax.persistence.CascadeType;
+import javax.persistence.ManyToMany;
 import java.util.Date;
 
 public class GApprGroupSuppRel {
-    private Long gApprGroupSuppRelPk;
+    private long gApprGroupSuppRelPk;
+    @ManyToMany(cascade = CascadeType.ALL)
     private String approvalGroup;
     private String supplierNumber;
     private String siteCode;
     private String businessUnit;
     private Date dateModified;
     private String whoModified;
-    private String recordStatus;
 
-    public Long getgApprGroupSuppRelPk() {
+    public long getgApprGroupSuppRelPk() {
         return gApprGroupSuppRelPk;
     }
 
-    public void setgApprGroupSuppRelPk(Long gApprGroupSuppRelPk) {
+    public void setgApprGroupSuppRelPk(long gApprGroupSuppRelPk) {
         this.gApprGroupSuppRelPk = gApprGroupSuppRelPk;
     }
 
@@ -69,11 +71,4 @@ public class GApprGroupSuppRel {
         this.whoModified = whoModified;
     }
 
-    public String getRecordStatus() {
-        return recordStatus;
-    }
-
-    public void setRecordStatus(String recordStatus) {
-        this.recordStatus = recordStatus;
-    }
 }

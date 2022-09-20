@@ -11470,3 +11470,4 @@ REASON_MODIFIED = Reason Modified
 VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED = A valid Asset Number and one or more selected Inspection Criteria records are required to Record an Asset.
 INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE = The Inventory Item Number entered is not in an 'OUT' state and cannot be transacted. Do you wish to continue?
 THE_NUMBER_OF_SERIAL_NUMBERS_ASSIGNED_IS_LESS_THAN_THE_WORK_ORDER_QUANTITY = The Number of Serial Numbers assigned (%1%) is less than the Work Order Quantity (%2%). Please contact the Administrator
+DUPLICATE_SUPPLIER_FOR_APPROVAL_GROUP=A duplicate Supplier already exists for the selected Approval Group. Please re-enter.

@@ -12,32 +12,33 @@
         </id>
         <property name="approvalGroup" type="string">
             <column length="8" name="APPROVAL_GROUP" not-null="true">
-                <comment>Approval Group: A user-defined alpha numeric ID that denotes the Group or Groups that would approve NC and/or CA actions. Individual people can be
+                <comment>Approval Group: A user-defined alpha numeric ID that denotes the Group or Groups that would approve actions. Individual people can be
                     assigned to one or many approval Groups.</comment>
             </column>
         </property>
         <property name="supplierNumber" type="string">
             <column length="30" name="SUPPLIER_NUMBER" not-null="true">
+                <comment> Supplier for the approval group </comment>
             </column>
         </property>
         <property name="siteCode" type="string">
             <column length="15" name="SITE_CODE">
+                <comment> Site code of the supplier </comment>
             </column>
         </property>
         <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment> Business Unit of the approval group </comment>
             </column>
         </property>
         <property name="dateModified" type="timestamp">
             <column length="7" name="DATE_MODIFIED" not-null="true">
+                <comment> Time when user added or removed the record </comment>
             </column>
         </property>
         <property name="whoModified" type="string">
             <column length="8" name="WHO_MODIFIED" not-null="true">
-            </column>
-        </property>
-        <property name="recordStatus" type="string">
-            <column length="10" name="RECORD_STATUS">
+                <comment> User who added or removed the record </comment>
             </column>
         </property>
     </class>
