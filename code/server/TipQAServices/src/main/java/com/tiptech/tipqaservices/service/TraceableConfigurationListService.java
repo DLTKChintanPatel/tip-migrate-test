@@ -1,4 +1,4 @@
-// LINT_TAG F7FCE3C3FD641279734C993433CDF07D034EF7B463E4639F7283C001705D4027
+// LINT_TAG AEB1156B58B76D2162E6CA186A2684577C946F11CF84AE735398852C6EC4D63E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3012,6 +3012,14 @@ public class TraceableConfigurationListService {
             }
             snBomLowerExt.setCureStepOrder(bomLowerList.get(i).getCureStepOrder());
             snBomLowerExt.setCureSubStepOrder(bomLowerList.get(i).getCureSubStepOrder());
+            if(isNull(item)) {
+                GItemMaster inactiveItem = itemDAO.getItemMasterAll(bomLowerList.get(i).getLlPartNumber(), "", buList);
+                if(!isNull(inactiveItem)) {
+                    snBomLowerExt.setOrigBusinessUnit(inactiveItem.getBusinessUnit());
+                }
+            } else {
+                snBomLowerExt.setOrigBusinessUnit(item.getBusinessUnit());
+            }
             snBomLowerExt.setSnBomLower(bomLowerList.get(i));
             bomLowerList.get(i).setSnBomLowerExt(snBomLowerExt);
             
