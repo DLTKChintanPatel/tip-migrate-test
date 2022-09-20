@@ -1,4 +1,4 @@
-// LINT_TAG 729FC05A3F928F712D7F51ABD33F7C97C174ABF44355BC9B15AD01002AC5A620
+// LINT_TAG 5A24DEA99AFEF80CC80995F720EF00343BBCFFF8E685A0B419BBC37E06485051
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -539,13 +539,13 @@ public class SupplierMasterDAO {
         return response;
     }
     
-    public SiteDetailsResultDTO getSiteDetails(String businessUnit, String VNumber, String siteCode){
+    public SiteDetailsResultDTO getSiteDetails(String businessUnit, String VNumber, String siteCode, boolean isActivateSupplierBySiteCode){
         Session session = sessionFactory.getCurrentSession();
-        return getSiteDetails(session, businessUnit, VNumber, siteCode);
+        return getSiteDetails(session, businessUnit, VNumber, siteCode, isActivateSupplierBySiteCode);
     }
     
-    public SiteDetailsResultDTO getSiteDetails(Session session, String businessUnit, String VNumber, String siteCode){
-        
+    public SiteDetailsResultDTO getSiteDetails(Session session, String businessUnit, String VNumber, String siteCode, boolean isActivateSupplierBySiteCode){
+
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT " +
                 "G_VENDOR_SITES.V_NUMBER,\n" +
@@ -616,12 +616,19 @@ public class SupplierMasterDAO {
         sql.append("FROM G_VENDOR_SITES \n");
         sql.append("WHERE G_VENDOR_SITES.V_NUMBER = :VNumber \n");
         sql.append("AND G_VENDOR_SITES.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("AND G_VENDOR_SITES.SITE_CODE = :siteCode");
+        if (isActivateSupplierBySiteCode) {
+            sql.append("AND G_VENDOR_SITES.SITE_CODE = :siteCode");
+        } else {
+            sql.append("AND USE_FOR_REPORTS = 'T'");
+        }
+
         
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("VNumber", VNumber);
-        query.setParameter("siteCode", siteCode);
+        if (isActivateSupplierBySiteCode) {
+            query.setParameter("siteCode", siteCode);
+        }
         
         Object[]  item = (Object[]) query.uniqueResult();
         

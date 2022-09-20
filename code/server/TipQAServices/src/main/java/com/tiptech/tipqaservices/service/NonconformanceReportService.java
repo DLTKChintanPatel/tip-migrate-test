@@ -1,4 +1,4 @@
-// LINT_TAG B1BA0794AF13A1EEC81728A5D62142F374FF058C7F6805E1F23DC9CEEE6E9A5B
+// LINT_TAG C7156B8EC7DA437BD867D71D647F859CA01A74A3B00B2E8DDE4BF05BFFEABE84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -596,7 +596,7 @@ public class NonconformanceReportService {
         if("N".equals(ncProcessReport.getNcRptIntExt()) && !isNullorEmpty(ncRecord.getNcSupplier())){
             parameters.put("supplierName", ncRecord.getNcSupplier());
             if(!isNullorEmpty(ncRecord.getSiteCode())){
-                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, ncRecord.getBusinessUnit(), ncRecord.getNcSupplier(), ncRecord.getSiteCode());
+                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, ncRecord.getBusinessUnit(), ncRecord.getNcSupplier(), ncRecord.getSiteCode(), true);
                 parameters.put("supplierAddress", site.getAdd1());
                 parameters.put("supplierState", site.getCity() + ", " + site.getState() + " " + site.getZip()); 
             } 
