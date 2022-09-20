@@ -1,4 +1,4 @@
-// LINT_TAG 8C158DA26AD60976BED1492830D50FB7C3A8CCB9BC336D7AC8D7B55815D1161B
+// LINT_TAG E0E144219AC2E7E251F365628325C55C1CFB005066E51C7E732690A8B72306FA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -321,7 +321,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
-        if(!isNullorEmpty(req.getSupplier()) && req.getIncludeInternalContact()) {
+        if(!isNullorEmpty(req.getSupplier()) || req.getIncludeInternalContact()) {
             query.setParameter("supplierNumber", req.getSupplier());
             if(!isNullorEmpty(req.getSiteCode()) && siteCodeUsed) {
                 query.setParameter("siteCode", req.getSiteCode());
