@@ -236,7 +236,7 @@
                 <div id="findAssigneeQueryResult" class="tabcontent white-bk" style="display: block !important"
                     ng-keyup="$event.keyCode == 13 && vm.assigneeGridClickOK()">
                     <div class="row margin-btn-rows">
-                        <div ng-if = "vm.showNoInternalContactsHint" class="pull-left" style="display: block !important">
+                        <div ng-if = "vm.showNoInternalContactsHintMessage" class="pull-left" >
                             <label class="wrap-lablel" style="width:170px;color:red;" >{{vm.vari[0].REASSIGN_NO_INTERNAL_CONTACT_WARN}}</label>
                         </div>
                         <div class="pull-right">

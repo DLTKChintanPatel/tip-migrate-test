@@ -1382,30 +1382,25 @@ class NonconformanceController extends ComponentController {
         this.ncRecord = this.domain.getNcData();
         this.ncType = this.domain.getNcType();
         if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
-            if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
-                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element('#warningMessNc').modal('show');
-            } else {
-                this.lockNc(this.domain.ncData.ncsn).then( data => {
-                    if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
-                        let supplierRestObj = null;
-                        if (this.userData.restrictSupplier) {
-                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            }
+            this.lockNc(this.domain.ncData.ncsn).then(data => {
+                if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
+                    let supplierRestObj = null;
+                    if (this.userData.restrictSupplier) {
+                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        } else {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         }
-                        this.domain.findFormLoaded.reassign = true;
-                        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                            angular.element('#reassignModel').modal('show');
-                            openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T', supplierRestObj);
-                        }, 0);
-                    } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                        this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-                });
-            }
+                    this.domain.findFormLoaded.reassign = true;
+                    setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T', supplierRestObj);
+                    }, 0);
+                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                    this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         } else {
             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
             angular.element('#warningMessNc').modal('show');
