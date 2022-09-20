@@ -1,6 +1,7 @@
-// LINT_TAG 348C8D1ECFBF2C7A3CA4794384E86DD01FE5CD38F1C0B2DB482955BD12477452
+// LINT_TAG C9D1078E620E90077D2B55C189DA7BD07820274CA0702B9E9F4B20B44CC8B34A
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 
 class SfeDashboardService  {
     constructor(dataService) {
@@ -48,10 +49,10 @@ class SfeDashboardService  {
                     if (operator === null) {
                         operator = 'Unassgined';
                         container.append(`${operator} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer"></i>`)($scope));
                     } else {
                         container.append(`${options.data.operator} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer"></i>`)($scope));
                     }
                 }
             },
@@ -68,9 +69,27 @@ class SfeDashboardService  {
             },
 
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang.WORK_ORDER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.workOrder);
+                    if (options.data.workOrder) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "QEValue":  options.data.workOrder,
+                                    "QEChoice": "WO"
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, self.userData.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
 
             {
@@ -121,7 +140,18 @@ class SfeDashboardService  {
                         container[0].innerText = options.data.timeSpentPercentage + "%";
                     }
                 }
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "caption":   lang.OPERATION_HOURS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'clockOff',
+                "dataType":  'datetime',
+                "caption":   lang.CLOCK_OFF,
+            },
         ];
         return columns;
     }
@@ -155,9 +185,27 @@ class SfeDashboardService  {
             },
 
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang.WORK_ORDER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.workOrder);
+                    if (options.data.workOrder) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "QEValue":  options.data.workOrder,
+                                    "QEChoice": "WO"
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -186,7 +234,12 @@ class SfeDashboardService  {
                         container[0].innerText = options.data.timeSpentPercentage + "%";
                     }
                 }
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "caption":   lang.OPERATION_HOURS
+            },
 
         ];
         return columns;
@@ -197,9 +250,40 @@ class SfeDashboardService  {
         let Operator;
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'ncNumber',
-                "caption":   lang.NONCONFORMANCE_NUMBER
+                "alignment":    'center',
+                "dataField":    'ncNumber',
+                "caption":      lang.NONCONFORMANCE_NUMBER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.ncNumber);
+                    if (options.data.ncNumber) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "queryType":           "NC",
+                                    "isEnabledDoneButton": true,
+                                    "stateToReturn":       'app.dashboard'
+                                };
+
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    115,
+                                            "operationValue": "3",
+                                            "criteriaValue":  [ options.data.ncNumber ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.nonconformance.nclist';
+                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -231,6 +315,30 @@ class SfeDashboardService  {
                 "alignment": 'center',
                 "dataField": 'workOrder',
                 "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncStatus',
+                "caption":   lang.NC_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanAssignTo',
+                "caption":   lang.TASK_PLAN_ASSIGNED_TO
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'taskPlan',
+                "dataType":           'boolean',
+                "caption":            lang.TASK_PLAN,
+                "calculateCellValue": (data) => {
+                    return (data.taskCode != null && data.taskCode != '' && data.taskCode != undefined);
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption":   lang.TASK_CODE
             }
         ];
 
@@ -263,6 +371,12 @@ class SfeDashboardService  {
                 "dataField": 'classScheduledDate',
                 "dataType":  'date',
                 "caption":   lang.CLASS_SCHEDULED_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExtended',
+                "dataType":  'datetime',
+                "caption":   lang.DATE_SKILL_EXTENDED
             }
         ];
         return columns;
@@ -289,69 +403,117 @@ class SfeDashboardService  {
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "alignment":    'center',
+                "dataField":    'operationCode',
+                "allowEditing": false,
+                "caption":      lang.OPERATION_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER,
+                "alignment":    'center',
+                "dataField":    'partNumber',
+                "allowEditing": false,
+                "caption":      lang.PART_NUMBER,
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "allowEditing": false,
+                "caption":      lang.WORK_ORDER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.workOrder);
+                    if (options.data.workOrder) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "QEValue":  options.data.workOrder,
+                                    "QEChoice": "WO"
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'skillsRequired',
-                "caption":   lang.SKILLS_REQUIRED,
+                "alignment":    'center',
+                "dataField":    'skillsRequired',
+                "allowEditing": false,
+                "caption":      lang.SKILLS_REQUIRED,
             },
             {
-                "alignment": 'center',
-                "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "alignment":    'center',
+                "dataField":    'workCenter',
+                "allowEditing": false,
+                "caption":      lang.WORK_CENTER
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateCompletionSchedule',
-                "dataType":  'date',
-                "caption":   lang.DATE_COMPLETION_SCHEDULED
+                "alignment":    'center',
+                "dataField":    'dateCompletionSchedule',
+                "dataType":     'date',
+                "allowEditing": false,
+                "caption":      lang.DATE_COMPLETION_SCHEDULED
             },
             {
-                "alignment": 'center',
-                "dataField": 'sfePriority',
-                "caption":   lang.SFE_PRIORITY
+                "alignment":    'center',
+                "dataField":    'sfePriority',
+                "allowEditing": false,
+                "caption":      lang.SFE_PRIORITY
             },
             {
-                "alignment": 'center',
-                "dataField": 'orderQty',
-                "caption":   lang.ORDER_QTY
+                "alignment":    'center',
+                "dataField":    'orderQty',
+                "allowEditing": false,
+                "caption":      lang.ORDER_QTY
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrderDesc',
-                "caption":   lang.STEP_ORDER_DESC
+                "alignment":    'center',
+                "dataField":    'stepOrderDesc',
+                "allowEditing": false,
+                "caption":      lang.STEP_ORDER_DESC
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "allowEditing": false,
+                "caption":      lang.STEP_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'stepOrderSub',
-                "caption":   lang.STEP_ORDER_SUB
+                "alignment":    'center',
+                "dataField":    'stepOrderSub',
+                "allowEditing": false,
+                "caption":      lang.STEP_ORDER_SUB
             },
             {
-                "alignment": 'center',
-                "dataField": 'prioritySequence',
-                "caption":   lang.PRIORITY_SEQUENCE
+                "alignment":    'center',
+                "dataField":    'prioritySequence',
+                "allowEditing": false,
+                "caption":      lang.PRIORITY_SEQUENCE
             }
 
         ];
         return columns;
+    }
+
+    navigateToScreen(self, businessUnit, navigateToState, params) {
+        let menuAccessMap = lodash.get(self.userData, 'menuAccessMap');
+        let menuItem = lodash.get(params, 'menuAccessMap');
+        let haveAccessPermission = this.checkNavigatePermissionToState(self, menuAccessMap, menuItem);
+        if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
+            self.$state.go(navigateToState, { "data": { "params": params } } );
+        } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
+            self.warningMessage = self.vari[0].NO_ACCESS;
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+    }
+
+    checkNavigatePermissionToState(self, menuAccessMap, menuItem) {
+        return (!self.isNullOrEmpty(menuAccessMap) && !self.isNullOrEmpty(menuItem)
+            && menuAccessMap[menuItem] && menuAccessMap[menuItem].accessType !== 'N');
     }
 
     static factory(dataService) {

@@ -8647,6 +8647,10 @@ class DataService {
         return this.doPut('im/getViewAllocationQueryList', params);
     }
 
+    massUpdateViewAllocationList(params) {
+        return this.doPut('im/massUpdateViewAllocationList', params);
+    }
+
     saveOrUpdateInventory(params) {
         return this.doPut('tcm/saveOrUpdateInventory', params);
     }
@@ -9503,8 +9507,8 @@ class DataService {
         return this.doPut('getAllGtPwadminList', params);
     }
 
-    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
-        return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs });
+    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P', businessUnit) {
+        return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs, businessUnit });
     }
 
     updateAttachmentWithMultipart(file, additionalAttributes, hideLoadPanel) {

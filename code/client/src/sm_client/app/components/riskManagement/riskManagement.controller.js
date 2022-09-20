@@ -1689,28 +1689,23 @@ class RiskManagementController extends ComponentController {
     reassignRskPrompt() {
         let rskRecord = this.domain.getRskRecord();
         let rskType = angular.copy(this.domain.rskData.rskType);
-        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
-            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-            angular.element('#warningMessFme').modal('show');
-        } else {
-            if (!this.isNullOrEmpty(rskRecord.rsksn)) {
-                this.lockRsk(rskRecord.rsksn).then(() => {
-                    if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
-                        let supplierRestObj = null;
-                        if (this.userData.restrictSupplier) {
-                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, rskRecord.rskSupplier, rskRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, rskRecord.rskSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            }
+        if (!this.isNullOrEmpty(rskRecord.rsksn)) {
+            this.lockRsk(rskRecord.rsksn).then(() => {
+                if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
+                    let supplierRestObj = null;
+                    if (this.userData.restrictSupplier) {
+                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, rskRecord.rskSupplier, rskRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        } else {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, rskRecord.rskSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         }
-                        setTimeout(() => {
-                            angular.element('#reassignModel').modal('show');
-                            openReassignModal(rskType, this, "RSK", this.domain.rskPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
-                        }, 0);
                     }
-                });
-            }
+                    setTimeout(() => {
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(rskType, this, "RSK", this.domain.rskPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
+                    }, 0);
+                }
+            });
         }
     }
 

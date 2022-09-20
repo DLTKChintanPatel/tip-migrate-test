@@ -1,4 +1,4 @@
-// LINT_TAG 5AE2C8385A21568A3F046EBCAFA0BF0CB7C6442A579075DEACCD12862FD189AA
+// LINT_TAG 2A7956743E1078984E7C06AAC3CD63C72FF65C1AB339B373DED24C4B0F96905D
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1791,6 +1791,12 @@ class TcDetailController extends TraceableConfigurationController {
                 } );
             } else if ( this.stateParams && this.stateParams.receiverNumber ) {
                 let params = {
+                    "serialNumber":   this.stateParams.serialNum,
+                    "lotCode":        this.stateParams.lotCode,
+                    "dateCode":       this.stateParams.dateCode,
+                    "traceCode":      this.stateParams.traceCode,
+                    "heatCode":       this.stateParams.heatCode,
+                    "partNumber":     this.stateParams.partNumber,
                     "receiverNumber": this.stateParams.receiverNumber,
                     "businessUnit":   this.userData.businessUnit
                 };

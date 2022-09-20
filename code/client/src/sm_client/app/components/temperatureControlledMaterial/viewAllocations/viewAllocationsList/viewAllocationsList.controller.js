@@ -1,9 +1,9 @@
-// LINT_TAG 5EDD85D227EBC43751F59380AB1820BA23C5B9D48DCC247C6E29F247F8696395
+// LINT_TAG 5D326D6EE52786E370472D59A145C725A1252D28BEEC74E5D99B07BA135B93AB
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from './../../../grid/grid.controller';
 import { setupConditionFormat, openConditionFormat, formatGridRows } from "../../../common/conditionFormat/conditionFormat.controller";
 import moment from 'moment';
 
@@ -21,6 +21,8 @@ class ViewAllocationsListController extends ViewAllocationsController {
         this.formattingConditions = [];
         this.gridListContainer = this.enums.VIEW_ALLOCATIONS_GRID_LIST_CONTAINER;
         this.gridListGenericName = this.enums.VIEW_ALLOCATIONS_GRID_LIST_GENERIC_NAME;
+        this.viewAllocationsrMassListGridContainer = this.enums.VIEW_ALLOCATIONS_MASS_GRID_LIST_CONTAINER;
+        this.viewAllocationsrMassListGenericName = this.enums.VIEW_ALLOCATIONS_MASS_GRID_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
         this.materialExpirViewOverrideGridContainer = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_CONTAINER;
         this.materialExpirViewOverrideGridGenericName = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_GENERIC_NAME;
@@ -638,6 +640,159 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 angular.element('#materialExpirViewOverrideModal').modal('show');
             }
         });
+    }
+
+    getViewAllocationsMassUpdateListGridConfig(self) {
+        //Load default config from Grid Component
+        let viewAllocationsrMassUpdateListGridConfig = new GridController().getGridDefaultConfig();
+        viewAllocationsrMassUpdateListGridConfig.wordWrapEnabled = true;
+        viewAllocationsrMassUpdateListGridConfig['height'] = 400;
+        viewAllocationsrMassUpdateListGridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        viewAllocationsrMassUpdateListGridConfig.columnAutoWidth = true;
+        viewAllocationsrMassUpdateListGridConfig['bindingOptions'] = {
+            "dataSource": 'vm.results',
+        };
+        viewAllocationsrMassUpdateListGridConfig['columns'] =  [
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   self.vari[0].WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLifeExpirationDate',
+                "dataType":  'date',
+                "caption":   self.vari[0].SHELF_LIFE_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLifeWipExpirationDate',
+                "dataType":  'datetime',
+                "caption":   self.vari[0].SHELF_LIFE_WIP_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'roomTemperatureExpirationDate',
+                "dataType":  'datetime',
+                "caption":   self.vari[0].ROOM_TEMP_EXPIRATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remainingRoomMinutes',
+                "caption":   self.vari[0].REMAINING_ROOM_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
+                "caption":   self.vari[0].INVENTORY_ITEM_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remainingCoolerMinutes',
+                "caption":   self.vari[0].REMAINING_COOLER_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   self.vari[0].PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   self.vari[0].PART_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'coolerExpirationDate',
+                "dataType":  'datetime',
+                "caption":   self.vari[0].COOLER_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'matHandlingExpLifeDate',
+                "dataType":  'datetime',
+                "caption":   self.vari[0].MATERIAL_HANDLING_LIFE_EXPIRATION_DATE
+            },
+
+        ];
+        viewAllocationsrMassUpdateListGridConfig.onRowPrepared = ( e ) => {
+            if ( e.rowType == 'data' && e.data.disableRow) {
+                e.rowElement.css('background', '#ababab');
+            }
+        };
+
+        viewAllocationsrMassUpdateListGridConfig['stateStoring'] = initGridStateStoring(this, this.viewAllocationsrMassListGridContainer, this.viewAllocationsrMassListGenericName);
+        viewAllocationsrMassUpdateListGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.viewAllocationsrMassListGridContainer, self.viewAllocationsrMassListGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return viewAllocationsrMassUpdateListGridConfig;
+    }
+
+    resetMassUpdateData() {
+        this.selectedRowsDataForMassUpdate = [];
+        this.newShelfLifeExpirationDate = null;
+        this.newRoomTempExpirationDate = null;
+        this.newCoolerExpirationDate = null;
+        this.newMatHandLifeExpirationDate = null;
+        this.newShelfLifeWipExpirationDate = null;
+        this.newRemainingRoomMinutes = null;
+        this.newRemainingCoolerMinutes = null;
+    }
+
+    allowMassUpdate () {
+        return (!this.domain.isScreenReadOnly && this.domain.currentSelectedRecordList.length > 0 && this.domain.pwAdmin.allowAllocatedMaterialMassUpdate == 'T');
+    }
+
+    massUpdateOpen() {
+        this.resetMassUpdateData();
+        this.selectedRowsDataForMassUpdate = angular.copy(gridGetSelectedRowsDataAll(this.gridListContainer));
+        this.viewAllocationsMassListGridConfig = this.getViewAllocationsMassUpdateListGridConfig(this);
+        angular.element("#viewAllocationsMassUpdateModal").modal("show");
+    }
+
+    updateGridData(updatedInfo) {
+        if (this.domain.viewAllocationsListGridData && updatedInfo) {
+            updatedInfo.forEach((element) => {
+                let index = this.domain.viewAllocationsListGridData.findIndex(item => item.imMaterialAllocationPk == element.imMaterialAllocationPk);
+                if (index != -1) {
+                    this.domain.viewAllocationsListGridData[index].shelfLifeExpirationDate = element.shelfLifeExpirationDate;
+                    this.domain.viewAllocationsListGridData[index].roomTemperatureExpirationDate = element.roomTemperatureExpirationDate;
+                    this.domain.viewAllocationsListGridData[index].coolerExpirationDate = element.coolerExpirationDate;
+                    this.domain.viewAllocationsListGridData[index].matHandlingExpLifeDate = element.matHandlingExpLifeDate;
+                    this.domain.viewAllocationsListGridData[index].shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
+                    this.domain.viewAllocationsListGridData[index].remainingRoomMinutes = element.remainingRoomMinutes;
+                    this.domain.viewAllocationsListGridData[index].remainingCoolerMinutes = element.remainingCoolerMinutes;
+                }
+            });
+        }
+    }
+
+    massUpdateClickOk() {
+        let params = {
+            "newShelfLifeExpirationDate":    this.dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeExpirationDate),
+            "newRoomTempExpirationDate":     this.dateToFrmtDateDetailedWithoutAmPm(this.newRoomTempExpirationDate),
+            "newCoolerExpirationDate":       this.dateToFrmtDateDetailedWithoutAmPm(this.newCoolerExpirationDate),
+            "newMatHandLifeExpirationDate":  this.dateToFrmtDateDetailedWithoutAmPm(this.newMatHandLifeExpirationDate),
+            "newShelfLifeWipExpirationDate": this.dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeWipExpirationDate),
+            "newRemainingRoomMinutes":       this.newRemainingRoomMinutes,
+            "newRemainingCoolerMinutes":     this.newRemainingCoolerMinutes,
+            "businessUnit":                  this.userData.businessUnit,
+            "imMaterialAllocationPkList":    this.selectedRowsDataForMassUpdate.map(row=> row.imMaterialAllocationPk)
+        };
+        if (this.newShelfLifeExpirationDate || this.newRoomTempExpirationDate || this.newCoolerExpirationDate || this.newMatHandLifeExpirationDate
+            || this.newShelfLifeWipExpirationDate || this.newRemainingRoomMinutes || this.newRemainingCoolerMinutes) {
+            this.viewAllocationsListService.massUpdateViewAllocationList(params).then( data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.updateGridData(data.viewAllocationList);
+                    angular.element("#viewAllocationsMassUpdateModal").modal("hide");
+                    getGridInstance(this.gridListContainer).clearSelection();
+                }
+            });
+        }
     }
 }
 

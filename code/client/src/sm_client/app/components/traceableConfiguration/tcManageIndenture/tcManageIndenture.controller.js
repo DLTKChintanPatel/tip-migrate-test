@@ -50,6 +50,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         $timeout(() => {
             this.populateGridWithCustomDataSegments();
         }, 0);
+        this.$timeout = $timeout;
         this.nodeView = new NodeViewController();
         this.showNc = "show";
         if (this.tcIndenturedNodeList) {
@@ -126,7 +127,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     showEventIntervalSegmentsChanged () {
-        this.timeout(() => {
+        this.$timeout(() => {
             this.populateGridWithCustomDataSegments();
         }, 0);
     }

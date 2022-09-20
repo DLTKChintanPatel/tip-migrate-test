@@ -1,4 +1,4 @@
-// LINT_TAG 11B5521253F426E89279572227F474A4ED18821F196BBD079AA37D8B81322738
+// LINT_TAG E56FC34CEF5B15513FF93A24D2A77CE3803784AE9A3038D1EEE156E0D412821B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -172,6 +172,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.contractInstructions();
         this.loadFindings();
         this.loadActionCodes();
+        this.isUpDownOrEnterKeyPressed = false;
     }
 
     getEditorConfig() {
@@ -737,16 +738,23 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
                         e.editorOptions.onKeyDown = (args) => {
                             if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                                e.row.data[e.dataField] = args.event.target.value;
-                                self.dataModified();
-                                self.processRIResultFields(e.dataField, args.event.target.value, e);
-                                for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
-                                    if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
-                                        self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
-                                        self.attributeUpdate(self.domain.RICriteriaListData[c]);
+                                if (e.row.data.measurementType == 'V' && (self.domain.riSetup.alwPfEdAftMeas == 'P' || self.domain.riSetup.alwPfEdAftMeas == 'M')) {
+                                    this.isUpDownOrEnterKeyPressed = true;
+                                    this.showWarningForPassFail(e, args.event.target.value, this, e.dataField);
+                                    args.event.preventDefault();
+                                    args.event.stopPropagation();
+                                } else {
+                                    e.row.data[e.dataField] = args.event.target.value;
+                                    self.dataModified();
+                                    self.processRIResultFields(e.dataField, args.event.target.value, e);
+                                    for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
+                                        if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
+                                            self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                            self.attributeUpdate(self.domain.RICriteriaListData[c]);
+                                        }
                                     }
+                                    self.handleKeys(e, args);
                                 }
-                                self.handleKeys(e, args);
                             }
                         };
                     } else if (e.dataField === 'actionCode') {
@@ -809,10 +817,22 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
 
                             if (e.dataField == "passQty") {
-                                self.showWarningForPassFail(e, args, self, 'passQty');
+                                if (e.row.data.measurementType == "V") {
+                                    if (!self.isUpDownOrEnterKeyPressed) {
+                                        self.showWarningForPassFail(e, args.event.target.value, self, "passQty");
+                                    }
+                                } else {
+                                    self.updateValue(e, args.event.target.value, self, "passQty");
+                                }
                             }
                             if (e.dataField == "failQty") {
-                                self.showWarningForPassFail(e, args, self, 'failQty');
+                                if (e.row.data.measurementType == "V") {
+                                    if (!self.isUpDownOrEnterKeyPressed) {
+                                        self.showWarningForPassFail(e, args.event.target.value, self, "failQty");
+                                    }
+                                } else {
+                                    self.updateValue(e, args.event.target.value, self, "failQty");
+                                }
                             }
                             if (e.dataField == "operationStatus") {
                                 $log.info('onValueChanged', args);
@@ -2629,6 +2649,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         for (let c = 0; c < this.domain.RICriteriaListData.length; c++) {
             if (this.domain.RICriteriaListData[c].riResultPk == data.riResultPk) {
                 this.criteriaStatusUpdate(this.domain.RICriteriaListData[c]);
+                this.attributeUpdate(this.domain.RICriteriaListData[c]);
             }
         }
     }
@@ -3469,35 +3490,40 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
         });
     }
-    showWarningForPassFail(e, args, self, key) {
-        $log.info( 'onValueChanged', args );
+    showWarningForPassFail(e, value, self, key) {
         if (self.domain.riSetup.alwPfEdAftMeas == 'P') {
             self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING");
             self.warningMessage = self.warningMessage.replace("%1%", e.row.data.critCode);
-            self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                e.component.cancelEditData();
+                self.isUpDownOrEnterKeyPressed = false;
+            });
         } else if (self.domain.riSetup.alwPfEdAftMeas == 'M') {
             self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE");
             self.warningMessage = self.warningMessage.replace("%1%", e.row.data.critCode);
             self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.updateValue(e, args, self, key);
+                    this.updateValue(e, value, self, key);
+                } else {
+                    e.component.cancelEditData();
+                    self.isUpDownOrEnterKeyPressed = false;
                 }
             });
         } else {
-            this.updateValue(e, args, self, key);
+            this.updateValue(e, value, self, key);
         }
     }
-    updateValue(e, args, self, key) {
+    updateValue(e, value, self, key) {
         if (self.domain.RICriteriaListData) {
-            $log.info('onValueChanged', args);
-            e.row.data[key] = args.value;
+            e.row.data[key] = value;
             self.dataModified();
-            self.processRIResultFields(key, args.value, e);
+            self.processRIResultFields(key, value, e);
             let modifiedRow = self.domain.RICriteriaListData.find(({ riResultPk }) => riResultPk === e.row.data.riResultPk);
             if (modifiedRow) {
                 self.criteriaStatusUpdate(modifiedRow);
                 self.attributeUpdate(modifiedRow);
             }
+            self.isUpDownOrEnterKeyPressed = false;
         }
     }
 

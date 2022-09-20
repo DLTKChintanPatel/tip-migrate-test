@@ -1244,7 +1244,8 @@ class DashboardService {
                                 let params = {
                                     "loginId":           options.data.loginid,
                                     "isActionItemQuery": true,
-                                    "isFromDashboard":   true
+                                    "isFromDashboard":   true,
+                                    "QEChoice":          "SN"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params.menuAccessMap = 'SFEfrmSfeProcess822';
@@ -2389,7 +2390,8 @@ class DashboardService {
                                 let params = {
                                     "approvalGroup":   options.data.approvalGroup,
                                     "isWitnessQuery":  true,
-                                    "isFromDashboard": true
+                                    "isFromDashboard": true,
+                                    "QEChoice":        "SN"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params.menuAccessMap = 'SFEfrmSfeProcess822';
@@ -2413,7 +2415,8 @@ class DashboardService {
                                 let params = {
                                     "approvalGroup":     options.data.approvalGroup,
                                     "isInspectionQuery": true,
-                                    "isFromDashboard":   true
+                                    "isFromDashboard":   true,
+                                    "QEChoice":          "SN"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params.menuAccessMap = 'SFEfrmSfeProcess822';

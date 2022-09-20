@@ -1,7 +1,8 @@
-// LINT_TAG BEEEA76144053312CF7C5326FCBBE23E80210E7139CCA66AAF4BBA5FCA84B0FE
+// LINT_TAG 264AA5DCCD72B6E16887CCAAE565D8D368101E61093C97114AF7217BE3D33F8B
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
+import lodash from 'lodash';
 
 const SFE = new WeakMap();
 const TIC = new WeakMap();
@@ -309,6 +310,13 @@ class ShopFloorExecutionDomain {
 
     setRevisionChangeWarningInitializationInProgress(inProgress) {
         this.revisionChangeWarningInitializationInProgress = inProgress;
+    }
+
+    getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials = lodash.size(this.workOrderSerialNumbers),
+        workOrderQty = lodash.get(this, "selectedWorkOrderData.orderQty", 0)) {
+        let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", numberOfAssignedSerials);
+        message = message.replace("%2%", workOrderQty);
+        return message;
     }
 
     static factory () {
