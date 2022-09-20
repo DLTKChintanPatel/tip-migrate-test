@@ -1,4 +1,4 @@
-// LINT_TAG 1EAC0EAE355BE169F19300CDF11E152FB46AA31B93BA5FCE23682657D2340066
+// LINT_TAG E7F6E5918325463BCD33BAA0761F97958EF1138AEE2A6ED26724D4DB14253C88
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11196,6 +11196,10 @@ class DataService {
 
     saveAgentsAdministrationInfo(params) {
         return this.doPut('interface/saveAgentsAdministrationInfo', params);
+    }
+
+    getDefaultContactsWithNames(params) {
+        return this.doPut('sm/getDefaultContactsWithNames', params);
     }
 
     getApprovalGroupSupplierAccessList(params) {

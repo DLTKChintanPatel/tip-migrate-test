@@ -1,4 +1,4 @@
-// LINT_TAG 3DE70E38953F9D3478883D4DE3B2CA5A9A41D814FAA4CD3124CA70C04735CE2D
+// LINT_TAG CEE3442ED669E85E6CA540428652AA2357991EE7D4A095F03C0EA0BAD4F142E3
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -1000,8 +1000,9 @@ class RskTaskPlanController extends RiskManagementController {
         this.loginIdFindFormClickIndex = index;
         this.findFormLoaded.loginId = true;
         this.assignToField = field;
+        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getRskRecord().rskSupplier, this.domain.getRskRecord().siteCode, true, true, true);
         this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false, supplierRestObj);
         }, 0);
     }
 
