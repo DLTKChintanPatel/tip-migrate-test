@@ -1,4 +1,4 @@
-// LINT_TAG 722BF3CB057F6232C56AD02A303448039A6F6768F8C2643C6F39B305FB2B0BB3
+// LINT_TAG 8F61F6BF25D241960C477A9444D56DC9006CEFC8BC93402C2D6ECD292119849F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2422,15 +2422,8 @@ class AuditIdentificationController extends AuditProcessController {
         }
         this.lockAudit(this.amRecord.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
-                let supplierRestObj = null;
                 this.findFormLoaded.reassign = true;
-                if (this.userData.restrictSupplier) {
-                    if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                        supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, this.amRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                    } else {
-                        supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                    }
-                }
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element('#reassignModel').modal('show');
                     openReassignModal(this.amRecord.auditType, this, "AM", false, supplierRestObj);

@@ -1,6 +1,6 @@
 
 <!-- Reassign model -->
-<div class="modal2" id="reassignModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="reassignModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -54,7 +54,7 @@
 
 
 <!-- Find Assignee model -->
-<div class="modal2" id="findAssigneeModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="findAssigneeModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content" style="height:605px; width:800px;">
             <div class="modal-header">
@@ -126,7 +126,7 @@
                             <div class="row">
                                 <div class="col-sm-5 ">
                                     <label ng-attr-title="{{vm.vari[0].CUSTOMER_CONTACT }}" class="fixed-length">
-                                        <input type="radio" ng-model="vm.searchBy" ng-disabled = "vm.emptySupplier()" value="customerContact"> {{ vm.vari[0].CUSTOMER_CONTACT }}
+                                        <input type="radio" ng-model="vm.searchBy" ng-click="vm.clickCustomContact()" ng-disabled = "vm.emptySupplier()" value="customerContact"> {{ vm.vari[0].CUSTOMER_CONTACT }}
                                     </label>
                                 </div>
                             </div>
@@ -212,7 +212,7 @@
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
                                     </div>
-                                    <div class="col-sm-8">
+                                    <div class="col-sm-7 input-group">
                                         <button type="button" class="btn btn-primary" ng-click="vm.clickAddSupplier()" ng-disabled="vm.emptySupplier() || vm.restrictedUser()" ng-attr-title="{{vm.vari[0].ADD_SUPPLIER}}">{{vm.vari[0].ADD_SUPPLIER }}</button>
                                     </div>
                                 </div>
@@ -220,15 +220,15 @@
                                     <div class="col-sm-4">
                                         <label ng-attr-title="{{vm.vari[0].SUPPLIER_NUMBER }}" class="fixed-length">{{vm.vari[0].SUPPLIER_NUMBER }}</label>
                                     </div>
-                                    <div class="col-sm-8">
-                                        <input type="text" class="form-control input-sm" ng-model="vm.assigneeFindForm.approvalsSupplierNumber"  name="none" autocomplete="off" readonly><span ng-click="vm.clickFindModel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <div class="col-sm-7 input-group">
+                                        <input type="text" class="form-control input-sm" ng-model="vm.assigneeFindForm.approvalsSupplierNumber"  name="none" autocomplete="off" readonly>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
                                         <label ng-attr-title="{{vm.vari[0].SITE_CODE }}" class="fixed-length">{{vm.vari[0].SITE_CODE }}</label>
                                     </div>
-                                    <div class="col-sm-8">
+                                    <div class="col-sm-7 input-group">
                                         <input type="text" class="form-control" ng-model="vm.assigneeFindForm.approvalsSiteCode"  name="none" autocomplete="off" readonly>
                                     </div>
                                 </div>
@@ -270,18 +270,18 @@
                         </div>
                         <div class="col-sm-12 " ng-if="vm.searchBy == 'supplier'">
                             <div class="row margin-btn-rows">
-                                <div class="col-sm-4">
+                                <div class="col-sm-3">
                                     <label ng-attr-title="{{vm.vari[0].SUPPLIER_NUMBER }}" class="fixed-length">{{vm.vari[0].SUPPLIER_NUMBER }}</label>
                                 </div>
-                                <div class="col-sm-8">
+                                <div class="col-sm-6 input-group">
                                     <input type="text" class="form-control input-sm" ng-model="vm.assigneeFindForm.supplier"  name="none" autocomplete="off" readonly></span>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
-                                <div class="col-sm-4">
+                                <div class="col-sm-3">
                                     <label ng-attr-title="{{vm.vari[0].SITE_CODE }}" class="fixed-length">{{vm.vari[0].SITE_CODE }}</label>
                                 </div>
-                                <div class="col-sm-8">
+                                <div class="col-sm-6 input-group">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.siteCode"  name="none" autocomplete="off" readonly>
                                 </div>
                             </div>
@@ -363,7 +363,7 @@
 </div>
 
 <!-- approval ids model -->
-<div class="modal2" id="approvalIds" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="approvalIds" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -383,7 +383,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

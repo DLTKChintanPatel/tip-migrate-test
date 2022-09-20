@@ -1,4 +1,4 @@
-// LINT_TAG A7652B177F394F525825DFE7DCB26CD711B1A911E190C2173D7DB3BA883F2AE3
+// LINT_TAG 90C628EB4F54D3E7AC392036F77251016A2D3AECF8594019D8C8914A389BD40
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1803,20 +1803,13 @@ class dmProcessController extends ComponentController {
 
     assigneeLoginIdFindForm() {
         this.domain.findFormLoaded.tipreassigneefindform = true;
-        let supplierRestObj = null;
-        if (this.userData.restrictSupplier) {
-            let supplier = null;
-            let siteCode = null;
-            if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
-                supplier =  this.domain.dmData.suppliers[0].supplier;
-                siteCode =  this.domain.dmData.suppliers[0].siteCode;
-            }
-            if (this.userData.businessUnitObj && this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, supplier, siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-            } else {
-                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, supplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-            }
+        let supplier = null;
+        let siteCode = null;
+        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
+            supplier =  this.domain.dmData.suppliers[0].supplier;
+            siteCode =  this.domain.dmData.suppliers[0].siteCode;
         }
+        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, supplier, siteCode, true, true, true);
         this.timeout(() => {
             angular.element("#findAssigneeModel").modal("show");
             openReassignModal("DM", this, "DM", false, supplierRestObj);

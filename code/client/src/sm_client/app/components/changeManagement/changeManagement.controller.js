@@ -1,4 +1,4 @@
-// LINT_TAG 716F4213A710225AA05AB2559E66334E947D9D66C1BEC21598F7EA2171688D86
+// LINT_TAG C7BC1FAC84F980C5EA6B1F707B7FF171AA087248713C869818731A8332BCF1FD
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1799,14 +1799,7 @@ class ChangeManagementController extends ComponentController {
             if (!this.isNullOrEmpty(cmRecord.cmsn)) {
                 this.lockCm(cmRecord.cmsn).then(() => {
                     if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
-                        let supplierRestObj = null;
-                        if (this.userData.restrictSupplier) {
-                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, cmRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            }
-                        }
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, cmRecord.siteCode, true, true, true);
                         this.timeout(() => {
                             angular.element('#reassignModel').modal('show');
                             openReassignModal(cmType, this, "CM", false, supplierRestObj);

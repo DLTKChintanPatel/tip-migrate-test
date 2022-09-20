@@ -1,4 +1,4 @@
-// LINT_TAG 87CC180E4F9B1B6DC7910C954026CC91C58A1E3276E896B90466B867D73B324B
+// LINT_TAG 9783533653D5D9EFE78C8EFEB20E84A525BD95AF2EA1849CBC87F6D00771EC9A
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1388,14 +1388,7 @@ class NonconformanceController extends ComponentController {
             } else {
                 this.lockNc(this.domain.ncData.ncsn).then( data => {
                     if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
-                        let supplierRestObj = null;
-                        if (this.userData.restrictSupplier) {
-                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            }
-                        }
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, true, true, true);
                         this.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element('#reassignModel').modal('show');

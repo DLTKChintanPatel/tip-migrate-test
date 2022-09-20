@@ -1,17 +1,17 @@
-// LINT_TAG 75E2EB94813BF1F8E9C5F86F3D3286A3DEEE4F405E05BA571262D582543F9F56
+// LINT_TAG 93C0707A78A5F4F268EC68BC4A83B65965148465F73980D8CE26DEA9D880EB09
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../infoDrilldownForm/infoDrilldownForm.controller';
 import { openCommodityFindForm } from '../commodityFindForm/commodityFindForm.controller';
 import { openModelNumberFindForm } from '../modelNumberFindForm/modelNumberFindForm.controller';
 import Enums from '../enums';
+import { isNull } from 'lodash';
 
 var parentScope = {};
 var fromModuleScreen = "";
 var viewApprovalGroupOnly = false;
-var viewLoginIdOnly = false;
 var multiSelect = false;
 var isApproval = false;
 var funcModule = "";
@@ -156,8 +156,8 @@ class ReassigneeFindFormController {
             "isSearchByApprGrp":               this.searchBy == 'apprGroup' ? true : false,
             "isSearchByCommCode":              this.searchBy == 'commCode' ? true : false,
             "isSearchByEndUsePartModelNumber": this.searchBy == 'endUsePartOrModelNum' ? true : false,
-            "isSearchBySupplier":              this.searchBy == 'supplier' ? true : false,
-            "isSearchByCustomerContact":       this.searchBy == 'customerContact' ? true : false,
+            "searchBySupplier":                this.searchBy == 'supplier' ? true : false,
+            "searchByCustomerContact":         this.searchBy == 'customerContact' ? true : false,
             "departmentNumber":                this.assigneeFindForm.departmentNumber,
             "loginId":                         this.assigneeFindForm.loginId,
             "apprGrp":                         apprGroup,
@@ -174,7 +174,7 @@ class ReassigneeFindFormController {
             "includeInternalContact":          this.restrictedUser() ? '' : this.assigneeFindForm.includeInternalContact,
             "supplierSiteCodeMap":             this.userData.supplierSiteCodeMap
         };
-        if (params.isSearchByCustomerContact) {
+        if (params.searchByCustomerContact) {
             if (this.assigneeFindForm.primaryOrSecondary == 'primary') {
                 params.loginId = this.assigneeFindForm.primaryCustomerLoginId;
             } else if (this.assigneeFindForm.primaryOrSecondary == 'secondary') {
@@ -1000,7 +1000,7 @@ class ReassigneeFindFormController {
     }
 
     emptySupplier() {
-        return this.isNullOrEmpty(this.supplier);
+        return this.isNullOrEmpty(supplier);
     }
 
     restrictedUser() {
@@ -1034,8 +1034,9 @@ class ReassigneeFindFormController {
             } else {
                 this.contactList = data.data.contactList ? data.data.contactList : [];
                 if (this.contactList.length == 0) {
-                    this.messageDialogBoxService.show(this.vari[0].NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.Ok);
-                    this.findAssigneeModalClickCancel();
+                    this.messageDialogBoxService.show(this.vari[0].NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.findAssigneeModalClickCancel();
+                    });
                 } else {
                     if (this.contactList.length > 1 || !this.contactList[0].primary) {
                         let index = this.contactList[0].primary ? 1 : 0;
@@ -1044,7 +1045,8 @@ class ReassigneeFindFormController {
                         this.assigneeFindForm.secondaryCustomerLastName = this.contactList[index].lastName;
                         this.assigneeFindForm.primaryOrSecondary = 'secondary';
                         this.disableSecondary = false;
-                    } else {
+                    }
+                    if (this.contactList[0].primary) {
                         this.assigneeFindForm.primaryCustomerLoginId = this.contactList[0].id;
                         this.assigneeFindForm.primaryCustomerFirstName = this.contactList[0].firstName;
                         this.assigneeFindForm.primaryCustomerLastName = this.contactList[0].lastName;
@@ -1055,6 +1057,12 @@ class ReassigneeFindFormController {
             }
         });
     }
+
+    clickCustomContact() {
+        if (this.isNullOrEmpty(this.assigneeFindForm.primaryOrSecondary)) {
+            this.getContactDetails();
+        }
+    }
 }
 
 export function openReassignModal(parentType, pageScope, fromModule, showCCLoginFld, supplierRestObj) {
@@ -1064,6 +1072,8 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     includeInternalContact = false;
     showNoInternalContactsHint = false;
     funcModule = fromModule;
+    thisScope.clearFields();
+    thisScope.findAssignee(false);
     thisScope.personAndApprovalOnlyFindForm = false;
     if (pageScope.userData.restrictSupplier) {
         thisScope.personAndApprovalOnlyFindForm =   true;
@@ -1084,10 +1094,8 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     thisScope.assigneeFindForm.approvalsSupplierNumber = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.supplier : '';
     thisScope.assigneeFindForm.approvalsSiteCode = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.siteCode : '';
     thisScope.contactList = [];
-    thisScope.getContactDetails();
     thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
-    thisScope.clearFields();
     let modules = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
     if (modules.includes(fromModuleScreen)) {
         thisScope.showCCLoginFld = showCCLoginFld ? true : false;
@@ -1095,7 +1103,6 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     thisScope.timeout(() => {
         thisScope.showReassignCommentRequired = false;
     }, 0);
-    thisScope.findAssignee(false);
     $("#reassignCmntTextArea").css("border-color", "");
     switch (fromModuleScreen) {
         case "NC":
@@ -1198,6 +1205,11 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
         includeInternalContact = supplierRestObj.includeInternalContact;
         thisScope.forceCloseOperationWhenNoData = supplierRestObj.forceCloseOperationWhenNoData;
     }
+    thisScope.assigneeFindForm.supplier = supplier ? supplier : '';
+    thisScope.assigneeFindForm.siteCode = siteCode ? siteCode : '';
+    thisScope.assigneeFindForm.approvalsSupplierNumber = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.supplier : '';
+    thisScope.assigneeFindForm.approvalsSiteCode = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.siteCode : '';
+    thisScope.contactList = [];
     if (approvalOnly) {
         timeout(()=>{
             thisScope.searchBy = "apprGroup";
