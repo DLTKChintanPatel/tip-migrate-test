@@ -1,4 +1,4 @@
-// LINT_TAG 671E1279C6723763D6B7040580536BC72C83468F3251DFA36F1FD71FFFB842F1
+// LINT_TAG E904A4BD3030A5E67A147893598E4A875A9848F4A07D8AE65372E2AC8529F8C5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1082,7 +1082,7 @@ public class ManufacturingPlanService {
         for ( GRouteOperationSteps delStep : toDeleteSteps ) {
             // delete spec instructions
             List<SnSpecInstructions> curInstructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(delStep.getOperationCode(),
-                            mfgPlan.getPartNumber(), mfgPlan.getPartRevision(), mfgPlan.getPlanNumber(), mfgPlan.getPlanRevision(), businessUnitList);
+                            mfgPlan.getPartNumber(), mfgPlan.getPartRevision(), mfgPlan.getPlanNumber(), mfgPlan.getPlanRevision(), delStep.getStepOrder(), delStep.getStepOrderSub(), businessUnitList);
             for (SnSpecInstructions inst : curInstructions) {
                 inst.setRStatus("I");
                 inst.setSpecInstRev(inst.getSpecInstRev() + 1);
@@ -1388,7 +1388,7 @@ public class ManufacturingPlanService {
                     if(!operationsForWhichInstructionsCloned.contains(step.getOperationCode())) {
                         operationsForWhichInstructionsCloned.add(step.getOperationCode());
                         List<SnSpecInstructions> instructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(step.getOperationCode(),
-                                latestPlan.getPartNumber(), latestPlan.getPartRevision(), latestPlan.getPlanNumber(), latestPlan.getPlanRevision(), businessUnitList);
+                                latestPlan.getPartNumber(), latestPlan.getPartRevision(), latestPlan.getPlanNumber(), latestPlan.getPlanRevision(), null, null, businessUnitList);
                         for(SnSpecInstructions instruction:instructions) {
                             instruction.setOperationCode(gOp.getOperationCode());
                             if(instructionListRelation.containsKey(instruction.getSpecInstSn())) {
