@@ -1,4 +1,4 @@
-// LINT_TAG 1F61218EF995C66DDBD899BC6FB7A625370ECFD3DD6B0348686BBD32A16B5CA7
+// LINT_TAG 2C6E04EFD3283E34DA366536688DF534947D7A932A9D97F9098BC536112BFFB2
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -447,6 +447,7 @@ public class OperationCodeService {
             } else {
                 GOperationToSkill modifiedObject = new GOperationToSkill();
                 modifiedObject.setBusinessUnit(updatesOpCodeSkillRelation.getgOperationToSkill().getBusinessUnit());
+                modifiedObject.setOrigBusinessUnit(updatesOpCodeSkillRelation.getgOperationToSkill().getOrigBusinessUnit());
                 modifiedObject.setGOperationToSkillPk(updatesOpCodeSkillRelation.getgOperationToSkill().getGOperationToSkillPk());
                 modifiedObject.setOperationCode(updatesOpCodeSkillRelation.getgOperationToSkill().getOperationCode());
                 modifiedObject.setSkillLevel(updatesOpCodeSkillRelation.getgOperationToSkill().getSkillLevel());

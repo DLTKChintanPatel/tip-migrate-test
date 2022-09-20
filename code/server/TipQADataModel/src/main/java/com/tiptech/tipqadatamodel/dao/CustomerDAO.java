@@ -1,4 +1,4 @@
-// LINT_TAG F13DC8E19FE867DA0D71262A1567D33A2BF8D8911A5665D890B6C74EEC7FDFEA
+// LINT_TAG 4720AFC2E690D8F67074215AFF807622B15A46C96F99618FC75FB3C31788F6DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,20 +9,14 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerParts;
-import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
+import com.tiptech.tipqadatamodel.domain.GCustomerSites;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerPartNumberRelDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -36,10 +30,16 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -352,103 +352,27 @@ public class CustomerDAO {
         Session session = sessionFactory.getCurrentSession();
         return getCustomerPartRelList(session, customerNumber, buList);
     }
-    
+
     public List<CustomerPartNumberRelDTO> getCustomerPartRelList(Session session, String customerNumber, List<String> buList) {
-        StringBuffer sql = new StringBuffer(1024);
-        sql.append("SELECT ");
-        sql.append("G_CUSTOMER_PARTS.CUSTOMER_NUMBER, \n");
-        sql.append("G_CUSTOMER_PARTS.PART_NUMBER, \n");
-        sql.append("G_CUSTOMER_PARTS.BUSINESS_UNIT, \n");
-        sql.append("G_CUSTOMER_PARTS.G_CUSTOMER_PARTS_PK, \n");
-        sql.append("G_CUSTOMER_PARTS.AUTO_GEN_SERIAL_NUMBER, \n");
-        sql.append("G_CUSTOMER_PARTS.SERIAL_NUMBER_UNIQUENESS, \n");
-        sql.append("G_CUSTOMER_PARTS.AUTO_ASSIGN_SERIAL, \n");
-        sql.append("G_CUSTOMER_PARTS.STARTING_SERIAL_NUMBER, \n");
-        sql.append("G_CUSTOMER_PARTS.ENDING_SERIAL_NUMBER, \n");
-        sql.append("G_CUSTOMER_PARTS.LAST_SERIAL_NUMBER_USED, \n");
-        sql.append("G_CUSTOMER_PARTS.PATTERN_NUMBER, \n");
-        sql.append("G_CUSTOMER_PARTS.PART_FAMILY, \n");
-        sql.append("G_ITEM_MASTER.PART_DESC, \n");
-        sql.append("G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
-        sql.append("G_ITEM_MASTER.PROMPT_CUST_SN_INFO, \n");
-        sql.append("G_ITEM_MASTER.AUTO_GEN_SERIAL_NUMBER P_AUTO_GEN, \n");
-        sql.append("G_ITEM_MASTER.SERIAL_NUMBER_UNIQUENESS P_SER_UNIQ, \n");
-        sql.append("G_ITEM_MASTER.STARTING_SERIAL_NUMBER P_SER_START, \n");
-        sql.append("G_ITEM_MASTER.ENDING_SERIAL_NUMBER P_SER_END, \n");
-        sql.append("G_ITEM_MASTER.LAST_SERIAL_NUMBER_USED P_SER_LAST, \n");
-        sql.append("G_ITEM_MASTER.PART_FAMILY P_PF, \n");
-        sql.append("G_ITEM_MASTER.PATTERN_NUMBER P_PATTERN \n");
-        sql.append("FROM G_CUSTOMER_PARTS \n");
-        sql.append("LEFT JOIN G_ITEM_MASTER on G_ITEM_MASTER.PART_NUMBER = G_CUSTOMER_PARTS.PART_NUMBER \n");
-        sql.append("   AND G_ITEM_MASTER.BUSINESS_UNIT in ( :buList ) AND G_ITEM_MASTER.R_STATUS = 'A' \n");
-        sql.append("WHERE G_CUSTOMER_PARTS.CUSTOMER_NUMBER = :custNum \n");
-        sql.append("AND G_CUSTOMER_PARTS.BUSINESS_UNIT = :busUnit");
-        
-        logger.debug(sql.toString());
-        
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.setParameterList("buList", buList);
-        query.setParameter("custNum", customerNumber);
-        query.setParameter("busUnit", buList.get(0));
-        
-        List<Object[]> queryList = query.list();
-        
-        List<CustomerPartNumberRelDTO> res = new ArrayList<>();
-        
-        for(Object[] item : queryList) {
-            
-            CustomerPartNumberRelDTO dto = new CustomerPartNumberRelDTO();
-            int i = 0;
-            
-            dto.setCustomerNumber((String) item[i]);
-            i++;
-            dto.setPartNumber((String) item[i]);
-            i++;
-            dto.setBusinessUnit((String) item[i]);
-            i++;
-            dto.setGCustomerPartsPk(((BigDecimal) item[i]).longValue());
-            i++;
-            dto.setAutoGenSerialNumber((String) item[i]);
-            i++;
-            dto.setSerialNumberUniqueness((String) item[i]);
-            i++;
-            dto.setAutoAssignSerial((String) item[i]);
-            i++;
-            dto.setStartingSerialNumber((String) item[i]);
-            i++;
-            dto.setEndingSerialNumber((String) item[i]);
-            i++;
-            dto.setLastSerialNumberUsed((String) item[i]);
-            i++;
-            dto.setPatternNumber((String) item[i]);
-            i++;
-            dto.setPartFamily((String) item[i]);
-            i++;
-            dto.setPartDesc((String) item[i]);
-            i++;
-            dto.setpTraceBySerialNumber((String) item[i]);
-            i++;
-            dto.setpPromptCustSnInfo((String) item[i]);
-            i++;
-            dto.setpAutoGenSerialNumber((String) item[i]);
-            i++;
-            dto.setpSerialNumberUniqueness((String) item[i]);
-            i++;
-            dto.setpStartingSerialNumber((String) item[i]);
-            i++;
-            dto.setpEndingSerialNumber((String) item[i]);
-            i++;
-            dto.setpLastSerialNumberUsed((String) item[i]);
-            i++;
-            dto.setpPartFamily((String) item[i]);
-            i++;
-            dto.setpPatternNumber((String) item[i]);
-            
-            res.add(dto);
-        }
-        
-        return res;
+        List<CustomerPartNumberRelDTO> response = new ArrayList<>();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CustomerPartNumberRelDTO> criteria = builder.createQuery(CustomerPartNumberRelDTO.class);
+        Root<GCustomerParts> gCustomerPartsRoot = criteria.from(GCustomerParts.class);
+        Root<GItemMaster> gItemMasterRoot = criteria.from(GItemMaster.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(gCustomerPartsRoot.get("partNumber"), gItemMasterRoot.get("partNumber")));
+        predicates.add(builder.in(gItemMasterRoot.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(gItemMasterRoot.get("RStatus"), "A"));
+        predicates.add(builder.equal(gCustomerPartsRoot.get("customerNumber"), customerNumber));
+        predicates.add(builder.equal(gCustomerPartsRoot.get("businessUnit"), buList.get(0)));
+        predicates.add(builder.equal(gCustomerPartsRoot.get("origBusinessUnit"), gItemMasterRoot.get("businessUnit")));
+
+        criteria.multiselect(gCustomerPartsRoot, gItemMasterRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        response  = session.createQuery(criteria).getResultList();
+        return response;
     }
     
     public GCustomerParts getCustomerPartRel(String customerNumber, String partNumber, String bu) {

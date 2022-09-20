@@ -1,5 +1,9 @@
-// LINT_TAG 738AE575294E2258D0B82AC18D44160C1BF76EE6E1955D55A2BF222D33BC5518
+// LINT_TAG B1464F795F028E88A2BA736C78049A999762AD39356956CFBB444CAC98B6A2DF
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GCustomerParts;
+import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -30,8 +34,14 @@ public class CustomerPartNumberRelDTO {
     private String pEndingSerialNumber;
     private String pPartFamily;
     private String pPatternNumber;
+    private String origBusinessUnit;
 
     public CustomerPartNumberRelDTO() {
+    }
+
+    public CustomerPartNumberRelDTO(GCustomerParts gCustomerPartsRoot, GItemMaster gItemMasterRoot) {
+        BeanUtils.copyProperties(gCustomerPartsRoot, this);
+        BeanUtils.copyProperties(gItemMasterRoot, this);
     }
 
     public long getGCustomerPartsPk() {
@@ -210,4 +220,7 @@ public class CustomerPartNumberRelDTO {
         this.pPatternNumber = pPatternNumber;
     }
 
+    public String getOrigBusinessUnit() { return origBusinessUnit; }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) { this.origBusinessUnit = origBusinessUnit; }
 }

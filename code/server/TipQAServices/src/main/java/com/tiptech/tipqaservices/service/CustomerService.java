@@ -1,4 +1,4 @@
-// LINT_TAG 293A7396FC8FDC8A820691C3AD69350C1B9A2E196888919F9C238B02180F846
+// LINT_TAG 56FD715AF457B8FB0D16F893424CD4D6FF87E320E2DF60FFF62A6D5D47F9928B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,9 +39,6 @@ import com.tiptech.tipqaservices.dto.DefaultCustomerSiteResponseDTO;
 import com.tiptech.tipqaservices.dto.GCustomerPartRequestDTO;
 import com.tiptech.tipqaservices.dto.GCustomerPartResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -51,6 +48,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -259,13 +261,14 @@ public class CustomerService {
             gCustomerParts = customerDAO.getCustomerPartRel(session, pnr.getGCustomerPartsPk());
         }
         PropertyHelper.copyProperties(pnr, gCustomerParts);
+        gCustomerParts.setOrigBusinessUnit(gItemMaster.getBusinessUnit());
         
         if( isNew) {
             session.save(gCustomerParts);
         }
         session.flush();
         
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, gCustomerParts.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(session, gCustomerParts.getBusinessUnit());
         List<CustomerPartNumberRelDTO> custPartRelList = customerDAO.getCustomerPartRelList(session, gCustomerParts.getCustomerNumber(), buList);
         
         response.setCustomerPartNumberRel(custPartRelList);
@@ -319,7 +322,7 @@ public class CustomerService {
     public CustomerSitesResponseDTO getCustomerSites(CustomerSitesRequestDTO request) {
         CustomerSitesResponseDTO response = new CustomerSitesResponseDTO();
         
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getCustomerNumber(), request.getRStatus(), buList);
         List<CustomerPartNumberRelDTO> custPartRelList = customerDAO.getCustomerPartRelList(request.getCustomerNumber(), buList);

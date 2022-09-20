@@ -1,6 +1,7 @@
-// LINT_TAG 42A5CB4D64AE800B6935C73BAC1FF531F5AA9BD15D6AADA3CEFA91802399260E
+// LINT_TAG A263BE8E4A42BFF6AB9E5C5471D75EE3C66110DD56EC8552A9BC711D90E12961
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -36,6 +37,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -45,6 +50,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -699,59 +705,29 @@ public class OperationDAO extends BaseDAO {
         return getOperationSkillRelationList(operationCode, null, null, businessUnitList);
     }
     public OperationSkillRelationListResponseDTO getOperationSkillRelationList(String operationCode, Long planNumber, Long planRevision, List<String> businessUnitList){
-        
         OperationSkillRelationListResponseDTO  response = new OperationSkillRelationListResponseDTO();
-        List<OperationSkillRelationDTO> gOpRelList = new ArrayList();
-        
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append("SELECT G_OPERATION_TO_SKILL.OPERATION_CODE OPERATION_CODE,\n"
-                       + "G_OPERATION_TO_SKILL.SKILL_LEVEL SKILL_LEVEL,\n"
-                       + "G_OPERATION_TO_SKILL.BUSINESS_UNIT BUSINESS_UNIT,\n"
-                       + "G_OPERATION_TO_SKILL.G_OPERATION_TO_SKILL_PK G_OPERATION_TO_SKILL_PK,\n"
-                       + "G_INSP_SKILL_LEVEL.SKILL_DESC SKILL_DESC \n");
-        sb.append(" FROM G_OPERATION_TO_SKILL \n");
-        sb.append("LEFT JOIN G_INSP_SKILL_LEVEL \n");
-        sb.append("ON G_OPERATION_TO_SKILL.SKILL_LEVEL = G_INSP_SKILL_LEVEL.SKILL_LEVEL \n");
-        sb.append("AND G_OPERATION_TO_SKILL.BUSINESS_UNIT = G_INSP_SKILL_LEVEL.BUSINESS_UNIT \n");
-        sb.append("WHERE G_OPERATION_TO_SKILL.OPERATION_CODE = :operationCode \n" ) ;            
-        sb.append("AND G_OPERATION_TO_SKILL.BUSINESS_UNIT IN (:businessUnitList) \n");
-        if(planNumber == null) {
-            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = 0 ");
-        } else {
-            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = :planNumber ");
-        }
-        if(planRevision == null) {
-            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION = 0 ");
-        } else {
-            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION = :planRevision ");
-        }
-        sb.append("ORDER BY OPERATION_CODE\n");
-                
+
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("operationCode", operationCode);
-        if(planNumber != null) {
-            query.setParameter("planNumber", planNumber);
-        }
-        if(planRevision != null) {
-            query.setParameter("planRevision", planRevision);
-        }
-        query.setParameterList("businessUnitList", businessUnitList);
-        List<Object[]> results = query.list();        
-        for(Object[] result : results){            
-            OperationSkillRelationDTO temp = new OperationSkillRelationDTO();
-            GOperationToSkill skill = new GOperationToSkill();
-            skill.setOperationCode((String)result[0]);
-            skill.setSkillLevel((String)result[1]);
-            skill.setBusinessUnit((String)result[2]);
-            skill.setGOperationToSkillPk(((BigDecimal)result[3]).longValue());
-            
-            temp.setgOperationToSkill(skill);
-            temp.setSkillDesc((String)result[4]);
-            gOpRelList.add(temp);
-        }
-        response.setGOpSkillRelationList(gOpRelList);
-        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<OperationSkillRelationDTO> criteria = builder.createQuery(OperationSkillRelationDTO.class);
+        Root<GOperationToSkill> gOperationToSkillRoot = criteria.from(GOperationToSkill.class);
+        Root<GInspSkillLevel> gInspSkillLevelRoot = criteria.from(GInspSkillLevel.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(gOperationToSkillRoot.get("planNumber"), Objects.requireNonNullElse(planNumber, 0)));
+        predicates.add(builder.equal(gOperationToSkillRoot.get("planRevision"), Objects.requireNonNullElse(planRevision, 0)));
+
+        predicates.add(builder.equal(gOperationToSkillRoot.get("operationCode"), operationCode));
+        predicates.add(builder.in(gOperationToSkillRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(gOperationToSkillRoot.get("origBusinessUnit"), gInspSkillLevelRoot.get("businessUnit")));
+        predicates.add(builder.equal(gOperationToSkillRoot.get("skillLevel"), gInspSkillLevelRoot.get("skillLevel")));
+
+        criteria.orderBy(builder.asc(gOperationToSkillRoot.get("operationCode")));
+
+        criteria.multiselect(gOperationToSkillRoot, gInspSkillLevelRoot.get("skillDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        response.setGOpSkillRelationList(session.createQuery(criteria).getResultList());
+
         return response;    
     }
     
