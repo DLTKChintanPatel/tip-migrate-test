@@ -1,4 +1,4 @@
-// LINT_TAG 81BE8414114F1B3F7D230F37E2DA2EB6ABAD3D2A9371CE7F73DA4329C6AAFDD1
+// LINT_TAG 6329040BD45D69696FD3B804E679BCB844B565B81D68369A1B5184B04A8109F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,6 +126,7 @@ import com.tiptech.tipqadatamodel.domain.AcExportClassificationRequestDTO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationResponseDTO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.CaStdLines;
@@ -5388,6 +5389,7 @@ public class CommonCodeMaintService {
         List<GtMaster> gtMaster = gtMasterDAO.getGtMasterByGType(request.getGtype(), request.getBusinessUnit());
         if (gtMaster.isEmpty()){
             gtTypeDAO.deleteGtTypeRecord(request.getGtype(), request.getBusinessUnit());
+            deleteGtTypeRelations(request.getGtype(), request.getBusinessUnit());
         } else {
             response.setMessage("CANNOT_DELETE_GT_TYPE");
         }
@@ -9031,5 +9033,11 @@ public class CommonCodeMaintService {
         List <GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesList(request, businessUnits);
         response.setDefectRecord(!isNull(defectCodes) && !defectCodes.isEmpty() ? defectCodes.get(0) : null);
         return response;
+    }
+
+    public void deleteGtTypeRelations(String gtype, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        List<AcGtAccess> acGtAccesses = utilDAO.getRelationData(businessUnitList, gtype, "gtype", AcGtAccess.class);
+        gtTypeDAO.deleteObjects(acGtAccesses);
     }
 }

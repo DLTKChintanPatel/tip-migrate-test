@@ -1,4 +1,4 @@
-// LINT_TAG 45E800CE6D19D1DC68F3998C3BFA43EF05A155FCAB99EBE70225CBC0406202CE
+// LINT_TAG F54F5190AE4C918FEB37E0469A9846AEE47F39E65C9A5F9E19D40AFE0B9E5402
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GSecToCaType;
 import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -297,6 +298,7 @@ public class CaTypeService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         CaType caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getType());
         if (!isNull(caTypeRecord)) {
+            deleteCaTypeRelations(request.getType(), request.getBusinessUnit());
             caTypeDAO.deleteCaType(caTypeRecord.getType(), caTypeRecord.getBusinessUnit());
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
@@ -872,5 +874,26 @@ public class CaTypeService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setCaReportTypeList(caTypeDAO.getCaProcessReport(businessUnitList));
         return response;
+    }
+
+    public void deleteCaTypeRelations(String caType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", CaApprovals.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", CaTypeCategoryCdRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", CaTypeCcCdRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", CaTypeCaCdRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", CaTypeDefectLocationRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", CaTypeFactoryCodeRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", CaTypeProcessCdRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", CaTypeStdLnRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", CaTypeTaskPlanTemplate.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", CaTypeRptTypeRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", GSecToCaType.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", AmTypeCaTypeRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", ChTypeCaTypeRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", CmTypeCaTypeRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", FmeTypeCaTypeRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", NcTypeCaTypeRel.class);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, "caType", RskTypeCaTypeRel.class);
     }
 }

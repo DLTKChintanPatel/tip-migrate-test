@@ -1,4 +1,4 @@
-// LINT_TAG 188161CFDFBFA33B12382F331453CC62B67B632FB547F2C6D38F5A0F0A6B1DE1
+// LINT_TAG A112ABE7EC76C5616E30752BE3844ACD4DB25B130B8EC71F0548C8118392C207
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GSecToNcType;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
@@ -719,6 +720,7 @@ public class NcTypeService {
             NcType ncTypeRecord = ncTypeDAO.getNcType(request.getTypeCode(), 0, request.getBusinessUnit());
             if(!isNull(ncTypeRecord)){
                 ncTypeDAO.deleteNcType(session, ncTypeRecord, userInfo.getLoginId());
+                deleteNcTypeRelations(request.getTypeCode(), request.getBusinessUnit());
             }
             else{
                 response.setMessage("NC_TYPE_NOT_FOUND");
@@ -726,6 +728,18 @@ public class NcTypeService {
         }
 
         return response;
+    }
+
+    public void deleteNcTypeRelations(String ncType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncType, "ncType", NcApprovals.class);
+        ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncType, "ncType", NcTypeTaskPlanTemplate.class);
+        ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncType, "ncType", NcTypeCaTypeRel.class);
+        ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncType, "ncType", NcTypeRptTypeRel.class);
+        ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncType, "ncType", NcTypeCcCdRel.class);
+        ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncType, "ncType", NcTypDefCdRel.class);
+        ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncType, "ncType", NcTypDisCdRel.class);
+        ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncType, "ncType", GSecToNcType.class);
     }
     
 }

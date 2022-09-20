@@ -1,4 +1,4 @@
-// LINT_TAG 7ABB0CC99C335D56F2835E9754E3E4E4C634FDFB5E4CADBE219147E31DAEBB45
+// LINT_TAG 882BD9A5894823011A5E6E30AFCF8E8B82200C0652EF758746D54EE230FD4D33
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GSecToFmeType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelListRequestDTO;
@@ -182,6 +183,7 @@ public class FmeTypeService {
             response.setMessage("FME_TYPE_NOT_FOUND");
         } else {
             fmeTypeDAO.deleteObject(fmeType);
+            deleteFmeTypeRelations(fmeType.getType(), fmeType.getBusinessUnit());
         }
         return response;
     }
@@ -389,5 +391,13 @@ public class FmeTypeService {
         });
         response.setCaTypeList(caTypes);
         return response;
+    }
+    
+    public void deleteFmeTypeRelations(String fmeType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        fmeTypeDAO.deleteFmeTypeRelations(businessUnitList, fmeType, "fmeType", FmeApprovals.class);
+        fmeTypeDAO.deleteFmeTypeRelations(businessUnitList, fmeType, "fmeType", FmeTypeCaTypeRel.class);
+        fmeTypeDAO.deleteFmeTypeRelations(businessUnitList, fmeType, "fmeType", FmeTypeRptTypeRel.class);
+        fmeTypeDAO.deleteFmeTypeRelations(businessUnitList, fmeType, "fmeType", GSecToFmeType.class);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 24B27CB3C34E22C5A69A0A2595C0BAB87425055C8C6AFC7376FE535C4AD70592
+// LINT_TAG 6C32DD51D937846A46AC0737CD54574111007FA181F12568433201A42A1781DD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
 import com.tiptech.tipqadatamodel.domain.CmProcessReport;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.CmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GSecToCmType;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -99,6 +101,9 @@ public class CmTypeService {
     @Autowired
     private MemoService memoService;
 
+    @Autowired
+    private UtilDAO utilDAO;
+
     public CmTypeListResponseDTO getCmTypeList(BaseRequestDTO request) {
         CmTypeListResponseDTO response = new CmTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
@@ -176,6 +181,7 @@ public class CmTypeService {
         if (cmType == null) {
             response.setMessage("CM_TYPE_NOT_FOUND");
         } else {
+            deleteCmTypeRelations(request.getType(), request.getBusinessUnit());
             cmTypeDAO.deleteObject(cmType);
         }
         return response;
@@ -450,6 +456,25 @@ public class CmTypeService {
         response.setAllCmTypes(allCmTypes);
 
         return response;
+    }
+
+    public void deleteCmTypeRelations(String cmType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+
+        List<CmApprovals> cmApprovalsList = utilDAO.getRelationData(businessUnitList, cmType, "cmType", CmApprovals.class);
+        cmTypeDAO.deleteObjects(cmApprovalsList);
+
+        List<CmTaskPlanTmplt> cmTypeTaskPlanTmpltList = utilDAO.getRelationData(businessUnitList, cmType, "cmType", CmTaskPlanTmplt.class);
+        cmTypeDAO.deleteObjects(cmTypeTaskPlanTmpltList);
+
+        List<CmTypeRptTypeRel> cmTypeRptTypeRelList = utilDAO.getRelationData(businessUnitList, cmType, "cmType", CmTypeRptTypeRel.class);
+        cmTypeDAO.deleteObjects(cmTypeRptTypeRelList);
+
+        List<CmTypeCaTypeRel> cmTypeCaTypeRelList = utilDAO.getRelationData(businessUnitList, cmType, "cmType", CmTypeCaTypeRel.class);
+        cmTypeDAO.deleteObjects(cmTypeCaTypeRelList);
+
+        List<GSecToCmType> gSecToCmTypeList = utilDAO.getRelationData(businessUnitList, cmType, "cmType", GSecToCmType.class);
+        cmTypeDAO.deleteObjects(gSecToCmTypeList);
     }
 
 }

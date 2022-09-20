@@ -1,4 +1,4 @@
-// LINT_TAG 16CC893CD857ADF8C6EA4D6B8A6F8BEA1C8E873002B204429792F238BA61BF3C
+// LINT_TAG 318863977D590D5ADB0ADCF839C7E80A5515ED8204A2246F9AB9007BF0DCDAB4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GSecToDmType;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -3447,6 +3448,7 @@ public class DMDocumentService {
             
             session.save(dmHist);
             
+            deleteDmTypeRelations(dmType.getDmTypeCode(), dmType.getBusinessUnit());
             response.setSuccess(true);    
         } else {
             response.setMessage("RECORD_NOT_FOUND");
@@ -3747,5 +3749,12 @@ public class DMDocumentService {
             }
         }
         return null;
+    }
+
+    public void deleteDmTypeRelations(String dmTypeCode, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        dmTypeDAO.deleteDmTypeRelations(businessUnitList, dmTypeCode, "dmTypeCode", DmTypeToAprovals.class);
+        dmTypeDAO.deleteDmTypeRelations(businessUnitList, dmTypeCode, "dmTypeCode", DmTypeToCatRel.class);
+        dmTypeDAO.deleteDmTypeRelations(businessUnitList, dmTypeCode, "dmTypeCode", GSecToDmType.class);
     }
 }

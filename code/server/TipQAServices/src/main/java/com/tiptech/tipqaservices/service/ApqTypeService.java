@@ -1,4 +1,4 @@
-// LINT_TAG 9CCE1535A03A19F214656629242A5B18C02AFF6A047BF69D3A6F60E48DB19FE9
+// LINT_TAG 45629C593CD0A1C53FA6C3A3F1AAE7327218DD5DF92703B4248EB777A3D3E8D1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GSecToApqType;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
@@ -200,6 +201,7 @@ public class ApqTypeService {
         if (isNull(apqType)) {
             response.setMessage("APQ_TYPE_NOT_FOUND");
         } else {
+            deleteApqTypeRelations(request.getType(), request.getBusinessUnit());
             apqTypeDAO.deleteObject(apqType);
         }
         return response;
@@ -375,4 +377,11 @@ public class ApqTypeService {
         return response;
     }
 
+    public void deleteApqTypeRelations(String apqType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        apqTypeDAO.deleteApqTypeRelations(businessUnitList, apqType, "apqType", ApqApprovals.class);
+        apqTypeDAO.deleteApqTypeRelations(businessUnitList, apqType, "apqType", ApqTaskPlanTmplt.class);
+        apqTypeDAO.deleteApqTypeRelations(businessUnitList, apqType, "apqType", ApqTypeRptTypeRel.class);
+        apqTypeDAO.deleteApqTypeRelations(businessUnitList, apqType, "apqType", GSecToApqType.class);
+    }
 }
