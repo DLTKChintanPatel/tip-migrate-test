@@ -1,4 +1,4 @@
-// LINT_TAG 2C6EC2A59636656298FAE5299D37CDEF922C4C4B469C855FBFBE4D894007A9D6
+// LINT_TAG 77FD57FA26BD3C834E1265DA3CC21CB0735A1B41F472918E4109D0B98F51C70F
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -69,6 +69,8 @@ class SfeListController extends ShopFloorExecutionController {
             this.domain.infoWO.gridConfig = this.listGetGridConfig(this, "SFE_WO");
             this.domain.setQueryType("SFE_TI");
             this.domain.infoTI.gridConfig = this.listGetGridConfig(this, "SFE_TI");
+            this.domain.setQueryType("SFE_WO_ROUTE");
+            this.domain.infoWORoute.gridConfig = this.listGetGridConfig(this, "SFE_WO_ROUTE");
             this.domain.setQueryType(origQueryType);
         } else {
             $scope.$on('LANGUAGE_READY', function () {
@@ -84,6 +86,8 @@ class SfeListController extends ShopFloorExecutionController {
                 self.domain.infoWO.gridConfig = self.listGetGridConfig(self, "SFE_WO");
                 self.domain.setQueryType("SFE_TI");
                 self.domain.infoTI.gridConfig = self.listGetGridConfig(self, "SFE_TI");
+                self.domain.setQueryType("SFE_WO_ROUTE");
+                self.domain.infoWORoute.gridConfig = self.listGetGridConfig(self, "SFE_WO_ROUTE");
                 self.domain.setQueryType(origQueryType);
             });
         }
@@ -216,7 +220,7 @@ class SfeListController extends ShopFloorExecutionController {
         tempCondition.columnValue = "165";
         tempCondition.operationValue = "1";
         tempCondition.criteriaValue = [ clock.workOrder ];
-        if (self.domain.current.queryType !== "SFE_WO") {
+        if (self.domain.current.queryType !== "SFE_WO" || self.domain.current.queryType !== "SFE_WO_ROUTE") {
             self.domain.setQueryType("SFE_WO");
             self.saveSessionVars();
         }
@@ -268,6 +272,8 @@ class SfeListController extends ShopFloorExecutionController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         if (queryType === 'SFE_TI') {
             gridConfig.columns = self.sfeListService.getListGridColumnsTI(self.vari[0]);
+        } else if (queryType == 'SFE_WO_ROUTE') {
+            gridConfig.columns = self.sfeListService.getListGridColumnsWORoute(self.vari[0]);
         } else {
             if (self.domain.current.showRouteOperations && self.domain.current.gridColumns) {
                 gridConfig.columns = self.domain.current.gridColumns;
@@ -276,7 +282,7 @@ class SfeListController extends ShopFloorExecutionController {
             }
         }
 
-        if (queryType == 'SFE_WO') {
+        if (queryType != 'SFE_TI') {
             gridConfig.selection = {
                 "mode": 'multiple'
             };
@@ -308,7 +314,7 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            let gridContainer = (queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController);
+            let gridContainer = (queryType === 'SFE_TI' ? self.domain.infoTI.gridController : queryType === 'SFE_WO_ROUTE' ? self.domain.infoWORoute.gridController : self.domain.infoWO.gridController);
             $log.info("gridContainer: " + gridContainer);
             var dataGrid = getGridInstance(gridContainer);
 
@@ -509,7 +515,7 @@ class SfeListController extends ShopFloorExecutionController {
             }
 
             //Add conditional formatting icons
-            if ( self.domain.getQueryType() == "SFE_WO") {
+            if ( self.domain.getQueryType() != "SFE_TI") {
                 let settings = {
                     "location": "after",
                     "widget":   "dxButton",
@@ -528,20 +534,29 @@ class SfeListController extends ShopFloorExecutionController {
 
                 e.toolbarOptions.items.unshift(settings);
             }
-            //Add checkbox for "Show route operation"
-            let routeOperationCheckbox = {
-                "location": "after",
-                "widget":   "dxCheckBox",
-                "options":  {
-                    "value":          self.domain.current.showRouteOperations ? self.domain.current.showRouteOperations : false,
-                    "text":           self.vari[0].SHOW_ROUTE_OPERATIONS,
-                    "onValueChanged": function (data) {
-                        self.domain.current.showRouteOperations = data.value;
-                        self.refreshData();
+            if ( self.domain.getQueryType() != "SFE_TI") {
+                //Add checkbox for "Show route operation"
+                let routeOperationCheckbox = {
+                    "location": "after",
+                    "widget":   "dxCheckBox",
+                    "options":  {
+                        "value":          self.domain.current.showRouteOperations ? self.domain.current.showRouteOperations : false,
+                        "text":           self.vari[0].SHOW_ROUTE_OPERATIONS,
+                        "onValueChanged": function (data) {
+                            if (data.value) {
+                                self.domain.setQueryType("SFE_WO_ROUTE");
+                            } else {
+                                if (self.domain.showGroupOp != 'T') {
+                                    self.domain.setQueryType("SFE_WO");
+                                }
+                            }
+                            self.domain.current.showRouteOperations = data.value;
+                            self.refreshData();
+                        }
                     }
-                }
-            };
-            e.toolbarOptions.items.unshift(routeOperationCheckbox);
+                };
+                e.toolbarOptions.items.unshift(routeOperationCheckbox);
+            }
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
@@ -562,15 +577,19 @@ class SfeListController extends ShopFloorExecutionController {
     }
 
     executeQuery(params) {
+        let queryType = this.domain.getQueryType();
         this.domain.current.lastQuery = params;
+        if (queryType === 'SFE_WO') {
+            this.domain.infoWORoute.lastQuery = params;
+        }
         this.domain.current.recordIndex = 0;
         this.domain.originalOperationGridData = [];
-        let queryType = this.domain.getQueryType();
+
         super.subMenuDisableAll(this.parentScope);
         $log.info("executeQuery: " + queryType);
         let self = this;
         this.domain.allowAlternateGrpInTheList = params.showGroupOp === 'T';
-        params.showRouteOperations = (queryType === 'SFE_WO' ? this.domain.current.showRouteOperations : false);
+        params.showRouteOperations = (queryType != 'SFE_TI' ? this.domain.current.showRouteOperations : false);
         if (params.showGroupOp === 'T' || params.showRouteOperations) {
             this.domain.selectedGroupOperationListRows = [];
             this.domain.showGroupOperationList = true;
@@ -595,7 +614,7 @@ class SfeListController extends ShopFloorExecutionController {
                 self.domain.current.recordIndex = 0;
                 $log.info("recordIndex: ", self.domain.current.recordIndex);
 
-                let gridContainer = (queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController);
+                let gridContainer = (queryType === 'SFE_TI' ? self.domain.infoTI.gridController : queryType === 'SFE_WO_ROUTE' ? self.domain.infoWORoute.gridController : self.domain.infoWO.gridController);
                 var dataGrid = getGridInstance(gridContainer);
                 self.addCustomSegmentInGrid(queryType, data.data.customDataFields, dataGrid, self);
                 dataGrid.refresh();
@@ -1058,7 +1077,7 @@ class SfeListController extends ShopFloorExecutionController {
 
     formatRows(e) {
         $log.info("formatRows", e);
-        if (this.domain.getQueryType() == 'SFE_WO' && e.rowType == 'data') {
+        if (this.domain.getQueryType() != 'SFE_TI' && e.rowType == 'data') {
             for (let i = 0; i < this.formattingConditions.length; i++) {
                 let cf = this.formattingConditions[i];
                 if ( cf.enabled == 'T') {
@@ -1165,10 +1184,10 @@ class SfeListController extends ShopFloorExecutionController {
             self.$interval.cancel(interval);
         });
         this.domain.current.intervals.length = 0;
-        if (queryType === 'SFE_WO') {
+        if (queryType === 'SFE_WO' || queryType === 'SFE_WO_ROUTE') {
             //Reset the columns because user may has changed value of "Show Route Operations" check box
             if (dataGrid) {
-                dataGrid._options.columns = self.sfeListService.getListGridColumnsWO(self.vari[0]);
+                dataGrid._options.columns =  queryType === 'SFE_WO' ? self.sfeListService.getListGridColumnsWO(self.vari[0]) : self.sfeListService.getListGridColumnsWORoute(self.vari[0]);
             }
             //Start incrementing elapsed time every minute
             for (let i = 0; i < self.domain.current.gridData.length; i++) {
@@ -1181,19 +1200,19 @@ class SfeListController extends ShopFloorExecutionController {
             }
 
             if (customDataFields) {
-                var columns = self.sfeListService.getListGridColumnsWO(self.vari[0]);
+                var columns = queryType === 'SFE_WO' ? self.sfeListService.getListGridColumnsWO(self.vari[0]) : self.sfeListService.getListGridColumnsWORoute(self.vari[0]);
                 //Add routing info columns
-                let routeOperationColumns = self.sfeListService.getRoutingOperationFields(self.vari[0]);
-                if (self.domain.allowAlternateGrpInTheList && routeOperationColumns.length > 0) {
-                    routeOperationColumns.push({
-                        "alignment": 'center',
-                        "dataField": 'alternateGrp',
-                        "caption":   this.vari[0].ALTERNATE_GROUP
-                    });
-                }
-                for (let i = 0; i < routeOperationColumns.length; i++) {
-                    columns.push(routeOperationColumns[i]);
-                }
+                // let routeOperationColumns = self.sfeListService.getRoutingOperationFields(self.vari[0]);
+                // if (self.domain.allowAlternateGrpInTheList && routeOperationColumns.length > 0) {
+                //     routeOperationColumns.push({
+                //         "alignment": 'center',
+                //         "dataField": 'alternateGrp',
+                //         "caption":   this.vari[0].ALTERNATE_GROUP
+                //     });
+                // }
+                // for (let i = 0; i < routeOperationColumns.length; i++) {
+                //     columns.push(routeOperationColumns[i]);
+                // }
                 var state = dataGrid.state();
                 //Add columns for custom elements
                 for (var key in customDataFields) {

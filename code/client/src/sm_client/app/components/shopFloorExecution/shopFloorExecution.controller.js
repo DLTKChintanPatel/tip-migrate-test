@@ -1,4 +1,4 @@
-// LINT_TAG 3DF69BDC1916C92C9FE582DB259438B617E2B523A0C4C1C59BBC66BAF40B911C
+// LINT_TAG 296A7CA7270D56C53028BF8C0FF0F6BC67CFE1B4E10CACB5A92391AE41AA48D8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1488,6 +1488,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setSelectedWorkOrderData(rowData, thisScope, showItemHoldWarning, rowIndex, fromNotification) {
+        if (rowData == null || rowData == undefined) {
+            return;
+        }
         var deferred = this.$q.defer();
         $log.info("setSelectedWorkOrderData enter");
         let self = thisScope;
@@ -8039,7 +8042,7 @@ class ShopFloorExecutionController extends ComponentController {
             groupManagementInfo.revision = groupManagementInfo.revision + 1;
             groupManagementInfo.batchNumber = this.domain.currentSelectedBatch.batchNumber;
             if (this.domain.showGroupOperationList) {
-                let affectedRow = this.domain.infoWO.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
+                let affectedRow = this.domain.infoWORoute.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
                 if (affectedRow) {
                     affectedRow.availableQuantity -= groupManagementInfo.groupQuantity;
                 }
@@ -16250,7 +16253,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     workOrderGroups.forEach(workOrderGroup => {
                                         let groupManagementInfo = this.domain.groupManagementWoGridData.find(record => record.minStepSn == workOrderGroup.snsn);
                                         if (groupManagementInfo) {
-                                            let affectedRow = this.domain.infoWO.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
+                                            let affectedRow = this.domain.infoWORoute.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
                                             if (affectedRow) {
                                                 affectedRow.availableQuantity -= workOrderGroup.groupQuantity;
                                                 affectedRow.associatedToGroup = true;
