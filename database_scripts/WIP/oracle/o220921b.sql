@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 08/10/2022
+       date: 09/21/2022
    versions: 10.0.0.17
       issue: TWJ-8182
        desc: Add IS_STEP_REVERSED_FROM_COMPLETE column to G_WORK_ORDER_OPERATION_STEPS table
@@ -15,7 +15,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 	
 BEGIN
-	filename := 'o140913b';
+	filename := 'o220921b';
 	res := update_BEGIN_step(filename, '10.0.0.17');
 	
 	IF res = 1 THEN

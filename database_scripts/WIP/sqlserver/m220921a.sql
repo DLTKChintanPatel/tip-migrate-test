@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 08/10/2022
+       date: 09/21/2022
    versions: 10.0.0.17
       issue: TWJ-8182
        desc: Add ALW_REVERSE_STARTED_OP_STEP and ALW_REVERSE_COMPLETED_OP_STEP columns to SFE_PWADMIN table
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-SELECT @filename = 'm140913a'
+SELECT @filename = 'm220921a'
 
 EXECUTE @res = update_BEGIN_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 IF @res = 1
