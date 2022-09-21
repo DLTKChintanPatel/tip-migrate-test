@@ -1,4 +1,4 @@
-// LINT_TAG 84C1AC1EF216525AA50D746F5E21C36883814532B9CD7A173B12E6C2971B1782
+// LINT_TAG 27C8ED0900C897E1571966D88E70FAD95EEFCF056C0624C2A116F2A76562963A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -151,6 +151,7 @@ class IpInspectInspectController extends IpInspectController {
         this.contractInstructions();
         this.loadFindings();
         this.loadActionCodes();
+        this.isUpDownOrEnterKeyPressed = false;
     }
 
     activate () {
@@ -498,15 +499,22 @@ class IpInspectInspectController extends IpInspectController {
                 } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
                     e.editorOptions.onKeyDown = (args) => {
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                            e.row.data[e.dataField] = args.event.target.value;
-                            self.dataModified();
-                            for (let c = 0; c < self.ipInspectInspectionGridData.length; c++) {
-                                if (self.ipInspectInspectionGridData[c].pk == e.row.data.pk) {
-                                    self.criteriaStatusUpdate(self.ipInspectInspectionGridData[c]);
-                                    self.attributeUpdate(self.ipInspectInspectionGridData[c]);
+                            if (e.row.data.measurementType == 'V' && (self.ipType.alwPfEdAftMeas == 'P' || self.ipType.alwPfEdAftMeas == 'M')) {
+                                this.isUpDownOrEnterKeyPressed = true;
+                                this.showWarningForPassFail(e, args.event.target.value, this, e.dataField );
+                                args.event.preventDefault();
+                                args.event.stopPropagation();
+                            } else {
+                                e.row.data[e.dataField] = args.event.target.value;
+                                self.dataModified();
+                                for (let c = 0; c < self.ipInspectInspectionGridData.length; c++) {
+                                    if (self.ipInspectInspectionGridData[c].pk == e.row.data.pk) {
+                                        self.criteriaStatusUpdate(self.ipInspectInspectionGridData[c]);
+                                        self.attributeUpdate(self.ipInspectInspectionGridData[c]);
+                                    }
                                 }
+                                self.handleKeys(e, args);
                             }
-                            self.handleKeys(e, args);
                         }
                     };
                 } else if (e.dataField === 'actionCode') {
@@ -596,16 +604,20 @@ class IpInspectInspectController extends IpInspectController {
 
                         if ( e.dataField == "passQty" ) {
                             if (e.row.data.measurementType == "V") {
-                                self.showWarningForPassFail(e, args, self, "passQty");
+                                if (!self.isUpDownOrEnterKeyPressed) {
+                                    self.showWarningForPassFail(e, args.event.target.value, self, "passQty");
+                                }
                             } else {
-                                self.updateValue(e, args, self, "passQty");
+                                self.updateValue(e, args.event.target.value, self, "passQty");
                             }
                         }
                         if ( e.dataField == "failQty" ) {
                             if (e.row.data.measurementType == "V") {
-                                self.showWarningForPassFail(e, args, self, "failQty");
+                                if (!self.isUpDownOrEnterKeyPressed) {
+                                    self.showWarningForPassFail(e, args.event.target.value, self, "failQty");
+                                }
                             } else {
-                                self.updateValue(e, args, self, "failQty");
+                                self.updateValue(e, args.event.target.value, self, "failQty");
                             }
                         }
                         if ( e.dataField == "operationStatus" ) {
@@ -2176,8 +2188,8 @@ class IpInspectInspectController extends IpInspectController {
                         } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
                             let overrideNoEdit = false;
                             if (this.userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus == 'T') {
-                                let statusCode = e.data.operationStatus;
-                                let opStatus = this.inspectionData.operationStati.find(item => {
+                                let statusCode = e.row.data.operationStatus;
+                                let opStatus = this.inspectionData.gOperationStatusList.find(item => {
                                     return item.statusCode == statusCode;
                                 });
                                 if (opStatus && opStatus.suppressCriteriaMeasureRi == 'T') {
@@ -3435,36 +3447,42 @@ class IpInspectInspectController extends IpInspectController {
             }
         });
     }
-    showWarningForPassFail(e, args, self, key) {
-        $log.info( 'onValueChanged', args );
+    showWarningForPassFail(e, value, self, key) {
         if (self.ipType.alwPfEdAftMeas == 'P') {
             self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING");
             self.warningMessage = self.warningMessage.replace("%1%", e.row.data.critCode);
-            self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                e.component.cancelEditData();
+                self.isUpDownOrEnterKeyPressed = false;
+            });
         } else if (self.ipType.alwPfEdAftMeas == 'M') {
             self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE");
             self.warningMessage = self.warningMessage.replace("%1%", e.row.data.critCode);
             self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.updateValue(e, args, self, key);
+                    this.updateValue(e, value, self, key);
+                } else {
+                    e.component.cancelEditData();
+                    self.isUpDownOrEnterKeyPressed = false;
                 }
             });
         } else {
-            this.updateValue(e, args, self, key);
+            this.updateValue(e, value, self, key);
         }
     }
 
-    updateValue(e, args, self, key) {
+    updateValue(e, value, self, key) {
         if (self.ipInspectInspectionGridData) {
-            e.row.data[key] = args.value;
+            e.row.data[key] = value;
             self.dataModified();
             self.setHasChanged();
             let modifiedRow = self.ipInspectInspectionGridData.find(({ pk }) => pk === e.row.data.pk);
             if (modifiedRow) {
-                modifiedRow.key = args.value;
+                modifiedRow.key = value;
                 self.criteriaStatusUpdate(modifiedRow);
                 self.attributeUpdate(modifiedRow);
             }
+            self.isUpDownOrEnterKeyPressed = false;
         }
     }
 

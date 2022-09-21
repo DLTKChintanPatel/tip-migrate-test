@@ -1693,28 +1693,23 @@ class AdvProductQualityController extends ComponentController {
     reassignApqPrompt() {
         let apqRecord = this.domain.getApqRecord();
         let apqType = angular.copy(this.domain.apqData.apqType);
-        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
-            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-            angular.element('#warningMessFme').modal('show');
-        } else {
-            if (!this.isNullOrEmpty(apqRecord.apqsn)) {
-                this.lockApq(apqRecord.apqsn).then(() => {
-                    if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
-                        let supplierRestObj = null;
-                        if (this.userData.restrictSupplier) {
-                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, apqRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            }
+        if (!this.isNullOrEmpty(apqRecord.apqsn)) {
+            this.lockApq(apqRecord.apqsn).then(() => {
+                if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
+                    let supplierRestObj = null;
+                    if (this.userData.restrictSupplier) {
+                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, apqRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        } else {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         }
-                        setTimeout(() => {
-                            angular.element('#reassignModel').modal('show');
-                            openReassignModal(apqType, this, "APQ", this.domain.apqPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
-                        }, 0);
                     }
-                });
-            }
+                    setTimeout(() => {
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(apqType, this, "APQ", this.domain.apqPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
+                    }, 0);
+                }
+            });
         }
     }
 

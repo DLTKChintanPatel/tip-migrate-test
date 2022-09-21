@@ -1792,28 +1792,23 @@ class ChangeManagementController extends ComponentController {
     reassignCmPrompt() {
         let cmRecord = this.domain.getCmRecord();
         let cmType = angular.copy(this.domain.cmData.cmType);
-        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
-            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-            angular.element('#warningMessFme').modal('show');
-        } else {
-            if (!this.isNullOrEmpty(cmRecord.cmsn)) {
-                this.lockCm(cmRecord.cmsn).then(() => {
-                    if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
-                        let supplierRestObj = null;
-                        if (this.userData.restrictSupplier) {
-                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, cmRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            }
+        if (!this.isNullOrEmpty(cmRecord.cmsn)) {
+            this.lockCm(cmRecord.cmsn).then(() => {
+                if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
+                    let supplierRestObj = null;
+                    if (this.userData.restrictSupplier) {
+                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, cmRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        } else {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         }
-                        this.timeout(() => {
-                            angular.element('#reassignModel').modal('show');
-                            openReassignModal(cmType, this, "CM", false, supplierRestObj);
-                        }, 0);
                     }
-                });
-            }
+                    this.timeout(() => {
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(cmType, this, "CM", false, supplierRestObj);
+                    }, 0);
+                }
+            });
         }
     }
 

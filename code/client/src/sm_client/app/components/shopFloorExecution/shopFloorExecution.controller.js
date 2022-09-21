@@ -1,4 +1,4 @@
-// LINT_TAG C37550C53CBE032ACFF2DE59172CB2294AD952A7D312B2AF2E4FD7853DCBB873
+// LINT_TAG 296A7CA7270D56C53028BF8C0FF0F6BC67CFE1B4E10CACB5A92391AE41AA48D8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1488,6 +1488,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setSelectedWorkOrderData(rowData, thisScope, showItemHoldWarning, rowIndex, fromNotification) {
+        if (rowData == null || rowData == undefined) {
+            return;
+        }
         var deferred = this.$q.defer();
         $log.info("setSelectedWorkOrderData enter");
         let self = thisScope;
@@ -8101,7 +8104,7 @@ class ShopFloorExecutionController extends ComponentController {
             groupManagementInfo.revision = groupManagementInfo.revision + 1;
             groupManagementInfo.batchNumber = this.domain.currentSelectedBatch.batchNumber;
             if (this.domain.showGroupOperationList) {
-                let affectedRow = this.domain.infoWO.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
+                let affectedRow = this.domain.infoWORoute.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
                 if (affectedRow) {
                     affectedRow.availableQuantity -= groupManagementInfo.groupQuantity;
                 }
@@ -16320,7 +16323,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     workOrderGroups.forEach(workOrderGroup => {
                                         let groupManagementInfo = this.domain.groupManagementWoGridData.find(record => record.minStepSn == workOrderGroup.snsn);
                                         if (groupManagementInfo) {
-                                            let affectedRow = this.domain.infoWO.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
+                                            let affectedRow = this.domain.infoWORoute.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
                                             if (affectedRow) {
                                                 affectedRow.availableQuantity -= workOrderGroup.groupQuantity;
                                                 affectedRow.associatedToGroup = true;
@@ -18381,6 +18384,15 @@ class ShopFloorExecutionController extends ComponentController {
         if (fieldToBeVerified == 'workOrder') {
             recordFound = this.domain.validStepsCandidateForGroupCreate.filter(record =>
                 record.workOrder == fieldValue);
+
+            let lessSerialValidationFailureMessage = this.validateLessSerialNumberInWorkOrderForGroupManagement(fieldValue,
+                this.domain.groupCreationStepsCandidateDetailInfo);
+            if (!this.isNullOrEmpty(lessSerialValidationFailureMessage)) {
+                validationFailObj.message = lessSerialValidationFailureMessage;
+                deferred.resolve(validationFailObj);
+                return deferred.promise;
+            }
+
             if (recordFound && recordFound.length == 1) {
                 currentSelectedRow.stepOrder = recordFound[0].stepOrder;
                 currentSelectedRow.stepOrderSub = recordFound[0].stepOrderSub;
@@ -21239,9 +21251,23 @@ class ShopFloorExecutionController extends ComponentController {
         return QEValue;
     }
 
-    validateLessSerialNumerOnWorkOrder() {
+    validateLessSerialNumberInWorkOrderForGroupManagement(workOrderInput, groupManagementCandidateDetailInfo) {
+        let specificWorkOrderCandidates = groupManagementCandidateDetailInfo.filter(candidateDetail => candidateDetail.workOrder.workOrder == workOrderInput);
+        if (lodash.size(specificWorkOrderCandidates) > 0 ) {
+            let workOrderSpecificInfo = specificWorkOrderCandidates[0];
+            let workOrderQty = workOrderSpecificInfo.workOrder.orderQty;
+            let assignedSerialNumbes = lodash.size(workOrderSpecificInfo.gSerialAssignList);
+            if (assignedSerialNumbes < workOrderQty) {
+                return this.domain.getPreventionMessageForLessSerialOnAWorkOrder(assignedSerialNumbes, workOrderQty);
+            }
+        }
+        return null;
+    }
+
+    validateLessSerialNumerOnWorkOrder(numberOfAssignedSerials = lodash.size(this.domain.workOrderSerialNumbers),
+        workOrderQty = lodash.get(this, "domain.selectedWorkOrderData.orderQty", 0)) {
         if (this.domain.selectedWoHasLessSerialThanOrderQty) {
-            this.domain.messageDialogBoxService.show(this.domain.getPreventionMessageForLessSerialOnAWorkOrder(),
+            this.domain.messageDialogBoxService.show(this.domain.getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials, workOrderQty),
                 this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
