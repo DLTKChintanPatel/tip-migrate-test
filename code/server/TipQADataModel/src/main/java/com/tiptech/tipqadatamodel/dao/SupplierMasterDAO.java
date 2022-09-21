@@ -1,4 +1,4 @@
-// LINT_TAG 729FC05A3F928F712D7F51ABD33F7C97C174ABF44355BC9B15AD01002AC5A620
+// LINT_TAG BFE9A927AB5F92C73CCCA1E676C1E355AFEE158203728CED1458FDEDE9D85E10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -541,10 +541,10 @@ public class SupplierMasterDAO {
     
     public SiteDetailsResultDTO getSiteDetails(String businessUnit, String VNumber, String siteCode){
         Session session = sessionFactory.getCurrentSession();
-        return getSiteDetails(session, businessUnit, VNumber, siteCode);
+        return getSiteDetails(session, List.of(businessUnit), VNumber, siteCode);
     }
     
-    public SiteDetailsResultDTO getSiteDetails(Session session, String businessUnit, String VNumber, String siteCode){
+    public SiteDetailsResultDTO getSiteDetails(Session session, List<String> businessUnitList, String VNumber, String siteCode){
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT " +
@@ -615,11 +615,11 @@ public class SupplierMasterDAO {
                 "G_VENDOR_SITES.BYPASS_FAI_REPAIR  \n");
         sql.append("FROM G_VENDOR_SITES \n");
         sql.append("WHERE G_VENDOR_SITES.V_NUMBER = :VNumber \n");
-        sql.append("AND G_VENDOR_SITES.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND G_VENDOR_SITES.BUSINESS_UNIT IN :businessUnitList \n");
         sql.append("AND G_VENDOR_SITES.SITE_CODE = :siteCode");
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
         query.setParameter("VNumber", VNumber);
         query.setParameter("siteCode", siteCode);
         

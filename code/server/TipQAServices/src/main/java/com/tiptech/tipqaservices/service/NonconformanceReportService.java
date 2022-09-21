@@ -1,4 +1,4 @@
-// LINT_TAG B1BA0794AF13A1EEC81728A5D62142F374FF058C7F6805E1F23DC9CEEE6E9A5B
+// LINT_TAG 14520E80F5FF7B8AF7432D08FAE09DB0666B5F566138CBC786591F846370E30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -411,13 +411,15 @@ public class NonconformanceReportService {
         if("N".equals(ncProcessReport.getNcRptIntExt()) && ncRecord.getNcSupplier() != null) {
             supplierData = new ArrayList<>();
             GVendorSites siteDB = null;
-            GVendor vendor = gVendorDAO.getGVendor(session, ncRecord.getNcSupplier(), ncRecord.getBusinessUnit());
-            if(ncRecord.getSiteCode() != null) {
-                siteDB = gVendorSitesDAO.getVendorDetails(session, ncRecord.getBusinessUnit(), ncRecord.getSiteCode(), ncRecord.getNcSupplier());
-            } else {
-                List<GVendorSites> siteDBList = gVendorSitesDAO.getVendorSiteDetails(session, ncRecord.getBusinessUnit(), ncRecord.getNcSupplier(), "T");
-                if(siteDBList != null && !siteDBList.isEmpty()) {
-                    siteDB = siteDBList.get(0);
+            GVendor vendor = gVendorDAO.getGVendor(session, ncRecord.getNcSupplier(), buList);
+            if(!isNull(vendor)) {
+                if (!isNullorEmpty(ncRecord.getSiteCode())) {
+                    siteDB = gVendorSitesDAO.getVendorDetails(session, vendor.getBusinessUnit(), ncRecord.getSiteCode(), ncRecord.getNcSupplier());
+                } else {
+                    List<GVendorSites> siteDBList = gVendorSitesDAO.getVendorSiteDetails(session, vendor.getBusinessUnit(), ncRecord.getNcSupplier(), "T");
+                    if (siteDBList != null && !siteDBList.isEmpty()) {
+                        siteDB = siteDBList.get(0);
+                    }
                 }
             }
             if(siteDB != null && vendor != null) {
@@ -596,7 +598,7 @@ public class NonconformanceReportService {
         if("N".equals(ncProcessReport.getNcRptIntExt()) && !isNullorEmpty(ncRecord.getNcSupplier())){
             parameters.put("supplierName", ncRecord.getNcSupplier());
             if(!isNullorEmpty(ncRecord.getSiteCode())){
-                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, ncRecord.getBusinessUnit(), ncRecord.getNcSupplier(), ncRecord.getSiteCode());
+                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, buList, ncRecord.getNcSupplier(), ncRecord.getSiteCode());
                 parameters.put("supplierAddress", site.getAdd1());
                 parameters.put("supplierState", site.getCity() + ", " + site.getState() + " " + site.getZip()); 
             } 
