@@ -1,4 +1,4 @@
-// LINT_TAG 694B15A1D6B4FA2421FFF54B134195356195D9AF43848B4C09E7262B4D490173
+// LINT_TAG 92FFEBBA2A9D972EDEC49ED67D036CD8F551B9CB329244695C1873207123E66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ZNextIdDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
@@ -833,7 +834,7 @@ public class SupplierMasterService {
 
     public SiteDetailsResultDTO getSiteDetails ( SiteDetailsRequestDTO req ) {
 
-        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode() );
+        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), true );
         List<GVendorSites> tempList = gVendorSitesDAO.getVendorSiteList( req.getSupplierNumber(), req.getBusinessUnit(), "A", null, userInfo.getDefaultSiteCode());
         if ( tempList.size() == 1 ) {
             temp.setIsOnlySiteCode( true );
@@ -1438,16 +1439,7 @@ public class SupplierMasterService {
         // get appropriate site
         String name;
         SupplierContactDTO contact;
-        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplier(), req.getSiteCode() );
-        if ( temp == null ) {
-            // are we site code managed?
-            GBusinessUnit gbu = businessUnitDao.getGBusinessUnit( req.getBusinessUnit() );
-            String sCode = req.getSiteCode();
-            if ( gbu != null && "F".equals( gbu.getActivateSupplierBySiteCode() ) ) {
-                sCode = gbu.getDefaultSiteCode();
-                temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplier(), sCode );
-            }
-        }
+        SiteDetailsResultDTO temp = getSiteDetails( req.getBusinessUnit(), req.getSupplier(), req.getSiteCode() );
         if ( temp != null ) {
             if ( !isNullorEmpty(temp.getDefaultInternalContact1()) ) {
                 name = utilService.loginOrGroup( temp.getDefaultInternalContact1(), req.getBusinessUnit() );
@@ -1484,6 +1476,68 @@ public class SupplierMasterService {
             }
         }
 
+        return response;
+    }
+
+    public SiteDetailsResultDTO getSiteDetails(String bu, String supplier, String siteCode) {
+        GBusinessUnit gbu = businessUnitDao.getGBusinessUnit( bu );
+        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( bu, supplier, siteCode, true );
+        if (temp == null || (gbu != null && "F".equals(gbu.getActivateSupplierBySiteCode()))) {
+            // are we site code managed?
+            String sCode = siteCode;
+            sCode = gbu.getDefaultSiteCode();
+            boolean isActivateSupplierBySiteCode = !"F".equals(gbu.getActivateSupplierBySiteCode());
+            temp = supplierMasterDAO.getSiteDetails(bu, supplier, sCode, isActivateSupplierBySiteCode);
+        }
+        return temp;
+    }
+
+    public SupplierDefaultContactResponseDTO getDefaultContactsWithNames ( SupplierDefaultContactRequestDTO req ) {
+        SupplierDefaultContactResponseDTO response = new SupplierDefaultContactResponseDTO();
+        // Get Site details
+        // get appropriate site
+        AcIds name;
+        SupplierContactDTO contact;
+        SiteDetailsResultDTO temp = getSiteDetails( req.getBusinessUnit(), req.getSupplier(), req.getSiteCode() );
+        if ( temp != null ) {
+            if ( !isNullorEmpty(temp.getDefaultInternalContact1()) ) {
+                name = utilService.loginDetails( temp.getDefaultInternalContact1(), req.getBusinessUnit() );
+                contact = new SupplierContactDTO( temp.getDefaultInternalContact1(), name.getFirstname(), name.getLastname() );
+                contact.setPrimary(true);
+                response.getContactList().add( contact );
+            }
+            if ( !isNullorEmpty(temp.getDefaultInternalContact2()) ) {
+                name = utilService.loginDetails( temp.getDefaultInternalContact2(), req.getBusinessUnit() );
+                contact = new SupplierContactDTO( temp.getDefaultInternalContact2(), name.getFirstname(), name.getLastname() );
+                contact.setPrimary(false);
+                response.getContactList().add( contact );
+            }
+        }
+        if ( response.getContactList().size() == 0 ) {
+            // no contacts on the site, go for the sr_category
+            // get supplier
+            GVendor sup = gVendorDAO.getGVendor( req.getSupplier(), req.getBusinessUnit() );
+            //
+            // get SR Category
+            SrSetup sset = null;
+            if ( sup != null ) {
+                sset = srSetupDAO.getActiveCategory( sup.getSrCategory(), req.getBusinessUnit() );
+            }
+            if ( sset != null ) {
+                if ( !isNullorEmpty(sset.getDefaultInternalContact1()) ) {
+                    name = utilService.loginDetails( sset.getDefaultInternalContact1(), req.getBusinessUnit() );
+                    contact = new SupplierContactDTO( sset.getDefaultInternalContact1(), name.getFirstname(), name.getLastname() );
+                    contact.setPrimary(true);
+                    response.getContactList().add( contact );
+                }
+                if ( !isNullorEmpty(sset.getDefaultInternalContact2()) ) {
+                    name = utilService.loginDetails( sset.getDefaultInternalContact2(), req.getBusinessUnit() );
+                    contact = new SupplierContactDTO( sset.getDefaultInternalContact2(), name.getFirstname(), name.getLastname() );
+                    contact.setPrimary(false);
+                    response.getContactList().add( contact );
+                }
+            }
+        }
         return response;
     }
 

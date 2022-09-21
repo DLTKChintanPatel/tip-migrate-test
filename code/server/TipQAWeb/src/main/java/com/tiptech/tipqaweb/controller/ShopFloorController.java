@@ -1,4 +1,4 @@
-// LINT_TAG F17C965AD4F45F7EDEBA1B6293395EEAAE6CEBADA62646ABDBFD40F1FA0D3954
+// LINT_TAG 8DBFDED48B575481997C86AE4E21DFEE4A8ED572867264C486602AD3F859A1B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,57 @@ import com.tiptech.tipqadatamodel.domain.ActionItemHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.domain.ActionItemHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReverseOpStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BatchInformationForWorkOrdersRequestDTO;
@@ -21,6 +72,7 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
+import com.tiptech.tipqaservices.dto.GetOperationRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsByPksResponseDTO;
@@ -1651,5 +1703,36 @@ public class ShopFloorController {
             response.setMessage(e.getMessage());
         }
         return response;
+    }
+
+    @RequestMapping(value = "sf/getOpAndWoSpecificStepsListForGroupCreation", method = RequestMethod.PUT)
+    public GetOpStepsInfoListForGroupCreationResponseDTO getOpAndWoSpecificStepsListForGroupCreation(@RequestBody GetOpStepsInfoListForGroupCreationRequestDTO request) {
+        GetOpStepsInfoListForGroupCreationResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.verifyOpAndGetStepsListForGroupCreation(request);
+            }
+        } catch(Exception e) {
+            response = new GetOpStepsInfoListForGroupCreationResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/validateOperationCodeForGroupCreation", method = RequestMethod.PUT)
+    public GetOperationRecordResponseDTO validateOperationCodeForGroupCreation(@RequestBody OperationCodeRequestDTO request){
+        GetOperationRecordResponseDTO operationCodeResponseDTO = null;
+        try {
+            if (request != null && request.validate()) {
+                operationCodeResponseDTO = shopFloorService.validateOperationCodeForGroupCreation(request.getOperation(), request.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            operationCodeResponseDTO = new GetOperationRecordResponseDTO();
+            operationCodeResponseDTO.setMessage(e.getMessage());
+            operationCodeResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return operationCodeResponseDTO;
     }
 }

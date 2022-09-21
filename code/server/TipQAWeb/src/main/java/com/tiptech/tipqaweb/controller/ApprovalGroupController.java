@@ -1,6 +1,9 @@
-// LINT_TAG C42A7D81FFD27F4BEBB4F2ACAC937224B6D9F9E0247615FC22E00B8A21530341
+// LINT_TAG E3948C5E9F1BED8AC9925DB65B48196A080156C913CFC34A8A325778014CDD78
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.ApprGrSuppRelAddDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
@@ -172,6 +175,51 @@ public class ApprovalGroupController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ac/addOrDeleteApprGrSuppRel", method = RequestMethod.PUT)
+    public ApprovalGroupSuppRelResponseDTO addOrDeleteApprGrSuppRel(@RequestBody ApprGrSuppRelAddDeleteRequestDTO request) {
+        ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = approvalGroupService.addOrDeleteApprGroupSuppRel(request);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ac/apprGroupSuppAccessList", method = RequestMethod.PUT)
+    public ApprovalGroupSuppRelResponseDTO getApprGroupSuppAccessList(@RequestBody ApprovalGroupSuppRelRequestDTO request) {
+        ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = approvalGroupService.getApprGroupSuppAccessList(request);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ac/apprGroupSuppAccessAuditList", method = RequestMethod.PUT)
+    public ApprovalGroupSuppRelResponseDTO getApprGroupSuppAccessAuditList(@RequestBody ApprovalGroupSuppRelRequestDTO request) {
+        ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = approvalGroupService.getApprGroupSuppAccessAuditList(request);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

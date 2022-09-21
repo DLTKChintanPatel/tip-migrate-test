@@ -1,4 +1,4 @@
-// LINT_TAG 62D5C344BA405FD0B2A21E7E8FB471D1D9022C798C32CAC5A584E8A69642A449
+// LINT_TAG CC470023712324CA1A0E83782F5219D77E219C8158BFAAAECB3673E4B18896A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -514,7 +514,7 @@ public class NonconformanceListDAO extends BaseDAO {
     
 
     public List<NcSQMListDTO> getListNc(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit, 
-                                        List<String> buListWithParent) {
+                                        List<String> buListWithParent, boolean isSupplierRestricted, boolean siteCodeActivated, String loginid) {
 
         logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
 
@@ -628,9 +628,15 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
             sql.append("WHERE NONCONFORM.BUSINESS_UNIT =  :businessUnit  \n");
             sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
             if (!isNull(customer) && !customer.isEmpty()) {
                 sql.append("AND (NONCONFORM.CUSTOMER_NUMBER = :customer) \n");
+            }
+            if(isSupplierRestricted) {
+                sql.append(" AND ( \n");
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("NONCONFORM", "NC_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("NONCONFORM", "NC_TASK_PLAN", "NCSN",
+                        "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
+                sql.append(" )\n");
             }
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);

@@ -1,4 +1,4 @@
-// LINT_TAG 268D7B72FD5E6D26BF05AD2291CDCD5DC8E52AE226921BC07A05B1239CD4D765
+// LINT_TAG 78A3635E0EAFDC9B4BC3B5358CA59F92934D0BDA200A581442EE87B958E903B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +115,7 @@ public class WorkOrderOperationsResponseDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
     private Long imMaterialAllocationPk;
+    private String isStepReversedFromComplete;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -183,6 +184,7 @@ public class WorkOrderOperationsResponseDTO {
         this.changeEventNum = ( element[59] != null ) ? ( (BigDecimal) element[59] ).longValue() : 0;
         this.GOperationHistPk = ( element[60] == null ) ? null : ((BigDecimal) element[60]).longValue();
         this.operator = (String) element[61];
+        this.isStepReversedFromComplete = (String) element[62];
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -802,6 +804,14 @@ public class WorkOrderOperationsResponseDTO {
         this.GWorkOrderPk = GWorkOrderPk;
     }
 
+    public String getIsStepReversedFromComplete() {
+        return isStepReversedFromComplete;
+    }
+
+    public void setIsStepReversedFromComplete(String isStepReversedFromComplete) {
+        this.isStepReversedFromComplete = isStepReversedFromComplete;
+    }
+
     @Override
     public String toString() {
         return "WorkOrderOperationsResponseDTO{" +
@@ -882,6 +892,7 @@ public class WorkOrderOperationsResponseDTO {
                 ", shelfLifeWipExpirationDate=" + shelfLifeWipExpirationDate +
                 ", roomTemperatureExpirationDate=" + roomTemperatureExpirationDate +
                 ", imMaterialAllocationPk=" + imMaterialAllocationPk +
+                ", isStepReversedFromComplete=" + isStepReversedFromComplete +
                 '}';
     }
 }
