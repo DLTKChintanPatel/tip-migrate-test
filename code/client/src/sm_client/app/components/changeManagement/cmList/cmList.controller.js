@@ -291,6 +291,11 @@ class CmListController extends ChangeManagementController {
                 this.showWarningMessage(data.message);
             } else if (data) {
                 this.domain.currentCmRecordIndex = this.domain.currentGridResults.indexOf(record);
+                if (this.domain.currentCmRecordIndex == -1) {
+                    if (this.domain.currentGridResults.length > 0) {
+                        this.domain.currentCmRecordIndex = 0;
+                    }
+                }
                 this.domain.selectedCmListRow = this.domain.currentGridResults[this.domain.currentCmRecordIndex];
                 this.setCmDataInScreen(data);
                 this.navigateToIdentification();

@@ -201,8 +201,9 @@ class ReassigneeFindFormController {
                     return;
                 }
                 if (fromModuleScreen == "LOGIN_ID" || this.searchBy === 'person' ) {
+                    let loggedInUser = this.userData.loginId;
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
-                        return row.loginId ? true : false;
+                        return (row.loginId && row.loginId != loggedInUser)? true : false;
                     });
                 /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */
                 } else if (fromModuleScreen == "PLANNING_APPROVAL_TYPE" && (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu == "F")) {
