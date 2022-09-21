@@ -1,7 +1,8 @@
-// LINT_TAG BEEEA76144053312CF7C5326FCBBE23E80210E7139CCA66AAF4BBA5FCA84B0FE
+// LINT_TAG 267219D8DFF8B41D422E93D537EC9612D988A40D7A0B6DDA5CE95F71F8FF327D
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
+import lodash from 'lodash';
 
 const SFE = new WeakMap();
 const TIC = new WeakMap();
@@ -57,6 +58,18 @@ class ShopFloorExecutionDomain {
             "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO
         };
 
+        this.infoWORoute = {
+            "queryType":      'SFE_WO_ROUTE',
+            "query":          'getSFEWorkOrderList',
+            "recordIndex":    0,
+            "gridController": "sfeListGridContainerWORoute",
+            "gridConfig":     {},
+            "gridData":       [],
+            "gridContainer":  'gridContainerWORoute',
+            "gridResults":    [],
+            "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO_ROUTE
+        };
+
         this.snSetup = {};
         this.current = this.infoWO;
         this.sfePwAdmin = {};
@@ -90,7 +103,6 @@ class ShopFloorExecutionDomain {
         this.reloadExistingGridData = false;
         this.eligibleForPerformingReverse = false;
         this.singleModalDialogInstance = null;
-        this.spcModalLoaded = false;
     }
 
     clear () {
@@ -192,6 +204,13 @@ class ShopFloorExecutionDomain {
         if ( qt == "SFE_TI" && this.current != this.infoTI ) {
             this.current = this.infoTI;
         }
+        if ( qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute ) {
+            this.current = this.infoWORoute;
+        }
+    }
+
+    setGroupOp(op) {
+        this.showGroupOp = op;
     }
 
     setSfePwadmin ( pwadmin ) {
@@ -309,6 +328,13 @@ class ShopFloorExecutionDomain {
 
     setRevisionChangeWarningInitializationInProgress(inProgress) {
         this.revisionChangeWarningInitializationInProgress = inProgress;
+    }
+
+    getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials = lodash.size(this.workOrderSerialNumbers),
+        workOrderQty = lodash.get(this, "selectedWorkOrderData.orderQty", 0)) {
+        let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", numberOfAssignedSerials);
+        message = message.replace("%2%", workOrderQty);
+        return message;
     }
 
     static factory () {

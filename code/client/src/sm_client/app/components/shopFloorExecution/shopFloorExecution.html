@@ -285,7 +285,7 @@
         <!-- for witness, remove operationStatus== 'S' if not needed-->
         <button id="witnessButton" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.domain.selectedWorkOrderData || vm.domain.readonlyOpSteps || vm.domain.readonlyGroupOpStep || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-hide="vm.userData.businessUnitObj.activateOpWitness != 'T'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableGroupManagement() || vm.domain.readonlyOpSteps"  ng-click="vm.groupManagementClicked()" ng-hide="vm.userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vm.vari[0].GROUP_MANAGEMENT }}</button>
-	    <button id="reverseButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableReverseFunction()"  ng-click="vm.performReversedOperationStatusFromStarted()"> {{ vm.vari[0].REVERSE }}</button>
+	    <button id="reverseButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableReverseFunction()"  ng-click="vm.performReverse()"> {{ vm.vari[0].REVERSE }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button id="multiTimeClockOnButton" class="btn btn-md btn-sm" 
                 ng-class="vm.domain.sfeClockState && vm.domain.sfeClockState.transactType == 'I' ? 'btn-primary' : 'btn-default'" 
@@ -693,7 +693,7 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture() || vm.disableShopDataNavigation()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture() || vm.disableShopDataNavigation()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture() || vm.disableShopDataNavigation()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-disabled="vm.orderQty == 1 || vm.priorStepIncomplete() || vm.isCustomElementEdited || vm.domain.isBatchRecordEdited || vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps || vm.domain.readonlyGroupOpStep || vm.domain.shopDataOpenedFromGroupManagement"
+                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-disabled="vm.shopDataBatchCreateDisabled()"
                              ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
@@ -3175,7 +3175,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">
                                 {{vm.vari[0].OPERATION_CODE}}
                             </label>
-                            <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" ng-disabled="vm.disableOpCodeSerializedGroupCreateRow()" ng-model="vm.domain.opCodeForGroup" maxlength="15" capitalize="true" name="none" autocomplete="off" ng-blur="vm.verifyOpCodeAndFetchValidStepsListForGroupCreation(vm.domain.opCodeForGroup)" ng-keydown="vm.serializedGroupCreateOpCodeBarCodeEvent($event)" ng-change="vm.opCodeForGroupCreationChange()">
+                            <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" ng-disabled="vm.disableOpCodeSerializedGroupCreateRow()" ng-model="vm.domain.opCodeForGroup" maxlength="15" capitalize="true" name="none" autocomplete="off" ng-blur="vm.validateOpCodeAndFetchStepsListForGroupCreation(vm.domain.opCodeForGroup)" ng-keydown="vm.serializedGroupCreateOpCodeBarCodeEvent($event)" ng-change="vm.opCodeForGroupCreationChange()">
                             <span ng-click="vm.openOperationFind(true)" ng-hide="vm.disableOpCodeSerializedGroupCreateRow()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 7988B7CC67687A3E8C3C5051E1BF62D3547B5C25973020FFC40CD1CD6C27F817
+// LINT_TAG AD4B22A212EA85968328E57C8E85DBF2AFE364087E188279319C411C74CF4C1C
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2672,22 +2672,10 @@ class AuditResultController extends AuditProcessController {
             angular.element('#warningMess').modal('show');
             return;
         }
-        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
-            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-            angular.element('#warningMess').modal('show');
-            return;
-        }
         this.lockAudit(this.uiDataSource.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
-                let supplierRestObj = null;
                 this.findFormLoaded.reassign = true;
-                if (this.userData.restrictSupplier) {
-                    if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                        supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, this.amRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                    } else {
-                        supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                    }
-                }
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element('#reassignModel').modal('show');
                     openReassignModal(this.uiDataSource.auditType, this, "AM", false, supplierRestObj);

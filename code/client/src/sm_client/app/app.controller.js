@@ -1,4 +1,4 @@
-// LINT_TAG 51F52239D9574D1F9A7D016AE4DDD5F64225E4981C10BF9B0DF6B7E1A249A5C7
+// LINT_TAG 7BE105EC95FF2D81DD171302AA378C9BD7CBFD69DE0FFCE7885F350DE396A2D8
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6808,6 +6808,9 @@ class AppController extends ComponentController {
     setInfoForExternalDataSend() {
         this.domain.selectedWorkOrderData = this.dataService.getSelectedWorkOrderData();
         this.domain.currentOperationInfo = this.dataService.getCurrentOperationInfo();
+        //The clock controller expects the following varaibles to be available as domain varaible instead of a property of work order data
+        this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.selectedWorkOrderData.selectedWoHasLessSerialThanOrderQty;
+        this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.domain.selectedWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder;
     }
 
     getPwadmin() {

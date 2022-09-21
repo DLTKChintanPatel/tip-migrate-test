@@ -1,4 +1,4 @@
-// LINT_TAG 1E5F72D78D72CF9C4EEC4AEF73E6C8C16D72A6B7052A9417C673AFF0F223503F
+// LINT_TAG 6768F7F9D04DE25622F116A8FA51E53BD8B6F9DE09B479DAE044FDD8FCF3C347
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1700,14 +1700,7 @@ class AdvProductQualityController extends ComponentController {
             if (!this.isNullOrEmpty(apqRecord.apqsn)) {
                 this.lockApq(apqRecord.apqsn).then(() => {
                     if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
-                        let supplierRestObj = null;
-                        if (this.userData.restrictSupplier) {
-                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, apqRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            }
-                        }
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, apqRecord.siteCode, true, true, true);
                         setTimeout(() => {
                             angular.element('#reassignModel').modal('show');
                             openReassignModal(apqType, this, "APQ", this.domain.apqPwadmin.allowReassignEmailCc == 'T', supplierRestObj);

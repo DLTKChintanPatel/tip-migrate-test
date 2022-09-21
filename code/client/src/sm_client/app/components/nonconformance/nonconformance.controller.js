@@ -1,4 +1,4 @@
-// LINT_TAG F811B593F51ED839E2F7A46AD3E73F8FD0BD416CE653036906A7154AAE400979
+// LINT_TAG 9783533653D5D9EFE78C8EFEB20E84A525BD95AF2EA1849CBC87F6D00771EC9A
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1388,14 +1388,7 @@ class NonconformanceController extends ComponentController {
             } else {
                 this.lockNc(this.domain.ncData.ncsn).then( data => {
                     if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
-                        let supplierRestObj = null;
-                        if (this.userData.restrictSupplier) {
-                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            }
-                        }
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, true, true, true);
                         this.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element('#reassignModel').modal('show');
@@ -1836,6 +1829,9 @@ class NonconformanceController extends ComponentController {
         this.doExtendChecks = true;
         runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
             $log.info("checkClockOn: ", result.clockedOn);
+            if (result.lessSerialValidationFailed) {
+                return;
+            }
             if (result.clockedOn) {
                 this.getClockState();
             }

@@ -39,7 +39,20 @@
                                     {{vm.vari[0].ALLOW_USER_TO_CLOCK_OFF_OTHER_USERS}}
                                 </label>
                             </div>
-                        
+                            <div>
+                                <label>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.shopFloorExecution.allowReverseStartedOpStep"></div>
+                                    {{vm.vari[0].ALLOW_USER_TO_REVERSE_A_STARTED_MANUFACTURING_OPERATION_STEP_NOT_YET_TRANSACTED}}
+                                </label>
+                            </div>
+                            <div>
+                                <label>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.shopFloorExecution.allowReverseCompletedOpStep"></div>
+                                    {{vm.vari[0].ALLOW_USER_TO_REVERSE_A_COMPLETED_MANUFACTURING_OPERATION_STEP_LIMITED_TO_BATCH_DATA_EDITING}}
+                                </label>
+                            </div>
+
+
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border"><b> {{vm.vari[0].WORK_ASSIGNMENT_PRIVILEGES}} </b></legend>
                                 <div>

@@ -1,4 +1,4 @@
-// LINT_TAG 20A7DE10BF24CF0E19F3B2D0637ABC14831CBB64A69AE2CB7377D95BD314E4D3
+// LINT_TAG 4B7F1D5149833A92074F3D09188F1B764809556B1295EDADE12D079D7495DF7D
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -567,7 +567,7 @@ class GTMasterIdentificationController extends GTMasterController {
         if ( this.domain.gtMaster && this.domain.gtMaster.gtMasterMtsn > 0 && this.domain.gtMaster.gtMasterMtsn != this.domain.gtMaster.gtMasterMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType":   "GT",
-                "rStatus":      "A",
+                "rStatus":      this.domain.gtMaster.rstatus,
                 "mtsn":         this.domain.gtMaster.gtMasterMtsn,
                 "businessUnit": this.userData.businessUnit
             };
@@ -584,7 +584,7 @@ class GTMasterIdentificationController extends GTMasterController {
         if ( this.domain.gtMaster && this.domain.gtMaster.catalogMtsn > 0 && this.domain.gtMaster.catalogMtsn != this.domain.gtMaster.catalogMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType":   "GT",
-                "rStatus":      "A",
+                "rStatus":      this.domain.gtMaster.rstatus,
                 "mtsn":         this.domain.gtMaster.catalogMtsn,
                 "businessUnit": this.userData.businessUnit
             };

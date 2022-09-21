@@ -1,4 +1,4 @@
-// LINT_TAG 23FEF99BC51A27208C2D4B38852AAE09BCA2A2E2C7A2D9A12C9ACE0BD4FF23EB
+// LINT_TAG D95FEDA6599023D2BE19B760D94F795C7F3EF949B2FAB19ABC43E601AC7574A5
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1092,15 +1092,8 @@ class CorrectiveActionController extends ComponentController {
             } else {
                 this.lockCa(this.domain.selectedListRow.casn).then(data => {
                     if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
-                        let supplierRestObj = null;
                         this.findFormLoaded.reassign = true;
-                        if (this.userData.restrictSupplier) {
-                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, this.caRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            } else {
-                                supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                            }
-                        }
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, this.caRecord.siteCode, true, true, true);
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element( '#reassignModel' ).modal( 'show' );
                             openReassignModal( this.caType, this, "CA", this.domain.getCaPwadmin().allowReassignEmailCc == 'T', supplierRestObj);

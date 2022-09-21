@@ -1,4 +1,4 @@
-// LINT_TAG DE79248EB7E56E43F49D71BD0B87113AF422461D021D05DD5A4F7945524C3430
+// LINT_TAG 995C3F7C94A04982505178D88216DE1A74CCA75D9D3D0443BD9F13D434E98F87
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -46,6 +46,8 @@ class ShopFloorExecutionModuleController {
         data.sfePwadmin.alwEditApprType = data.sfePwadmin.alwEditApprType == 'T' ? true : false;
         data.sfePwadmin.allowClockOffOtherUser = data.sfePwadmin.allowClockOffOtherUser == 'T' ? true : false;
         data.sfePwadmin.alwEditRouteInspStepOnly = data.sfePwadmin.alwEditRouteInspStepOnly == 'T' ? true : false;
+        data.sfePwadmin.allowReverseStartedOpStep = data.sfePwadmin.allowReverseStartedOpStep == 'T' ? true : false;
+        data.sfePwadmin.allowReverseCompletedOpStep = data.sfePwadmin.allowReverseCompletedOpStep == 'T' ? true : false;
         return data;
     }
 
@@ -69,6 +71,8 @@ class ShopFloorExecutionModuleController {
         shopFloorExecution.alwEditApprType = shopFloorExecution.alwEditApprType == true ? 'T' : 'F';
         shopFloorExecution.allowClockOffOtherUser = shopFloorExecution.allowClockOffOtherUser == true ? 'T' : 'F';
         shopFloorExecution.alwEditRouteInspStepOnly = shopFloorExecution.alwEditRouteInspStepOnly == true ? 'T' : 'F';
+        shopFloorExecution.allowReverseStartedOpStep = shopFloorExecution.allowReverseStartedOpStep == true ? 'T' : 'F';
+        shopFloorExecution.allowReverseCompletedOpStep = shopFloorExecution.allowReverseCompletedOpStep == true ? 'T' : 'F';
 
         if (!shopFloorExecution.securityGroup) shopFloorExecution.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!shopFloorExecution.businessUnit) shopFloorExecution.businessUnit = this.userData.businessUnit;

@@ -1,4 +1,4 @@
-// LINT_TAG 34B2B2D5FBD56269E28C33C4CA8CD4AE5FA7031439409FE626F14EA065344A78
+// LINT_TAG 2C5CDC0F8F2CDBD3733AFC3B0701432C017CFF6B3F5C260EFE126067F2986C81
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -176,7 +176,9 @@ class SfeTestInspectListController extends SfeTestInspectController {
             this.performClockOn();
         } else {
             this.checkClockOn();
-            this.createTestInspect();
+            if (!this.skipCreatingTestInspect) {
+                this.createTestInspect();
+            }
         }
     }
 
@@ -187,6 +189,11 @@ class SfeTestInspectListController extends SfeTestInspectController {
     }
 
     checkClockOn () {
+        this.skipCreatingTestInspect = false;
+        if (!this.validateLessSerialNumerOnWorkOrder()) {
+            this.skipCreatingTestInspect = true;
+            return;
+        }
         this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
         angular.element( "#tiClockMessYesNo" ).modal( "show" );
     }
@@ -212,6 +219,9 @@ class SfeTestInspectListController extends SfeTestInspectController {
     }
 
     performClockOn () {
+        if (!this.validateLessSerialNumerOnWorkOrder()) {
+            return;
+        }
         if ( this.domain.clockState && this.domain.clockState.transactType == "I" && !this.checkMatchStep() ) {
             //Already clokcked on to other operation
             let warningMessage = this.vari[0].CLOCK_OFF_WARNING_MSG;
