@@ -2,10 +2,10 @@
    Quality Database ModIFication SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 09/20/2022
+       date: 09/21/2022
    versions: 10.0.0.17
       issue: TWJ-7679
-       desc: Added ORIG_BUSINESS_UNIT to APQ_TYPE_TASK_PLAN_TMPLT
+       desc: Added ORIG_BUSINESS_UNIT column to relation tables which did not have the column before
 */
 
 DECLARE 
@@ -15,7 +15,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 	
 BEGIN
-	filename := 'o220920a';
+	filename := 'o220921a';
 	res := update_begin_step(filename, '10.0.0.17');
 	
 	IF res = 1 THEN

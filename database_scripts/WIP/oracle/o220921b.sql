@@ -2,7 +2,7 @@
    Quality Database ModIFication SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 09/20/2022
+       date: 09/21/2022
    versions: 10.0.0.17
       issue: TWJ-7679
        desc: Updated ORIG_BUSINESS_UNIT field value for existing records in relation tables. (which are NULL currently)
@@ -16,7 +16,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 	
 BEGIN
-	filename := 'o220920b';
+	filename := 'o220921b';
 	res := update_begin_step(filename, '10.0.0.17');
 	
 	IF res = 1 THEN
