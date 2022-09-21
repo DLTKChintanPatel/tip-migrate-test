@@ -1,4 +1,4 @@
-// LINT_TAG 3B067E9D7FE806C64FD98302E4350A5850DB2357A8EE294A44B356450227FFFE
+// LINT_TAG 7BDCE4E1202E58BDB20883486B303FCDA9E3009DDE08AD36607057D91633FB8A
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1083,6 +1083,18 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "allowEditing": false,
                 "dataType":     'number'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "allowEditing": false,
+                "caption":      lang.BUSINESS_UNIT
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "allowEditing": false,
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT
+            }
         ];
         return columns;
     }
@@ -1135,16 +1147,17 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
             this.gridKey.opControlOsp = rows[0].opControlOsp;
             this.gridKey.operationDesc = rows[0].operationDesc;
-            this.gridKey.businessUnit = rows[0].businessUnit;
+            this.gridKey.businessUnit = this.userData.businessUnit;
             this.gridKey.opcodeRevision = rows[0].revision;
             this.gridKey.goperationHistPk = rows[0].goperationHistPk;
             this.opRecordedEdited = true;
+            this.gridKey.origBusinessUnit = rows[0].businessUnit;
         }
     }
 
     fillRowOpCodeDesc (row, onlyDescription) {
         for (let j = 0; j < this.operationCodes.length ; j++) {
-            if (row.operationCode == this.operationCodes[j].operationCode) {
+            if (row.operationCode == this.operationCodes[j].operationCode && row.origBusinessUnit == this.operationCodes[j].businessUnit) {
                 row.operationDesc = this.operationCodes[j].operationDesc;
                 if (!onlyDescription) {
                     row.launchExternalType = this.operationCodes[j].launchExternalType;
