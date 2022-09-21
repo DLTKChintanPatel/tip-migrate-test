@@ -10,56 +10,7 @@ import com.tiptech.tipqadatamodel.domain.ActionItemHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.domain.ActionItemHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ExternalClockDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
-import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ReverseOpStatusResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
-import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
-import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
-import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BatchInformationForWorkOrdersRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
@@ -1629,7 +1580,7 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/getExternalClockedInData", method = RequestMethod.PUT)
-    public ExternalClockDataResponseDTO getExternalClockedInData(@RequestBody BaseRequestDTO request) {
+    public ExternalClockDataResponseDTO getExternalClockedInData(@RequestBody ExternalClockedInDataRequestDTO request) {
         ExternalClockDataResponseDTO response = null;
         try {
             if (request != null && request.validate()) {

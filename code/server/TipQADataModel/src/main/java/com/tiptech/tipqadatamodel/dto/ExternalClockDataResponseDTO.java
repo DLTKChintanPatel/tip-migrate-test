@@ -2,11 +2,14 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.ExternalClockData;
+import com.tiptech.tipqadatamodel.dto.SfeClockRetDTO;
 
 import java.util.List;
 
 public class ExternalClockDataResponseDTO extends BaseDTO {
     private List<ExternalClockData> externalClockData;
+
+    private List<SfeClockRetDTO> sfeClockData;
 
     public List<ExternalClockData> getExternalClockData() {
         return externalClockData;
@@ -14,5 +17,13 @@ public class ExternalClockDataResponseDTO extends BaseDTO {
 
     public void setExternalClockData(List<ExternalClockData> externalClockData) {
         this.externalClockData = externalClockData;
+    }
+
+    public List<SfeClockRetDTO> getSfeClockData() {
+        return sfeClockData;
+    }
+
+    public void setSfeClockData(List<SfeClockRetDTO> sfeClockData) {
+        this.sfeClockData = sfeClockData;
     }
 }

@@ -47,177 +47,8 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.ActionItem;
-import com.tiptech.tipqadatamodel.domain.ActionItemHistoryRequestDTO;
-import com.tiptech.tipqadatamodel.domain.ActionItemHistoryResponseDTO;
-import com.tiptech.tipqadatamodel.domain.DataSegmentSupOverride;
-import com.tiptech.tipqadatamodel.domain.ExternalClockData;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GCustomer;
-import com.tiptech.tipqadatamodel.domain.GCustomerParts;
-import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
-import com.tiptech.tipqadatamodel.domain.GHostTrans;
-import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
-import com.tiptech.tipqadatamodel.domain.GLotTransactions;
-import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GProjectTask;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
-import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GSnTransactions;
-import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
-import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.GtMaster;
-import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
-import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
-import com.tiptech.tipqadatamodel.domain.GtStatus;
-import com.tiptech.tipqadatamodel.domain.GtType;
-import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
-import com.tiptech.tipqadatamodel.domain.ImSetup;
-import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
-import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
-import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
-import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
-import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
-import com.tiptech.tipqadatamodel.domain.SfeClock;
-import com.tiptech.tipqadatamodel.domain.SfePwadmin;
-import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
-import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
-import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
-import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
-import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
-import com.tiptech.tipqadatamodel.domain.SnCustomData;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstReviewHist;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
-import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
-import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
-import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AdditionalParamsToFetchInstruction;
-import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
-import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
-import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
-import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
-import com.tiptech.tipqadatamodel.dto.ExternalClockDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
-import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
-import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
-import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
-import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
-import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
-import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
-import com.tiptech.tipqadatamodel.dto.OpCodeSpecificSerializedGroupCreateInfoDTO;
-import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordResponseDTO;
-import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
-import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
-import com.tiptech.tipqadatamodel.dto.OperationStepBatchDTO;
-import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ReverseOpStatusResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
-import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDataApiRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
-import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
-import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
-import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
-import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
-import com.tiptech.tipqadatamodel.dto.SfeGroupCreateDTO;
-import com.tiptech.tipqadatamodel.dto.SfeProductIdentDTO;
-import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SfeWoOpStepNotificationDTO;
-import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransHistParamsFromSfeDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransactMaterialGridDataDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
-import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
-import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
-import com.tiptech.tipqadatamodel.dto.UidDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
-import com.tiptech.tipqadatamodel.dto.WoPickListTransactMaterialGridDataDTO;
-import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
-import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepBatchDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
-import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
-import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
+import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -2204,7 +2035,7 @@ public class ShopFloorService {
 
     public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
         SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
-        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime() );
+        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), userInfo.getSecurityGroups(), sfePwadmin.getAllowViewAllWorkOrderTime() );
         SFEClockResponseDTO response = new SFEClockResponseDTO();
         response.setSfeClockList( sfeClockList );
         return response;
@@ -6423,19 +6254,28 @@ public class ShopFloorService {
        response.setSpecInstructionList(instructionList);
        return response;
     }
-    
     public SFEClockResponseDTO getClockedInForWOStep(String machine, SFEClockedInForWOStepRequestDTO req) throws Exception {
         SFEClockResponseDTO response = new SFEClockResponseDTO();
-
-        //SfePwadmin sfePwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), SfePwadmin.class);
+        List securityGroups = new ArrayList();
+        SfePwadmin sfePwAdmin;
+        if(req.getLoginId().equals(userInfo.getLoginId())) {
+            sfePwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), SfePwadmin.class);
+            securityGroups = userInfo.getSecurityGroups();
+        } else {
+            List<AcIdSecgrpRel> temp = userDAO.getSecurityGrp(req.getLoginId(), req.getBusinessUnit());
+            for(AcIdSecgrpRel user : temp) {
+                securityGroups.add(user.getSecurityGroup());
+            }
+            sfePwAdmin = securityDAO.getPwadmin(securityGroups, req.getBusinessUnit(), SfePwadmin.class);
+        }
         GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( req.getBusinessUnit() );
 
         List<SfeClockSubDTO> sfeClockList = null;
 
         if (busUnit != null && "T".equals(busUnit.getAllowClockMultipleOp())) {
-            sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), null, null, null, null);
+            sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), null, null, null, null, sfePwAdmin.getAllowViewAllWorkOrderTime(), req.getLoginId(), securityGroups);
         } else {
-            sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), null);
+            sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), null, sfePwAdmin.getAllowViewAllWorkOrderTime(), req.getLoginId(), securityGroups);
         }
 
         if(!sfeClockList.isEmpty()) {
@@ -8013,12 +7853,29 @@ public class ShopFloorService {
         return customElementsFromSpecInst;
     }
 
-    public ExternalClockDataResponseDTO getExtClockedInDataForCurrentLoggedInUser(BaseRequestDTO request) throws Exception {
+    public ExternalClockDataResponseDTO getExtClockedInDataForCurrentLoggedInUser(ExternalClockedInDataRequestDTO request) throws Exception {
+        String loginId;
+        SfePwadmin sfePwadmin;
+        if (request.getLoginId() == null) {
+            loginId = userInfo.getLoginId();
+            sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
+        } else {
+            loginId = request.getLoginId();
+            // get sec group of passed loginID
+            List<AcIdSecgrpRel> temp = userDAO.getSecurityGrp(request.getLoginId(), userInfo.getBusinessUnit());
+            List secGroups = new ArrayList();
+            for(AcIdSecgrpRel secGroup : temp) {
+                secGroups.add(secGroup.getSecurityGroup());
+            }
+            sfePwadmin = securityDAO.getPwadmin( secGroups, userInfo.getBusinessUnit(), SfePwadmin.class );
+        }
         ExternalClockDataResponseDTO response = new ExternalClockDataResponseDTO();
-        SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
-        List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInData(userInfo.getLoginId(), userInfo.getBusinessUnit(),
+        List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInData(loginId, userInfo.getBusinessUnit(),
+                sfePwadmin != null ? sfePwadmin.getAllowViewAllWorkOrderTime() : "F");
+        List<SfeClockRetDTO> sfeClockData = sfeClockDAO.getSfeClockDataForCurrentLoggedInUser(loginId, userInfo.getBusinessUnit(), userInfo.getSecurityGroups(),
                 sfePwadmin != null ? sfePwadmin.getAllowViewAllWorkOrderTime() : "F");
         response.setExternalClockData(externalClockData);
+        response.setSfeClockData(sfeClockData);
         return response;
     }
      public boolean isSetEventOffLine( GBusinessUnit businessUnitObj){
