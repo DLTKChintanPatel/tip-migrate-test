@@ -1,6 +1,7 @@
-// LINT_TAG CCAB90D391E7909B441B24D70D2D46A86E1ABDFB69601B19834AA84241FF6DC3
+// LINT_TAG E904A4BD3030A5E67A147893598E4A875A9848F4A07D8AE65372E2AC8529F8C5
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningApprovalTypeDAO;
@@ -22,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
@@ -205,6 +207,9 @@ public class ManufacturingPlanService {
     private DateUtils dateUtils;
     
     @Autowired
+    private AccessControlDAO accessControlDAO;
+    
+    @Autowired
     private GPlanningTypeDAO gPlanningTypeDAO;
     
     @Autowired
@@ -338,7 +343,10 @@ public class ManufacturingPlanService {
                 List<String> loginIds = gdProgramToLoginList.stream()
                         .map(item -> item.getLoginid())
                         .collect(Collectors.toList());
-                List<String> existingLoginIds = userDAO.getLoginIdList(null, loginIds, request.getBusinessUnit());
+                List<AcIds> acIds = accessControlDAO.getLoginIdRecords(loginIds);
+                List<String> existingLoginIds = acIds.stream()
+                        .map(item -> item.getLoginid())
+                        .collect(Collectors.toList());
                 
                 if(existingLoginIds.containsAll(loginIds)) {
                     Date currentDate = dateUtils.getCurrentUTCDate();
@@ -456,7 +464,9 @@ public class ManufacturingPlanService {
                 List<String> loginIds = gdProjectToLoginList.stream()
                         .map(item -> item.getLoginid())
                         .collect(Collectors.toList());
-                List<String> existingLoginIds = userDAO.getLoginIdList(null, loginIds, request.getBusinessUnit());
+                List<AcIds> acIds = accessControlDAO.getLoginIdRecords(loginIds);
+                List<String> existingLoginIds = acIds.stream().map(item -> item.getLoginid())
+                        .collect(Collectors.toList());
                 if(existingLoginIds.containsAll(loginIds)) {
                     Date currentDate = dateUtils.getCurrentUTCDate();
                     gdProjectToLoginList = gdProjectToLoginList.stream().map(item -> {
@@ -1072,7 +1082,7 @@ public class ManufacturingPlanService {
         for ( GRouteOperationSteps delStep : toDeleteSteps ) {
             // delete spec instructions
             List<SnSpecInstructions> curInstructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(delStep.getOperationCode(),
-                            mfgPlan.getPartNumber(), mfgPlan.getPartRevision(), mfgPlan.getPlanNumber(), mfgPlan.getPlanRevision(), businessUnitList);
+                            mfgPlan.getPartNumber(), mfgPlan.getPartRevision(), mfgPlan.getPlanNumber(), mfgPlan.getPlanRevision(), delStep.getStepOrder(), delStep.getStepOrderSub(), businessUnitList);
             for (SnSpecInstructions inst : curInstructions) {
                 inst.setRStatus("I");
                 inst.setSpecInstRev(inst.getSpecInstRev() + 1);
@@ -1378,7 +1388,7 @@ public class ManufacturingPlanService {
                     if(!operationsForWhichInstructionsCloned.contains(step.getOperationCode())) {
                         operationsForWhichInstructionsCloned.add(step.getOperationCode());
                         List<SnSpecInstructions> instructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(step.getOperationCode(),
-                                latestPlan.getPartNumber(), latestPlan.getPartRevision(), latestPlan.getPlanNumber(), latestPlan.getPlanRevision(), businessUnitList);
+                                latestPlan.getPartNumber(), latestPlan.getPartRevision(), latestPlan.getPlanNumber(), latestPlan.getPlanRevision(), null, null, businessUnitList);
                         for(SnSpecInstructions instruction:instructions) {
                             instruction.setOperationCode(gOp.getOperationCode());
                             if(instructionListRelation.containsKey(instruction.getSpecInstSn())) {

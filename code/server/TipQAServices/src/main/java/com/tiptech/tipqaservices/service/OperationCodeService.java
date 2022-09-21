@@ -1,4 +1,4 @@
-// LINT_TAG 2C6E04EFD3283E34DA366536688DF534947D7A932A9D97F9098BC536112BFFB2
+// LINT_TAG FCC60CB6196B4E187388A43175220E866044A0442644BEAC7B3A4C77E3C831CF
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -447,7 +447,6 @@ public class OperationCodeService {
             } else {
                 GOperationToSkill modifiedObject = new GOperationToSkill();
                 modifiedObject.setBusinessUnit(updatesOpCodeSkillRelation.getgOperationToSkill().getBusinessUnit());
-                modifiedObject.setOrigBusinessUnit(updatesOpCodeSkillRelation.getgOperationToSkill().getOrigBusinessUnit());
                 modifiedObject.setGOperationToSkillPk(updatesOpCodeSkillRelation.getgOperationToSkill().getGOperationToSkillPk());
                 modifiedObject.setOperationCode(updatesOpCodeSkillRelation.getgOperationToSkill().getOperationCode());
                 modifiedObject.setSkillLevel(updatesOpCodeSkillRelation.getgOperationToSkill().getSkillLevel());
@@ -578,6 +577,8 @@ public class OperationCodeService {
                             req.getOldPlan().getPartRevision(),
                             req.getOldPlan().getPlanNumber(),
                             req.getOldPlan().getPlanRevision(),
+                            null,
+                            null,
                             businessUnitList);
                     for (SnSpecInstructions instruction : oldInstructions) {
                         instruction.setSpecInstSn(0);
@@ -790,10 +791,12 @@ public class OperationCodeService {
             response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
             return response;
         }
-        boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
-        if(!critExists){
-            response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
-            return response;
+        if(request.isIsNew()){
+            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
+            if(!critExists){
+                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
+                return response;
+            }
         }
 
         if(!StringHelper.isNullorEmpty(request.getWarehouse())) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7BB7E09991ED9164BDD2F0036D9D9504DB3DC006B8055FB1423BA30716E015DC
+// LINT_TAG 8A63E2BD4E6B51BDE4196E1671671999AF61663E636403A4564D69713C188A95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -640,8 +640,8 @@ public class CorrectiveActionReportService {
                 parameters.put("supplierName", supplier.getVName());
             }
             if (!StringHelper.isNullorEmpty(caRecord.getSiteCode())) {
-                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, caRecord.getBusinessUnit(),
-                        caRecord.getCaSupplier(), caRecord.getSiteCode());
+                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, businessUnitList,
+                        caRecord.getCaSupplier(), caRecord.getSiteCode(), true);
                 String address = "";
                 if (site != null) {
                     if (!StringHelper.isNullorEmpty(site.getAdd1())) {
