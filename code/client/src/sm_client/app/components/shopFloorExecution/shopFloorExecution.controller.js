@@ -1,4 +1,4 @@
-// LINT_TAG 9C6D34D9E576904573F72DB5D2854A749C2D25B236443BF1B9CF837A08A54DED
+// LINT_TAG 41A19EFDA74674AB3EFF97FD23C24EBDCA8F5A9E8FF57B8CAE3D80EE9FC77D21
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14416,9 +14416,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.workOrderSerialNumbers = data.data.gSerialAssignList;
                     this.domain.notCompletedSerials = data.data.gSerialUnassigned;
 
+                    let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.selectedWorkOrderData.orderQty;
                     this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.workOrderSerialNumbers
-                        && this.domain.workOrderSerialNumbers.length < this.domain.selectedWorkOrderData.orderQty;
-
+                        && this.domain.workOrderSerialNumbers.length < orderQty;
                     this.updateAlreadySetWorkOrderData(this.domain.selectedWoHasLessSerialThanOrderQty);
 
                     this.domain.scrapStatusBySerial = {};
@@ -18844,10 +18844,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.serializedGroupOpVerified = false;
         this.domain.woOpStepToDataSegmentListMap = {};
         /**
-         * This flag (this.domain.isStepInfoListForGroupCreationWoSpecific) is to check whether we need to lazy load the validation related data for a specific Work Order or not. 
+         * This flag (this.domain.isStepInfoListForGroupCreationWoSpecific) is to check whether we need to lazy load the validation related data for a specific Work Order or not.
          * If false: the verifyOpCodeAndFetchValidStepsListForGroupCreation method has already retrieved all the necessary validation related data for all the Op Steps
          * and we don't need to lazy load validation data for specific work order.
-        */ 
+        */
         this.domain.isStepInfoListForGroupCreationWoSpecific = true;
     }
 
