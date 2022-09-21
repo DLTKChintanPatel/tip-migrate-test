@@ -2094,7 +2094,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     enableViewTime(thisScope) {
-        thisScope.viewTimeDisabled = !thisScope.domain.sfePwAdmin || thisScope.domain.sfePwAdmin.allowViewAllWorkOrderTime != "T";
+        thisScope.viewTimeDisabled = false;
     }
 
     openSkillLevelModal(data, thisScope, validFor, fromSfeList) {
@@ -2867,72 +2867,79 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    shopData(groupManagementInfo) {
-        runClockOn( this.userData.loginId, this.domain, this,  !this.objectIsEmpty(groupManagementInfo)).then( result => {
-            $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
-            if ( result.clockedOn ) {
-                this.getClockState();
-            }
-            this.domain.shopDataOpenedFromGroupManagement = !this.objectIsEmpty(groupManagementInfo);
-            angular.element("#shopDataModal").modal("show");
-            this.domain.shopDataInfo = {};
-            if (groupManagementInfo) {
-                this.domain.shopDataInfo.stepOrder = groupManagementInfo.stepOrder;
-                this.domain.shopDataInfo.stepOrderDesc = groupManagementInfo.stepOrderDesc;
-                this.domain.shopDataInfo.stepOrderSub = groupManagementInfo.stepOrderSub;
-                this.domain.shopDataInfo.operationCode = groupManagementInfo.operationCode;
-            } else {
-                this.domain.shopDataInfo.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
-                this.domain.shopDataInfo.stepOrderDesc = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc;
-                this.domain.shopDataInfo.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
-                this.domain.shopDataInfo.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
-            }
-            setTimeout(() => {
-                this.focusSpecificTabOfShopDataModal(this.domain.shopDataOpenedFromGroupManagement);
-            }, 1);
-            this.showActiveCustomElementValue = true;
-            this.setFocusToBarcodeInput("barCodeInputShopDataModal");
-            this.loadPartNumberRecord(groupManagementInfo);
-            this.customCalcNeedToBeSaved = false;
-            this.domain.currentSelectedBatchIndex = 0;
-            //Load custom data capture elements
-            let promise1 = this.loadCustomElements(groupManagementInfo, this.domain.customElementsAssociatedToTheGroupOp);
-            let promise2 = this.loadSnTransHist(groupManagementInfo);
-            let promise3 = this.getWorkOrderSerialNumbers(groupManagementInfo);
-            Promise.all([ promise1, promise2, promise3 ]).then(data => {
-                this.dataCaptureIndex = this.snTransHistSnList.length - 1;
-                if (this.domain.workOrderSerializable) {
-                    this.validateNcWorkFlowHoldStatus(groupManagementInfo, this.domain.workOrderSerialNumbers.map(item => item.serialnum)).then(()=> {
-                        this.updateShopDataViewOnlyFlag(false);
-                    }).catch(()=> {
-                        this.updateShopDataViewOnlyFlag(true);
-                    });
-                } else {
-                    this.updateShopDataViewOnlyFlag(false);
-                }
-                this.getSavedElementsData(null, groupManagementInfo);
-                this.loadUILayout(groupManagementInfo);
-                this.loadPieceLevelDataCaptureGrid(groupManagementInfo);
-                if (this.domain.workOrderSerializable) {
-                    this.domain.timeLapseSerializedBatchSelectGridConfig = this.getTimeLapseSerializedBatchSelectGridConfig();
-                } else {
-                    this.domain.timeLapseNonSerializedBatchSelectGridConfig = this.getTimeLapseNonSerializedBatchSelectGridConfig();
-                }
+    async shopData(groupManagementInfo) {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            // Asynchronous to prevent next window from showing before user finishes with clock on modal.
+            await new Promise((resolve) => {
+                runClockOn( this.userData.loginId, this.domain, this,  !this.objectIsEmpty(groupManagementInfo)).then( result => {
+                    $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
+                    if ( result.clockedOn ) {
+                        this.getClockState();
+                    }
+                    resolve();
+                });
             });
-            this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
-            this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
-            this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-
-            this.lowerLevelTransactionTypeList = [];
-            this.lowerLevelTransactMaterialGridData = [];
-            this.domain.isTimeLapseElementInStep = false;
-            this.domain.timeLapseElementIndex = null;
-            //Load operation notes data
-            this.materialExpirViewOverrideGridData = [];
-            this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
-            this.filterChange(this);
-            this.activateActionItemsTab();
+        }
+        
+        this.domain.shopDataOpenedFromGroupManagement = !this.objectIsEmpty(groupManagementInfo);
+        angular.element("#shopDataModal").modal("show");
+        this.domain.shopDataInfo = {};
+        if (groupManagementInfo) {
+            this.domain.shopDataInfo.stepOrder = groupManagementInfo.stepOrder;
+            this.domain.shopDataInfo.stepOrderDesc = groupManagementInfo.stepOrderDesc;
+            this.domain.shopDataInfo.stepOrderSub = groupManagementInfo.stepOrderSub;
+            this.domain.shopDataInfo.operationCode = groupManagementInfo.operationCode;
+        } else {
+            this.domain.shopDataInfo.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+            this.domain.shopDataInfo.stepOrderDesc = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc;
+            this.domain.shopDataInfo.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
+            this.domain.shopDataInfo.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        }
+        setTimeout(() => {
+            this.focusSpecificTabOfShopDataModal(this.domain.shopDataOpenedFromGroupManagement);
+        }, 1);
+        this.showActiveCustomElementValue = true;
+        this.setFocusToBarcodeInput("barCodeInputShopDataModal");
+        this.loadPartNumberRecord(groupManagementInfo);
+        this.customCalcNeedToBeSaved = false;
+        this.domain.currentSelectedBatchIndex = 0;
+        //Load custom data capture elements
+        let promise1 = this.loadCustomElements(groupManagementInfo, this.domain.customElementsAssociatedToTheGroupOp);
+        let promise2 = this.loadSnTransHist(groupManagementInfo);
+        let promise3 = this.getWorkOrderSerialNumbers(groupManagementInfo);
+        Promise.all([ promise1, promise2, promise3 ]).then(data => {
+            this.dataCaptureIndex = this.snTransHistSnList.length - 1;
+            if (this.domain.workOrderSerializable) {
+                this.validateNcWorkFlowHoldStatus(groupManagementInfo, this.domain.workOrderSerialNumbers.map(item => item.serialnum)).then(()=> {
+                    this.updateShopDataViewOnlyFlag(false);
+                }).catch(()=> {
+                    this.updateShopDataViewOnlyFlag(true);
+                });
+            } else {
+                this.updateShopDataViewOnlyFlag(false);
+            }
+            this.getSavedElementsData(null, groupManagementInfo);
+            this.loadUILayout(groupManagementInfo);
+            this.loadPieceLevelDataCaptureGrid(groupManagementInfo);
+            if (this.domain.workOrderSerializable) {
+                this.domain.timeLapseSerializedBatchSelectGridConfig = this.getTimeLapseSerializedBatchSelectGridConfig();
+            } else {
+                this.domain.timeLapseNonSerializedBatchSelectGridConfig = this.getTimeLapseNonSerializedBatchSelectGridConfig();
+            }
         });
+        this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
+        this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
+        this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
+
+        this.lowerLevelTransactionTypeList = [];
+        this.lowerLevelTransactMaterialGridData = [];
+        this.domain.isTimeLapseElementInStep = false;
+        this.domain.timeLapseElementIndex = null;
+        //Load operation notes data
+        this.materialExpirViewOverrideGridData = [];
+        this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
+        this.filterChange(this);
+        this.activateActionItemsTab();
     }
 
     updateShopDataViewOnlyFlag(viewOnly = false) {
@@ -14696,28 +14703,34 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    createBatchClicked(groupManagementInfo, isFromSfeInstruction) {
-        runClockOn( this.userData.loginId, this.domain, this).then( result => {
-            $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
-            if ( result.clockedOn ) {
-                this.refreshSfeOperationQuickGrid();
-                this.getClockState();
-            }
-            let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
-            if (orderQty == this.domain.totalBatchQty) {
-                let preventionMsg = this.getVariMessage("NO_REMAINING_WORKING_QUANTITY_AVAILABLE_FOR_THIS_OPERATION");
-                this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-            if (!this.domain.isTimeLapseElementInStep || this.domain.workOrderSerializable) {
-                this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction);
-                return;
-            }
-            let dataGrid = getGridInstance(this.domain.timeLapseNonSerializedBatchSelectGridContainer);
-            dataGrid.deselectAll();
-            this.domain.currentSelectedTimeLapseBatchRecord = null;
-            angular.element('#timeLapseNonSerializedBatchSelectPrompt').modal('show');
-        });
+    async createBatchClicked(groupManagementInfo, isFromSfeInstruction) {
+        if(this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            await new Promise((resolve) => {
+                runClockOn( this.userData.loginId, this.domain, this).then( result => {
+                    $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+                    if ( result.clockedOn ) {
+                        this.refreshSfeOperationQuickGrid();
+                        this.getClockState();
+                    }
+                    resolve();
+                });
+            });
+        }
+        let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
+        if (orderQty == this.domain.totalBatchQty) {
+            let preventionMsg = this.getVariMessage("NO_REMAINING_WORKING_QUANTITY_AVAILABLE_FOR_THIS_OPERATION");
+            this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        if (!this.domain.isTimeLapseElementInStep || this.domain.workOrderSerializable) {
+            this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction);
+            return;
+        }
+        let dataGrid = getGridInstance(this.domain.timeLapseNonSerializedBatchSelectGridContainer);
+        dataGrid.deselectAll();
+        this.domain.currentSelectedTimeLapseBatchRecord = null;
+        angular.element('#timeLapseNonSerializedBatchSelectPrompt').modal('show');
+        
     }
 
     selectSerialClicked(groupManagementInfo) {
@@ -15183,25 +15196,30 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    checkTraceability() {
-        runClockOn( this.userData.loginId, this.domain, this).then( result => {
-            $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
-            if ( result.clockedOn ) {
-                this.getClockState();
-            }
-            let wparams = {
-                "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.shopFloorExecutionService.getTraceableConfigList(wparams).then(data => {
-                let message = data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#sfeWarningMess').modal('show');
-                } else {
-                    this.recordTraceability();
-                }
+    async checkTraceability() {
+        if(this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            await new Promise((resolve) => {
+                runClockOn( this.userData.loginId, this.domain, this).then( result => {
+                    $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+                    if ( result.clockedOn ) {
+                        this.getClockState();
+                    }
+                    resolve();
+                });
             });
+        }
+        let wparams = {
+            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.shopFloorExecutionService.getTraceableConfigList(wparams).then(data => {
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#sfeWarningMess').modal('show');
+            } else {
+                this.recordTraceability();
+            }
         });
     }
 

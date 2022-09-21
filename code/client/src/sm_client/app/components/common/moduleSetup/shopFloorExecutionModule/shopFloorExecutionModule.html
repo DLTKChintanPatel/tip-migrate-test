@@ -29,13 +29,13 @@
                             </div>
                             <div>
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.shopFloorExecution.allowViewAllWorkOrderTime"></div>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.shopFloorExecution.allowViewAllWorkOrderTime" ng-click="vm.toggleAllowViewAlWorkOrder()"></div>
                                     {{vm.vari[0].ALLOW_USER_TO_VIEW_ALL_TIME_CHARGES_AGAINST_A_WORK_ORDER}}
                                 </label>
                             </div>
                             <div>
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.shopFloorExecution.allowClockOffOtherUser"></div>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser || !vm.shopFloorExecution.allowViewAllWorkOrderTime'}}" ng-model="vm.shopFloorExecution.allowClockOffOtherUser"></div>
                                     {{vm.vari[0].ALLOW_USER_TO_CLOCK_OFF_OTHER_USERS}}
                                 </label>
                             </div>

@@ -176,6 +176,15 @@ class BusinessUnitSetupController extends ComponentController {
         return ( this.domain.businessUnitList && this.domain.saveDataDisable && this.domain.currentGridPointer < ( this.domain.navigateList.length - 1 ) ) ? true : false;
     }
 
+    toggleSfeAutoPrompt() {
+        if(this.domain.currentBuRecord.gBusinessUnitExt.sfeClockOnAutoPrompt === 'F') {
+            this.domain.toggledAutoClock = true;
+        } else {
+            this.domain.toggledAutoPrompt = false;
+        }
+        this.dataModified();
+    }
+
     dataModified() {
         this.domain.saveDataDisable = false;
     }
@@ -227,13 +236,30 @@ class BusinessUnitSetupController extends ComponentController {
         });
     }
 
+    autoClockOnPromptBeforeSave() {
+        if (this.domain.currentBuRecord.gBusinessUnitExt.sfeClockOnAutoPrompt == 'F' && this.domain.toggledAutoClock) {
+            this.warningMessage = this.vari[0].SFE_AUTO_CLOCK_DISABLED;
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.saveData();
+                } else {
+                    this.domain.currentBuRecord.gBusinessUnitExt.sfeClockOnAutoPrompt = 'T';
+                    $('#sfeClockOnAutoPrompt').focus();
+                }
+            });
+            this.domain.toggledAutoClock = false;
+        } else {
+            this.saveData();
+        }
+    }
+
     // save data
     saveData() {
         if (!this.domain.currentBuRecord.businessUnit || this.domain.currentBuRecord.businessUnit.length < 3) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-
+        
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             let buObjReq = angular.copy(this.domain.currentBuRecord);
             if (!buObjReq.gbusinessUnitPk) {
@@ -306,7 +332,7 @@ class BusinessUnitSetupController extends ComponentController {
                     }
                 }
             });
-        });
+        });          
     }
 
     setCommentTextInReqObj(buObjReq) {

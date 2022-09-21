@@ -615,14 +615,14 @@
                         <form class="form-inline">
                                 <div class="form-group">
                                     <label >{{vm.vari[0].WORK_ORDER}}</label>
-                                    <input type="text" class="form-control"  list="workOrderMRUList" ng-model="vm.ctWoNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:8')"/>
+                                    <input readonly type="text" class="form-control" list="workOrderMRUList" ng-model="vm.ctWoNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:8')"/>
                                     <datalist id="workOrderMRUList">
                                         <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                                     </datalist>
                                 </div>
                                 <div class="form-group" style="margin-top:5px;">
                                     <label >{{vm.vari[0].STEP_ORDER}}  </label>
-                                    <input type="text" class="form-control" ng-model="vm.ctStepOrder" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:9')"/>
+                                    <input readonly type="text" class="form-control" ng-model="vm.ctStepOrder" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:9')"/>
                                 </div>
                         </form>
                     </div>
@@ -630,11 +630,11 @@
                         <form class="form-inline">
                             <div class="form-group">
                                     <label >{{vm.vari[0].OPERATION_CODE}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.ctOperationCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:10')"/>
+                                    <input readonly type="text" class="form-control" ng-model="vm.ctOperationCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:10')"/>
                             </div>
                             <div class="form-group" style="margin-top:5px;">
                                     <label >{{vm.vari[0].SUB_STEP_ORDER}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.ctSubStepOrder" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:11')"/>
+                                    <input readonly type="text" class="form-control" ng-model="vm.ctSubStepOrder" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:11')"/>
                             </div>
                         </form>
                     </div>

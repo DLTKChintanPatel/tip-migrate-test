@@ -1840,7 +1840,7 @@ class NonconformanceController extends ComponentController {
                 this.getClockState();
             }
             this.ncTypeSelectCreate();
-        });
+        }); 
     }
 
     getClockState() {

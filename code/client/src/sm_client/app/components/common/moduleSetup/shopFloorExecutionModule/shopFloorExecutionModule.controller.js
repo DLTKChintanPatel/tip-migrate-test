@@ -97,6 +97,15 @@ class ShopFloorExecutionModuleController {
         });
     }
 
+    toggleAllowViewAlWorkOrder() {
+        /**  dx-check-box updates value of allowViewallWorkOrderTime AFTER click is processed. So we check for true
+        /   to toggle allowClockOffOtherUser to false.
+        */  
+        if(this.shopFloorExecution.allowViewAllWorkOrderTime == true) {
+            this.shopFloorExecution.allowClockOffOtherUser = false;
+        }
+    }
+
     performUpdate() {
         let requestShopFloorExecution = this.processRequestForSave(lodash.cloneDeep(this.shopFloorExecution));
         let params = {

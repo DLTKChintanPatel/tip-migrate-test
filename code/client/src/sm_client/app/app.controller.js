@@ -6796,11 +6796,13 @@ class AppController extends ComponentController {
     }
 
     openClockOnOffModal() {
-        this.setInfoForExternalDataSend();
-        this.getPwadmin().then(() => {
-            this.domain.sfePwAdmin = this.sfePwadmin;
-            runMultiClock(this, true);
-        });
+        if(this.$state.current.name.includes('app.shopfloorexecution')) {
+            this.setInfoForExternalDataSend();
+            this.getPwadmin().then(() => {
+                this.domain.sfePwAdmin = this.sfePwadmin;
+                runMultiClock(this, true, true);
+            });
+        }
     }
 
     setInfoForExternalDataSend() {
