@@ -13,7 +13,7 @@ DECLARE
 	filename VARCHAR(10);
 	res NUMBER;
 BEGIN
-  filename := 'o220920a';
+  filename := 'o220921c';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
@@ -29,10 +29,10 @@ BEGIN
 		BEGIN
 			execute immediate 'UPDATE 
 			SFE_PWADMIN
-		SET
-			SFE_PWADMIN.ALLOW_CLOCK_OFF_OTHER_USER=''F''
-		WHERE
-			SFE_PWADMIN.ALLOW_VIEW_ALL_WORK_ORDER_TIME=''F''';
+			SET
+				SFE_PWADMIN.ALLOW_CLOCK_OFF_OTHER_USER=''F''
+			WHERE
+				SFE_PWADMIN.ALLOW_VIEW_ALL_WORK_ORDER_TIME=''F''';
 		END;
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
