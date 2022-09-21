@@ -640,7 +640,7 @@ public class CorrectiveActionReportService {
                 parameters.put("supplierName", supplier.getVName());
             }
             if (!StringHelper.isNullorEmpty(caRecord.getSiteCode())) {
-                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, caRecord.getBusinessUnit(),
+                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, businessUnitList,
                         caRecord.getCaSupplier(), caRecord.getSiteCode(), true);
                 String address = "";
                 if (site != null) {

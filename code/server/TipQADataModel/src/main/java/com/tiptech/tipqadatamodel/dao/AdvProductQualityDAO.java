@@ -1,4 +1,4 @@
-// LINT_TAG 271C69A771245D50C7DC203225F12075A8AF4DA718DF86FF9620144A3F711891
+// LINT_TAG 706342A8D62DD80C54EE2C57CE202E4581264246426B3E0100012FDCF8FEED3D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -51,12 +51,13 @@ public class AdvProductQualityDAO extends BaseDAO {
                                              List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions,
                                              int limit, long apqsn, List<Long> apqsnList, boolean showTaskPlanningDetail) {
         return getApqList(session, suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, apqsn,
-                apqsnList, showTaskPlanningDetail, null);
+                apqsnList, showTaskPlanningDetail, null, "", false, false);
     }
 
     public List<ApqListResultDTO> getApqList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit,
-                                             long apqsn, List<Long> apqsnList, boolean showTaskPlanningDetail, Map<String, Set<String>> supplierSiteCodeMap) {
+                                             long apqsn, List<Long> apqsnList, boolean showTaskPlanningDetail, Map<String, Set<String>> supplierSiteCodeMap,
+                                             String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
 
         List<ApqListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
@@ -195,9 +196,6 @@ public class AdvProductQualityDAO extends BaseDAO {
                 ) {
                     sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
                 }
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    sql.append("AND (APQ_RECORD.APQ_SUPPLIER IN (:apqSupplier)) \n");
-                }
                 if (!isNull(customer) && !customer.isEmpty()) {
                     sql.append("AND (APQ_RECORD.CUSTOMER_NUMBER = :customer) \n");
                 }
@@ -210,8 +208,13 @@ public class AdvProductQualityDAO extends BaseDAO {
                 }
             }
             sql.append("AND (APQ_RECORD.BUSINESS_UNIT = :businessUnit) \n");
-            //Map<String, Set<String>> supplierSiteCodeMap = request.getSupplierSiteCodeMap();
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "APQ_RECORD", "APQ_SUPPLIER", "SITE_CODE"));
+            if(isSupplierRestricted) {
+                sql.append(" AND ( \n");
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("APQ_RECORD", "APQ_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("APQ_RECORD", "APQ_TASK_PLAN", "APQSN",
+                        "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
+                sql.append(" )\n");
+            }
 
             sql.append("ORDER BY APQ_RECORD.APQSN \n");
             logger.debug("getAPQList: " + sql.toString());
@@ -228,9 +231,6 @@ public class AdvProductQualityDAO extends BaseDAO {
             if(getRecordWithOnlyApqsnCondition) {
                 query.setParameter("apqsn", apqsn);
             } else {
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    query.setParameterList("apqSupplier", suppliers);
-                }
 
                 if (!isNull(customer) && !customer.isEmpty()) {
                     query.setParameter("customer", customer);

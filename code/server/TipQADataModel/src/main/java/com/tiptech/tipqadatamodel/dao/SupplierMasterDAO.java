@@ -541,10 +541,10 @@ public class SupplierMasterDAO {
     
     public SiteDetailsResultDTO getSiteDetails(String businessUnit, String VNumber, String siteCode, boolean isActivateSupplierBySiteCode){
         Session session = sessionFactory.getCurrentSession();
-        return getSiteDetails(session, businessUnit, VNumber, siteCode, isActivateSupplierBySiteCode);
+        return getSiteDetails(session, List.of(businessUnit), VNumber, siteCode, isActivateSupplierBySiteCode);
     }
     
-    public SiteDetailsResultDTO getSiteDetails(Session session, String businessUnit, String VNumber, String siteCode, boolean isActivateSupplierBySiteCode){
+    public SiteDetailsResultDTO getSiteDetails(Session session, List<String> businessUnitList, String VNumber, String siteCode, boolean isActivateSupplierBySiteCode){
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT " +
@@ -615,7 +615,7 @@ public class SupplierMasterDAO {
                 "G_VENDOR_SITES.BYPASS_FAI_REPAIR  \n");
         sql.append("FROM G_VENDOR_SITES \n");
         sql.append("WHERE G_VENDOR_SITES.V_NUMBER = :VNumber \n");
-        sql.append("AND G_VENDOR_SITES.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND G_VENDOR_SITES.BUSINESS_UNIT IN :businessUnitList \n");
         if (isActivateSupplierBySiteCode) {
             sql.append("AND G_VENDOR_SITES.SITE_CODE = :siteCode");
         } else {
@@ -624,7 +624,7 @@ public class SupplierMasterDAO {
 
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
         query.setParameter("VNumber", VNumber);
         if (isActivateSupplierBySiteCode) {
             query.setParameter("siteCode", siteCode);

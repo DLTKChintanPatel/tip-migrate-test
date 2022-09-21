@@ -1,4 +1,4 @@
-// LINT_TAG 9FD28592A1920262098AD2BE89F47CDB690D408C591691CDF12FC1C6BA0CF8F0
+// LINT_TAG EC0DB9CE02875A4A77C21B8021B703ED5A67DB3CD79BCA44740C9D1445989887
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -801,7 +801,8 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         
         List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
-                userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus, request.getSupplierSiteCodeMap());
+                userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus, request.getSupplierSiteCodeMap(),
+                    userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!tempCaRecords.isEmpty() && max > 0 && tempCaRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -821,7 +822,6 @@ public class CorrectiveActionService extends BaseDAO {
             caRecords.addAll(caRecordsWithCauseCode);
         } else {
             //Filter those which doesn't have cause code
-            GBusinessUnit userBusinessUnitObj = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
             for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
                 if ("VD".equals(caRecord.getCaStatus())) {
                     continue;
@@ -829,7 +829,7 @@ public class CorrectiveActionService extends BaseDAO {
                 boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
                 //TWJ-4571 Now grabbing max type record not rev specific
                 CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), null, businessUnitList);
-                if (isCaRecordBeDisplayedForSupplierRestrictedBasedOnCurrentAssignee(caRecord, userBusinessUnitObj, hasSite)) {
+                if (utilService.isSupplierRestricted()) {
                     caRecords.add(caRecord);
                 } else {
                     List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
