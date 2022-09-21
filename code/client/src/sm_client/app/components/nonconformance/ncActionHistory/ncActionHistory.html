@@ -1,52 +1,16 @@
-<div class="white-bk">
-    <div class="row">
-        <div class="col-xs-12">
-            <tipgrid
-            gridcontainer="vm.ncActionHistoryGridContainer"
-            gridconfig="vm.ncActionHistoryGridConfig"
-            results="vm.ncActionHistoryData"
-            gridcanedit="false"
-            stategenericname="vm.ncActionHistoryGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncActionHistoryGridContainer]"
-            lang="vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            pagescope="vm"
-            paging="false"
-            scrolling="virtual">
-        </tipgrid>
-        </div>
-    </div>
-    <hr>
-    <div>
-        <div class="row">
-            <div class="col-sm-12">
-                {{vm.COMMENTS}}
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-sm-12" style="padding-bottom: 25px">
-                <div id="instructionsMemo" dx-html-editor="vm.getEditorConfig()"></div>
-                <attachmentbar class="dropup" settings="vm.commentsAttachSettings" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)">
-                </attachmentbar>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- General warning model -->
-<div class="modal2" id="warningMessNcAction" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<generic-history
+    [gridContainer]="ncActionHistoryGridContainer"
+    [results]="ncActionHistoryData" 
+    [stateGenericName]="ncActionHistoryGenericName" 
+    [gridConfig]="ncActionHistoryGridConfig"
+    [gridScrollingMode]=""
+    [vari]="vari"
+    [moduleType]="'NC'"
+    [commentMtsnFieldName]="'agingMtsn'"
+    (onContentReady)="activate()"
+    (setupAttachBars)="setupAttachBars($event)"
+    [canEdit]="canEditActionHistory"
+    (recordUpdated)="dataModified()"
+    (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
+    >
+</generic-history>

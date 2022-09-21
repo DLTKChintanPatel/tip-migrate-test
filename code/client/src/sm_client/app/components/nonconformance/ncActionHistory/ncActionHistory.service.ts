@@ -1,57 +1,64 @@
-// LINT_TAG 6C586D79D175832E175739ED060B62601CBF4B3DF4F3E41788256409BC4CF1BC
-'use strinct';
-import $log from 'hlog';
+import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { NcActionHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncActionHistoryRequestDTO.model";
+import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
+import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
-class NcActionHistoryService {
-    constructor(dataService) {
-        this.dataService = dataService;
-    }
-    getActionHistoryList(request) {
-        return this.dataService.getNcActionHistoryList(request).then(result => result.data);
-    }
-
-    updateActionHistory(request) {
-        return this.dataService.updateActionHistory(request).then(result => result.data);
+@Injectable({
+    providedIn: "root"
+})
+export class NcActionHistoryService {
+    constructor(private angularDataService: AngularDataService) {
     }
 
-    getActionHistoryGridColumns(lang, vm, $scope, $compile) {
-        let columns = [
+    getActionHistoryList(request: NcBaseDTO) {
+        return this.angularDataService.getNcActionHistoryList(request).pipe(map(result => result.body));
+    }
+
+    updateActionHistory(request: NcActionHistoryRequestDTO) {
+        return this.angularDataService.updateActionHistory(request).pipe(map(result => result.body));
+    }
+
+    getActionHistoryGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'beforeStat',
-                "caption":   lang.STATUS_BEFORE
+                "caption":   lang["STATUS_BEFORE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterStat',
-                "caption":   lang.STATUS_AFTER
+                "caption":   lang["STATUS_AFTER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterResp',
-                "caption":   lang.AFTER_RESP
+                "caption":   lang["AFTER_RESP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterDept',
-                "caption":   lang.AFTER_DEPT
+                "caption":   lang["AFTER_DEPT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'actionDate',
                 "dataType":  'datetime',
-                "caption":   lang.DATE_OF_ACTION
+                "caption":   lang["DATE_OF_ACTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'prevActionDate',
                 "dataType":  'datetime',
-                "caption":   lang.DATE_OF_PREVIOUS_ACTION
+                "caption":   lang["DATE_OF_PREVIOUS_ACTION"]
             },
             {
                 "alignment":          'center',
                 "dataField":          'delayMin',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
                     let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
                     let mins = Math.trunc(((data.delayMin) ? (data.delayMin % 60) : 0));
@@ -60,29 +67,24 @@ class NcActionHistoryService {
                     let cellVal = dayCount ? (dayCount + hrsMins) : hrsMins;
                     return cellVal;
                 },
-                "caption": lang.ACTION_DELAY_TIME
+                "caption": lang["ACTION_DELAY_TIME"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'actionBy',
-                "caption":      lang.ACTION_BY,
-                "cellTemplate": (container, options) => {
-                    if (options.data.actionBy) {
-                        container.append(`${options.data.actionBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownActionBy(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
+                "caption":      lang["ACTION_BY"],
+                "cellTemplate": "actionByDrillDown"
             },
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang.REVISION
+                "caption":   lang["REVISION"]
             },
             {
                 "alignment":          'center',
                 "dataField":          'agingMtsn',
-                "caption":            lang.HAS_COMMENTS,
-                "calculateCellValue": function (data) {
+                "caption":            lang["HAS_COMMENTS"],
+                "calculateCellValue": (data) => {
                     let cellvalue = data.agingMtsn ? 'X' : '';
                     return cellvalue;
                 },
@@ -91,21 +93,9 @@ class NcActionHistoryService {
         return columns;
     }
 
-    getComments(params) {
-        //Needs
-        //businessUnit
-        //moduleType
-        //rStatus
-        //mtsn
+    getComments(params: MemoRequestDTO) {
         params.moduleType = "NC";
         params.rStatus = "A";
-        return this.dataService.getMemo(params).then(result => result.data);
-    }
-
-    static factory(dataService) {
-        return new NcActionHistoryService(dataService);
+        return this.angularDataService.getMemo(params).pipe(map(result => result.body));
     }
 }
-
-NcActionHistoryService.factory.$inject = [ 'dataService' ];
-export default NcActionHistoryService;

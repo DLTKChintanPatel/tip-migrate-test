@@ -7,7 +7,12 @@
                 [gridConfig]="gridConfig"
                 [results]="results" 
                 [stateGenericName]="stateGenericName" 
-                [lang]="vari">
+                [lang]="vari"
+                [templates]="[
+                    {
+                        templateName: 'actionByDrillDown',
+                        template: actionByDrillDown
+                    }]">
             </tip-grid-angular> 
         </div>
     </div>
@@ -18,15 +23,27 @@
                     <div>
                         <dx-html-editor 
                             [(value)]="commentString"
-                            [readOnly]="true"
+                            [readOnly]="!canEdit"
+                            height="250"
                         ></dx-html-editor>
                     </div>
                     <tip-attachment-bar 
                         [vari]="vari"
-                        [(settings)]="commentAttachmentSetting">
+                        [(settings)]="commentAttachmentSetting"
+                        (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
                     </tip-attachment-bar>
             </fieldset>
         </div>
     </div>
 </div>
+
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+
+<ng-template #actionByDrillDown let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.actionBy}}
+        <i *ngIf="options.data.actionBy" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drillDownActionBy(options.rowIndex)"></i>
+    </div>
+</ng-template>
 
