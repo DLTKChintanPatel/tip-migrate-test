@@ -1,4 +1,4 @@
-// LINT_TAG 3E3C48E554561EC4F877C1611A36BCA622D3DC03F936A7604D05C6384801F02D
+// LINT_TAG 9860E57278909289880F6BD31DB6601EA876982334AD979D458187701D859E65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1103,8 +1103,6 @@ public class GageAndToolService {
 
     public GtMasterDeleteReactiveDTO deleteReactiveGtMaster(GtMasterDeleteReactiveDTO req) throws Exception {
         GtMasterDeleteReactiveDTO response = new GtMasterDeleteReactiveDTO();
-//        Avoid unused local variables such as 'businessUnits'
-//        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         String rStatus =  req.isIsDeleting() ? "A" : req.isIsReactivating() ? "I" : "A";
         List<String> gtMasterToolNumList = req.getToolNums();
         List<String> failedList = new ArrayList<>();
@@ -1124,11 +1122,30 @@ public class GageAndToolService {
                 gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                 gtMaster.setDateModified(dateUtils.getCurrentUTCDate());
                 gtMaster.setWhoModified(userInfo.getLoginId());
-//            copyProperties(req, gtMaster);
                 gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
+                if (req.isIsDeleting()) {
+                    if (gtMaster.getGtMasterMtsn() != null && gtMaster.getGtMasterMtsn() > 0L) {
+                        memosDAO.deleteMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getGtMasterMtsn());
+                    }
+                    if (gtMaster.getCatalogMtsn() != null && gtMaster.getCatalogMtsn() > 0L) {
+                        memosDAO.deleteMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getCatalogMtsn());
+                    }
+                    if (gtMaster.getToolLimitationMtsn() != null && gtMaster.getToolLimitationMtsn() > 0L) {
+                        memosDAO.deleteMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getToolLimitationMtsn());
+                    }
+                } else if (req.isIsReactivating()) {
+                    if (gtMaster.getGtMasterMtsn() != null && gtMaster.getGtMasterMtsn() > 0L) {
+                        memosDAO.activateMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getGtMasterMtsn());
+                    }
+                    if (gtMaster.getCatalogMtsn() != null && gtMaster.getCatalogMtsn() > 0L) {
+                        memosDAO.activateMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getCatalogMtsn());
+                    }
+                    if (gtMaster.getToolLimitationMtsn() != null && gtMaster.getToolLimitationMtsn() > 0L) {
+                        memosDAO.activateMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getToolLimitationMtsn());
+                    }
+                }
             }
         }
-//        BeanUtils.copyProperties(gtMaster, response);
         if(!failedList.isEmpty()) {
             response.setToolNums(failedList);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 694B15A1D6B4FA2421FFF54B134195356195D9AF43848B4C09E7262B4D490173
+// LINT_TAG 46A40D4FF5CD7D2B75CD39B1914B9EA6CCEB033D9BBFC4989ECF708D13960125
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -833,7 +833,7 @@ public class SupplierMasterService {
 
     public SiteDetailsResultDTO getSiteDetails ( SiteDetailsRequestDTO req ) {
 
-        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode() );
+        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), true );
         List<GVendorSites> tempList = gVendorSitesDAO.getVendorSiteList( req.getSupplierNumber(), req.getBusinessUnit(), "A", null, userInfo.getDefaultSiteCode());
         if ( tempList.size() == 1 ) {
             temp.setIsOnlySiteCode( true );
@@ -1438,15 +1438,14 @@ public class SupplierMasterService {
         // get appropriate site
         String name;
         SupplierContactDTO contact;
-        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplier(), req.getSiteCode() );
-        if ( temp == null ) {
+        GBusinessUnit gbu = businessUnitDao.getGBusinessUnit( req.getBusinessUnit() );
+        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplier(), req.getSiteCode(), true );
+        if (temp == null || (gbu != null && "F".equals(gbu.getActivateSupplierBySiteCode()))) {
             // are we site code managed?
-            GBusinessUnit gbu = businessUnitDao.getGBusinessUnit( req.getBusinessUnit() );
             String sCode = req.getSiteCode();
-            if ( gbu != null && "F".equals( gbu.getActivateSupplierBySiteCode() ) ) {
-                sCode = gbu.getDefaultSiteCode();
-                temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplier(), sCode );
-            }
+            sCode = gbu.getDefaultSiteCode();
+            boolean isActivateSupplierBySiteCode = !"F".equals(gbu.getActivateSupplierBySiteCode());
+            temp = supplierMasterDAO.getSiteDetails(req.getBusinessUnit(), req.getSupplier(), sCode, isActivateSupplierBySiteCode);
         }
         if ( temp != null ) {
             if ( !isNullorEmpty(temp.getDefaultInternalContact1()) ) {
