@@ -153,6 +153,12 @@
         <comment>Associated G_OPERATION_HIST_PK</comment>
       </column>
     </property>
+
+    <property name="origBusinessUnit" type="string">
+      <column name="ORIG_BUSINESS_UNIT" length="3">
+        <comment>The Business Unit Operation Code originates from.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
