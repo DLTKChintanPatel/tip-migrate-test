@@ -1617,7 +1617,8 @@ public class AuditService {
 //            amRecord.setLastEscLoginid(""); // should clear the field without checking type parameter
             // escalation values
             List<String> buList = new ArrayList<>();
-            buList.add(amRecord.getBusinessUnit());
+//            buList.add(amRecord.getBusinessUnit());
+            buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
             if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
                 setAmRecordEscalationFields(amRecord, amType);
@@ -1654,7 +1655,8 @@ public class AuditService {
             response.setAssignedToName(fullName);
             
             List<String> buList = new ArrayList<>();
-            buList.add(amRecord.getBusinessUnit());
+//            buList.add(amRecord.getBusinessUnit());
+            buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
 
             AmTypeExt amTypeExObj = amType.getAmTypeExt();
