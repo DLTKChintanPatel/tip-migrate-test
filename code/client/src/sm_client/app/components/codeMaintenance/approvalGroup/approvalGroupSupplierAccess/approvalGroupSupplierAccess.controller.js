@@ -1,4 +1,4 @@
-// LINT_TAG 3D60AFA416FDDC86B36BDC85FC10DCD0E7A9BE2D3EB6530F6FE00412E9C51C5
+// LINT_TAG 5D4C9034637455D127012EE6F8C0BCCD4F1E5803B3DFCD9624E8FFC66F439AEA
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from '../approvalGroup.controller';
@@ -304,7 +304,7 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
     }
 
     addDeleteDisableForSupplierAccess() {
-        return !this.domain.currentSelectedRecord.approvalGroup || this.domain.screenIsViewOnly;
+        return !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.approvalGroup || this.domain.screenIsViewOnly;
     }
 }
 

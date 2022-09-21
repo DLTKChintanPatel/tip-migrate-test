@@ -3,7 +3,7 @@
         <div class="col-sm-12 col-md-12 text-center">
                 <button class="btn" title="New" ng-disabled="vm.addDeleteDisableForSupplierAccess()" ng-click="vm.addOrDeleteSupplierAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="vm.addDeleteDisableForSupplierAccess()" ng-click="vm.addOrDeleteSupplierAccess(true)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn btn-md  btn-primary" ng-click="vm.openAuditTrailModal()" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+                <button class="btn btn-md  btn-primary" ng-click="vm.openAuditTrailModal()" ng-disabled="!vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.approvalGroup" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
         </div>
     </div>
     <div class="row">

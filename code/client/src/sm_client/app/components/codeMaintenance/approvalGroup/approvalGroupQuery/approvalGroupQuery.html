@@ -30,7 +30,7 @@
                 <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE}}">{{vm.vari[0].SITE}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
                 <input type="text" ng-disabled="vm.userData.businessUnitObj.activateSupplierBySiteCode == 'F'" maxlength="15" class="form-control" ng-model="vm.domain.queryData.siteCode" capitalize="true" name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].SITE, 'Site_Code', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:17')">
             </div>
