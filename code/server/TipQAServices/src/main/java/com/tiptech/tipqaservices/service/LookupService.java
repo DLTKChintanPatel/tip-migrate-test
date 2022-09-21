@@ -1,4 +1,4 @@
-// LINT_TAG 92666550B0D757A2490F1FDC0CD68D94369CFDB674FF5748719DF8E33227387D
+// LINT_TAG 4FEC2CE2F80C8BE065C2E25F09E99732B61E661996709C872FE81894083A97EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -602,21 +602,8 @@ public class LookupService {
         boolean isActiveSupplierBySiteCode = userInfo.isActivateSupplierBySiteCode();
         List<AssigneeRecordDataDTO> assigneeList = new ArrayList<>();
         if (req.isIsSearchByPerson()) {
-
             List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req, isActiveSupplierBySiteCode);
-            for (Object[] personRecord : personList) {
-                AssigneeRecordDataDTO assigneeData = new AssigneeRecordDataDTO();
-                assigneeData.setDepartmentNumber((String) personRecord[0]);
-                assigneeData.setDepartmentCode((String) personRecord[1]);
-                assigneeData.setDepartmentName((String) personRecord[2]);
-                assigneeData.setLoginId((String) personRecord[3]);
-                assigneeData.setFirstName((String) personRecord[4]);
-                assigneeData.setLastName((String) personRecord[5]);
-                assigneeData.setTelephone((String) personRecord[6]);
-                assigneeData.setEmail((String) personRecord[7]);
-                assigneeData.setBusinessUnit((String) personRecord[8]);
-                assigneeList.add(assigneeData);
-            }
+            setValues(assigneeList, personList);
         } else if (req.isIsSearchByApprGrp()) {
             getApprovalgroupList(businessUnitList, assigneeList, req);
         } else if (req.isIsSearchByEndUsePartModelNumber()) {
@@ -634,7 +621,7 @@ public class LookupService {
                 assigneeData.setBusinessUnit(req.getBusinessUnit());
                 assigneeList.add(assigneeData);
             }
-        } else {
+        } else if (req.isIsSearchByCommCode()){
             List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByCommodityCode(req);
             for (Object[] personRecord : personList) {
                 AssigneeRecordDataDTO assigneeData = new AssigneeRecordDataDTO();
@@ -647,11 +634,31 @@ public class LookupService {
                 assigneeData.setBusinessUnit((String) personRecord[6]);
                 assigneeList.add(assigneeData);
             }
+        } else if (req.isSearchBySupplier()) {
+            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeBySupplier(req);
+            setValues(assigneeList, personList);
+        } else if (req.isSearchByCustomerContact()) {
+            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByCustomerContact(req);
+            setValues(assigneeList, personList);
         }
-
         response.setAssigneeRecordList(assigneeList);
         return response;
+    }
 
+    public void setValues(List<AssigneeRecordDataDTO> assigneeList, List<Object[]> personList) {
+        for (Object[] personRecord : personList) {
+            AssigneeRecordDataDTO assigneeData = new AssigneeRecordDataDTO();
+            assigneeData.setDepartmentNumber((String) personRecord[0]);
+            assigneeData.setDepartmentCode((String) personRecord[1]);
+            assigneeData.setDepartmentName((String) personRecord[2]);
+            assigneeData.setLoginId((String) personRecord[3]);
+            assigneeData.setFirstName((String) personRecord[4]);
+            assigneeData.setLastName((String) personRecord[5]);
+            assigneeData.setTelephone((String) personRecord[6]);
+            assigneeData.setEmail((String) personRecord[7]);
+            assigneeData.setBusinessUnit((String) personRecord[8]);
+            assigneeList.add(assigneeData);
+        }
     }
 
     private void getApprovalgroupList(List<String> businessUnitList, List<AssigneeRecordDataDTO> assigneeList, FindAssigneeRequestDTO req) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7EC6AEB594A156E32A496C7B84CE13802CC73DB91486656A4CEB31893646C223
+// LINT_TAG E64C6B133C955D49CF3AAD4043395F4A0CB74F139C8869754FBD12052EB29630
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -2103,5 +2103,31 @@ public class ManufacturingPlanDAO extends BaseDAO{
             }
             return returnVal;
         });
+    }
+
+    public List<String> getMatchingApprovalGrpListByLoginIdThroughSupplierRelation(String loginId, String businessUnit, Boolean siteCodeActivated) {
+        List<String> result = new ArrayList<>();
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GROUP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
+        sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER\n");
+        if(siteCodeActivated) {
+            sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
+        }
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
+        sql.append("WHERE B.LOGINID = :loginid and B.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("loginid", loginId);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object> queryResponse = query.list();
+        for (Object item : queryResponse) {
+            result.add((String)item);
+        };
+
+        return result;
     }
 }

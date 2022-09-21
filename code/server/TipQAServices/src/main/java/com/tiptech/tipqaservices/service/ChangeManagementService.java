@@ -1,4 +1,4 @@
-// LINT_TAG 5B49F662589FB704BCDA275BCF0570633DC14FDFFC121DDB81300047B6A4F1CD
+// LINT_TAG E2E7051FA90CF57FC33819B816D88971D24D190FAD818A7F6E02B50D54A32558
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -287,7 +287,7 @@ public class ChangeManagementService {
 
         List<CmListResultDTO> cmRecords = changeManagementDAO.getCmList(request.getSupplierSiteCodeMap(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, cmTypesToView, qOptions,
-                maxplus, request.getShowDetail());
+                maxplus, request.getShowDetail(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!cmRecords.isEmpty() && max > 0 && cmRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -689,7 +689,7 @@ public class ChangeManagementService {
                 ? new QueryOptionsDTO()
                 : queryService.processQuery(moduleShortName, conditions);
         List<CmListResultDTO> cmResultList = changeManagementDAO.getCmList(session, null, null,
-                businessUnit, businessUnitList, null, qOptions, 1, cmRecord.getCmsn(), null, false);
+                businessUnit, businessUnitList, null, qOptions, 1, cmRecord.getCmsn(), null, false, "", false, false);
         CmListResultDTO cmListRow = new CmListResultDTO();
         if(cmResultList != null && !cmResultList.isEmpty()) {
             cmListRow = cmResultList.get(0);
