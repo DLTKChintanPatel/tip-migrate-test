@@ -1,4 +1,4 @@
-// LINT_TAG 6329040BD45D69696FD3B804E679BCB844B565B81D68369A1B5184B04A8109F8
+// LINT_TAG A30FCD0ECB1AB16D2C9F1D18136551FE7228DDAB76DD61C2517642E0B112700F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5488,7 +5488,7 @@ public class CommonCodeMaintService {
         GtProgramToLogin gtProgramToLogin = null;
         String programCode = req.getProgramCode();
         for(GtProgramToLoginRequestDTO gtProgramToLoginRequest : req.getGtProgramToLoginRequest()) {
-            List<String> loginIdList = userDAO.getLoginIdList(null, Collections.singletonList(gtProgramToLoginRequest.getLoginid()), gtProgramToLoginRequest.getBusinessUnit());
+            List<String> loginIdList = userDAO.getLoginIdList(null, Collections.singletonList(gtProgramToLoginRequest.getLoginid()), gtProgramToLoginRequest.getOrigBusinessUnit());
             if(loginIdList.isEmpty()) {
                 response = new GtProgramToLoginResponseListDTO();
                 response.setMessage("INVALID_LOGINID");
