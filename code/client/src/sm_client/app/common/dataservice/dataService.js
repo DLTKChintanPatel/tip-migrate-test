@@ -1,4 +1,4 @@
-// LINT_TAG E7F6E5918325463BCD33BAA0761F97958EF1138AEE2A6ED26724D4DB14253C88
+// LINT_TAG 41A9DAF03B28117CEA4E914AB894B192203716AFB7EA68DBFD7F3E80F6BD5D0D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10367,7 +10367,7 @@ class DataService {
     }
 
     verifyOpAndGetStepsListForGroupCreation(params) {
-        return this.doPut('sf/verifyOpAndGetStepsListForGroupCreation', params);
+        return this.doPut('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
     }
 
     getCaAssociatedPartNumbersList(params) {
@@ -11212,6 +11212,14 @@ class DataService {
 
     addOrDeleteApprGrSuppRel(params) {
         return this.doPut('ac/addOrDeleteApprGrSuppRel', params);
+    }
+
+    getOpAndWoSpecificStepsListForGroupCreation(params) {
+        return this.doPut('sf/getOpAndWoSpecificStepsListForGroupCreation', params);
+    }
+
+    validateOperationCodeForGroupCreation(params) {
+        return this.doPut('sf/validateOperationCodeForGroupCreation', params);
     }
 
     static factory($q, $http, restService) {

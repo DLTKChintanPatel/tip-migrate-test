@@ -1,4 +1,4 @@
-// LINT_TAG EF26F1CDFEDAD5160DCC38097ABDFD8C64952102D9B2557273BCC9E1575B464B
+// LINT_TAG 9C6D34D9E576904573F72DB5D2854A749C2D25B236443BF1B9CF837A08A54DED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1296,7 +1296,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info("selectOperationFind");
         if (this.operationFindFormSelect == 'GroupCreationBySelectSerial') {
             this.domain.opCodeForGroup = selectedRow[0].operationCode;
-            this.verifyOpCodeAndFetchValidStepsListForGroupCreation(this.domain.opCodeForGroup);
+            this.validateOpCodeAndFetchStepsListForGroupCreation(this.domain.opCodeForGroup);
         } else if (this.operationFindFormSelect == 'TCC') {
             this.tccData.operationCode = selectedRow[0].operationCode;
         } else {
@@ -16183,7 +16183,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.serializedGroupOpVerified = true;
                     }
 
-                    this.verifyOpCodeAndFetchValidStepsListForGroupCreation(this.domain.groupManagementWoGridData[0].operationCode, true)
+                    this.verifyOpCodeAndFetchValidStepsListForGroupCreation(this.domain.groupManagementWoGridData[0].operationCode, false)
                         .then(() => {
                             if (this.domain.customElementDtoList.length == 0) {
                                 let requestDtoList = [];
@@ -18325,8 +18325,10 @@ class ShopFloorExecutionController extends ComponentController {
     //args contains the previous and current value of selected field
     //gridInfoObj contains current selected row and index of specifc grid as the validation being performed for multiple grids
     validateSerializedGroupCreationRow(fieldName, rowData, args, gridInfoObj) {
-        this.validateSerializedGroupCreationGridFieldsEntry(fieldName, rowData, args.value, gridInfoObj).then(failObj => {
-            this.actionAfterValidatingGroupCreationGridFields(failObj, fieldName, args.value, args.previousValue, gridInfoObj);
+        this.getStepsInfoForGroupOpCodeAndWoSpecific(fieldName, args).then(() => {
+            this.validateSerializedGroupCreationGridFieldsEntry(fieldName, rowData, args.value, gridInfoObj).then(failObj => {
+                this.actionAfterValidatingGroupCreationGridFields(failObj, fieldName, args.value, args.previousValue, gridInfoObj);
+            });
         });
     }
 
@@ -18825,7 +18827,7 @@ class ShopFloorExecutionController extends ComponentController {
         let operationCode = lodash.get(this, "domain.currentOperationInfo.woOperationStepRecord.operationCode", null);
         if (!this.isNullOrEmpty(operationCode)) {
             this.domain.opCodeForGroup = operationCode;
-            this.verifyOpCodeAndFetchValidStepsListForGroupCreation(operationCode, false, true);
+            this.validateOpCodeAndFetchStepsListForGroupCreation(operationCode, true);
         }
     }
 
@@ -18841,6 +18843,12 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.lastEditedSerializedGridCell = "";
         this.domain.serializedGroupOpVerified = false;
         this.domain.woOpStepToDataSegmentListMap = {};
+        /**
+         * This flag (this.domain.isStepInfoListForGroupCreationWoSpecific) is to check whether we need to lazy load the validation related data for a specific Work Order or not. 
+         * If false: the verifyOpCodeAndFetchValidStepsListForGroupCreation method has already retrieved all the necessary validation related data for all the Op Steps
+         * and we don't need to lazy load validation data for specific work order.
+        */ 
+        this.domain.isStepInfoListForGroupCreationWoSpecific = true;
     }
 
     cancelSerializedGroupCreation() {
@@ -18853,7 +18861,7 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    verifyOpCodeAndFetchValidStepsListForGroupCreation(operationCode, notForVerify, skipSwowingInvalidMessage) {
+    verifyOpCodeAndFetchValidStepsListForGroupCreation(operationCode, skipSwowingInvalidMessage) {
         let deferred = this.$q.defer();
 
         if (this.domain.serializedGroupOpVerified) {
@@ -18874,13 +18882,8 @@ class ShopFloorExecutionController extends ComponentController {
             if (message) {
                 this.manageValidationFailureForGroupManagementCreationOpCode(message, skipSwowingInvalidMessage, deferred);
             } else if (data.data.stepsInfoList && data.data.stepsInfoList.length > 0) {
-                this.domain.selectedOperationRecordForGroupCreation = data.data.operationRecord;
-                this.domain.groupCreationStepsCandidateDetailInfo = data.data.stepsInfoList;
-                this.domain.validStepsCandidateForGroupCreate = this.domain.groupCreationStepsCandidateDetailInfo.map(record => record.workOrderOperationStep);
-                this.domain.serialNumToSerialPkForGroupCreation = {};
-                if (!notForVerify) {
-                    this.addNewSerializedGroupCreationRow();
-                }
+                this.domain.isStepInfoListForGroupCreationWoSpecific = false;
+                this.setValuesForGroupManagementCreation(data.data);
                 deferred.resolve();
             }
         });
@@ -18989,7 +18992,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     serializedGroupCreateOpCodeBarCodeEvent(keyEvent) {
         if (keyEvent.keyCode == 13) {
-            this.verifyOpCodeAndFetchValidStepsListForGroupCreation(this.domain.opCodeForGroup);
+            this.validateOpCodeAndFetchStepsListForGroupCreation(this.domain.opCodeForGroup);
         }
     }
 
@@ -21308,6 +21311,63 @@ class ShopFloorExecutionController extends ComponentController {
         return this.orderQty == 1 || this.priorStepIncomplete() || this.isCustomElementEdited || this.domain.isBatchRecordEdited
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
         || this.domain.shopDataOpenedFromGroupManagement || isStepAlreadyReversedFromComplete;
+    }
+
+    validateOpCodeAndFetchStepsListForGroupCreation(operationCode, skipSwowingInvalidMessage) {
+        this.validateOpCodeForGroupManagementCreation(operationCode);
+        this.verifyOpCodeAndFetchValidStepsListForGroupCreation(operationCode, skipSwowingInvalidMessage);
+    }
+
+    validateOpCodeForGroupManagementCreation(operationCode) {
+        if (!this.isNullOrEmpty(operationCode)) {
+            let params = {
+                "operation":    operationCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.validateOperationCodeForGroupCreation(params).then(data => {
+                if (data.data.message) {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.success) {
+                    this.addNewSerializedGroupCreationRow();
+                }
+            });
+        }
+    }
+
+    getStepsInfoForGroupOpCodeAndWoSpecific(fieldName, args) {
+        let workOrder = args.value;
+        if (this.isAllowedToGetStepInfoWoSpecificForGroupCreation(fieldName, workOrder)) {
+            let params = {
+                "operationCode": this.domain.opCodeForGroup,
+                "workOrder":     workOrder,
+                "businessUnit":  this.userData.businessUnit
+            };
+            return this.dataService.getOpAndWoSpecificStepsListForGroupCreation(params).then(data => {
+                if (data.data.message && data.data.message != 'PLEASE_ENTER_A_VALID_OPERATION_CODE_THAT_ALLOWS_GROUP_OPERATION_COMPLETION') {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.domain.isStepInfoListForGroupCreationWoSpecific) {
+                    this.domain.isStepInfoListForGroupCreationWoSpecific = true;
+                    this.setValuesForGroupManagementCreation(data.data);
+                }
+            });
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    isAllowedToGetStepInfoWoSpecificForGroupCreation(fieldName, workOrder) {
+        return fieldName == 'workOrder' && !this.isNullOrEmpty(this.domain.opCodeForGroup) && !this.isNullOrEmpty(workOrder)
+            && (this.objectIsEmpty(this.domain.groupCreationStepsCandidateDetailInfo)
+                || (!this.objectIsEmpty(this.domain.groupCreationStepsCandidateDetailInfo) && this.domain.isStepInfoListForGroupCreationWoSpecific));
+    }
+
+    setValuesForGroupManagementCreation(data) {
+        if (!this.isNullOrUndefined(data)) {
+            this.domain.selectedOperationRecordForGroupCreation = data.operationRecord;
+            this.domain.groupCreationStepsCandidateDetailInfo = data.stepsInfoList;
+            this.domain.validStepsCandidateForGroupCreate = this.domain.groupCreationStepsCandidateDetailInfo.map(record => record.workOrderOperationStep);
+            this.domain.serialNumToSerialPkForGroupCreation = {};
+        }
     }
 }
 

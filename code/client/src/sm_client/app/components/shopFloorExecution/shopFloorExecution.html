@@ -3175,7 +3175,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">
                                 {{vm.vari[0].OPERATION_CODE}}
                             </label>
-                            <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" ng-disabled="vm.disableOpCodeSerializedGroupCreateRow()" ng-model="vm.domain.opCodeForGroup" maxlength="15" capitalize="true" name="none" autocomplete="off" ng-blur="vm.verifyOpCodeAndFetchValidStepsListForGroupCreation(vm.domain.opCodeForGroup)" ng-keydown="vm.serializedGroupCreateOpCodeBarCodeEvent($event)" ng-change="vm.opCodeForGroupCreationChange()">
+                            <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" ng-disabled="vm.disableOpCodeSerializedGroupCreateRow()" ng-model="vm.domain.opCodeForGroup" maxlength="15" capitalize="true" name="none" autocomplete="off" ng-blur="vm.validateOpCodeAndFetchStepsListForGroupCreation(vm.domain.opCodeForGroup)" ng-keydown="vm.serializedGroupCreateOpCodeBarCodeEvent($event)" ng-change="vm.opCodeForGroupCreationChange()">
                             <span ng-click="vm.openOperationFind(true)" ng-hide="vm.disableOpCodeSerializedGroupCreateRow()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
