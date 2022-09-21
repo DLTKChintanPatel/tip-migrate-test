@@ -1,4 +1,4 @@
-// LINT_TAG 719306C9CBC133BC04DBEEE2FD9DD1ADF770E34BC77F6460A6CD3EA1FF7B67A6
+// LINT_TAG 8A1888FD900EBC19B16C13113A6AFD349E2757EE7D81C4202AD4B5EC5C2A0A40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,6 +248,7 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
+import com.tiptech.tipqaservices.dto.GetOperationRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsByPksResponseDTO;
@@ -7297,14 +7298,16 @@ public class ShopFloorService {
     public GetOpStepsInfoListForGroupCreationResponseDTO verifyOpAndGetStepsListForGroupCreation(GetOpStepsInfoListForGroupCreationRequestDTO req) throws Exception {
         GetOpStepsInfoListForGroupCreationResponseDTO response = new GetOpStepsInfoListForGroupCreationResponseDTO();
         if(req.getOperationCode() != null) {
-            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList);
-            if(operationRecord == null || operationRecord.getAllowGroupOpCompletion() == null || !"T".equals(operationRecord.getAllowGroupOpCompletion())) {
+            GetOperationRecordResponseDTO opValidationResponse = validateOperationCodeForGroupCreation(req.getOperationCode(), req.getBusinessUnit());
+            GOperation operationRecord = opValidationResponse.getOperationCodeRecord();
+            if (operationRecord == null || !opValidationResponse.isSuccess()) {
                 response.setMessage("PLEASE_ENTER_A_VALID_OPERATION_CODE_THAT_ALLOWS_GROUP_OPERATION_COMPLETION");
                 return response;
             }
+
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             response.setOperationRecord(operationRecord);
-            List<GWorkOrderOperationSteps> stepsWithSpecificOpCode = workOrderDAO.getOpenWoOpStepsListForASpecificOperationCode(req.getOperationCode(), businessUnitList);
+            List<GWorkOrderOperationSteps> stepsWithSpecificOpCode = workOrderDAO.getOpenWoOpStepsListForASpecificOperationCode(req.getOperationCode(), businessUnitList, req.getWorkOrder());
             if(stepsWithSpecificOpCode != null && stepsWithSpecificOpCode.size() > 0) {
                 List<OpCodeSpecificSerializedGroupCreateInfoDTO> opStepInfoList = new ArrayList<>();
                 for(GWorkOrderOperationSteps opStep : stepsWithSpecificOpCode) {
@@ -8847,6 +8850,18 @@ public class ShopFloorService {
         externalClockData.setrStatus("T");
         externalClockData.setErrorMsgStr("Record has exceeded the time out, and will no longer be processed");
         sfeClockDAO.saveOrUpdate(externalClockData);
+    }
+
+    public GetOperationRecordResponseDTO validateOperationCodeForGroupCreation(String operationCode, String businessUnit) {
+        GetOperationRecordResponseDTO response = new GetOperationRecordResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        GOperation operationRecord = operationDAO.getOperation(operationCode, businessUnitList);
+        response.setOperationCodeRecord(operationRecord);
+        response.setSuccess(true);
+        if (operationRecord == null || operationRecord.getAllowGroupOpCompletion() == null || !"T".equals(operationRecord.getAllowGroupOpCompletion())) {
+            response.setSuccess(false);
+        }
+        return response;
     }
 }
 
