@@ -1,4 +1,4 @@
-// LINT_TAG 9F1AE8D267458C8920B47DA94309273F251D49B67C19CA19C21C9E023718388
+// LINT_TAG 66B366533F0A97B8E1EA82CDB4421A49AECB9946C4E0C9BD62BF6DE3085617E1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -429,5 +429,11 @@ public class MemosDAO extends BaseDAO {
         query.setParameter("mtsn", mtsn);
 
         query.executeUpdate();
+    }
+
+    @Transactional
+    public void activateMemo(String moduleType, String businessUnit, long mtsn) {
+        Session session = sessionFactory.getCurrentSession();
+        activateMemo(session, moduleType, businessUnit, mtsn);
     }
 }

@@ -1584,7 +1584,7 @@ public class AuditService {
             if ( siteCode == null ) {
                 siteCode = userInfo.getDefaultSiteCode();
             }
-            SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(userInfo.getBusinessUnit(), supplier, siteCode);
+            SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(userInfo.getBusinessUnit(), supplier, siteCode, true);
             if ( temp != null && temp.getDefaultInternalContact1() != null && temp.getDefaultInternalContact1().length() > 0 ) {
                 amRecord.setAssignedTo(temp.getDefaultInternalContact1());
                 foundAssignTo = true;
