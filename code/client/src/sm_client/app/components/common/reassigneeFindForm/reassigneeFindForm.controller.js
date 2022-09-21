@@ -1,4 +1,4 @@
-// LINT_TAG 5B9D6D34BD6AD0DA31E82539CCEB44EFEDA968D05F7B98DB1C4772F135265731
+// LINT_TAG D19713EDEB714A068B31D1153D65DC3B972A6F0A4D8762F3D706A2038B3B7F8E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -1112,6 +1112,7 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
         siteCode = supplierRestObj.siteCode;
         includeInternalContact = supplierRestObj.includeInternalContact;
     }
+    thisScope.searchBy = "person";
     thisScope.assigneeFindForm.supplier = supplier ? supplier : '';
     thisScope.assigneeFindForm.siteCode = siteCode ? siteCode : '';
     thisScope.assigneeFindForm.approvalsSupplierNumber = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.supplier : '';
