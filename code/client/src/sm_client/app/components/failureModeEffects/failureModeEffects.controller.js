@@ -1,4 +1,4 @@
-// LINT_TAG 824C59C2A26E585B459AD11E46FEB6BFCFC4F2A7D0E619FE0F667BB938D99027
+// LINT_TAG 88F3BBBC1D907F1645F7A6BFDDEA0282C7644BC70E070FB62831DFD7FF442F38
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1738,22 +1738,20 @@ class FailureModeEffectsController extends ComponentController {
         let fmeRecord = this.domain.getFmeRecord();
         let fmeType = angular.copy(this.domain.fmeData.fmeType);
         if (!this.isNullOrEmpty(fmeRecord.fmesn)) {
-            this.lockFme(fmeRecord.fmesn).then(() => {
-                if (this.getRecordLockedInCurrentSession() == fmeRecord.fmesn) {
-                    let supplierRestObj = null;
-                    if (this.userData.restrictSupplier) {
-                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
-                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, fmeRecord.fmeSupplier, fmeRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                        } else {
-                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, fmeRecord.fmeSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                        }
+            if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
+                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                angular.element('#warningMessFme').modal('show');
+            } else {
+                this.lockFme(fmeRecord.fmesn).then(() => {
+                    if (this.getRecordLockedInCurrentSession() == fmeRecord.fmesn) {
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, fmeRecord.fmeSupplier, fmeRecord.siteCode, true, true, true);
+                        setTimeout(() => {
+                            angular.element('#reassignModel').modal('show');
+                            openReassignModal(fmeType, this, "FME", this.domain.fmePwadmin.allowReassignEmailCc == 'T', supplierRestObj);
+                        }, 0);
                     }
-                    setTimeout(() => {
-                        angular.element('#reassignModel').modal('show');
-                        openReassignModal(fmeType, this, "FME", this.domain.fmePwadmin.allowReassignEmailCc == 'T', supplierRestObj);
-                    }, 0);
-                }
-            });
+                });
+            }
         }
     }
 

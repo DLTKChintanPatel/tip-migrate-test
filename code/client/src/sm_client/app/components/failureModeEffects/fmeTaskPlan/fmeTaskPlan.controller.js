@@ -1,4 +1,4 @@
-// LINT_TAG 1582A0D0F771721CBF49727A447E415B5FCC8D013A607ED359F0C2E68DFC5DBA
+// LINT_TAG EA27DEE683713774D2F732A9010AB0394925BADFE6B4206E2E249330DBA5EB8
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -1128,8 +1128,9 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     openPersonApprovalGroupModal(index) {
         this.loginIdFindFormClickIndex = index;
         this.findFormLoaded.loginId = true;
+        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getFmeRecord().fmeSupplier, this.domain.getFmeRecord().siteCode, true, true, true);
         this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false, supplierRestObj);
         }, 0);
     }
 
