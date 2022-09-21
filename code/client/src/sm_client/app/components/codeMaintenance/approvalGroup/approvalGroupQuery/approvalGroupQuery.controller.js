@@ -1,6 +1,7 @@
-// LINT_TAG D0BDF9E94D9779FCFEF2FAA99E6B3F36B60B4BB980AEED5CD3A4340064A88F14
+// LINT_TAG F7DB1A312A57E8456C40017F62B656A8AB2D8950330A343E2742CFFF4E069D4
 'use strict';
 import $log from 'hlog';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import ApprovalGroupController from './../approvalGroup.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
@@ -44,7 +45,9 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
             "forceLoginidUse":   this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
             "sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
             "rstatus":           this.domain.active == true ? "A" : "I",
-            "queryLbu":          this.domain.usingChildren
+            "queryLbu":          this.domain.usingChildren,
+            "supplierNumber":    this.domain.queryData.supplierNumber,
+            "siteCode":          this.domain.queryData.siteCode
         };
         this.approvalGroupQueryService.findApprovalGroup(params).then(data =>{
             $log.info("findApprovalGroup: ", data);
@@ -62,6 +65,20 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
                 this.$state.go("app.approvalgroup.approvalgrouplist");
             }
         });
+    }
+
+    openSupplierFindForm() {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(data) {
+        if (data && data.supplierNumber) {
+            this.domain.queryData.supplierNumber = data.supplierNumber;
+            if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
+                this.domain.queryData.siteCode = data.siteCode;
+            }
+        }
     }
 
     clear() {

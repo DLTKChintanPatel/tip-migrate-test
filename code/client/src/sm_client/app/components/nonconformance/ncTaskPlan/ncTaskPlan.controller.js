@@ -1,4 +1,4 @@
-// LINT_TAG 686BDA9F1FB1C530D0084DA8F3252269E9BE6270E38F4AD9BCB65A9EBECBA081
+// LINT_TAG 398C592DD743B2E860C7DA8366BE864EA042F3C39DEFCCA8437045B3D86C778F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1505,8 +1505,8 @@ class NcTaskPlanController extends NonconformanceController {
                 }
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
-                    if( this.edited ) {
-                        this.saveTaskPlans( true, false, true, true ); 
+                    if ( this.edited ) {
+                        this.saveTaskPlans( true, false, true, true );
                     }
                 }
                 this.domain.lockedByOther = false;
@@ -1533,7 +1533,7 @@ class NcTaskPlanController extends NonconformanceController {
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
-                    if( this.edited ) {
+                    if ( this.edited ) {
                         this.saveTaskPlans( true, true );
                     }
                 }
@@ -1688,11 +1688,12 @@ class NcTaskPlanController extends NonconformanceController {
     openPersonApprovalGroupModal(rowIndex) {
         if (this.ncRecord.ncStatus != 'WCL' || this.ncPwadmin.allowEditKeyTaskData != 'T') {
             this.domain.findFormLoaded.loginId = true;
+            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getNcData().ncSupplier, this.domain.getNcData().siteCode, true, true, true);
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
                 let tpsn = datagrid.getKeyByRowIndex(rowIndex);
                 this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == tpsn));
-                openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+                openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false, supplierRestObj);
             }, 0);
         }
     }

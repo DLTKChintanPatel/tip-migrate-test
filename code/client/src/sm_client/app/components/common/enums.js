@@ -2208,6 +2208,12 @@ class Enums {
         // AC Ttile Occupation List
         this.TITLE_OCCUPATION_GRID_CONTAINER = "titleOccupationGridContainer";
         this.TITLE_OCCUPATION_GRID_GENERIC_NAME = "titleOccupationGridGenericName";
+
+        //Approval Group Supplier Access
+        this.APPROVAL_GROUP_SUPPLIER_ACCESS_GRID_CONTAINER = "approvalGroupSupplierAccessGridContainer";
+        this.APPROVAL_GROUP_SUPPLIER_ACCESS_GENERIC_NAME = "approvalGroupSupplierAccessGenericName";
+        this.APPROVAL_GROUP_SUPPLIER_HISTORY_GRID_CONTAINER = "approvalGroupSupplierHistoryGridContainer";
+        this.APPROVAL_GROUP_SUPPLIER_HISTORY_GENERIC_NAME = "approvalGroupSupplierHistoryGenericName";
     }
 }
 

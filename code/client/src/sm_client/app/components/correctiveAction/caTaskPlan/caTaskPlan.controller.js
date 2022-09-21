@@ -1,4 +1,4 @@
-// LINT_TAG 57B86CE64C4701B48EC400E3FAB2DDC841598AF775C27F70E77000DC9F0ACE14
+// LINT_TAG 336DC2249B04274EF768BC03F08F6438C387DAFB2CA1E67126C5341228338773
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1030,8 +1030,9 @@ class CaTaskPlanController extends CorrectiveActionController {
     openPersonApprovalGroupModal(index) {
         this.loginIdFindFormClickIndex = index;
         this.findFormLoaded.loginId = true;
+        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getCaRecord().caSupplier, this.domain.getCaRecord().siteCode, true, true, true);
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false, supplierRestObj);
         }, 0);
     }
 
