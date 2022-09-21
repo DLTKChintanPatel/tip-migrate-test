@@ -1,7 +1,8 @@
-// LINT_TAG B0095C11BFFFAFE39811D763F31D889CAF0E5E1C4DF553B4DFED15482B2AEF4F
+// LINT_TAG 267219D8DFF8B41D422E93D537EC9612D988A40D7A0B6DDA5CE95F71F8FF327D
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
+import lodash from 'lodash';
 
 const SFE = new WeakMap();
 const TIC = new WeakMap();
@@ -55,6 +56,18 @@ class ShopFloorExecutionDomain {
             "gridContainer":  'gridContainerWO',
             "gridResults":    [],
             "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO
+        };
+
+        this.infoWORoute = {
+            "queryType":      'SFE_WO_ROUTE',
+            "query":          'getSFEWorkOrderList',
+            "recordIndex":    0,
+            "gridController": "sfeListGridContainerWORoute",
+            "gridConfig":     {},
+            "gridData":       [],
+            "gridContainer":  'gridContainerWORoute',
+            "gridResults":    [],
+            "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO_ROUTE
         };
 
         this.snSetup = {};
@@ -192,6 +205,13 @@ class ShopFloorExecutionDomain {
         if ( qt == "SFE_TI" && this.current != this.infoTI ) {
             this.current = this.infoTI;
         }
+        if ( qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute ) {
+            this.current = this.infoWORoute;
+        }
+    }
+
+    setGroupOp(op) {
+        this.showGroupOp = op;
     }
 
     setSfePwadmin ( pwadmin ) {
@@ -311,9 +331,10 @@ class ShopFloorExecutionDomain {
         this.revisionChangeWarningInitializationInProgress = inProgress;
     }
 
-    getPreventionMessageForLessSerialOnAWorkOrder() {
-        let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", this.workOrderSerialNumbers ? this.workOrderSerialNumbers.length : 0);
-        message = message.replace("%2%", this.selectedWorkOrderData.orderQty);
+    getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials = lodash.size(this.workOrderSerialNumbers),
+        workOrderQty = lodash.get(this, "selectedWorkOrderData.orderQty", 0)) {
+        let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", numberOfAssignedSerials);
+        message = message.replace("%2%", workOrderQty);
         return message;
     }
 

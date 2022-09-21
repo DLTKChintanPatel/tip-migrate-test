@@ -18,6 +18,7 @@ var funcModule = "";
 var supplier = null;
 var siteCode = null;
 var includeInternalContact = false;
+var showNoInternalContactsHint = false;
 var timeout;
 var thisScope;
 
@@ -35,6 +36,7 @@ class ReassigneeFindFormController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.searchBy = "";
+        this.showNoInternalContactsHintMessage = false;
         this.hideSearchOn = false;
         timeout = $timeout;
         thisScope = this;
@@ -75,7 +77,7 @@ class ReassigneeFindFormController {
     }
 
     loadContacts() {
-        this.defaultContacts = parentScope.defaultContacts;
+        this.defaultContacts = parentScope.domain ? parentScope.domain.defaultContacts : null;
         if (!this.newWhoResp && this.defaultContacts && this.defaultContacts.length > 0) {
             this.newWhoResp = this.defaultContacts[0].id;
             this.isNewAssigneeValid = true;
@@ -136,6 +138,7 @@ class ReassigneeFindFormController {
         this.assigneeFindForm.supplier = supplier;
         this.assigneeFindForm.siteCode = siteCode;
         this.assigneeFindForm.includeInternalContact = includeInternalContact;
+        this.showNoInternalContactsHintMessage = showNoInternalContactsHint;
         if ( this.assigneeFindForm.loginId ) {
             this.dataService.addMRUEntry( "loginIdMRU", this.assigneeFindForm.loginId  );
         }
@@ -989,7 +992,6 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     isApproval = false;
     includeInternalContact = false;
     showNoInternalContactsHint = false;
-    funcModule = fromModule;
     thisScope.personOnlyFindForm = false;
     if (pageScope.userData.restrictSupplier) {
         thisScope.personOnlyFindForm =   true;
@@ -997,7 +999,7 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
         if (defaultContacts && defaultContacts.length > 0) {
             selectContact = defaultContacts[0].id;
         } else {
-            thisScope.showNoInternalContactsHint = true;
+            showNoInternalContactsHint = true;
         }
     }
     if (supplierRestObj) {

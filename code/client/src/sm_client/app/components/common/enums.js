@@ -1,4 +1,4 @@
-// LINT_TAG AB5D6F49E246EE6D3DD3162D99D85D16C54097E8208A8EF3B09E506703BDB3EC
+// LINT_TAG 9250710F83F718CA40118B5E3406712164FE39B086CBB1D3E924D1802AEA2B55
 'use strict';
 
 class Enums {
@@ -134,6 +134,7 @@ class Enums {
         this.SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER = "sfeRequiredToolListingGridContainer";
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
         this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
+        this.SFE_LIST_GENERIC_NAME_WO_ROUTE = "shopfloorexecutionlistworoute";
 
         this.SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist";
 
