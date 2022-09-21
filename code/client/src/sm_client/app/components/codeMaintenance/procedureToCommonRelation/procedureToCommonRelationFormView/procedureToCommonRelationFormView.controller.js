@@ -1,4 +1,4 @@
-// LINT_TAG B6387124BF4E71995223B9D7DE0A635295DB046772D918E3A6FFA7423FC097D4
+// LINT_TAG 6C8D7F22F640FBC6B5EBC1355B98A213F888275E9F43DC055AC565256C77FD5A
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -444,6 +444,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                 this.procedureToCommonRelationGridData[this.selectedRelationIndex].critCodeDesc = data[0].critDesc;
                 this.procedureToCommonRelationGridData[this.selectedRelationIndex].critRev = data[0].critRev;
                 this.procedureToCommonRelationGridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
+                this.procedureToCommonRelationGridData[this.selectedRelationIndex].origBusinessUnit = data[i].businessUnit;
                 this.relationDataEdited = true;
                 this.relationNewRecord = true;
             } else {
