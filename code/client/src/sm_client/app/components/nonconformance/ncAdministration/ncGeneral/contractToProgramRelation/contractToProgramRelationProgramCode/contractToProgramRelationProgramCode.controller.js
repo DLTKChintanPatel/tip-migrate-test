@@ -1,4 +1,4 @@
-// LINT_TAG E2C9C8B54DFF645B7F37A34C91DCA99226767B9F63FBB540DE8B35C0E3A9F309
+// LINT_TAG D57FB0FADF728F567228E1282D5157342FA1D2DEF184703412D467DAD9B42015
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -387,7 +387,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                     params.oldRecordKey = this.oldRecord.gcontractProgramRelPk ? this.oldRecord.gcontractProgramRelPk : 0;
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST;
-                    this.this.multiSelectProgramFindForm = false;
+                    this.multiSelectProgramFindForm = false;
                 }
             } else {
                 exists = true;
@@ -427,7 +427,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
     clearFlags() {
         this.relationDataEdited = false;
         this.relationNewRecord = false;
-        this.this.multiSelectProgramFindForm = false;
+        this.multiSelectProgramFindForm = false;
     }
 
     getCurrentDate() {

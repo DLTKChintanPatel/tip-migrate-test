@@ -1,4 +1,4 @@
-// LINT_TAG EC4716E2050167301665BD9B206A69B86B663553EA287CFDA7BAC6B7BA70DED3
+// LINT_TAG A2D79AFE37B007BC2CB667D41E9F7AFA79F160417F6DF21A8300B26C198AC73A
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -331,7 +331,9 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
     approverFindFormGridClickOK(data) {
         if (this.insertMultiple) {
             this.insertMultiple = false;
-            this.approvalGroupInsertMultiple(data);
+            if (this.isValidForMultipleInsert(data)) {
+                this.approvalGroupInsertMultiple(data);
+            }
         } else {
             this.domain.currentSelectedRelation.approvalGroup = data[0].approver;
             this.domain.currentSelectedRelation.origBusinessUnit = data[0].businessUnit;
@@ -517,6 +519,20 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                 }
             }
         });
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+        let exist = relationList.some(item => this.gridListData.some(item2 => item2.approvalGroup == item.approver));
+        if (exist) {
+            let warningMessage = this.vari[0].A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
     }
 }
 
