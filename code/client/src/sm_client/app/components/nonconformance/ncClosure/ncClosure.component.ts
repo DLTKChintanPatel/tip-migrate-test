@@ -1,16 +1,14 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { StateParams, UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import { NcClosureService } from "./ncClosure.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { NcSerialMaster } from "src/sm_client/app/common/dataservice/domain/ncSerialMaster.model";
 import $log from 'hlog';
@@ -129,12 +127,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     savedDataWarningMsgs: string[][];
     headerMessage: string;
 
-	constructor(public dataService: DataService, public uiRouter: UIRouter,
-        public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, 
+        public nonconformanceService: NonconformanceService,
         private ncClosureService: NcClosureService) {
-		super('ncClosure', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
+		super('ncClosure', domain, tipSharedService, notificationService, nonconformanceService);
 		
         this.ncLineItem = {};
         this.ncLineItem.isTaskPlanEnable = false;
@@ -150,8 +147,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     ngOnInit(): void {
         super.onInit();
         
-		this.stateParams = this.uiRouter.globals.params;
-        this.stateName = this.stateInfoService.getCurrentState();
+		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.siState = this.domain.getSiStateData();
         this.currentNumber = this.stateParams.currentNumber;
         this.validationMessageFromTaskPlan = this.stateParams.validationMessage;
@@ -167,17 +164,17 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         
 
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
 
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
         
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
             $log.info("CANCEL_DATA");
-            this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
@@ -216,7 +213,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
 
 		this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.tipSharedService.dataService.returnLanguage();
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         });
         if (this.vari) {
@@ -746,7 +743,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.uiRouter.stateService.go('app.sourceinspection.sourceresults');
+            this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
         }
     }
 
@@ -845,13 +842,13 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     changeState(): void {
         if (this.ncRecord.ncStatus == 'CLS') {
-            // this.uiRouter.stateService.go('app.nonconformance.ncclosure', {}, { reload: true });
+            // this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncclosure', {}, { reload: true });
             this.clearSelectedLetterAndLine();
             super.navigateToPage('ncclosure', {}, true);
             if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-                this.uiRouter.stateService.go('app.sourceinspection.sourceresults');
+                this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
             } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-                this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
+                this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
             }
             if (this.domain.isShopFloorNc) {
                 this.tipSharedService.rootScope.$broadCast('UPDATE_STEP_NC_STATUS');
@@ -1002,7 +999,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
-    saveClsCommentsAttachments(attachmentGrp: number): void {
+    saveClsCommentsAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         this.ncLineItem.attachmentGrp = attachmentGrp;
         this.ncLineItem.isAttachmentRevised = 'T';
         this.dataModified();
@@ -1170,9 +1167,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "currentNumber":    this.currentLetterScope.currentNumber
             };
             if (this.domain.isShopFloorNc) {
-                this.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfenctaskplan', params);
+                this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfenctaskplan', params);
             } else {
-                this.uiRouter.stateService.go('app.nonconformance.nctaskplan', params);
+                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.nctaskplan', params);
             }
         });
     }
@@ -1491,7 +1488,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             .subscribe(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
                 } else {
                     this.standardClosureGridData = data.standardClosure;
                 }
@@ -1681,7 +1678,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     }
                 }
                 setTimeout(() => {
-                    this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                    this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
                 }, 100);
             });
         }
@@ -1706,7 +1703,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             return false;
                         }
                     }
-                    this.dataService.nonconformSavedData.childNcCreating = false;
+                    this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";

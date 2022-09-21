@@ -1,18 +1,16 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { StateParams, UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import NonconformanceDomain from "../nonconformance.domain";
 import { NcApprovalsService } from "./ncApprovals.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { NcApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncApprovalsListRequestDTO.model";
 import $log from 'hlog';
 import { NcAppr } from "src/sm_client/app/common/dataservice/domain/ncAppr.model";
@@ -87,12 +85,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	ApprPassword: string;
 	thisContext: any;
 
-	constructor(public dataService: DataService, public uiRouter: UIRouter,
-        public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, 
-        public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, 
+        public nonconformanceService: NonconformanceService,
         private ncApprovalsService: NcApprovalsService) {
-			super('ncDiscrepancy', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
+			super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
 		
 			this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 			this.ncData = {};
@@ -102,14 +99,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
 	ngOnInit(): void {
 		super.onInit();
-		this.stateName = this.stateInfoService.getCurrentState();
-		this.stateParams = this.uiRouter.globals.params;
+		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+		this.stateParams = this.tipSharedService.uiRouter.globals.params;
 		this.siState = this.domain.getSiStateData();
 		
 		this.setIsStatusViewOnly(false);
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, {"reload": this.stateInfoService.getCurrentState()});
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
@@ -142,7 +139,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
 		} else {
 			this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-				this.vari = this.dataService.returnLanguage();
+				this.vari = this.tipSharedService.dataService.returnLanguage();
 				this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
 			});
 		}
@@ -451,7 +448,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             });
     }
 
-    saveCommentAttachments(attachmentGrp: number): void {
+    saveCommentAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         this.commentsAttachSettings.attachmentGrp = attachmentGrp;
         this.ncRecord.attachGrpAppr = attachmentGrp;
     }
@@ -1241,11 +1238,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.uiRouter.stateService.go('app.sourceinspection.sourceresults');
+            this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
         } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-            this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
+            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.uiRouter.stateService.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
         }
     }
 

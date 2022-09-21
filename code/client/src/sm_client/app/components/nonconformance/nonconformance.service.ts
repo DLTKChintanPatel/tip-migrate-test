@@ -19,7 +19,6 @@ import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.mode
 import { CaCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/caCreateOrUpdateRequestDTO.model";
 import { CorrectiveActionRequestDTO } from "../../common/dataservice/dto/correctiveActionRequestDTO.model";
 import { CalineDListDTO } from "../../common/dataservice/dto/calineDListDTO.model";
-import { NclineDListDTO } from "../../common/dataservice/dto/nclineDListDTO.model";
 import { SaveLabelDataRequestDTO } from "../../common/dataservice/dto/saveLabelDataRequestDTO.model";
 import { VendorContactInfoRequestDTO } from "../../common/dataservice/dto/vendorContactInfoRequestDTO.model";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
@@ -28,7 +27,6 @@ import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customE
 import { NcCustomDataGetRequestDTO } from "../../common/dataservice/dto/ncCustomDataGetRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
-import { SFEClockRequestDTO } from "../../common/dataservice/dto/sfeClockRequestDTO.model";
 import { ReassignNcRequestDTO } from "../../common/dataservice/dto/reassignNcRequestDTO.model";
 import { NonconformSplitTraceRequestDTO } from "../../common/dataservice/dto/nonconformSplitTraceRequestDTO.model";
 import { NonconformSplitLetterRequestDTO } from "../../common/dataservice/dto/nonconformSplitLetterRequestDTO.model";

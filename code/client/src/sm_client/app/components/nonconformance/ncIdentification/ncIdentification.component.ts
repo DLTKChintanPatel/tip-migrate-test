@@ -1,14 +1,12 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { StateParams, UIRouter } from "@uirouter/core";
+import { StateParams } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
 import NonconformanceDomain from "../nonconformance.domain";
 import { ExtendedNonconform, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import NonconformanceService from "../nonconformance.service";
 import { NcIdentificationService } from "./ncIdentification.service";
-import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
@@ -100,7 +98,6 @@ import { NcAssocWorkOrdersListRequestDTO } from "src/sm_client/app/common/datase
 import { NcHoldOrReleaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncHoldOrReleaseRequestDTO.model";
 import { WorkCenterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
-import { RICriteriaRecordDTO } from "src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -366,12 +363,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     woQtyToAdd: number;
     woQtyMax: number;
     
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
-        public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
+    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, 
+        public nonconformanceService: NonconformanceService,
         private ncIdentificationService: NcIdentificationService) {
-		super('ncIdentification', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
+		super('ncIdentification', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.isFromNcUIConfig = false;
         this.ncTypeSetupDomain = ncTypeSetupDomain;
@@ -381,7 +377,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     ngOnInit(): void {
         super.onInit();
         
-        this.stateParams = this.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         if (this.stateParams.parentncsn != null) {
             this.domain.parentncsn = this.stateParams.parentncsn;
@@ -421,16 +417,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         this.setIsStatusViewOnly(false);
         this.domain.setProcessEnabled(false); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
         if (this.stateParams.isCreateFromOtherMod) {
             this.handleIncomingDataFromOtherModule();
         }
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, {"reload": this.stateInfoService.getCurrentState()});
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, {"reload": this.stateInfoService.getCurrentState()});
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
             this.saveData();
@@ -440,21 +436,21 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
             $log.info("CANCEL_DATA");
-            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, {"reload": this.stateInfoService.getCurrentState()});
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 
         this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.tipSharedService.dataService.returnLanguage();
         });
         
 
         this.ncPwAdmin = this.domain.getPwAdmin();
         this.cleanupAssocWO();
         this.currentWorkflow = {};
-        if (this.stateInfoService.getCurrentState().includes('nctypesetupuiconfig')) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes('nctypesetupuiconfig')) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
             this.domain.setNcType(this.ncTypeSetupDomain.ncType);
@@ -468,7 +464,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
     
     ngAfterViewInit(): void {
-        this.ncTypeListGridHelper = new GridHelper(this.dataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
+        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
         this.activate();
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);
@@ -542,7 +538,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     super.setHeaderInfo(this.ncRecord);
                     this.updateWithNcRecord(this.ncRecord);
                     if (this.goToApprovals) {
-                        this.uiRouter.stateService.go("app.nonconformance.ncapprovals", {});
+                        this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncapprovals", {});
                     } else {
                         this.setAccess();
                         this.initUISortingOptions();
@@ -562,7 +558,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.initUISortingOptions();
             this.loadNcIdentificationData();
             this.serialsAlreadyAssigned = false;
-            if (this.dataService.nonconformSavedData.childNcCreating) {
+            if (this.tipSharedService.dataService.nonconformSavedData.childNcCreating) {
                 // Creating new Child NC from Disposition and Discrepancy
                 this.ncRecord = this.ncData.ncRecord;
                 this.serialMasterList = [];
@@ -592,16 +588,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.ncnumber = this.ncType.typeCode + '-NEW';
                 this.ncRecord.ncType = this.ncType.typeCode;
                 this.ncRecord.modLinkTransactSn = 0;
-                if (this.dataService.nonconformSavedData.tempNcData.lineQty) {
-                    this.ncRecord.ncLotQty = this.dataService.nonconformSavedData.tempNcData.lineQty;
-                    this.ncRecord.ncQtyInsp = this.dataService.nonconformSavedData.tempNcData.lineQty;
-                    this.ncRecord.ncQtyNc = this.dataService.nonconformSavedData.tempNcData.lineQty;
+                if (this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineQty) {
+                    this.ncRecord.ncLotQty = this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineQty;
+                    this.ncRecord.ncQtyInsp = this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineQty;
+                    this.ncRecord.ncQtyNc = this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineQty;
                 }
                 super.setHeaderInfo(this.ncRecord);
                 this.domain.isNcCreating = true;
-                if (this.dataService.nonconformSavedData.tempNcData.ncRecord.ncLineDCompSerialNum) {
+                if (this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncRecord.ncLineDCompSerialNum) {
                     this.isTraceBySerial = true;
-                    this.createAndUpdateNcSerialMasterList(this.dataService.nonconformSavedData.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null, 0);
+                    this.createAndUpdateNcSerialMasterList(this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null, 0);
                     this.serialsAlreadyAssigned = true;
                 }
             } else if (this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder) {
@@ -940,7 +936,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     saveNcDataToDb(cleanup?: boolean): void {
         this.validateNcWorkFlowHoldStatus(this.ncRecord, this.serialMasterList).then(() => {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                if (this.domain.isNcCreating || this.domain.isNcUpdating || cleanup || this.dataService.nonconformSavedData.childNcCreating) {
+                if (this.domain.isNcCreating || this.domain.isNcUpdating || cleanup || this.tipSharedService.dataService.nonconformSavedData.childNcCreating) {
                     if (this.ncRecord.ncPo) {
                         this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
                     }
@@ -1031,25 +1027,25 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         }
                     }
 
-                    if (this.dataService.nonconformSavedData.childNcCreating) {
-                        if (this.dataService.nonconformSavedData.previousState == "app.nonconformance.ncdisposition" || this.dataService.nonconformSavedData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdisposition") {
+                    if (this.tipSharedService.dataService.nonconformSavedData.childNcCreating) {
+                        if (this.tipSharedService.dataService.nonconformSavedData.previousState == "app.nonconformance.ncdisposition" || this.tipSharedService.dataService.nonconformSavedData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdisposition") {
                             ncRecordParams.createFromDisposition = true;
-                        } else if (this.dataService.nonconformSavedData.previousState == "app.nonconformance.ncdiscrepancy" || this.dataService.nonconformSavedData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy") {
+                        } else if (this.tipSharedService.dataService.nonconformSavedData.previousState == "app.nonconformance.ncdiscrepancy" || this.tipSharedService.dataService.nonconformSavedData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy") {
                             ncRecordParams.createFromDiscrepancy = true;
                         }
                         if (this.domain.parentNcData && this.domain.parentNcData.ncsn ) {
                             ncRecordParams.parentNcsn = this.domain.parentNcData.ncsn;
                         } else {
-                            ncRecordParams.parentNcsn = this.dataService.nonconformSavedData.tempNcData.ncRecord.ncsn;
+                            ncRecordParams.parentNcsn = this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncRecord.ncsn;
                         }
-                        //ncRecordParams.parentNcsn = this.dataService.nonconformSavedData.tempNcData.ncRecord.ncsn ? this.dataService.nonconformSavedData.tempNcData.ncRecord.ncsn : this.domain.parentNcData.ncsn;
-                        ncRecordParams.parentNcLetter = this.dataService.nonconformSavedData.tempNcData.ncLetter;
-                        ncRecordParams.parentLineNumber = this.dataService.nonconformSavedData.tempNcData.lineNumber;
-                        ncRecordParams.nonconformance.ncReferenceDoc = this.domain.parentNcData.ncnumber ? this.domain.parentNcData.ncnumber : this.dataService.nonconformSavedData.tempNcData.ncRecord.ncnumber;
-                        ncRecordParams.nonconformance.ncFailChain = this.dataService.nonconformSavedData.tempNcData.ncRecord.ncFailChain ? this.dataService.nonconformSavedData.tempNcData.ncRecord.ncFailChain : this.domain.parentNcData ? this.domain.parentNcData.ncFailChain : null;
+                        //ncRecordParams.parentNcsn = this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncRecord.ncsn ? this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncRecord.ncsn : this.domain.parentNcData.ncsn;
+                        ncRecordParams.parentNcLetter = this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncLetter;
+                        ncRecordParams.parentLineNumber = this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineNumber;
+                        ncRecordParams.nonconformance.ncReferenceDoc = this.domain.parentNcData.ncnumber ? this.domain.parentNcData.ncnumber : this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncRecord.ncnumber;
+                        ncRecordParams.nonconformance.ncFailChain = this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncRecord.ncFailChain ? this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncRecord.ncFailChain : this.domain.parentNcData ? this.domain.parentNcData.ncFailChain : null;
                         //if sends null set this and parent on server side
-                        if (this.dataService.nonconformSavedData.tempNcData.ncRecord.ncFailChainLvl) {
-                            ncRecordParams.nonconformance.ncFailChainLvl = this.dataService.nonconformSavedData.tempNcData.ncRecord.ncFailChainLvl ? this.dataService.nonconformSavedData.tempNcData.ncRecord.ncFailChainLvl + 1 : null;
+                        if (this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncRecord.ncFailChainLvl) {
+                            ncRecordParams.nonconformance.ncFailChainLvl = this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncRecord.ncFailChainLvl ? this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncRecord.ncFailChainLvl + 1 : null;
                         } else {
                             if (this.domain.parentNcData) {
                                 ncRecordParams.nonconformance.ncFailChainLvl = this.domain.parentNcData.ncFailChainLvl ? this.domain.parentNcData.ncFailChainLvl + 1 : null;
@@ -1077,7 +1073,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     saveNcIdentificationData(ncRecordParams: NcCreateAndUpdateRequestDTO): void {
         if (ncRecordParams.nonconformance.ncPn) {
-            this.dataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
+            this.tipSharedService.dataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
         }
         this.ncIdentificationService.saveNcIdentification(ncRecordParams)
             .subscribe(data => {
@@ -1089,7 +1085,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.getNcRecordInfo(data).then(() => {
                         //Can not save cutom element data without NCSN
                         this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
-                            this.dataService.nonconformSavedData.childNcCreating = false;
+                            this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
                             this.saveCustomDataFromOtherModule = false;
 
                             super.ncDataWasSaved();
@@ -2859,7 +2855,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             this.dataModified();
                         }, 600);
                         this.loadPartNumberDetails(workOrder.partNumber);
-                        this.dataService.changeWorkOrderStatusToWIPIfRel(params).then(response => {
+                        this.tipSharedService.dataService.changeWorkOrderStatusToWIPIfRel(params).then(response => {
                             if (!response.message) {
                                 if (this.workOrder.workOrderStatus == 'REL') {
                                     this.workOrder.workOrderStatus = 'WIP';
@@ -4296,9 +4292,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.businessUnit = this.userData.businessUnit;
             this.getDefaultContacts();
         }
-        if (this.domain.isNcCreating || this.dataService.nonconformSavedData.childNcCreating) {
+        if (this.domain.isNcCreating || this.tipSharedService.dataService.nonconformSavedData.childNcCreating) {
             this.ncRecord.ncInspector = this.userData.loginId;
-            this.dataService.getCurrentDBTime().then(result => {
+            this.tipSharedService.dataService.getCurrentDBTime().then(result => {
                 this.ncRecord.ncDateCreat = result.data.currentDate;
             });
             if (this.userData.restrictCustomer) {
@@ -4389,7 +4385,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "businessUnit": this.userData.businessUnit,
             "rstatus":      'A'
         };
-        this.dataService.listPartCriticalities(params).then(result => result.data).then(data => {
+        this.tipSharedService.dataService.listPartCriticalities(params).then(result => result.data).then(data => {
             if (data.partCriticalityList) {
                 data.partCriticalityList.forEach(code => {
                     let item = {
@@ -4672,7 +4668,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     setCheckedOutStatus(): void {
         this.currentPhysAccountability.checkedStatus = "O";
-        this.dataService.getCurrentDBTime().then(result => {
+        this.tipSharedService.dataService.getCurrentDBTime().then(result => {
             this.currentPhysAccountability.dateCheckedOut = dateToFrmtDateDetailed(result.data.currentDate);
         });
         this.currentPhysAccountability.checkedOutBy = this.userData.loginId;
@@ -4687,7 +4683,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     setCheckedInStatus(): void {
         this.currentPhysAccountability.checkedStatus = "I";
-        this.dataService.getCurrentDBTime().then(result => {
+        this.tipSharedService.dataService.getCurrentDBTime().then(result => {
             this.currentPhysAccountability.dateCheckedIn = dateToFrmtDateDetailed(result.data.currentDate);
         });
         this.currentPhysAccountability.checkedInBy = this.userData.loginId;
@@ -4700,7 +4696,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
     setReleasedStatus(): void {
         this.currentPhysAccountability.checkedStatus = "R";
-        this.dataService.getCurrentDBTime().then(result => {
+        this.tipSharedService.dataService.getCurrentDBTime().then(result => {
             this.currentPhysAccountability.dateReleased = dateToFrmtDateDetailed(result.data.currentDate);
         });
         this.currentPhysAccountability.releasedBy = this.userData.loginId;
@@ -5121,7 +5117,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 }
                 setTimeout(() => {
-                    this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                    this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
                 }, 100);
                 this.ncRecord = this.ncData.ncRecord = lodash.cloneDeep(this.ncRecordOrig);
             });
@@ -5154,7 +5150,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             break;
                         }
                     }
-                    this.dataService.nonconformSavedData.childNcCreating = false;
+                    this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
@@ -6921,7 +6917,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId
             };
-            return this.dataService.saveNcDiscrepancy(param_B)
+            return this.tipSharedService.dataService.saveNcDiscrepancy(param_B)
                 .then(data1 => {
                     data1 = data1.data;
                     $log.info('Received: ', data1);
@@ -7121,7 +7117,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     navigateToChildNc(): void {
         if (this.ncRecord.modLinkSn) {
-            this.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": this.ncRecord.modLinkSn, "stateToReturn": this.stateInfoService.getCurrentState() });
+            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": this.ncRecord.modLinkSn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
         }
     }
 

@@ -1,10 +1,7 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
-import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -12,7 +9,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -86,12 +83,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     zoomElement: TipQaUiElement;
 
-	constructor(public dataService: DataService, public uiRouter: UIRouter,
-        public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, 
+        public nonconformanceService: NonconformanceService,
         private ncCaCoService: NcCauseCorrectiveActionService) {
-		super('ncDiscrepancy', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
+		super('ncCauseCorrectiveAction', domain, tipSharedService, notificationService, nonconformanceService);
 		
         this.siState = this.domain.getSiStateData();
         this.screenPerm =  this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E';
@@ -104,7 +100,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
 	ngOnInit(): void {		
 		super.onInit();
-		this.stateName = this.stateInfoService.getCurrentState();
+		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
@@ -115,16 +111,16 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.setIsStatusViewOnly(false);
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
 
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
@@ -143,7 +139,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.setLanguageFromUiConfiguration();
         });
 
-        if (this.uiRouter.globals.params.reverse) {
+        if (this.tipSharedService.uiRouter.globals.params.reverse) {
             this.handleReverse();
         }
 	}
@@ -558,7 +554,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.uiRouter.stateService.go('app.sourceinspection.sourceresults');
+            this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
         }
     }
 
@@ -756,7 +752,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.dataModified();
     }
 
-    saveCorrectiveActionAttachments(attachmentGrp: number): void {
+    saveCorrectiveActionAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         console.log("saveCorrectiveActionAttachments");
         this.ncLineItem.attachGrpCa = attachmentGrp;
         this.ncLineItem.isCaAttachmentRevised = 'T';
@@ -1379,7 +1375,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     }
                 }
                 setTimeout(() => {
-                    this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                    this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
                 }, 100);
             });
         }
@@ -1404,7 +1400,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                             return false;
                         }
                     }
-                    this.dataService.nonconformSavedData.childNcCreating = false;
+                    this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";

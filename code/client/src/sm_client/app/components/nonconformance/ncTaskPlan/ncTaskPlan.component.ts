@@ -1,16 +1,14 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { StateParams, UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import NonconformanceDomain from "../nonconformance.domain";
 import { NcTaskPlanService } from "./ncTaskPlan.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
@@ -122,22 +120,21 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     gridKey: NcTaskPlanExtended;
     thisContext: any;
 
-	constructor(public dataService: DataService, public uiRouter: UIRouter,
-		public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, 
-		public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, 
+		public nonconformanceService: NonconformanceService, 
 		private ncTaskPlanService: NcTaskPlanService) {
-		super('ncTaskPlan', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
+		super('ncTaskPlan', domain, tipSharedService, notificationService, nonconformanceService);
        
             this.thisContext = this;
 	}
 
 	ngOnInit(): void {
 		super.onInit();	
-		this.fromState = this.stateInfoService.getPreviousState();
+		this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
         this.ncDomainData = this.domain.getNcData();
-        this.userData = this.dataService.getUser().getUserData();
-		this.stateParams = this.uiRouter.globals.params;
+        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+		this.stateParams = this.tipSharedService.uiRouter.globals.params;
 		this.recordIsViewOnly = this.stateParams.recordIsViewOnly != null ? this.stateParams.recordIsViewOnly : true;//fromState Params
         if (this.recordIsViewOnly == false && (this.ncDomainData.ncRecord.ncStatus == 'CLS' ||  this.ncDomainData.ncRecord.ncStatus == 'VD' || this.ncDomainData.ncRecord.ncStatus == 'WA')) { // Badri sent email to fix in NC and CA on WA status
             this.recordIsViewOnly = true;
@@ -179,13 +176,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	}
 
 	ngAfterViewInit(): void {
-		this.ncTaskPlanGridHelper = new GridHelper(this.dataService, this.ncTaskCodesGridContainer, this.ncTaskPlanGridGenericName, this.ncTaskPlanGrid.getGridInstance());	
+		this.ncTaskPlanGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTaskCodesGridContainer, this.ncTaskPlanGridGenericName, this.ncTaskPlanGrid.getGridInstance());	
 
 		if (this.vari) {
             this.activate();
         } else {
             this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.tipSharedService.dataService.returnLanguage();
                 this.activate();
             });
         }
@@ -744,20 +741,20 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                                 let params = {
                                     "currentNumber": this.currentNumber,
                                 };
-                                this.uiRouter.stateService.go(this.fromState, params);
+                                this.tipSharedService.uiRouter.stateService.go(this.fromState, params);
                             }
                         }
                     }
                 });
             });
         } else {
-            this.uiRouter.stateService.go(this.fromState);
+            this.tipSharedService.uiRouter.stateService.go(this.fromState);
         }
     }
 
     cancelAndNavBack(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
-            this.uiRouter.stateService.go(this.fromState);
+            this.tipSharedService.uiRouter.stateService.go(this.fromState);
         });
     }
 
@@ -1062,7 +1059,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
     }
 
-    saveTaskPlanAttachments(attachmentGrp: number): void {
+    saveTaskPlanAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         let row = this.getSelectedRow();
         if (this.oldRow) {
             row = this.oldRow;
@@ -1075,7 +1072,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
     }
 
-    saveResultAttachments(attachmentGrp: number): void {
+    saveResultAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         let row = this.getSelectedRow();
         if (this.oldRow) {
             row = this.oldRow;

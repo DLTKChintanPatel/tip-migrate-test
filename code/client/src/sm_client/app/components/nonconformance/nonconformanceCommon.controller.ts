@@ -1,8 +1,5 @@
-import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
-import DataService from "../../common/dataservice/dataService";
 import { NotificationService } from "../../common/notification/notification.svc";
-import { StateInfoService } from "../../common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import NonconformanceDomain from "./nonconformance.domain";
@@ -198,11 +195,10 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
-	constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
-		public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService) {
+	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
+		public notificationService: NotificationService, public nonconformanceService: NonconformanceService) {
 		
-			super(name, dataService, uiRouter, domain, tipSharedService);
+			super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
 
 			// if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
 			// 	this.scope.$emit('SFE_SPLITTER_LOAD');
@@ -306,7 +302,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     navigateToPage(pageName: string, params?: any, reloadPage?: boolean) {
-        let pagePath = this.stateInfoService.getCurrentState();
+        let pagePath = this.tipSharedService.stateInfoService.getCurrentState();
         if (pagePath.indexOf('app.nonconformance') != -1) {
             pagePath = 'app.nonconformance.' + pageName;
         } else {
@@ -314,26 +310,26 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         //If menu item access is 'N' for goingTo state then keep the user in same screen
         if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsCauseCorrect349) || this.userData.menuAccessMap.NCtsCauseCorrect349 == 'N')) {
-            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, { "reload": this.stateInfoService.getCurrentState() });
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
         if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsDisposition349) || this.userData.menuAccessMap.NCtsDisposition349 == 'N')) {
-            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, { "reload": this.stateInfoService.getCurrentState() });
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
         if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsApprovals349) || this.userData.menuAccessMap.NCtsApprovals349 == 'N')) {
-            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, { "reload": this.stateInfoService.getCurrentState() });
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
         if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsClosure349) || this.userData.menuAccessMap.NCtsClosure349 == 'N')) {
-            this.uiRouter.stateService.go(this.stateInfoService.getCurrentState(), {}, { "reload": this.stateInfoService.getCurrentState() });
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
         //If menu item access is not 'N' then take user to next screen
         if (reloadPage) {
-            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+            this.tipSharedService.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
         } else {
-            this.uiRouter.stateService.go(pagePath, params);
+            this.tipSharedService.uiRouter.stateService.go(pagePath, params);
         }
     }
     
@@ -617,7 +613,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.dataModified();
         }
         let params = { ...this.popup67Obj };
-        this.dataService.updateNcCostPopupData(params)
+        this.tipSharedService.dataService.updateNcCostPopupData(params)
             .then(data => {
                 $log.info('popUp75PnList: ', data);
                 if (data.data.message) {
@@ -1665,7 +1661,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     async okClickedOnUpdateTcModal(): Promise<void> {
         if (this.isFieldsArePopulatedForAssociatedUpdateOptions()) {
             if (this.domain.updateTcModalRecord.replacePartNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.domain.updateTcModalRecord.replacePartNumber);
+                this.tipSharedService.dataService.addMRUEntry('partNumberMRU', this.domain.updateTcModalRecord.replacePartNumber);
             }
             let isSuccess = true;
             if (this.domain.updateTcModalRecord.updateOption != "doNotUpdate") {

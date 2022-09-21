@@ -2,10 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import DataService from '../../common/dataservice/dataService';
 import { NotificationService } from '../../common/notification/notification.svc';
-import { StateInfoService } from '../../common/stateInfoService/stateInfoService.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
@@ -222,14 +219,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     @ViewChild(NcSubscriptionComponent) set ncSubscriptionComponentInit(element: NcSubscriptionComponent) {
         this.ncSubscriptionComponent.componentSetter(element);
     }
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
-        public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
+    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService) {
-		super('nonconformance', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
+        public nonconformanceService: NonconformanceService) {
+		super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService);
 
-        this.vari = this.dataService.returnLanguage();
-        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.userData = this.tipSharedService.dataService.getUser().getUserData();
 
         this.notificationService = notificationService;
         this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
@@ -259,15 +255,15 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     
     ngOnInit(): void {
         this.getPwAdmin();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
 		this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.tipSharedService.dataService.returnLanguage();
         });
 		this.subscribeToEventQueueService(this.domain, "CUSTOM_DATE_TIME_MODIFIED", () => {
 			this.dataModified();
 		});
         
-        if (this.getValidPrevUrls().includes(this.stateInfoService.getPreviousState())) {
+        if (this.getValidPrevUrls().includes(this.tipSharedService.stateInfoService.getPreviousState())) {
             this.savePreviousState();
         }
 
@@ -275,13 +271,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.validateUnAuthorizedAccess('NCfrmNcProcess65');
         
         //Clearing process report type lists so that they are freshly fetched when visiting from different screen.
-        if (!this.stateInfoService.getPreviousState().includes("app.shopfloorexecution.sfenonconformance")
-                && !this.stateInfoService.getPreviousState().includes("app.nonconformance")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution.sfenonconformance")
+                && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
             this.domain.clearProcessReportTypeLists();
         }
         
         if (!this.domain.startMs) {
-            this.domain.startMs = this.dataService.getStartMs();
+            this.domain.startMs = this.tipSharedService.dataService.getStartMs();
         }
         this.domain.externalCreateFlag = (!this.domain.isShopFloorNc);
         this.domain.allAttachmentBarComponents = [];
@@ -295,7 +291,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
 
         this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.tipSharedService.dataService.returnLanguage();
         });
 
         this.tipSharedService.rootScope.$on('CUSTOM_DATE_TIME_MODIFIED', () => {
@@ -304,9 +300,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     
     ngAfterViewInit() {
-        this.ncTypeListGridHelper = new GridHelper(this.dataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeGrid.getGridInstance());
-        this.purchasingDetailGridHelper = new GridHelper(this.dataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
-        this.ncLetterListGridHelper = new GridHelper(this.dataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
+        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeGrid.getGridInstance());
+        this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.dataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
+        this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
         this.setEditorConfigDocRev();
     }
 
@@ -320,7 +316,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	}
 
     savePreviousState(): void {
-        this.domain.previousState = this.stateInfoService.getPreviousState();
+        this.domain.previousState = this.tipSharedService.stateInfoService.getPreviousState();
     }
 
     initModals (): void {
@@ -968,7 +964,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     
     checkCurrentPage(pageName: string): boolean {
-        return this.stateInfoService.getCurrentState().indexOf(pageName) != -1;
+        return this.tipSharedService.stateInfoService.getCurrentState().indexOf(pageName) != -1;
     }
 
     canDelete(): boolean {
@@ -1064,8 +1060,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     childNcCreationDone() {
-        this.dataService.nonconformSavedData.childNcCreating = false;
-        this.uiRouter.stateService.go(this.dataService.nonconformSavedData.previousState);
+        this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
+        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.dataService.nonconformSavedData.previousState);
     }
 
     setRecord(record): void {
@@ -1242,7 +1238,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             this.setHeaderInfo( this.domain.getNcData().ncRecord);
                             this.updateWithNcRecord(ncData.ncRecord);
                             this.domain.isNcUpdating = false;
-                            this.navigateToPage(this.stateInfoService.getCurrentState(), null, true);
+                            this.navigateToPage(this.tipSharedService.stateInfoService.getCurrentState(), null, true);
                             this.domain.setProcessEnabled(true);
                             if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
                                 this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
@@ -2052,7 +2048,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     } else {
                         stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
                     }
-                    this.uiRouter.stateService.go(stateToGo, params, { "reload": stateToGo });
+                    this.tipSharedService.uiRouter.stateService.go(stateToGo, params, { "reload": stateToGo });
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
                     this.domain.siState = null;
@@ -2078,12 +2074,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             }
             let stateToGo = this.domain.previousState;
-            this.uiRouter.stateService.go(stateToGo, params);
+            this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.previousState = null;
         } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
             let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
             let stateToGo = this.domain.stateToReturn;
-            this.uiRouter.stateService.go(stateToGo, params);
+            this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.stateToReturn = null;
             this.domain.previousState = null;
             this.domain.siState = null;
@@ -2103,7 +2099,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             } else if (this.domain.getNcData().ncRecord.modLinkFrom == "CH") {
                 let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
                 let stateToGo = 'app.complainthandling.chidentification';
-                this.uiRouter.stateService.go(stateToGo, params);
+                this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             } else if (this.domain.parentncsn != null) {
                 this.navigateToParentNc(this.domain.parentncsn);
             }
@@ -2128,7 +2124,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = {'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     let stateToGo = this.domain.stateToReturn;
-                    this.uiRouter.stateService.go(stateToGo, params, { "reload": stateToGo });
+                    this.tipSharedService.uiRouter.stateService.go(stateToGo, params, { "reload": stateToGo });
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
                     this.domain.siState = null;
@@ -2496,7 +2492,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     
     saveNcType(): Promise<boolean> {
         let params = this.nctypesetupdomain.getSaveNcTypeReqDto();
-        return this.dataService.saveOrUpdateNcType(params).then(data => {
+        return this.tipSharedService.dataService.saveOrUpdateNcType(params).then(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
@@ -2531,7 +2527,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (data2.message) {
                     this.tipSharedService.messageDialogBoxService.show(data2.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.uiRouter.stateService.go('app.correctiveaction.caidentification', {"casn": caRecord.casn, "caReturnState": this.stateInfoService.getCurrentState()});
+                    this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', {"casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()});
                 }
             });
     }
@@ -3147,7 +3143,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
-                this.dataService.getCurrentDBTime().then(result => {
+                this.tipSharedService.dataService.getCurrentDBTime().then(result => {
                     element.dataSource[element.bindValue] = frmtDateToDate(result.data.currentDate, true);
                     this.domain.dispatchEvent('CUSTOM_DATE_TIME_MODIFIED');
                 });

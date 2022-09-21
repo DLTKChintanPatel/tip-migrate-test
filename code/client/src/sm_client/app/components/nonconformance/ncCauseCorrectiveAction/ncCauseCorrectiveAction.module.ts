@@ -2,9 +2,6 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-// import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
-// import { CorrectiveActionFindFormModule } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.module";
-// import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -24,12 +21,8 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
         TipAdminUiDrawerModule,
         TipQaUiModule,
         TipUiSortableModule,
-        // DxCheckBoxModule,
         TipAttachmentBarModule,
-        // DxHtmlEditorModule,
         TipZoomMemoFormModule,
-        // PartNumberFindFormModule,
-        // CorrectiveActionFindFormModule,
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
         UIRouterModule.forChild({

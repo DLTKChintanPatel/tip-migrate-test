@@ -1,12 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NonconformanceCommonController } from '../nonconformanceCommon.controller';
-import DataService from "src/sm_client/app/common/dataservice/dataService";
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import NonconformanceDomain from '../nonconformance.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 import { NcListService } from './ncList.service';
-import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import NonconformanceService from '../nonconformance.service';
 import $log from 'hlog'
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
@@ -101,11 +98,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.massReassCommForNcCa.componentSetter(element);
     }
 
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
-        public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
+    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public nonconformanceService: NonconformanceService, public stateInfoService: StateInfoService, public ncListService: NcListService) {
-		super('ncList', dataService, uiRouter, domain, tipSharedService, notificationService, nonconformanceService, stateInfoService);
+        public nonconformanceService: NonconformanceService, public ncListService: NcListService) {
+		super('ncList', domain, tipSharedService, notificationService, nonconformanceService);
     
 
         this.ncListGridContainer = 'ncListGridContainer';
@@ -119,8 +115,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
         // Also want to force a reload of NC list when we switch back to NC from SFE
-        let prevState = this.stateInfoService.getPreviousState();
-        if (this.domain.listGridLoadModule != this.getCurrentModule(this.stateInfoService.getCurrentState()) 
+        let prevState = this.tipSharedService.stateInfoService.getPreviousState();
+        if (this.domain.listGridLoadModule != this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState()) 
             && (prevState.includes("sfenonconformance") || !prevState.includes("app.nonconformance"))) {
             this.domain.setNcList([]);
             this.domain.query = {};
@@ -168,7 +164,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             "addCol":       this.addCol
         };
         this.gridCanExport = false;
-        this.userData = dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.dataService.getUser().getUserData();
         this.domain.setIsStateFromNcUIConfig(false);
         this.hidePhysicalAccountability = true;
         this.disablePhysicalAccountability = true;
@@ -178,8 +174,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     ngOnInit(): void {
         super.onInit();
 
-        if (this.uiRouter.globals.params.data) {
-            this.passedQuery = this.uiRouter.globals.params.data.params;
+        if (this.tipSharedService.uiRouter.globals.params.data) {
+            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
             $log.info("passedQuery: ", this.passedQuery);
         }
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
@@ -204,17 +200,17 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     ngAfterViewInit(): void {
-        this.ncListGridHelper = new GridHelper(this.dataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
+        this.ncListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
         } else {
             this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.tipSharedService.dataService.returnLanguage();
                 this.ncListGridConfig = this.listGetGridConfig();
             });
         }
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         
         this.ncListGridData = [];
         this.activate();
@@ -599,7 +595,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         this.setPivotGridConfig();
                     }, 100);
                 }
-                this.domain.listGridLoadModule = this.getCurrentModule(this.stateInfoService.getCurrentState());
+                this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
             });
         }
     }
@@ -1279,7 +1275,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                                         this.getClockState();
                                     }
                                     setTimeout(() => {
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                                        this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
                                     }, 100);
                                 });
                             });
