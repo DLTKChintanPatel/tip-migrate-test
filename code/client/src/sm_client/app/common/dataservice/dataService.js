@@ -10398,7 +10398,7 @@ class DataService {
         return this.doPut('SupplierPerformance/getSupplierAddressForReport', params);
     }
 
-    reverseOperationStatusFromStarted(params) {
+    reverseOperationStatus(params) {
         return this.doPut('sf/reverseWorkOrderOperation', params);
     }
 

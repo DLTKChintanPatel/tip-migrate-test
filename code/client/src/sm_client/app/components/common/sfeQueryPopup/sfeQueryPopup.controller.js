@@ -1,4 +1,4 @@
-// LINT_TAG C97EE5F544DB625C31F1EBCF42585AF32FC3C688B91CE61838064A1D9D5307C1
+// LINT_TAG 735D78ABC6FD653BC23BE805E66C63F3D458DB6407BA5519FAB8724A05C43D4B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -555,7 +555,12 @@ class SFEQueryPopupController extends ComponentController {
 
     changeQueryType() {
         $log.info("changeQueryType: " + this.queryType);
-        parentScope.domain.setQueryType(this.queryType);
+        if (this.queryType == 'SFE_WO' && this.showGroupOp == 'T') {
+            parentScope.domain.setQueryType('SFE_WO_ROUTE');
+        } else {
+            parentScope.domain.setQueryType(this.queryType);
+        }
+        parentScope.domain.setGroupOp(this.showGroupOp);
         parentScope.saveSessionVars();
         this.currentQueryId = null;
         this.currentQuery = null;
