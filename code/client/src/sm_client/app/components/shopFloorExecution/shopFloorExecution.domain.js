@@ -103,7 +103,6 @@ class ShopFloorExecutionDomain {
         this.reloadExistingGridData = false;
         this.eligibleForPerformingReverse = false;
         this.singleModalDialogInstance = null;
-        this.spcModalLoaded = false;
     }
 
     clear () {

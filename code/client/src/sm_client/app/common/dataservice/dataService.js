@@ -1,4 +1,4 @@
-// LINT_TAG 46A8284BFE37E9C47D4584CE35089B759A5E924DD1ABAFFC515885AA1346A723
+// LINT_TAG 41A9DAF03B28117CEA4E914AB894B192203716AFB7EA68DBFD7F3E80F6BD5D0D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10367,7 +10367,7 @@ class DataService {
     }
 
     verifyOpAndGetStepsListForGroupCreation(params) {
-        return this.doPut('sf/verifyOpAndGetStepsListForGroupCreation', params);
+        return this.doPut('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
     }
 
     getCaAssociatedPartNumbersList(params) {
@@ -10398,7 +10398,7 @@ class DataService {
         return this.doPut('SupplierPerformance/getSupplierAddressForReport', params);
     }
 
-    reverseOperationStatusFromStarted(params) {
+    reverseOperationStatus(params) {
         return this.doPut('sf/reverseWorkOrderOperation', params);
     }
 
@@ -11196,6 +11196,30 @@ class DataService {
 
     saveAgentsAdministrationInfo(params) {
         return this.doPut('interface/saveAgentsAdministrationInfo', params);
+    }
+
+    getDefaultContactsWithNames(params) {
+        return this.doPut('sm/getDefaultContactsWithNames', params);
+    }
+
+    getApprovalGroupSupplierAccessList(params) {
+        return this.doPut('ac/apprGroupSuppAccessList', params);
+    }
+
+    getApprovalGroupSupplierAccessAuditList(params) {
+        return this.doPut('ac/apprGroupSuppAccessAuditList', params);
+    }
+
+    addOrDeleteApprGrSuppRel(params) {
+        return this.doPut('ac/addOrDeleteApprGrSuppRel', params);
+    }
+
+    getOpAndWoSpecificStepsListForGroupCreation(params) {
+        return this.doPut('sf/getOpAndWoSpecificStepsListForGroupCreation', params);
+    }
+
+    validateOperationCodeForGroupCreation(params) {
+        return this.doPut('sf/validateOperationCodeForGroupCreation', params);
     }
 
     static factory($q, $http, restService) {

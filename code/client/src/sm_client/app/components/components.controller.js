@@ -1,4 +1,4 @@
-// LINT_TAG 6563CA50D256A2C3A733F3714CC1C755FA20DFC508FBD4DE5BDCD9538B96D747
+// LINT_TAG E6CA70CB9F5845FEC2B67399537966232A903A398486A764316A08A725857E31
 /**
  * Base controller class
  */
@@ -3096,12 +3096,12 @@ class ComponentController {
             (self.userData.supplierSiteCodeMap[self.userData.suppliers[0]].length > 1 ? true : false);
     }
 
-    getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
+    getRestrictSupplierParamInfoObj(self, supplier, siteCode, useSupplier, includeInternalContact, forceCloseWhenNoData) {
         if (!self) {
             self = this;
         }
         let supplierParamObj = {};
-        if (!supplierRestricted) {
+        if (!useSupplier) {
             return supplierParamObj;
         }
         supplierParamObj.supplier = supplier;
