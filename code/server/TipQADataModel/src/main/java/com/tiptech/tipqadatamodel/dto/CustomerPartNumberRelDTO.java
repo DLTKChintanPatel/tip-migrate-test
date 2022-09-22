@@ -1,4 +1,4 @@
-// LINT_TAG B1464F795F028E88A2BA736C78049A999762AD39356956CFBB444CAC98B6A2DF
+// LINT_TAG 51D260425A72E8A51CA6193B085D186DCF3E39A420659C87EB9DB36377F3CBEA
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -41,7 +41,16 @@ public class CustomerPartNumberRelDTO {
 
     public CustomerPartNumberRelDTO(GCustomerParts gCustomerPartsRoot, GItemMaster gItemMasterRoot) {
         BeanUtils.copyProperties(gCustomerPartsRoot, this);
-        BeanUtils.copyProperties(gItemMasterRoot, this);
+        this.partDesc = gItemMasterRoot.getPartDesc();
+        this.pTraceBySerialNumber = gItemMasterRoot.getTraceBySerialNumber();
+        this.pPromptCustSnInfo = gItemMasterRoot.getPromptCustSnInfo();
+        this.pAutoGenSerialNumber = gItemMasterRoot.getAutoGenSerialNumber();
+        this.pSerialNumberUniqueness = gItemMasterRoot.getSerialNumberUniqueness();
+        this.pStartingSerialNumber = gItemMasterRoot.getStartingSerialNumber();
+        this.pLastSerialNumberUsed = gItemMasterRoot.getLastSerialNumberUsed();
+        this.pEndingSerialNumber = gItemMasterRoot.getEndingSerialNumber();
+        this.pPartFamily = gItemMasterRoot.getPartFamily();
+        this.pPatternNumber = gItemMasterRoot.getPatternNumber();
     }
 
     public long getGCustomerPartsPk() {

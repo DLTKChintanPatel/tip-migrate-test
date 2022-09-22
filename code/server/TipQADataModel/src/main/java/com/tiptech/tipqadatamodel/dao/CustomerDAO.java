@@ -1,4 +1,4 @@
-// LINT_TAG 4720AFC2E690D8F67074215AFF807622B15A46C96F99618FC75FB3C31788F6DB
+// LINT_TAG 17054630CAA23D66F6A1507366CA124A28F43C6CEE385B0FB7F6DC3ECC05B522
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -365,7 +365,6 @@ public class CustomerDAO {
 
         predicates.add(builder.equal(gCustomerPartsRoot.get("partNumber"), gItemMasterRoot.get("partNumber")));
         predicates.add(builder.in(gItemMasterRoot.get("businessUnit")).value(buList));
-        predicates.add(builder.equal(gItemMasterRoot.get("RStatus"), "A"));
         predicates.add(builder.equal(gCustomerPartsRoot.get("customerNumber"), customerNumber));
         predicates.add(builder.equal(gCustomerPartsRoot.get("businessUnit"), buList.get(0)));
         predicates.add(builder.equal(gCustomerPartsRoot.get("origBusinessUnit"), gItemMasterRoot.get("businessUnit")));

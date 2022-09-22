@@ -1,4 +1,4 @@
-// LINT_TAG 56FD715AF457B8FB0D16F893424CD4D6FF87E320E2DF60FFF62A6D5D47F9928B
+// LINT_TAG 50D234E253397CDF28B37932F6689A480AB1143EE94D9A676F2B94C851373860
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -246,7 +246,7 @@ public class CustomerService {
         
         Session session = sessionFactory.getCurrentSession();
         
-        GItemMaster gItemMaster = itemDAO.getGItemMaster(pnr.getPartNumber(), pnr.getBusinessUnit());
+        GItemMaster gItemMaster = itemDAO.getGItemMaster(pnr.getPartNumber(), pnr.getOrigBusinessUnit());
         if(gItemMaster == null) {
             response.setMessage("ENTER_VALID_PART_NUMBER");
             return response;
