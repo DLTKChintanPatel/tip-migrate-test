@@ -1,4 +1,4 @@
-// LINT_TAG AEBC8ABF3337589F8E857DE6F62F70B69EA8E7E24AFB045D10D1A2185E5C15FD
+// LINT_TAG B642B73D3BA6E764958D312915A88B3FB4860A786ABB597D33BF29E17712053A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -490,9 +490,10 @@ class SfeDashboardController extends ComponentController {
         if (this.isWorkAssignmentDataEdited && currentRecordPk != workAssignmentPk) {
             return;
         }
+        this.currentSelectedWorkAssignmentRecord = this.workAssignmentsGridData.find(item => item.workOrderOperationStepsPk == workAssignmentPk);
 
         let params = {
-            "skillsRequired":     this.currentSelectedWorkAssignmentRecord.skillsRequired,
+            "skillLevelList":     this.getSkillLevelListFromCommaSeparatedString(this.currentSelectedWorkAssignmentRecord.skillsRequired),
             "businessUnit":       this.userData.businessUnit,
             "operationType":      this.currentSelectedWorkAssignmentRecord.operationType,
             "isFromSfeDashboard": true
@@ -557,6 +558,16 @@ class SfeDashboardController extends ComponentController {
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
+    }
+
+    getSkillLevelListFromCommaSeparatedString(skillLevelString) {
+        let skillLevelList = [];
+        if (!this.isNullOrEmpty(skillLevelString)) {
+            skillLevelList = skillLevelString.split(",").map(item => {
+                return item.trim();
+            });
+        }
+        return skillLevelList;
     }
 }
 
