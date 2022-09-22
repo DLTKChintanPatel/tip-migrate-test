@@ -1,4 +1,4 @@
-// LINT_TAG C9D1078E620E90077D2B55C189DA7BD07820274CA0702B9E9F4B20B44CC8B34A
+// LINT_TAG FD1FE2EE6E9BCBE8E5764CD95C1374764EC21008A4A027445B51868301C2AD36
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -389,12 +389,11 @@ class SfeDashboardService  {
             {
                 "alignment":    'center',
                 "dataField":    'operator',
-                "allowEditing": true,
                 "caption":      lang.OPERATOR_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     if (options.data.operator) {
                         container.append(`${options.data.operator} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-user show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-erase pull-right" ng-click="vm.clearOperatorInWorkAssignmentGrid(${options.data.workOrderOperationStepsPk})"></i>`)($scope));
                     }
                     // if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
                     if (options.data.isHeader !== "T") {
@@ -405,19 +404,16 @@ class SfeDashboardService  {
             {
                 "alignment":    'center',
                 "dataField":    'operationCode',
-                "allowEditing": false,
                 "caption":      lang.OPERATION_CODE
             },
             {
                 "alignment":    'center',
                 "dataField":    'partNumber',
-                "allowEditing": false,
                 "caption":      lang.PART_NUMBER,
             },
             {
                 "alignment":    'center',
                 "dataField":    'workOrder',
-                "allowEditing": false,
                 "caption":      lang.WORK_ORDER,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.workOrder);
@@ -441,56 +437,47 @@ class SfeDashboardService  {
             {
                 "alignment":    'center',
                 "dataField":    'skillsRequired',
-                "allowEditing": false,
                 "caption":      lang.SKILLS_REQUIRED,
             },
             {
                 "alignment":    'center',
                 "dataField":    'workCenter',
-                "allowEditing": false,
                 "caption":      lang.WORK_CENTER
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateCompletionSchedule',
                 "dataType":     'date',
-                "allowEditing": false,
                 "caption":      lang.DATE_COMPLETION_SCHEDULED
             },
             {
                 "alignment":    'center',
                 "dataField":    'sfePriority',
-                "allowEditing": false,
                 "caption":      lang.SFE_PRIORITY
             },
             {
                 "alignment":    'center',
                 "dataField":    'orderQty',
-                "allowEditing": false,
                 "caption":      lang.ORDER_QTY
             },
             {
                 "alignment":    'center',
                 "dataField":    'stepOrderDesc',
-                "allowEditing": false,
                 "caption":      lang.STEP_ORDER_DESC
             },
             {
                 "alignment":    'center',
                 "dataField":    'stepOrder',
-                "allowEditing": false,
                 "caption":      lang.STEP_ORDER
             },
             {
                 "alignment":    'center',
                 "dataField":    'stepOrderSub',
-                "allowEditing": false,
                 "caption":      lang.STEP_ORDER_SUB
             },
             {
                 "alignment":    'center',
                 "dataField":    'prioritySequence',
-                "allowEditing": false,
                 "caption":      lang.PRIORITY_SEQUENCE
             }
 

@@ -1,4 +1,4 @@
-// LINT_TAG B642B73D3BA6E764958D312915A88B3FB4860A786ABB597D33BF29E17712053A
+// LINT_TAG F5CEE8812858908EC77FA3BC3221F79AE25F9B4BF1052EC1857EE11268EFBF1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -270,7 +270,7 @@ class SfeDashboardController extends ComponentController {
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.workAssignmentsGridCanEdit,
+            "allowUpdating": false,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -503,6 +503,17 @@ class SfeDashboardController extends ComponentController {
         }, 0);
     }
 
+    clearOperatorInWorkAssignmentGrid(workAssignmentPk) {
+        let currentRecordPk = lodash.get(this, 'currentSelectedWorkAssignmentRecord.workOrderOperationStepsPk');
+        if (this.isWorkAssignmentDataEdited && currentRecordPk != workAssignmentPk) {
+            return;
+        }
+        this.currentSelectedWorkAssignmentRecord = this.workAssignmentsGridData.find(item => item.workOrderOperationStepsPk == workAssignmentPk);
+        this.currentSelectedWorkAssignmentRecord.operator = null;
+        this.isWorkAssignmentDataEdited = true;
+        this.changeSelectedRow();
+    }
+
     saveSfeOperator() {
         this.saveSfeOperatorData();
     }
@@ -524,8 +535,7 @@ class SfeDashboardController extends ComponentController {
             "partNumber":                this.currentSelectedWorkAssignmentRecord.partNumber,
             "stepOrder":                 this.currentSelectedWorkAssignmentRecord.stepOrder ? this.currentSelectedWorkAssignmentRecord.stepOrder : 0,
             "stepOrderSub":              this.currentSelectedWorkAssignmentRecord.stepOrderSub ? this.currentSelectedWorkAssignmentRecord.stepOrderSub : 0,
-            "whoModifiedStep":           this.userData.loginId,
-            "fromSfeDashboard":          true
+            "whoModifiedStep":           this.userData.loginId
             // "operatorData":  this.selectedRow
         };
         this.sfedashboardService.saveSfeOperator(request).then(data => {
