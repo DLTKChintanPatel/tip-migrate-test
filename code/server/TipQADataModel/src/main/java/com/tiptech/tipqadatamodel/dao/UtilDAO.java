@@ -1,4 +1,4 @@
-// LINT_TAG CDC857DE779737AF0BA47C52BEA56C4715B32AA0985340FFA156DEFB666425FB
+// LINT_TAG 522AFE49E27E37EA4D665452B17EF5819369FB0D2B0226D2338B2D0647374D56
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -381,7 +381,7 @@ public class UtilDAO extends BaseDAO {
     }
 
     void getApprovalGrpToSuppRelSql(String loginid, StringBuilder sql, boolean siteCodeActivated, String businessUnit) {
-        sql.append("(SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GROUP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
+        sql.append("(SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GRP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
         sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER\n");
         if(siteCodeActivated) {
             sql.append("AND A.SITE_CODE = B.SITE_CODE \n");

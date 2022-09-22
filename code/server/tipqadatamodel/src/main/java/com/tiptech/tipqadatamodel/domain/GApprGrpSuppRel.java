@@ -1,13 +1,10 @@
-// LINT_TAG 8CBC1C6586476E6FC53369B3626DDD535FFCC24AB476CE8F1ED1C20B6BB1C04F
+// LINT_TAG 764050091454845D79AF020AAED9ED5CCE0192A2A2D459C9CEF3791E069D72E0
 package com.tiptech.tipqadatamodel.domain;
 
-import javax.persistence.CascadeType;
-import javax.persistence.ManyToMany;
 import java.util.Date;
 
-public class GApprGroupSuppRel {
-    private long gApprGroupSuppRelPk;
-    @ManyToMany(cascade = CascadeType.ALL)
+public class GApprGrpSuppRel {
+    private long gApprGrpSuppRelPk;
     private String approvalGroup;
     private String supplierNumber;
     private String siteCode;
@@ -15,12 +12,12 @@ public class GApprGroupSuppRel {
     private Date dateModified;
     private String whoModified;
 
-    public long getgApprGroupSuppRelPk() {
-        return gApprGroupSuppRelPk;
+    public long getgApprGrpSuppRelPk() {
+        return gApprGrpSuppRelPk;
     }
 
-    public void setgApprGroupSuppRelPk(long gApprGroupSuppRelPk) {
-        this.gApprGroupSuppRelPk = gApprGroupSuppRelPk;
+    public void setgApprGrpSuppRelPk(long gApprGrpSuppRelPk) {
+        this.gApprGrpSuppRelPk = gApprGrpSuppRelPk;
     }
 
     public String getApprovalGroup() {

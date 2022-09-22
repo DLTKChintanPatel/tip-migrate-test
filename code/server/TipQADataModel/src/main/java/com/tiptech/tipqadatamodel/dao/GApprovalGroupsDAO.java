@@ -1,4 +1,4 @@
-// LINT_TAG DA116E408A86C48B14EF284475118EC86614613C6384EB56C61F347F3032D5A4
+// LINT_TAG 2AA309D8C0CEC3B87D158ACCDF494B37868947BC31D7D61708311371A5085F4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GApprGroupSuppRel;
-import com.tiptech.tipqadatamodel.domain.GApprGroupSuppRelAudit;
+import com.tiptech.tipqadatamodel.domain.GApprGrpSuppRel;
+import com.tiptech.tipqadatamodel.domain.GApprGrpSuppRelAudit;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelDTO;
@@ -113,9 +113,9 @@ public class GApprovalGroupsDAO extends BaseDAO{
             sb.append("G_APPR_GROUPS.SEND_REMINDER_EMAIL,\n");
             sb.append("G_APPR_GROUPS.TM_EMAIL_USER\n");
             sb.append("from G_APPR_GROUPS\n");
-            sb.append("Left Join G_APPR_GROUP_SUPP_REL\n");
-            sb.append("on G_APPR_GROUPS.APPROVAL_GROUP = G_APPR_GROUP_SUPP_REL.APPROVAL_GROUP\n");
-            sb.append("and G_APPR_GROUPS.BUSINESS_UNIT=G_APPR_GROUP_SUPP_REL.BUSINESS_UNIT\n");
+            sb.append("Left Join G_APPR_GRP_SUPP_REL\n");
+            sb.append("on G_APPR_GROUPS.APPROVAL_GROUP = G_APPR_GRP_SUPP_REL.APPROVAL_GROUP\n");
+            sb.append("and G_APPR_GROUPS.BUSINESS_UNIT=G_APPR_GRP_SUPP_REL.BUSINESS_UNIT\n");
             sb.append("Where (1=1)\n");
 
             if (!StringHelper.isNullorEmpty(approvalGroup)) {
@@ -150,17 +150,17 @@ public class GApprovalGroupsDAO extends BaseDAO{
 
             if (!StringHelper.isNullorEmpty(supplierNumber)) {
                 if (supplierNumber.contains("%") || supplierNumber.contains("_")) {
-                    sb.append("And G_APPR_GROUP_SUPP_REL.SUPPLIER_NUMBER Like (:supplierNumber)\n");
+                    sb.append("And G_APPR_GRP_SUPP_REL.SUPPLIER_NUMBER Like (:supplierNumber)\n");
                 } else {
-                    sb.append("And G_APPR_GROUP_SUPP_REL.SUPPLIER_NUMBER = :supplierNumber\n");
+                    sb.append("And G_APPR_GRP_SUPP_REL.SUPPLIER_NUMBER = :supplierNumber\n");
                 }
             }
 
             if (!StringHelper.isNullorEmpty(siteCode)) {
                 if (siteCode.contains("%") || siteCode.contains("_")) {
-                    sb.append("And G_APPR_GROUP_SUPP_REL.SITE_CODE Like (:siteCode)\n");
+                    sb.append("And G_APPR_GRP_SUPP_REL.SITE_CODE Like (:siteCode)\n");
                 } else {
-                    sb.append("And G_APPR_GROUP_SUPP_REL.SITE_CODE = (:siteCode)\n");
+                    sb.append("And G_APPR_GRP_SUPP_REL.SITE_CODE = (:siteCode)\n");
                 }
             }
             Session session = sessionFactory.getCurrentSession();
@@ -253,23 +253,23 @@ public class GApprovalGroupsDAO extends BaseDAO{
         return apprGroupsToLoginRels;
     }
 
-    public boolean addOrDeleteApprGrSuppRel(List<GApprGroupSuppRel> gApprGroupSuppRelList,boolean isDelete) throws Exception {
+    public boolean addOrDeleteApprGrSuppRel(List<GApprGrpSuppRel> gApprGrpSuppRelList,boolean isDelete) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            for (GApprGroupSuppRel apprGroupSuppRel : gApprGroupSuppRelList) {
+            for (GApprGrpSuppRel apprGroupSuppRel : gApprGrpSuppRelList) {
                 if(isDelete) {
                     session.delete(apprGroupSuppRel);
                 } else {
                     session.save(apprGroupSuppRel);
                 }
-                GApprGroupSuppRelAudit gApprGroupSuppRelAudit = new GApprGroupSuppRelAudit();
-                PropertyHelper.copyProperties(apprGroupSuppRel,gApprGroupSuppRelAudit);
-                gApprGroupSuppRelAudit.setgApprGroupSuppRelAuditPk(0L);
-                gApprGroupSuppRelAudit.setRecordStatus(isDelete ? "REMOVED" : "ADDED");
-                session.save(gApprGroupSuppRelAudit);
+                GApprGrpSuppRelAudit gApprGrpSuppRelAudit = new GApprGrpSuppRelAudit();
+                PropertyHelper.copyProperties(apprGroupSuppRel,gApprGrpSuppRelAudit);
+                gApprGrpSuppRelAudit.setgApprGrpSuppRelAuditPk(0L);
+                gApprGrpSuppRelAudit.setRecordStatus(isDelete ? "REMOVED" : "ADDED");
+                session.save(gApprGrpSuppRelAudit);
             }
             tx.commit();
         } catch (Throwable e) {
@@ -286,19 +286,19 @@ public class GApprovalGroupsDAO extends BaseDAO{
         return true;
     }
 
-    public GApprGroupSuppRel getGApprGroupSuppRelByPk(long gApprGroupSuppRelPk) {
+    public GApprGrpSuppRel getGApprGrpSuppRelByPk(long gApprGrpSuppRelPk) {
         List<QueryCondition> criteriaList = new ArrayList<>();
-        criteriaList.add(new QueryCondition(ConditionType.EQ, "gApprGroupSuppRelPk", gApprGroupSuppRelPk));
-        return querySingle(GApprGroupSuppRel.class, criteriaList);
+        criteriaList.add(new QueryCondition(ConditionType.EQ, "gApprGrpSuppRelPk", gApprGrpSuppRelPk));
+        return querySingle(GApprGrpSuppRel.class, criteriaList);
     }
 
     public List<ApprovalGroupSuppRelDTO> getApprGroupSuppAccessList(
             String approvalGroup, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT AGSR.G_APPR_GROUP_SUPP_REL_PK, AGSR.SUPPLIER_NUMBER, GV.V_NAME, ");
+        sql.append(" SELECT AGSR.G_APPR_GRP_SUPP_REL_PK, AGSR.SUPPLIER_NUMBER, GV.V_NAME, ");
         sql.append(" AGSR.SITE_CODE, AGSR.WHO_MODIFIED, AGSR.DATE_MODIFIED ");
-        sql.append(" FROM G_APPR_GROUP_SUPP_REL AGSR ");
+        sql.append(" FROM G_APPR_GRP_SUPP_REL AGSR ");
         sql.append(" LEFT JOIN G_VENDOR GV ON (AGSR.SUPPLIER_NUMBER = GV.V_NUMBER) ");
         sql.append(" AND (GV.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append(" WHERE AGSR.APPROVAL_GROUP = :approvalGroup ");
@@ -327,9 +327,9 @@ public class GApprovalGroupsDAO extends BaseDAO{
             String approvalGroup, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT AGSRA.G_APPR_GROUP_SUPP_REL_AUDIT_PK, AGSRA.SUPPLIER_NUMBER, GV.V_NAME, ");
+        sql.append(" SELECT AGSRA.G_APPR_GRP_SUPP_REL_AUDIT_PK, AGSRA.SUPPLIER_NUMBER, GV.V_NAME, ");
         sql.append(" AGSRA.SITE_CODE, AGSRA.WHO_MODIFIED, AGSRA.DATE_MODIFIED, AGSRA.RECORD_STATUS ");
-        sql.append(" FROM G_APPR_GROUP_SUPP_REL_AUDIT AGSRA ");
+        sql.append(" FROM G_APPR_GRP_SUPP_REL_AUDIT AGSRA ");
         sql.append(" LEFT JOIN G_VENDOR GV ON (AGSRA.SUPPLIER_NUMBER = GV.V_NUMBER) ");
         sql.append(" AND (GV.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append(" WHERE AGSRA.APPROVAL_GROUP = :approvalGroup ");
