@@ -1,3 +1,4 @@
+// LINT_TAG A579D8EC218C7E8A3CE73F5C2FA601853512E3ACD66B21487CB59A441022B909
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -9,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;

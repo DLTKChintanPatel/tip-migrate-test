@@ -1,4 +1,4 @@
-// LINT_TAG 3737CA78DA4E79C56242651A841D1656C8714624EA386C158774B1405EA906B0
+// LINT_TAG F260A8BF953819BDA65463DEF454CA93E2060E86D2AB566C16DC2A04F62E934
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ public class TcCreateResponseDTO extends BaseDTO{
     private boolean askToContinue;
     private List<SnBomUpper> snBomUpperList;
     private String ulPartRev;
+    private List<SerialDTO> assignedTransectionList;
 
     public List<SnUpperLevel> getSnUpperLevelList() {
         return snUpperLevelList;
@@ -79,5 +80,12 @@ public class TcCreateResponseDTO extends BaseDTO{
     public void setReceiverSerialNumberList(List<RiTransactDTO> receiverSerialNumberList) {
         this.receiverSerialNumberList = receiverSerialNumberList;
     }
-    
+
+    public List<SerialDTO> getAssignedTransectionList() {
+        return assignedTransectionList;
+    }
+
+    public void setAssignedTransectionList(List<SerialDTO> assignedTransectionList) {
+        this.assignedTransectionList = assignedTransectionList;
+    }
 }

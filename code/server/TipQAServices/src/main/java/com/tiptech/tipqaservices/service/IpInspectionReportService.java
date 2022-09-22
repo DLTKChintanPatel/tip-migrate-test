@@ -1,4 +1,4 @@
-// LINT_TAG B6F8D265DA2D0A1C7B5A5406099533412B1B46239A23032AA55FEEFD64B37818
+// LINT_TAG 231C00A396D78ADC1EA6B1AF617C38AC69D533344857AB7162081F7DF7B847D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -24,7 +24,7 @@ import com.tiptech.tipqaservices.dto.IpAbbreviatedCriteriaDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.dto.SerialDTO;
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
