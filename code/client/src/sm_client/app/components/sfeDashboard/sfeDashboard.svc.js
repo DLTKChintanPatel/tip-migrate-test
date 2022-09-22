@@ -1,4 +1,4 @@
-// LINT_TAG FD1FE2EE6E9BCBE8E5764CD95C1374764EC21008A4A027445B51868301C2AD36
+// LINT_TAG D23E9DE52422570AABFF8D6EC37C7ED744468A3F9351091EDAC906C258E8C8F5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -402,14 +402,14 @@ class SfeDashboardService  {
                 },
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCode',
-                "caption":      lang.OPERATION_CODE
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
             },
             {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang.PART_NUMBER,
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
             },
             {
                 "alignment":    'center',
@@ -435,50 +435,50 @@ class SfeDashboardService  {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'skillsRequired',
-                "caption":      lang.SKILLS_REQUIRED,
+                "alignment": 'center',
+                "dataField": 'skillsRequired',
+                "caption":   lang.SKILLS_REQUIRED,
             },
             {
-                "alignment":    'center',
-                "dataField":    'workCenter',
-                "caption":      lang.WORK_CENTER
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateCompletionSchedule',
-                "dataType":     'date',
-                "caption":      lang.DATE_COMPLETION_SCHEDULED
+                "alignment": 'center',
+                "dataField": 'dateCompletionSchedule',
+                "dataType":  'date',
+                "caption":   lang.DATE_COMPLETION_SCHEDULED
             },
             {
-                "alignment":    'center',
-                "dataField":    'sfePriority',
-                "caption":      lang.SFE_PRIORITY
+                "alignment": 'center',
+                "dataField": 'sfePriority',
+                "caption":   lang.SFE_PRIORITY
             },
             {
-                "alignment":    'center',
-                "dataField":    'orderQty',
-                "caption":      lang.ORDER_QTY
+                "alignment": 'center',
+                "dataField": 'orderQty',
+                "caption":   lang.ORDER_QTY
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrderDesc',
-                "caption":      lang.STEP_ORDER_DESC
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   lang.STEP_ORDER_DESC
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrder',
-                "caption":      lang.STEP_ORDER
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrderSub',
-                "caption":      lang.STEP_ORDER_SUB
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.STEP_ORDER_SUB
             },
             {
-                "alignment":    'center',
-                "dataField":    'prioritySequence',
-                "caption":      lang.PRIORITY_SEQUENCE
+                "alignment": 'center',
+                "dataField": 'prioritySequence',
+                "caption":   lang.PRIORITY_SEQUENCE
             }
 
         ];
