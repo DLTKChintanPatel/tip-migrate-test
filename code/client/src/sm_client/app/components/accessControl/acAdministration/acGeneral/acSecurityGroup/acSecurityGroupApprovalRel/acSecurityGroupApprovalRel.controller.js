@@ -1,4 +1,4 @@
-// LINT_TAG 2B2054DC03C4FC5C9B93199C35553FA5D384B50A053069BF8B7C04B6FB6D32BB
+// LINT_TAG EA1C62FB8714FDCFEF5C0706D9B7D48EF20791C6B9D80479C11E32FC4F3BBB8B
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -391,6 +391,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
 
         this.gridKey.approvalGroup = data.apprGrp;
         this.gridKey.approvalGroupDesc = data.groupName;
+        this.gridKey.origBusinessUnit = data.businessUnit;
         this.gridKey.businessUnit = this.userData.businessUnit;
         this.gridKey.whoModified = this.userData.loginId;
         this.gridKey.dateRevised = this.getCurrentDate();

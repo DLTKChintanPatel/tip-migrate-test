@@ -1,4 +1,4 @@
-// LINT_TAG DD40AB0037E9DF79C3B26E04C0C3654D763F83BA1E4C77847AF3E0B976F832FE
+// LINT_TAG 2BD8EF56965B6000B7499AFA6547E146026B1447C1D2F988F27AC077109356B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -628,6 +628,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.domain.currentSelectedRelation.taskCode = data[0].taskCode;
             this.domain.currentSelectedRelation.taskDesc = data[0].taskDesc;
             this.domain.currentSelectedRelation.header = data[0].header;
+            this.domain.currentSelectedRelation.origBusinessUnit = data[0].businessUnit;
             if (data[0].attachGrpTaskPlan) {
                 var copyAttachmentsDTO = {
                     "copyFromAttachmentDTO": {},

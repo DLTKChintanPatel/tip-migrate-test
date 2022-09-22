@@ -1,4 +1,4 @@
-// LINT_TAG AC56041E4211650B5F0F0E4D3C9782851002A99EB229286DCD0D5BC557E1FF67
+// LINT_TAG C9ACC24E33D84935A2519B86A09388C6B321F92C1FD67C110B48EA2233BE512D
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -729,6 +729,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 } );
             }
             this.LocationGridkey.businessUnit = this.userData.businessUnit;
+            this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.domain.taskCodeDataEdited = true;
         }
     }
