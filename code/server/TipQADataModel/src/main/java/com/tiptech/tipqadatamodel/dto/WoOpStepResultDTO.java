@@ -1,4 +1,4 @@
-// LINT_TAG 80551B41A6F7F0747C301ECCD2B5DA0A90C93D8B797272E91922011779B224B5
+// LINT_TAG F4413A66356A6E7B9CEF95563A053E856EE0C446957721A20993192FF807BEA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,7 +135,7 @@ public class WoOpStepResultDTO {
         this.preventIfPriorIncomplete = ((element[46] != null) ? ((String)element[46]) : "F");
         this.GOperationHistPk = element[47] == null ? null : ((BigDecimal) element[47]).longValue();
         //not seeing this set anywhere
-        //this.operator = (String) element[48];
+        this.operator = (String) element[48];
     }
 
     public long getGWorkOrderOperStepsPk() {
