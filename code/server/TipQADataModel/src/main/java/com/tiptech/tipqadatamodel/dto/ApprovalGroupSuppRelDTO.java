@@ -1,4 +1,4 @@
-// LINT_TAG 5F54E5F66327BA43FD0CFA40EBD65BEC91C7D1C146582F5FDA7BE3F342FDEE8
+// LINT_TAG FD6544EB24746A6D2D07FAACB3CF10FE6CE0F72BAC8D0E37FF1DB857D1607D0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 public class ApprovalGroupSuppRelDTO {
-    private Long gApprGroupSuppRelPk;
+    private Long gApprGrpSuppRelPk;
     private String supplierNumber;
     private String supplierName;
     private String siteCode;
@@ -22,7 +22,7 @@ public class ApprovalGroupSuppRelDTO {
 
     public ApprovalGroupSuppRelDTO(Object[] approvalGroupSupplierSingleResult) {
         int indx = 0;
-        this.gApprGroupSuppRelPk = ((BigDecimal) approvalGroupSupplierSingleResult[indx++]).longValue();
+        this.gApprGrpSuppRelPk = ((BigDecimal) approvalGroupSupplierSingleResult[indx++]).longValue();
         this.supplierNumber = (String) approvalGroupSupplierSingleResult[indx++];
         this.supplierName = (String) approvalGroupSupplierSingleResult[indx++];
         this.siteCode = (String) approvalGroupSupplierSingleResult[indx++];
@@ -33,12 +33,12 @@ public class ApprovalGroupSuppRelDTO {
         }
     }
 
-    public Long getgApprGroupSuppRelPk() {
-        return gApprGroupSuppRelPk;
+    public Long getgApprGrpSuppRelPk() {
+        return gApprGrpSuppRelPk;
     }
 
-    public void setgApprGroupSuppRelPk(Long gApprGroupSuppRelPk) {
-        this.gApprGroupSuppRelPk = gApprGroupSuppRelPk;
+    public void setgApprGrpSuppRelPk(Long gApprGrpSuppRelPk) {
+        this.gApprGrpSuppRelPk = gApprGrpSuppRelPk;
     }
 
     public String getSupplierNumber() {

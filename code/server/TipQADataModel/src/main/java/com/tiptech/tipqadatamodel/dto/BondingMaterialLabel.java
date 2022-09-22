@@ -1,4 +1,4 @@
-// LINT_TAG BF83321C58570B2E87CBFF2292257920F9A1732B6DDCE9FC7BA0E6BCDACBBD9F
+// LINT_TAG 5D0D60FD30BD697C023ACE2BEA0F69BA2917DF459A373B9EE1E1C0CE9EDEF65E
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -33,7 +33,7 @@ public class BondingMaterialLabel {
     private String roomLifeMinutes;
     private String materialHandlingMinutes;
     private String accumulatedTime;
-    private String stockRoomLocation;
+    private String locationCode;
     private String transactionSN;
     private String comments;
     
@@ -328,11 +328,11 @@ public class BondingMaterialLabel {
         this.comments = comments;
     }
 
-    public String getStockRoomLocation() {
-        return stockRoomLocation;
+    public String getLocationCode() {
+        return locationCode;
     }
 
-    public void setStockRoomLocation(String stockRoomLocation) {
-        this.stockRoomLocation = stockRoomLocation;
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
     }
 }

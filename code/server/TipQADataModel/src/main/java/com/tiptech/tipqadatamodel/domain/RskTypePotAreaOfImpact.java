@@ -1,4 +1,4 @@
-// LINT_TAG 5649597D11BD879867844EF9C6FFCE2372ACD9EFEF5B1DE238E7173C02B4E96D
+// LINT_TAG 4F429787DB3B3CD18EC1C0A2714B177CDDB81CB6D962BEAFF68491B0E319BF52
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -7,6 +7,7 @@ public class RskTypePotAreaOfImpact extends DomainBase {
     private String rskType;
     private String potentialAreasOfImpactName;
     private String businessUnit;
+    private String origBusinessUnit;
 
     public long getRskTypePotAreaOfImpactPk() {
         return rskTypePotAreaOfImpactPk;
@@ -38,5 +39,13 @@ public class RskTypePotAreaOfImpact extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

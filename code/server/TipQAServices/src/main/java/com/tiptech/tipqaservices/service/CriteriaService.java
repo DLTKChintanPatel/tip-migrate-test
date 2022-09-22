@@ -1,4 +1,4 @@
-// LINT_TAG D2B6A29828A37A5392389051FC2D39875ADA1195B745C103C8A86D91AFE7B61C
+// LINT_TAG 875105C522423978C2BB37E42D9FCBE3D5956E6D1D71900ED153A6C858C0BA0A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -132,16 +132,15 @@ public class CriteriaService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<IpCommToCrit> existingCriteria = criteriaDAO.getIpCommtoCritList(request.getCommRefNum(), request.getCritCode(), request.getWarehouse(), businessUnitList);
-        if((request.isIsNew() && existingCriteria.size() > 0  && "A".equals(existingCriteria.get(0).getrStatus())) || existingCriteria.size() > 1 ){
+        if((existingCriteria.size() > 0  && "A".equals(existingCriteria.get(0).getrStatus()) &&
+                existingCriteria.get(0).getIpCommToCritPk() != request.getIpCommToCritPk()) || existingCriteria.size() > 1 ){
             response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
             return response;
         }
-        if(request.isIsNew()){
-            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCritCode(), businessUnitList);
-            if(!critExists){
-                response.setMessage("INVALID_CRITERIA");
-                return response;
-            }
+        boolean critExists = criteriaDAO.commonCriteriaExists(request.getCritCode(), businessUnitList);
+        if(!critExists){
+            response.setMessage("INVALID_CRITERIA");
+            return response;
         }
         if(!StringHelper.isNullorEmpty(request.getOperationCode())){
             if(request.getOperationCode().contains("%")){
@@ -164,8 +163,15 @@ public class CriteriaService {
         IpCommToCrit ipCommToCrit = new IpCommToCrit();
         IpCommToCritExt ipCommToCritExt = new IpCommToCritExt();
         BeanUtils.copyProperties(request, ipCommToCrit);
-        if(request.isIsNew() && existingCriteria.size() > 0 && "I".equals(existingCriteria.get(0).getrStatus())) {
+        if(existingCriteria.size() > 0 && "I".equals(existingCriteria.get(0).getrStatus())) {
             ipCommToCrit.setIpCommToCritPk(existingCriteria.get(0).getIpCommToCritPk());
+            if(!request.isIsNew()) {
+                ipCommToCritExt.setIpCommToCritPk(request.getIpCommToCritPk());
+                ipCommToCritExt.setrStatus("I");
+                ipCommToCritExt.setRevisedBy(request.getLoginId());
+                ipCommToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
+                criteriaDAO.saveOrUpdate(ipCommToCritExt);
+            }
         }
         criteriaDAO.saveOrUpdate(ipCommToCrit);
 

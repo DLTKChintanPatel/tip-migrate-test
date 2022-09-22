@@ -1,4 +1,4 @@
-// LINT_TAG FBEA30BC2B4BF408FB6BF3AFA0DB658C1E4E50B70072B6C22EC2CB024C76E4C9
+// LINT_TAG 23638861FA65F1AA7F8C4F34249D3DDEA9D064DDF7E22DC16D4BD31ACE6E82FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeExt;
 import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
@@ -26,7 +28,6 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -43,9 +44,8 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
-import java.math.BigDecimal;
+import javax.persistence.criteria.Subquery;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -361,33 +361,17 @@ public class NcTypeDAO extends BaseDAO {
     }
     
     public List<TaskPlanTemplateForNcTypeDTO> getTaskPlanTemplateListForNcType(String typeCode, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(2048);
-        
-        sql.append("SELECT TE.NC_TYPE_TASK_PLAN_TEMPLATE_PK, TE.NC_TYPE, TE.TEMPLATE_NAME, TE.DISPOSITION, TE.BUSINESS_UNIT,");
-        sql.append(" TE.WHO_MODIFIED, TE.DATE_MODIFIED");
-        sql.append(" FROM NC_TYPE_TASK_PLAN_TEMPLATE TE");
-        sql.append(" WHERE TE.NC_TYPE = :ncType AND TE.BUSINESS_UNIT IN (:businessUnits)");
-        
         Session session = sessionFactory.getCurrentSession();
-        List<TaskPlanTemplateForNcTypeDTO> response = new ArrayList<>();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("ncType", typeCode);
-        query.setParameterList("businessUnits", businessUnits);
-        
-        List<Object[]> relations = query.list();
-        for(Object[] relation : relations) {
-            TaskPlanTemplateForNcTypeDTO dto = new TaskPlanTemplateForNcTypeDTO();
-            dto.setNcTypeTaskPlanTemplatePk((BigDecimal)relation[0]);
-            dto.setNcType((String)relation[1]);
-            dto.setTemplateName((String)relation[2]);
-            dto.setDisposition((String)relation[3]);
-            dto.setBusinessUnit((String)relation[4]);
-            dto.setWhoModified((String)relation[5]);
-            dto.setDateModified((Date)relation[6]);
-            response.add(dto);
-        }
-        
-        return response;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TaskPlanTemplateForNcTypeDTO> criteria = builder.createQuery(TaskPlanTemplateForNcTypeDTO.class);
+        Root<NcTypeTaskPlanTemplate> root = criteria.from(NcTypeTaskPlanTemplate.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("ncType"), typeCode));
+
+        criteria.multiselect(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).getResultList();
     }
     
     public void updateSaveNcApproval(NcApprovals ncApproval, Boolean isNewRecord) throws Exception{
@@ -449,6 +433,7 @@ public class NcTypeDAO extends BaseDAO {
                 actualRelation.setBusinessUnit(relation.getBusinessUnit());
                 actualRelation.setWhoModified(relation.getWhoModified());
                 actualRelation.setDateModified(relation.getDateModified());
+                actualRelation.setOrigBusinessUnit(relation.getOrigBusinessUnit());
                 session.save(actualRelation);
             }
             else{
@@ -460,6 +445,7 @@ public class NcTypeDAO extends BaseDAO {
                     actualRelation.setTemplateName(relation.getTemplateName());
                     actualRelation.setWhoModified(relation.getWhoModified());
                     actualRelation.setDateModified(relation.getDateModified());
+                    actualRelation.setOrigBusinessUnit(relation.getOrigBusinessUnit());
                     session.update(actualRelation);
                 }
             }
@@ -1067,33 +1053,29 @@ public class NcTypeDAO extends BaseDAO {
     }
     
     public List<caRelationDTO> getNcTypeCaRelation(List<String> businessUnitList, String ncType) throws Exception{
-        List<caRelationDTO> response = new ArrayList<>();
-        StringBuilder sb = new StringBuilder(2048);
-        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
-                    " FROM  CA_TYPE_HIST ca \n" +
-                    " INNER JOIN  \n" +
-                    "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
-                    "     FROM CA_TYPE_HIST \n" +
-                    "     WHERE BUSINESS_UNIT in :businessUnitList \n"+
-                    "     GROUP BY TYPE ) cc \n" +
-                    " ON ca.TYPE = cc.TYPE \n" +
-                    " AND ca.TYPE_REV = cc.max_rev \n" +
-                    " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
-                    " AND ca.TYPE IN ( SELECT CA_TYPE FROM NC_TYPE_CA_TYPE_REL WHERE NC_TYPE = :ncType AND BUSINESS_UNIT in :businessUnitList) \n" );
-        
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("ncType", ncType);
-        query.setParameterList("businessUnitList", businessUnitList);
-        List<Object[]> queryResponse = query.list();
-        for (Object item[] : queryResponse) {
-            caRelationDTO temp = new caRelationDTO();
-            temp.setType((String) item[0]);
-            temp.setTypeDesc((String) item[1]);
-            temp.setBusinessUnit((String) item[2]);
-            response.add(temp);
-        }
-        return response;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<caRelationDTO> criteria = builder.createQuery(caRelationDTO.class);
+        Root<NcTypeCaTypeRel> ncTypeCaTypeRelRoot = criteria.from(NcTypeCaTypeRel.class);
+        Root<CaTypeHist> caTypeHistRoot = criteria.from(CaTypeHist.class);
+        Subquery<Integer> subQuery = criteria.subquery(Integer.class);
+        Root<CaTypeHist> subCaTypeHistRoot = subQuery.from(CaTypeHist.class);
+
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subCaTypeHistRoot.get("type"), caTypeHistRoot.get("type")));
+        subPredicates.add(builder.equal(subCaTypeHistRoot.get("businessUnit"), caTypeHistRoot.get("businessUnit")));
+        subQuery.select(builder.max(subCaTypeHistRoot.get("typeRev"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(ncTypeCaTypeRelRoot.get("ncType"), ncType));
+        predicates.add(builder.in(ncTypeCaTypeRelRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(ncTypeCaTypeRelRoot.get("caType"), caTypeHistRoot.get("type")));
+        predicates.add(builder.equal(ncTypeCaTypeRelRoot.get("origBusinessUnit"), caTypeHistRoot.get("businessUnit")));
+        predicates.add(builder.equal(caTypeHistRoot.get("typeRev"), subQuery));
+
+        criteria.multiselect(ncTypeCaTypeRelRoot, caTypeHistRoot.get("typeDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
     }
     
     public void deleteNcTypeCaRelation(String ncType, String businessUnit,Session session){  
@@ -1103,17 +1085,6 @@ public class NcTypeDAO extends BaseDAO {
                     " AND BUSINESS_UNIT = :businessUnit \n" );
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("ncType", ncType);
-        query.setParameter("businessUnit", businessUnit);
-        query.executeUpdate();
-    }
-    
-    public void insertNcTypeCaRelation(String ncType, String caType, String businessUnit,Session session){  
-        StringBuilder sb = new StringBuilder(2048);
-        sb.append(  " INSERT INTO NC_TYPE_CA_TYPE_REL (NC_TYPE, CA_TYPE, BUSINESS_UNIT)  \n" +
-                    " VALUES ( :ncType , :caType , :businessUnit) \n");
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("ncType", ncType);
-        query.setParameter("caType", caType);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
     }
@@ -1428,13 +1399,13 @@ public class NcTypeDAO extends BaseDAO {
         return recordMap;
     }
 
-    public <T> void deleteNcTypeRelations(List<String> businessUnitList, String ncType, String typeField, Class<T> className) {
+    public <T> void deleteNcTypeRelations(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, typeField, ncType));
+            conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
             List<T> relations = queryList(className, conditions, session);
             if (relations != null && !relations.isEmpty()) {

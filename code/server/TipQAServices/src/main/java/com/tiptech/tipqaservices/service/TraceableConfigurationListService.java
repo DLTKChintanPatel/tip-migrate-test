@@ -1,4 +1,4 @@
-// LINT_TAG F7FCE3C3FD641279734C993433CDF07D034EF7B463E4639F7283C001705D4027
+// LINT_TAG A62D7155B784E67AF5761665D010C19DD8F6C2F09E94A45F521544B94EE4F25E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -739,7 +739,7 @@ public class TraceableConfigurationListService {
         String workOrder = !isNullorEmpty(request.getWorkOrder()) ? request.getWorkOrder() : snSetup.getSubstWorkOrder();
         GItemMaster item = itemDAO.getItemMaster(request.getPartNumber(), buList);
         //Check if Work Order is exist; if not then do else
-        if(!"P".equals(item.getItemType())) {
+        if(item != null && !"P".equals(item.getItemType())) {
 
             // Get the SN_BOM_UPPER_LEVEL List
             List<SnBomUpper> bomUpperLevelList;
@@ -1516,6 +1516,8 @@ public class TraceableConfigurationListService {
         }
         imMaterialAllocation.setDateModified(now);
         imMaterialAllocation.setImMaterialAllocationPk(0);
+        imMaterialAllocation.setShelfLifeExpirationDate(newSnLowerLevel.getSnLowerLevelExt().getShelfLifeExpiration());
+        imMaterialAllocation.setShelfLifeWipExpirationDate(newSnLowerLevel.getSnLowerLevelExt().getShelfLifeWipExpiration());
         Date curDate = dateUtils.getCurrentUTCDate();
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, newSnLowerLevel.getLlPartNumber(), imMaterialAllocation.getInventoryItemNumber(), null);
         if(isNull(inventory)) {
@@ -1543,6 +1545,8 @@ public class TraceableConfigurationListService {
         ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(oldSnLowerLevelPk);
         if(imMaterialAllocation != null && !isNull(imMaterialAllocation)) {
             imMaterialAllocation.setSnLowerLevelPk(snLowerLevel.getSnLowerLevelPk());
+            imMaterialAllocation.setShelfLifeExpirationDate(snLowerLevel.getSnLowerLevelExt().getShelfLifeExpiration());
+            imMaterialAllocation.setShelfLifeWipExpirationDate(snLowerLevel.getSnLowerLevelExt().getShelfLifeWipExpiration());
             tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
         }
     }
@@ -4750,11 +4754,11 @@ public class TraceableConfigurationListService {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(requestDTO.getWorkOrder(), requestDTO.getInventoryItemNumber(), requestDTO.getLotCode(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());
         } else if (requestDTO.getUlsn() != 0) {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), busUnit, businessUnits, requestDTO.getrStatus());
-        } else if (requestDTO.getReceiverNumber() != null) {
+        } else if (requestDTO.getReceiverNumber() != null || requestDTO.getIpsn() != null) {
             if (requestDTO.getLotCode() != null || requestDTO.getDateCode() != null || requestDTO.getHeatCode() != null || requestDTO.getTraceCode() != null) {
-                snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumberAndOthers(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits,
+                snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumberOrOtherCodes(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits,
                         requestDTO.getrStatus(), requestDTO.getLotCode(), requestDTO.getDateCode(), requestDTO.getHeatCode(), requestDTO.getTraceCode());
-            } else {
+            } else if (requestDTO.getReceiverNumber() != null) {
                 snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumber(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());
             }
         } else if (requestDTO.getWorkOrder() != null && requestDTO.getPartNumber() !=/**/ null) {

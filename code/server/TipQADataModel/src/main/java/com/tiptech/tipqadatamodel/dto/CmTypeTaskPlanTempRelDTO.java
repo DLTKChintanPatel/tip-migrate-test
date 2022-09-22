@@ -1,4 +1,4 @@
-// LINT_TAG 41E627DA2B4CA28E43776739F010B06F0415215EE181E2A4C114A0953EA03F40
+// LINT_TAG 1314A8B785F5EF33202FBC11C18E9B7F97E4B2605B56EABFDD75E05E10C0383A
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -9,6 +9,7 @@ public class CmTypeTaskPlanTempRelDTO extends BaseDTO {
     private String templateName;
     private String templateDesc;
     private String businessUnit;
+    private String origBusinessUnit;
 
     public CmTypeTaskPlanTempRelDTO() {
 
@@ -21,6 +22,8 @@ public class CmTypeTaskPlanTempRelDTO extends BaseDTO {
         this.templateDesc = (String) element[i++];
         this.businessUnit = (String) element[i++];
         this.cmTypeTaskPlanTmpltPk = (element[i] != null) ? ((BigDecimal) element[i]).longValue() : 0;
+        i++;
+        this.origBusinessUnit = (String) element[i];
     }
 
     public long getCmTypeTaskPlanTmpltPk() {
@@ -61,5 +64,13 @@ public class CmTypeTaskPlanTempRelDTO extends BaseDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

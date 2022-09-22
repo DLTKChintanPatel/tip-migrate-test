@@ -1,4 +1,4 @@
-// LINT_TAG E276DE6CC5C6B280709099A31503BFAD8D24CF0C84830C0B6499B1CE65CCB90D
+// LINT_TAG DF879C441DEBC5EA72DCBCE32FF173343B10B5B1CEB7AC8B7616AED9FEFE3AA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ public class CaTaskPlanTemplateLowerDTO {
     private Date dateModified;
     private Long taskSequence;
     private String assignTo;
+    private String origBusinessUnit;
     
     //CA Memo Text
     private long caMemoTextPk;
@@ -184,8 +185,14 @@ public class CaTaskPlanTemplateLowerDTO {
     public void setAssignTo(String assignTo) {
         this.assignTo = assignTo;
     }
-    
-    
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 
     @Override
     public String toString() {

@@ -1,19 +1,20 @@
-	/*
+/*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
-    mods by: Noah Ratzburg
-       date: 09/20/2022
+    mods by: Enosis
+       date: 09/22/2022
    versions: 10.0.0.17
-      issue: TWJ-8319
-       desc: ALLOW_CLOCK_OFF_OTHER_USER no longer allowed to be T when ALLOW_VIEW_ALL_WORK_ORDER_TIME is F.
-			 Updating fields accordingly.
+      issue: TWJ-8496
+       desc: Add new column PRVNT_NON_HOST_STEP_LABOR_CHRG in G_BUSINESS_UNIT_EXT table
 */
 
 DECLARE 
 	filename VARCHAR(10);
 	res NUMBER;
+	column_exists EXCEPTION;
+	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o220920a';
+  filename := 'm220922d';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
@@ -27,12 +28,10 @@ BEGIN
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
 		BEGIN
-			execute immediate 'UPDATE 
-			SFE_PWADMIN
-		SET
-			SFE_PWADMIN.ALLOW_CLOCK_OFF_OTHER_USER=''F''
-		WHERE
-			SFE_PWADMIN.ALLOW_VIEW_ALL_WORK_ORDER_TIME=''F''';
+			execute immediate 'ALTER TABLE G_BUSINESS_UNIT_EXT ADD PRVNT_NON_HOST_STEP_LABOR_CHRG VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+		EXCEPTION
+		  WHEN column_exists THEN
+			NULL;
 		END;
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again

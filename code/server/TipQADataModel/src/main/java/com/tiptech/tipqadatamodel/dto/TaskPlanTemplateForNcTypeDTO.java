@@ -1,4 +1,4 @@
-// LINT_TAG AAFC641C37B97664158DA8C678CFCD92F58F28A31C26A59943F39786204F8E7D
+// LINT_TAG EF45C519E4A649134D678AB0529B0A16D920F3E14671CD138078A40FA76550DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,11 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import org.springframework.beans.BeanUtils;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -30,6 +33,14 @@ public class TaskPlanTemplateForNcTypeDTO {
     private String isDelete;
     private String isNew;
     private String isEdited;
+    private String origBusinessUnit;
+    
+    public TaskPlanTemplateForNcTypeDTO() {}
+    
+    public TaskPlanTemplateForNcTypeDTO(NcTypeTaskPlanTemplate ncTypeTaskPlanTemplate) {
+        BeanUtils.copyProperties(ncTypeTaskPlanTemplate, this);
+        this.ncTypeTaskPlanTemplatePk = new BigDecimal(ncTypeTaskPlanTemplate.getNcTypeTaskPlanTemplatePk());
+    }
 
     public String getNcType() {
         return ncType;
@@ -109,5 +120,13 @@ public class TaskPlanTemplateForNcTypeDTO {
 
     public void setIsEdited(String isEdited) {
         this.isEdited = isEdited;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

@@ -53,11 +53,16 @@ and open the template in the editor.
     <property name="assignTo" type="string">
       <column length="8" name="ASSIGN_TO"/>
     </property>
+    <property name="origBusinessUnit" type="string">
+      <column name="ORIG_BUSINESS_UNIT" length="3">
+        <comment>The Business Unit Task Code originates from.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_TASK_PLAN_TEMPLATE_LOWER_PK" ON "G_TASK_PLAN_TEMPLATE_LOWER" ("TEMPLATE_LLSN", "BUSINESS_UNIT") 
+      CREATE UNIQUE INDEX "G_TASK_PLAN_TEMPLATE_LOWER_PK" ON "G_TASK_PLAN_TEMPLATE_LOWER" ("TEMPLATE_LLSN", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>

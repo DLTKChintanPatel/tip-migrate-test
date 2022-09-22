@@ -1,4 +1,4 @@
-// LINT_TAG 870E5921FB8C17C8D4947B0432BE21B50B20F56BE4F37BE6EF65B3B588E065FD
+// LINT_TAG AABEC08B173839A6862CC3853419C7EE04BC35E7CA498FA234849F83F9F5B04E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -23,6 +23,7 @@ public class CaTaskPlanTemplateLower  extends DomainBase {
      private Date dateModified;
      private Long taskSequence;
      private String assignTo;
+     private String origBusinessUnit;
 
      // Non-DB fields
     private String taskPlanString;
@@ -30,7 +31,7 @@ public class CaTaskPlanTemplateLower  extends DomainBase {
     public CaTaskPlanTemplateLower() {
     }
 
-	
+
     public CaTaskPlanTemplateLower(long caTaskPlanTemplateLowPk, long templateLlsn, String businessUnit, long templateUlsn, long attachGrpTaskPlan) {
         this.caTaskPlanTemplateLowPk = caTaskPlanTemplateLowPk;
         this.templateLlsn = templateLlsn;
@@ -52,88 +53,88 @@ public class CaTaskPlanTemplateLower  extends DomainBase {
        this.taskSequence = taskSequence;
        this.assignTo = assignTo;
     }
-   
+
     public long getCaTaskPlanTemplateLowPk() {
         return this.caTaskPlanTemplateLowPk;
     }
-    
+
     public void setCaTaskPlanTemplateLowPk(long caTaskPlanTemplateLowPk) {
         this.caTaskPlanTemplateLowPk = caTaskPlanTemplateLowPk;
     }
     public long getTemplateLlsn() {
         return this.templateLlsn;
     }
-    
+
     public void setTemplateLlsn(long templateLlsn) {
         this.templateLlsn = templateLlsn;
     }
     public String getBusinessUnit() {
         return this.businessUnit;
     }
-    
+
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
     public long getTemplateUlsn() {
         return this.templateUlsn;
     }
-    
+
     public void setTemplateUlsn(long templateUlsn) {
         this.templateUlsn = templateUlsn;
     }
     public String getCorrectCode() {
         return this.correctCode;
     }
-    
+
     public void setCorrectCode(String correctCode) {
         this.correctCode = correctCode;
     }
     public String getCorrectLongDesc() {
         return this.correctLongDesc;
     }
-    
+
     public void setCorrectLongDesc(String correctLongDesc) {
         this.correctLongDesc = correctLongDesc;
     }
     public Long getTaskPlanMtsn() {
         return this.taskPlanMtsn;
     }
-    
+
     public void setTaskPlanMtsn(Long taskPlanMtsn) {
         this.taskPlanMtsn = taskPlanMtsn;
     }
     public long getAttachGrpTaskPlan() {
         return this.attachGrpTaskPlan;
     }
-    
+
     public void setAttachGrpTaskPlan(long attachGrpTaskPlan) {
         this.attachGrpTaskPlan = attachGrpTaskPlan;
     }
     public String getWhoModified() {
         return this.whoModified;
     }
-    
+
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
     }
     public Date getDateModified() {
         return this.dateModified;
     }
-    
+
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
     }
     public Long getTaskSequence() {
         return this.taskSequence;
     }
-    
+
     public void setTaskSequence(Long taskSequence) {
         this.taskSequence = taskSequence;
     }
     public String getAssignTo() {
         return this.assignTo;
     }
-    
+
     public void setAssignTo(String assignTo) {
         this.assignTo = assignTo;
     }
@@ -144,6 +145,14 @@ public class CaTaskPlanTemplateLower  extends DomainBase {
 
     public void setTaskPlanString(String taskPlanString) {
         this.taskPlanString = taskPlanString;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }
 

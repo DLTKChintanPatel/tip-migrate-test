@@ -1,4 +1,4 @@
-// LINT_TAG 3387F341C74A818376A1418D20B532FC327D257E9A30EE09F4E8271CB614854D
+// LINT_TAG 7AAEB2F4B1E2B434D0D7B1AAB0EE612943CD471A30ADEEC225F0396C95CFE2D0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+import org.springframework.beans.BeanUtils;
 
 import java.util.Date;
 
@@ -52,6 +53,11 @@ public class AmAuditToCrit  extends DomainBase {
        this.rStatus = rStatus;
        this.dateModified = dateModified;
        this.whoModified = whoModified;
+    }
+
+    public AmAuditToCrit(AmAuditToCrit amAuditToCrit, String critDesc) {
+        BeanUtils.copyProperties(amAuditToCrit, this);
+        this.critDesc = critDesc;
     }
    
     public long getAmAuditToCritPk() {

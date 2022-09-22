@@ -1,10 +1,12 @@
-// LINT_TAG FFDE8680405DA32B61B8C87DAE8379D8012F5A3DCC3B9F8493CFB107CEC75C8D
+// LINT_TAG 5EE23E2CC6F0715BEDA0B6EAE031B6E7B7B87A260C91BE7A4E4514999F1D7C4D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.ApqApprovals;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+import org.springframework.beans.BeanUtils;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -40,6 +42,11 @@ public class ApqTypeApprGroupRelDTO {
         this.dateModified = (Date) element[i++];
         this.whoModified = (String) element[i++];
         this.apqApprovalsPk = (element[i] != null) ? ((BigDecimal) element[i]).longValue() : 0;
+    }
+
+    public ApqTypeApprGroupRelDTO(ApqApprovals apqApprovals, String groupDesc) {
+        BeanUtils.copyProperties(apqApprovals, this);
+        this.groupDesc = groupDesc;
     }
 
     public long getApqApprovalsPk() {

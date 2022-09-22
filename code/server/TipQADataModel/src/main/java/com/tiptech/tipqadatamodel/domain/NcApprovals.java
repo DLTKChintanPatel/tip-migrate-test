@@ -1,4 +1,4 @@
-// LINT_TAG 420848AF2839115688AB6817BD620306F78D84427163DDB322DC8478E3844D1F
+// LINT_TAG ED5AADFE8F5F5DAA653022D4D5B94919C45DD86251FA824B5D95D2DDCAB66528
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -32,6 +32,7 @@ public class NcApprovals  extends DomainBase {
      private String whoModified;
     private BigDecimal minimumExtendedCost;
     private BigDecimal maximumExtendedCost;
+    private String origBusinessUnit;
      //Non Db fields
      private String isEdited;
      private String isNew;
@@ -217,6 +218,14 @@ public class NcApprovals  extends DomainBase {
 
     public void setMaximumExtendedCost(BigDecimal maximumExtendedCost) {
         this.maximumExtendedCost = maximumExtendedCost;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 
     @Override

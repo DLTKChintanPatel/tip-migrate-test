@@ -1,11 +1,11 @@
-// LINT_TAG DEE9E34087AE11DD9844C1FDB64AB4A9AB21DF0A6F594E2C9274529B78C37CB8
+// LINT_TAG 2164FD29B81E9BC88B572B06DBE713BFBFC37396ACEAB9EC87E409686FE5202E
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
-public class GApprGroupSuppRelAudit {
-    private Long gApprGroupSuppRelAuditPk;
-    private Long gApprGroupSuppRelPk;
+public class GApprGrpSuppRelAudit {
+    private Long gApprGrpSuppRelAuditPk;
+    private Long gApprGrpSuppRelPk;
     private String approvalGroup;
     private String supplierNumber;
     private String siteCode;
@@ -14,20 +14,20 @@ public class GApprGroupSuppRelAudit {
     private String whoModified;
     private String recordStatus;
 
-    public Long getgApprGroupSuppRelAuditPk() {
-        return gApprGroupSuppRelAuditPk;
+    public Long getgApprGrpSuppRelAuditPk() {
+        return gApprGrpSuppRelAuditPk;
     }
 
-    public void setgApprGroupSuppRelAuditPk(Long gApprGroupSuppRelAuditPk) {
-        this.gApprGroupSuppRelAuditPk = gApprGroupSuppRelAuditPk;
+    public void setgApprGrpSuppRelAuditPk(Long gApprGrpSuppRelAuditPk) {
+        this.gApprGrpSuppRelAuditPk = gApprGrpSuppRelAuditPk;
     }
 
-    public Long getgApprGroupSuppRelPk() {
-        return gApprGroupSuppRelPk;
+    public Long getgApprGrpSuppRelPk() {
+        return gApprGrpSuppRelPk;
     }
 
-    public void setgApprGroupSuppRelPk(Long gApprGroupSuppRelPk) {
-        this.gApprGroupSuppRelPk = gApprGroupSuppRelPk;
+    public void setgApprGrpSuppRelPk(Long gApprGrpSuppRelPk) {
+        this.gApprGrpSuppRelPk = gApprGrpSuppRelPk;
     }
 
     public String getApprovalGroup() {

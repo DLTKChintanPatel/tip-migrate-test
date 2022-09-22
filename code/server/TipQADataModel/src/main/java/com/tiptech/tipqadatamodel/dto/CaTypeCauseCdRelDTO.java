@@ -1,7 +1,9 @@
-// LINT_TAG B48994F504D573A9642DC6F15694234B01F9EA9FC47506E37AE53547B8477122
+// LINT_TAG 6532E9E7A74848D1D99CAFD9128DD5EE381AB8FC721141CCEE20EC1CD58EA5F5
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.DomainBase;
+import org.springframework.beans.BeanUtils;
 
 
 public class CaTypeCauseCdRelDTO  extends DomainBase {
@@ -12,6 +14,13 @@ public class CaTypeCauseCdRelDTO  extends DomainBase {
     private String causeLongDesc;
     private String businessUnit;
     private String origBusinessUnit;
+
+    public CaTypeCauseCdRelDTO() {}
+
+    public CaTypeCauseCdRelDTO(CaTypeCcCdRel caTypeCcCdRel, String causeLongDesc) {
+        BeanUtils.copyProperties(caTypeCcCdRel, this);
+        this.causeLongDesc = causeLongDesc;
+    }
    
     public long getCaTypeCcCdRelPk() {
         return this.caTypeCcCdRelPk;

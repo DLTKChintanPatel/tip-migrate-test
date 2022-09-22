@@ -1,4 +1,4 @@
-// LINT_TAG EFD681D67D12B55DDA131CC7F17FB4B94FB4A7AC283DFA305732A94B9E0D674E
+// LINT_TAG B7FCDB07812B0F5F6FBD2662230EA786EB3920EDB011F0C5E9F6D42359B7A8F9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -289,7 +289,10 @@ public class TransactionDAO extends BaseDAO {
                     "    END\n" +
                     "  FROM SN_UPPER_LEVEL\n" +
                     "  WHERE (UL_PART_NUMBER = IP_TRANSACT.PART_NUMBER)\n" +
-                    "  AND (UL_SERIAL_NUMBER = IP_TRANSACT.SERIAL_NUM)\n" +
+                    "  AND ((IP_TRANSACT.SERIAL_NUM is null AND (UL_SERIAL_NUMBER is null or UL_SERIAL_NUMBER = '')) OR UL_SERIAL_NUMBER = IP_TRANSACT.SERIAL_NUM)\n" +
+                    "  AND ((IP_TRANSACT.DATE_CODE is null AND (UL_DATE_CODE is null or UL_DATE_CODE = '')) OR UL_DATE_CODE = IP_TRANSACT.DATE_CODE)\n" +
+                    "  AND ((IP_TRANSACT.LOT_CODE is null AND (UL_LOT_CODE is null or UL_LOT_CODE = '')) OR UL_LOT_CODE = IP_TRANSACT.LOT_CODE)\n" +
+                    "  AND ((IP_TRANSACT.HEAT_CODE is null AND (UL_HEAT_CODE is null or UL_HEAT_CODE = '')) OR UL_HEAT_CODE = IP_TRANSACT.HEAT_CODE)\n" +
                     "  AND (BUSINESS_UNIT    = IP_TRANSACT.BUSINESS_UNIT)\n" +
                     "  AND (R_STATUS         = 'A')\n" +
                     "  ) AS CONFIG_CREATED\n" +

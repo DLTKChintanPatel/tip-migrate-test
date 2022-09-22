@@ -1,4 +1,4 @@
-// LINT_TAG 3F6EA405C0488BA3F3471D5DDD7C665F325350A801E9EA9B98D769DC9800DBC3
+// LINT_TAG E53CFDA94BE1F3804D01B64646BB3FD7BBC3B741CD7B24A170758E85AF283BF5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -14,6 +14,7 @@ public class ChTypeRptTypeRel  extends DomainBase {
      private String chType;
      private String chRptType;
      private String businessUnit;
+     private String origBusinessUnit;
 
     public ChTypeRptTypeRel() {
     }
@@ -24,39 +25,43 @@ public class ChTypeRptTypeRel  extends DomainBase {
        this.chRptType = chRptType;
        this.businessUnit = businessUnit;
     }
-   
+
     public long getChTypeRptTypeRelPk() {
         return this.chTypeRptTypeRelPk;
     }
-    
+
     public void setChTypeRptTypeRelPk(long chTypeRptTypeRelPk) {
         this.chTypeRptTypeRelPk = chTypeRptTypeRelPk;
     }
     public String getChType() {
         return this.chType;
     }
-    
+
     public void setChType(String chType) {
         this.chType = chType;
     }
     public String getChRptType() {
         return this.chRptType;
     }
-    
+
     public void setChRptType(String chRptType) {
         this.chRptType = chRptType;
     }
     public String getBusinessUnit() {
         return this.businessUnit;
     }
-    
+
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
 
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
 
-
-
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 }
 
 

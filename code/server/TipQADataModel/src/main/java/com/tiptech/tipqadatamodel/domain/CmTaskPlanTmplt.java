@@ -1,4 +1,4 @@
-// LINT_TAG 82B398C5149069CBE92DD4BCA33C56AEB538B8F91CED07B7F522D5771D29EC70
+// LINT_TAG 8ABC0C3B53F0227F51A98A5FA2125E3BE25821A0BA30A50C35A869D2D1D362D5
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -7,6 +7,7 @@ public class CmTaskPlanTmplt extends DomainBase {
     private String cmType;
     private String templateName;
     private String businessUnit;
+    private String origBusinessUnit;
 
     public long getCmTypeTaskPlanTmpltPk() {
         return cmTypeTaskPlanTmpltPk;
@@ -38,5 +39,13 @@ public class CmTaskPlanTmplt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }
