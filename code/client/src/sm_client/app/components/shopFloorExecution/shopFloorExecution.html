@@ -289,7 +289,7 @@
         <div class="pull-right" style="display: -webkit-inline-box">
             <button id="multiTimeClockOnButton" class="btn btn-md btn-sm" 
                 ng-class="vm.domain.sfeClockState && vm.domain.sfeClockState.transactType == 'I' ? 'btn-primary' : 'btn-default'" 
-                ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons || vm.domain.readonlyOpSteps || vm.domain.readonlyGroupOpStep" 
+                ng-disabled="vm.isClockReadOnly()" 
                 ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || (vm.userData.businessUnitObj.allowMultiTime != 'T' && vm.userData.businessUnitObj.allowClockMultipleOp != 'T')"  
                 ng-if="!vm.domain.sfeViewOnly" 
                 ng-attr-title="{{vm.domain.sfeClockState && vm.domain.sfeClockState.transactType == 'I' ? vm.vari[0].CLOCK_OFF : vm.vari[0].CLOCK_ON}}"
