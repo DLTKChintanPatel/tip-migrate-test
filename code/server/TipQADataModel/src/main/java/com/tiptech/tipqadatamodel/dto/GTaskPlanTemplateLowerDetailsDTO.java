@@ -1,4 +1,4 @@
-// LINT_TAG E2005BB7E4B0C00ECD67968E33508873BDD91BB517D8B641EA15C52C2FD6C7A7
+// LINT_TAG 9705965158E52B2581A58ED07278967601CE84FA8DBCE8DA71389C649EF9B448
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
@@ -45,6 +45,7 @@ public class GTaskPlanTemplateLowerDetailsDTO {
         this.header = (element[12] == null) ? "F" : (String) element[12];
         this.riskAssessmentReq = (element[13] == null) ? "F" : (String) element[13];
         this.taskApprovalRequired = ( element[14] == null) ? "F" : (String) element[14];
+        this.origBusinessUnit = (String) element[15];
     }
     
     public GTaskPlanTemplateLowerDetailsDTO(GTaskPlanTemplateLower gTaskPlanTemplateLower, GTaskCode gTaskCode) {
