@@ -1080,7 +1080,8 @@ public class AccessControlService {
             amRecord.setLastEscLoginid("");
             // escalation values
             List<String> buList = new ArrayList<>();
-            buList.add(amRecord.getBusinessUnit());
+//            buList.add(amRecord.getBusinessUnit());
+            buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
             if ( "T".equals(amType.getResetEscIfReassign()) && amType.getEscNotify() != null ) {
                 Date dateToday = dateUtils.getCurrentUTCDate();

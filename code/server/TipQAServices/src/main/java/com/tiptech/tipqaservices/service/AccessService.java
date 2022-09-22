@@ -1,4 +1,4 @@
-// LINT_TAG AE4C9D538C64E14DE61CBDE68A9B39BAC2405B774677B98A881738E9B542150A
+// LINT_TAG CF4C5BC95E43E8A20A4C0E855C4A495DE39BAEBD2087A15D7ACC2E574F4BE039
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -347,7 +347,7 @@ public class AccessService {
                 request.getBusinessUnit());
         if(isNull(sfePwadmin)){
             sfePwadmin =  new SfePwadmin();
-            sfePwadmin.update(0, request.getSecurityGroup(), "F", "T", request.getBusinessUnit(), "T", "T", "F","F", "F", "F", "F", "F", "F", "F", "F", "F", "F");
+            sfePwadmin.update(0, request.getSecurityGroup(), "F", "T", request.getBusinessUnit(), "T", "T", "F","F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "F");
             Object objectFromDb = (SfePwadmin) securityDAO.saveObjectInDb(sfePwadmin);
             sfePwadmin = (SfePwadmin)objectFromDb;
          }

@@ -1,4 +1,4 @@
-// LINT_TAG 318863977D590D5ADB0ADCF839C7E80A5515ED8204A2246F9AB9007BF0DCDAB4
+// LINT_TAG D2887864BD44776B566921D437CC3D36FC9081D3162B17A48A7143E4B90F435B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2868,7 +2868,7 @@ public class DMDocumentService {
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         
         List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions,
-                maxplus, req.getSupplierSiteCodeMap());
+                maxplus, req.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getBusinessUnit());
         if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");

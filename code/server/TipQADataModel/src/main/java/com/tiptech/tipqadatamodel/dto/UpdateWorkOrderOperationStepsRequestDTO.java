@@ -1,4 +1,4 @@
-// LINT_TAG C00C314BFC1C765BFCBAE8BE56132BAA8329D80CE23D074A64540C4E0AA73016
+// LINT_TAG 22388500A51D0BD0C4B4313E526BAD756CC1711AE00F55C91BDC731C2FF54D45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
     private BigDecimal qtyAccepted;
     private String altOperation;
     private String fromHost;
+    private String isStepReversedFromComplete;
     
     public String getWorkOrder() {
         return workOrder;
@@ -231,6 +232,10 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
         this.fromHost = fromHost;
     }
 
+    public String getIsStepReversedFromComplete() { return isStepReversedFromComplete; }
+
+    public void setIsStepReversedFromComplete(String stepReversedFromComplete) { isStepReversedFromComplete = stepReversedFromComplete; }
+
     @Override
     public String toString() {
         return "UpdateWorkOrderOperationStepsRequestDTO{" +
@@ -258,6 +263,7 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
                 ", qtyAccepted=" + qtyAccepted +
                 ", altOperation='" + altOperation + '\'' +
                 ", fromHost='" + fromHost + '\'' +
+                ", isStepReversedFromComplete='" + isStepReversedFromComplete + '\'' +
                 '}';
     }
 }
