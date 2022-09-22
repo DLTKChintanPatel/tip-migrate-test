@@ -1,4 +1,4 @@
-// LINT_TAG EC1CA46D2E6F69B5ABEEF39A4BCE92F9491E8C3F36D1FADE1BE943ADB567D4E2
+// LINT_TAG 1D338510FE186B2CAE8F38139FDF38C9C29E78B5CA2780628A161F18C240681
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,14 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
@@ -22,9 +24,9 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SprTypeDAO;
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroupExt;
@@ -72,7 +74,7 @@ import com.tiptech.tipqadatamodel.domain.SprType;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
-import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
+import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigResponseDTO;
@@ -110,7 +112,6 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateItemMasterUiConfigRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -139,6 +140,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
@@ -218,6 +220,9 @@ public class SecurityGroupService {
 
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDAO;
 
     @Transactional
     public GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(GetItemMasterUiConfigRequestDTO req) {
@@ -434,7 +439,6 @@ public class SecurityGroupService {
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
         List<SecGrpToApprDTO> res = new ArrayList();
         List<GSecToApprGrp> secGrpToApprList = new ArrayList();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         if (!isNull(request.getSecurityGroupList()) && request.getSecurityGroupList().size() > 0) {
             secGrpToApprList = securityDao.getSecGrpRelList(request.getSecurityGroupList(), request.getBusinessUnit(), GSecToApprGrp.class);
@@ -445,7 +449,8 @@ public class SecurityGroupService {
         for (int i = 0; i < secGrpToApprList.size(); i++) {
             SecGrpToApprDTO obj = new SecGrpToApprDTO();
             BeanUtils.copyProperties(secGrpToApprList.get(i), obj);
-            GApprGroups apprGroup = gApprovalGroupDao.getGApprovalGroups(businessUnits, secGrpToApprList.get(i).getApprovalGroup());
+            GApprGroups apprGroup = gApprovalGroupDao.getGApprovalGroups(Collections.singletonList(secGrpToApprList.get(i).getOrigBusinessUnit()),
+                    secGrpToApprList.get(i).getApprovalGroup(), "");
             if(apprGroup == null) {
                 continue;
             }
@@ -465,6 +470,7 @@ public class SecurityGroupService {
                 GApprGroups apprGroup = gApprovalGroupDao.getGApprovalGroups(businessUnits, request.getSecGrpToApprRelList().get(i).getApprovalGroup());
                 if (!isNull(apprGroup)) {
                     request.getSecGrpToApprRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
+                    request.getSecGrpToApprRelList().get(i).setOrigBusinessUnit(apprGroup.getBusinessUnit());
                     securityDao.saveOrUpdate(request.getSecGrpToApprRelList().get(i));
                 } else {
                     response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
@@ -520,6 +526,7 @@ public class SecurityGroupService {
                 NcType ncType = ncTypeDao.getNcType( request.getSecGrpToNcTypeRelList().get(i).getNcType(), 0, request.getBusinessUnit());
                 if (!isNull(ncType)) {
                     request.getSecGrpToNcTypeRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
+                    request.getSecGrpToNcTypeRelList().get(i).setOrigBusinessUnit(ncType.getBusinessUnit());
                     securityDao.saveOrUpdate(request.getSecGrpToNcTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_NC_TYPE");
@@ -585,6 +592,7 @@ public class SecurityGroupService {
                 GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(request.getSecGrpToGtTypeRelList().get(i).getStockRoom(),"A", request.getBusinessUnit(), businessUnits);
                 if (!isNull(gtType) && !isNull(stockRoom)) {
                     request.getSecGrpToGtTypeRelList().get(i).setWhoModified(userInfo.getLoginId());
+                    request.getSecGrpToGtTypeRelList().get(i).setOrigBusinessUnit(gtType.getBusinessUnit());
                     boolean isNew = request.getSecGrpToGtTypeRelList().get(i).getAcGtAccessPk() == 0;
                     gtTypeDao.saveOrUpdateAcGtAccess(request.getSecGrpToGtTypeRelList().get(i));
                     if (isNew && "T".equals(securityGroup.getAcSecurityGroupExt().getViewOnlySecurityGroup())) {
@@ -620,14 +628,13 @@ public class SecurityGroupService {
     public SecGrpToAmTypeRelResponseDTO getSecToAmTypeRelList(SecGrpRelListRequestDTO request) {
         SecGrpToAmTypeRelResponseDTO response = new SecGrpToAmTypeRelResponseDTO();
         List<SecGrpToAmTypeRelDTO> res = new ArrayList();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToAmType> secGrpToAmTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToAmType.class);
 
         for(Iterator<GSecToAmType> iterator = secGrpToAmTypes.iterator(); iterator.hasNext(); ){
             SecGrpToAmTypeRelDTO obj = new SecGrpToAmTypeRelDTO();
             GSecToAmType currentRelation = iterator.next();
             BeanUtils.copyProperties(currentRelation, obj);
-            AmType amType = auditDAO.getAmType(currentRelation.getAuditTypeCode(), 0, businessUnits);
+            AmType amType = auditDAO.getAmTypeHist(currentRelation.getAuditTypeCode(), currentRelation.getOrigBusinessUnit()).get(0);
             if( amType != null ) {
                 obj.setAmTypeDesc(amType.getTypeDesc());
                 res.add(obj);
@@ -649,6 +656,7 @@ public class SecurityGroupService {
                 AmType amType = auditDAO.getAmType(request.getSecGrpToAmTypeRelList().get(i).getAuditTypeCode(), 0, businessUnits);
                 if (!isNull(amType)) {
                     request.getSecGrpToAmTypeRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
+                    request.getSecGrpToAmTypeRelList().get(i).setOrigBusinessUnit(amType.getBusinessUnit());
                     securityDao.saveOrUpdate(request.getSecGrpToAmTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_AM_TYPE");
@@ -698,6 +706,7 @@ public class SecurityGroupService {
                 CaType caType = caTypeDAO.getCaType(businessUnits, request.getSecGrpToCaTypeRelList().get(i).getCaType());
                 if (!isNull(caType)) {
                     request.getSecGrpToCaTypeRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
+                    request.getSecGrpToCaTypeRelList().get(i).setOrigBusinessUnit(caType.getBusinessUnit());
                     securityDao.saveOrUpdate(request.getSecGrpToCaTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_CA_TYPE");
@@ -718,14 +727,14 @@ public class SecurityGroupService {
     public SecGrpToChTypeRelResponseDTO getSecToChTypeRelList(SecGrpRelListRequestDTO request) {
         SecGrpToChTypeRelResponseDTO response = new SecGrpToChTypeRelResponseDTO();
         List<SecGrpToChTypeRelDTO> res = new ArrayList();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToChType> secGrpToChTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToChType.class);
 
         for(Iterator<GSecToChType> iterator = secGrpToChTypes.iterator(); iterator.hasNext(); ){
             SecGrpToChTypeRelDTO obj = new SecGrpToChTypeRelDTO();
             GSecToChType currentRelation = iterator.next();
             BeanUtils.copyProperties(currentRelation, obj);
-            ChType chType = chTypeDAO.getChType(currentRelation.getChType(), 0, businessUnits);
+            ChType chType = chTypeDAO.getChTypeHistory(currentRelation.getChType(), 
+                    Collections.singletonList(currentRelation.getOrigBusinessUnit())).get(0);
             if( chType != null ) {
                 obj.setChTypeDesc(chType.getTypeDesc());
                 res.add(obj);
@@ -746,6 +755,7 @@ public class SecurityGroupService {
                 ChType chType = chTypeDAO.getChType(request.getSecGrpToChTypeRelList().get(i).getChType(), 0, businessUnits);
                 if (!isNull(chType)) {
                     request.getSecGrpToChTypeRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
+                    request.getSecGrpToChTypeRelList().get(i).setOrigBusinessUnit(chType.getBusinessUnit());
                     securityDao.saveOrUpdate(request.getSecGrpToChTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_CH_TYPE");
@@ -794,6 +804,7 @@ public class SecurityGroupService {
                 DmType dmType = dmTypeDAO.getDmType(businessUnits, request.getSecGrpToDmTypeRelList().get(i).getDmTypeCode());
                 if (!isNull(dmType)) {
                     request.getSecGrpToDmTypeRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
+                    request.getSecGrpToDmTypeRelList().get(i).setOrigBusinessUnit(dmType.getBusinessUnit());
                     securityDao.saveOrUpdate(request.getSecGrpToDmTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_DM_TYPE");
@@ -863,14 +874,13 @@ public class SecurityGroupService {
     public SecGrpToDispCdRelResponseDTO getSecToDispCdRelList(SecGrpRelListRequestDTO request) {
         SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
         List<SecGrpToDispCdRelDTO> res = new ArrayList();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToDisCdRel> secGrpToDispCds = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToDisCdRel.class);
 
         for(Iterator<GSecToDisCdRel> iterator = secGrpToDispCds.iterator(); iterator.hasNext(); ){
             SecGrpToDispCdRelDTO obj = new SecGrpToDispCdRelDTO();
             GSecToDisCdRel currentRelation = iterator.next();
             BeanUtils.copyProperties(currentRelation, obj);
-            GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(businessUnits, currentRelation.getDisCode());
+            GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(Collections.singletonList(currentRelation.getOrigBusinessUnit()), currentRelation.getDisCode());
             if( gDispCodes != null ) {
                 obj.setDispCdDesc(gDispCodes.getDisLongDesc());
                 res.add(obj);
@@ -889,7 +899,7 @@ public class SecurityGroupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToDispCdRelList().size(); i++) {
             if(!request.isIsDeleting()) {
-                GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(businessUnits, request.getSecGrpToDispCdRelList().get(i).getDisCode());
+                GDispCodes gDispCodes = dispositionCodesDAO.getDisposition(request.getSecGrpToDispCdRelList().get(i).getDisCode(), businessUnits);
                 if (!isNull(gDispCodes)) {
                     request.getSecGrpToDispCdRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                     request.getSecGrpToDispCdRelList().get(i).setOrigBusinessUnit(gDispCodes.getBusinessUnit());
@@ -920,6 +930,7 @@ public class SecurityGroupService {
                 if (!isNull(apqType)) {
                     gSecToApqType.setDateModified(now);
                     gSecToApqType.setWhoModified(this.userInfo.getLoginId());
+                    gSecToApqType.setOrigBusinessUnit(apqType.getBusinessUnit());
                     securityDao.saveOrUpdate(gSecToApqType);
                 } else {
                     response.setMessage("ENTER_VALID_APQ_TYPE");
@@ -983,6 +994,7 @@ public class SecurityGroupService {
                 if (!isNull(rskType)) {
                     gSecToRskType.setDateModified(now);
                     gSecToRskType.setWhoModified(this.userInfo.getLoginId());
+                    gSecToRskType.setOrigBusinessUnit(rskType.getBusinessUnit());
                     securityDao.saveOrUpdate(gSecToRskType);
                 } else {
                     response.setMessage("ENTER_VALID_RSK_TYPE");
@@ -1028,6 +1040,7 @@ public class SecurityGroupService {
                 if (!isNull(cmType)) {
                     gSecToCmType.setDateModified(now);
                     gSecToCmType.setWhoModified(this.userInfo.getLoginId());
+                    gSecToCmType.setOrigBusinessUnit(cmType.getBusinessUnit());
                     securityDao.saveOrUpdate(gSecToCmType);
                 } else {
                     response.setMessage("ENTER_VALID_CM_TYPE");
@@ -1055,6 +1068,7 @@ public class SecurityGroupService {
                 if (!isNull(fmeType)) {
                     gSecToFmeType.setDateModified(now);
                     gSecToFmeType.setWhoModified(this.userInfo.getLoginId());
+                    gSecToFmeType.setOrigBusinessUnit(fmeType.getBusinessUnit());
                     securityDao.saveOrUpdate(gSecToFmeType);
                 } else {
                     response.setMessage("ENTER_VALID_FME_TYPE");

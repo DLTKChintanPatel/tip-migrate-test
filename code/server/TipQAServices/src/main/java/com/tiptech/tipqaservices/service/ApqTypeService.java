@@ -1,15 +1,20 @@
-// LINT_TAG 3161DFEF1E815F0A627A0A6EF4D6AE0FD8184BE81BF027073B784479B0286D23
+// LINT_TAG 45629C593CD0A1C53FA6C3A3F1AAE7327218DD5DF92703B4248EB777A3D3E8D1
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
+import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GSecToApqType;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelSaveUpdateRequestDTO;
@@ -76,6 +81,12 @@ public class ApqTypeService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+
+    @Autowired
+    private GTaskPlanTemplateDAO gTaskPlanTemplateDAO;
+
+    @Autowired
+    private ApqProcessReportDAO apqProcessReportDAO;
 
     public ApqTypeResponseDTO getApqTypeList(BaseRequestDTO request) {
         ApqTypeResponseDTO response = new ApqTypeResponseDTO();
@@ -190,6 +201,7 @@ public class ApqTypeService {
         if (isNull(apqType)) {
             response.setMessage("APQ_TYPE_NOT_FOUND");
         } else {
+            deleteApqTypeRelations(request.getType(), request.getBusinessUnit());
             apqTypeDAO.deleteObject(apqType);
         }
         return response;
@@ -213,14 +225,18 @@ public class ApqTypeService {
             response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
             return response;
         }
+        ApqApprovals existingRecord = apqTypeDAO.getApqTypeApprGroupRel(request.getApqTypeApprGroupRelRecord().getApqType(), request.getApqTypeApprGroupRelRecord().getGroupId(), businessUnitList);
         if (approvalRecord.getApqApprovalsPk() == 0) {
-            ApqApprovals existingRecord = apqTypeDAO.getApqTypeApprGroupRel(request.getApqTypeApprGroupRelRecord().getApqType(), request.getApqTypeApprGroupRelRecord().getGroupId(), businessUnitList);
             if (!isNull(existingRecord)) {
                 response.setMessage("DUPLICATE_APQ_TYPE_TO_APPR_GROUP_REL");
                 return response;
             }
         } else if (isNull(apqTypeDAO.getApqApprovalsByPk(approvalRecord.getApqApprovalsPk()))) {
             response.setMessage("APQ_TYPE_APPR_GROUP_REL_NOT_FOUND");
+            return response;
+        }
+        if (!isNull(existingRecord) && utilService.isDuplicateBasedOnPk(existingRecord.getApqApprovalsPk(), approvalRecord.getApqApprovalsPk())) {
+            response.setMessage("DUPLICATE_APQ_TYPE_TO_APPR_GROUP_REL");
             return response;
         }
         approvalRecord.setOrigBusinessUnit(gApprGroups.getBusinessUnit());
@@ -254,11 +270,15 @@ public class ApqTypeService {
     public ApqProcessReportTypeRelSaveUpdateResponseDTO updateSaveApqReportTypeRelRecord(ApqProcessReportTypeRelSaveUpdateRequestDTO request) {
         ApqProcessReportTypeRelSaveUpdateResponseDTO response = new ApqProcessReportTypeRelSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        ApqTypeRptTypeRel esistingRecord = apqTypeDAO.getApqReportType(request.getApqTypeReportTypeRelRecord().getApqType(), request.getApqTypeReportTypeRelRecord().getApqRptType(), businessUnitList);
-        if (esistingRecord != null){
+        ApqTypeRptTypeRel existingRecord = apqTypeDAO.getApqReportType(request.getApqTypeReportTypeRelRecord().getApqType(), request.getApqTypeReportTypeRelRecord().getApqRptType(), businessUnitList);
+        if (existingRecord != null && existingRecord.getApqTypeRptTypeRelPk() != request.getApqTypeReportTypeRelRecord().getApqTypeRptTypeRelPk()){
+            //When user changes report type of existing relation and then changes it back to previous report type and saves it, then application shouldn't show duplicate warning message
+            //For this reason primary key comparison is added here
             response.setMessage("DUPLICATE_REPORT_TYPE_RELATION");
             return response;
         }
+        ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(request.getApqTypeReportTypeRelRecord().getApqRptType(), businessUnitList);
+        request.getApqTypeReportTypeRelRecord().setOrigBusinessUnit(apqProcessReport.getBusinessUnit());
         apqTypeDAO.saveOrUpdate(request.getApqTypeReportTypeRelRecord());
         response.setApqTypeReportTypeRelRecord(apqTypeDAO.getApqReportType(request.getApqTypeReportTypeRelRecord().getApqType(), request.getApqTypeReportTypeRelRecord().getApqRptType(), businessUnitList));
         return response;
@@ -288,8 +308,8 @@ public class ApqTypeService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getApqTypeTaskPlanTempRelRecord().getBusinessUnit());
         ApqTaskPlanTmplt newRecord = new ApqTaskPlanTmplt();
         BeanUtils.copyProperties(request.getApqTypeTaskPlanTempRelRecord(), newRecord);
+        ApqTaskPlanTmplt existingRecord = apqTypeDAO.getApqTypeTaskPlanTempRel(request.getApqTypeTaskPlanTempRelRecord().getApqType(), request.getApqTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
         if (request.getApqTypeTaskPlanTempRelRecord().getApqTypeTaskPlanTmpltPk() == 0) {
-            ApqTaskPlanTmplt existingRecord = apqTypeDAO.getApqTypeTaskPlanTempRel(request.getApqTypeTaskPlanTempRelRecord().getApqType(), request.getApqTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
             if (existingRecord != null) {
                 response.setMessage("DUPLICATE_APQ_TYPE_TO_TASK_PLAN_TEMP_REL");
                 return response;
@@ -298,6 +318,16 @@ public class ApqTypeService {
             response.setMessage("APQ_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
             return response;
         }
+        if (!isNull(existingRecord) && utilService.isDuplicateBasedOnPk(existingRecord.getApqTypeTaskPlanTmpltPk(), newRecord.getApqTypeTaskPlanTmpltPk())) {
+            response.setMessage("DUPLICATE_APQ_TYPE_TO_TASK_PLAN_TEMP_REL");
+            return response;
+        }
+        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(businessUnitList, newRecord.getTemplateName(), 0, "A");
+        if (isNull(gTaskPlanTemplateUpper)) {
+            response.setMessage("PLEASE_ENTER_VALID_TASK_PLAN_TEMP");
+            return response;
+        }
+        newRecord.setOrigBusinessUnit(gTaskPlanTemplateUpper.getBusinessUnit());
         apqTypeDAO.saveOrUpdate(newRecord);
         ApqTypeTaskPlanTempRelDTO dto = apqTypeDAO.getApqTypeTaskPlanTempRelWithDetail(request.getApqTypeTaskPlanTempRelRecord().getApqType(), request.getApqTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
         response.setApqTypeTaskPlanTempRelRecord(dto);
@@ -347,4 +377,11 @@ public class ApqTypeService {
         return response;
     }
 
+    public void deleteApqTypeRelations(String apqType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        apqTypeDAO.deleteApqTypeRelations(businessUnitList, apqType, "apqType", ApqApprovals.class);
+        apqTypeDAO.deleteApqTypeRelations(businessUnitList, apqType, "apqType", ApqTaskPlanTmplt.class);
+        apqTypeDAO.deleteApqTypeRelations(businessUnitList, apqType, "apqType", ApqTypeRptTypeRel.class);
+        apqTypeDAO.deleteApqTypeRelations(businessUnitList, apqType, "apqType", GSecToApqType.class);
+    }
 }

@@ -1,5 +1,9 @@
-// LINT_TAG 738AE575294E2258D0B82AC18D44160C1BF76EE6E1955D55A2BF222D33BC5518
+// LINT_TAG 51D260425A72E8A51CA6193B085D186DCF3E39A420659C87EB9DB36377F3CBEA
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GCustomerParts;
+import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -30,8 +34,23 @@ public class CustomerPartNumberRelDTO {
     private String pEndingSerialNumber;
     private String pPartFamily;
     private String pPatternNumber;
+    private String origBusinessUnit;
 
     public CustomerPartNumberRelDTO() {
+    }
+
+    public CustomerPartNumberRelDTO(GCustomerParts gCustomerPartsRoot, GItemMaster gItemMasterRoot) {
+        BeanUtils.copyProperties(gCustomerPartsRoot, this);
+        this.partDesc = gItemMasterRoot.getPartDesc();
+        this.pTraceBySerialNumber = gItemMasterRoot.getTraceBySerialNumber();
+        this.pPromptCustSnInfo = gItemMasterRoot.getPromptCustSnInfo();
+        this.pAutoGenSerialNumber = gItemMasterRoot.getAutoGenSerialNumber();
+        this.pSerialNumberUniqueness = gItemMasterRoot.getSerialNumberUniqueness();
+        this.pStartingSerialNumber = gItemMasterRoot.getStartingSerialNumber();
+        this.pLastSerialNumberUsed = gItemMasterRoot.getLastSerialNumberUsed();
+        this.pEndingSerialNumber = gItemMasterRoot.getEndingSerialNumber();
+        this.pPartFamily = gItemMasterRoot.getPartFamily();
+        this.pPatternNumber = gItemMasterRoot.getPatternNumber();
     }
 
     public long getGCustomerPartsPk() {
@@ -210,4 +229,7 @@ public class CustomerPartNumberRelDTO {
         this.pPatternNumber = pPatternNumber;
     }
 
+    public String getOrigBusinessUnit() { return origBusinessUnit; }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) { this.origBusinessUnit = origBusinessUnit; }
 }

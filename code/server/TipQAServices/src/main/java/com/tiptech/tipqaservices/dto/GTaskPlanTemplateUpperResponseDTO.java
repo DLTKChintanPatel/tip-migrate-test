@@ -1,4 +1,4 @@
-// LINT_TAG C2AA6736F651102F825BC9F90830292774CCA09ACDD9C5D33E7C965178F1489E
+// LINT_TAG 9A5280333D8A86DA0580CFB735CABEE7017337BB39CD775D7838F1FC4C3383FE
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
@@ -9,6 +9,7 @@ public class GTaskPlanTemplateUpperResponseDTO extends BaseDTO {
     private GTaskPlanTemplateUpper taskTemplate;
     private boolean isNew;
     private String businessUnit;
+    private boolean isReactivating;
 
     public GTaskPlanTemplateUpperResponseDTO() {
     }
@@ -31,6 +32,14 @@ public class GTaskPlanTemplateUpperResponseDTO extends BaseDTO {
 
     public String getBusinessUnit() {
         return businessUnit;
+    }
+
+    public boolean isIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean isReactivating) {
+        this.isReactivating = isReactivating;
     }
 
     public void setBusinessUnit(String businessUnit) {

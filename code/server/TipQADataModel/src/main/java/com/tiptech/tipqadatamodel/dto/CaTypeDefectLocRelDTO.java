@@ -1,5 +1,8 @@
-// LINT_TAG 7EAFDA71F614DC03A14F589DE4B29642A16AAEE0C5915AE8F21255B19EAC0FBF
+// LINT_TAG 95955C593C7FE2B6D8A92CB360963F163551ED24C6CEBA5897901A416B8F2138
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
+import org.springframework.beans.BeanUtils;
 
 public class CaTypeDefectLocRelDTO {
 
@@ -9,6 +12,13 @@ public class CaTypeDefectLocRelDTO {
     private String defectLocDesc;
     private String businessUnit;
     private String origBusinessUnit;
+
+    public CaTypeDefectLocRelDTO() {}
+
+    public CaTypeDefectLocRelDTO(CaTypeDefectLocationRel caTypeDefectLocationRel, String defectLocDesc) {
+        BeanUtils.copyProperties(caTypeDefectLocationRel, this);
+        this.defectLocDesc = defectLocDesc;
+    }
    
     public long getCaTypeDefectLocRelPk() {
         return this.caTypeDefectLocRelPk;

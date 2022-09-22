@@ -1,4 +1,4 @@
-// LINT_TAG 421AB00FA73F7175218E96C119032A4D0B49C53252B571E9A0B37227DD2831CD
+// LINT_TAG 522AFE49E27E37EA4D665452B17EF5819369FB0D2B0226D2338B2D0647374D56
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -321,7 +321,7 @@ public class UtilDAO extends BaseDAO {
         }
         return nullOrEmptyCheckSql;
     }
-
+    
     String getAssignToSuppApprLoginRelSqlForModule(String tableName, String assignToColumnName, boolean siteCodeActivated, String loginid, String businessUnit) {
         StringBuilder sql = new StringBuilder();
         sql.append(" ( ");
@@ -381,11 +381,24 @@ public class UtilDAO extends BaseDAO {
     }
 
     void getApprovalGrpToSuppRelSql(String loginid, StringBuilder sql, boolean siteCodeActivated, String businessUnit) {
-        sql.append("(SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GROUP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
+        sql.append("(SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GRP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
         sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER\n");
         if(siteCodeActivated) {
             sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
         }
         sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT AND B.LOGINID = '" + loginid + "' and B.BUSINESS_UNIT = '" + businessUnit + "' ) \n");
+    }
+
+    public <T> List<T> getRelationData(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
+    }
+
+    public <T> T getRecordByPk(long pkValue, String pkFieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, pkFieldName, pkValue));
+        return querySingle(className, conditions);
     }
 }

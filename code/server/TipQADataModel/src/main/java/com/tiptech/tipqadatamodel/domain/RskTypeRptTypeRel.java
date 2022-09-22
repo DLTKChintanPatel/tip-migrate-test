@@ -1,4 +1,4 @@
-// LINT_TAG 830CDCD66D32D98D650C70017760834F8B64DEE4B7D37018710C92AA485F2706
+// LINT_TAG EF45607F9200C1791426192A582E0EFCCE43F1F98342A3906AD733F8476E9994
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -17,6 +17,7 @@ public class RskTypeRptTypeRel extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
+    private String origBusinessUnit;
 
 
     public RskTypeRptTypeRel() {
@@ -77,5 +78,13 @@ public class RskTypeRptTypeRel extends DomainBase {
 
     public void setDateRevised(Date dateRevised) {
         this.dateRevised = dateRevised;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

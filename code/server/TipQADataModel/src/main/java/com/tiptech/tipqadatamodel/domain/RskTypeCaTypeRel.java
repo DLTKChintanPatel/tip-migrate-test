@@ -1,4 +1,4 @@
-// LINT_TAG 82A4CE3A6BA7DD56F6CDF0240AB18EA7388091689F1ABDE66099C126B5C333E5
+// LINT_TAG 37781E6E347DAF46E8F3770785E79671F21D67122F7B7C6413CCC03A89169C4D
 package com.tiptech.tipqadatamodel.domain;
 import java.util.Date;
 
@@ -11,6 +11,7 @@ public class RskTypeCaTypeRel extends DomainBase {
     private String businessUnit;
     private String revisedBy;
     private Date dateRevised;
+    private String origBusinessUnit;
 
     public RskTypeCaTypeRel() {
     }
@@ -79,5 +80,13 @@ public class RskTypeCaTypeRel extends DomainBase {
 
     public void setDateRevised(Date dateRevised) {
         this.dateRevised = dateRevised;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

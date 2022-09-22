@@ -1,4 +1,4 @@
-// LINT_TAG 520879D6CDD2AFE029C9249841E884AB6E939AA365FC9083831977A493A72F3
+// LINT_TAG CF5D457E4CBF0E8D99B96F74C354076D05C1DF766B42AA6CC89688150AAD92FC
 /*
 * To change this license header, choose License Headers in Project Properties.
 * To change this template file, choose Tools | Templates
@@ -24,7 +24,6 @@ public class SFEDashboardSaveOperatorRequestDTO extends BaseRequestDTO{
    private long stepSn;
    private String businessUnit;
    private String whoModifiedStep;
-   private boolean fromSfeDashboard;
 
     public Long getWorkOrderOperationStepsPk() {
         return workOrderOperationStepsPk;
@@ -130,13 +129,5 @@ public class SFEDashboardSaveOperatorRequestDTO extends BaseRequestDTO{
 
     public void setStepSn(long stepSn) {
         this.stepSn = stepSn;
-    }
-
-    public boolean isFromSfeDashboard() {
-        return fromSfeDashboard;
-    }
-
-    public void setFromSfeDashboard(boolean fromSfeDashboard) {
-        this.fromSfeDashboard = fromSfeDashboard;
     }
 }

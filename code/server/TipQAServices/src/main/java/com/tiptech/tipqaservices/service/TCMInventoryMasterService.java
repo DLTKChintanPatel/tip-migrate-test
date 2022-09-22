@@ -1,4 +1,4 @@
-// LINT_TAG 5A388AE772E2353C2E66EFF418DEA9B99A6CB8D5D99EECE620B39AA3DBF60F53
+// LINT_TAG 3D7D72A481FCF71B81ECA3190A27939C6270D9AE8E0F119099492F4A28612950
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1672,7 +1672,7 @@ public class TCMInventoryMasterService {
                 .add("RI_RECORD.DATE_REC, ")
                 .add("G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ")
                 .add("G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_MINUTES, ")
-                .add("TCM_INVENTORY.STOCK_ROOM_LOCATION, ")
+                .add("TCM_TRANSACTION.STOCK_ROOM_LOCATION, ")
                 .add("TCM_TRANSACTION.TRANSACTION_SN, ")
                 .add("TCM_INVENTORY.COMMENT_MTSN, ")
                 .add("TCM_INVENTORY.DATE_RECEIVER_COMPLETED ");

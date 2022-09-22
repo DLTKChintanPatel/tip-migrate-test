@@ -1,4 +1,4 @@
-// LINT_TAG BB5DFE175558F0281D25D91C6AF7DF804606FDADF5B7E7C8E4412DA71D65FAA3
+// LINT_TAG 19D7D85E8AFC79F0CA8732EE3AD2CED77DFAFD987DE538CD4BDAF2AD950DD497
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -23,6 +23,7 @@ public class GBusinessUnitExt {
     private String agentServer;
 
     private String sfeClockOnAutoPrompt;
+    private String prvntNonHostStepLaborChrg;
 
     @JsonIgnore
     private GBusinessUnit gBusinessUnit;
@@ -152,5 +153,13 @@ public class GBusinessUnitExt {
 
     public void setSfeClockOnAutoPrompt(String sfeClockOnAutoPrompt) {
         this.sfeClockOnAutoPrompt = sfeClockOnAutoPrompt;
+    }
+
+    public String getPrvntNonHostStepLaborChrg() {
+        return prvntNonHostStepLaborChrg;
+    }
+
+    public void setPrvntNonHostStepLaborChrg(String prvntNonHostStepLaborChrg) {
+        this.prvntNonHostStepLaborChrg = prvntNonHostStepLaborChrg;
     }
 }

@@ -1,6 +1,9 @@
-// LINT_TAG 7F78FB570C457026F74FEE3F1D7342F544B7A8799D29160F2DE86CDD075C9432
+// LINT_TAG 672B9233BCFE138F30292CAD07DA49C184E85B619C5B112971CA300B5C34420F
      // LINT_TAG 19543B5E972CFEAF3B03A44C952DF350BCBF03A45D5FD4209C0F5004A3FBE53C
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
+import org.springframework.beans.BeanUtils;
 
 public class CaTypeCategoryCdRelDTO  {
 
@@ -10,6 +13,13 @@ public class CaTypeCategoryCdRelDTO  {
     private String categoryDesc;
     private String businessUnit;
     private String origBusinessUnit;
+
+    public CaTypeCategoryCdRelDTO() {}
+
+    public CaTypeCategoryCdRelDTO(CaTypeCategoryCdRel caTypeCategoryCdRel, String categoryDesc) {
+        BeanUtils.copyProperties(caTypeCategoryCdRel, this);
+        this.categoryDesc = categoryDesc;
+    }
    
     public long getCaTypeCategoryCdRelPk() {
         return this.caTypeCategoryCdRelPk;

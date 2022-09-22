@@ -1,4 +1,4 @@
-// LINT_TAG 9BF702BA2AEB4D2584281A3F16F6457BF96D30CDC026AA38A9BF559468644039
+// LINT_TAG 58DDEF5602DBB4828BFE5510321E8FAD4F8DD810FF7CFC997183E0378002C209
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -30,6 +30,7 @@ public class GSecToNcType  extends DomainBase {
      @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
+     private String origBusinessUnit;
 
     public GSecToNcType() {
     }
@@ -134,6 +135,14 @@ public class GSecToNcType  extends DomainBase {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }
 

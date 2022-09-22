@@ -1,4 +1,4 @@
-// LINT_TAG 65C2035734B2AC715E1020A1E155A9F4EE52BF73A5BAD6B9B8926E0934D1FB67
+// LINT_TAG 4BC5945499B3CBD403FD1E798B39FBBDDBCBC23168986675D824B6CB78168053
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -14,6 +14,7 @@ public class CaTypeRptTypeRel  extends DomainBase {
      private String caType;
      private String caRptType;
      private String businessUnit;
+     private String origBusinessUnit;
 
     public CaTypeRptTypeRel() {
     }
@@ -54,9 +55,13 @@ public class CaTypeRptTypeRel  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
 
-
-
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 }
 
 

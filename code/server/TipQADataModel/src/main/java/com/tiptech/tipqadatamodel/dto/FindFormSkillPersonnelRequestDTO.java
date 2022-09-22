@@ -1,4 +1,4 @@
-// LINT_TAG 117D04B3423C35A2E962A71EAB00B6D91FB6485234217C88989A1BF6C4742D64
+// LINT_TAG D7E91D555B75797C7DEFD1CF708D563B818C04ED1CD56CFF44071EA6141BD9EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,22 +6,23 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.List;
+
 /**
  *
  * @author selva
  */
 public class FindFormSkillPersonnelRequestDTO extends BaseRequestDTO{
-    private String skillLevel;
+    private List<String> skillLevelList;
     private String businessUnit;
     private String operationType;
-    private boolean fromSfeDashboard;
 
-    public String getSkillLevel() {
-        return skillLevel;
+    public List<String> getSkillLevelList() {
+        return skillLevelList;
     }
 
-    public void setSkillLevel(String skillLevel) {
-        this.skillLevel = skillLevel;
+    public void setSkillLevelList(List<String> skillLevelList) {
+        this.skillLevelList = skillLevelList;
     }
 
     @Override
@@ -40,13 +41,5 @@ public class FindFormSkillPersonnelRequestDTO extends BaseRequestDTO{
 
     public void setOperationType(String operationType) {
         this.operationType = operationType;
-    }
-
-    public boolean isFromSfeDashboard() {
-        return fromSfeDashboard;
-    }
-
-    public void setFromSfeDashboard(boolean fromSfeDashboard) {
-        this.fromSfeDashboard = fromSfeDashboard;
     }
 }

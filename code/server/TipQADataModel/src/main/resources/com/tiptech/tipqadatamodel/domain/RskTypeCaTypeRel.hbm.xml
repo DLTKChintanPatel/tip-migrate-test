@@ -3,7 +3,7 @@
 
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel" optimistic-lock="version" table="RSK_TYPE_CA_TYPE_REL">
-        <comment>RSK Type to CA Report Type Relation table.</comment>
+        <comment>RSK Type to CA Type Relation table.</comment>
         <id name="rskTypeCaTypeRelPk" type="long">
             <column name="RSK_TYPE_CA_TYPE_REL_PK" precision="10" scale="0"/>
             <generator class="native">
@@ -41,6 +41,11 @@
         <property name="dateRevised" type="timestamp">
             <column length="7" name="DATE_REVISED" >
                 <comment>Date/Time the record has been modified by a user or system.</comment>
+            </column>
+        </property>
+        <property name="origBusinessUnit" type="string">
+            <column name="ORIG_BUSINESS_UNIT" length="3">
+                <comment>The Business Unit CA Type originates from.</comment>
             </column>
         </property>
 

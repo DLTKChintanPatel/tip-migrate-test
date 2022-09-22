@@ -11488,3 +11488,6 @@ SELECT_CONTACT_FOR_ASSIGNMENT = Please select a contact for Assignment
 DUPLICATE_SUPPLIER_FOR_APPROVAL_GROUP=A duplicate Supplier already exists for the selected Approval Group. Please re-enter.
 REASSIGN_NO_INTERNAL_CONTACT_WARN = No Customer Internal Contacts have been established. Please contact Customer Representative
 ENTER_PRIMARY_CONTACT = Please Enter a Primary Internal Contact
+DELETE_TYPE_WITH_RELATIONS_CONFIRM = The type and all the corresponding relations using this type would be deleted. Please confirm.
+DELETE_RECORD_WITH_RELATIONS_CONFIRM = The record and all the corresponding relations using this record would be deleted. Please confirm.
+PREVENT_NON_HOST_STEP_LABOR_CHARGING = Prevent Non-Host Step Labor Charging

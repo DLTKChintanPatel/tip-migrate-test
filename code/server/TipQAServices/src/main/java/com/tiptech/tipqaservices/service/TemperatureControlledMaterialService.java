@@ -1,4 +1,4 @@
-// LINT_TAG 420E3CBBB648BDEA365D1307150E7A2E3436C550C17C39B795FCA9833A8940FF
+// LINT_TAG 4B56F91D38EB46997044C25D118B8FCC4DE9671E7F52D672E4208D4EFEAA77AA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1163,7 +1163,7 @@ public class TemperatureControlledMaterialService {
 
         label.setRoomLifeMinutes(isNull(bondingMaterialInfo.getRoomLifeMinutes()) ? "-" : bondingMaterialInfo.getRoomLifeMinutes().toString());
         label.setMaterialHandlingMinutes(isNull(bondingMaterialInfo.getMaterialHandlingMinutes()) ? "-" : bondingMaterialInfo.getMaterialHandlingMinutes().toString());
-        label.setStockRoomLocation(isNullorEmpty(bondingMaterialInfo.getStockRoomLocation()) ? "-" : bondingMaterialInfo.getStockRoomLocation());
+        label.setLocationCode(isNullorEmpty(bondingMaterialInfo.getLocationCode()) ? "-" : bondingMaterialInfo.getLocationCode());
         label.setTransactionSN(isNull(bondingMaterialInfo.getTransactionSN()) ? "-" : bondingMaterialInfo.getTransactionSN().toString());
 
         String comment = tcmInventoryMasterService.getMemoHtmlForTCM(bondingMaterialInfo.getCommentMtsn(), request.getBusinessUnit());

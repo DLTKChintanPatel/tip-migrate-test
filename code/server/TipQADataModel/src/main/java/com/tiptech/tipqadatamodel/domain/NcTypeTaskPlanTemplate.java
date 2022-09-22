@@ -1,4 +1,4 @@
-// LINT_TAG FC7301FB54939A0D4DFEE2359E5583B55E74624875CE3FF4FF686D6F3A8A6526
+// LINT_TAG A5E6681FFB19932527872418D45D2A1627B4B63E496AA1073FE7CA656A1C0786
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -25,6 +25,7 @@ public class NcTypeTaskPlanTemplate  extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
+    private String origBusinessUnit;
 
     public NcTypeTaskPlanTemplate() {
     }
@@ -97,6 +98,14 @@ public class NcTypeTaskPlanTemplate  extends DomainBase {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }
 
