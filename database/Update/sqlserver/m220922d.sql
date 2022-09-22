@@ -26,7 +26,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	SET @ex = dbo.columnExists('PRVNT_NON_HOST_STEP_LABOR_CHRG', 'G_BUSINESS_UNIT_EXT');
+	SET @ex = dbo.columnExists('G_BUSINESS_UNIT_EXT', 'PRVNT_NON_HOST_STEP_LABOR_CHRG');
 	IF @ex < 1
 	BEGIN
 		ALTER TABLE G_BUSINESS_UNIT_EXT ADD PRVNT_NON_HOST_STEP_LABOR_CHRG  NVARCHAR(1) DEFAULT 'F' WITH VALUES NOT NULL;
