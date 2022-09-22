@@ -1,4 +1,4 @@
-// LINT_TAG 69DD19270291FFDB7F5A4636035F04C5FB8B457C0697CB96E4AB324437E0EF9D
+// LINT_TAG D631C61FA34484F9194845A1E77705CE29CAE37AC7ACB9B67FFA89F6A3B14EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1617,7 +1617,8 @@ public class AuditService {
 //            amRecord.setLastEscLoginid(""); // should clear the field without checking type parameter
             // escalation values
             List<String> buList = new ArrayList<>();
-            buList.add(amRecord.getBusinessUnit());
+//            buList.add(amRecord.getBusinessUnit());
+            buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
             if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
                 setAmRecordEscalationFields(amRecord, amType);
@@ -1654,7 +1655,8 @@ public class AuditService {
             response.setAssignedToName(fullName);
             
             List<String> buList = new ArrayList<>();
-            buList.add(amRecord.getBusinessUnit());
+//            buList.add(amRecord.getBusinessUnit());
+            buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
 
             AmTypeExt amTypeExObj = amType.getAmTypeExt();

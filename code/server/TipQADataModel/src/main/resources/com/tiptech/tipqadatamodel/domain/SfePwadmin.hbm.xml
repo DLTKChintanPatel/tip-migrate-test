@@ -95,6 +95,16 @@
         <comment>Limit user to add, edit and delete Operation and Route Operation Step of Operation Method = I/S and associated Specific Instructions only</comment>
       </column>
     </property>
+    <property name="allowReverseStartedOpStep" type="string">
+      <column name="ALW_REVERSE_STARTED_OP_STEP" length="1" default="'T'">
+        <comment>Allow user to reverse a started manufacturing operation step not yet transacted </comment>
+      </column>
+    </property>
+    <property name="allowReverseCompletedOpStep" type="string">
+      <column name="ALW_REVERSE_COMPLETED_OP_STEP" length="1" default="'F'">
+        <comment>Allow user to reverse a completed manufacturing operation step limited to Batch Data editing </comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

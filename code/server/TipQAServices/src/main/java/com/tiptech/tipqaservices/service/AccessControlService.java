@@ -1,4 +1,4 @@
-// LINT_TAG C30A79BC9316C3B793F2FF1D878CA38E64D0F9FC42EFBEA90ECBCB12953EEE14
+// LINT_TAG 15261281D3797EAAA619CDA010BD1030A29E41DF2BEBE5BD2A050A2C21095FE1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1080,7 +1080,8 @@ public class AccessControlService {
             amRecord.setLastEscLoginid("");
             // escalation values
             List<String> buList = new ArrayList<>();
-            buList.add(amRecord.getBusinessUnit());
+//            buList.add(amRecord.getBusinessUnit());
+            buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
             if ( "T".equals(amType.getResetEscIfReassign()) && amType.getEscNotify() != null ) {
                 Date dateToday = dateUtils.getCurrentUTCDate();

@@ -1,8 +1,9 @@
-// LINT_TAG 77FDC4519CC8F4559525A3E19CB0CC4769BECC51E2BA81B3845B15EFDC4F36AA
+// LINT_TAG 1D48D9727CCDDB030A2129958940C395E64BFB7305F02036AF68A26F03DE6641
 package com.tiptech.tipqadatamodel.dto;
 
 public class GetOpStepsInfoListForGroupCreationRequestDTO extends BaseRequestDTO {
     private String operationCode;
+    private String workOrder;
 
     public String getOperationCode() {
         return operationCode;
@@ -12,4 +13,11 @@ public class GetOpStepsInfoListForGroupCreationRequestDTO extends BaseRequestDTO
         this.operationCode = operationCode;
     }
 
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
 }

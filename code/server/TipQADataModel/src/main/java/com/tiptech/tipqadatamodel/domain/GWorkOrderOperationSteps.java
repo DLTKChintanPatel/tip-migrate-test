@@ -1,4 +1,4 @@
-// LINT_TAG CD6F515056A911F243D37BC3CFE65008DBB381D7F8D065A9DADED4698FEEA1AE
+// LINT_TAG 5EBFBDE7423E983AE44A483E4D3991F2FD15DDFF13DA5360B9C4596C35E268EA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -59,6 +59,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
     private Long alternateGrp;
     private String operator;
     private Long GOperationHistPk;
+    private String isStepReversedFromComplete;
 
     public Long getGOperationHistPk() {
         return GOperationHistPk;
@@ -148,6 +149,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
         this.planApprovalStatus = (String) queryResponse[42];
         this.changeEventNum = queryResponse[43] == null ? 0L : ((BigDecimal) queryResponse[43]).longValue();
         this.GOperationHistPk = queryResponse[44] == null ? null : ((BigDecimal) queryResponse[44]).longValue();
+        this.isStepReversedFromComplete = (String) queryResponse[45];
     }
 
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId,
@@ -605,5 +607,9 @@ public class GWorkOrderOperationSteps extends DomainBase {
     public void setOperator(String operator) {
         this.operator = operator;
     }
+
+    public String getIsStepReversedFromComplete() { return isStepReversedFromComplete;}
+
+    public void setIsStepReversedFromComplete(String isStepReversedFromComplete) { this.isStepReversedFromComplete = isStepReversedFromComplete;}
 }
 
