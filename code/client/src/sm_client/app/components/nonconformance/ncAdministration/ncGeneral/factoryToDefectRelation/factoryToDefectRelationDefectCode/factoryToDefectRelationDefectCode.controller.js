@@ -1,4 +1,4 @@
-// LINT_TAG 7CA3EE80395DABC14D42A42FA816063BC453E75BCB1A4FA94517C7093AD16650
+// LINT_TAG E1FBDFCA9112BB80834EA042CF9A8C14071C4B1A8BB1DD4E272E4BD723497F73
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -111,6 +111,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
         this.selectedRelation = params;
         let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRows(this.selectedRelation, false);
+        dataGrid.refresh();
     }
 
     deleteDefectCodeRelation() {
@@ -144,7 +145,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
     saveDefectDataRelation() {
         let data = [];
         let param = {
-            "gFctryDfctRelPk": 0,
+            "gFctryDfctRelPk": this.selectedRelation.gFctryDfctRelPk,
             "defectCode":      this.selectedRelation.defectCode ? this.selectedRelation.defectCode.toUpperCase() : null,
             "businessUnit":    this.selectedRelation.businessUnit
         };
@@ -292,6 +293,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridDefectCodeFindForm(${options.rowIndex})">`;
@@ -368,9 +370,6 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
     //Find Form End
 
     saveFactoryToDefectRel(data) {
-        this.domain.recordEdited = false;
-        this.relationNewRecord = false;
-
         let params = {
             "gFctryDfctRel": [],
             "factoryCode":   null
@@ -394,7 +393,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                 }
                 if (!exists) {
                     var FactoryDefectRel = {
-                        "gFctryDfctRelPk":  0,
+                        "gFctryDfctRelPk":  data[i].gFctryDfctRelPk ? data[i].gFctryDfctRelPk : 0,
                         "factoryCode":      this.domain.selectedFactory.factoryCode,
                         "defectCode":       data[i].defectCode,
                         "whoModified":      this.userData.loginId,
@@ -407,18 +406,14 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST;
                     angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
-                    if (data[i].gFctryDfctRelPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectDefectCodeFindForm = false;
-                    }
+                    this.multiSelectDefectCodeFindForm = false;
+                    break;
                 }
                 params.factoryCode = this.domain.selectedFactory.factoryCode;
             } else {
                 exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
                 angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
-                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -431,20 +426,14 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                         angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
                         if (this.oldRecord.gFctryDfctRelPk != 0) {
                             this.loadFactoryToDefectData();
+                            this.clearFlags();
                         }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
                     }
-                    if (!this.multiSelectProgramFindForm) {
-                        this.setParamOnError();
-                    }
                 } else {
-                    if (this.multiSelectDefectCodeFindForm) {
-                        this.domain.recordEdited = false;
-                        this.relationNewRecord = false;
-                        this.multiSelectDefectCodeFindForm = false;
-                    }
+                    this.clearFlags();
                     this.factoryToDefectRelationGridData = result.data.factoryDefectData;
                     this.selectedRelation = this.factoryToDefectRelationGridData[0] ? this.factoryToDefectRelationGridData[0] : {};
                     getGridInstance(this.gridListContainer).refresh();
@@ -453,9 +442,10 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
         }
     }
 
-    setParamOnError() {
-        this.domain.recordEdited = true;
-        this.relationNewRecord = true;
+    clearFlags() {
+        this.domain.recordEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectDefectCodeFindForm = false;
     }
 
     getCurrentDate() {

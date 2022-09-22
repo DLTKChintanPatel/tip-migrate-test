@@ -1,4 +1,4 @@
-// LINT_TAG EFBBE90043D66EA4A1775128821505E5634382FA820423E6368F8CDAA93DF09C
+// LINT_TAG AEFA7F25A67FAA9BF9B4206EDA5B3F3FA330E8132B72F407BA5A76D4799D7D13
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -175,6 +175,7 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridLoginIdFindForm(${options.rowIndex})">`;

@@ -1,4 +1,4 @@
-// LINT_TAG 652B98F9C6C73329AB6F03B3906271F21DCD073D483600CC45669426BAE6800C
+// LINT_TAG 16AD3DFD37DB6EC2A429DFFCD827B450275B5EC712BB811E402D629463D1851C
 'use strict';
 
 class CaTypeRelFactoryCodeService {
@@ -21,25 +21,32 @@ class CaTypeRelFactoryCodeService {
     getGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.FACTORY_CODE
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption":   lang.FACTORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'factoryDesc',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'factoryDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
@@ -48,5 +55,5 @@ class CaTypeRelFactoryCodeService {
     }
 }
 
-CaTypeRelFactoryCodeService.factory.$inject = ['dataService'];
+CaTypeRelFactoryCodeService.factory.$inject = [ 'dataService' ];
 export default CaTypeRelFactoryCodeService;

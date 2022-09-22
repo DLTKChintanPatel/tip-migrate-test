@@ -1,4 +1,4 @@
-// LINT_TAG 34CA2310C21CCCC86B893D4B5A7F90FDFA52465D5AA729737A9558DB34108A4B
+// LINT_TAG 48545B05C03E266882494EE50BB89178CD14C41585430E68440CE4CFB32B128B
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -176,6 +176,7 @@ class ChTypeRelComplaintCodeController extends ChTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridComplaintCodeFindForm(${options.rowIndex})">`;

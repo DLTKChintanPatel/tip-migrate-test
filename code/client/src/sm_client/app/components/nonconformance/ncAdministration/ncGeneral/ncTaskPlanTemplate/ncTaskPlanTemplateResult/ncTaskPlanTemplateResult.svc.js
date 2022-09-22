@@ -1,4 +1,4 @@
-// LINT_TAG 4C3F9A91FC2384117C991CB941B31DEE5DAEBF5A0C4570E0FA155A93FA1524FC
+// LINT_TAG C2B3F04C2F08E63D7047EF74E071C7DF022EBC7AB2CC53104A03670FF60C79FD
 'use strict';
 import $log from 'hlog';
 
@@ -81,10 +81,17 @@ class ncTaskPlanTemplateResultService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'assignTo',
-                "caption":      lang.ASSIGNED_TO
+                "alignment": 'center',
+                "dataField": 'assignTo',
+                "caption":   lang.ASSIGNED_TO
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

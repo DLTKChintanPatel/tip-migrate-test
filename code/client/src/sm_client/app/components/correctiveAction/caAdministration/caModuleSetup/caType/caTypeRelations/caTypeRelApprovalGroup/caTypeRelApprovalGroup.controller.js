@@ -1,4 +1,4 @@
-// LINT_TAG D59FB251F13AD581E9AD11833D3B71378D3DC81C465605AF82FE200BE0E398EB
+// LINT_TAG 15909C829A6C2EEF9E9E5EBC8815C6FDF1B72C1627825823363BF37C80C0EBE
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -199,6 +199,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                                 "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridApprovalGroupFindForm(${options.rowIndex})">`;
@@ -237,6 +238,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})">`;

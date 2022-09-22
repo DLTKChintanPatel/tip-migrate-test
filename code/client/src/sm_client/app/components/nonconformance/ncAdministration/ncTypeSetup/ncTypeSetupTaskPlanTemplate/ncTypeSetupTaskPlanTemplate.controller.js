@@ -1,4 +1,4 @@
-// LINT_TAG EB7A3582320E43255B5F5E0E218A629099127FD97F067F922A78AF4BBB6B8D5A
+// LINT_TAG FCE8BC8C5F9B7646DD47B9981146A2A758FF2AE6E53F591B651EB486D6D000FF
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -210,6 +210,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                                 }
                             });
                         if (self.domain.ncType.businessUnit == self.userData.businessUnit && !self.isScreenReadOnlyGrid) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openTaskPlanTemplatesGrid(${options.rowIndex})">`;
@@ -424,6 +425,20 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                 "dataField":    'whoModified',
                 "allowEditing": false,
                 "caption":      lang.REVISED_BY,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
                 "cssClass":     'readonly'
             }
         ];

@@ -1,4 +1,4 @@
-// LINT_TAG BAA0C4DA39C926F92E44D719068F0ABF62A2F3DE673714A52FE8D5F15706A2ED
+// LINT_TAG 2AC442BCD777CA35841506A5CD627DCF9F114316F1E83C176E4FE0BCC7B58571
 'use strict';
 
 class acSecurityGroupApqTypeRelService {
@@ -115,6 +115,13 @@ class acSecurityGroupApqTypeRelService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

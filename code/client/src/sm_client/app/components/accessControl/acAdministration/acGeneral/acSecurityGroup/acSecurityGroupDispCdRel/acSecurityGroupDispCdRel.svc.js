@@ -1,4 +1,4 @@
-// LINT_TAG 78A2319AD5493EC2EEC9E657A86BFF4D745F9892BB951D7E4244A05ECE2ADFD0
+// LINT_TAG BE11A4B1065568A7B722E39D6FFE82120706B1710566F5710C717740D8EA350D
 'use strict';
 import $log from 'hlog';
 
@@ -10,33 +10,33 @@ class acSecurityGroupDispCdRelService {
     getListGridColumns ( lang, userData) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'disCode',
-                "caption":      lang.DISPOSITION_CODE,
+                "alignment":     'center',
+                "dataField":     'disCode',
+                "caption":       lang.DISPOSITION_CODE,
                 //"validationRules": [{ type: "required" }],
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment":    'center',
-                "dataField":    'dispCdDesc' ? 'dispCdDesc' : null,
+                "dataField":    'dispCdDesc',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "dataType" : 'date'
+                "dataType":     'date'
             },
             {
                 "alignment":    'center',
@@ -45,6 +45,13 @@ class acSecurityGroupDispCdRelService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }
@@ -54,5 +61,5 @@ class acSecurityGroupDispCdRelService {
     }
 }
 
-acSecurityGroupDispCdRelService.factory.$inject = ['dataService'];
+acSecurityGroupDispCdRelService.factory.$inject = [ 'dataService' ];
 export default acSecurityGroupDispCdRelService;

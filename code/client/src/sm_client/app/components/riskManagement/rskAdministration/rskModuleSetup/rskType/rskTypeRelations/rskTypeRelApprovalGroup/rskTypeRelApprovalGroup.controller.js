@@ -1,4 +1,4 @@
-// LINT_TAG 8C4FC3D6048A0A02E45C4A015E46563BCDCA6FF4102BA737EA6E875C0854AEAB
+// LINT_TAG 27E2056BBBBB4FA51660766FF33F1A2EF4BB23DDB965CFDF0B5065D1047664DB
 'use strict';
 
 import $log from 'hlog';
@@ -236,6 +236,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                                 "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridApprovalGroupFindForm(${options.rowIndex})">`;
@@ -274,6 +275,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})">`;
@@ -454,6 +456,15 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
             "rskTypeApprGroupRelRecord": this.selectedRelation
         };
         if (params.rskTypeApprGroupRelRecord.groupId) {
+            if (this.gridData.map(item => {
+                return item.groupId;
+            }).indexOf(this.selectedRelation.groupId) != this.gridData.map(item => {
+                return item.groupId;
+            }).lastIndexOf(this.selectedRelation.groupId)) {
+                let warningMessage = this.vari[0].DUPLICATE_RSK_TYPE_TO_APPR_GROUP_REL;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             this.rskTypeRelApprovalGroupService.updateSaveRskApprGroupRelRecord(params).then(data => {
                 if (data.message) {
                     if (data.message != 'DUPLICATE') {

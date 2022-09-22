@@ -1,4 +1,4 @@
-// LINT_TAG 69A195314ED4F2AD309EAE5B2E60A265F0F7F725CDAD0EBCF7F6FF340577EEE7
+// LINT_TAG 73F3DE924A988E65A5F7D5BF9DA8EF05B1B83242C17973BA589D7433A1A56C3B
 'use strict';
 
 class FmeTypeRelApprovalGroupService {
@@ -65,6 +65,13 @@ class FmeTypeRelApprovalGroupService {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

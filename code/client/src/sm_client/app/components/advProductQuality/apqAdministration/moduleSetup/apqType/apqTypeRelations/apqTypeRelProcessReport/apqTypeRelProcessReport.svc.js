@@ -1,4 +1,4 @@
-// LINT_TAG 63D269C880376912AEE22C15B967C3525A91FA7DADE675928F8406DA877FE515
+// LINT_TAG FD49FCD66FDBAE923B070ADD9AC3EA38214435BFEA4E1830D94156DCBE14CB61
 'use strict';
 
 class ApqTypeRelReportTypeService {
@@ -33,6 +33,13 @@ class ApqTypeRelReportTypeService {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

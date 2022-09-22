@@ -1,4 +1,4 @@
-// LINT_TAG BFFB7500FB85EAF7F69E8EFC2AA70A5FDC98BACC27DB463EBEAB78D8BB8847FB
+// LINT_TAG A478457FD9C56ADDA03CC5858737592B19EABC565990DA7798F9285A3069B28C
 'use strict';
 
 class FmeTypeRelReportTypeService {
@@ -48,6 +48,13 @@ class FmeTypeRelReportTypeService {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

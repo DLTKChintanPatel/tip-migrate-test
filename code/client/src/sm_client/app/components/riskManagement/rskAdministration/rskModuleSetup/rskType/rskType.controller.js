@@ -1,4 +1,4 @@
-// LINT_TAG F89031F3711F612605E4580843E89AF95705C0FF05D8076084407AAC300901FC
+// LINT_TAG 9B3BFCC760149B8480230DB9FF047E11C5211552B5D1D892EAA219A86382CD07
 'use strict';
 
 import $log from 'hlog';
@@ -110,7 +110,7 @@ class RskTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_TYPE_WITH_RELATIONS_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();
             }

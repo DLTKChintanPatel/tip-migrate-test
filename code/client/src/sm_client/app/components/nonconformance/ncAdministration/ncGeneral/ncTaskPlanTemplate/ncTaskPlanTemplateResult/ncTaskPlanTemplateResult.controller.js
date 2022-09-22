@@ -1,4 +1,4 @@
-// LINT_TAG 74BDD40131CA08087C728A9210C419B5E6776D276322EB1B978A07EE6C96F83D
+// LINT_TAG C9ACC24E33D84935A2519B86A09388C6B321F92C1FD67C110B48EA2233BE512D
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -89,8 +89,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         });
 
         $scope.$on('DELETE_NEW_TEMPLATE', function (event, arg) {
-            self.deleteTaskCodeData();
             self.DeleteTaskCodeUpperData = true;
+            self.deleteTaskCodeData();
         });
 
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
@@ -318,7 +318,11 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     }
 
     deleteTaskCodeData() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        if (this.DeleteTaskCodeUpperData) {
+            this.warningMessage = this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM;
+        } else {
+            this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        }
         angular.element('#yesNoTaskCodeWarningModal').modal('show');
     }
 
@@ -328,6 +332,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         } else {
             this.deleteTaskCode();
         }
+    }
+
+    modelClickNo() {
+        this.DeleteTaskCodeUpperData = false;
     }
 
     deleteTaskCode() {
@@ -360,6 +368,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     }
 
     saveTaskCodeData() {
+        if (!this.isValidToSave()) {
+            return;
+        }
+
         saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
             let data = [];
             let param = {
@@ -685,7 +697,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
 
     ncTaskCodeFindFormGridClickOK(data) {
         angular.element('#taskCodeQuery').modal('hide');
-        if (this.multiSelectTaskCodeFindForm) {
+        if (this.multiSelectTaskCodeFindForm && this.isValidForMultipleInsert(data)) {
             this.prepareMultiSelectDataForSaving(data);
         } else {
             this.LocationGridkey.taskCode = data[0].taskCode;
@@ -717,6 +729,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 } );
             }
             this.LocationGridkey.businessUnit = this.userData.businessUnit;
+            this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.domain.taskCodeDataEdited = true;
         }
     }
@@ -743,7 +756,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 });
                 promiseList.push(promise);
             }
-            recordData.businessUnit = self.userData.businessUnit;            
+            recordData.businessUnit = self.userData.businessUnit;
         });
         Promise.all( promiseList ).then( function () {
             self.saveNctaskCodeTemplateData(data);
@@ -905,6 +918,41 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    isValidToSave() {
+        if (this.isNullOrEmptyString(this.selectedTaskCode.taskCode)) {
+            this.warningMessage = this.vari[0].ENTER_VALID_TASK_CODE;
+            angular.element('#taskCodeDataWarningModal').modal('show');
+            return false;
+        }
+
+        if (this.templateTaskCodeGridData.map(item => {
+            return item.taskCode;
+        }).indexOf(this.selectedTaskCode.taskCode) != this.templateTaskCodeGridData.map(item => {
+            return item.taskCode;
+        }).lastIndexOf(this.selectedTaskCode.taskCode)) {
+            this.warningMessage = this.vari[0].A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER;
+            angular.element('#taskCodeDataWarningModal').modal('show');
+            return false;
+        }
+
+        return true;
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+
+        let exist = relationList.some(item => this.templateTaskCodeGridData.some(item2 => item2.taskCode == item.taskCode));
+        if (exist) {
+            this.warningMessage = this.vari[0].A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER;
+            angular.element('#taskCodeDataWarningModal').modal('show');
+            return false;
+        }
+
+        return true;
     }
 }
 

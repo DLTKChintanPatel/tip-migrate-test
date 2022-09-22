@@ -1,4 +1,4 @@
-// LINT_TAG D242C8B504A360678859D6AA71FC0B14DE32F28F1C649276F755CCCB3CB39870
+// LINT_TAG BD0547177F40E679A2EF19FF8A01691FF693E6D622458158F7046265DB94FCD
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -171,6 +171,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
                                 }
                             });
                         if (self.domain.dmType.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openGridPersonApprovalGroupModal(${options.rowIndex})">`;
@@ -323,6 +324,20 @@ class dmTypeApprovalGroupController extends dmTypeController {
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }
@@ -382,8 +397,10 @@ class dmTypeApprovalGroupController extends dmTypeController {
             }
         }
         if (!error) {
+            let editedRelationList = [];
+            editedRelationList.push(this.approvalGroupDMTypeList[this.selectedRelationIndex]);
             let params = {
-                "dmTypeToAprovalsList": this.approvalGroupDMTypeList,
+                "dmTypeToAprovalsList": editedRelationList,
                 "dmTypeCode":           this.domain.dmType.dmTypeCode,
             };
             this.dataService.saveOrUpdateDmTypeToApprovals( params ).then( data =>{

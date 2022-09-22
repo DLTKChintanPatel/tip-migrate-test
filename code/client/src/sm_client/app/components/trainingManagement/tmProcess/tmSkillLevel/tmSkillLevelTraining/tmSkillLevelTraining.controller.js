@@ -1,4 +1,4 @@
-// LINT_TAG 777430A62EB2D3B1362A5BAE4D1423EEF86259C82B6826DFBA9C94D77045B015
+// LINT_TAG E4C53E606DB0658A21393C69C36144FB31E6BCE99D1D3755778CFBBF074D1FAB
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -463,6 +463,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
                                 }
                             });
                         if (self.domain.selectedListRow.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})">`;
@@ -659,6 +660,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
                                 }
                             });
                         if (self.domain.selectedListRow.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCourseTemplateFindFormModal(${options.rowIndex})">`;

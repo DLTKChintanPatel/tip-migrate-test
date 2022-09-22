@@ -1,4 +1,4 @@
-// LINT_TAG C04E9A12E72DA06DD886C747BFB7B354E786B42D21D519ABD87F09A3A741FF8D
+// LINT_TAG A4F6026913469C012060E39F522CD7AE781E62078AA64C0A86A96CF0BCEA69BD
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -134,6 +134,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
                             });
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
                         if (!(self.domain.viewOnly || self.domain.currentSelectedRecord.RStatus == 'I' || (self.currentSelectedRecord && self.currentSelectedRecord.businessUnit !== self.userData.businessUnit) || (self.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openBinLocationFindForm(${options.rowIndex})">`;

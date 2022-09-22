@@ -1,4 +1,4 @@
-// LINT_TAG FB85BC7BD712D04482F4069AD5C60B18315D5BA9F17AF9FA6C1BDC6C46EB07D9
+// LINT_TAG 2920184B13DD9AF47996C68CE506F27F8417C2A424B965D5F033732EA4D9307A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -212,7 +212,8 @@ class OperationCodeSkillLevelController extends OperationCodeController {
                     let opCodeToSkillRel = {
                         "skillLevel":          selectedRows[i].skillLevel,
                         "operationCode":       this.domain.currentSelectedOperationRecord.operationCode,
-                        "businessUnit":        selectedRows[i].businessUnit,
+                        "businessUnit":        this.userData.businessUnit,
+                        "origBusinessUnit":    selectedRows[i].businessUnit,
                         "GOperationToSkillPk": 0
                     };
                     let desc = selectedRows[i].skillDesc;

@@ -1,4 +1,4 @@
-// LINT_TAG D6A8072CBE35B2654732B716E1CEAF151955FD06C7DCA0FB6D19BA809AEB5D76
+// LINT_TAG 2483FAD26D29C986EA0B9371D0508C51881A4A11703ED5FBDC2296C7E5C3C6F9
 'use strict';
 
 class CaTypeRelTaskPlanTemplateService {
@@ -21,18 +21,32 @@ class CaTypeRelTaskPlanTemplateService {
     getGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'templateName',
-                caption: lang.TASK_PLAN_TEMPLATE_NAME
+                "alignment": 'center',
+                "dataField": 'templateName',
+                "caption":   lang.TASK_PLAN_TEMPLATE_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'templateDesc',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'templateDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
@@ -41,5 +55,5 @@ class CaTypeRelTaskPlanTemplateService {
     }
 }
 
-CaTypeRelTaskPlanTemplateService.factory.$inject = ['dataService'];
+CaTypeRelTaskPlanTemplateService.factory.$inject = [ 'dataService' ];
 export default CaTypeRelTaskPlanTemplateService;

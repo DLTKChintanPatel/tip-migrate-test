@@ -1,4 +1,4 @@
-// LINT_TAG D2B0FD837FC08E0416F82013B567DEC20A5CCDD3E1E2A71B651EDD169D27C909
+// LINT_TAG 3C592C3641CBD14D753EBA56229818B0D15FAD0EF3147C5B0CB6015E709F4DFB
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -77,7 +77,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                 "parentBusinessUnit":     this.userData.masterBusinessUnit,
                 "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
                 "activatedCriterias":     !this.queryInactiveCriterias,
-                "getAllRecords":          false,
+                "getAllRecords":          true,
                 "queryLbu":               this.domain.usingChildren,
             };
             this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params).then(data =>{
@@ -203,6 +203,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
@@ -491,6 +492,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
         this.changeSelectedRow();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
+        this.refreshDataGrid();
     }
 
     rowCancelChanges() {
@@ -503,6 +505,11 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
             this.currentSelectedRecord = this.amProcessToCommonCritListGridData[0];
             this.changeSelectedRow();
         }
+    }
+
+    refreshDataGrid() {
+        let dataGrid = getGridInstance(this.amProcessToCommonCritListGridContainer);
+        dataGrid.refresh();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG ACCD43AEBD8250AA0A23E4D351FD50A8031114F667A592C4767E2321EE723E14
+// LINT_TAG 6726164C987E5682E78799B975619F075E7E0FD31355348E405E301B751FFC53
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -144,7 +144,9 @@ class DMTaskPlanTemplateController extends ComponentController {
     }
 
     showWarningMessage(message) {
-        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        message = this.getVariMessage(message);
+        message = message.replace("%1%", this.vari[0].TASK_PLAN_TEMPLATE);
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     openReactivateConfirmModal() {
@@ -171,8 +173,9 @@ class DMTaskPlanTemplateController extends ComponentController {
                 "appliesToCM":  this.domain.currentSelectedRecord.appliesToCM ? 'T' : 'F',
                 "rstatus":      reactivate ? 'A' : 'I',
             },
-            "isNew":        false,
-            "businessUnit": this.userData.businessUnit,
+            "isNew":          false,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": reactivate
         };
 
         this.dmTaskPlanTemplateService.saveOrUpdateRecord(params).then(data => {

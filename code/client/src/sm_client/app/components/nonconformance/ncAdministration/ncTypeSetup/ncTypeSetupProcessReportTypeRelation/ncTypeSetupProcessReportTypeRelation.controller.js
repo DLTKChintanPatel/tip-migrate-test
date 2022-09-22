@@ -1,4 +1,4 @@
-// LINT_TAG D9A582576B0CCE22DBFE21596317E5256FEC02A516843C997477544E9734340A
+// LINT_TAG 219261223E40CF52C97DBE1D1B0FD5FAECE55ECCD6E616FB45D56A78758DC20D
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -362,6 +362,20 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
                 "caption":      lang.WHO_MODIFIED,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

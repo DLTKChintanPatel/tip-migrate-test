@@ -1,4 +1,4 @@
-// LINT_TAG 38053BFAFD8801E07E09D18D5FDA2BAC7E0013F1D34D4050C67F55BA7602CD5E
+// LINT_TAG DC646813F4FD8CD13C803E174311DE85C01678684EA95F01E659B77124894FFF
 'use strict';
 import $log from 'hlog';
 import TmJobToSkillController from '../tmJobToSkill.controller';
@@ -214,6 +214,7 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSkillLevelFindForm(${options.rowIndex})">`;
@@ -274,6 +275,9 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
 
     skillLevelFindFormGridMutipleClickOK(skillLevelList) {
         angular.element("#skillLevelQuery").modal('hide');
+        if (!this.isValidForMultipleInsert(skillLevelList)) {
+            return;
+        }
         skillLevelList = skillLevelList.map(row => {
             row.businessUnit = this.userData.businessUnit;
             return row;
@@ -454,6 +458,19 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
                 }
             });
         });
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+        let exist = relationList.some(item => this.tmJobToSkillRelationListData.some(item2 => item2.skillLevel == item.skillLevel));
+        if (exist) {
+            let warningMessage = this.vari[0].A_DUPLICATE_SKILL_LEVEL_RECORD_EXIST;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 }
 
