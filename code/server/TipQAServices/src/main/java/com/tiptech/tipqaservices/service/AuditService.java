@@ -1,4 +1,4 @@
-// LINT_TAG CDA78647A67A4FEB99B5F7E363DB57FF16AD8039123987EE8CB9F911B4B74AFE
+// LINT_TAG D631C61FA34484F9194845A1E77705CE29CAE37AC7ACB9B67FFA89F6A3B14EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -921,7 +921,7 @@ public class AuditService {
 
         List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(),
                 auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus,
-                req.getSupplierSiteCodeMap(), businessUnitList);
+                req.getSupplierSiteCodeMap(), businessUnitList, userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!tempList.isEmpty() && max > 0 && tempList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -1617,7 +1617,8 @@ public class AuditService {
 //            amRecord.setLastEscLoginid(""); // should clear the field without checking type parameter
             // escalation values
             List<String> buList = new ArrayList<>();
-            buList.add(amRecord.getBusinessUnit());
+//            buList.add(amRecord.getBusinessUnit());
+            buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
             if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
                 setAmRecordEscalationFields(amRecord, amType);
@@ -1654,7 +1655,8 @@ public class AuditService {
             response.setAssignedToName(fullName);
             
             List<String> buList = new ArrayList<>();
-            buList.add(amRecord.getBusinessUnit());
+//            buList.add(amRecord.getBusinessUnit());
+            buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
 
             AmTypeExt amTypeExObj = amType.getAmTypeExt();

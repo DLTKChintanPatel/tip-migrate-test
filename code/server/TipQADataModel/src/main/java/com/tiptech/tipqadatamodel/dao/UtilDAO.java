@@ -1,4 +1,4 @@
-// LINT_TAG 614195A124E0CE5FA815110F3F86AD2EB511286A934DD074BEF1990B14585C05
+// LINT_TAG CDC857DE779737AF0BA47C52BEA56C4715B32AA0985340FFA156DEFB666425FB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -320,5 +320,72 @@ public class UtilDAO extends BaseDAO {
             nullOrEmptyCheckSql += "    AND " + fieldName + " <> '' \n";
         }
         return nullOrEmptyCheckSql;
+    }
+
+    String getAssignToSuppApprLoginRelSqlForModule(String tableName, String assignToColumnName, boolean siteCodeActivated, String loginid, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" ( ");
+        sql.append(tableName + "." + assignToColumnName + " IN ");
+        getLoginidToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append("OR ");
+        sql.append(tableName + "." + assignToColumnName + " IN ");
+        getApprovalGrpToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append(" ) ");
+        return sql.toString();
+    }
+
+    String getAssignToSuppApprLoginRelSqlForTask(String tableName, String taskPlanTable, String snField, String assignToColTaskPlan,
+                                                 String taskCompleteColumn, String acceptedValueForTaskCom, boolean siteCodeActivated, String loginid, String businessUnit) {
+        return  getAssignToSuppApprLoginRelSqlForTask(tableName, taskPlanTable, snField, assignToColTaskPlan, taskCompleteColumn, acceptedValueForTaskCom, siteCodeActivated, loginid, businessUnit, snField);
+    }
+    String getAssignToSuppApprLoginRelSqlForTask(String tableName, String taskPlanTable, String snField, String assignToColTaskPlan,
+                                                 String taskCompleteColumn, String acceptedValueForTaskCom, boolean siteCodeActivated, String loginid, String businessUnit, String baseTableSnField) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("OR ( \n");
+        sql.append(tableName + "." + baseTableSnField + " IN\n");
+        sql.append("(SELECT\n");
+        sql.append("PROCESS_TAB." + baseTableSnField + "\n");
+        sql.append("FROM " + tableName +" \n");
+        sql.append("PROCESS_TAB\n");
+        sql.append("JOIN " + taskPlanTable + "\n");
+        sql.append("TASK_TAB\n");
+        sql.append("ON PROCESS_TAB." + baseTableSnField + " = TASK_TAB." + snField + " AND PROCESS_TAB.BUSINESS_UNIT = TASK_TAB.BUSINESS_UNIT\n");
+        sql.append("WHERE \n");
+        if("CORRECT".equals(tableName) || "DM_DOCUMENT".equals(tableName)) {
+            sql.append("TASK_TAB." + taskCompleteColumn + " is null\n");
+            if("DM_DOCUMENT".equals(tableName)) {
+                sql.append(" AND " + "TASK_TAB" + ".MODULE_TYPE" + " = 'DM' \n");
+            }
+        } else {
+            sql.append("TASK_TAB." + taskCompleteColumn + "<>'" + acceptedValueForTaskCom + "'\n");
+        }
+        sql.append("AND (TASK_TAB." + assignToColTaskPlan + " \n");
+        sql.append("IN ");
+        getLoginidToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append("OR\n");
+        sql.append("TASK_TAB." + assignToColTaskPlan + " \n");
+        sql.append("IN ");
+        getApprovalGrpToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append(") )\n");
+        sql.append(")\n");
+        return sql.toString();
+    }
+
+    void getLoginidToSuppRelSql(String loginid, StringBuilder sql, boolean siteCodeActivated, String businessUnit) {
+        sql.append("(SELECT DISTINCT A.LOGINID FROM AC_ID_SUPPLIER_REL A inner join AC_ID_SUPPLIER_REL B\n");
+        sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER \n");
+        if(siteCodeActivated) {
+            sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
+        }
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT AND B.LOGINID = '" + loginid + "' and B.BUSINESS_UNIT = '" + businessUnit + "' ) \n");
+    }
+
+    void getApprovalGrpToSuppRelSql(String loginid, StringBuilder sql, boolean siteCodeActivated, String businessUnit) {
+        sql.append("(SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GROUP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
+        sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER\n");
+        if(siteCodeActivated) {
+            sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
+        }
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT AND B.LOGINID = '" + loginid + "' and B.BUSINESS_UNIT = '" + businessUnit + "' ) \n");
     }
 }

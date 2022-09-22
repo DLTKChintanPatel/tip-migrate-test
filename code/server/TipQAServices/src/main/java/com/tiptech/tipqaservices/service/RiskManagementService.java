@@ -1,4 +1,4 @@
-// LINT_TAG D51F207A4934DD776010B638C0314141F4A69536AD2B33B7F0DE7E97719DB2C
+// LINT_TAG 738761F0021E7D48649127EF1F09C79DA56D38FB7E5718E02F58BB4F097A79DB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -258,7 +258,7 @@ public class RiskManagementService extends BaseDAO {
 
         List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(null, userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
                 userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus,0, null,
-                request.getSupplierSiteCodeMap());
+                request.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!rskRecords.isEmpty() && max > 0 && rskRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");

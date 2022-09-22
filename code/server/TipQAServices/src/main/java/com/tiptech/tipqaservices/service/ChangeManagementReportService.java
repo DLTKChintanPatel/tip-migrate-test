@@ -1,4 +1,4 @@
-// LINT_TAG C31768AEE6C54320B9C2BF1BCB16D1B8CC97463929CCC31F5CC1A98DCCB50633
+// LINT_TAG 1DF724EF9A79BB869E44AAD8C261544556549D26D49098042B8410FCB86948D7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -128,7 +128,7 @@ public class ChangeManagementReportService extends BaseDAO {
         if(!cmsnList.isEmpty()) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
             List<CmListResultDTO> cmListResultDTOList = changeManagementDAO.getCmList(null, null, null,
-                    businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, cmsnList, false);
+                    businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, cmsnList, false, "", false, false);
 
             for (CmListResultDTO item : cmListResultDTOList) {
                 CmListResultDTO cloneCmListResult = new CmListResultDTO();

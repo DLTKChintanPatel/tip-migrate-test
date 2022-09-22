@@ -1,4 +1,4 @@
-// LINT_TAG 8599CAA8B8DD9D433475C62C1358884AE2AA08CAF1D8E599B5CADE80935E690C
+// LINT_TAG 144F1F7D9E72EE1BB183235671B00F192656588A315CCC3F3A1E3ACCABB1E9D4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -3816,7 +3816,9 @@ public class WorkOrderDAO extends BaseDAO {
 
     }
 
-    public List<GWorkOrderOperationSteps> getOpenWoOpStepsListForASpecificOperationCode(String operationCode, List<String> businessUnitList) {
+    public List<GWorkOrderOperationSteps> getOpenWoOpStepsListForASpecificOperationCode(String operationCode,
+                                                                                        List<String> businessUnitList,
+                                                                                        String workOrder) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(1024);
@@ -3827,6 +3829,9 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append(" AND gwoos.R_STATUS = 'A' \n");
         sql.append(" AND gwoos.OPERATION_STATUS <> 'C' \n");
         sql.append(" AND gwoos.OPERATION_CODE = :operationCode \n");
+        if (!isNullorEmpty(workOrder)) {
+            sql.append(" AND gwoos.WORK_ORDER = :workOrder \n");
+        }
         sql.append(" AND gwoos.STEP_SN in (SELECT MAX(STEP_SN) \n");
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
         sql.append(" WHERE gwoos2.WORK_ORDER = gwoos.WORK_ORDER \n");
@@ -3839,6 +3844,9 @@ public class WorkOrderDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString(), GWorkOrderOperationSteps.class);
         query.setParameter("operationCode", operationCode);
         query.setParameterList("businessUnitList", businessUnitList);
+        if (!isNullorEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
+        }
 
         List<GWorkOrderOperationSteps> response = query.list();
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG FF7426B2B48137FE144BBC68217EC541E7BE0573DE57790B3FC019A6E792E964
+// LINT_TAG 8554C9E2B0A1EDD534C56348CB34C0050FCCEBA3A0CBF284B8249EEF2F0CCDD1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -246,7 +246,7 @@ public class AdvProductQualityService extends BaseDAO {
 
         List<ApqListResultDTO> apqRecords = advProductQualityDAO.getApqList(null ,userInfo.getSuppliers(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, apqTypesToView, qOptions,
-                maxplus, 0, null, request.getShowTaskPlanningDetail(), request.getSupplierSiteCodeMap());
+                maxplus, 0, null, request.getShowTaskPlanningDetail(), request.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!apqRecords.isEmpty() && max > 0 && apqRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");

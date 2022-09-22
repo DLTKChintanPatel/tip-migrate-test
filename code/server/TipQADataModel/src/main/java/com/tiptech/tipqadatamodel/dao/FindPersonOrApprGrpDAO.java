@@ -1,4 +1,4 @@
-// LINT_TAG 6BE3D7DAEEE456795EF0EEBF53B66E1CE1F0E2C2519E1C806A980438068C4851
+// LINT_TAG C7BFFF79B3F015A3BDDA066F180931AFC09B518B2879BC609713A8E1DB7E684E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -215,18 +215,24 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         return response;
     }
 
+    public StringBuilder findAssigneeSelect(){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("  SELECT DISTINCT ab.Dept_num,\n" +
+                "                  gd.Dept_Code,\n" +
+                "                  gd.Dept_Name,\n" +
+                "                  ac.loginid,\n" +
+                "                  ac.firstname,\n" +
+                "                  ac.lastname,\n" +
+                "                  ac.phone,\n" +
+                "                  ac.email,\n" +
+                "                  ab.business_unit\n" +
+                "    FROM AC_IDS AC LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS GD ON GD.DEPT_NUMBER = AB.DEPT_NUM AND  GD.BUSINESS_UNIT= AB.BUSINESS_UNIT\n");
+        return sql;
+    }
+
     public List<Object[]> findAssigneeByPerson(FindAssigneeRequestDTO req, boolean isActiveSupplierBySiteCode){
         StringBuilder sql = new StringBuilder(200);
-        sql.append("  SELECT DISTINCT ab.Dept_num,\n" +
-            "                  gd.Dept_Code,\n" +
-            "                  gd.Dept_Name,\n" +
-            "                  ac.loginid,\n" +
-            "                  ac.firstname,\n" +
-            "                  ac.lastname,\n" +
-            "                  ac.phone,\n" +
-            "                  ac.email,\n" +
-            "                  ab.business_unit\n" +
-            "    FROM AC_IDS AC LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS GD ON GD.DEPT_NUMBER = AB.DEPT_NUM AND  GD.BUSINESS_UNIT= AB.BUSINESS_UNIT\n");
+        sql.append(findAssigneeSelect());
         if(req.getIncludeInternalContact()) {
             sql.append(" LEFT JOIN G_VENDOR_SITES VS ON ((AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT1 OR AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT2)");
             sql.append(" AND AB.BUSINESS_UNIT = VS.BUSINESS_UNIT ) ");
@@ -237,10 +243,12 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append(
             "   WHERE (AB.LOGINID = AC.LOGINID) \n" +
             "         AND (AC.LOGINID IS NOT NULL)\n");
-        if(req.getIncludeInternalContact()) {
+        boolean siteCodeUsed = false;
+        if(req.getIncludeInternalContact() && !isNullorEmpty(req.getSupplier())) {
             if (isActiveSupplierBySiteCode) {
                 if (!isNullorEmpty(req.getSiteCode())) {
                     sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) OR (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
+                    siteCodeUsed = true;
                 } else {
                     sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber OR VS.V_NUMBER = :supplierNumber ) ");
                 }
@@ -250,6 +258,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         } else if(!isNullorEmpty(req.getSupplier())) {
             if(!isNullorEmpty(req.getSiteCode())) {
                 sql.append(" AND ( SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) ");
+                siteCodeUsed = true;
             } else {
                 sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber ) ");
             }
@@ -314,7 +323,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(!isNullorEmpty(req.getSupplier()) || req.getIncludeInternalContact()) {
             query.setParameter("supplierNumber", req.getSupplier());
-            if(!isNullorEmpty(req.getSiteCode())) {
+            if(!isNullorEmpty(req.getSiteCode()) && siteCodeUsed) {
                 query.setParameter("siteCode", req.getSiteCode());
             }
         }
@@ -338,6 +347,65 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         return queryResponseList;
     }
 
+    public List<Object[]> findAssigneeBySupplier(FindAssigneeRequestDTO req){
+        StringBuilder sql = new StringBuilder(200);
+        sql.append(findAssigneeSelect());
+        sql.append(" LEFT JOIN AC_ID_SUPPLIER_REL SUP on (AC.LOGINID = SUP.LOGINID AND AB.BUSINESS_UNIT = SUP.BUSINESS_UNIT) ");
+        sql.append(
+                "   WHERE (AB.LOGINID = AC.LOGINID) \n" +
+                        "         AND (AC.LOGINID IS NOT NULL)\n");
+        if(!isNullorEmpty(req.getSupplier())) {
+            if(!isNullorEmpty(req.getSiteCode())) {
+                sql.append(" AND ( SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) ");
+            } else {
+                sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber ) ");
+            }
+        }
+
+
+        sql.append(" AND (AB.BUSINESS_UNIT = :businessUnit)\n " +
+                " AND AB.ALLOW_BU_ACCESS = 'T'\n " +
+                " AND AC.R_STATUS = 'A'\n " +
+                " ORDER BY ac.loginid  ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if(!isNullorEmpty(req.getSupplier())) {
+            query.setParameter("supplierNumber", req.getSupplier());
+            if(!isNullorEmpty(req.getSiteCode())) {
+                query.setParameter("siteCode", req.getSiteCode());
+            }
+        }
+        List<Object[]> queryResponseList = query.list();
+        return queryResponseList;
+    }
+
+    public List<Object[]> findAssigneeByCustomerContact(FindAssigneeRequestDTO req){
+        StringBuilder sql = new StringBuilder(200);
+        sql.append(findAssigneeSelect());
+        sql.append(
+                "   WHERE (AB.LOGINID = AC.LOGINID) \n" +
+                        "         AND (AC.LOGINID IS NOT NULL)\n");
+        if(!isNullorEmpty(req.getLoginId())){
+            sql.append(" AND (AC.LOGINID = :loginid) \n" );
+        }
+        sql.append(" AND (AB.BUSINESS_UNIT = :businessUnit)\n " +
+                " AND AB.ALLOW_BU_ACCESS = 'T'\n " +
+                " AND AC.R_STATUS = 'A'\n " +
+                " ORDER BY ab.dept_num, ac.loginid  ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if(!isNullorEmpty(req.getLoginId())){
+            query.setParameter("loginid", req.getLoginId());
+        }
+        List<Object[]> queryResponseList = query.list();
+        return queryResponseList;
+    }
+
     public List<Object[]> findAssigneeByApprGroup(FindAssigneeRequestDTO req, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(200);
         sql.append("   SELECT G_APPR_GROUPS.APPROVAL_GROUP,\n" +
@@ -353,7 +421,12 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             "                 G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT)\n " +
             " AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_ESCALATION = 'T')\n " +
             " AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = 'NC')\n " +
-            "   WHERE  (G_APPR_GROUPS.R_STATUS = 'A')\n ");
+            " LEFT JOIN G_APPR_GROUP_SUPP_REL SUP\n " +
+            "             ON  (G_APPR_GROUPS.APPROVAL_GROUP =\n " +
+            "                 SUP.APPROVAL_GROUP)\n " +
+            "                AND (G_APPR_GROUPS.BUSINESS_UNIT =\n " +
+            "                 SUP.BUSINESS_UNIT)\n " +
+            "WHERE  (G_APPR_GROUPS.R_STATUS = 'A')\n ");
 
         if(!isNullorEmpty(req.getApprGrp())){
             if(req.getApprGrp().contains("%")){
@@ -373,6 +446,13 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             }
         }
 
+        if(!isNullorEmpty(req.getSupplier())){
+            sql.append(" AND ( (SUP.SUPPLIER_NUMBER) = :supplier)\n " );
+            if(!isNullorEmpty(req.getSiteCode())){
+                sql.append(" AND ( (SUP.SITE_CODE) = :siteCode)\n " );
+            }
+        }
+
          sql.append("   AND (G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList))\n " +
             " ORDER BY G_APPR_GROUPS.APPROVAL_GROUP");
 
@@ -387,6 +467,13 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
         if(!isNullorEmpty(req.getDescription())){
             query.setParameter("description", req.getDescription());
+        }
+
+        if(!isNullorEmpty(req.getSupplier())){
+            query.setParameter("supplier", req.getSupplier());
+            if(!isNullorEmpty(req.getSiteCode())){
+                query.setParameter("siteCode", req.getSiteCode());
+            }
         }
 
         List<Object[]> queryResponseList = query.list();

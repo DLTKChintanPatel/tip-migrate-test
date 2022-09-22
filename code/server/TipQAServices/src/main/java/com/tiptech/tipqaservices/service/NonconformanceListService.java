@@ -1,14 +1,12 @@
-// LINT_TAG B8E1633B8DA3B52F3D173BB36561E49CFACB7CBAB988FC1F7FB129EDB3B6C054
+// LINT_TAG 38481A77150EFFAB1A7CC14842E2D64B3ACB58AAB143D3F785CDCCAEDE0F3EAD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
@@ -84,12 +82,6 @@ public class NonconformanceListService {
     
     @Autowired
     private ProjectAccess projectAccess;
-    
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-    
-    @Autowired
-    private UserSettingsService userSettingsService;
 
     @Autowired
     private QueryDAO queryDAO;
@@ -955,7 +947,7 @@ public class NonconformanceListService {
 
         List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(supplierSiteCodeMap ,
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
-                maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+                maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getLoginId());
 
         if (includeFailChain != null && includeFailChain) {
             List<NcSQMListDTO> combinedNcRecords = new ArrayList();
@@ -966,7 +958,7 @@ public class NonconformanceListService {
             List<NcSQMListDTO> tempNcRecordsWithNullFailChain = tempNcRecords.stream().filter(tempNcRecord -> !(Objects.nonNull(tempNcRecord.getNcFailChain()))).toList();
             tempNcRecords.addAll(nonconformanceListDAO.getListNc(supplierSiteCodeMap,
                     userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, includeFailChainRecord,
-                    maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit())));
+                    maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()),utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getLoginId()));
 
             tempNcRecords.stream().filter(tempNcRecord -> Objects.nonNull(tempNcRecord.getNcFailChain()))
                     .collect(Collectors.groupingBy(NcSQMListDTO::getNcFailChain, Collectors.toList()))
@@ -1017,17 +1009,8 @@ public class NonconformanceListService {
             List<NcCauseCodePortableParametersDTO> causeCodeParamsList = nonconformanceListDAO.getCauseCodePortableParametersByNcsnList(
                     ncsnList, userInfo.getBusinessUnit());
 
-            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
-
             for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
-                boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
-                if(!hasSite) {
-                    continue;
-                }
-                if(userInfo.getLoginId().equals(ncRecord.getNcWhoResp()) 
-                        || userSettingsService.isSameLoginIdOrValidApprGrpMember(userInfo.getLoginId(), ncRecord.getNcWhoResp(), "NC", userInfo.getBusinessUnit())
-                        || userSettingsService.isValidRecordForSupplierRestrictedUser(ncRecord.getNcSupplier(), ncRecord.getSiteCode(), ncRecord.getNcWhoResp(), 
-                        userInfo.getBusinessUnit(), businessUnitObj.getActivateSupplierBySiteCode())) {
+                if(utilService.isSupplierRestricted()) {
                     ncRecords.add(ncRecord);
                 } else {
                     List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();

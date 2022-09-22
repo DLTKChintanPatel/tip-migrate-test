@@ -1,4 +1,4 @@
-// LINT_TAG 43830CAED9553DC66368B81D7B583C5DCFF5E8A1AE5AA2F0A8F4257675EFABEF
+// LINT_TAG 9E7095F193BED0491DEFBFFAF435E7675FB447A3DADBEAAFD308CD69709266E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -735,7 +735,7 @@ public class AuditDAO extends BaseDAO{
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes,
                                                  QueryOptionsDTO qOptions, String rStatus, String customer, int limit,
-                                                 Map<String, Set<String>> supplierSiteCodeMap, List<String> businessUnitList) {
+                                                 Map<String, Set<String>> supplierSiteCodeMap, List<String> businessUnitList, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
         
         List<AuditListResultDTO> response = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
@@ -807,7 +807,11 @@ public class AuditDAO extends BaseDAO{
             sql.append("AND AM_RECORD.R_STATUS = 'A'\n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+        if(isSupplierRestricted) {
+            sql.append(" AND ( \n");
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("AM_RECORD", "ASSIGNED_TO",  siteCodeActivated, loginid, businessUnit));
+            sql.append(" )\n");
+        }
 
         for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);
