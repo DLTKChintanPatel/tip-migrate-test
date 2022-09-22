@@ -1,4 +1,4 @@
-// LINT_TAG FBD2734D646B9ECA46F047BEEAFAD93528761DD83353708BDB51F67289F8F117
+// LINT_TAG FF04837C54A16472115DD9705F99A77B2C689EDDEE8490D850C43BA57BAA6DF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,9 +19,9 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.GApprGroupSuppRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.domain.GApprGrpSuppRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
@@ -32,7 +32,6 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.ApprGrSuppRelAddDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApprGrSuppRelRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
-import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelResponseDTO;
@@ -65,7 +64,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -675,10 +673,8 @@ public class ApprovalGroupService {
         String modBy = userInfo.getLoginId();
         Date now = dateUtils.getCurrentUTCDate();
         for (int i = 0; i < req.getRelations().size(); i++) {
-            List<String> loginIdList = userDAO.getLoginIdList(null, Collections.singletonList(req.getRelations().get(i).getLoginid()), 
-                    req.getRelations().get(i).getBusinessUnit());
-            if (!loginIdList.isEmpty()) {
-                AcIds loginIdObj = accessControlDao.getLoginId(req.getRelations().get(i).getLoginid());
+            AcIds loginIdObj = accessControlDao.getLoginId(req.getRelations().get(i).getLoginid());
+            if (!isNull(loginIdObj)) {
                 if(isNullorEmpty(loginIdObj.getEmail()) || "F".equals(this.canLoginIdReceiveEmail(req.getAppliesToModule(), loginIdObj))) {
                     invalidLoginIds.add(loginIdObj.getLoginid());
                     response.setMessage("LOGIN_ID_NOT_CONFIGURED");
@@ -924,22 +920,22 @@ public class ApprovalGroupService {
 
     public ApprovalGroupSuppRelResponseDTO addOrDeleteApprGroupSuppRel(ApprGrSuppRelAddDeleteRequestDTO request) throws Exception {
         List<ApprGrSuppRelRecordDTO> apprGrSuppRelRecordList = request.getApprGrSuppRelRecordList();
-        List<GApprGroupSuppRel> apprGrSuppRelToDelete = new ArrayList<>();
-        List<GApprGroupSuppRel> apprGroupSuppRelToAdd = new ArrayList<>();
+        List<GApprGrpSuppRel> apprGrSuppRelToDelete = new ArrayList<>();
+        List<GApprGrpSuppRel> apprGroupSuppRelToAdd = new ArrayList<>();
         for (ApprGrSuppRelRecordDTO apprGrSuppRelRecord : apprGrSuppRelRecordList) {
-            GApprGroupSuppRel gApprGroupSuppRel = new GApprGroupSuppRel();
+            GApprGrpSuppRel gApprGrpSuppRel = new GApprGrpSuppRel();
             if (apprGrSuppRelRecord.getDeleted()) {
-                gApprGroupSuppRel = gApprovalGroupsDAO.getGApprGroupSuppRelByPk(apprGrSuppRelRecord.getgApprGroupSuppRelPk());
-                if (gApprGroupSuppRel != null) {
-                    apprGrSuppRelToDelete.add(gApprGroupSuppRel);
+                gApprGrpSuppRel = gApprovalGroupsDAO.getGApprGrpSuppRelByPk(apprGrSuppRelRecord.getgApprGrpSuppRelPk());
+                if (gApprGrpSuppRel != null) {
+                    apprGrSuppRelToDelete.add(gApprGrpSuppRel);
                 }
             } else {
-                PropertyHelper.copyProperties(apprGrSuppRelRecord, gApprGroupSuppRel, new String[]{"gApprGroupSuppRelPk"});
-                gApprGroupSuppRel.setBusinessUnit(userInfo.getBusinessUnit());
-                gApprGroupSuppRel.setgApprGroupSuppRelPk(0L);
-                gApprGroupSuppRel.setWhoModified(userInfo.getLoginId());
-                gApprGroupSuppRel.setDateModified(dateUtils.getCurrentUTCDate());
-                apprGroupSuppRelToAdd.add(gApprGroupSuppRel);
+                PropertyHelper.copyProperties(apprGrSuppRelRecord, gApprGrpSuppRel, new String[]{"gApprGrpSuppRelPk"});
+                gApprGrpSuppRel.setBusinessUnit(userInfo.getBusinessUnit());
+                gApprGrpSuppRel.setgApprGrpSuppRelPk(0L);
+                gApprGrpSuppRel.setWhoModified(userInfo.getLoginId());
+                gApprGrpSuppRel.setDateModified(dateUtils.getCurrentUTCDate());
+                apprGroupSuppRelToAdd.add(gApprGrpSuppRel);
             }
         }
         gApprovalGroupsDAO.addOrDeleteApprGrSuppRel(apprGrSuppRelToDelete,true);

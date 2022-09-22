@@ -1,4 +1,4 @@
-// LINT_TAG AEB1156B58B76D2162E6CA186A2684577C946F11CF84AE735398852C6EC4D63E
+// LINT_TAG 4ED51D8D46CCD9B791A3013FF21EBF72A23720C8EB2B8A474E30AAEA09FADFFB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -739,7 +739,7 @@ public class TraceableConfigurationListService {
         String workOrder = !isNullorEmpty(request.getWorkOrder()) ? request.getWorkOrder() : snSetup.getSubstWorkOrder();
         GItemMaster item = itemDAO.getItemMaster(request.getPartNumber(), buList);
         //Check if Work Order is exist; if not then do else
-        if(!"P".equals(item.getItemType())) {
+        if(item != null && !"P".equals(item.getItemType())) {
 
             // Get the SN_BOM_UPPER_LEVEL List
             List<SnBomUpper> bomUpperLevelList;
@@ -3012,14 +3012,6 @@ public class TraceableConfigurationListService {
             }
             snBomLowerExt.setCureStepOrder(bomLowerList.get(i).getCureStepOrder());
             snBomLowerExt.setCureSubStepOrder(bomLowerList.get(i).getCureSubStepOrder());
-            if(isNull(item)) {
-                GItemMaster inactiveItem = itemDAO.getItemMasterAll(bomLowerList.get(i).getLlPartNumber(), "", buList);
-                if(!isNull(inactiveItem)) {
-                    snBomLowerExt.setOrigBusinessUnit(inactiveItem.getBusinessUnit());
-                }
-            } else {
-                snBomLowerExt.setOrigBusinessUnit(item.getBusinessUnit());
-            }
             snBomLowerExt.setSnBomLower(bomLowerList.get(i));
             bomLowerList.get(i).setSnBomLowerExt(snBomLowerExt);
             
@@ -4758,11 +4750,11 @@ public class TraceableConfigurationListService {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(requestDTO.getWorkOrder(), requestDTO.getInventoryItemNumber(), requestDTO.getLotCode(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());
         } else if (requestDTO.getUlsn() != 0) {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), busUnit, businessUnits, requestDTO.getrStatus());
-        } else if (requestDTO.getReceiverNumber() != null) {
+        } else if (requestDTO.getReceiverNumber() != null || requestDTO.getIpsn() != null) {
             if (requestDTO.getLotCode() != null || requestDTO.getDateCode() != null || requestDTO.getHeatCode() != null || requestDTO.getTraceCode() != null) {
-                snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumberAndOthers(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits,
+                snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumberOrOtherCodes(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits,
                         requestDTO.getrStatus(), requestDTO.getLotCode(), requestDTO.getDateCode(), requestDTO.getHeatCode(), requestDTO.getTraceCode());
-            } else {
+            } else if (requestDTO.getReceiverNumber() != null) {
                 snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumber(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());
             }
         } else if (requestDTO.getWorkOrder() != null && requestDTO.getPartNumber() !=/**/ null) {

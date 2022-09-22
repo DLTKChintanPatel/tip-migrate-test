@@ -1,4 +1,4 @@
-// LINT_TAG 3F7185E6B2B273AC916563C3400E6184CE9BABB88911D44F5348D78E13335C26
+// LINT_TAG 6E58DBD040DFBA4BC6F3B6EF8A6D9B2E5E0906EEBEED23FB99FC7D1B43BF075E
 
 package com.tiptech.tipqaservices.service;
 
@@ -259,7 +259,7 @@ import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialDTO;
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
@@ -6686,7 +6686,7 @@ public class NonconformanceService {
                     acIds.setCommentsText(null); 
                 }
             } else if((loginId.equals(loginId.toUpperCase()))) {
-                List<String> buList = businessUnitService.getBusinessUnitList(bu);
+                List<String> buList = businessUnitService.getChildParentBusinessUnitList(bu);
                 GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, loginId);
                 response.setAppGroup(gApprGroupsRecord);
                 if( isNull(gApprGroupsRecord) || !gApprGroupsRecord.getRStatus().equals("A") ){

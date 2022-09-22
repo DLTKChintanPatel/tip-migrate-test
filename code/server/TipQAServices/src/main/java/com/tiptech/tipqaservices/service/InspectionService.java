@@ -1,4 +1,4 @@
-// LINT_TAG AD9821D9139F82EBF660F79CD97A22161444362B51774AC4939CD656204575AB
+// LINT_TAG 577D2E0AFB8C1058A77589ADB8AE651BD0375E493CFA1E08B1518690B4E29B3E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -229,7 +229,7 @@ import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialDTO;
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
@@ -578,42 +578,7 @@ public class InspectionService {
         }
 
         // loading serial numbers
-        List<Object[]> ipTransactionListObject = transactionDAO.getTransectionList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
-        List<SerialDTO> serialDTOList = new ArrayList<>();
-        for ( Object queryObject[] : ipTransactionListObject ) {
-            SerialDTO serialDTO = new SerialDTO();
-            serialDTO.setDateTransact( (Date) queryObject[0] );
-            serialDTO.setIpTransactSn( ( queryObject[1] != null ) ? ( (BigDecimal) queryObject[1] ).longValue() : null );
-            serialDTO.setMrpStatus( (String) queryObject[2] );
-            serialDTO.setSerialNum( (String) queryObject[3] );
-            Long childNcsn = ( queryObject[4] != null ) ? ( (BigDecimal) queryObject[4] ).longValue() : null;
-            serialDTO.setChildNcsn( childNcsn );
-            if ( !isNull( childNcsn ) && childNcsn > 0) {
-                Nonconform nonconform = nonconformanceDAO.getNonconformance( childNcsn, (String) queryObject[10] );
-                serialDTO.setChildNcNumber(nonconform.getNcnumber());
-                serialDTO.setChildNcsnStatus( nonconform.getNcStatus() );
-            } else {
-                serialDTO.setChildNcsnStatus( null );
-            }
-            serialDTO.setIpTransactPk( ( (BigDecimal) queryObject[5] ).longValue() );
-            serialDTO.setIpsn( ( (BigDecimal) queryObject[6] ).longValue() );
-            serialDTO.setPartNumber( (String) queryObject[7] );
-            serialDTO.setRStatus( (String) queryObject[8] );
-            serialDTO.setWhoResp( (String) queryObject[9] );
-            serialDTO.setBusinessUnit( (String) queryObject[10] );
-            serialDTO.setUidConfirmed( (String) queryObject[11] );
-            serialDTO.setDateConfirmed( (Date) queryObject[12] );
-            serialDTO.setWhoConfirmed( (String) queryObject[13] );
-            serialDTO.setStoredUid( (String) queryObject[14] );
-            serialDTO.setRawUid( (String) queryObject[15] );
-            serialDTO.setConcatenatedUid( (String) queryObject[16] );
-            serialDTO.setQuantity( (BigDecimal) queryObject[17] );
-            serialDTO.setHeatCode( (String) queryObject[18] );
-            serialDTO.setDateCode( (String) queryObject[19] );
-            serialDTO.setLotCode( (String) queryObject[20] );
-            serialDTO.setConfigCreated( String.valueOf( queryObject[21] ) );
-            serialDTOList.add( serialDTO );
-        }
+        List<SerialDTO> serialDTOList = getIpTransectList(ipRec.getBusinessUnit(), ipRec.getIpsn());
         response.setSerialList( serialDTOList );
 
         if(serialDTOList.isEmpty()) { //If non serialed
@@ -704,6 +669,21 @@ public class InspectionService {
         response.setWorkOrder(workOrderDAO.getGWorkOrder(response.getIpRec().getWorkOrder(), userInfo.getBusinessUnit()));
 
         return response;
+    }
+
+    public List<SerialDTO> getIpTransectList(String bu, Long ipsn) {
+        List<Object[]> ipTransactionListObject = transactionDAO.getTransectionList( bu, ipsn );
+        List<SerialDTO> serialDTOList = new ArrayList<>();
+        for ( Object queryObject[] : ipTransactionListObject ) {
+            Nonconform nonconform = null;
+            Long childNcsn = ( queryObject[4] != null ) ? ( (BigDecimal) queryObject[4] ).longValue() : null;
+            if ( !isNull( childNcsn ) && childNcsn > 0) {
+                nonconform = nonconformanceDAO.getNonconformance( childNcsn, (String) queryObject[10] );
+            }
+            SerialDTO serialDTO = new SerialDTO(queryObject, nonconform);
+            serialDTOList.add( serialDTO );
+        }
+        return serialDTOList;
     }
 
     public SerialMapDTO getWorkOrderSerialList ( IPWorkOrderSerialListRequestDTO req ) throws Exception {

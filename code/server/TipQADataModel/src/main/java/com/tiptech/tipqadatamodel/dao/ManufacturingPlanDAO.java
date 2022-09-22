@@ -1,4 +1,4 @@
-// LINT_TAG E64C6B133C955D49CF3AAD4043395F4A0CB74F139C8869754FBD12052EB29630
+// LINT_TAG E29007D35FC12ABDF43EF9C220E7DC856644053F2F1E42B67690AEBFFB82455D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -2109,7 +2109,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         List<String> result = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GROUP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
+        sql.append("SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GRP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
         sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER\n");
         if(siteCodeActivated) {
             sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
