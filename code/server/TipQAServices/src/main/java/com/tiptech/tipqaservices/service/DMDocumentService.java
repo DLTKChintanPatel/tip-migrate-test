@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GSecToDmType;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -1107,7 +1108,7 @@ public class DMDocumentService {
         for(DmTypeToAprovals dmTypeToAproval:req.getDmTypeToAprovalsList()){
             dmTypeToAprovals = dmTypeDAO.getDmTypeToAprovals(req.getDmTypeCode(), dmTypeToAproval.getApprovalGroup(),
                     dmTypeToAproval.getBusinessUnit());
-            if (dmTypeToAprovals != null && dmTypeToAproval.getDmTypeToAprovalsPk() == 0) {
+            if (dmTypeToAprovals != null && utilService.isDuplicateBasedOnPk(dmTypeToAproval.getDmTypeToAprovalsPk(), dmTypeToAprovals.getDmTypeToAprovalsPk())) {
                 response.setMessage("DUPLICATE_APPROVALS_CODE");
                 return response;
             } else {
@@ -1115,6 +1116,11 @@ public class DMDocumentService {
                         dmTypeToAproval.getApprovalGroup());
                 if(isNullorEmpty(validInfo.getMessage())){
                     dmTypeToAproval.setDmTypeCode(req.getDmTypeCode());
+                    if(!isNull(validInfo.getAppGroup())) {
+                        dmTypeToAproval.setOrigBusinessUnit(validInfo.getAppGroup().getBusinessUnit());
+                    } else {
+                        dmTypeToAproval.setOrigBusinessUnit(userInfo.getBusinessUnit());
+                    }
                     dmTypeDAO.saveOrUpdateDmTypeToApprovals(dmTypeToAproval);
                     success = dmTypeToAproval.getDmTypeToAprovalsPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
                     response.setMessage(success);
@@ -3442,6 +3448,7 @@ public class DMDocumentService {
             
             session.save(dmHist);
             
+            deleteDmTypeRelations(dmType.getDmTypeCode(), dmType.getBusinessUnit());
             response.setSuccess(true);    
         } else {
             response.setMessage("RECORD_NOT_FOUND");
@@ -3742,5 +3749,12 @@ public class DMDocumentService {
             }
         }
         return null;
+    }
+
+    public void deleteDmTypeRelations(String dmTypeCode, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        dmTypeDAO.deleteDmTypeRelations(businessUnitList, dmTypeCode, "dmTypeCode", DmTypeToAprovals.class);
+        dmTypeDAO.deleteDmTypeRelations(businessUnitList, dmTypeCode, "dmTypeCode", DmTypeToCatRel.class);
+        dmTypeDAO.deleteDmTypeRelations(businessUnitList, dmTypeCode, "dmTypeCode", GSecToDmType.class);
     }
 }

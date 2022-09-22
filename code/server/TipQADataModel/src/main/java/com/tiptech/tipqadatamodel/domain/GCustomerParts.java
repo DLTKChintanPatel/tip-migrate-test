@@ -1,4 +1,4 @@
-// LINT_TAG B8161FF17146AF9755A881126060FAE05BA7728E96E1F825C548C2155C1BE0B6
+// LINT_TAG 5AD441AB3BFB8710D5A2788150D7037753C4D23BB58B0CC3EFFC75BB0F4F377
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -19,6 +19,7 @@ public class GCustomerParts extends DomainBase {
     private String lastSerialNumberUsed;
     private String patternNumber;
     private String partFamily;
+    private String origBusinessUnit;
 
     public GCustomerParts() {
     }
@@ -126,4 +127,7 @@ public class GCustomerParts extends DomainBase {
         this.partFamily = partFamily;
     }
 
+    public String getOrigBusinessUnit() { return origBusinessUnit; }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) { this.origBusinessUnit = origBusinessUnit; }
 }

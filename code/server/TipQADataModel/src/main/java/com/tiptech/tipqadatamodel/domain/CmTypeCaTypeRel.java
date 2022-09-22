@@ -1,4 +1,4 @@
-// LINT_TAG 2779A678144D707A0D5BBCE9D9AAA68B8C613FB74610BC1CB423389C4C95137
+// LINT_TAG 523001E5AE6EE984E0CCBB819A92B5CA89F418ADFF56225D81DB8AD616E3B4DF
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -17,6 +17,7 @@ public class CmTypeCaTypeRel extends DomainBase {
     private Date dateModified;
     private String whoModified;
     private String businessUnit;
+    private String origBusinessUnit;
 
     public long getCmTypeCaTypeRelPk() {
         return cmTypeCaTypeRelPk;
@@ -64,5 +65,13 @@ public class CmTypeCaTypeRel extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

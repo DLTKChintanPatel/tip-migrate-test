@@ -1,18 +1,21 @@
-// LINT_TAG F5DDC846FCAE2E3CF1F2D2ED3337C9515B93F1A8DC64AD5AE9663050D6453EA7
+// LINT_TAG 882BD9A5894823011A5E6E30AFCF8E8B82200C0652EF758746D54EE230FD4D33
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
+import com.tiptech.tipqadatamodel.dao.FmeProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
+import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GSecToFmeType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelListRequestDTO;
@@ -87,6 +90,9 @@ public class FmeTypeService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    FmeProcessReportDAO fmeProcessReportDAO;
 
     public FmeTypeResponseDTO getFmeTypeList(BaseRequestDTO request) {
         FmeTypeResponseDTO response = new FmeTypeResponseDTO();
@@ -177,6 +183,7 @@ public class FmeTypeService {
             response.setMessage("FME_TYPE_NOT_FOUND");
         } else {
             fmeTypeDAO.deleteObject(fmeType);
+            deleteFmeTypeRelations(fmeType.getType(), fmeType.getBusinessUnit());
         }
         return response;
     }
@@ -199,13 +206,7 @@ public class FmeTypeService {
             response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
             return response;
         }
-        if (approvalRecord.getFmeApprovalsPk() == 0) {
-            FmeApprovals existingRecord = fmeTypeDAO.getFmeTypeApprGroupRel(request.getFmeTypeApprGroupRelRecord().getFmeType(), request.getFmeTypeApprGroupRelRecord().getGroupId(), businessUnitList);
-            if (!isNull(existingRecord)) {
-                response.setMessage("DUPLICATE");
-                return response;
-            }
-        } else if (isNull(fmeTypeDAO.getFmeApprovalsByPk(approvalRecord.getFmeApprovalsPk()))) {
+        if (approvalRecord.getFmeApprovalsPk() != 0 && isNull(fmeTypeDAO.getFmeApprovalsByPk(approvalRecord.getFmeApprovalsPk()))) {
             response.setMessage("FME_TYPE_APPR_GROUP_REL_NOT_FOUND");
             return response;
         }
@@ -249,6 +250,8 @@ public class FmeTypeService {
         Date now = dateUtils.getCurrentUTCDate();
         record.setDateModified(now);
         record.setWhoModified(userInfo.getLoginId());
+        FmeProcessReport fmeProcessReport = fmeProcessReportDAO.getFmeProcessReportRecordData(record.getFmeRptType(), businessUnitList);
+        record.setOrigBusinessUnit(fmeProcessReport.getBusinessUnit());
         fmeTypeDAO.saveOrUpdate(request.getFmeTypeReportTypeRelRecord());
         response.setFmeTypeReportTypeRelRecord(fmeTypeDAO.getFmeReportType(record.getFmeType(), record.getFmeRptType(), businessUnitList));
         return response;
@@ -284,6 +287,8 @@ public class FmeTypeService {
         Date now = dateUtils.getCurrentUTCDate();
         record.setDateModified(now);
         record.setWhoModified(userInfo.getLoginId());
+        CaType caType = caTypeDAO.getCaType(businessUnitList, record.getCaType());
+        record.setOrigBusinessUnit(caType.getBusinessUnit());
         fmeTypeDAO.saveOrUpdate(request.getFmeTypeCaTypeRelRecord());
         response.setFmeTypeCaTypeRelRecord(fmeTypeDAO.getFmeCaType(record.getFmeType(), record.getCaType(), businessUnitList));
         return response;
@@ -386,5 +391,13 @@ public class FmeTypeService {
         });
         response.setCaTypeList(caTypes);
         return response;
+    }
+    
+    public void deleteFmeTypeRelations(String fmeType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        fmeTypeDAO.deleteFmeTypeRelations(businessUnitList, fmeType, "fmeType", FmeApprovals.class);
+        fmeTypeDAO.deleteFmeTypeRelations(businessUnitList, fmeType, "fmeType", FmeTypeCaTypeRel.class);
+        fmeTypeDAO.deleteFmeTypeRelations(businessUnitList, fmeType, "fmeType", FmeTypeRptTypeRel.class);
+        fmeTypeDAO.deleteFmeTypeRelations(businessUnitList, fmeType, "fmeType", GSecToFmeType.class);
     }
 }

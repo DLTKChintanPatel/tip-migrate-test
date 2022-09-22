@@ -1455,6 +1455,7 @@ public class CorrectiveActionReportService {
         CaProcessReportFullDTO caProcessReportRecord = correctiveActionDAO.getCaProcessReport(request.getCaRptType(),
                 businessUnits);
         if (!isNull(caProcessReportRecord)) {
+            deleteCaTypeReportTypeRelRecords(request.getCaRptType(), request.getBusinessUnit());
             correctiveActionDAO.deleteCaProcessReportRecord(caProcessReportRecord.getCaRptType(),
                     caProcessReportRecord.getBusinessUnit());
         } else {
@@ -2387,5 +2388,10 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
             dateRangeString = fromDateString + " To " + toDateString;
         }
         return dateRangeString;
+    }
+
+    public void deleteCaTypeReportTypeRelRecords(String caRptType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caRptType, "caRptType", CaTypeRptTypeRel.class);
     }
 }

@@ -39,6 +39,11 @@
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
+    <property name="origBusinessUnit" type="string">
+      <column name="ORIG_BUSINESS_UNIT" length="3">
+        <comment>The Business Unit Approval Group originates from.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

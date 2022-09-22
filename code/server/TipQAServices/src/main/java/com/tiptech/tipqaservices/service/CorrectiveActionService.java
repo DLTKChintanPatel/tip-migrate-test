@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -69,6 +70,7 @@ import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
+import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
@@ -451,6 +453,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private QueryDAO queryDAO;
+
+    @Autowired
+    private UtilDAO utilDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -3545,6 +3550,7 @@ public class CorrectiveActionService extends BaseDAO {
 //                }
                 CaTaskPlanTemplateLower caTaskPlanTemplateLower = new CaTaskPlanTemplateLower();
                 copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
+                caTaskPlanTemplateLower.setOrigBusinessUnit(caCodeData.getBusinessUnit());
 //                if(memo Text updateRelation){
                 caTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("CA", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), 0L));
 //                }
@@ -3611,6 +3617,10 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     public void deleteTaskPlanUpperData(CaTaskPlanTemplateNameDeleteRequestDTO request) {
+        CaTaskPlanTemplateUpper caTaskPlanTemplateUpper = utilDAO.getRecordByPk(request.getCaTaskPlanTemplateUppPk(), 
+                "caTaskPlanTemplateUppPk", CaTaskPlanTemplateUpper.class);
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(caTaskPlanTemplateUpper.getBusinessUnit());
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caTaskPlanTemplateUpper.getTemplateName(), "templateName", CaTypeTaskPlanTemplate.class);
         correctiveActionDAO.deleteCaTaskPlanUpperData(request.getCaTaskPlanTemplateUppPk());
         correctiveActionDAO.deleteAllCaTaskUpperDataFromLower(request.getTemplateUlsn());
     }

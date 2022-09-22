@@ -1,4 +1,4 @@
-// LINT_TAG D785DF1769896FC82B2B9A5133FC28C9AE784F4052BFAA90B8397D4CD24FE6F5
+// LINT_TAG 9842194B37755B0348B170A565A18F07560720364EB92D5B4B23812965EE86C7
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -8,6 +8,7 @@ public class SnBomLowerExt  extends DomainBase {
     private String traceByInventoryItemNumber;
     private Long cureStepOrder;
     private Long cureSubStepOrder;
+    private String origBusinessUnit;
     @JsonIgnore
     private SnBomLower snBomLower;
 
@@ -49,5 +50,13 @@ public class SnBomLowerExt  extends DomainBase {
 
     public void setCureSubStepOrder(Long cureSubStepOrder) {
         this.cureSubStepOrder = cureSubStepOrder;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

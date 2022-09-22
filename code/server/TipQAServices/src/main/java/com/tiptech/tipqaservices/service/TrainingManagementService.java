@@ -1,4 +1,4 @@
-// LINT_TAG EC302517DA17F66E0EDB7345EC18EFC81005070A065740B5E13F28EEA757A4FD
+// LINT_TAG 221E8597EB006C453C2A9285F6423612615A52497172F3E24868642E951F8A0F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1292,8 +1292,8 @@ public class TrainingManagementService {
             }
 
             if (isNew) {
-                GInspSkillLevel skillLevelRec = inspSkillLevelDAO.checkSkillLevel(gSkillsToEmpUpdate.getSkillLevel(), businessUnitList);
-                if(isNull(skillLevelRec) || "I".equals(skillLevelRec.getRStatus())){
+                GInspSkillLevel skillLevelRec = inspSkillLevelDAO.checkActiveSkillLevel(gSkillsToEmpUpdate.getSkillLevel(), businessUnitList);
+                if(isNull(skillLevelRec)){
                     response.setMessage("INVALID_SKILL_LEVEL");
                     return response;
                 }

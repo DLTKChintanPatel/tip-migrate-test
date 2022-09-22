@@ -321,7 +321,7 @@ public class UtilDAO extends BaseDAO {
         }
         return nullOrEmptyCheckSql;
     }
-
+    
     String getAssignToSuppApprLoginRelSqlForModule(String tableName, String assignToColumnName, boolean siteCodeActivated, String loginid, String businessUnit) {
         StringBuilder sql = new StringBuilder();
         sql.append(" ( ");
@@ -387,5 +387,18 @@ public class UtilDAO extends BaseDAO {
             sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
         }
         sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT AND B.LOGINID = '" + loginid + "' and B.BUSINESS_UNIT = '" + businessUnit + "' ) \n");
+    }
+
+    public <T> List<T> getRelationData(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
+    }
+
+    public <T> T getRecordByPk(long pkValue, String pkFieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, pkFieldName, pkValue));
+        return querySingle(className, conditions);
     }
 }

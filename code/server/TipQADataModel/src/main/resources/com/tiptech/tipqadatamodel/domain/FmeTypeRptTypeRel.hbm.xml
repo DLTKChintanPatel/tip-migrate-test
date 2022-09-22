@@ -39,6 +39,11 @@
                 <comment>Last login id who modified the Approval Record.</comment>
             </column>
         </property>
+        <property name="origBusinessUnit" type="string">
+            <column name="ORIG_BUSINESS_UNIT" length="3">
+                <comment>The Business Unit Report Type originates from.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

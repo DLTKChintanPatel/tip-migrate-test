@@ -1,4 +1,4 @@
-// LINT_TAG 147562C052D969B3FD8186C06B15C46372B35B24BFC83DC5CD27CD5DD14E5AA9
+// LINT_TAG 5A260DA7F647416C31B44BB500CD3E13B7CBA544FED35203E7CB139AEBEB7F4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,12 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -21,6 +20,13 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -60,7 +66,7 @@ public class NcTypeRptTypeRelDAO {
             sb.append("         AND NC_TYPE_RPT_TYPE_REL.NC_TYPE =  :ncType \n");
         }
         sb.append(" ORDER BY NC_TYPE_RPT_TYPE_REL.NC_TYPE, NC_TYPE_RPT_TYPE_REL.NC_RPT_TYPE");
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         if (!StringHelper.isNullorEmpty(ncType)) {
@@ -74,6 +80,28 @@ public class NcTypeRptTypeRelDAO {
             ncTypeToNcProcessReportList.add(record);
         }
         response.setNcTypeToNcProcessReportList(ncTypeToNcProcessReportList);
+        return response;
+    }
+
+    public GetNcTypeToNcProcessReportTypeResponseDTO getNcTypeToNcProcessReportListByOrigBusinessUnit(String businessUnit, String ncType) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GetNcTypeToNcProcessReportTypeDTO> criteria = builder.createQuery(GetNcTypeToNcProcessReportTypeDTO.class);
+        Root<NcTypeRptTypeRel> ncTypeRptTypeRelRoot = criteria.from(NcTypeRptTypeRel.class);
+        Root<NcProcessReport> ncProcessReportRoot = criteria.from(NcProcessReport.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(ncTypeRptTypeRelRoot.get("ncType"), ncType));
+        predicates.add(builder.equal(ncTypeRptTypeRelRoot.get("businessUnit"),businessUnit));
+        predicates.add(builder.equal(ncTypeRptTypeRelRoot.get("ncRptType"), ncProcessReportRoot.get("ncRptType")));
+        predicates.add(builder.equal(ncTypeRptTypeRelRoot.get("origBusinessUnit"), ncProcessReportRoot.get("businessUnit")));
+
+        criteria.multiselect(ncTypeRptTypeRelRoot, ncProcessReportRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(ncTypeRptTypeRelRoot.get("ncRptType")));
+
+        List<GetNcTypeToNcProcessReportTypeDTO> resultList = session.createQuery(criteria).getResultList();
+        GetNcTypeToNcProcessReportTypeResponseDTO response = new GetNcTypeToNcProcessReportTypeResponseDTO();
+        response.setNcTypeToNcProcessReportList(resultList);
         return response;
     }
     

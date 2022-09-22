@@ -528,4 +528,13 @@ public class UtilService {
         return businessUnitList;
     }
 
+    public boolean isDuplicateBasedOnPk(long existingRecordPk, long newRecordPk) {
+        //When user tries to update code of a relation with a code which is already available in another relation,
+        // then application should show duplicate warning message. 
+        //For this reason, when updating code of an existing relation
+        // we need to check if there is another relation with the same code but different primary key. 
+        //Otherwise application will throw ConstraintViolationException.
+        return existingRecordPk != newRecordPk;
+    }
+
 }

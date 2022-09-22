@@ -3865,6 +3865,14 @@ public class AuditDAO extends BaseDAO{
         List<AmTypeCaTypeRel> rel = cr.list();
         return rel; 
     }
+
+    public AmTypeCaTypeRel getAmTypeCaType(String amType, String caType, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "amType", amType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(AmTypeCaTypeRel.class, conditions);
+    }
     
     public List<AuditFindFormDTO> getAuditListForFindForm(AuditFindFormRequestDTO request, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);

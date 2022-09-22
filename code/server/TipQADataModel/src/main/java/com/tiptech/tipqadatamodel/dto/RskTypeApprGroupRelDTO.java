@@ -1,10 +1,12 @@
-// LINT_TAG AB470BE4D88681E26BDF5AB7AD4EDE20446DF620F290BBC57A5EB461AD75C83C
+// LINT_TAG 81B671CCE18365C36331DD26EAB9B6F9387908BBFA3265B45801AE038587A589
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+import org.springframework.beans.BeanUtils;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -40,6 +42,11 @@ public class RskTypeApprGroupRelDTO {
         this.dateModified = (Date) element[i++];
         this.whoModified = (String) element[i++];
         this.rskApprovalsPk = (element[i] != null) ? ((BigDecimal) element[i]).longValue() : 0;
+    }
+    
+    public RskTypeApprGroupRelDTO(RskApprovals rskApprovals, String groupDesc) {
+        BeanUtils.copyProperties(rskApprovals, this);
+        this.groupDesc = groupDesc;
     }
 
     public long getRskApprovalsPk() {

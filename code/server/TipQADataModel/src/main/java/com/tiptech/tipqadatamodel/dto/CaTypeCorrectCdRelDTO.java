@@ -1,5 +1,8 @@
-// LINT_TAG C1F803607B741D1A2D13AE037BB9E2CD188E8A25ACD7FE55531A49589FF6ACD1
+// LINT_TAG 86CFAF2DEA9943E44857AA288A0E039C422B6D9156B8A4E760F1319CD140D103
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
+import org.springframework.beans.BeanUtils;
 
 public class CaTypeCorrectCdRelDTO {
 
@@ -9,6 +12,13 @@ public class CaTypeCorrectCdRelDTO {
     private String correctLongDesc;
     private String businessUnit;
     private String origBusinessUnit;
+
+    public CaTypeCorrectCdRelDTO() {}
+
+    public CaTypeCorrectCdRelDTO(CaTypeCaCdRel caTypeCaCdRel, String correctLongDesc) {
+        BeanUtils.copyProperties(caTypeCaCdRel, this);
+        this.correctLongDesc = correctLongDesc;
+    }
    
     public long getCaTypeCaCdRelPk() {
         return this.caTypeCaCdRelPk;
