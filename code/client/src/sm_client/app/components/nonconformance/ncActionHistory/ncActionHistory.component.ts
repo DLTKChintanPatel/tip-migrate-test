@@ -14,6 +14,7 @@ import { NcActionHistoryService } from "./ncActionHistory.service";
 import $log from 'hlog';
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 @Component({
     selector: 'nc-action-history',
@@ -21,13 +22,13 @@ import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents
 })
 export class NcActionHistoryComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
+    @ViewChild(GenericHistory) genericHistoryComponent : GenericHistory;
     stateName: string;
     ncRec: ExtendedNonconform;
     ncActionHistoryGridContainer: string;
     ncActionHistoryGenericName: string;
     ncActionHistoryData: NcAging[];
     ncActionHistoryGridConfig: TipGridConfig<NcAging>;
-    @ViewChild(GenericHistory) genericHistoryComponent : GenericHistory;
     selectedActionHistory: NcAging;
     latestActionHistoryRecord: NcAging;
     canEditActionHistory: boolean = false;
@@ -80,7 +81,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             this.activate();
         });
 
-        if (this.userData.suppliers && this.userData.suppliers.length > 0) {
+        if (!listNullOrEmpty(this.userData.suppliers)) {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getPreviousState());
         }
     }
@@ -250,19 +251,19 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         return true;
     }
 
-    setLatestActionHistoryRecord(actionHistoryList: NcAging[]) {
+    setLatestActionHistoryRecord(actionHistoryList: NcAging[]): void {
         actionHistoryList.sort((a, b) => (a.ncAgingPk > b.ncAgingPk) ? -1 : 1);
         this.latestActionHistoryRecord = actionHistoryList.length > 0 ? lodash.cloneDeep(actionHistoryList[0]) : null;
     }
 
-    commentAttachmentSaveEvent(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent) {
+    commentAttachmentSaveEvent(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         if (this.selectedActionHistory) {
             this.selectedActionHistory.attachmentGrp = attachmentGrp;
             this.domain.isNcUpdating = true;
         }
     }
 
-    setCanEditActionHistory() {
+    setCanEditActionHistory(): void {
         this.canEditActionHistory = (this.domain.userHasEditAccess
             && this.selectedActionHistory
             && this.domain.selectedListRow
@@ -272,7 +273,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             && this.latestActionHistoryRecord.ncAgingPk == this.selectedActionHistory.ncAgingPk);
     }
 
-    saveActionHistoryRecord() {
+    saveActionHistoryRecord(): void {
         let params = {
             "ncAging":               this.selectedActionHistory,
             "businessUnit":          this.userData.businessUnit,
@@ -289,7 +290,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         });
     }
 
-    dataModified() {
+    dataModified(): void {
         this.domain.isNcUpdating = true;
     }
 }

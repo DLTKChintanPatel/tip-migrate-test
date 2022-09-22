@@ -44,6 +44,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 interface NcSerialClosure extends NcSerialMaster {
     serialNumber?: string;
@@ -525,7 +526,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.loadSerialAssignGridWithData();
             }
             this.updateWithNcRecord(this.ncRecord);
-            if (this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0) {
+            if (!listNullOrEmpty(this.ncData.nclinesCls)) {
                 let currentNumber = 0;
                 if (currentNumber > -1) {
                     this.ncLineItem = this.getNCLineCls(currentNumber);
@@ -1185,7 +1186,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.contactList.length > 0) {
+                    if (!listNullOrEmpty(data.contactList)) {
                         this.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
                             this.defaultContacts[1] = data.contactList[1];
@@ -1467,7 +1468,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     updateQuantityBasedOnGrid(): void {
-        if (this.serialAssignGridData && this.serialAssignGridData.length > 0) {
+        if (!listNullOrEmpty(this.serialAssignGridData)) {
             let quantity = 0;
             for (let i = 0; i < this.serialAssignGridData.length; i++) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
@@ -1505,7 +1506,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             superOnContentReady(e);
             e.component.selectRowsByIndexes([0]);
             let keys = e.component.getSelectedRowKeys();
-            if (keys && keys.length > 0) {
+            if (!listNullOrEmpty(keys)) {
                 this.getStandardClosureMemoText(keys[0]);
             }
         };
@@ -1607,7 +1608,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.tipSharedService.messageDialogBoxService.show(appData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.loginIdGridData = appData.loginIdList;
-                        if (this.loginIdGridData && this.loginIdGridData.length > 0) {
+                        if (!listNullOrEmpty(this.loginIdGridData)) {
                             this.loginIdGridConfig = this.getLoginIdGridConfig();
                             this.doProcessToNextStatus = false;
                             showModal('#loginIdModal');
@@ -1849,7 +1850,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.showNcClosureWarningYesNo(true);
             } else {
                 // If there are Warnings, user must accept them to continue
-                if (this.savedDataWarningMsgs.length > 0) {
+                if (!listNullOrEmpty(this.savedDataWarningMsgs)) {
                     this.showNextWarningMessage();
                 }
             }

@@ -394,7 +394,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     let maxDataSegmentRevision = Math.max.apply(Math, segmentListByCurrentElementId.map(element => element.revision));
                     segmentListByCurrentElementId = segmentListByCurrentElementId.filter(element => element.revision == maxDataSegmentRevision);
 
-                    if (segmentListByCurrentElementId.length > 0) {
+                    if (!listNullOrEmpty(segmentListByCurrentElementId)) {
                         customElementsData.push(segmentListByCurrentElementId[0]);
                     }
                 }
@@ -421,7 +421,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
 					return false;
                 } else {
-                    if (data.elements && data.elements.length > 0) {
+                    if (!listNullOrEmpty(data.elements)) {
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
 							
@@ -447,12 +447,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.auditCustomElementListByAuditIndex[param.auditTrailIndex] = lodash.cloneDeep(this.auditCustomElementListByScreenName[param.screenName]);
         }
 
-        if (this.auditCustomElementDataListByAuditIndex.get(param.auditTrailIndex) &&
-            this.auditCustomElementDataListByAuditIndex.get(param.auditTrailIndex).length > 0) {
+        if (!listNullOrEmpty(this.auditCustomElementDataListByAuditIndex.get(param.auditTrailIndex))) {
             return Promise.resolve(true);
         }
 
-        if (param.selectedAuditRecord && param.selectedAuditRecord.ncsn && elementIdList.length > 0) {
+        if (param.selectedAuditRecord && param.selectedAuditRecord.ncsn && !listNullOrEmpty(elementIdList)) {
             let requestParams = {
                 "elementId":    elementIdList,
                 "screenName":   param.screenName,
@@ -485,7 +484,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     assignAuditCustomDataToElement(dataFromDb: NcCustomData[], auditTrailIndex: number): void {
-        if (dataFromDb && dataFromDb.length > 0) {
+        if (!listNullOrEmpty(dataFromDb && dataFromDb)) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.auditCustomElementListByAuditIndex[auditTrailIndex].length; j++) {
                     if (dataFromDb[i].elementId == this.auditCustomElementListByAuditIndex[auditTrailIndex][j].elementId) {
@@ -605,7 +604,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
         this.ncReportOptionChanged();
         this.processReport.letters = [];
-        if (this.domain.ncData && this.domain.ncData.ncline && this.domain.ncData.ncline.length > 0) {
+        if (this.domain.ncData && !listNullOrEmpty(this.domain.ncData.ncline)) {
             this.processReport.letters = this.domain.ncData.ncline.map(item => item.ncLetter);
         }
         showModal('#processReport')
@@ -829,11 +828,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             .map(item => item.ncRptType);
 
         this.reportTypeList = this.filterNcTypeProccessReportListBystatus.map(item => item.ncRptType);
-        if (reportTypeRelList != null && reportTypeRelList.length > 0) {
+        if (!listNullOrEmpty(reportTypeRelList)) {
             this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
         }
 
-        if (this.reportTypeList != null && this.reportTypeList.length > 0) {
+        if (!listNullOrEmpty(this.reportTypeList)) {
             this.processReport.reportType = this.reportTypeList[0];
         }
         this.ncProcessReportTypeChanged();
@@ -993,7 +992,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
+            if (!listNullOrEmpty(this.domain.getCurrentGridResults()) && this.domain.getSelectedListRow()) {
                 this.domain.isNcUpdating = false;
                 this.domain.isNcCreating = false;
                 this.domain.isNcCreateInit = false;
@@ -1153,7 +1152,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
         this.documentReversalNcStatus = this.targetNcStatusForPage();
 
-        this.isWorkflowManaged = (this.domain.ncData.serialMaster != null && this.domain.ncData.serialMaster.length > 0) &&
+        this.isWorkflowManaged = !listNullOrEmpty(this.domain.ncData.serialMaster) &&
                     (!isNullOrEmpty(this.domain.ncData.holdOperationCode) || !isNullOrEmpty(this.domain.ncData.reworkOperationCode));
 
         if (this.domain.isShopFloorNc && !confirmWorkflowUpdate && this.isWorkflowManaged && this.documentReversalNcStatus == 'NEW') {
@@ -1598,7 +1597,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             gridConfig.onSelectionChanged = (e) => {
                 $log.info('onSelectionChanged', e);
                 this.splitSelectCount = e.selectedRowsData.length;
-                if (e.currentSelectedRowKeys && e.currentSelectedRowKeys.length > 0) {
+                if (!listNullOrEmpty(e.currentSelectedRowKeys)) {
                     this.updateDisabled(e.currentSelectedRowKeys[0].ncLetter, true);
                 } else if (!this.deselecting) {
                     this.updateDisabled(e.currentDeselectedRowKeys[0].ncLetter, false);
@@ -1606,7 +1605,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.deselecting = false;
                 }
                 let disabledKeys = e.selectedRowKeys.filter(i => this.disabledValues.indexOf(i.ncLetter) > -1);
-                if (disabledKeys.length > 0) {
+                if (!listNullOrEmpty(disabledKeys)) {
                     this.deselecting = true;
                     e.component.deselectRows(disabledKeys);
                 }
@@ -1695,7 +1694,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     prepareSplitLetterList(): SplitLetterDataType[] {
         let response = [];
-        if (this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
+        if (!listNullOrEmpty(this.domain.getNcData().nclinesD)) {
             response = this.domain.getNcData().nclinesD.map(line => {
                 let ncline = this.domain.getNcData().nclines.find(letter => letter.ncLetter == line.ncLetter);
                 return {
@@ -1846,7 +1845,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 let params: NonconformSplitLetterRequestDTO = {};
                 params.ncsn = this.domain.selectedListRow.ncsn;
                 params.businessUnit = this.userData.businessUnit;
-                if (this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
+                if (!listNullOrEmpty(this.domain.getNcData().nclinesD)) {
                     params.splitFromDisposition = true;
                 } else {
                     params.splitFromDisposition = false;
@@ -1957,7 +1956,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
         }
 
-        if (!failed && this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
+        if (!failed && !listNullOrEmpty(this.domain.getNcData().nclinesD)) {
             for (let i in this.domain.getNcData().nclinesD) {
                 let line = this.domain.getNcData().nclinesD[i];
                 let index = selectedLetters.findIndex(l => l.ncLetter == line.letterAndLine);
@@ -2259,7 +2258,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length > 0) {
+            if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
                 return index > 0;
             } else {
@@ -2274,7 +2273,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length > 0) {
+            if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
                 return index > 0;
             } else {
@@ -2289,7 +2288,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length > 0) {
+            if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
                 return index < this.getFilteredKeyDataGridData().length - 1;
             } else {
@@ -2304,7 +2303,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length > 0) {
+            if (!listNullOrEmpty(keys)) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
                 return index < this.getFilteredKeyDataGridData().length - 1;
             } else {
@@ -2331,7 +2330,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     prevKeyData(): void {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         let keys = dataGrid.getSelectedRowKeys();
-        if (keys.length > 0) {
+        if (!listNullOrEmpty(keys)) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) - 1), false);
         }
     }
@@ -2339,7 +2338,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     nextKeyData(): void {
         let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
         let keys = dataGrid.getSelectedRowKeys();
-        if (keys.length > 0) {
+        if (!listNullOrEmpty(keys)) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) + 1), false);
         }
     }
@@ -2673,7 +2672,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            if (this.ncLetterListGridData && this.ncLetterListGridData.length > 0) {
+            if (!listNullOrEmpty(this.ncLetterListGridData)) {
                 e.component.selectRowsByIndexes([0]);
                 this.currentSelectedNcLetter = this.ncLetterListGridData[0];
                 this.getAllMemoTextForNcLetter();
@@ -2941,7 +2940,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     stepOrderFindFormGridClickOK(selectedRow: StepOrderFindFormEventType): void {
-        if (selectedRow.length > 0 && selectedRow[0].workOrder) {
+        if (!listNullOrEmpty(selectedRow) && selectedRow[0].workOrder) {
             if (this.workFlowStepFind == "hold") {
                 this.currentWorkflow.holdStepOrder = selectedRow[0].stepOrder;
                 this.currentWorkflow.holdOperationCode = selectedRow[0].operationCode;

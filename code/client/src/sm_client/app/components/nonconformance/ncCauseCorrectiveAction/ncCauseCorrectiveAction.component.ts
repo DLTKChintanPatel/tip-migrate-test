@@ -23,7 +23,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { NclineCListDTO } from "src/sm_client/app/common/dataservice/dto/nclineCListDTO.model";
 import { NcLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncLetterRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
@@ -37,6 +37,7 @@ import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/datas
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusResponseDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 @Component({
     selector: 'nc-cause-corrective-action',
@@ -910,7 +911,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.approvalGroup && data.approvalGroup.length > 0) {
+                if (!isNullOrEmptyString(data.approvalGroup)) {
                     this.nextStatusAssignee = data.approvalGroup;
                     if (this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase()) {
                         this.ncRecord.ncWhoResp = this.nextStatusAssignee;
@@ -931,7 +932,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     this.loginIdGridData = result.loginIdList;
-                                    if (this.loginIdGridData && this.loginIdGridData.length > 0) {
+                                    if (!listNullOrEmpty(this.loginIdGridData)) {
                                         this.loginIdGridConfig = this.getLoginIdGridConfig();
                                         this.doProcessToNextStatus = true;
                                         showModal('#loginIdModal');

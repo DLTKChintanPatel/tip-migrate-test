@@ -63,9 +63,9 @@ import { NclineD } from "../../common/dataservice/domain/nclineD.model";
 import { NclineCls } from "../../common/dataservice/domain/nclineCls.model";
 import { NclineC } from "../../common/dataservice/domain/nclineC.model";
 import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
-import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation.model";
 import { GDefectCodes } from "../../common/dataservice/domain/gDefectCodes.model";
 import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.model";
+import { listNullOrEmpty } from "../../utils/listUtils";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -355,7 +355,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     getNCLine(lines: NcLineAny[], currentLetter: string) {
         if (currentLetter != '') {
-            if (lines && lines.length > 0) {
+            if (!listNullOrEmpty(lines)) {
                 return lines.find(line => line.ncLetter === currentLetter);
             }
         }
@@ -363,7 +363,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     getNCLineIndex(lines: NcLineAny[], currentLetter: string) {
-        if (lines && lines.length > 0) {
+        if (!listNullOrEmpty(lines)) {
             for (let i = 0; i < lines.length; i++) {
                 return lines.findIndex(line => line.ncLetter === currentLetter);
             }
@@ -389,7 +389,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     getHighestNCLine(lines: NcLineAny[]) {
-        if (lines && lines.length > 0) {
+        if (!listNullOrEmpty(lines)) {
             let largestNCLineIndex = 0;
             for (let i = 0; i < lines.length; i++) {
                 if (this.getNumberFromLetter(lines[i].ncLetter) > this.getNumberFromLetter(lines[largestNCLineIndex].ncLetter)) {
@@ -830,7 +830,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];
-                    if (data.elements && data.elements.length > 0) {
+                    if (!listNullOrEmpty(data.elements)) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
@@ -969,7 +969,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
         }
         //No need to call if there are no custom elements in screen
-        if (this.ncRecord && this.ncRecord.ncsn && elementIdList.length > 0) {
+        if (this.ncRecord && this.ncRecord.ncsn && !listNullOrEmpty(elementIdList)) {
             let params: NcCustomDataGetRequestDTO = {
                 "elementId":    elementIdList,
                 "ncsn":         this.ncRecord.ncsn,
@@ -992,7 +992,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 this.domain.isCustomDataLoading = false;
             });
         } else {
-            if (this.ncRecord && elementIdList.length > 0) {
+            if (this.ncRecord && !listNullOrEmpty(elementIdList)) {
                 //if we have an NC record and an elementIdList without an ncsn, we are creating a record
                 //Call clearCustomDataElementValues to populate the custom data elements with their default values.
                 this.clearCustomDataElementValues(elementIdList);
@@ -1045,7 +1045,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: NcCustomData[], validationOnly?: boolean, moduleName?: string, isfromOtherModule?: boolean): any {
         let customElementData = validationOnly ? {} : this.customElementData;
-        if (dataFromDb && dataFromDb.length > 0) {
+        if (!listNullOrEmpty(dataFromDb)) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let key in this.lookUpUIElementById) {
                     if (dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId) {
@@ -1185,7 +1185,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     loadCustomElementDataForLine(lineIndex: number, elementIdList: number[], ncLines: NcLineAny[], ncLetter: string, ncLine: number): Promise<void> {
-        if ( lineIndex > -1 && ncLines.length > lineIndex && elementIdList.length > 0 ) {
+        if ( lineIndex > -1 && ncLines.length > lineIndex && !listNullOrEmpty(elementIdList) ) {
             return this.getCustomElementsDataByLetterForValidation(elementIdList, ncLetter, ncLine);
         } else {
             return Promise.resolve();
@@ -1195,7 +1195,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     /**Get custom element data from DB */
     getCustomElementsDataByLetterForValidation(elementIdList: number[], ncLetter: string, ncLine: number): Promise<void> {
         //No need to call if there are no custom elements in screen
-        if (this.ncRecord && this.ncRecord.ncsn && elementIdList.length > 0) {
+        if (this.ncRecord && this.ncRecord.ncsn && !listNullOrEmpty(elementIdList)) {
             let params: NcCustomDataGetRequestDTO = {
                 "elementId":    elementIdList,
                 "ncsn":         this.ncRecord.ncsn,
@@ -1326,7 +1326,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             let dataGrid = e.component;
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
-                if (this.ncTypeListGridData && this.ncTypeListGridData.length > 0) {
+                if (!listNullOrEmpty(this.ncTypeListGridData)) {
                     e.component.selectRowsByIndexes([0]);
                 }
             }
@@ -1378,7 +1378,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         let selectedRows = dataGrid.getSelectedRowsData();
         let pass = true;
 
-        if (selectedRows.length > 0) {
+        if (!listNullOrEmpty(selectedRows)) {
             if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
                 this.unlockNc(this.domain.getNcData().ncsn);
             }
@@ -1439,7 +1439,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     /**Called when user click on Ok button in data segment find form*/
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent): void {
-        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        let selectedElements = !listNullOrEmpty(selectedRow) ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
@@ -1562,7 +1562,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         let upperLevels = response.upperLevels;
         let isSuccess = response.isSuccess;
         if (isSuccess) {
-            if (upperLevels && upperLevels.length > 0) {
+            if (!listNullOrEmpty(upperLevels)) {
                 this.setFieldsForPopulatingUpdateTcModal(upperLevels, serialList, subAssyPartNumber, subAssySerialNumber);
             } else {
                 this.domain.updateConfigFromModalPromise();
@@ -1771,7 +1771,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     checkIfSupplierNeeded(currentLineItem: NcLineItem, causeCodeList: GCauseCodes[], causeCodePopName: string): boolean {
         if (this.ncType.typeSrRate == 'T' && this.ncType.alwChargeSupplierCauseCode == 'F') {
             let causeCodesWithChargeSup = causeCodeList.filter(row => row.causeCode == currentLineItem[causeCodePopName] && row.chargeV == 'T');
-            if (causeCodesWithChargeSup.length > 0 && !this.ncRecord.ncSupplier) {
+            if (!listNullOrEmpty(causeCodesWithChargeSup) && !this.ncRecord.ncSupplier) {
                 this.warningMessage = this.vari[0].IF_YOU_ARE_USING_A_CAUSE_CODE_THAT_HAS_CHARGE_SUPPLIER_WITH_FAILURE_SET_TO_TRUE_YOU_MUST_ENTER_A_SUPPLIER_ON_THE_IDENTIFICATION_TAB;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return true;

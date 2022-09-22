@@ -33,6 +33,7 @@ import moment from "moment";
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 @Component({
     templateUrl: './ncList.html',
@@ -150,7 +151,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.queryButton = false;
         
 
-        this.autoLoad = (this.domain.getNcList().length > 0 || this.passedQuery || this.isLineItemUpdate());
+        this.autoLoad = (!listNullOrEmpty(this.domain.getNcList()) || this.passedQuery || this.isLineItemUpdate());
         this.addCol = {
             "showLine": { "val": false, "display": "SHOW_LINE_DET" },
             "showTrace": {"val": false, "display": "SHOW_TRACE"},
@@ -219,7 +220,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         } else if (this.passedQuery) {
             this.loadNcListGrid(this.passedQuery);
             this.passedQuery = null;
-        } else if (this.domain.getNcList().length > 0) {
+        } else if (!listNullOrEmpty(this.domain.getNcList())) {
             this.ncListGridData = this.domain.getNcList();
             this.ncMapSource = new DataSource( {
                 "store":    this.ncListGridData,
@@ -276,7 +277,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     data.ncTypeList.forEach(code => {
                         typesProcessed++;
                         this.ncTypeKeyList.set(code.typeCode, code);
-                        if (typesProcessed == data.ncTypeList.length && this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 0) {
+                        if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(this.domain.allSelectedListRows)) {
                             this.setPhysAcctButtons(this.domain.allSelectedListRows);
                         }
                     });
@@ -395,7 +396,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             e.component.beginUpdate();
             superOnContentReady(e);
 
-            if (this.domain.getNcList() && this.domain.getNcList().length > 0 && this.firstLoad) {
+            if (!listNullOrEmpty(this.domain.getNcList()) && this.firstLoad) {
                 this.firstLoad = false;
                 e.component.pageIndex(0);
                 var lastSelectedRow = this.domain.getSelectedListRow();
@@ -423,7 +424,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     this.listGridSelect(this.ncListGridData[0], true);
                 }
             } 
-            if (this.domain.getNcList() && this.domain.getNcList().length > 0) {
+            if (!listNullOrEmpty(this.domain.getNcList())) {
                 let newFilter = e.component.getCombinedFilter();
                 let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 if (this.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions)) {
@@ -454,7 +455,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (e.currentDeselectedRowKeys.length > 0) {
+            if (!listNullOrEmpty(e.currentDeselectedRowKeys)) {
                 super.unlockNc(e.currentDeselectedRowKeys[0].ncsn, true);
                 if (this.domain.getNcData().ncsn == e.currentDeselectedRowKeys[0].ncsn) {
                     this.domain.clearSelectedData ();
@@ -791,7 +792,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         let status = this.physAcctStatus;
         let rows = this.ncListGrid.getGridInstance().getSelectedRowsData();
 
-        if (rows.length > 0) {
+        if (!listNullOrEmpty(rows)) {
             let params: NcMultipleNcsnRequestDTO = {
                 "loginId":       this.userData.loginId,
                 "businessUnit":  this.userData.businessUnit,
@@ -929,7 +930,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             // let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
             let allSelectRows = this.ncListGrid.getGridInstance().getSelectedRowsData();
             let selectRows = this.arrayUnique(allSelectRows);
-            if (selectRows.length > 0) {
+            if (!listNullOrEmpty(selectRows)) {
                 let selectedRowData = [];
                 this.paramsForRecLock = {
                     "recordLokingList": [],
@@ -1248,7 +1249,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         let columns = this.ncListService.getListGridColumns(this.vari[0]);
 
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.ncListGridData, columns, []);
-        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
+        additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
 

@@ -15,6 +15,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import Enums from '../../common/enums';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'generic-history',
@@ -128,8 +129,10 @@ export class GenericHistory implements AfterViewInit {
     }
 
     loadHistoryData(currentSelectedRow) {
-        this.loadCommentData(currentSelectedRow);
-        this.commentAttachmentSetting.attachmentGrp = currentSelectedRow.attachmentGrp;
+        if (!isNullOrEmpty(currentSelectedRow)) {
+            this.loadCommentData(currentSelectedRow);
+            this.commentAttachmentSetting.attachmentGrp = currentSelectedRow.attachmentGrp;
+        }
     }
 
     loadCommentData(histReocrd) {

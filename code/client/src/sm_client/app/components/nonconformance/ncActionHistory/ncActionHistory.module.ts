@@ -3,7 +3,6 @@ import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { NcActionHistoryComponent } from "./ncActionHistory.component";
 import { NcActionHistoryState } from "./ncActionHistory.state";
-import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { GenericHistoryModule } from "../../tipTypeParameterComponents/genericHistory/genericHistory.module";
 
 @NgModule({

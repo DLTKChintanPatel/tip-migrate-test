@@ -5,13 +5,16 @@ import { NcSubscriptionInfoDTO } from "src/sm_client/app/common/dataservice/dto/
 import { NcSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSubscriptionListRequestDTO.model";
 import { NcSubscriptionSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSubscriptionSaveRequestDTO.model";
 import { NcSubscriptionUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSubscriptionUpdateRequestDTO.model";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { TipProcessSubscriptionDataSource } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription-data-source";
 import { SubscriptionParentInfo } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
+
 export interface NcSubscriptionParentInfo extends SubscriptionParentInfo {
     ncsn: number
 }
+
 export class NcSubscriptionDataSource implements TipProcessSubscriptionDataSource<NcSubscriptionInfoDTO, NcSubscriptionParentInfo> {
 
     constructor(private angularDataService: AngularDataService) { }
@@ -97,7 +100,7 @@ export class NcSubscriptionDataSource implements TipProcessSubscriptionDataSourc
         let response = null;
         if (data.message) {
             throw data.message;
-        } else if (data.subscriptions.length > 0) {
+        } else if (!listNullOrEmpty(data.subscriptions)) {
             response = data.subscriptions.find(sub => sub.loginId == loginId && sub.ncsn == ncsn && sub.businessUnit == businessUnit);
         }
         return response;
