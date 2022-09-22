@@ -1,4 +1,4 @@
-// LINT_TAG 6CBF35D3CDE943E5E684459A44F4F265CC55C8BCB5365BD06EBE3F66FB3F06
+// LINT_TAG 3F25EE4D6127E614B9710C150122E93B79135BB3C7368D276913D2FF29C5D002
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -432,6 +432,20 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "dataField":    'whoModified',
                 "allowEditing": false,
                 "caption":      lang.WHO_MODIFIED,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
                 "cssClass":     'readonly'
             }
         ];

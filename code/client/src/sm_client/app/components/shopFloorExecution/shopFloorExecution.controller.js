@@ -1,4 +1,4 @@
-// LINT_TAG 41A19EFDA74674AB3EFF97FD23C24EBDCA8F5A9E8FF57B8CAE3D80EE9FC77D21
+// LINT_TAG 35D217A97CC86883542091A81F84CD1C4186FA75AAC33CA6C2D9A907B51E826B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2894,7 +2894,7 @@ class ShopFloorExecutionController extends ComponentController {
                 });
             });
         }
-        
+
         this.domain.shopDataOpenedFromGroupManagement = !this.objectIsEmpty(groupManagementInfo);
         angular.element("#shopDataModal").modal("show");
         this.domain.shopDataInfo = {};
@@ -14802,7 +14802,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     async createBatchClicked(groupManagementInfo, isFromSfeInstruction) {
-        if(this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
             await new Promise((resolve) => {
                 runClockOn( this.userData.loginId, this.domain, this).then( result => {
                     $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
@@ -15299,7 +15299,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     async checkTraceability() {
-        if(this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
             await new Promise((resolve) => {
                 runClockOn( this.userData.loginId, this.domain, this).then( result => {
                     $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
@@ -15311,7 +15311,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     resolve();
                 });
-            })
+            });
         }
         let wparams = {
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -21383,6 +21383,13 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.validStepsCandidateForGroupCreate = this.domain.groupCreationStepsCandidateDetailInfo.map(record => record.workOrderOperationStep);
             this.domain.serialNumToSerialPkForGroupCreation = {};
         }
+    }
+
+    isClockReadOnly() {
+        return this.domain.originalOperationGridData.length < 1 || this.domain.disableWOButtons
+        || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
+        || (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
+        && this.domain.currentOperationInfo.woOperationStepRecord.fromHost != 'T');
     }
 }
 

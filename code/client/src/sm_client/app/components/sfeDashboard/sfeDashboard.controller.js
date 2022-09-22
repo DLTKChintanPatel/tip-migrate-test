@@ -1,4 +1,4 @@
-// LINT_TAG AEBC8ABF3337589F8E857DE6F62F70B69EA8E7E24AFB045D10D1A2185E5C15FD
+// LINT_TAG F5CEE8812858908EC77FA3BC3221F79AE25F9B4BF1052EC1857EE11268EFBF1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -270,7 +270,7 @@ class SfeDashboardController extends ComponentController {
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.workAssignmentsGridCanEdit,
+            "allowUpdating": false,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -490,9 +490,10 @@ class SfeDashboardController extends ComponentController {
         if (this.isWorkAssignmentDataEdited && currentRecordPk != workAssignmentPk) {
             return;
         }
+        this.currentSelectedWorkAssignmentRecord = this.workAssignmentsGridData.find(item => item.workOrderOperationStepsPk == workAssignmentPk);
 
         let params = {
-            "skillsRequired":     this.currentSelectedWorkAssignmentRecord.skillsRequired,
+            "skillLevelList":     this.getSkillLevelListFromCommaSeparatedString(this.currentSelectedWorkAssignmentRecord.skillsRequired),
             "businessUnit":       this.userData.businessUnit,
             "operationType":      this.currentSelectedWorkAssignmentRecord.operationType,
             "isFromSfeDashboard": true
@@ -500,6 +501,17 @@ class SfeDashboardController extends ComponentController {
         this.timeout( () => {
             openSkillPersonnelFindForm(this, params);
         }, 0);
+    }
+
+    clearOperatorInWorkAssignmentGrid(workAssignmentPk) {
+        let currentRecordPk = lodash.get(this, 'currentSelectedWorkAssignmentRecord.workOrderOperationStepsPk');
+        if (this.isWorkAssignmentDataEdited && currentRecordPk != workAssignmentPk) {
+            return;
+        }
+        this.currentSelectedWorkAssignmentRecord = this.workAssignmentsGridData.find(item => item.workOrderOperationStepsPk == workAssignmentPk);
+        this.currentSelectedWorkAssignmentRecord.operator = null;
+        this.isWorkAssignmentDataEdited = true;
+        this.changeSelectedRow();
     }
 
     saveSfeOperator() {
@@ -523,8 +535,7 @@ class SfeDashboardController extends ComponentController {
             "partNumber":                this.currentSelectedWorkAssignmentRecord.partNumber,
             "stepOrder":                 this.currentSelectedWorkAssignmentRecord.stepOrder ? this.currentSelectedWorkAssignmentRecord.stepOrder : 0,
             "stepOrderSub":              this.currentSelectedWorkAssignmentRecord.stepOrderSub ? this.currentSelectedWorkAssignmentRecord.stepOrderSub : 0,
-            "whoModifiedStep":           this.userData.loginId,
-            "fromSfeDashboard":          true
+            "whoModifiedStep":           this.userData.loginId
             // "operatorData":  this.selectedRow
         };
         this.sfedashboardService.saveSfeOperator(request).then(data => {
@@ -557,6 +568,16 @@ class SfeDashboardController extends ComponentController {
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
+    }
+
+    getSkillLevelListFromCommaSeparatedString(skillLevelString) {
+        let skillLevelList = [];
+        if (!this.isNullOrEmpty(skillLevelString)) {
+            skillLevelList = skillLevelString.split(",").map(item => {
+                return item.trim();
+            });
+        }
+        return skillLevelList;
     }
 }
 

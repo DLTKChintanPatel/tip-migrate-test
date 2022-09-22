@@ -1,4 +1,4 @@
-// LINT_TAG 87CDA7C385086347E836D53B7ACEF17FE30DC1ED3230834700616CFAFCD77362
+// LINT_TAG 9D7A77313313D46C98DDB198D931F28721E1668CA0C8D3F41905DF641FFBBE7A
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -295,6 +295,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDisCodeFindForm(${options.rowIndex})">`;

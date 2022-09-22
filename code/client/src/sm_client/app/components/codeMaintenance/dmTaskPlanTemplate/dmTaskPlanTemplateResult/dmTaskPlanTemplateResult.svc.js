@@ -1,4 +1,4 @@
-// LINT_TAG 535530B9E18F7239071F6F87F0BAFBBBD39167BD7FCBBA3CB4ADBD423D17F9BC
+// LINT_TAG CFDD88834C14090F5267B2F183E201EC6DC34E72F6149D0C843F52E40BB1F5ED
 'use strict';
 import $log from 'hlog';
 
@@ -90,6 +90,13 @@ class dmTaskPlanTemplateResultService {
             "allowEditing": false,
             "cssClass":     'readonly'
         },
+        {
+            "alignment":    'center',
+            "dataField":    'origBusinessUnit',
+            "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        }
         ];
         return columns;
     }

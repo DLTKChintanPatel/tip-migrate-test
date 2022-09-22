@@ -527,6 +527,21 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-md-6 col-sm-10">
+                                    <label style="float:right">{{vm.vari[0].PREVENT_NON_HOST_STEP_LABOR_CHARGING}}</label>
+                                </div>
+                                <div class="col-md-1 col-sm-2">
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.gBusinessUnitExt.prvntNonHostStepLaborChrg" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               <div class="col-md-3 col-sm-12">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-md-6 col-sm-10">
                                     <label style="float:right">{{vm.vari[0].DISABLE_SFE_CLOCK_ON_PROMPT}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-2">

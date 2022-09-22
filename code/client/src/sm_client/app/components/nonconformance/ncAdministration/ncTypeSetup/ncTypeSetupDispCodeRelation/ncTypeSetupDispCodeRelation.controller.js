@@ -1,4 +1,4 @@
-// LINT_TAG 45991C9ED9FB054B1AE696D14B1B9C142E2A509821964F719D064B9FA7DF4A9F
+// LINT_TAG C42486E836A886755E7C460F048D11C75C8C5A90A972397D865A2C714118EE0D
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -265,6 +265,13 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
                 "dataType":     "date",
                 "caption":      lang.DATE_MODIFIED,
                 "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

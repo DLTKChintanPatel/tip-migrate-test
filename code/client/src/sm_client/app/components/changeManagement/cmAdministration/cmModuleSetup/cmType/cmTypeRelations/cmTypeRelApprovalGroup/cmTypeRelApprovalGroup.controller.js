@@ -1,4 +1,4 @@
-// LINT_TAG 5B402EF062C1D189F782799B7862AE986A8EFB52243B404C337D2B135289B246
+// LINT_TAG EAD9B08AD2E35EB62D561E231355C2D35BFB43421A4DF1E8475FECA6BC2DFE03
 'use strict';
 
 import $log from 'hlog';
@@ -179,6 +179,7 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
                                 "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridApprovalGroupFindForm(${options.rowIndex})">`;
@@ -219,6 +220,7 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})">`;

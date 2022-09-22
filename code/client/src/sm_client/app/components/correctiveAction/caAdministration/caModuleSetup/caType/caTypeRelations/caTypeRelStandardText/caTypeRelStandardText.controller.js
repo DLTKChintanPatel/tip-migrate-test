@@ -1,4 +1,4 @@
-// LINT_TAG 4A68CE5661A6D4AC702A722B88D4FDEAB353E0400A3E3B5AC902F5DD1F0AAB86
+// LINT_TAG 5FF4F55D4C062A8E5ABCBB6AF7EF52C999872E224F9089BCD1D4DA58DF77C1E6
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -186,6 +186,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridStandardTextFindForm(${options.rowIndex})">`;

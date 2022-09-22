@@ -1,4 +1,4 @@
-// LINT_TAG 31B2870EE548C71BE4FA031721F1E5ECCD685905805CDF12170686B6FC4434FD
+// LINT_TAG F97C3816B1BB93D1ECAF2B0F5D39CB139AD4ED85C1D5573EE6AC62CFB72173DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -143,7 +143,7 @@ class CmProcessReportTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.showMessageBox("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.showMessageBox("DELETE_TYPE_WITH_RELATIONS_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();

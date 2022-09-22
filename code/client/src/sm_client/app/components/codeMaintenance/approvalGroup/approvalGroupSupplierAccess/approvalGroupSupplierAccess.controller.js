@@ -1,4 +1,4 @@
-// LINT_TAG 5D4C9034637455D127012EE6F8C0BCCD4F1E5803B3DFCD9624E8FFC66F439AEA
+// LINT_TAG D8283014C9AF27E8D4B3A943F075AD9D85A6A0713199B9D29E1E9B24FA3BD6F0
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from '../approvalGroup.controller';
@@ -164,9 +164,9 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
                 deletedRowIndex = this.approvalGroupSupplierAccessGridData.findIndex((element) => element.supplierNumber === deletedSupplierAccess.supplierNumber && element.siteCode === deletedSupplierAccess.siteCode);
                 this.approvalGroupSupplierAccessGridData.splice(deletedRowIndex, 1);
                 this.addOrDeleteSupplierAccessData.push({
-                    "gApprGroupSuppRelPk": this.currentSelectedSupplierAccessRecord.gApprGroupSuppRelPk,
-                    "deleted":             true,
-                    "businessUnit":        this.dataService.getUser().getUserData().businessUnit
+                    "gApprGrpSuppRelPk": this.currentSelectedSupplierAccessRecord.gApprGrpSuppRelPk,
+                    "deleted":           true,
+                    "businessUnit":      this.dataService.getUser().getUserData().businessUnit
                 });
                 deletedRowIndex--;
             }

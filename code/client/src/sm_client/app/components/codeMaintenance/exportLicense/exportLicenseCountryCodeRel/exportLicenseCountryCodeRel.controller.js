@@ -1,4 +1,4 @@
-// LINT_TAG F1F28D8A6DB8905A62509542AAE94E611600173B0FEFE29418DF0CD2D204C56A
+// LINT_TAG 209094FA7C34ED3696C9FAF173C7BD3204D58DDE398D9FCCBE87262028EC2DBB
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -188,6 +188,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "ng-click="vm.openGridCountryCodeFieldModal(${options.rowIndex})">`;

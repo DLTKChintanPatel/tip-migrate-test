@@ -1,4 +1,4 @@
-// LINT_TAG F08F340E3F0D6FD944D2F6ADFD1747D359F73FFBC864ABAFF26A133A4F665F92
+// LINT_TAG 44D18F11DC3AA0821FA368A472ED99D481600130E75F949EC3695D5070E9C0A8
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -104,7 +104,7 @@ class CmTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_TYPE_WITH_RELATIONS_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.checkIfTypeIsAssociatedWithActiveCmRecord();
             }

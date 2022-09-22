@@ -1,4 +1,4 @@
-// LINT_TAG FDB004FF8065E0BC41E9ACE61F4E244C89DAECF1D59B0F1A3830540A0B4D6809
+// LINT_TAG D2438C4442F049573BECB0E5CDCCBE22616B33E51AC4AE5F25FE2913AB67175
 'use strict';
 import $log from 'hlog';
 
@@ -496,13 +496,6 @@ class sfeListService {
                 "alignment": 'center',
                 "dataField": 'hostWorkOrderPriority',
                 "caption":   lang.HOST_WORK_ORDER_PRIORITY
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'operator',
-                "caption":      lang.OPERATOR_ASSIGNED,
-                "allowEditing": false,
-                "cssClass":     'readonly'
             }
         ];
         return columns;
@@ -667,6 +660,13 @@ class sfeListService {
                 "dataType":  'datetime',
                 "dataField": 'dateModifiedStep',
                 "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operator',
+                "caption":      lang.OPERATOR_ASSIGNED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG B0DDADECB7D9A8C013B53F4B6BAD6EEA9972AFFE1F59C35B0021B6A02014B134
+// LINT_TAG 70D78D91F40ED1EBC0548DF324E2A692EADC8C4AB836670E43231FD165657DB8
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -185,6 +185,7 @@ class CaTypeRelCauseCodeController extends CaTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridCauseCodeFindForm(${options.rowIndex})">`;

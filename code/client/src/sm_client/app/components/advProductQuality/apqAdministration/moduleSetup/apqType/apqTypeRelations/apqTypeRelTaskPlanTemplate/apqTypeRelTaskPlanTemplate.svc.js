@@ -1,4 +1,4 @@
-// LINT_TAG 91C721BF79280528C93362D214775BD83BB6EC4F6B3B5DD68EB21DF376F8CAEA
+// LINT_TAG 66A50307721EC6E948FA62BDC753DB68ABF0F69A4CAAD4FEE8053890693C35C6
 'use strict';
 
 class ApqTypeRelTaskPlanTemplateService {
@@ -29,6 +29,20 @@ class ApqTypeRelTaskPlanTemplateService {
                 "alignment":    'center',
                 "dataField":    'templateDesc',
                 "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 33E894008654ED2B4401C731913A03FF90B219B927AFDB5E5431C47478FE9ED2
+// LINT_TAG 898E4A915423F258504337E37A0CF2FA18CB1C50008B5D6C750746AC018E23EE
 'use strict';
 import $log from 'hlog';
 
@@ -84,6 +84,13 @@ class caTaskPlanTemplateResultService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

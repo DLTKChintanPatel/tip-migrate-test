@@ -1,4 +1,4 @@
-// LINT_TAG 4A8CBE717A1FA891F773C57C7B106DCAF615C247B423F963871F7B968370FA9F
+// LINT_TAG DAC4A09318F804779C04F258A41B8C94580E5A0FF7DAF0DCDD0B8D62C49DF763
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -70,7 +70,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                 "auditTypeCode":      currentAuditTypeCode.auditTypeCode,
                 "rStatus":            "A",
                 "activatedCriterias": !this.queryInactiveCriterias,
-                "getAllRecords":      false,
+                "getAllRecords":      true,
                 "queryLbu":           this.domain.usingChildren,
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentAuditTypeCode.businessUnit : this.userData.businessUnit,
             };
@@ -188,13 +188,20 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                                 //     options.setValue(e.value);
                                 //     self.relationDataEdited = true;
                                 // },
-                                "onFocusOut": (e) => {
+                                "onValueChanged": (e) => {
                                     let value = e.component.option('value').toUpperCase();
-                                    options.data.critCode = value;
-                                    self.relationDataEdited = true;
+                                    let currentCritCodes = self.amAuditTypeToCommonCritListGridData ? self.amAuditTypeToCommonCritListGridData.map(crit => crit.critCode) : "";
+                                    if (currentCritCodes.includes(value) && !self.isNullOrEmptyZeroAsNotNull(value)) {
+                                        self.warningMessage = self.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                                        self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                    } else {
+                                        options.data.critCode = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
@@ -495,6 +502,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         this.changeSelectedRow();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
+        this.refreshDataGrid();
     }
 
     rowCancelChanges() {
@@ -507,6 +515,10 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             this.currentSelectedRecord = this.amAuditTypeToCommonCritListGridData[0];
             this.changeSelectedRow();
         }
+    }
+    refreshDataGrid() {
+        let dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
+        dataGrid.refresh();
     }
 }
 

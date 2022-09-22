@@ -1,4 +1,4 @@
-// LINT_TAG 4DB85B6893F2F991E06A68335FF3EE70B031F015033D2D0B783922DDD547DEAC
+// LINT_TAG 50725A4FFD3AEBFCDAE41F85C756C010037130D9511836C2682890591BA7B948
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -842,7 +842,7 @@ class IpInspectResultController extends IpInspectController {
     canSplitRecord () {
         let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
         //        if(dataGrid) {
-        let selectedRows = dataGrid.getSelectedRowsData();
+        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : null;
         if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
             return true;
         }
@@ -3016,6 +3016,7 @@ class IpInspectResultController extends IpInspectController {
         this.tccData.partNumber = this.domain.inspectDetails.ipRec.partNumber;
         this.tccData.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.quantity = this.domain.inspectDetails.ipRec.lotQty;
+        this.tccData.ipsn = this.domain.inspectDetails.ipRec.ipsn;
         this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'T';
@@ -3062,6 +3063,11 @@ class IpInspectResultController extends IpInspectController {
             "partNumber": selectedRow.partNumber,
             "snSetup":    this.snSetup,
             "snPwadmin":  this.snPwadmin,
+            "lotCode":    selectedRow.lotCode,
+            "dateCode":   selectedRow.dateCode,
+            "traceCode":  selectedRow.traceCode,
+            "heatCode":   selectedRow.heatCode,
+            "ipsn":       this.domain.inspectDetails.ipRec.ipsn,
             "accessType": "E"
         };
         if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
@@ -3115,6 +3121,7 @@ class IpInspectResultController extends IpInspectController {
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.domain.inspectDetails.ipRec.workOrder;
         this.tccData.partNumber = this.domain.inspectDetails.ipRec.partNumber;
+        this.tccData.ipsn = this.domain.inspectDetails.ipRec.ipsn;
         this.tccData.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.serialNumberList = [];
         //When only one row is selected
@@ -3132,11 +3139,11 @@ class IpInspectResultController extends IpInspectController {
                 this.tccData.quantity = selectedRows[key].quantity ? selectedRows[key].quantity : 1;
             }
         }
-        this.tccData.lotCode = '';
+        this.tccData.lotCode = selectedRows[0].lotCode;
         this.tccData.serialListToSkipValidation = [];
-        this.tccData.dateCode = '';
-        this.tccData.heatCode = '';
-        this.tccData.traceCode = '';
+        this.tccData.dateCode = selectedRows[0].dateCode;
+        this.tccData.heatCode = selectedRows[0].heatCode;
+        this.tccData.traceCode = selectedRows[0].traceCode;
         this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
@@ -3201,7 +3208,7 @@ class IpInspectResultController extends IpInspectController {
                     angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.partRevWarningMessage = partRevWarningMessage.replace( "%1%", this.configurationPartRev );
+                    this.partRevWarningMessage = this.partRevWarningMessage.replace( "%1%", this.configurationPartRev );
                     angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
@@ -3377,10 +3384,13 @@ class IpInspectResultController extends IpInspectController {
                 }
             } else {
                 // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
-                for ( let responseRows in data.assignedSerialNumberList ) {
+                for ( let responseRows in data.assignedTransectionList ) {
                     for ( let rows in self.ipInspectResultGridData ) {
-                        if ( self.ipInspectResultGridData[rows].serialNum === data.assignedSerialNumberList[responseRows].serialNum ) {
-                            self.ipInspectResultGridData[rows].configCreated = data.assignedSerialNumberList[responseRows].configCreated;
+                        if (self.ipInspectResultGridData[rows].serialNum == data.assignedTransectionList[responseRows].serialNum &&
+                            self.ipInspectResultGridData[rows].lotCode == data.assignedTransectionList[responseRows].lotCode &&
+                            self.ipInspectResultGridData[rows].heatCode == data.assignedTransectionList[responseRows].heatCode &&
+                            self.ipInspectResultGridData[rows].dateCode == data.assignedTransectionList[responseRows].dateCode) {
+                            self.ipInspectResultGridData[rows].configCreated = data.assignedTransectionList[responseRows].configCreated;
                         }
                     }
                 }
