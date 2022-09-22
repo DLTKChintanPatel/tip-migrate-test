@@ -1,4 +1,4 @@
-// LINT_TAG B46AC931528CE9C9C57EBE96A541F2A4293615710CA1E8275231D3824A463734
+// LINT_TAG 46C3290952FC1A8B9C47098B6AAA51B0E55618441444B46E2A9EDBD8698429A4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1423,7 +1423,7 @@ public class TcmInventoryDAO extends BaseDAO{
             sql.append(" AND TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
         }
         if (!isNullOrEmpty(lotCode)) {
-            sql.append(" AND TCM_INVENTORY.TCM_INVENTORY. = :lotCode ");
+            sql.append(" AND TCM_INVENTORY.LOT_CODE = :lotCode ");
         }
         if (!isNullOrEmpty(container)) {
             sql.append(" AND TCM_INVENTORY.CONTAINER = :container ");
