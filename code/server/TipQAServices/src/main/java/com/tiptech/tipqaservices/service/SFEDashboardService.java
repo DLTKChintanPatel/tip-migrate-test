@@ -1,4 +1,4 @@
-// LINT_TAG 67B1CB5D5997CE74326C33B95DEEB28C576A53E52F050EA716D2E56156723043
+// LINT_TAG 235AB8CEB3D0201C0D4940A424A39E2EC2A4961D41CD097A4538CA4C81941766
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -10,14 +10,13 @@ import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SFEDashboardDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormSkillPersonnelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SkillPersonnelDataDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardRecentActivityRequestDTO;
@@ -31,9 +30,12 @@ import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 //import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 
@@ -115,26 +117,40 @@ public class SFEDashboardService {
 
     public SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(SFEDashboardOperatorRequestDTO request) {
         SFEDashboardWorkAssignmentsResponseDTO response = new SFEDashboardWorkAssignmentsResponseDTO();
-        response.setSfeWorkAssignmentsDataList(sfeDashboardDAO.getSFEDashboardWorkAssignmentsList(request.getLoginid(),request.getBusinessUnit(),request.getInterval()));
+        List<SFEDashboardWorkAssignmentsDataDTO> workAssignmentsList = sfeDashboardDAO.getSFEDashboardWorkAssignmentsList(request.getLoginid(),request.getBusinessUnit(),request.getInterval());
+        List<SFEDashboardWorkAssignmentsDataDTO> assignmentListContainsSingleRowForSameOpStep = getAssignmentListWithCommaSeparetedSkillLevelsForSameOpSteps(workAssignmentsList);
+        response.setSfeWorkAssignmentsDataList(assignmentListContainsSingleRowForSameOpStep);
         return response;
     }
 
     public BaseDTO saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request) throws SQLException {
-        BaseDTO response = new BaseDTO();
-        boolean isOperatorExist = true;
-        if (!StringHelper.isNullorEmpty(request.getOperator())) {
-            FindFormSkillPersonnelRequestDTO skillPersonnelRequestDTO = new FindFormSkillPersonnelRequestDTO();
-            skillPersonnelRequestDTO.setBusinessUnit(request.getBusinessUnit());
-            skillPersonnelRequestDTO.setFromSfeDashboard(request.isFromSfeDashboard());
-            List<SkillPersonnelDataDTO> skillPersonnelDataList = tmCodeMaintDAO.getSkillPersonnelList(skillPersonnelRequestDTO);
-            isOperatorExist = skillPersonnelDataList.stream().map(SkillPersonnelDataDTO::getLoginId).toList().contains(request.getOperator());
-        }
-        if (!isOperatorExist) {
-            response.setMessage("INVALID_LOGINID");
-        } else {
-            sfeDashboardDAO.saveSfeOperator(request);
-        }
+        BaseDTO response = null;
+        sfeDashboardDAO.saveSfeOperator(request);
         return response;
     }
 
+    public List<SFEDashboardWorkAssignmentsDataDTO> getAssignmentListWithCommaSeparetedSkillLevelsForSameOpSteps(List<SFEDashboardWorkAssignmentsDataDTO> workAssignmentsList) {
+        Map<String, SFEDashboardWorkAssignmentsDataDTO> assignmentRowForSameOpStepsWithDifferentSkills = new HashMap<>();
+        if (workAssignmentsList != null) {
+            for (SFEDashboardWorkAssignmentsDataDTO workAssignmentsData : workAssignmentsList) {
+                String key = workAssignmentsData.getWorkOrder() + "#" + workAssignmentsData.getOperationCode() + "#" +
+                        workAssignmentsData.getStepOrder() + "#" +  workAssignmentsData.getStepOrderSub() + "#" +
+                        workAssignmentsData.getBusinessUnit();
+
+                if (assignmentRowForSameOpStepsWithDifferentSkills.containsKey(key)) {
+                    String skillFromMap = assignmentRowForSameOpStepsWithDifferentSkills.get(key).getSkillsRequired();
+                    String skillFromData = workAssignmentsData.getSkillsRequired();
+                    if (!StringHelper.isNullorEmpty(skillFromMap) && !StringHelper.isNullorEmpty(skillFromData)) {
+                        workAssignmentsData.setSkillsRequired(skillFromMap + ", " + skillFromData);
+                    } else if (!StringHelper.isNullorEmpty(skillFromMap)) {
+                        workAssignmentsData.setSkillsRequired(skillFromMap);
+                    }
+                }
+                assignmentRowForSameOpStepsWithDifferentSkills.put(key, workAssignmentsData);
+            }
+            workAssignmentsList = assignmentRowForSameOpStepsWithDifferentSkills.values()
+                    .stream().collect(Collectors.toList());
+        }
+        return workAssignmentsList;
+    }
 }
