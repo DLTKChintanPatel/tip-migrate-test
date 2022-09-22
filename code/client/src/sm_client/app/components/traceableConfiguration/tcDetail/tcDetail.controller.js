@@ -1,4 +1,4 @@
-// LINT_TAG 2A7956743E1078984E7C06AAC3CD63C72FF65C1AB339B373DED24C4B0F96905D
+// LINT_TAG 3E3E4992A0A6A92B2977F0874D903D6B44127FFEA55EE18B65C80488D66C886F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1789,7 +1789,7 @@ class TcDetailController extends TraceableConfigurationController {
                         angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                     }
                 } );
-            } else if ( this.stateParams && this.stateParams.receiverNumber ) {
+            } else if ( this.stateParams && (this.stateParams.receiverNumber || this.stateParams.ipsn)) {
                 let params = {
                     "serialNumber":   this.stateParams.serialNum,
                     "lotCode":        this.stateParams.lotCode,
@@ -1798,6 +1798,7 @@ class TcDetailController extends TraceableConfigurationController {
                     "heatCode":       this.stateParams.heatCode,
                     "partNumber":     this.stateParams.partNumber,
                     "receiverNumber": this.stateParams.receiverNumber,
+                    "ipsn":           this.stateParams.ipsn,
                     "businessUnit":   this.userData.businessUnit
                 };
                 let self = this;
