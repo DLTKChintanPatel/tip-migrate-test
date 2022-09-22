@@ -1,4 +1,4 @@
-// LINT_TAG 5627995ABF4D1489BC473CEE353EDAA4457269A0558EBFCA4D49A9C6A4C50533
+// LINT_TAG F3EFFE831C5389FD22EBAD9488FD7CAFCF266746FCA75E67FCD09D9165136BB5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -557,6 +557,7 @@ public class RskTypeDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ, "potAreaOfImpactName", potAreaOfImpactName));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "RStatus", "A"));
         return querySingle(RskPotAreaOfImpact.class, conditions);
     }
 }
