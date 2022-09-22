@@ -1,4 +1,4 @@
-// LINT_TAG 66DA61C6FE6230C8C8CA765AD6B983D2B876ACDC36CDDABC1A9C2F1FB4A3B8F7
+// LINT_TAG 35CF7B25C1B580DC8F433FA1BA01E51658C4293299A4ACF575D22070C7655D09
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -602,7 +602,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("    RI_RECORD.DATE_REC, ");
         sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ");
         sql.append("    G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_MINUTES, ");
-        sql.append("    TCM_INVENTORY.STOCK_ROOM_LOCATION, ");
+        sql.append("    TCM_TRANSACTION.LOCATION_CODE, ");
         sql.append("    TCM_TRANSACTION.TRANSACTION_SN, ");
         sql.append("    TCM_INVENTORY.COMMENT_MTSN ");
         sql.append(" FROM TCM_TRANSACTION  ");
