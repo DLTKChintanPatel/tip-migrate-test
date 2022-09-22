@@ -712,6 +712,8 @@ class SFEClockController extends ComponentController {
                         } else {
                             self.sfeClockGridData = data.sfeClockData ? data.sfeClockData : [];
                             self.setDefaultTimeChargeTypeForSfeClock(self.sfeClockGridData);
+                            let gridInstance = getGridInstance(this.sfeClockGridContainer);
+                            gridInstance.refresh();
                         }
                     });
                 }
@@ -1313,6 +1315,8 @@ class SFEClockController extends ComponentController {
                         self.sfeClockGridData = data.sfeClockData ? data.sfeClockData : [];
                         self.setDefaultTimeChargeTypeForSfeClock(self.sfeClockGridData);
                         self.openMultiClockModal();
+                        let gridInstance = getGridInstance(this.sfeClockGridContainer);
+                        gridInstance.refresh();
                     }
                 });
             }

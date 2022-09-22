@@ -6796,21 +6796,19 @@ class AppController extends ComponentController {
     }
 
     openClockOnOffModal() {
-        if(this.$state.current.name.includes('app.shopfloorexecution')) {
-            this.setInfoForExternalDataSend();
-            this.getPwadmin().then(() => {
-                this.domain.sfePwAdmin = this.sfePwadmin;
-                runMultiClock(this, true, true);
-            });
-        }
+        this.setInfoForExternalDataSend();
+        this.getPwadmin().then(() => {
+            this.domain.sfePwAdmin = this.sfePwadmin;
+            runMultiClock(this, true, true);
+        });
     }
 
     setInfoForExternalDataSend() {
         this.domain.selectedWorkOrderData = this.dataService.getSelectedWorkOrderData();
         this.domain.currentOperationInfo = this.dataService.getCurrentOperationInfo();
         //The clock controller expects the following varaibles to be available as domain varaible instead of a property of work order data
-        this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.selectedWorkOrderData.selectedWoHasLessSerialThanOrderQty;
-        this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.domain.selectedWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder;
+        this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.selectedWoHasLessSerialThanOrderQty : null;
+        this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder : null;
     }
 
     getPwadmin() {
