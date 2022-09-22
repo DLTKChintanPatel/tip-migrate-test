@@ -1,4 +1,4 @@
-// LINT_TAG 615790EB95B5EAA53ED5EC59B212101F711F85646BBE2A10DF73E3F727F4A0E1
+// LINT_TAG 904DAD4B039588A40089AAFF8B7071DFC5ED7646028A5B22A2C3A3D70B185F88
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -59,9 +59,9 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     private BigDecimal poLineNumber;
     private BigDecimal roomLifeMinutes;
     private BigDecimal materialHandlingMinutes;
-    private String stockRoomLocation;
     private BigDecimal transactionSN;
     private BigDecimal commentMtsn;
+    private String locationCode;
 
     public TcmBondingMaterialLabelDTO() {
     }
@@ -95,7 +95,7 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.dateOfReceipt = (Date) element[i++];
         this.roomLifeMinutes = (BigDecimal) element[i++];
         this.materialHandlingMinutes = (BigDecimal) element[i++];
-        this.stockRoomLocation = (String) element[i++];
+        this.locationCode = (String) element[i++];
         this.transactionSN = (BigDecimal) element[i++];
         this.commentMtsn = (BigDecimal) element[i++];
     }
