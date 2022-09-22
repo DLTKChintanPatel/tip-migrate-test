@@ -1,4 +1,4 @@
-// LINT_TAG 77D44FA639EF7151C5B721603C4B863B18F2B52CF9D883351A83CDCC7833A4C1
+// LINT_TAG 2F0D0631C8AE243410425AA783A06662F6D40B757CD165DB4753AFBADACF8211
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -176,6 +176,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
                     this.dispData.pEndingSerialNumber = this.curPart.endingSerialNumber;
                     this.dispData.pPartFamily = this.curPart.partFamily;
                     this.dispData.pPatternNumber = this.curPart.patternNumber;
+                    this.dispData.origBusinessUnit = this.curPart.businessUnit;
                 }
             });
         }
@@ -708,6 +709,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         this.dispData.pEndingSerialNumber = this.curPart.endingSerialNumber;
         this.dispData.pPartFamily = this.curPart.partFamily;
         this.dispData.pPatternNumber = this.curPart.patternNumber;
+        this.dispData.origBusinessUnit = this.curPart.businessUnit;
     }
 
     findPartFamily() {
@@ -721,11 +723,6 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         this.curFamily = rows[0];
         this.dispData.partFamily = rows[0].partFamily;
         this.partFamChanged();
-    }
-
-    isDeleteDisable() {
-        return (this.dataEdited === true  || this.screenViewOnly || this.domain.selectedCustomerPartRel.length === 0
-            || this.selectedPartNumber.origBusinessUnit !== this.userData.businessUnit);
     }
 }
 

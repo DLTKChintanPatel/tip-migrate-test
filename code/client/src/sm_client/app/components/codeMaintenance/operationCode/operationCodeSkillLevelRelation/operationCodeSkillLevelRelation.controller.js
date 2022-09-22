@@ -1,4 +1,4 @@
-// LINT_TAG 73358FAE9B9C521EBCF45A108681C37385AFD54AFEC00B10B2BFD6FBD7827CF4
+// LINT_TAG 2920184B13DD9AF47996C68CE506F27F8417C2A424B965D5F033732EA4D9307A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -109,7 +109,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            if (e.selectedRowsData[0].gOperationToSkill.origBusinessUnit == this.userData.businessUnit) {
+            if (e.selectedRowsData[0].gOperationToSkill.businessUnit == this.userData.businessUnit) {
                 this.deleteDisbaleForSkillLevelBu = false;
             } else {
                 this.deleteDisbaleForSkillLevelBu = true;
@@ -195,7 +195,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
             parentLoop: for ( let j = 0;j < selectedRows.length;j++ ) {
                 for ( let i = 0;i < this.operationCodeSkillRelationListData.length; i++ ) {
                     if ( selectedRows[j].skillLevel == this.operationCodeSkillRelationListData[i].gOperationToSkill.skillLevel
-                        && selectedRows[j].origBusinessUnit == this.operationCodeSkillRelationListData[i].gOperationToSkill.origBusinessUnit) {
+                        && selectedRows[j].businessUnit == this.operationCodeSkillRelationListData[i].gOperationToSkill.businessUnit) {
                         isSkillLevelExist = true;
                         duplicateSkill = selectedRows[j].skillLevel;
                         break parentLoop;
