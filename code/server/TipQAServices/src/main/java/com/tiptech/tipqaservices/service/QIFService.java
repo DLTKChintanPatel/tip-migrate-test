@@ -1,4 +1,4 @@
-// LINT_TAG BA4B3B4DFB852474AC8B51A99EED2419CC349D95C8378EEE75D56FBE7126BFC5
+// LINT_TAG DB6EDE6F30B0D4DB7159F0EAE1C3D620F0687099A381D5C432636146D001EE72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqaservices.dto.SerialDTO;
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

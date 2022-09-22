@@ -1,4 +1,4 @@
-// LINT_TAG 88C1F7A28594CC65A0005C69CEFDDA00954D622A70287099CB502C8D41A1187E
+// LINT_TAG A439783617225E4AC924C9F1403C7DD9C5123BB9274C7D8CD9E9A8EE3AADF181
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.RskTypeProcessReportRel;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -124,6 +125,7 @@ public class RiskManagementReportService extends BaseDAO {
         RskProcessReport rskProcessReport = rskProcessReportDAO.getRskProcessReportRecordData(request.getRskRptType(),
                 request.getBusinessUnit());
         if (!isNull(rskProcessReport)) {
+            deleteRskTypeProcessReportRelRecords(request.getRskRptType(), request.getBusinessUnit());
             rskProcessReportDAO.deleteObject(rskProcessReport);
         } else {
             response.setMessage("RSK_PROCESS_REPORT_NOT_FOUND");
@@ -142,8 +144,8 @@ public class RiskManagementReportService extends BaseDAO {
     public RskProcessReportUpdateSaveResponseDTO updateSaveRskProcessReportRecord(
             RskProcessReportUpdateSaveRequestDTO request) {
         RskProcessReportUpdateSaveResponseDTO response = new RskProcessReportUpdateSaveResponseDTO();
-        RskProcessReport rskProcessReportRecord = rskProcessReportDAO.getRskProcessReportRecordData(
-                request.getRskProcessReportRecord().getRskRptType(), request.getRskProcessReportRecord().getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getRskProcessReportRecord().getBusinessUnit());
+        RskProcessReport rskProcessReportRecord = rskTypeDAO.getRskProcessReport(request.getRskProcessReportRecord().getRskRptType(), businessUnitList);
         RskProcessReport newRskProcessReportRecord = new RskProcessReport();
         if (request.isIsNew()) {
             if (!isNull(rskProcessReportRecord)) {
@@ -600,5 +602,10 @@ public class RiskManagementReportService extends BaseDAO {
 
     private String getTextForRskReport(Long mtsn, String businessUnit, boolean shouldPrint){
         return reportService.getTextForReport(mtsn, businessUnit, shouldPrint, "RSK", "A");
+    }
+
+    public void deleteRskTypeProcessReportRelRecords(String reportSetupType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        rskTypeDAO.deleteRskTypeRelations(businessUnitList, reportSetupType, "reportSetupType", RskTypeProcessReportRel.class);
     }
 }

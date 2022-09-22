@@ -1,4 +1,4 @@
-// LINT_TAG 9418E08D97D94D984DB16044C0C17CA127ACBD219FD47C838743D3BD6A466CAC
+// LINT_TAG 63FD82B377A231B295CFE5419D6BBC13564DE2AE3E6C31DD4AF3183DB4FE1147
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -49,11 +49,11 @@ public class FailureModeEffectsDAO extends BaseDAO {
                                              List<String> buList, List<String> fmeTypes, QueryOptionsDTO qOptions, int limit,
                                              long fmesn, List<Long> fmesnList) {
         return getFmeList(session, suppliers, customer, businessUnit, buList, fmeTypes, qOptions, limit, fmesn, fmesnList,
-                null);
+                null, "", false, false);
     }
     public List<FmeListResultDTO> getFmeList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> fmeTypes, QueryOptionsDTO qOptions, int limit,
-                                             long fmesn, List<Long> fmesnList, Map<String, Set<String>> supplierSiteCodeMap) {
+                                             long fmesn, List<Long> fmesnList, Map<String, Set<String>> supplierSiteCodeMap, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
 
         List<FmeListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
@@ -204,9 +204,6 @@ public class FailureModeEffectsDAO extends BaseDAO {
                 ) {
                     sql.append("AND (FME_RECORD.FME_STATUS <> 'VD') \n");
                 }
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    sql.append("AND (FME_RECORD.FME_SUPPLIER IN (:fmeSupplier)) \n");
-                }
                 if (!isNull(customer) && !customer.isEmpty()) {
                     sql.append("AND (FME_RECORD.CUSTOMER_NUMBER = :customer) \n");
                 }
@@ -219,7 +216,13 @@ public class FailureModeEffectsDAO extends BaseDAO {
                 }
             }
             sql.append("AND (FME_RECORD.BUSINESS_UNIT = :businessUnit) \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "FME_RECORD", "FME_SUPPLIER", "SITE_CODE"));
+            if(isSupplierRestricted) {
+                sql.append(" AND ( \n");
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("FME_RECORD", "FME_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("FME_RECORD", "FME_TASK_PLAN", "FMESN",
+                        "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
+                sql.append(" )\n");
+            }
 
             sql.append("ORDER BY FME_RECORD.FMESN \n");
             logger.debug("getFMEList: " + sql.toString());
@@ -236,9 +239,6 @@ public class FailureModeEffectsDAO extends BaseDAO {
             if(getRecordWithOnlyFmesnCondition) {
                 query.setParameter("fmesn", fmesn);
             } else {
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    query.setParameterList("fmeSupplier", suppliers);
-                }
 
                 if (!isNull(customer) && !customer.isEmpty()) {
                     query.setParameter("customer", customer);

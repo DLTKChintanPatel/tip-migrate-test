@@ -39,6 +39,11 @@
                     defined will be marked to all transactions within the system.</comment>
             </column>
         </property>
+        <property name="origBusinessUnit" type="string">
+            <column name="ORIG_BUSINESS_UNIT" length="3">
+                <comment>The Business Unit the Report Type originates from.</comment>
+            </column>
+        </property>
 
     </class>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 5CB3B0BCDA5036771A8C5BFFDA680F0276F198B6F388D30FF01D740B904E5716
+// LINT_TAG 24F272EA6F779AC62F2F1DB891D3C55758DD67643A33710A8C33425EA375D5BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,12 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
+import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import org.springframework.beans.BeanUtils;
+
 import java.util.Date;
 
 /**
@@ -38,6 +42,7 @@ public class GetNcTypeToNcProcessReportTypeDTO {
     private String isNew;
     private String isEdited;
     private String isDelete;
+    private String origBusinessUnit;
 
     public GetNcTypeToNcProcessReportTypeDTO(Object[] element) {
         this.ncType = (String)element[0];
@@ -82,6 +87,14 @@ public class GetNcTypeToNcProcessReportTypeDTO {
         this.isNew = isNew;
         this.isEdited = isEdited;
         this.isDelete = isDelete;
+    }
+    
+    public GetNcTypeToNcProcessReportTypeDTO(NcTypeRptTypeRel ncTypeRptTypeRel, NcProcessReport ncProcessReport) {
+        BeanUtils.copyProperties(ncProcessReport, this);
+        BeanUtils.copyProperties(ncTypeRptTypeRel, this);
+        this.isNew = "F";
+        this.isEdited = "F";
+        this.isDelete = "F";
     }
     
 
@@ -239,7 +252,11 @@ public class GetNcTypeToNcProcessReportTypeDTO {
         this.dateModified = dateModified;
     }
 
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
 
-    
-    
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 }

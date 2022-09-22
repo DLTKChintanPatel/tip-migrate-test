@@ -33,6 +33,11 @@
     <property name="planRevision" type="java.lang.Long">
       <column name="PLAN_REVISION" precision="10" scale="0" not-null="true" default="0"/>
     </property>
+    <property name="origBusinessUnit" type="string">
+      <column name="ORIG_BUSINESS_UNIT" length="3">
+        <comment>The Business Unit Skill Level originates from.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

@@ -6,11 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
+import com.tiptech.tipqadatamodel.dto.SfeClockRetDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
@@ -33,6 +36,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 
 import static java.util.Objects.isNull;
@@ -53,16 +57,44 @@ public class SfeClockDAO extends BaseDAO {
     @Autowired
     private UtilDAO utilDAO;
 
-    public List<SfeClock> getSfeClock ( String loginid, String workOrder, String businessUnit, String allTimeCharges ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SfeClock.class );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        if ( "F".equals( allTimeCharges ) ) {
-            cr.add( Restrictions.eq( "loginid", loginid ) );
+    public List<SfeClock> getSfeClock ( String loginid, String workOrder, String businessUnit, List securityGroups, String allTimeCharges ) {
+        List<SfeClock> sfeClockList = new ArrayList<>();
+        if("T".equals(allTimeCharges)) {
+            StringBuilder sql = new StringBuilder();
+            sql.append("SELECT DISTINCT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+                    "FROM SFE_CLOCK\n" +
+                    "LEFT JOIN SFE_PWADMIN on SFE_PWADMIN.SECURITY_GROUP IN (:securityGroups) \n" +
+                    "AND SFE_PWADMIN.ALLOW_VIEW_ALL_WORK_ORDER_TIME='T'\n" +
+                    "AND SFE_PWADMIN.BUSINESS_UNIT=:businessUnit\n" +
+                    "LEFT JOIN AC_ID_SECGRP_REL on AC_ID_SECGRP_REL.SECURITY_GROUP IN (:securityGroups)\n" +
+                    "WHERE SFE_CLOCK.WORK_ORDER=:workOrder\n" +
+                    "AND AC_ID_SECGRP_REL.LOGINID = SFE_CLOCK.LOGINID\n" +
+                    "ORDER BY CLOCK_IN_OUT_TIME;");
+
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+
+            query.setParameter("securityGroups", securityGroups);
+            query.setParameter("workOrder", workOrder);
+            query.setParameter("businessUnit", businessUnit);
+
+            List<Object[]> resultList = query.list();
+
+            for(Object[] element: resultList) {
+                SfeClock record = new SfeClock(element);
+                sfeClockList.add(record);
+            }
+        } else {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria( SfeClock.class );
+            cr.add( Restrictions.eq( "workOrder", workOrder ) );
+            cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+            if ( "F".equals( allTimeCharges ) ) {
+                cr.add( Restrictions.eq( "loginid", loginid ) );
+            }
+            cr.addOrder( Order.asc( "clockInOutTime" ) );
+            sfeClockList = cr.list();
         }
-        cr.addOrder( Order.asc( "clockInOutTime" ) );
-        List<SfeClock> sfeClockList = cr.list();
         return sfeClockList;
     }
 
@@ -402,80 +434,163 @@ public class SfeClockDAO extends BaseDAO {
         return clockOn;
     }
     
-    public List<SfeClockSubDTO> getClockedInForWOStep(String busUnit, String wo, String opCode, Long step, Long stepSub, String machine) {
-
+    public List<SfeClockSubDTO> getClockedInForWOStep(String busUnit, String wo, String opCode, Long step, Long stepSub, String machine, String allowAllWorkOrderTime, String loginId, List securityGroups) {
         StringBuilder sql = new StringBuilder();
-        sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
-                ", AC_IDS.FIRSTNAME\n" +
-                ", AC_IDS.LASTNAME\n" +
-                ", G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC\n" +
-                "  FROM SFE_CLOCK \n" +
-                " LEFT JOIN AC_IDS on AC_IDS.LOGINID = SFE_CLOCK.LOGINID\n" +
-                " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS on G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER\n"+
-                "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = SFE_CLOCK.STEP_ORDER\n" +
-                "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB\n" +
-                "                                           AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT\n" +
-                "                                           AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (select MAX(GWOS.ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS GWOS where   \n" +
-                "                                                   GWOS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-                "                                                   AND GWOS.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-                "                                                   AND GWOS.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
-                "                                                   AND GWOS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT) \n");
-
-        sql.append(" WHERE SFE_CLOCK.CLOCK_SN IN \n");
-        sql.append("   (SELECT MAX(CLOCK_SN) \n");
-        sql.append("    FROM SFE_CLOCK \n");
-        sql.append("    WHERE BUSINESS_UNIT = :busUnit \n");
-        sql.append("    AND WORK_ORDER = :workOrder \n");
-        if (!StringHelper.isNullorEmpty(opCode)) {
-            sql.append("    AND OPERATION_CODE = :operationCode \n");
-        }
-        if (step != null) {
-            sql.append("    AND STEP_ORDER = :step \n");
-        }
-        if (stepSub != null) {
-            sql.append("    AND STEP_ORDER_SUB = :stepSub \n");
-        }
-        sql.append("    GROUP BY LOGINID, WORK_ORDER");
-        sql.append(", OPERATION_CODE ");
-        sql.append(", STEP_ORDER");
-        sql.append(", STEP_ORDER_SUB");
-        sql.append(") \n");
-        sql.append("AND SFE_CLOCK.BUSINESS_UNIT = :busUnit \n");
-        sql.append("AND SFE_CLOCK.TRANSACT_TYPE = 'I' \n");
-        if (StringUtils.isNotEmpty(machine)) {
-            sql.append("AND SFE_CLOCK.CLOCK_FROM_MACHINE = :machine \n");
-        }
-        
-        logger.debug(sql.toString());
-        
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery( sql.toString() );
-
-        query.setParameter("busUnit", busUnit);
-        query.setParameter("workOrder", wo);
-
-        if (!StringHelper.isNullorEmpty(opCode)) {
-            query.setParameter("operationCode", opCode);
-        }
-        if (step != null) {
-            query.setParameter("step", step);
-        }
-        if (stepSub != null) {
-            query.setParameter("stepSub", stepSub);
-        }
-        if (StringUtils.isNotEmpty(machine)) {
-            query.setParameter("machine", machine);
-        }
-
         List<SfeClockSubDTO> sfeClockList = new ArrayList<>();
 
-        List<Object[]> resultList = query.list();
+        if("F".equals(allowAllWorkOrderTime)) {
+            sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+                    ", AC_IDS.FIRSTNAME\n" +
+                    ", AC_IDS.LASTNAME\n" +
+                    ", G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC\n" +
+                    "  FROM SFE_CLOCK \n" +
+                    " LEFT JOIN AC_IDS on AC_IDS.LOGINID = SFE_CLOCK.LOGINID\n" +
+                    " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS on G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER\n" +
+                    "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = SFE_CLOCK.STEP_ORDER\n" +
+                    "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB\n" +
+                    "                                           AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT\n" +
+                    "                                           AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (select MAX(GWOS.ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS GWOS where   \n" +
+                    "                                                   GWOS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
+                    "                                                   AND GWOS.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
+                    "                                                   AND GWOS.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
+                    "                                                   AND GWOS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT)\n" +
+                    " LEFT JOIN SFE_PWADMIN ON SFE_PWADMIN.SECURITY_GROUP IN ('SUPERUSER') \n" +
+                    "AND SFE_PWADMIN.ALLOW_VIEW_ALL_WORK_ORDER_TIME='T'\n" +
+                    "AND SFE_PWADMIN.BUSINESS_UNIT=:busUnit\n" +
+                    "WHERE SFE_CLOCK.LOGINID=:loginId\n" +
+                    "AND SFE_CLOCK.BUSINESS_UNIT=:busUnit \n" +
+                    "AND SFE_CLOCK.WORK_ORDER=:workOrder\n" +
+                    "AND SFE_CLOCK.CLOCK_SN IN (SELECT MAX(CLOCK_SN) FROM SFE_CLOCK WHERE BUSINESS_UNIT=:busUnit \n" +
+                    "AND LOGINID=:loginId\n" +
+                    "AND WORK_ORDER=:workOrder\n ");
+            if (!StringHelper.isNullorEmpty(opCode)) {
+                sql.append("    AND OPERATION_CODE = :operationCode \n");
+            }
+            if (step != null) {
+                sql.append("    AND STEP_ORDER = :step \n");
+            }
+            if (stepSub != null) {
+                sql.append("    AND STEP_ORDER_SUB = :stepSub \n");
+            }
+            sql.append("    GROUP BY LOGINID, WORK_ORDER");
+            sql.append(", OPERATION_CODE ");
+            sql.append(", STEP_ORDER");
+            sql.append(", STEP_ORDER_SUB");
+            sql.append(") \n");
+            sql.append("AND SFE_CLOCK.BUSINESS_UNIT = :busUnit \n");
+            sql.append("AND SFE_CLOCK.TRANSACT_TYPE = 'I' \n");
+            if (StringUtils.isNotEmpty(machine)) {
+                sql.append("AND SFE_CLOCK.CLOCK_FROM_MACHINE = :machine \n");
+            }
 
-        for(Object[] element: resultList) {
-            SfeClockSubDTO record = new SfeClockSubDTO(element);
-            sfeClockList.add(record);
+            logger.debug(sql.toString());
+
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery( sql.toString() );
+
+            query.setParameter("busUnit", busUnit);
+            query.setParameter("workOrder", wo);
+            query.setParameter("loginId", loginId);
+
+            if (!StringHelper.isNullorEmpty(opCode)) {
+                query.setParameter("operationCode", opCode);
+            }
+            if (step != null) {
+                query.setParameter("step", step);
+            }
+            if (stepSub != null) {
+                query.setParameter("stepSub", stepSub);
+            }
+            if (StringUtils.isNotEmpty(machine)) {
+                query.setParameter("machine", machine);
+            }
+
+            List<Object[]> resultList = query.list();
+
+            for(Object[] element: resultList) {
+                SfeClockSubDTO record = new SfeClockSubDTO(element);
+                sfeClockList.add(record);
+            }
+        } else {
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.IN,"securityGroup", securityGroups));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
+            List<AcIdSecgrpRel> users = queryList(AcIdSecgrpRel.class, conditions);
+            for(AcIdSecgrpRel user : users) {
+                sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+                        ", AC_IDS.FIRSTNAME\n" +
+                        ", AC_IDS.LASTNAME\n" +
+                        ", G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC\n" +
+                        "  FROM SFE_CLOCK \n" +
+                        " LEFT JOIN AC_IDS on AC_IDS.LOGINID = SFE_CLOCK.LOGINID\n" +
+                        " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS on G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER\n" +
+                        "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = SFE_CLOCK.STEP_ORDER\n" +
+                        "                                           AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB\n" +
+                        "                                           AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT\n" +
+                        "                                           AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (select MAX(GWOS.ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS GWOS where   \n" +
+                        "                                                   GWOS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
+                        "                                                   AND GWOS.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
+                        "                                                   AND GWOS.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
+                        "                                                   AND GWOS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT)\n" +
+                        " LEFT JOIN SFE_PWADMIN ON SFE_PWADMIN.SECURITY_GROUP IN ('SUPERUSER') \n" +
+                        "AND SFE_PWADMIN.ALLOW_VIEW_ALL_WORK_ORDER_TIME='T'\n" +
+                        "AND SFE_PWADMIN.BUSINESS_UNIT=:busUnit\n" +
+                        "WHERE SFE_CLOCK.LOGINID=:loginId\n" +
+                        "AND SFE_CLOCK.BUSINESS_UNIT=:busUnit \n" +
+                        "AND SFE_CLOCK.WORK_ORDER=:workOrder\n" +
+                        "AND SFE_CLOCK.CLOCK_SN IN (SELECT MAX(CLOCK_SN) FROM SFE_CLOCK WHERE BUSINESS_UNIT=:busUnit \n" +
+                        "AND LOGINID=:loginId\n" +
+                        "AND WORK_ORDER=:workOrder\n");
+                if (!StringHelper.isNullorEmpty(opCode)) {
+                    sql.append("    AND OPERATION_CODE = :operationCode \n");
+                }
+                if (step != null) {
+                    sql.append("    AND STEP_ORDER = :step \n");
+                }
+                if (stepSub != null) {
+                    sql.append("    AND STEP_ORDER_SUB = :stepSub \n");
+                }
+                sql.append("    GROUP BY LOGINID, WORK_ORDER");
+                sql.append(", OPERATION_CODE ");
+                sql.append(", STEP_ORDER");
+                sql.append(", STEP_ORDER_SUB");
+                sql.append(") \n");
+                sql.append("AND SFE_CLOCK.BUSINESS_UNIT = :busUnit \n");
+                sql.append("AND SFE_CLOCK.TRANSACT_TYPE = 'I' \n");
+                if (StringUtils.isNotEmpty(machine)) {
+                    sql.append("AND SFE_CLOCK.CLOCK_FROM_MACHINE = :machine \n");
+                }
+
+                logger.debug(sql.toString());
+
+                Session session = sessionFactory.getCurrentSession();
+                NativeQuery query = session.createNativeQuery( sql.toString() );
+
+                query.setParameter("busUnit", busUnit);
+                query.setParameter("workOrder", wo);
+                query.setParameter("loginId", user.getLoginid());
+
+                if (!StringHelper.isNullorEmpty(opCode)) {
+                    query.setParameter("operationCode", opCode);
+                }
+                if (step != null) {
+                    query.setParameter("step", step);
+                }
+                if (stepSub != null) {
+                    query.setParameter("stepSub", stepSub);
+                }
+                if (StringUtils.isNotEmpty(machine)) {
+                    query.setParameter("machine", machine);
+                }
+
+                List<Object[]> resultList = query.list();
+
+                for(Object[] element: resultList) {
+                    SfeClockSubDTO record = new SfeClockSubDTO(element);
+                    sfeClockList.add(record);
+                }
+            }
         }
-
         return sfeClockList;
     }
 
@@ -487,7 +602,89 @@ public class SfeClockDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "transactType", "I"));
         conditions.add(new QueryCondition(ConditionType.EQ, "clockedOut", "F"));
+        conditions.add(new QueryCondition(ConditionType.NE, "timeChargeType", "L"));
         return queryList(ExternalClockData.class, conditions);
+    }
+
+    public List<SfeClockRetDTO> getSfeClockDataForCurrentLoggedInUser(String loginId, String businessUnit, List securityGroups, String allTimeCharges) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<SfeClockRetDTO> sfeClockData = new ArrayList<>();
+        if("T".equals( allTimeCharges )) {
+            if(securityGroups != null && !securityGroups.isEmpty()) {
+                StringBuilder sql = new StringBuilder();
+                sql.append("SELECT sfec.* FROM SFE_CLOCK sfec\n" +
+                        "WHERE sfec.LOGINID IN (\n" +
+                        "    SELECT AC_IDS.LOGINID FROM AC_IDS\n" +
+                        "    JOIN AC_ID_SECGRP_REL ON AC_IDS.LOGINID = AC_ID_SECGRP_REL.LOGINID AND AC_ID_SECGRP_REL.BUSINESS_UNIT = :businessUnit\n" +
+                        "    JOIN SFE_PWADMIN ON SFE_PWADMIN.SECURITY_GROUP = AC_ID_SECGRP_REL.SECURITY_GROUP AND SFE_PWADMIN.BUSINESS_UNIT = AC_ID_SECGRP_REL.BUSINESS_UNIT\n" +
+                        "    WHERE SFE_PWADMIN.ALLOW_VIEW_ALL_WORK_ORDER_TIME = 'T'\n" +
+                        "    AND SFE_PWADMIN.SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit))\n" +
+                        "AND sfec.CLOCK_SN = (SELECT MAX(sc.CLOCK_SN) FROM SFE_CLOCK sc WHERE sc.WORK_ORDER = sfec.WORK_ORDER AND sc.LOGINID = sfec.LOGINID AND sc.STEP_ORDER = sfec.STEP_ORDER AND sc.STEP_ORDER_SUB = sfec.STEP_ORDER_SUB AND sc.BUSINESS_UNIT = sfec.BUSINESS_UNIT)\n" +
+                        "AND sfec.TRANSACT_TYPE = 'I'\n" +
+                        "AND sfec.BUSINESS_UNIT = :businessUnit");
+                logger.debug(sql.toString());
+
+                Session session = sessionFactory.getCurrentSession();
+                NativeQuery query = session.createNativeQuery( sql.toString() );
+                query.setParameter("businessUnit", businessUnit);
+                query.setParameter("loginId", loginId);
+
+                List<Object[]> resultList = query.getResultList();
+                for(Object[] element : resultList) {
+                    SfeClockRetDTO record = new SfeClockRetDTO(element);
+                    sfeClockData.add(record);
+                }
+            }
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "transactType", "I"));
+            List<SfeClock> allClockData = queryList(SfeClock.class, conditions);
+            HashMap<String, List<String>> filteredClockData = new HashMap<>();
+            for(SfeClock data : allClockData) {
+                if(filteredClockData.get(data.getLoginid()) == null) {
+                    List<String> workOrderList = new ArrayList<>();
+                    workOrderList.add(data.getWorkOrder());
+                    filteredClockData.put(data.getLoginid(), workOrderList);
+                } else {
+                    List<String> dataList = filteredClockData.get(data.getLoginid());
+                    if(!dataList.contains(data.getWorkOrder())) {
+                        filteredClockData.get(data.getLoginid()).add(data.getWorkOrder());
+                    }
+                }
+            }
+
+            for(HashMap.Entry<String, List<String>> entry : filteredClockData.entrySet()) {
+                String curLoginId = entry.getKey();
+                List<String> workOrders = entry.getValue();
+                for(String workOrder : workOrders) {
+                    StringBuilder sql = new StringBuilder();
+                    sql.append("SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+                            "FROM SFE_CLOCK\n" +
+                            "WHERE SFE_CLOCK.BUSINESS_UNIT=:businessUnit\n" +
+                            "AND SFE_CLOCK.LOGINID=:loginId\n" +
+                            "AND SFE_CLOCK.WORK_ORDER=:workOrder\n" +
+                            "AND SFE_CLOCK.CLOCK_SN=(SELECT MAX(sfe.CLOCK_SN) FROM SFE_CLOCK sfe WHERE\n" +
+                            "sfe.BUSINESS_UNIT=:businessUnit\n" +
+                            "AND sfe.LOGINID=:loginId\n" +
+                            "AND sfe.WORK_ORDER=:workOrder)\n" +
+                            "AND SFE_CLOCK.TRANSACT_TYPE= 'I';");
+
+                    Session session = sessionFactory.getCurrentSession();
+                    NativeQuery query = session.createNativeQuery( sql.toString() );
+                    query.setParameter("businessUnit", businessUnit);
+                    query.setParameter("loginId", curLoginId);
+                    query.setParameter("workOrder", workOrder);
+
+                    List<Object[]> resultList = query.getResultList();
+                    for(Object[] element : resultList) {
+                        SfeClockRetDTO record = new SfeClockRetDTO(element);
+                        sfeClockData.add(record);
+                    }
+                }
+            }
+        }
+        return sfeClockData;
     }
 
     public ExternalClockData getExternalClockedInData(String loginId, String businessUnit, String workOrder, Long stepOrder, Long stepOrderSub, String timeChargeType) {

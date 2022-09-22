@@ -1,4 +1,4 @@
-// LINT_TAG 6A4EA1C992A6262113970305559BD0A55A34BD7A41CE8FB0292591467A17E670
+// LINT_TAG DC18F288C0CB5B16522EF72E9A7B03A8C9558C5C9E6CEA628D21E08E66FE28E3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -25,6 +25,7 @@ public class GtCommToCrit extends DomainBase {
     private Long critCodeOrder;
     private String businessUnit;
     private String critCodeDesc;
+    private String origBusinessUnit;
 
     public GtCommToCrit() {
     }
@@ -36,12 +37,13 @@ public class GtCommToCrit extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    public GtCommToCrit(long gtCommToCritPk, String commRefNum, String critCode, Long critCodeOrder, String businessUnit) {
+    public GtCommToCrit(long gtCommToCritPk, String commRefNum, String critCode, Long critCodeOrder, String businessUnit, String origBusinessUnit) {
         this.gtCommToCritPk = gtCommToCritPk;
         this.commRefNum = commRefNum;
         this.critCode = critCode;
         this.critCodeOrder = critCodeOrder;
         this.businessUnit = businessUnit;
+        this.origBusinessUnit = origBusinessUnit;
     }
 
     public long getGtCommToCritPk() {
@@ -91,10 +93,16 @@ public class GtCommToCrit extends DomainBase {
     public void setCritCodeDesc(String critCodeDesc) {
         this.critCodeDesc = critCodeDesc;
     }
-    
-    
 
-     public  List<GtCommToCrit> readGtCommToCritFromCSV(String fileName) {
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
+
+    public  List<GtCommToCrit> readGtCommToCritFromCSV(String fileName) {
         
         List<GtCommToCrit> gtCommToCritList = new ArrayList<GtCommToCrit>();
         try{

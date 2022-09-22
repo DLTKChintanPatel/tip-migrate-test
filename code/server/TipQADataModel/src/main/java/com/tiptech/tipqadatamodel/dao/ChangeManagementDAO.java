@@ -1,4 +1,4 @@
-// LINT_TAG 10FD0ACD0DFEAC5C4E9F9E4A51CBEFE41D95D78DE9FA47585E9A1562F4E9CFE5
+// LINT_TAG B1C31ED634866F262DA316F23A89414FBD75ABCAD025A758E15843BFB619A910
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -88,14 +88,14 @@ public class ChangeManagementDAO extends BaseDAO{
 
     public List<CmListResultDTO> getCmList(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit,
                                            List<String> buList, List<String> cmTypes, QueryOptionsDTO qOptions,
-                                           int limit, boolean showDetail) {
+                                           int limit, boolean showDetail, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
         return getCmList(null, supplierSiteCodeMap, customer, businessUnit, buList, cmTypes, qOptions, limit, 0,
-                null, showDetail);
+                null, showDetail, loginid, isSupplierRestricted, siteCodeActivated);
     }
 
     public List<CmListResultDTO> getCmList(Session session, Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit,
                                              List<String> buList, List<String> cmTypes, QueryOptionsDTO qOptions, int limit,
-                                             long cmsn, List<Long> cmsnList, boolean showDetail) {
+                                             long cmsn, List<Long> cmsnList, boolean showDetail, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
         List<CmListResultDTO> response = new ArrayList<>();
         if (qOptions == null) {
             qOptions = new QueryOptionsDTO();
@@ -224,7 +224,6 @@ public class ChangeManagementDAO extends BaseDAO{
                     sql.append("AND (CM_RECORD.CM_STATUS <> 'VD') \n");
                 }
 
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CM_RECORD", "CM_SUPPLIER", "SITE_CODE" ));
                 if (!isNull(customer) && !customer.isEmpty()) {
                     sql.append("AND (CM_RECORD.CUSTOMER_NUMBER = :customer) \n");
                 }
@@ -237,6 +236,13 @@ public class ChangeManagementDAO extends BaseDAO{
                 }
             }
             sql.append("AND (CM_RECORD.BUSINESS_UNIT = :businessUnit) \n");
+            if(isSupplierRestricted) {
+                sql.append(" AND (\n");
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("CM_RECORD", "CM_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("CM_RECORD", "CM_TASK_PLAN", "CMSN",
+                        "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
+                sql.append(" )\n");
+            }
             sql.append("ORDER BY CM_RECORD.CMSN \n");
             logger.debug("getCMList: " + sql.toString());
 

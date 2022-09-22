@@ -1,4 +1,4 @@
-// LINT_TAG 6EDE10B46DFA25ECC577FE2DDD62F9C709B8E39A751C7E390FD948E2A222D031
+// LINT_TAG 4F94DB39C1605B680CACD05A5242B62C0A3F23C2C508E9309E9F13CC634475ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -548,6 +548,22 @@ public class SupplierMasterController {
         try {
             if ( req != null && req.validate() ) {
                 response = supplierMasterService.getDefaultInternalContacts( req );
+            }
+        } catch ( Exception e ) {
+            response = new SupplierDefaultContactResponseDTO();
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
+        }
+        return response;
+    }
+
+    @RequestMapping( value = "/sm/getDefaultContactsWithNames", method = RequestMethod.PUT )
+    public @ResponseBody
+    SupplierDefaultContactResponseDTO getDefaultContactsWithNames ( @RequestBody SupplierDefaultContactRequestDTO req ) {
+        SupplierDefaultContactResponseDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getDefaultContactsWithNames( req );
             }
         } catch ( Exception e ) {
             response = new SupplierDefaultContactResponseDTO();

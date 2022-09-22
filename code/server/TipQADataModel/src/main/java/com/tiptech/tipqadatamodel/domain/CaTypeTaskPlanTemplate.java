@@ -1,4 +1,4 @@
-// LINT_TAG F25F6FF465C78CF5CA289325EEFD899AB46E5D1957E488DA1D12E745D5E95C93
+// LINT_TAG 6E5F956E52C999DD0E2808CF1D5A5F0929A40810A7EF2324CB5DA19313B724A0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -14,6 +14,7 @@ public class CaTypeTaskPlanTemplate  extends DomainBase {
      private String caType;
      private String templateName;
      private String businessUnit;
+     private String origBusinessUnit;
 
     public CaTypeTaskPlanTemplate() {
     }
@@ -54,9 +55,13 @@ public class CaTypeTaskPlanTemplate  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
 
-
-
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 }
 
 

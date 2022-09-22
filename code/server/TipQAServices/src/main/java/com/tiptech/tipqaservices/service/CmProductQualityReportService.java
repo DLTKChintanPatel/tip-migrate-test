@@ -1,10 +1,13 @@
-// LINT_TAG BDB8A674B858D799932EC02F6D7F4196C82B21CE65C53F8AF1812B44EE272A69
+// LINT_TAG D281A9236E6C5F3ADB2586453BA045CE8BADD38CC043D276ECF2080F3D301216
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.CmProcessReport;
+import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -41,6 +44,12 @@ public class CmProductQualityReportService extends BaseDAO {
     @Autowired
     MemoService memoService;
 
+    @Autowired
+    private CmTypeDAO cmTypeDAO;
+
+    @Autowired
+    private UtilDAO utilDAO;
+
     public CmProcessReportListResponseDTO getCmProcessReportList(BaseRequestDTO request) {
         CmProcessReportListResponseDTO response = new CmProcessReportListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -52,7 +61,7 @@ public class CmProductQualityReportService extends BaseDAO {
     public CmProcessReportUpdateSaveResponseDTO updateSaveCmProcessReportRecord(
             CmProcessReportUpdateSaveRequestDTO request) {
         CmProcessReportUpdateSaveResponseDTO response = new CmProcessReportUpdateSaveResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCmProcessReportRecord().getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getCmProcessReportRecord().getBusinessUnit());
         CmProcessReport cmProcessReportRecord = cmProcessReportDAO.getCmProcessReportRecordData(
                 request.getCmProcessReportRecord().getCmRptType(), businessUnits);
         CmProcessReport newCmProcessReportRecord = new CmProcessReport();
@@ -98,10 +107,17 @@ public class CmProductQualityReportService extends BaseDAO {
         CmProcessReport cmProcessReport = cmProcessReportDAO.getCmProcessReportRecordData(request.getCmRptType(),
                 businessUnits);
         if (!isNull(cmProcessReport)) {
+            deleteCmTypeReportTypeRelRecords(request.getCmRptType(), request.getBusinessUnit());
             cmProcessReportDAO.deleteObject(cmProcessReport);
         } else {
             response.setMessage("CM_PROCESS_REPORT_NOT_FOUND");
         }
         return response;
+    }
+
+    public void deleteCmTypeReportTypeRelRecords(String cmRptType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        List<CmTypeRptTypeRel> cmTypeRptTypeRelList = utilDAO.getRelationData(businessUnitList, cmRptType, "cmRptType", CmTypeRptTypeRel.class);
+        cmTypeDAO.deleteObjects(cmTypeRptTypeRelList);
     }
 }

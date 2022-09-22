@@ -1,4 +1,4 @@
-// LINT_TAG B64F9948B8F105939695B3AB09F701E0334AE2C09C50B1C2D38E92E62FBA3973
+// LINT_TAG 5F14FDE9AB78418B2BE9CE804BAC67A7A0CBD42D7D2EFA3498E63EEEDBCAF500
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,12 +107,10 @@ public class PartGroupService {
             response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
             return response;
         }
-        if(request.isIsNew()){
-            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
-            if(!critExists){
-                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
-                return response;
-            }
+        boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
+        if(!critExists){
+            response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
+            return response;
         }
         if(!StringHelper.isNullorEmpty(request.getOperationCode())){
             if(request.getOperationCode().contains("%")){
@@ -139,10 +137,16 @@ public class PartGroupService {
         ipPgrpToCrit.setCritCode(request.getCriteriaCode());
         long ipPgrpToCritPk = request.getIpPgrpToCritPk();
 
-        if(request.isIsNew() && existingCriteria.size() > 0
-                && "I".equals(existingCriteria.get(0).getrStatus())) {
+        if(existingCriteria.size() > 0 && "I".equals(existingCriteria.get(0).getrStatus())) {
             ipPgrpToCritPk = existingCriteria.get(0).getIpPgrpToCritPk();
             ipPgrpToCrit.setIpPgrpToCritPk(ipPgrpToCritPk);
+            if(!request.isIsNew()) {
+                ipPgrpToCritExt.setIpPgrpToCritPk(request.getIpPgrpToCritPk());
+                ipPgrpToCritExt.setRStatus("I");
+                ipPgrpToCritExt.setRevisedBy(request.getLoginId());
+                ipPgrpToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
+                criteriaDAO.saveOrUpdate(ipPgrpToCritExt);
+            }
         }
         criteriaDAO.saveOrUpdate(ipPgrpToCrit);
 

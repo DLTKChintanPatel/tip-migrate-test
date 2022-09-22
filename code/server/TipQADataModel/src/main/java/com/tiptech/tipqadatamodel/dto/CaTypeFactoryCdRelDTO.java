@@ -1,5 +1,8 @@
-// LINT_TAG F2323EA6CD23701AB6D28146B717A8B0E74276C161BC4EDCFFEB341312C439FC
+// LINT_TAG A3582E218788CA31BB922F5676474BA4750F9352C55FF5ADE2C61F28B597EE37
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
+import org.springframework.beans.BeanUtils;
 
 public class CaTypeFactoryCdRelDTO {
 
@@ -9,6 +12,13 @@ public class CaTypeFactoryCdRelDTO {
     private String factoryDesc;
     private String businessUnit;
     private String origBusinessUnit;
+
+    public CaTypeFactoryCdRelDTO() {}
+
+    public CaTypeFactoryCdRelDTO(CaTypeFactoryCodeRel caTypeFactoryCodeRel, String factoryDesc) {
+        BeanUtils.copyProperties(caTypeFactoryCodeRel, this);
+        this.factoryDesc = factoryDesc;
+    }
 
     public long getCaTypeFactoryCodeRelPk() {
         return this.caTypeFactoryCodeRelPk;

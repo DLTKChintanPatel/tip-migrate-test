@@ -1,4 +1,4 @@
-// LINT_TAG D3CB72868B05D7CB2D6BD371C758222C7C6DA4741E6DE8D0B0FD58D598667C08
+// LINT_TAG EE91E9CA0D324E7880FFE329D06430772B60F309C389211BBE3C36EAB959B169
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,11 +34,12 @@ public class GTaskPlanTemplateLower extends DomainBase {
      private Long taskSequence;
      private String assignTo;
      private String stringTaskPlanMtsn;
+     private String origBusinessUnit;
 
     public GTaskPlanTemplateLower() {
     }
 
-	
+
     public GTaskPlanTemplateLower(long templateLLSN, long templateULSN, String businessUnit, long attachGrpTaskPlan) {
         this.templateLLSN = templateLLSN;
         this.templateULSN = templateULSN;
@@ -154,5 +155,13 @@ public class GTaskPlanTemplateLower extends DomainBase {
 
     public void setStringTaskPlanMtsn(String stringTaskPlanMtsn) {
         this.stringTaskPlanMtsn = stringTaskPlanMtsn;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D6C0A90005607111EAFF506285AE7CDA8CE9F82585D2FA2661905578E44948B8
+// LINT_TAG 36AA74DA7CB15A679A99121C198C689D743AAD5FC940FF22703B70C13D3CE9B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,12 +29,10 @@ public class NcProcessReportDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<NcProcessReport> getNcProcessReportTypeRecordsList(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcProcessReport.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<NcProcessReport> ncProcessReportList = cr.list();
-        return ncProcessReportList;
+    public List<NcProcessReport> getNcProcessReportTypeRecordsList(List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(NcProcessReport.class, conditions);
     }
     
     public NcProcessReport getNcProcessReportRecordData(String ncRptType, String businessUnit) {
@@ -49,6 +47,11 @@ public class NcProcessReportDAO extends BaseDAO {
 
         NcProcessReport ncProcessReportRecord = (NcProcessReport) cr.uniqueResult();
         return ncProcessReportRecord;
+    }
+
+    public NcProcessReport getNcProcessReportRecordData(String ncRptType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getNcProcessReportRecordData(session, ncRptType, businessUnitList);
     }
 
     public NcProcessReport getNcProcessReportRecordData(Session session, String ncRptType, List<String> businessUnit) {

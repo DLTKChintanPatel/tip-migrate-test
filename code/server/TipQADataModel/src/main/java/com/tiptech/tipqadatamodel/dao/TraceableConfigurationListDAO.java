@@ -1,4 +1,4 @@
-// LINT_TAG 895B26F33E4AC7D938E5CCC2F175F3F2B5B491BAADC0D52043B2A4EB18058480
+// LINT_TAG E6712E7C76D0C36A39F9C7B694203006E5CAF893D44DE722B7D20531813A730E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
@@ -95,6 +96,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     
     @Autowired
     private ReceivingDAO receivingDAO;
+
+    @Autowired
+    private TransactionDAO transactionDAO;
 
     
     public List<TraceableConfigurationListDTO> getTraceableConfigurationList(String businessUnit, String masterBusinessUnit, String orderNum, String serials, Boolean isSerialized) throws Exception{
@@ -543,11 +547,13 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
 
-    public SnUpperLevelDTO getTraceableConfigurationByReceiverNumberAndOthers(String ulReceiverNumber, String businessUnit, List<String> businessUnitList,String rStatus,
-                                                                              String lotCode, String dateCode, String heatCode, String traceCode) throws Exception{
+    public SnUpperLevelDTO getTraceableConfigurationByReceiverNumberOrOtherCodes(String ulReceiverNumber, String businessUnit, List<String> businessUnitList, String rStatus,
+                                                                                 String lotCode, String dateCode, String heatCode, String traceCode) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
-        sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :ulReceiverNumber ");
+        if(!isNullorEmpty(ulReceiverNumber)) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :ulReceiverNumber ");
+        }
         if(isNullorEmpty(rStatus)) {
             sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
         } else {
@@ -569,9 +575,11 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("ulReceiverNumber", ulReceiverNumber);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(ulReceiverNumber)) {
+            query.setParameter("ulReceiverNumber", ulReceiverNumber);
+        }
         if(!isNullorEmpty(rStatus)) {
             query.setParameter("rStatus", rStatus);
         }
@@ -840,12 +848,23 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             singleBuList.add(requestDTO.getBusinessUnit());
             riTransacts = receivingDAO.getRiTransactList(requestDTO.getReceiverNum(), singleBuList);
         }
-
+        List<SerialDTO> assignedTransects = getIpTransectList(requestDTO.getBusinessUnit(), requestDTO.getIpsn());
+        responseDTO.setAssignedTransectionList(assignedTransects);
         responseDTO.setSnUpperLevelList(snUpperLevelList);
         responseDTO.setAssignedSerialNumberList(assignedSerials.getAssignedSerialNumberList());
         responseDTO.setReceiverSerialNumberList(riTransacts);
         return responseDTO;
 
+    }
+
+    public List<SerialDTO> getIpTransectList(String bu, Long ipsn) {
+        List<Object[]> ipTransactionListObject = transactionDAO.getTransectionList( bu, ipsn );
+        List<SerialDTO> serialDTOList = new ArrayList<>();
+        for ( Object queryObject[] : ipTransactionListObject ) {
+            SerialDTO serialDTO = new SerialDTO(queryObject, null);
+            serialDTOList.add( serialDTO );
+        }
+        return serialDTOList;
     }
 
     public void saveOrUpdateSnUpperAndLowerLevelSesssion(TcCreateRequestDTO requestDTO, SnUpperLevel snUpperLevel, List<SnUpperLevel> snUpperLevelList,

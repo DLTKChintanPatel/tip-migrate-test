@@ -3,7 +3,7 @@
 
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel" optimistic-lock="version" table="FME_TYPE_CA_TYPE_REL">
-        <comment>FME Type to FME Report Type Relation table.</comment>
+        <comment>FME Type to CA Type Relation table.</comment>
         <id name="fmeTypeCaTypeRelPk" type="long">
             <column name="FME_TYPE_CA_TYPE_REL_PK" precision="10" scale="0"/>
             <generator class="native">
@@ -36,6 +36,11 @@
         <property name="whoModified" type="string">
             <column name="WHO_MODIFIED" length="8">
                 <comment>Last login id who modified the Approval Record.</comment>
+            </column>
+        </property>
+        <property name="origBusinessUnit" type="string">
+            <column name="ORIG_BUSINESS_UNIT" length="3">
+                <comment>The Business Unit CA Type originates from.</comment>
             </column>
         </property>
 

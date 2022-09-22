@@ -1,4 +1,4 @@
-// LINT_TAG 2F7A495687A8F853F91234E320BEF238247F0BDDB3DAE7955F854FBF527D0E49
+// LINT_TAG AD901C667879689C9E2A3BF7BF230BCA43E813EDD9AA0EBBA5377AF6240C7402
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -241,7 +241,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
         List<FmeListResultDTO> fmeRecords = failureModeEffectsDAO.getFmeList(null, userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
                 userInfo.getBusinessUnit(), businessUnitList, fmeTypesToView, qOptions, maxplus, 0, null,
-                request.getSupplierSiteCodeMap());
+                request.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!fmeRecords.isEmpty() && max > 0 && fmeRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");

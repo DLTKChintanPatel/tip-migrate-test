@@ -1,4 +1,4 @@
-// LINT_TAG C12986A3F6FEB63C58ACE03A6233D521C2F6901EF1B3208B887C05F3F182BFEE
+// LINT_TAG F35464D67E611C840FD6C47ECDC25D276CC03336EB5F06B4A74A8B8BF1512294
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,17 +22,19 @@ import com.tiptech.tipqaservices.dto.GDepartmentsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDerpartmentToApprovalRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDerpartmentToApprovalRelationRequestDTO;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -257,11 +259,12 @@ public class GDepartmentsService {
         List<GDepartmentToAprovalRelationsDetailsDTO> result = new ArrayList<>();
         List<GDepartmentToAprovals> relationList = req.getRelationList();
         for(GDepartmentToAprovals relation: relationList){
+            validationAssignToDataResponseDTO validResp;
             if(relation.getApprovalGroup() == null ) {
                 response.setInvalidRecord(true);
                 continue;
             } else {
-                 validationAssignToDataResponseDTO validResp = ncService.validateAssignToData(relation.getApprovalGroup());
+                 validResp = ncService.validateAssignToData(relation.getApprovalGroup());
                 if(!isNullorEmpty(validResp.getMessage())) {
                     response.setInvalidRecord(true);
                     continue;
@@ -285,11 +288,15 @@ public class GDepartmentsService {
                 if(gDepartmentToAprovalsDAO.saveOrUpdate(gDepartmentToAprovals)) {
                     GDepartmentToAprovalsExt gDepartmentToAprovalsExt = new GDepartmentToAprovalsExt();
 
-                    gDepartmentToAprovalsExt.setGdepartmentToAprovalsPk(gDepartmentToAprovalsDAO.getSingleGDepartmentToApproval(req.getDeptNumber(), relation.getApprovalGroup(), buList).getGdepartmentToAprovalsPk());
+                    gDepartmentToAprovalsExt.setGdepartmentToAprovalsPk(gDepartmentToAprovalsDAO.getGdepartmentToAprovalsPk(req.getDeptNumber(), relation.getApprovalGroup(), buList));
                     gDepartmentToAprovalsExt.setBusinessUnit(relation.getBusinessUnit());
                     gDepartmentToAprovalsExt.setRevisedBy(userInfo.getLoginId());
                     gDepartmentToAprovalsExt.setDateRevised(dateUtils.getCurrentUTCDate());
-    //                gDepartmentToAprovalsExt.setOrigBusinessUnit(apprGroup.getBusinessUnit()); // TODO: add it when originating business unit there
+                    if(!isNull(validResp.getAppGroup())) {
+                        gDepartmentToAprovalsExt.setOrigBusinessUnit(validResp.getAppGroup().getBusinessUnit());
+                    } else {
+                        gDepartmentToAprovalsExt.setOrigBusinessUnit(userInfo.getBusinessUnit());
+                    }
                     gDepartmentToAprovalsDAO.saveOrUpdate(gDepartmentToAprovalsExt);
                     result.add(gDepartmentToAprovalsDAO.getSingleGDepartmentToApproval(req.getDeptNumber(), relation.getApprovalGroup(), buList));
                 }

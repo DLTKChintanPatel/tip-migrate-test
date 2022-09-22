@@ -1,4 +1,4 @@
-// LINT_TAG C3D2C106574C7134B328E8CD8B548E67D10D084D7B6212A2B37BA1B387BE465D
+// LINT_TAG C27ADDDCB32D086AB8ADCE84AF12384C6944EBF9636449DFDA3B7661594BB891
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+import org.springframework.beans.BeanUtils;
 
 import java.util.Date;
 
@@ -49,6 +50,11 @@ public class AmPgrpToCrit  extends DomainBase {
        this.critCodeOrder = critCodeOrder;
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
+    }
+
+    public AmPgrpToCrit(AmPgrpToCrit amPgrpToCrit, String critDesc) {
+        BeanUtils.copyProperties(amPgrpToCrit, this);
+        this.critDesc = critDesc;
     }
    
     public long getAmPgrpToCritPk() {

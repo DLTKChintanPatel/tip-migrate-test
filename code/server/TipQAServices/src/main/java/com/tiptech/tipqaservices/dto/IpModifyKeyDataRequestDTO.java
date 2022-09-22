@@ -1,8 +1,8 @@
-// LINT_TAG 210A0D877234870E128E0F4EBDEE848E81582BF65E214221257D7A4431311FFA
+// LINT_TAG E6F1E5F4A806821326E789DE169175D98DF3AA0AB59A0A1974903BB95FE9CB37
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
-
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import java.util.List;
 
 public class IpModifyKeyDataRequestDTO extends RequestDTO {

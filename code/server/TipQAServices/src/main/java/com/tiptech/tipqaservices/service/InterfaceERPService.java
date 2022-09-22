@@ -1,4 +1,4 @@
-// LINT_TAG 7868D6C5E521BDDE5FD24A532633A9F815F60CEBFB6BDC60224E37D1702B45A7
+// LINT_TAG AD3A981EECA0C2A81EB8566C7D53B306376D33C3348EE5E07F6B96F341972250
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,6 +121,11 @@ public class InterfaceERPService extends BaseBackgroundService {
         try {
             agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                     request.getMrpType(), request.getAgentType(), request.getInterfaceType());
+            if(agentInfo != null && "F".equals(agentInfo.getEnableAgent())) {
+                logger.log(Level.DEBUG, " The AGENT INFORMATION is : " + agentInfo);
+                logger.log(Level.DEBUG, "Agent is disabled.");
+                return response;
+            }
             if(agentInfo != null) {
                 logger.log(Level.DEBUG, " The AGENT INFORMATION is : " + agentInfo);
                 response = processAgent(request, agentInfo);

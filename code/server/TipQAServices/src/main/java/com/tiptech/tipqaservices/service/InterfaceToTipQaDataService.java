@@ -3260,7 +3260,7 @@ public class InterfaceToTipQaDataService {
         gWoOpSteps.setQtyMfg(BigDecimal.ZERO);
         gWoOpSteps.setQtyNcr(BigDecimal.ZERO);
         gWoOpSteps.setQtyScrap(BigDecimal.ZERO);
-
+        gWoOpSteps.setIsStepReversedFromComplete("F");
     }
 
     private void populateOperationStepsFromOperation(GWorkOrderOperationSteps gWoOpSteps, GOperation gOperation) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2FAE4D3B7AB4DF5B0D2158A8A76E729355D124CEBE12DC80C4F9FED3535F55FF
+// LINT_TAG CD3A08348BB12F9EAB7E976007D729FEB81D32B90A25F5095E02BE49A7FF3A6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmType;
@@ -394,31 +395,22 @@ public class DMTypeDAO extends BaseDAO{
         return true;
     }
      
-     public List<DmTypeToCategoryRelRequestDTO> getDmTypeToCatRelList(String businessUnit, String typeCode) {
+     public List<DmTypeToCategoryRelRequestDTO> getDmTypeToCatRelList(String businessUnit, String dmTypeCode) {
+         Session session = sessionFactory.getCurrentSession();
+         CriteriaBuilder builder = session.getCriteriaBuilder();
+         CriteriaQuery<DmTypeToCategoryRelRequestDTO> criteria = builder.createQuery(DmTypeToCategoryRelRequestDTO.class);
+         Root<DmTypeToCatRel> dmTypeToCatRelRoot = criteria.from(DmTypeToCatRel.class);
+         Root<DmCategory> dmCategoryRoot = criteria.from(DmCategory.class);
 
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT DMTC.DM_TYPE_TO_CAT_REL_PK,");
-        sql.append("       DMTC.DM_TYPE_CODE,");
-        sql.append("       DM.DM_CATEGORY,");
-        sql.append("       DMTC.BUSINESS_UNIT,");
-        sql.append("       DM.DM_CATEGORY_DESC ");
-        sql.append("       FROM DM_TYPE_TO_CAT_REL DMTC ");
-        sql.append("       LEFT JOIN DM_CATEGORY DM ");
-        sql.append("       ON DMTC.DM_CATEGORY=DM.DM_CATEGORY ");
-        sql.append("       AND DMTC.BUSINESS_UNIT = DM.BUSINESS_UNIT ");
-        sql.append("       WHERE DMTC.DM_TYPE_CODE = :DM_TYPE_CODE ");
-        sql.append("       AND DMTC.BUSINESS_UNIT = :businessUnit");
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-         List<DmTypeToCategoryRelRequestDTO> result = new ArrayList<>();
-        query.setParameter("DM_TYPE_CODE", typeCode);
-        query.setParameter("businessUnit", businessUnit);
-        List<Object[]> resultList = query.list();
-        for(Object[] element: resultList) {
-            DmTypeToCategoryRelRequestDTO record = new DmTypeToCategoryRelRequestDTO(element);
-            result.add(record);
-        }
-        return result;
+         List<Predicate> predicates = new ArrayList<>();
+         predicates.add(builder.equal(dmTypeToCatRelRoot.get("dmTypeCode"), dmTypeCode));
+         predicates.add(builder.equal(dmTypeToCatRelRoot.get("businessUnit"), businessUnit));
+         predicates.add(builder.equal(dmTypeToCatRelRoot.get("dmCategory"), dmCategoryRoot.get("dmCategory")));
+         predicates.add(builder.equal(dmTypeToCatRelRoot.get("origBusinessUnit"), dmCategoryRoot.get("businessUnit")));
+
+         criteria.multiselect(dmTypeToCatRelRoot, dmCategoryRoot.get("dmCategoryDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+         return session.createQuery(criteria).getResultList();
     }
      
      public List<DmTypeHist> getDmTypeHistoryList ( String businessUnit, String typeCode ) {
@@ -539,13 +531,13 @@ public class DMTypeDAO extends BaseDAO{
         return recordMap;
     }
 
-    public <T> void deleteDmTypeRelations(List<String> businessUnitList, String dmType, String typeField, Class<T> className) {
+    public <T> void deleteDmTypeRelations(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, typeField, dmType));
+            conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
             List<T> relations = queryList(className, conditions, session);
             if(relations != null && !relations.isEmpty()) {

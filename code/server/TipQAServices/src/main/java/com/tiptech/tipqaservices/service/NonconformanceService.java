@@ -1,4 +1,4 @@
-// LINT_TAG 5554C3BA88AF6505C6416DB2F16C138F8B0933C7088A679B283FAB4F1C975D1C
+// LINT_TAG 6E58DBD040DFBA4BC6F3B6EF8A6D9B2E5E0906EEBEED23FB99FC7D1B43BF075E
 
 package com.tiptech.tipqaservices.service;
 
@@ -259,7 +259,7 @@ import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialDTO;
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;

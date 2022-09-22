@@ -65,6 +65,11 @@
       <property name="maximumExtendedCost" type="big_decimal">
           <column name="MAXIMUM_EXTENDED_COST" precision="32" scale="4"/>
       </property>
+      <property name="origBusinessUnit" type="string">
+          <column name="ORIG_BUSINESS_UNIT" length="3">
+              <comment>The Business Unit Approval Group originates from.</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

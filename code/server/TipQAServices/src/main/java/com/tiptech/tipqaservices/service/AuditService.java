@@ -1,4 +1,4 @@
-// LINT_TAG 95F8624AAC8BD44A1ABE63048E66C87190E9E2A9A937B605331389B451CF11B1
+// LINT_TAG D631C61FA34484F9194845A1E77705CE29CAE37AC7ACB9B67FFA89F6A3B14EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -228,6 +228,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
@@ -921,7 +922,7 @@ public class AuditService {
 
         List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(),
                 auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus,
-                req.getSupplierSiteCodeMap(), businessUnitList);
+                req.getSupplierSiteCodeMap(), businessUnitList, userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!tempList.isEmpty() && max > 0 && tempList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -1584,7 +1585,7 @@ public class AuditService {
             if ( siteCode == null ) {
                 siteCode = userInfo.getDefaultSiteCode();
             }
-            SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(userInfo.getBusinessUnit(), supplier, siteCode);
+            SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(userInfo.getBusinessUnit(), supplier, siteCode, true);
             if ( temp != null && temp.getDefaultInternalContact1() != null && temp.getDefaultInternalContact1().length() > 0 ) {
                 amRecord.setAssignedTo(temp.getDefaultInternalContact1());
                 foundAssignTo = true;
@@ -1617,7 +1618,8 @@ public class AuditService {
 //            amRecord.setLastEscLoginid(""); // should clear the field without checking type parameter
             // escalation values
             List<String> buList = new ArrayList<>();
-            buList.add(amRecord.getBusinessUnit());
+//            buList.add(amRecord.getBusinessUnit());
+            buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
             if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
                 setAmRecordEscalationFields(amRecord, amType);
@@ -1654,7 +1656,8 @@ public class AuditService {
             response.setAssignedToName(fullName);
             
             List<String> buList = new ArrayList<>();
-            buList.add(amRecord.getBusinessUnit());
+//            buList.add(amRecord.getBusinessUnit());
+            buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
 
             AmTypeExt amTypeExObj = amType.getAmTypeExt();
@@ -3803,21 +3806,18 @@ public class AuditService {
             CaType catype = caTypeDAO.getCaType(businessUnits, relation.getCaType());
             if(catype == null){
               response.setMessage("ENTER_VALID_CA_TYPE");
-            } else{
-
-                if(!isNullorEmpty(relation.getBusinessUnit())){
-                    relation.setBusinessUnit(req.getBusinessUnit());
-                }
-                if(!isNullorEmpty(relation.getAmType())){
-                    relation.setAmType(req.getAuditType());
-                }
-
-                auditDAO.saveOrUpdate(relation);
+              return response;
             }
+            AmTypeCaTypeRel existingRec = auditDAO.getAmTypeCaType(relation.getAmType(), relation.getCaType(), businessUnits);
+            if (!isNull(existingRec) && existingRec.getAmTypeCaTypeRelPk() != relation.getAmTypeCaTypeRelPk()) {
+                response.setMessage("DUPLICATE_CA_TYPE_REL_EXIST");
+                return response;
+            }
+            relation.setOrigBusinessUnit(catype.getBusinessUnit());
+            auditDAO.saveOrUpdate(relation);
         }
-        if(isNullorEmpty(req.getMessage())){   
-           response = getAmTypeToCaTypeList(new AmTypeToCaTypeListRequestDTO(req.getAuditType())); 
-        }
+
+        response = getAmTypeToCaTypeList(new AmTypeToCaTypeListRequestDTO(req.getAuditType()));
         
         return response;
     }

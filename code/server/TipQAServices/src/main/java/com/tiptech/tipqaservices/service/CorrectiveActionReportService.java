@@ -1,4 +1,4 @@
-// LINT_TAG 1CB08843299FD276FA1071AB44941BE2A803C3941735C49567910A5DA21D5923
+// LINT_TAG 8A63E2BD4E6B51BDE4196E1671671999AF61663E636403A4564D69713C188A95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -640,8 +640,8 @@ public class CorrectiveActionReportService {
                 parameters.put("supplierName", supplier.getVName());
             }
             if (!StringHelper.isNullorEmpty(caRecord.getSiteCode())) {
-                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, caRecord.getBusinessUnit(),
-                        caRecord.getCaSupplier(), caRecord.getSiteCode());
+                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, businessUnitList,
+                        caRecord.getCaSupplier(), caRecord.getSiteCode(), true);
                 String address = "";
                 if (site != null) {
                     if (!StringHelper.isNullorEmpty(site.getAdd1())) {
@@ -1455,6 +1455,7 @@ public class CorrectiveActionReportService {
         CaProcessReportFullDTO caProcessReportRecord = correctiveActionDAO.getCaProcessReport(request.getCaRptType(),
                 businessUnits);
         if (!isNull(caProcessReportRecord)) {
+            deleteCaTypeReportTypeRelRecords(request.getCaRptType(), request.getBusinessUnit());
             correctiveActionDAO.deleteCaProcessReportRecord(caProcessReportRecord.getCaRptType(),
                     caProcessReportRecord.getBusinessUnit());
         } else {
@@ -2387,5 +2388,10 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
             dateRangeString = fromDateString + " To " + toDateString;
         }
         return dateRangeString;
+    }
+
+    public void deleteCaTypeReportTypeRelRecords(String caRptType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caRptType, "caRptType", CaTypeRptTypeRel.class);
     }
 }

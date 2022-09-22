@@ -75,11 +75,17 @@
         <property name="agentServer" type="string">
             <column length="64" name="AGENT_SERVER"/>
         </property>
-        <!--        <property name="sfeClockOnAutoPrompt" type="string">
+        <property name="prvntNonHostStepLaborChrg" type="string">
+            <column name="PRVNT_NON_HOST_STEP_LABOR_CHRG" length="1" not-null="true" default="'F'">
+                <comment>Parameter to prevent labor charging to the step when a non-host step is actively selected in Shopfloor.</comment>
+            </column>
+        </property>
+
+           <property name="sfeClockOnAutoPrompt" type="string">
                     <column length="1" name="SFE_CLOCK_ON_AUTO_PROMPT" default="'T'">
                         <comment>Allow user to disable the clock on prompt's when performing tasks within Shop Floor Execution module.</comment>
                     </column>
-                </property> -->
+                </property>
             </class>
 
             <database-object>

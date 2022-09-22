@@ -1,4 +1,4 @@
-// LINT_TAG E4F499FC2268E93D680FC0963565DC7E7F2CC4FE72F70A8809ECE4668D9E3981
+// LINT_TAG FCC60CB6196B4E187388A43175220E866044A0442644BEAC7B3A4C77E3C831CF
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -577,6 +577,8 @@ public class OperationCodeService {
                             req.getOldPlan().getPartRevision(),
                             req.getOldPlan().getPlanNumber(),
                             req.getOldPlan().getPlanRevision(),
+                            null,
+                            null,
                             businessUnitList);
                     for (SnSpecInstructions instruction : oldInstructions) {
                         instruction.setSpecInstSn(0);
