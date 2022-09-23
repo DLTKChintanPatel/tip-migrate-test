@@ -265,6 +265,9 @@ class SFEClockController extends ComponentController {
 
     priorStepOrdersIncomplete(row, gridData) {
         let response = null;
+        if (this.sfeDomain.currentOperationInfo || this.sfeDomain.originalOperationGridData) {
+            return response;
+        }
         this.failedOpCodeList = [];
         if (row && gridData && gridData.length > 1) {
             let selectedRowIndex = gridData.indexOf(row);
