@@ -1691,7 +1691,7 @@ class RiskManagementController extends ComponentController {
         let rskType = angular.copy(this.domain.rskData.rskType);
         if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
             this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-            angular.element('#warningMessFme').modal('show');
+            angular.element('#warningMessRsk').modal('show');
         } else {
             if (!this.isNullOrEmpty(rskRecord.rsksn)) {
                 this.lockRsk(rskRecord.rsksn).then(() => {
@@ -1709,7 +1709,10 @@ class RiskManagementController extends ComponentController {
 
     reassignRsk(newWhoResp, reassignComntText, ccLoginId) {
         let rskRecord = this.domain.getRskRecord();
-        if (!this.isNullOrEmpty(rskRecord.rsksn)) {
+        if (!this.isNullOrEmpty(rskRecord.rskWhoResp) && rskRecord.rskWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessRsk').modal('show');
+        } else if (!this.isNullOrEmpty(rskRecord.rsksn)) {
             let params = {
                 "rsksn":               rskRecord.rsksn,
                 "businessUnit":        rskRecord.businessUnit,

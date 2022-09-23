@@ -1794,7 +1794,7 @@ class ChangeManagementController extends ComponentController {
         let cmType = angular.copy(this.domain.cmData.cmType);
         if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
             this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-            angular.element('#warningMessFme').modal('show');
+            angular.element('#warningMessCm').modal('show');
         } else {
             if (!this.isNullOrEmpty(cmRecord.cmsn)) {
                 this.lockCm(cmRecord.cmsn).then(() => {
@@ -1812,7 +1812,11 @@ class ChangeManagementController extends ComponentController {
 
     reassignCm(newWhoResp, reassignComntText, ccLoginId) {
         let cmRecord = this.domain.getCmRecord();
-        if (!this.isNullOrEmpty(cmRecord.cmsn)) {
+        if (!this.isNullOrEmpty(cmRecord.cmWhoResp) && cmRecord.cmWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessCm').modal('show');
+            this.cancelReassignModal();
+        } else if (!this.isNullOrEmpty(cmRecord.cmsn)) {
             let params = {
                 "cmsn":                cmRecord.cmsn,
                 "businessUnit":        cmRecord.businessUnit,

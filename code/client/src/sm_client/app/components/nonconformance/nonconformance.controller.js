@@ -1406,7 +1406,10 @@ class NonconformanceController extends ComponentController {
     }
 
     reassignNc(newWhoResp, reassignComntText, ccLoginId) {
-        if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
+        if (!this.isNullOrEmpty(this.ncRecord.ncWhoResp) && this.ncRecord.ncWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessNc').modal('show');
+        } else if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
                 "supplierNumber":    this.ncRecord.ncSupplier,

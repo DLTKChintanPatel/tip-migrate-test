@@ -1695,7 +1695,7 @@ class AdvProductQualityController extends ComponentController {
         let apqType = angular.copy(this.domain.apqData.apqType);
         if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
             this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-            angular.element('#warningMessFme').modal('show');
+            angular.element('#warningMessApq').modal('show');
         } else {
             if (!this.isNullOrEmpty(apqRecord.apqsn)) {
                 this.lockApq(apqRecord.apqsn).then(() => {
@@ -1713,7 +1713,11 @@ class AdvProductQualityController extends ComponentController {
 
     reassignApq(newWhoResp, reassignComntText, ccLoginId) {
         let apqRecord = this.domain.getApqRecord();
-        if (!this.isNullOrEmpty(apqRecord.apqsn)) {
+        if (!this.isNullOrEmpty(apqRecord.apqWhoResp) && apqRecord.apqWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessApq').modal('show');
+            this.cancelReassignModal();
+        } else if (!this.isNullOrEmpty(apqRecord.apqsn)) {
             let params = {
                 "apqsn":               apqRecord.apqsn,
                 "businessUnit":        apqRecord.businessUnit,

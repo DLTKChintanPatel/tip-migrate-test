@@ -1320,7 +1320,11 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     reassignCh(newWhoResp, reassignComntText, ccLoginId) {
-        if (!this.isNullOrEmpty(this.chRecord.chsn)) {
+        if (!this.isNullOrEmpty(this.chRecord.chWhoResp) && this.chRecord.chWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessCh').modal('show');
+            this.unlockCh(this.chRecord.chsn, false);
+        } else if (!this.isNullOrEmpty(this.chRecord.chsn)) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
                 "supplierNumber":    this.chRecord.ChSupplier,

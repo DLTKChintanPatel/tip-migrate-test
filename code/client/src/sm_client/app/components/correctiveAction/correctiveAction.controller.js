@@ -1111,7 +1111,11 @@ class CorrectiveActionController extends ComponentController {
 
     reassignCa ( newWhoResp, reassignComntText, ccLoginId) {
         let caRecord = this.domain.getCaRecord();
-        if ( !this.isNullOrEmpty( caRecord.casn ) && caRecord.casn != 0 ) {
+        if (!this.isNullOrEmpty(caRecord.caWhoResp) && caRecord.caWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessCa').modal('show');
+            this.unlockCa(this.domain.selectedListRow.casn);
+        } else if ( !this.isNullOrEmpty( caRecord.casn ) && caRecord.casn != 0 ) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
                 "supplierNumber":    caRecord.caSupplier,

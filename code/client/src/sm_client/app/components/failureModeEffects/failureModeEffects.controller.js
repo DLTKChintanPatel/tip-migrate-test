@@ -1757,7 +1757,11 @@ class FailureModeEffectsController extends ComponentController {
 
     reassignFme(newWhoResp, reassignComntText, ccLoginId) {
         let fmeRecord = this.domain.getFmeRecord();
-        if (!this.isNullOrEmpty(fmeRecord.fmesn)) {
+        if (!this.isNullOrEmpty(fmeRecord.fmeWhoResp) && fmeRecord.fmeWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessFme').modal('show');
+            this.cancelReassignModal();
+        } else if (!this.isNullOrEmpty(fmeRecord.fmesn)) {
             let params = {
                 "fmesn":               fmeRecord.fmesn,
                 "businessUnit":        fmeRecord.businessUnit,
