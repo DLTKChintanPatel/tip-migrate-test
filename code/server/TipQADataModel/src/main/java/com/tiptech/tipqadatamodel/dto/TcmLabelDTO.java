@@ -1,4 +1,4 @@
-// LINT_TAG FD1A16E6C970E7D30293F4FD888D1A5EEDAD88B68CF17D71E63FF65C8C9ED8F9
+// LINT_TAG 9B9D5FAC05717F43215EFF0D761277D2167B8772C08C72706F5A2B94C20ED922
 package com.tiptech.tipqadatamodel.dto;
 
 public class TcmLabelDTO extends BaseRequestDTO{
@@ -17,6 +17,7 @@ public class TcmLabelDTO extends BaseRequestDTO{
     private String poLineNumber;
     private String receiverNumber;
     private String dateOfReceiptCompletion;
+    private String storageLocation;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -135,5 +136,13 @@ public class TcmLabelDTO extends BaseRequestDTO{
 
     public void setDateOfReceiptCompletion(String dateOfReceiptCompletion) {
         this.dateOfReceiptCompletion = dateOfReceiptCompletion;
+    }
+
+    public String getStorageLocation() {
+        return storageLocation;
+    }
+
+    public void setStorageLocation(String storageLocation) {
+        this.storageLocation = storageLocation;
     }
 }
