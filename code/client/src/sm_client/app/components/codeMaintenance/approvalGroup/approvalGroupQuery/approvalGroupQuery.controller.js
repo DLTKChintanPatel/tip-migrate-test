@@ -1,4 +1,4 @@
-// LINT_TAG F7DB1A312A57E8456C40017F62B656A8AB2D8950330A343E2742CFFF4E069D4
+// LINT_TAG 1B5E4584D93661DCE84698E0AE9AD0D9B07AC43C2D98F0920257D1F6444DF699
 'use strict';
 import $log from 'hlog';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
@@ -11,6 +11,7 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
         super('approvalGroupQuery', dataService, approvalgroupdomain, approvalGroupQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
+        this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.approvalGroupQueryService = approvalGroupQueryService;
         this.approvalGroupService = approvalgroupservice;
@@ -24,6 +25,9 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
         });
+        if (!this.$state.previousState.name.includes("app.approvalgroup")) {
+            this.domain.clearQueryData();
+        }
     }
 
     initializeVariables() {
@@ -73,6 +77,7 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
     }
 
     supplierFindFormGridClickOK(data) {
+        this.clearSupplierAndSiteCode();
         if (data && data.supplierNumber) {
             this.domain.queryData.supplierNumber = data.supplierNumber;
             if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
@@ -85,6 +90,11 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
         this.domain.active = true;
         this.domain.usingChildren = false;
         this.domain.clearQueryData();
+    }
+
+    clearSupplierAndSiteCode() {
+        this.domain.queryData.supplierNumber = null;
+        this.domain.queryData.siteCode = null;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 483C6E0DCE35B343D5D827A1FEBE3124C2D64B3BE122740A96EB1672C02E242C
+// LINT_TAG BA7C9F6D61DC7F058473FEE3FDBA443865B8646B832A1EBCBFC27883593B523D
 'use strict';
 
 class approvalGroupSupplierAccessService {
@@ -12,7 +12,7 @@ class approvalGroupSupplierAccessService {
             {
                 "alignment":    'center',
                 "dataField":    'supplierNumber',
-                "caption":      lang.VENDOR,
+                "caption":      lang.SUPPLIER,
                 "allowEditing": false
             },
             {
@@ -64,7 +64,7 @@ class approvalGroupSupplierAccessService {
             {
                 "alignment": 'center',
                 "dataField": 'supplierNumber',
-                "caption":   lang.VENDOR
+                "caption":   lang.SUPPLIER
             },
             {
                 "alignment": 'center',
