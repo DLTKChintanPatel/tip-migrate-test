@@ -1,4 +1,4 @@
-// LINT_TAG 1998A4A2296FA275C627E861A1464BAD3CB0963C5507F0EBC441CF331CC15895
+// LINT_TAG A5F616DAF86763C11498E87193D0FA24AC59C2EC6284A2C22D59A3EB551E60D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1838,7 +1838,7 @@ public class TCMInventoryMasterService {
                     dateOfmanufacture = df.format(tcmInventory.getManufactureDate());
                 }
 
-                stockRoomLocation = StringHelper.isNullorEmpty(request.getStorageLocation()) ? "-" : request.getStorageLocation();
+                stockRoomLocation = StringHelper.isNullorEmpty(tcmInventory.getToolNum()) ? "-" : tcmInventory.getToolNum();
                 stockRoomLocation = stockRoomLocation + "/";
                 if (StringHelper.isNullorEmpty(tcmInventory.getStockRoomLocation())) {
                     stockRoomLocation = stockRoomLocation + "-";
