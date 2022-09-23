@@ -136,8 +136,6 @@ class ReassigneeFindFormController {
         angular.element('#approvalGroupListTab').trigger('click');
         this.assigneeRowData = {};
         let apprGroup;
-        // this.assigneeFindForm.supplier = supplier;
-        // this.assigneeFindForm.siteCode = siteCode;
         this.assigneeFindForm.includeInternalContact = includeInternalContact;
         this.showNoInternalContactsHintMessage = showNoInternalContactsHint;
         if ( this.assigneeFindForm.loginId ) {
@@ -185,6 +183,10 @@ class ReassigneeFindFormController {
         } else if (params.isSearchByApprGrp) {
             params.supplier = this.assigneeFindForm.approvalsSupplierNumber;
             params.siteCode = this.assigneeFindForm.approvalsSiteCode;
+        } else if (params.isSearchByPerson) {
+            params.supplier = '';
+            params.siteCode = '';
+            params.includeInternalContact = false;
         }
         this.dataService.findAssigneeList(params).then(data => {
             if (data.data.message) {
@@ -1097,8 +1099,10 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     funcModule = fromModule;
     thisScope.clearFields();
     thisScope.findAssignee(false);
+    thisScope.searchBy = "person";
     thisScope.personAndApprovalOnlyFindForm = false;
     if (pageScope.userData.restrictSupplier) {
+        thisScope.searchBy = "supplier";
         thisScope.personAndApprovalOnlyFindForm =   true;
         defaultContacts = pageScope.domain.defaultContacts;
         if (defaultContacts && defaultContacts.length > 0) {
@@ -1112,7 +1116,7 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
         siteCode = supplierRestObj.siteCode;
         includeInternalContact = supplierRestObj.includeInternalContact;
     }
-    thisScope.searchBy = "person";
+
     thisScope.assigneeFindForm.supplier = supplier ? supplier : '';
     thisScope.assigneeFindForm.siteCode = siteCode ? siteCode : '';
     thisScope.assigneeFindForm.approvalsSupplierNumber = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.supplier : '';
