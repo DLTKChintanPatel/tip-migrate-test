@@ -1,4 +1,4 @@
-// LINT_TAG F460FD9F9CD40295C6EE1FB1DB4FAB7C596E91EB882719FA01CEF9904DAA2D73
+// LINT_TAG 683911854F3B3230FF272FD0B5D57395137A01E96A5D10F5F987B75F56F7EF57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1044,7 +1044,8 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgBomUppers.size();
             }
                 OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-                boolean shouldExplodeBom = !isNull(oracleAgentOptions) && oracleAgentOptions.explodeBOM && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
+                boolean shouldExplodeBom = agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
+                    (!isNull(oracleAgentOptions) && oracleAgentOptions.explodeBOM && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()));
                 List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
                 for (StgBomUpper stgBomUpper : stgBomUppers) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
