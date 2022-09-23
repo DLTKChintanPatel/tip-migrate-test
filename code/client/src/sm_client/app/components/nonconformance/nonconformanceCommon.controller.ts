@@ -1,7 +1,7 @@
 import lodash from "lodash";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import BaseComponentController, { AttachmentModuleName} from "../baseComponent.controller";
 import NonconformanceDomain from "./nonconformance.domain";
 import NonconformanceService from "./nonconformance.service";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";

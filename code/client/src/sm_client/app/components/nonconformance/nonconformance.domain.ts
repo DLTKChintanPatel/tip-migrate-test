@@ -109,7 +109,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
     snPwAdmin: SnPwadmin;
     listGridLoadModule: string;
-    query: QueryBuilderQueryType;
     showLine: boolean;
     lastQuery: QueryBuilderQueryType;
     qfQuery: QueryBuilderQueryType;

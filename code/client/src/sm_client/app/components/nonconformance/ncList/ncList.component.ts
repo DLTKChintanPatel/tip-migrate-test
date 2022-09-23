@@ -127,7 +127,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (this.domain.listGridLoadModule != this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState()) 
             && (prevState.includes("sfenonconformance") || !prevState.includes("app.nonconformance"))) {
             this.domain.setNcList([]);
-            this.domain.query = {};
+            this.domain.lastQuery = {};
             this.domain.sfeWorkOrder = {};
             this.domain.sfeOperation = {};
         }
@@ -197,8 +197,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
             this.domain.setSelectedListRow(null);
-            if (this.domain.query) {
-                this.loadNcListGrid(this.domain.query);
+            if (this.domain.lastQuery) {
+                this.loadNcListGrid(this.domain.lastQuery);
             }
         });
 
@@ -240,13 +240,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.buildAdditionalGridColumns();
             }, 0);
             this.domain.setCurrentGridResults(this.ncListGridData);
-        } else {
-            var params;
-            if (!this.objectIsNullOrEmpty(this.domain.query)) {
-                this.queryArg.autoLoad = false;
-                params = this.domain.query;
-                this.loadNcListGrid(params);
-            }
+        } else if (!this.objectIsNullOrEmpty(this.domain.lastQuery)) {
+            this.queryArg.autoLoad = false;
+            this.loadNcListGrid(this.domain.lastQuery);
         }
         if (!this.ncTypeKeyList) {
             this.ncTypeKeyList = new Map();
@@ -899,7 +895,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
             this.domain.setNcList([]);
             this.domain.currentGridResults = [];
-            this.domain.query = params;
+            this.domain.lastQuery = params;
         }
         this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
         this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
@@ -930,10 +926,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     openMassCommentReass(): void {
-        // TODO Migration: Mass Reassign
-        // this.domain.findFormLoaded.massReassComm = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            // let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
             let allSelectRows = this.ncListGrid.getGridInstance().getSelectedRowsData();
             let selectRows = this.arrayUnique(allSelectRows);
             if (!listNullOrEmpty(selectRows)) {
