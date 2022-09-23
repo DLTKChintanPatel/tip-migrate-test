@@ -1,4 +1,4 @@
-// LINT_TAG F211873DD3ED05DDBB2623FC500602246F8E71B710F11C243187CE3FE2AB7013
+// LINT_TAG EC522BBBB35060AADEDBF8E9147CF92AC8CFC34A43080E50864D44316D4D38CF
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -141,7 +141,6 @@ class InventoryMasterController extends ComponentController {
             params.poNumber = this.selectedInventoryData[inventoryItem].poNumber;
             params.receiverNumber = this.selectedInventoryData[inventoryItem].receiverNumber ? this.selectedInventoryData[inventoryItem].receiverNumber : '';
             params.dateOfReceiptCompletion = this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : '';
-            params.storageLocation = this.selectedInventoryData[inventoryItem].toolNum ? this.selectedInventoryData[inventoryItem].toolNum : '';
             inventoryList.push(params);
         }
         return inventoryList;
