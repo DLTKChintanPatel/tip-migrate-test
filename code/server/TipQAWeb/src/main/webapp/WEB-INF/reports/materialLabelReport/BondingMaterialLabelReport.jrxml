@@ -4,6 +4,7 @@
 	<property name="ireport.zoom" value="0.8264462809917433"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="barCode" hTextAlign="Center" hImageAlign="Center" vTextAlign="Middle" vImageAlign="Middle" fontSize="12"/>
 	<queryString language="SQL">
 		<![CDATA[]]>
 	</queryString>
@@ -153,7 +154,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="false" isItalic="false"/>
 				</textElement>
-				<text><![CDATA[Date Of Inventory]]></text>
+				<text><![CDATA[Date of Inventory]]></text>
 			</staticText>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="211" width="172" height="20" backcolor="#A7A8A3" uuid="e88e0a10-a305-42c8-84d4-d4b0d7368545"/>
@@ -221,10 +222,11 @@
 				<textFieldExpression><![CDATA[$F{container}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="318" y="56" width="217" height="48" isRemoveLineWhenBlank="true" uuid="7ca5dff2-8f93-4f4b-bbbf-daeb52fb28cd">
+				<reportElement style="barCode" positionType="Float" stretchType="ElementGroupHeight" x="235" y="56" width="325" height="48" isRemoveLineWhenBlank="true" uuid="7ca5dff2-8f93-4f4b-bbbf-daeb52fb28cd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.barWidth" value="px"/>
 					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barHeight="65">
 					<jr:codeExpression><![CDATA[$F{inventoryItemNumber}]]></jr:codeExpression>
@@ -281,7 +283,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement stretchType="ElementGroupHeight" x="318" y="104" width="217" height="20" uuid="77f696b9-3d41-45ef-a7ec-b32cb8f1b5b5"/>
+				<reportElement stretchType="ElementGroupHeight" x="235" y="104" width="325" height="20" uuid="77f696b9-3d41-45ef-a7ec-b32cb8f1b5b5"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font size="12"/>
 				</textElement>
@@ -592,10 +594,10 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Transaction SN: ]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="318" y="32" width="181" height="24" uuid="bca53839-106e-4b7c-9be6-cec1c40cf9a9">
+				<reportElement x="235" y="32" width="325" height="24" uuid="bca53839-106e-4b7c-9be6-cec1c40cf9a9">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
-				<textElement verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="false"/>
 					<paragraph leftIndent="15"/>
 				</textElement>
@@ -700,7 +702,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Date Of Receipt]]></text>
+				<text><![CDATA[Date of Receipt]]></text>
 			</staticText>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="331" width="172" height="20" backcolor="#A7A8A3" uuid="938e4f38-23bf-459f-9885-f86c4fb8eb38"/>
@@ -713,7 +715,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Date Of Manufacture]]></text>
+				<text><![CDATA[Date of Manufacture]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="390" y="351" width="170" height="20" uuid="30bdeb89-6f63-4443-828c-a81c71cbe6d9"/>
@@ -843,7 +845,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Date Of Inventory / Receipt]]></text>
+				<text><![CDATA[Date of Inventory / Receipt]]></text>
 			</staticText>
 			<rectangle>
 				<reportElement x="390" y="511" width="86" height="20" uuid="40ccbfe1-d230-44f0-a5f6-7fd0df552370"/>

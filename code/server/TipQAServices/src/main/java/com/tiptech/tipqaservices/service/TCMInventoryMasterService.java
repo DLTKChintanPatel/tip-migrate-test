@@ -1681,7 +1681,8 @@ public class TCMInventoryMasterService {
                 .add("TCM_TRANSACTION.STOCK_ROOM_LOCATION, ")
                 .add("TCM_TRANSACTION.TRANSACTION_SN, ")
                 .add("TCM_INVENTORY.COMMENT_MTSN, ")
-                .add("TCM_INVENTORY.DATE_RECEIVER_COMPLETED ");
+                .add("TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ")
+                .add("TCM_TRANSACTION.TOOL_NUM ");
                 
         sql.add("FROM TCM_TRANSACTION");
 
@@ -1831,7 +1832,7 @@ public class TCMInventoryMasterService {
 
     public void fillInventoryRelatedvalues(MaterialLabel label, TcmLabelDTO request, List<String> businessUnitList) {
         String dateOfmanufacture = "-";
-        String stockRoomLocation = "-";
+        String stockRoomLocation = "-/-";
         String transactionSN = "-";
         String comment = "-";
         String dateReceiverCompleted = "-";
@@ -1843,8 +1844,12 @@ public class TCMInventoryMasterService {
                     dateOfmanufacture = df.format(tcmInventory.getManufactureDate());
                 }
 
-                if(!StringHelper.isNullorEmpty(tcmInventory.getStockRoomLocation())) {
-                    stockRoomLocation = tcmInventory.getStockRoomLocation();
+                stockRoomLocation = StringHelper.isNullorEmpty(tcmInventory.getToolNum()) ? "-" : tcmInventory.getToolNum();
+                stockRoomLocation = stockRoomLocation + "/";
+                if (StringHelper.isNullorEmpty(tcmInventory.getStockRoomLocation())) {
+                    stockRoomLocation = stockRoomLocation + "-";
+                } else {
+                    stockRoomLocation = stockRoomLocation + tcmInventory.getStockRoomLocation();
                 }
 
                 if (!isNull(tcmInventory.getTransactionSn())) {
@@ -2338,9 +2343,17 @@ public class TCMInventoryMasterService {
 
         label.setRoomLifeMinutes(isNull(materialLabelInfo.getRoomLifeMinutes()) ? "-" : materialLabelInfo.getRoomLifeMinutes().toString());
         label.setMaterialHandlingMinutes(isNull(materialLabelInfo.getMaterialHandlingMinutes()) ? "-" : materialLabelInfo.getMaterialHandlingMinutes().toString());
-        label.setStockRoomLocation(StringHelper.isNullorEmpty(materialLabelInfo.getStockRoomLocation()) ? "-" : materialLabelInfo.getStockRoomLocation());
-        label.setTransactionSN(isNull(materialLabelInfo.getTransactionSN()) ? "-" : materialLabelInfo.getTransactionSN().toString());
+
+        String stockRoomLocation = StringHelper.isNullorEmpty(materialLabelInfo.getToolNum()) ? "-" : materialLabelInfo.getToolNum();
+        stockRoomLocation = stockRoomLocation + "/";
+        if (StringHelper.isNullorEmpty(materialLabelInfo.getStockRoomLocation())) {
+            stockRoomLocation = stockRoomLocation + "-";
+        } else {
+            stockRoomLocation = stockRoomLocation + materialLabelInfo.getStockRoomLocation();
+        }
+        label.setStockRoomLocation(stockRoomLocation);
         
+        label.setTransactionSN(isNull(materialLabelInfo.getTransactionSN()) ? "-" : materialLabelInfo.getTransactionSN().toString());
         String comment = getMemoHtmlForTCM(materialLabelInfo.getCommentMtsn(), request.getBusinessUnit());
         label.setComments(StringHelper.isNullorEmpty(comment) ? "-" : comment);
 
@@ -2485,7 +2498,15 @@ public class TCMInventoryMasterService {
 
         label.setRoomLifeMinutes(isNull(materialLabelInfo.getRoomLifeMinutes()) ? "-" : materialLabelInfo.getRoomLifeMinutes().toString());
         label.setMaterialHandlingMinutes(isNull(materialLabelInfo.getMaterialHandlingMinutes()) ? "-" : materialLabelInfo.getMaterialHandlingMinutes().toString());
-        label.setStockRoomLocation(StringHelper.isNullorEmpty(materialLabelInfo.getStockRoomLocation()) ? "-" : materialLabelInfo.getStockRoomLocation());
+
+        String stockRoomLocation = StringHelper.isNullorEmpty(materialLabelInfo.getToolNum()) ? "-" : materialLabelInfo.getToolNum();
+        stockRoomLocation = stockRoomLocation + "/";
+        if (StringHelper.isNullorEmpty(materialLabelInfo.getStockRoomLocation())) {
+            stockRoomLocation = stockRoomLocation + "-";
+        } else {
+            stockRoomLocation = stockRoomLocation + materialLabelInfo.getStockRoomLocation();
+        }
+        label.setStockRoomLocation(stockRoomLocation);
         label.setTransactionSN(isNull(materialLabelInfo.getTransactionSN()) ? "-" : materialLabelInfo.getTransactionSN().toString());
         
         String comment = getMemoHtmlForTCM(materialLabelInfo.getCommentMtsn(), request.getBusinessUnit());
