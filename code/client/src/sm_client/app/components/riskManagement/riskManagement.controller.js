@@ -1,4 +1,4 @@
-// LINT_TAG 30E82AA7907DB31BB32E113EC3C869A2ACC3CC0B35A2BD830CF23747D85EC25E
+// LINT_TAG AF81BAC092A1E4DF385C75159CC7EA1C7ED9490F019E1052577624F9A36F30F7
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1689,21 +1689,16 @@ class RiskManagementController extends ComponentController {
     reassignRskPrompt() {
         let rskRecord = this.domain.getRskRecord();
         let rskType = angular.copy(this.domain.rskData.rskType);
-        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
-            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-            angular.element('#warningMessRsk').modal('show');
-        } else {
-            if (!this.isNullOrEmpty(rskRecord.rsksn)) {
-                this.lockRsk(rskRecord.rsksn).then(() => {
-                    if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
-                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, rskRecord.rskSupplier, rskRecord.siteCode, true, true, true);
-                        setTimeout(() => {
-                            angular.element('#reassignModel').modal('show');
-                            openReassignModal(rskType, this, "RSK", this.domain.rskPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
-                        }, 0);
-                    }
-                });
-            }
+        if (!this.isNullOrEmpty(rskRecord.rsksn)) {
+            this.lockRsk(rskRecord.rsksn).then(() => {
+                if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, rskRecord.rskSupplier, rskRecord.siteCode, true, true, true);
+                    setTimeout(() => {
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(rskType, this, "RSK", this.domain.rskPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
+                    }, 0);
+                }
+            });
         }
     }
 

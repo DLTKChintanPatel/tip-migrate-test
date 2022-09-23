@@ -1,4 +1,4 @@
-// LINT_TAG 6768F7F9D04DE25622F116A8FA51E53BD8B6F9DE09B479DAE044FDD8FCF3C347
+// LINT_TAG 1B7776E227DB8F442A7E3F39D373E46C00F14000CD5C94D24DEF3B84C4348A54
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1693,21 +1693,16 @@ class AdvProductQualityController extends ComponentController {
     reassignApqPrompt() {
         let apqRecord = this.domain.getApqRecord();
         let apqType = angular.copy(this.domain.apqData.apqType);
-        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
-            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-            angular.element('#warningMessApq').modal('show');
-        } else {
-            if (!this.isNullOrEmpty(apqRecord.apqsn)) {
-                this.lockApq(apqRecord.apqsn).then(() => {
-                    if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
-                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, apqRecord.siteCode, true, true, true);
-                        setTimeout(() => {
-                            angular.element('#reassignModel').modal('show');
-                            openReassignModal(apqType, this, "APQ", this.domain.apqPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
-                        }, 0);
-                    }
-                });
-            }
+        if (!this.isNullOrEmpty(apqRecord.apqsn)) {
+            this.lockApq(apqRecord.apqsn).then(() => {
+                if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, apqRecord.siteCode, true, true, true);
+                    setTimeout(() => {
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(apqType, this, "APQ", this.domain.apqPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
+                    }, 0);
+                }
+            });
         }
     }
 

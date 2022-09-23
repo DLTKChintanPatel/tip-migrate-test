@@ -1,4 +1,4 @@
-// LINT_TAG C7BC1FAC84F980C5EA6B1F707B7FF171AA087248713C869818731A8332BCF1FD
+// LINT_TAG F4AC5E1B3A4FDFD250A2DC1A9FE2BF413E9A1DDCECF4166513CDBE5D07BCBB43
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1792,21 +1792,16 @@ class ChangeManagementController extends ComponentController {
     reassignCmPrompt() {
         let cmRecord = this.domain.getCmRecord();
         let cmType = angular.copy(this.domain.cmData.cmType);
-        if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
-            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-            angular.element('#warningMessCm').modal('show');
-        } else {
-            if (!this.isNullOrEmpty(cmRecord.cmsn)) {
-                this.lockCm(cmRecord.cmsn).then(() => {
-                    if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
-                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, cmRecord.siteCode, true, true, true);
-                        this.timeout(() => {
-                            angular.element('#reassignModel').modal('show');
-                            openReassignModal(cmType, this, "CM", false, supplierRestObj);
-                        }, 0);
-                    }
-                });
-            }
+        if (!this.isNullOrEmpty(cmRecord.cmsn)) {
+            this.lockCm(cmRecord.cmsn).then(() => {
+                if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, cmRecord.siteCode, true, true, true);
+                    this.timeout(() => {
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(cmType, this, "CM", false, supplierRestObj);
+                    }, 0);
+                }
+            });
         }
     }
 
