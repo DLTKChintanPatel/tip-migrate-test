@@ -1,4 +1,4 @@
-// LINT_TAG B46AC931528CE9C9C57EBE96A541F2A4293615710CA1E8275231D3824A463734
+// LINT_TAG 97288DBFBD24A6CC5E230E7595B88EEF5A54637ACF292F21A46694855FBFE9CE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1000,7 +1000,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_INVENTORY.REQUALIFICATION_LIMIT, ");
         sql.append("        TCM_TRANSACTION.TRANSACTION_SN, ");
         sql.append("        TCM_TRANSACTION.STATUS_TYPE, ");
-        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append("        TCM_TRANSACTION.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
         sql.append("        TCM_TRANSACTION.DATE_REVISED, ");
         sql.append("        TCM_TRANSACTION.REVISED_BY, ");
         sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
@@ -1423,7 +1423,7 @@ public class TcmInventoryDAO extends BaseDAO{
             sql.append(" AND TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
         }
         if (!isNullOrEmpty(lotCode)) {
-            sql.append(" AND TCM_INVENTORY.TCM_INVENTORY. = :lotCode ");
+            sql.append(" AND TCM_INVENTORY.LOT_CODE = :lotCode ");
         }
         if (!isNullOrEmpty(container)) {
             sql.append(" AND TCM_INVENTORY.CONTAINER = :container ");

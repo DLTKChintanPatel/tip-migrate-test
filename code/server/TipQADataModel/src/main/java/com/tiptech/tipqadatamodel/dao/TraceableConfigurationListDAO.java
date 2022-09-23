@@ -1,4 +1,4 @@
-// LINT_TAG E6712E7C76D0C36A39F9C7B694203006E5CAF893D44DE722B7D20531813A730E
+// LINT_TAG 5DF559E0399339EE1F5566646C479847172630500BF794C5EBC037610E04FB78
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -848,7 +848,10 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             singleBuList.add(requestDTO.getBusinessUnit());
             riTransacts = receivingDAO.getRiTransactList(requestDTO.getReceiverNum(), singleBuList);
         }
-        List<SerialDTO> assignedTransects = getIpTransectList(requestDTO.getBusinessUnit(), requestDTO.getIpsn());
+        List<SerialDTO> assignedTransects = null;
+        if(requestDTO.getIpsn() != null) {
+            assignedTransects = getIpTransectList(requestDTO.getBusinessUnit(), requestDTO.getIpsn());
+        }
         responseDTO.setAssignedTransectionList(assignedTransects);
         responseDTO.setSnUpperLevelList(snUpperLevelList);
         responseDTO.setAssignedSerialNumberList(assignedSerials.getAssignedSerialNumberList());

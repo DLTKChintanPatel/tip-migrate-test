@@ -1,4 +1,4 @@
-// LINT_TAG 4ED51D8D46CCD9B791A3013FF21EBF72A23720C8EB2B8A474E30AAEA09FADFFB
+// LINT_TAG A62D7155B784E67AF5761665D010C19DD8F6C2F09E94A45F521544B94EE4F25E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1516,6 +1516,8 @@ public class TraceableConfigurationListService {
         }
         imMaterialAllocation.setDateModified(now);
         imMaterialAllocation.setImMaterialAllocationPk(0);
+        imMaterialAllocation.setShelfLifeExpirationDate(newSnLowerLevel.getSnLowerLevelExt().getShelfLifeExpiration());
+        imMaterialAllocation.setShelfLifeWipExpirationDate(newSnLowerLevel.getSnLowerLevelExt().getShelfLifeWipExpiration());
         Date curDate = dateUtils.getCurrentUTCDate();
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, newSnLowerLevel.getLlPartNumber(), imMaterialAllocation.getInventoryItemNumber(), null);
         if(isNull(inventory)) {
@@ -1543,6 +1545,8 @@ public class TraceableConfigurationListService {
         ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(oldSnLowerLevelPk);
         if(imMaterialAllocation != null && !isNull(imMaterialAllocation)) {
             imMaterialAllocation.setSnLowerLevelPk(snLowerLevel.getSnLowerLevelPk());
+            imMaterialAllocation.setShelfLifeExpirationDate(snLowerLevel.getSnLowerLevelExt().getShelfLifeExpiration());
+            imMaterialAllocation.setShelfLifeWipExpirationDate(snLowerLevel.getSnLowerLevelExt().getShelfLifeWipExpiration());
             tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
         }
     }
