@@ -668,7 +668,7 @@ public class SfeClockDAO extends BaseDAO {
                             "sfe.BUSINESS_UNIT=:businessUnit\n" +
                             "AND sfe.LOGINID=:loginId\n" +
                             "AND sfe.WORK_ORDER=:workOrder)\n" +
-                            "AND SFE_CLOCK.TRANSACT_TYPE= 'I';");
+                            "AND SFE_CLOCK.TRANSACT_TYPE= 'I'");
 
                     Session session = sessionFactory.getCurrentSession();
                     NativeQuery query = session.createNativeQuery( sql.toString() );
