@@ -1,4 +1,4 @@
-// LINT_TAG 5528BAED13B5DB41A435C3B290B4725C2D4F27814335EB310C41CAD894A0AE36
+// LINT_TAG F22628E50FF757335B0A3D640FFAFCB8038AEB0A1D005FFCC20DD500F8B71F3B
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -17,6 +17,7 @@ import { openReceiverFindForm } from "../../../common/receiverFindForm/receiverF
 import { openWorkOrderFindForm } from "../../../common/workOrderFindForm/workOrderFindForm.controller";
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import moment from 'moment';
+import lodash from 'lodash';
 
 class inventoryController extends InventoryMasterController {
     constructor(inventoryService, dataService, $state, inventoryMasterDomain, $stateParams, $q, $scope, $compile, $timeout, inventoryMasterService, messageDialogBoxService) {
@@ -882,7 +883,11 @@ class inventoryController extends InventoryMasterController {
                     }
                 });
         } else {
-            this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
+            if (lodash.size(this.domain.gtLocationList) > 0) {
+                this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
+            } else {
+                this.gtLocationList = [];
+            }
             this.gtLocationList.unshift({});
         }
     }
