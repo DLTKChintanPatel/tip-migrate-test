@@ -128,6 +128,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -3298,6 +3299,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                 }
             } else {
                 //If we are here that means our request did not reach the server.
+                String responseMessageFromAPI = "The response code received from Labor data API is:" + externalApiConResponse.getResponseCode();
+                logger.error(responseMessageFromAPI);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        responseMessageFromAPI, logs);
                 InputStream stream = connection.getErrorStream();
                 if (stream == null) {
                     stream = connection.getInputStream();
@@ -3307,6 +3312,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                     scanner.useDelimiter("\\Z");
                     responseFromExternalAPI = scanner.next();
                 }
+                String errorMessageFromAPI = "The Error message received from the Labor data API is:" + responseFromExternalAPI;
+                logger.error(errorMessageFromAPI);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        errorMessageFromAPI, logs);
                 JsonNode responseJson = JsonHelper.stringToJSON(responseFromExternalAPI);
                 ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                 if (errorDetail != null) {
@@ -3489,6 +3498,31 @@ public class InterfaceCronsService extends InterfaceERPService {
                             " Step Order: " + externalClockData.getStepOrder() +
                             " Sub Step Order: " + externalClockData.getStepOrderSub(), logs);
             sfeClockDAO.saveOrUpdate(externalClockDataToSave);
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        FileReader fileR = new FileReader("C:\\TipGit\\server\\TipQABase\\TipQAServices\\src\\main\\resources\\input.html");
+
+        try (BufferedReader bufferedReader = new BufferedReader(fileR)) {
+            String readLine = null;
+            StringBuilder responseFromExternalAPI = new StringBuilder();
+            while ((readLine = bufferedReader.readLine()) != null) {
+                responseFromExternalAPI.append(readLine.trim());
+            }
+            String stringResponse = responseFromExternalAPI.toString();
+            Document responseDocument = Jsoup.parse(stringResponse);
+
+
+
+            Elements errorElement = responseDocument.getElementsByClass("ERROR");
+            if(errorElement != null && !errorElement.isEmpty()) {
+                String errorMessageFromApi = errorElement.get(0).ownText();
+                String errorMessage = "Response errors from External API: " + errorMessageFromApi;
+                System.out.println("Error Message ius : " +errorMessage);
+
+            } else {
+                System.out.println("The Document is : "+responseDocument);
+            }
         }
     }
 }
