@@ -2103,7 +2103,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     enableViewTime(thisScope) {
-        thisScope.viewTimeDisabled = !thisScope.domain.sfePwAdmin || thisScope.domain.sfePwAdmin.allowViewAllWorkOrderTime != "T";
+        thisScope.viewTimeDisabled = false;
     }
 
     openSkillLevelModal(data, thisScope, validFor, fromSfeList) {

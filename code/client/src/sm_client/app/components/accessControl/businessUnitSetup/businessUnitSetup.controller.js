@@ -244,7 +244,9 @@ class BusinessUnitSetupController extends ComponentController {
                     this.saveData();
                 } else {
                     this.domain.currentBuRecord.gBusinessUnitExt.sfeClockOnAutoPrompt = 'T';
-                    $('#sfeClockOnAutoPrompt').focus();
+                    setTimeout(function() {
+                        $('#sfeClockOnAutoPrompt').focus();
+                    }, 300);
                 }
             });
             this.domain.toggledAutoClock = false;
