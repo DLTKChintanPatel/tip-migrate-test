@@ -1004,7 +1004,6 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.DATE_REVISED, ");
         sql.append("        TCM_TRANSACTION.REVISED_BY, ");
         sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
-        sql.append("        IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, ");
         sql.append("        TCM_TRANSACTION.WORK_ORDER \n");
 
         for(SelectDTO s : qOptions.getSelects()) {
@@ -1037,7 +1036,6 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION \n");
         sql.append("        ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER\n");
         sql.append("        AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT\n");
-
         
         for(String join : qOptions.getJoins()) {
             sql.append(join);
