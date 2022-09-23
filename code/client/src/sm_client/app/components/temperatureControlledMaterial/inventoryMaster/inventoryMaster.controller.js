@@ -1,4 +1,4 @@
-// LINT_TAG AB35A4513E2E8DABD6516838A87D4D17F46E4D9D152D334136D036392AE65D48
+// LINT_TAG F72C5E3EB467253EAF7DC19BB905E4CF8DA27D57FBFD1A0CB153716BB29EC50D
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -7,6 +7,7 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 import moment from 'moment';
 import QRCode from 'qrcode';
 import { gridGetSelectedRowsDataAll } from "../../grid/grid.controller";
+import lodash from 'lodash';
 
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
@@ -121,9 +122,10 @@ class InventoryMasterController extends ComponentController {
     // }
 
     prepParamsForReport() {
-        this.selectedInventoryData = angular.copy(gridGetSelectedRowsDataAll(this.inventoryMasterListGridContainer));
+        this.selectedInventoryData = lodash.cloneDeep(this.domain.curretnlySelectedInventoryMasterRows);
+        let selectedInventorySize = lodash.size(this.selectedInventoryData);
         let inventoryList = [];
-        for (let inventoryItem = 0; inventoryItem < this.selectedInventoryData.length; inventoryItem++) {
+        for (let inventoryItem = 0; inventoryItem < selectedInventorySize; inventoryItem++) {
             let params = {};
             params.inventoryItemNumber = this.selectedInventoryData[inventoryItem].inventoryItemNumber;
             params.description = this.selectedInventoryData[inventoryItem].partDesc ? this.selectedInventoryData[inventoryItem].partDesc : '';
