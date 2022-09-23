@@ -1,4 +1,4 @@
-// LINT_TAG EA9DEE8A448650C4228876F38D1D87E3907BA6BB3B273E455C604D40DD5284AC
+// LINT_TAG D49B77E16698B880AB01D982447E5A2A04D9414CE6B318FC343B3BE91DC78FE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -124,8 +124,6 @@ class ReassigneeFindFormController {
             if (parentScope.approvalGroupFindFormGridClickCancel) {
                 parentScope.approvalGroupFindFormGridClickCancel();
             }
-        } else if (this.userData.restrictSupplier) {
-            angular.element('#reassignModel').modal('hide');
         } else {
             angular.element('#reassignModel').modal('show');
         }
@@ -717,9 +715,6 @@ class ReassigneeFindFormController {
                     this.newWhoResp = assigneeRowData.loginId;
                 }
             }
-            if (this.userData.restrictSupplier) {
-                angular.element('#reassignModel').modal('hide');
-            }
             if (fromModuleScreen.startsWith("QB-")) {
                 parentScope.approvalGroupFindFormGridClickOK(multiResults);
                 return;
@@ -822,14 +817,6 @@ class ReassigneeFindFormController {
                     parentScope.reassignPersonGroup(this.newWhoResp);
                 } else if (fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
-                } else if (this.userData.restrictSupplier) {
-                    angular.element('#findAssigneeModel').modal('hide');
-                    angular.element('#reassignModel').modal('hide');
-                    if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
-                        this.getAppIds();
-                    } else {
-                        this.reassign();
-                    }
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
