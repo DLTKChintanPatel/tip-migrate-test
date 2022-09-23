@@ -1,4 +1,4 @@
-// LINT_TAG 4B7F1D5149833A92074F3D09188F1B764809556B1295EDADE12D079D7495DF7D
+// LINT_TAG FE3707377330C27A9B7F9C4E39BED850C08A1CDECC3A046D08191630A7E5F3F7
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -1150,6 +1150,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "bindValue":               "partNumber",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openPartNumberFindForm",
+                "ngBlurEventName":         "lookupPartNumber",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -2323,7 +2324,7 @@ class GTMasterIdentificationController extends GTMasterController {
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
         angular.element( '#productTabId' ).trigger( 'click' );
-        this.domain.gtMaster.partNumber = selectedRow[0].partNumber;
+        this.partInfoFromItemMaster(selectedRow[0]);
         this.dataModified();
     }
     openLoginIdFindForm() {
@@ -2657,6 +2658,34 @@ class GTMasterIdentificationController extends GTMasterController {
         if (this.gtLabelVersion != window.localStorage.getItem('gtLabelVersion')) {
             window.localStorage.setItem('gtLabelVersion', this.gtLabelVersion);
         }
+    }
+    lookupPartNumber () {
+        if (this.domain.gtMaster && this.domain.gtMaster.partNumber) {
+            let params = {
+                "partNumber":   this.domain.gtMaster.partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params)
+                .then(result =>  result.data)
+                .then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else  if (data.itemMaster) {
+                        this.partInfoFromItemMaster(data.itemMaster);
+                    }
+                    this.dataModified();
+                });
+        } else {
+            this.partInfoFromItemMaster({});
+        }
+    }
+    partInfoFromItemMaster(partNumberInfo) {
+        this.domain.gtMaster.partNumber = partNumberInfo.partNumber;
+        this.domain.gtMaster.partRevision = partNumberInfo.partRevision;
+    }
+
+    showWarningMessage(message) {
+        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 
