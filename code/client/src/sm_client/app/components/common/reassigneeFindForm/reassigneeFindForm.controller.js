@@ -1,4 +1,4 @@
-// LINT_TAG D19713EDEB714A068B31D1153D65DC3B972A6F0A4D8762F3D706A2038B3B7F8E
+// LINT_TAG EA9DEE8A448650C4228876F38D1D87E3907BA6BB3B273E455C604D40DD5284AC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -321,7 +321,7 @@ class ReassigneeFindFormController {
             {
                 "alignment":    'center',
                 "dataField":    'apprGrp',
-                "caption":      lang.APPR_GRP,
+                "caption":      lang.APPROVAL_GROUP,
                 "cellTemplate": (container, options) => {
                     if (options.data.apprGrp) {
                         container.append(`${options.data.apprGrp} `);
