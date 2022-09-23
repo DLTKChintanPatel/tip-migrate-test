@@ -95,7 +95,7 @@ export class OperationFindFormComponent implements OnInit {
             this.addOperationMethodOption("I",  this.lang.IP_INSPECTION)
             this.addOperationMethodOption("S", this.lang.SIMPLE_PF_INSPECT);
 
-            if (!(this.lookupParams.launchExternalTypeList && this.lookupParams.launchExternalTypeList.length > 0)) {
+            if (!(this.lookupParams.launchExternalTypeList && this.lookupParams.launchExternalTypeList?.length > 0)) {
                 this.addOperationMethodOption("N", this.lang.NORMAL_MANUFACTURING);
                 this.addOperationMethodOption("P", this.lang.PARENT_OPERATION);
             }
@@ -120,7 +120,7 @@ export class OperationFindFormComponent implements OnInit {
     }
 
        setAppliesToCheckbox() {
-        if (this.lookupParams.appliesTo && this.lookupParams.appliesTo.length > 0) {
+        if (this.lookupParams.appliesTo && this.lookupParams.appliesTo?.length > 0) {
             this.fixedAppliesTo = true;
             this.findForm.appliesToIp = this.lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1 ? true : undefined;
             this.findForm.appliesToRouting = this.lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1 ? true : undefined;

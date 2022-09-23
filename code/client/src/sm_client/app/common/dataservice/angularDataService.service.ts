@@ -1178,6 +1178,8 @@ import { RskTypeCaRelationResponseDTO } from './dto/rskTypeCaRelationResponseDTO
 import { FmeTypeCaRelationResponseDTO } from './dto/fmeTypeCaRelationResponseDTO.model';
 import { ChCustomDataGetResponseDTO } from './dto/chCustomDataGetResponseDTO.model';
 import { ChCustomDataGetRequestDTO } from './dto/chCustomDataGetRequestDTO.model';
+import { CreateMultiNcDTO } from './dto/createMultiNcDTO.model';
+import { ProcessCodeListDTO } from './dto/processCodeListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4927,5 +4929,16 @@ export class AngularDataService {
         return this.doPut<ChCustomDataGetResponseDTO>('ch/dataCapture/getSavedData', params);
     }
 
+    nonconformanceCreate(params: NonconformanceDTO) {
+        return this.doPut<NonconformanceDTO>('Nonconformances/Create', params);
+    }
+
+    ncMultiCreate(params: CreateMultiNcDTO) {
+        return this.doPut<CreateMultiNcDTO>('nc/multicreate', params);
+    }
+    
+    getSrProcessCodes() {
+        return this.doPut<ProcessCodeListDTO>('supplierMaster/processCodes');
+    }
 }
 

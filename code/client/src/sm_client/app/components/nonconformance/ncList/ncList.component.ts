@@ -34,6 +34,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { CopyMultiNcFormComponent } from '../../common/copyMultiNcFormAngular/copyMultiNcForm.component';
 
 @Component({
     templateUrl: './ncList.html',
@@ -85,6 +86,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     locationFormFrom: string;
     currentDate: Date;
+    currentScope: NcListComponent;
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(element);
     }
@@ -97,6 +99,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
     massReassCommForNcCa = new LazyLoadedChildHelper<MassReassCommForNcCaComponent>();
     @ViewChild(MassReassCommForNcCaComponent) set massReassCommForNcCaInit(element: MassReassCommForNcCaComponent) {
         this.massReassCommForNcCa.componentSetter(element);
+    }
+
+    copyMultiNcForm = new LazyLoadedChildHelper<CopyMultiNcFormComponent>();
+    @ViewChild(CopyMultiNcFormComponent) set copyMultiNcFormInit(element: CopyMultiNcFormComponent) {
+        this.copyMultiNcForm.componentSetter(element);
     }
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -174,6 +181,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     ngOnInit(): void {
         super.onInit();
+        this.currentScope = this;
 
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
@@ -728,11 +736,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     createNcRecCopy() {
-        // TODO Migration after copy nc form 
-        // this.domain.findFormLoaded.copyMultiNc = true;
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     openCopyMultiNcForm(this);
-        // }, 0);
+        this.copyMultiNcForm.loadComponent().then(element => {
+            element.openCopyMultiNcForm();
+        });
     }
 
     createNcRecCopyAllowed(): boolean {
@@ -958,7 +964,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.ncListService.massLockRecords(this.paramsForRecLock);
                 this.massReassCommForNcCa.loadComponent().then(element => {
                     element.openMassReassCommForNcCa("NC", selectedRowData);
-                })
+                });
             }
         }, 0);
     }
