@@ -1,4 +1,4 @@
-// LINT_TAG 7BE105EC95FF2D81DD171302AA378C9BD7CBFD69DE0FFCE7885F350DE396A2D8
+// LINT_TAG 1E036FDAAC794E1931E846BE44DEF98A49F8F8D8486A7E5DA9CF8DD73A3D74D1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6796,21 +6796,24 @@ class AppController extends ComponentController {
     }
 
     openClockOnOffModal() {
-        if(this.$state.current.name.includes('app.shopfloorexecution')) {
-            this.setInfoForExternalDataSend();
-            this.getPwadmin().then(() => {
-                this.domain.sfePwAdmin = this.sfePwadmin;
-                runMultiClock(this, true, true);
-            });
-        }
+        this.setInfoForExternalDataSend();
+        this.getPwadmin().then(() => {
+            this.domain.sfePwAdmin = this.sfePwadmin;
+            runMultiClock(this, true, true);
+        });
+    }
+
+    preventNonHostLaborCharging() {
+        let operation = this.dataService.getCurrentOperationInfo();
+        return (operation && operation.woOperationStepRecord && operation.woOperationStepRecord.fromHost != 'T' && this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T');
     }
 
     setInfoForExternalDataSend() {
         this.domain.selectedWorkOrderData = this.dataService.getSelectedWorkOrderData();
         this.domain.currentOperationInfo = this.dataService.getCurrentOperationInfo();
         //The clock controller expects the following varaibles to be available as domain varaible instead of a property of work order data
-        this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.selectedWorkOrderData.selectedWoHasLessSerialThanOrderQty;
-        this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.domain.selectedWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder;
+        this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.selectedWoHasLessSerialThanOrderQty : null;
+        this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder : null;
     }
 
     getPwadmin() {

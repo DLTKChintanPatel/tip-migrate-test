@@ -1,4 +1,4 @@
-// LINT_TAG C41A3EF75B864FAD76844F35EE261F2BFBB9B089B199E04C2C08F171A24EB67D
+// LINT_TAG 6C8D7F22F640FBC6B5EBC1355B98A213F888275E9F43DC055AC565256C77FD5A
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -164,6 +164,22 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
     }
 
     saveLoginIdRelation() {
+        if (this.isNullOrEmptyString(this.selectedRelation.critCode)) {
+            let warningMessage = this.vari[0].ENTER_A_VALID_CRITERIA_CODE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
+        if (this.procedureToCommonRelationGridData.map(item => {
+            return item.critCode;
+        }).indexOf(this.selectedRelation.critCode) != this.procedureToCommonRelationGridData.map(item => {
+            return item.critCode;
+        }).lastIndexOf(this.selectedRelation.critCode)) {
+            let warningMessage = this.vari[0].DUPLICATE_PROCEDURE_CODE_EXIST;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
         let dataGrid = getGridInstance( this.gridListContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         let saverows = [];
@@ -345,6 +361,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click= "vm.openGridCommonCriteriaFindForm(${options.rowIndex})">`;
@@ -427,6 +444,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                 this.procedureToCommonRelationGridData[this.selectedRelationIndex].critCodeDesc = data[0].critDesc;
                 this.procedureToCommonRelationGridData[this.selectedRelationIndex].critRev = data[0].critRev;
                 this.procedureToCommonRelationGridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
+                this.procedureToCommonRelationGridData[this.selectedRelationIndex].origBusinessUnit = data[i].businessUnit;
                 this.relationDataEdited = true;
                 this.relationNewRecord = true;
             } else {
@@ -436,49 +454,30 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         }
     }
     saveCommonCriteria(data) {
-        let dataToSave = [];
-        let exist = false;
-        for (let i = 0; i < data.length; i++) {
-            for (let j = 0; j < this.procedureToCommonRelationGridData.length; j++) {
-                if (data[i].critCode === this.procedureToCommonRelationGridData[j].critCode) {
-                    exist = true;
-                    break;
-                } else {
-                    exist = false;
-                    // param.gDepartmentToAprovalsList = this.procedureToCommonRelationGridData;
-                }
-            }
-            if (exist) {
-                this.warningMessage = this.vari[0].DUPLICATE_PROCEDURE_CODE_EXIST;
-                angular.element('#programToNcrApprovalRelWarningModal').modal('show');
-            }
+        if (data.length == 0) {
+            return;
+        }
 
-            if (!exist) {
-                this.relationDataEdited = false;
-                this.relationNewRecord = false;
-                this.newRec = this.selectedRelationIndex;
-                // let param  = angular.copy(this.domain.selectedProgram);
-                let param = {
-                    //commRefNum:this.procedureToCommonRelationGridData.commRefNum,
-                    // gtCommtoCritRequest: {
-                    "critCode":      data[i].critCode,
-                    "critCodeOrder": '0',
-                    "businessUnit":  this.userData.businessUnit,
-                    "isNew":         true
-                    //},
-                    // approvals: "T",
-                    // asmntOrder: 0,
-                    // businessUnit: this.userData.businessUnit,
-                    // deptNumber: this.domain.selectedProgram.deptNumber,
-                    // notification: "T",
-                };
-                dataToSave.push(param);
-                //this.procedureToCommonRelationGridData.push(param);
-            }
+        let exist = data.some(item => this.procedureToCommonRelationGridData.some(item2 => item2.critCode == item.critCode));
+        if (exist) {
+            let warningMessage = this.vari[0].DUPLICATE_PROCEDURE_CODE_EXIST;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
         }
-        if (dataToSave.length > 0) {
-            this.saveProgramToNcrApprovalRel(dataToSave);
-        }
+
+        let relationList = [];
+        data.forEach(function(element) {
+            let relationRecord = {
+                "commRefNum":       this.domain.selectedProgram.commRefNum,
+                "critCode":         element.critCode,
+                "critCodeOrder":    '0',
+                "origBusinessUnit": element.businessUnit,
+                "businessUnit":     this.userData.businessUnit,
+                "isNew":            true,
+            };
+            relationList.push(relationRecord);
+        });
+        this.saveProgramToNcrApprovalRel(relationList);
     }
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');

@@ -1,4 +1,4 @@
-// LINT_TAG 9E415CD7624B52B929E74FF34C953CC6521CF88C2B4838EF35ED635FB55185DF
+// LINT_TAG 6DD1F1E8F1346410A36EE87A6AADA0D97D8E8EB79D0AF18C7C57DFED66BF47C5
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -202,6 +202,7 @@ class AmTypeCATypeRelationController extends AmTypeController {
         this.relationDataEdited = true;
         this.currentEditingRowIndex = this.currentCATypeRelIndex;
         this.changeSelectedRow();
+        this.refreshDataGrid();
     }
 
     loadCaTypeList() {
@@ -307,6 +308,11 @@ class AmTypeCATypeRelationController extends AmTypeController {
                 break;
         }
         return doLogout;
+    }
+
+    refreshDataGrid() {
+        let dataGrid = getGridInstance(this.amTypeCATypeRelGridContainer);
+        dataGrid.refresh();
     }
 }
 

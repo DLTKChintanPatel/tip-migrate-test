@@ -1,4 +1,4 @@
-// LINT_TAG A498482F801F1655F767A58714FDEA14F8C40EDD6F7CEB8BA569CAB88F2CDD56
+// LINT_TAG 2DE7D402E38527046F2B2576416EE3D437816A65C6FE66D15067C6D899A9F0B2
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -283,7 +283,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                     $log.info( 'onValueChanged', args );
                     e.row.data.gtype = args.value;
                     self.dataModified(true, true);
-                    // self.updateDesc(e.row.data);
+                    self.updateInfo(e.row.data);
                 };
             }
             if ( e.dataField == "stockRoom" ) {
@@ -338,16 +338,10 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         this.relationNewRecord = newRecord;
     }
 
-    // updateDesc(row){
-    //     for(var i = 0; i < this.gtypeList.length ; i++){
-    //         if(row.gtype == this.gtypeList[i].typeCode){
-    //             row.gtypeDesc = this.gtypeList[i].typeDesc;
-    //             break;
-    //         }else{
-    //             row.gtypeDesc = "";
-    //         }
-    //     }
-    // }
+    updateInfo(row) {
+        let obj = this.gtypeList.find(item => item.gtype == row.gtype);
+        row.origBusinessUnit = obj ? obj.businessUnit : "";
+    }
 
     saveSecGrpToGtTypeRel(data) {
         this.newRec = this.selectedRelationIndex;
@@ -388,7 +382,12 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                 }
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
             } else {
-                let warningMessage = this.vari[0].WARN_ENTER_VALID_STOCK_ROOM;
+                let warningMessage;
+                if (this.isNullOrEmptyString(data[i].gtype)) {
+                    warningMessage = this.vari[0].WARN_ENTER_VALID_GT_TYPE;
+                } else {
+                    warningMessage = this.vari[0].WARN_ENTER_VALID_STOCK_ROOM;
+                }
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 exists = true;
                 this.setParamOnError();

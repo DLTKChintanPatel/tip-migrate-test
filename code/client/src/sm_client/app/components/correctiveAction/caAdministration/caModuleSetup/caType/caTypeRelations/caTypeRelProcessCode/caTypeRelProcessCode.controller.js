@@ -1,4 +1,4 @@
-// LINT_TAG 6A8ECE90FBABB081DB26E17715FB26D83169A47C116E0B43BB8C05CE99C02C8B
+// LINT_TAG 5B6BE8F32749D7E2F6582E14729824DE5C28439A4316FC00B6E231777EA6C0EE
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -185,6 +185,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridProcessCodeFindForm(${options.rowIndex})">`;

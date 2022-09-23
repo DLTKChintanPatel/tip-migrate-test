@@ -1,4 +1,4 @@
-// LINT_TAG 2F47DF5D21A75825FDCCBB3A34A4C692B9CD7E895F60E6A1F8F1344AFB844461
+// LINT_TAG C3DDFA0A9FC0B6AF98552FFCECEFA32A7140DC25AC7474CC9522E99EF7B269ED
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -163,7 +163,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
     saveLoginIdRelation() {
         let data = [];
         let param = {
-            "ncProgramToLoginPk": 0,
+            "ncProgramToLoginPk": this.selectedRelation.ncProgramToLoginPk,
             "loginid":            this.selectedRelation.loginid ? this.selectedRelation.loginid : null,
             "businessUnit":       this.selectedRelation.businessUnit
         };
@@ -304,6 +304,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})">`;
@@ -399,7 +400,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                 }
                 if (!exists) {
                     var ProgramNcrApprovalRel = {
-                        "ncProgramToLoginPk": 0,
+                        "ncProgramToLoginPk": data[i].ncProgramToLoginPk ? data[i].ncProgramToLoginPk : 0,
                         "programCode":        this.domain.selectedProgram.programCode,
                         "loginid":            loginId,
                         "whoModified":        this.userData.loginId,
@@ -418,6 +419,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                     if (data[i].ncProgramToLoginPk != 0) {
                         this.multiSelectLoginIdFindForm = false;
                     }
+                    break;
                 }
                 params.programCode = this.domain.selectedProgram.programCode;
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG E070F56033DD6FC142A6448379663B828AA5F05CAB80AB1292EEAD4E82E0D19
+// LINT_TAG EB2776B07F9336F12957AD514FF0D8D272F95A6047179B7F8161C766FE3B1D
 'use strict';
 import $log from 'hlog';
 
@@ -56,6 +56,13 @@ class acSecurityGroupApprovalRelService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }

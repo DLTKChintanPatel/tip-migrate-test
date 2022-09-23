@@ -1,4 +1,4 @@
-// LINT_TAG 17C092E30698219937ED18ACFD0957E71A243D1E45C8D5C3B571DEFE22CA8AB
+// LINT_TAG D2CCB451B691B08EAF72AA68F1CD678DFF4E111ACA7C575A75413828429D6997
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -225,7 +225,8 @@ class BusinessUnitSetupDomain {
                 "sfeActionItemEmailTemplate": this.sfeActionItemEmailTemplate,
                 "activateAcByProgCode":       "F",
                 "enableExternalLink":         "T",
-                "agentServer":                null
+                "agentServer":                null,
+                "prvntNonHostStepLaborChrg":  "F"
             }
         };
         this.dataModified = true;

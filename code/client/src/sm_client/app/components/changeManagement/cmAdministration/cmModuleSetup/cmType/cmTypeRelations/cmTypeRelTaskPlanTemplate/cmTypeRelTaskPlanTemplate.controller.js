@@ -1,4 +1,4 @@
-// LINT_TAG F57C5847A79031F3231C77ADBF6070980C89E208B0A7ACE2EBB45FB11868269B
+// LINT_TAG 5A1CFFA08019D75A903FEF1ADF1899B581B8E879F6383DD1F25A908DAF265CCA
 'use strict';
 
 import $log from 'hlog';
@@ -166,6 +166,7 @@ class CmTypeRelTaskPlanTemplateController extends CmTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openTaskPlanTemplateFindForm(${options.rowIndex})">`;
@@ -206,6 +207,7 @@ class CmTypeRelTaskPlanTemplateController extends CmTypeController {
         if (selectedRow && selectedRow.length > 0) {
             this.selectedRelation.templateName = selectedRow[0].templateName;
             this.selectedRelation.templateDesc = selectedRow[0].templateDesc;
+            this.selectedRelation.origBusinessUnit = selectedRow[0].businessUnit;
             this.domain.relationDataEdited = true;
         }
     }
