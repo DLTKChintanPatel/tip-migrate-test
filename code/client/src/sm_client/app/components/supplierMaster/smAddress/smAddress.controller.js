@@ -1,4 +1,4 @@
-// LINT_TAG 626CC8E5E66B71BC3616C6205302492D4A9CF58E91E6CB537D5ADDAE3BEF90D2
+// LINT_TAG 667386D8F485E05CA8D2FFB889FC248BCED5052E17C8402A429764DA662CBA6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1369,8 +1369,9 @@ class SmAddressController extends SupplierMasterController {
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#internalContact').focus();
             });
-            return;
+            return false;
         }
+        return true;
     }
 
     hasPrevious() {
