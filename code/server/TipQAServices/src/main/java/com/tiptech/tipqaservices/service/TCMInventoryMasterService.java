@@ -1,4 +1,4 @@
-// LINT_TAG 3D7D72A481FCF71B81ECA3190A27939C6270D9AE8E0F119099492F4A28612950
+// LINT_TAG 43F214D7D21BB5BAEE0F182A09770890E9104E9E27BEB338BA039456CC996A98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -681,7 +681,10 @@ public class TCMInventoryMasterService {
                     for(RiTransact trans : transList) {
                         transQty = transQty.add(trans.getQtySn());
                     }
-                    List<String> traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
+                    List<String> traceFromHost = new ArrayList<>();
+                    if (!StringHelper.isNullorEmpty(riRecord.getTraceFromHost())) {
+                        traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
+                    }
                     boolean fromHost =  "T".equals(riRecord.getFromHost()) && traceFromHost.contains("LOT");
                     boolean invalidForRIFromHost = false;
                     List<RiTransact> rTrans;
@@ -720,7 +723,10 @@ public class TCMInventoryMasterService {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
                 else{
-                     List<String> traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
+                     List<String> traceFromHost = new ArrayList<>();
+                     if (!StringHelper.isNullorEmpty(riRecord.getTraceFromHost())) {
+                         traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
+                     }
                      boolean fromHost =  "T".equals(riRecord.getFromHost()) && traceFromHost.contains("LOT");
 
                      List<RiTransact> riTransList = new ArrayList<>();
