@@ -1,4 +1,4 @@
-// LINT_TAG 5B9E2350A87989C64754E6DF6A42660E73E08782863DE34E51ADF403EDBDE58A
+// LINT_TAG 14CD379380598983A927D77B64C03835B354DC25ABBF5DD4E8E05CC2E56B3294
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -932,7 +932,7 @@ class tcDetailService {
         return tccTopView;
     }
 
-    getTccMiddle () {
+    getTccMiddle (fromIp) {
         let tccMiddleView = [
             {
                 "id":             "tccQuantity",
@@ -992,8 +992,8 @@ class tcDetailService {
             {
                 "id":             "tccReceiverNum",
                 "elementType":    "input",
-                "displayLabelID": "TRACE_CODE",
-                "isVisible":      true,
+                "displayLabelID": "RECEIVER_NUMBER",
+                "isVisible":      fromIp ? false : true,
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,

@@ -1,4 +1,4 @@
-// LINT_TAG 50725A4FFD3AEBFCDAE41F85C756C010037130D9511836C2682890591BA7B948
+// LINT_TAG DD9A7588FA02CA502AB2F9EBD784B2126AC69254031E68F3F65B3D1C66B6437D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3001,7 +3001,7 @@ class IpInspectResultController extends IpInspectController {
 
     createTcForNonTraceableIp () {
         this.tccTopView = this.ipInspectResultService.getTccTop();
-        this.tccMiddleView = this.tcDetailService.getTccMiddle();
+        this.tccMiddleView = this.tcDetailService.getTccMiddle(true);
         this.tccBottomView = this.tcDetailService.getTccBottom();
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
@@ -3093,7 +3093,7 @@ class IpInspectResultController extends IpInspectController {
 
     createTc () {
         this.tccTopView = this.tcDetailService.getTccTop();
-        this.tccMiddleView = this.tcDetailService.getTccMiddle();
+        this.tccMiddleView = this.tcDetailService.getTccMiddle(true);
         this.tccBottomView = this.tcDetailService.getTccBottom();
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
