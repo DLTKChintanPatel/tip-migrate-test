@@ -1,4 +1,4 @@
-// LINT_TAG 238B6951218A8C3588722630F8ACF15E807C9E8BDF853CF215D39FFDB2E46FF1
+// LINT_TAG 409B26841385F5C0F00576E2E57B995C98FC6D7E9078ABD9B4DC1097E20C6E06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3997,14 +3997,14 @@ public class InterfaceToTipQaDataService {
                     continue;
                 }
             }
-
-            if(serialNumberCountMap.get(getKeyForPickList(pickList)) != null && serialNumberCountMap.get(getKeyForPickList(pickList)).size() > 1) {
+            // todo : Remove Deltek Checking and add proper drop down population of multiple serial/Lot code based on requirement
+            if(!isDeltekInterface && serialNumberCountMap.get(getKeyForPickList(pickList)) != null && serialNumberCountMap.get(getKeyForPickList(pickList)).size() > 1) {
                 pickList.setSerialNumber(null);
             }
 
             if(
-                    (lotCodeCountMap.get(getKeyForPickList(pickList)) != null &&  lotCodeCountMap.get(getKeyForPickList(pickList)).size() > 1) ||
-                            (totalQtyIssued != null && pickList.getQtyIssued() != null && totalQtyIssued.compareTo(pickList.getQtyIssued()) != 0) ) {
+                    (!isDeltekInterface && lotCodeCountMap.get(getKeyForPickList(pickList)) != null &&  lotCodeCountMap.get(getKeyForPickList(pickList)).size() > 1) ||
+                            (!isDeltekInterface && totalQtyIssued != null && pickList.getQtyIssued() != null && totalQtyIssued.compareTo(pickList.getQtyIssued()) != 0) ) {
                 pickList.setBatchLotCode(null);
             }
 
