@@ -1,0 +1,89 @@
+<!-- Nc Workflow Hold Status Prompt -->
+<div class="modal" id="ncWorkFlowHoldStatusPrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width:80%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-4">
+                    <h5 class="modal-title text-center" style="margin-top: 20px;">{{vari[0].NC_WORKFLOW_HOLD_STATUS}}</h5>
+                </div>
+                <div class="col-sm-6">
+                    <div class="col-sm-4 pull-right" style="margin-left: 5px;margin-right: 5px;">
+                        <div class="row">
+                            <label>{{vari[0].CURRENT_SUB_STEP_ORDER}}</label>
+                        </div>
+                        <div class="row">
+                            <input type="text" class="form-control" [(ngModel)]="parentInfo.stepOrderSub" readonly>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 pull-right" style="margin-left: 5px;margin-right: 5px;">
+                        <div class="row">
+                            <label>{{vari[0].CURRENT_STEP_ORDER}}</label>
+                        </div>
+                        <div class="row">
+                            <input type="text" class="form-control" [(ngModel)]="parentInfo.stepOrder" readonly>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 pull-right" style="margin-left: 5px;margin-right: 5px;">
+                        <div class="row">
+                            <label>{{vari[0].CURRENT_OPERATION}}</label>
+                        </div>
+                        <div class="row">
+                            <input type="text" class="form-control" [(ngModel)]="parentInfo.operationCode" readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2" style="margin-top: 20px;">
+                    <button class="btn btn-md btn-sm btn-primary pull-right" (click)="ncWorkFlowHoldStatusPromptOkClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
+                </div>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">
+                    <tip-grid-angular 
+                        #ncWorkflowHoldStatusGrid
+                        [gridContainer]="ncWorkflowHoldStatusGridContainer"
+                        [gridConfig]="ncWorkflowHoldStatusGridConfig"
+                        [lang]="vari[0]"
+                        [results]="ncWorkflowHoldStatusGridData"
+                    ></tip-grid-angular>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #serialNumber let-options="options">
+    <div class="cell-findform-editbox" [ngClass]="{'tip-light-red-background': options.data.holdFailed}">
+        {{options.data.serialNumber}}
+    </div>
+</ng-template>
+
+<ng-template #holdStepOrder let-options="options">
+    <div class="cell-findform-editbox" [ngClass]="{'tip-light-red-background': options.data.holdFailed}">
+        {{options.data.holdStepOrder}}
+    </div>
+</ng-template>
+
+<ng-template #holdStepOrderSub let-options="options">
+    <div class="cell-findform-editbox" [ngClass]="{'tip-light-red-background': options.data.holdFailed}">
+        {{options.data.holdStepOrderSub}}
+    </div>
+</ng-template>
+
+<ng-template #reworkStepOrder let-options="options">
+    <div class="cell-findform-editbox" [ngClass]="{'tip-light-red-background': options.data.reworkFailed}">
+        {{options.data.reworkStepOrder}}
+    </div>
+</ng-template>
+
+<ng-template #reworkStepOrderSub let-options="options">
+    <div class="cell-findform-editbox" [ngClass]="{'tip-light-red-background': options.data.reworkFailed}">
+        {{options.data.reworkStepOrderSub}}
+    </div>
+</ng-template>
+
+<ng-template #hold let-options="options">
+    <div class="cell-findform-editbox" [ngClass]="{'tip-light-red-background': options.data.hold}">
+        <dx-check-box [(value)]="options.data.hold" [readOnly]="true">
+        </dx-check-box>
+    </div>
+</ng-template>

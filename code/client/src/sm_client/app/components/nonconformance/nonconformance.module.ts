@@ -30,6 +30,7 @@ import { NcSubscriptionModule } from "./nc-subscription/nc-subscription.module";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { NcActionHistoryModule } from "./ncActionHistory/ncActionHistory.module";
+import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 
 @NgModule({
     imports: [
@@ -61,6 +62,7 @@ import { NcActionHistoryModule } from "./ncActionHistory/ncActionHistory.module"
         PartNumberFindFormModule,
         TipLinkedCaCreationPromptModule,
         NcActionHistoryModule,
+        NcWorkFlowHoldStatusPromptModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

@@ -66,6 +66,8 @@ import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
 import { GDefectCodes } from "../../common/dataservice/domain/gDefectCodes.model";
 import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.model";
 import { listNullOrEmpty } from "../../utils/listUtils";
+import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
+import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -194,6 +196,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	internalUser: boolean;
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService) {
@@ -779,7 +782,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     serialList.push(serial.serialNumber);
                 }
             });
-            let params = {
+            let params: NcWorkflowHoldStatusRequestDTO = {
                 "workOrder":     ncRecord.workOrder,
                 "operationCode": ncRecord.operationCode,
                 "stepOrder":     ncRecord.stepOrder,
@@ -788,13 +791,10 @@ export class NonconformanceCommonController extends BaseComponentController {
                 "moduleType":    "NC",
                 "businessUnit":  this.userData.businessUnit
             };
-            // TODO Migration
-            // this.domain.findFormLoaded.ncWorkflow = true;
-            // setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
-            //     openNcWorkflowHoldStatusPrompt(this, params, deferred);
-            // }, 0);
+            return this.ncWorkFlowStatus.loadComponent().then(element => {
+                return element.openNcWorkflowHoldStatusPrompt(params);
+            })
         }
-        return Promise.resolve();
     }
 
     addNewNcRecord(ncRecord: Nonconform): void {
@@ -1837,7 +1837,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                         }
                     }
                 });
-        });
+        }).catch(() => {});
     }
 
     loadWoOperationsListIfWorkFlowUpdatedFromSFE(): void {

@@ -6,7 +6,7 @@ import { NotificationService } from '../../common/notification/notification.svc'
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
-import { NcLineItem, NonconformanceCommonController } from './nonconformanceCommon.controller';
+import { NonconformanceCommonController } from './nonconformanceCommon.controller';
 import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import lodash from 'lodash';
@@ -14,7 +14,7 @@ import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyString } from '../../utils/objectUtils';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
+import { frmtDateToDate } from '../../utils/dateUtils';
 import { NcCustomData } from '../../common/dataservice/domain/ncCustomData.model';
 import { TipQaUiElement, TipQaUiElementId } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
@@ -60,6 +60,7 @@ import { NcSubscriptionComponent } from './nc-subscription/nc-subscription.compo
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { listNullOrEmpty } from '../../utils/listUtils';
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component';
+import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -157,7 +158,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     disabledValues: string[];
     deselecting: boolean;
     splitToSingle: string;
-    nctypesetupdomain: NcTypeSetupDomain;
     isWorkflowReadOnly: boolean;
     originalNCDrawerView: TipQaUiElement[];
     ncDiscDesc: string;
@@ -214,13 +214,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
     }
+
+    @ViewChild(NcWorkFlowHoldStatusPromptComponent) set ncWorkFlowStatusInit(element: NcWorkFlowHoldStatusPromptComponent) {
+        this.ncWorkFlowStatus.componentSetter(element);
+    }
     
     ncSubscriptionComponent = new LazyLoadedChildHelper<NcSubscriptionComponent>();
     @ViewChild(NcSubscriptionComponent) set ncSubscriptionComponentInit(element: NcSubscriptionComponent) {
         this.ncSubscriptionComponent.componentSetter(element);
     }
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
+        public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService) {
 		super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService);
 
@@ -2490,14 +2494,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     
     saveNcType(): Promise<boolean> {
-        let params = this.nctypesetupdomain.getSaveNcTypeReqDto();
+        let params = this.ncTypeSetupDomain.getSaveNcTypeReqDto();
         return this.tipSharedService.dataService.saveOrUpdateNcType(params).then(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             } else {
                 if (data.ncType) {
-                    this.nctypesetupdomain.saveNcTypeCallback(data.ncType, params.newNcType);
+                    this.ncTypeSetupDomain.saveNcTypeCallback(data.ncType, params.newNcType);
                     this.domain.setNcType(data.ncType);
                     this.domain.ncTypeObject = data.ncType;
                     this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();

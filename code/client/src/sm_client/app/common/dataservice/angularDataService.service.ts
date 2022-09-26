@@ -1180,6 +1180,8 @@ import { ChCustomDataGetResponseDTO } from './dto/chCustomDataGetResponseDTO.mod
 import { ChCustomDataGetRequestDTO } from './dto/chCustomDataGetRequestDTO.model';
 import { CreateMultiNcDTO } from './dto/createMultiNcDTO.model';
 import { ProcessCodeListDTO } from './dto/processCodeListDTO.model';
+import { NcWorkflowHoldStatusRequestDTO } from './dto/ncWorkflowHoldStatusRequestDTO.model';
+import { NcWorkflowHoldStatusResponseDTO } from './dto/ncWorkflowHoldStatusResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -4939,6 +4941,10 @@ export class AngularDataService {
     
     getSrProcessCodes() {
         return this.doPut<ProcessCodeListDTO>('supplierMaster/processCodes');
+    }
+
+    checkSerialsForNcHoldStatusWorkflow(params: NcWorkflowHoldStatusRequestDTO) {
+        return this.doPut<NcWorkflowHoldStatusResponseDTO>('nc/checkSerialsForNcHoldStatusWorkflow', params).pipe(map(response => response.body));
     }
 }
 
