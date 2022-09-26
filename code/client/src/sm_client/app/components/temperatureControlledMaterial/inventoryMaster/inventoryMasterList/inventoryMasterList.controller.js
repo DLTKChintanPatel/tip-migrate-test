@@ -1,4 +1,4 @@
-// LINT_TAG 2541F975BD9602F6210B3AAAC8B523CF2C60F4437FB7B963ADE398A5C0D209F8
+// LINT_TAG D960D9213A9299B92ADD984528E8393B897286E5CA9015AAFBE4266F65AF4B7C
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -416,7 +416,7 @@ class InventoryMasterListController extends InventoryMasterController {
             } else {
                 this.domain.inventoryStatusListForChangeStatus = this.domain.statusListForChangeStatus;
             }
-            if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 1) {
+            if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 0) {
                 this.processSelectedListForRequalification();
                 this.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
                 angular.element("#inventoryMassUpdateModal").modal("show");

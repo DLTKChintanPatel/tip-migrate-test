@@ -1,4 +1,4 @@
-// LINT_TAG DD9A7588FA02CA502AB2F9EBD784B2126AC69254031E68F3F65B3D1C66B6437D
+// LINT_TAG FD7030FEF80EF790D431CBF94884C32E994B6AE1F8C57FA44BE2C8DD14DDE181
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -13,6 +13,7 @@ import { openUidForm } from '../../common/uidForm/uidForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
+import { openLinkedNcCreationPrompt } from '../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 
 class IpInspectResultController extends IpInspectController {
     constructor ( ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, tcDetailService, messageDialogBoxService, notificationService ) {
