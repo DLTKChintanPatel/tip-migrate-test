@@ -690,17 +690,23 @@
                         <div class="pull-right" style="display:inline-block; margin-left:10px">
                             <button class="btn btn-primary" ng-attr-title="{{vm.domain.batchRecordLockStatusMessage}}" ng-hide="vm.domain.lockedBatchPk == 0 && !vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-lock fa-lg"></i></button>
                             <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-hide="vm.domain.lockedBatchPk != 0 || vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-unlock fa-lg"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-disabled="!vm.allowPrevDataCapture() || vm.disableShopDataNavigation()" ng-click="vm.firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture() || vm.disableShopDataNavigation()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture() || vm.disableShopDataNavigation()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture() || vm.disableShopDataNavigation()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-disabled="vm.shopDataBatchCreateDisabled()"
+                            <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-hide="vm.domain.shopDataOpenedFromGroupManagement" ng-disabled="!vm.allowPrevDataCapture() || vm.disableShopDataNavigation()" ng-click="vm.firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Back" ng-hide="vm.domain.shopDataOpenedFromGroupManagement" ng-disabled="!vm.allowPrevDataCapture() || vm.disableShopDataNavigation()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Forward" ng-hide="vm.domain.shopDataOpenedFromGroupManagement" ng-disabled="!vm.allowNextDataCapture() || vm.disableShopDataNavigation()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="End" ng-hide="vm.domain.shopDataOpenedFromGroupManagement" ng-disabled="!vm.allowNextDataCapture() || vm.disableShopDataNavigation()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-hide="vm.domain.shopDataOpenedFromGroupManagement" ng-disabled="vm.shopDataBatchCreateDisabled()"
                              ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
-                    <div class = "row">
+                    <div class = "row" ng-hide="!vm.domain.shopDataOpenedFromGroupManagement">
+                        <div class="col-md-2">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].GROUP_NUMBER}}" >{{vm.vari[0].GROUP_NUMBER}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.shopDataInfo.groupNumber" readonly />
+                        </div>
+                    </div>
+                    <div class = "row" ng-hide="vm.domain.shopDataOpenedFromGroupManagement">
                         <div class="col-md-2">
                             <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.domain.workOrderSerializable" ng-disabled = "vm.disableSelectSerialButton() || vm.isCustomElementEdited" ng-click="vm.selectSerialClicked()"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
                         </div>
@@ -730,7 +736,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class = "row">
+                    <div class = "row" ng-hide="vm.domain.shopDataOpenedFromGroupManagement">
                         <div class="col-md-2">
                         </div>
                         <div class="col-md-2">
