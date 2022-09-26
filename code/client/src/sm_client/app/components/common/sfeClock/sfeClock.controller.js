@@ -692,6 +692,7 @@ class SFEClockController extends ComponentController {
                         }
                     });
                 } else {
+                    this.loginAuthenticated = data.loginId;
                     let params = {
                         "businessUnit":              this.userData.businessUnit,
                         "workOrder":                 this.sfeDomain.selectedWorkOrderData.workOrder,
