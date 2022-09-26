@@ -1,4 +1,4 @@
-// LINT_TAG 9DEA20F7E69FF45514524876950D7B162A6329BE33865D31E3B72863B5771D06
+// LINT_TAG 9814189434EEFA2285D4524BEF492F25F5F1291A7D9A72F79BFC439B9A2E8300
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -408,7 +408,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
     public List<Object[]> findAssigneeByApprGroup(FindAssigneeRequestDTO req, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(200);
-        sql.append("   SELECT G_APPR_GROUPS.APPROVAL_GROUP,\n" +
+        sql.append("   SELECT DISTINCT G_APPR_GROUPS.APPROVAL_GROUP,\n" +
             " G_APPR_GROUPS.GROUP_NAME,\n" +
             " G_APPR_GROUPS.FORCE_LOGINID_USE,\n" +
             " G_APPR_GROUPS.BUSINESS_UNIT,\n" +

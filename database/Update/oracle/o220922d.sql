@@ -14,7 +14,7 @@ DECLARE
 	column_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'm220922d';
+  filename := 'o220922d';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

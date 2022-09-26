@@ -11491,3 +11491,5 @@ ENTER_PRIMARY_CONTACT = Please Enter a Primary Internal Contact
 DELETE_TYPE_WITH_RELATIONS_CONFIRM = The type and all the corresponding relations using this type would be deleted. Please confirm.
 DELETE_RECORD_WITH_RELATIONS_CONFIRM = The record and all the corresponding relations using this record would be deleted. Please confirm.
 PREVENT_NON_HOST_STEP_LABOR_CHARGING = Prevent Non-Host Step Labor Charging
+TCM_VIEW_TRANS_INFO_GROUP=- TCM Transaction -
+SAME_WHO_RESP_REASSIGN_WARN = The record you have selected is the currently assigned value so no update will occur.TCM_VIEW_TRANS_INFO_GROUP=- TCM Transaction -

@@ -1,4 +1,4 @@
-// LINT_TAG F460FD9F9CD40295C6EE1FB1DB4FAB7C596E91EB882719FA01CEF9904DAA2D73
+// LINT_TAG 238B6951218A8C3588722630F8ACF15E807C9E8BDF853CF215D39FFDB2E46FF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -330,6 +330,7 @@ import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+import org.apache.commons.collections.map.HashedMap;
 import org.apache.commons.lang.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -1044,7 +1045,8 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgBomUppers.size();
             }
                 OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-                boolean shouldExplodeBom = !isNull(oracleAgentOptions) && oracleAgentOptions.explodeBOM && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
+                boolean shouldExplodeBom = agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
+                    (!isNull(oracleAgentOptions) && oracleAgentOptions.explodeBOM && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()));
                 List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
                 for (StgBomUpper stgBomUpper : stgBomUppers) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -3968,18 +3970,23 @@ public class InterfaceToTipQaDataService {
             }
         }
 
+        Map<String, Integer> samePartLowerLevelSeqForDeltek = new HashedMap();
+        boolean isDeltekInterface = EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType());
 
         for (GWorkOrdersPickList pickList : gWoPickListsResult) {
             BigDecimal totalQtyIssued = stgWoPickListDAO.getTotalQty(pickList.getSerialNumber(),
                     pickList.getWorkOrder(), pickList.getComponent(), pickList.getRStatus(),
-                    pickList.getBusinessUnit());
+                    pickList.getBusinessUnit(), isDeltekInterface);
             BigDecimal qtyPerLine = stgWoPickListDAO.getQtyPerLine(pickList.getWorkOrder(), businessUnit,
                     pickList.getComponent(),
                     pickList.getSerialNumber());
+            Integer newSeqForDeltekPart = samePartLowerLevelSeqForDeltek.containsKey(pickList.getComponent()) ?
+                    samePartLowerLevelSeqForDeltek.get(pickList.getComponent()) + 1: 1;
+            samePartLowerLevelSeqForDeltek.put(pickList.getComponent(), newSeqForDeltekPart);
             List<Object[]> filteredList = new ArrayList<>();
             if (Objects.equals(totalQtyIssued, pickList.getQtyRequired())) {
-                filteredList = getFilteredLowerConfigurations(lowerConfigurations,
-                        pickList);
+                filteredList = isDeltekInterface ? getFilteredLowerConfigurationsForDeltek(lowerConfigurations, pickList, newSeqForDeltekPart)
+                        : getFilteredLowerConfigurations(lowerConfigurations, pickList);
                 if (filteredList.isEmpty()) {
                     String logMessage = String.format(
                             "Could not find component config ID %s in any open configurations for Work Order %s",
@@ -4282,10 +4289,24 @@ public class InterfaceToTipQaDataService {
         List<Object[]> filteredList = new ArrayList<>();
         for (Object[] result : oldList) {
             String resultId = (String) result[0];
-            String partNumberOfLowerLevel = (String) result[5];
-            if ((pickListValue.getLlComponentBomConfigId() != null && pickListValue.getLlComponentBomConfigId().equals(resultId))
-                    || (pickListValue.getLlComponentBomConfigId()==null && pickListValue.getComponent().equals(partNumberOfLowerLevel))){
+            if (pickListValue.getLlComponentBomConfigId() != null && pickListValue.getLlComponentBomConfigId().equals(resultId)) {
                 filteredList.add(result);
+            }
+        }
+        return filteredList;
+    }
+
+    private List<Object[]> getFilteredLowerConfigurationsForDeltek(List<Object[]> oldList, GWorkOrdersPickList pickListValue, int partSequence) {
+        List<Object[]> filteredList = new ArrayList<>();
+        int foundSoFar = 0;
+        for (Object[] result : oldList) {
+            String partNumberOfLowerLevel = (String) result[5];
+            if (pickListValue.getComponent().equals(partNumberOfLowerLevel)) {
+                foundSoFar++;
+                if(foundSoFar == partSequence) {
+                    filteredList.add(result);
+                    return filteredList;
+                }
             }
         }
         return filteredList;
