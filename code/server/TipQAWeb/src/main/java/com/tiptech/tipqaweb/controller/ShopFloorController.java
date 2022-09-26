@@ -1274,10 +1274,9 @@ public class ShopFloorController {
     @RequestMapping(value = "sfe/getClockedInForWOStep", method = RequestMethod.PUT)
     public SFEClockResponseDTO getClockedInForWOStep(@RequestBody SFEClockedInForWOStepRequestDTO req, HttpServletRequest request) {
         SFEClockResponseDTO response = null;
-        String machineName = request.getRemoteHost();
         try {
             if (req != null && req.validate()) {
-                response = shopFloorService.getClockedInForWOStep(machineName, req);
+                response = shopFloorService.getClockedInForWOStep(req);
             }
         } catch(NullPointerException f) {
             logger.error(f.getMessage(), f);
