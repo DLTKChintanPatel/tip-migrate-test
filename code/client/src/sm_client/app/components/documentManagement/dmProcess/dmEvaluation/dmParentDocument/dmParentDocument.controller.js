@@ -435,12 +435,19 @@ class DmParentDocumentController extends dmEvaluationController {
 
     openOwnerFind() {
         this.domain.findFormLoaded.tipreassigneefindform = true;
+        let supplier = null;
+        let siteCode = null;
+        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
+            supplier =  this.domain.dmData.suppliers[0].supplier;
+            siteCode =  this.domain.dmData.suppliers[0].siteCode;
+        }
+        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, supplier, siteCode, true, true, true);
         this.timeout(() => {
             //this.idSwitch = 'owner';
             //openLoginIdFindForm(this);
             //angular.element('#loginIdQuery').modal('show');
             angular.element('#findAssigneeModel').modal('show');
-            openReassignModal(null, this, "DM_OWNER");
+            openReassignModal(null, this, "DM_OWNER", false, supplierRestObj);
         }, 0);
     }
 
