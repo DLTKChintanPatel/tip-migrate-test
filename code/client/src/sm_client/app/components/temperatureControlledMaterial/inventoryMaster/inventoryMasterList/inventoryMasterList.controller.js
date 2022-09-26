@@ -1,4 +1,4 @@
-// LINT_TAG 762FB7484313B3A48A47ED484242BC3F969FF2F350D2794FC7F3F7B36C17DCF4
+// LINT_TAG 2541F975BD9602F6210B3AAAC8B523CF2C60F4437FB7B963ADE398A5C0D209F8
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -12,6 +12,7 @@ import {
 
 import { setupConditionFormat, openConditionFormat, formatGridRows } from './../../../common/conditionFormat/conditionFormat.controller';
 import moment from 'moment';
+import lodash from 'lodash';
 class InventoryMasterListController extends InventoryMasterController {
     constructor(inventoryMasterListService, dataService, $state, inventoryMasterDomain, inventoryMasterService, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
         super('inventoryMasterList', dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService);
@@ -213,6 +214,8 @@ class InventoryMasterListController extends InventoryMasterController {
                         this.domain.currentSelectedIM = inventoryMasterRowData;
                     }
                     this.domain.currentIMIndex = 0;
+                } else if (lodash.size(self.domain.curretnlySelectedInventoryMasterRows) > 0) {
+                    e.component.selectRows(self.domain.curretnlySelectedInventoryMasterRows, false);
                 }
                 // else if (lastSelectedRow) {
                 //     this.changeSelectedRow();
@@ -238,6 +241,7 @@ class InventoryMasterListController extends InventoryMasterController {
             }
         };
         gridConfig.onSelectionChanged = (e) => {
+            self.domain.curretnlySelectedInventoryMasterRows = e.selectedRowsData;
             // let disabledKeys = e.currentSelectedRowKeys.filter(i => i.inventoryStatus && this.domain.statusListForChangeStatus.indexOf(i.inventoryStatus) == -1);
             // if (disabledKeys.length > 0)
             //     e.component.deselectRows(disabledKeys);return;

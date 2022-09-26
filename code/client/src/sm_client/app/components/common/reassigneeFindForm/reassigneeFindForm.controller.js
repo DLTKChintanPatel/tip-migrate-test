@@ -1,4 +1,4 @@
-// LINT_TAG D19713EDEB714A068B31D1153D65DC3B972A6F0A4D8762F3D706A2038B3B7F8E
+// LINT_TAG 323BD37F8CFC06B816717E03C5F8882855D5DDC85F0A0B59DC6D288E7E7EAAF0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -136,8 +136,6 @@ class ReassigneeFindFormController {
         angular.element('#approvalGroupListTab').trigger('click');
         this.assigneeRowData = {};
         let apprGroup;
-        // this.assigneeFindForm.supplier = supplier;
-        // this.assigneeFindForm.siteCode = siteCode;
         this.assigneeFindForm.includeInternalContact = includeInternalContact;
         this.showNoInternalContactsHintMessage = showNoInternalContactsHint;
         if ( this.assigneeFindForm.loginId ) {
@@ -185,6 +183,10 @@ class ReassigneeFindFormController {
         } else if (params.isSearchByApprGrp) {
             params.supplier = this.assigneeFindForm.approvalsSupplierNumber;
             params.siteCode = this.assigneeFindForm.approvalsSiteCode;
+        } else if (params.isSearchByPerson) {
+            params.supplier = '';
+            params.siteCode = '';
+            params.includeInternalContact = false;
         }
         this.dataService.findAssigneeList(params).then(data => {
             if (data.data.message) {
@@ -201,9 +203,8 @@ class ReassigneeFindFormController {
                     return;
                 }
                 if (fromModuleScreen == "LOGIN_ID" || this.searchBy === 'person' ) {
-                    let loggedInUser = this.userData.loginId;
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
-                        return (row.loginId && row.loginId != loggedInUser)? true : false;
+                        return row.loginId ? true : false;
                     });
                 /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */
                 } else if (fromModuleScreen == "PLANNING_APPROVAL_TYPE" && (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu == "F")) {
@@ -1098,8 +1099,10 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     funcModule = fromModule;
     thisScope.clearFields();
     thisScope.findAssignee(false);
+    thisScope.searchBy = "person";
     thisScope.personAndApprovalOnlyFindForm = false;
     if (pageScope.userData.restrictSupplier) {
+        thisScope.searchBy = "supplier";
         thisScope.personAndApprovalOnlyFindForm =   true;
         defaultContacts = pageScope.domain.defaultContacts;
         if (defaultContacts && defaultContacts.length > 0) {
@@ -1113,7 +1116,7 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
         siteCode = supplierRestObj.siteCode;
         includeInternalContact = supplierRestObj.includeInternalContact;
     }
-    thisScope.searchBy = "person";
+
     thisScope.assigneeFindForm.supplier = supplier ? supplier : '';
     thisScope.assigneeFindForm.siteCode = siteCode ? siteCode : '';
     thisScope.assigneeFindForm.approvalsSupplierNumber = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.supplier : '';
@@ -1121,6 +1124,9 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     thisScope.contactList = [];
     thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
+    if (pageScope.userData.restrictSupplier && thisScope.emptySupplier()) {
+        thisScope.searchBy = "apprGroup";
+    }
     let modules = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
     if (modules.includes(fromModuleScreen)) {
         thisScope.showCCLoginFld = showCCLoginFld ? true : false;
@@ -1235,6 +1241,12 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     thisScope.assigneeFindForm.approvalsSupplierNumber = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.supplier : '';
     thisScope.assigneeFindForm.approvalsSiteCode = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.siteCode : '';
     thisScope.contactList = [];
+    if (pageScope.userData.restrictSupplier ) {
+        thisScope.searchBy = "supplier";
+        if (thisScope.emptySupplier()) {
+            thisScope.searchBy = "apprGroup";
+        }
+    }
     if (approvalOnly) {
         timeout(()=>{
             thisScope.searchBy = "apprGroup";

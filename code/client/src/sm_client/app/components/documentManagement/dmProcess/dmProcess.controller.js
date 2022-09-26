@@ -1838,7 +1838,10 @@ class dmProcessController extends ComponentController {
     }
 
     reassignCommentsClick() {
-        if (this.domain.dmData.dmType.forceReassignComment === "T" && this.documentReassignCommentModel == "") {
+        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoResp == this.reassign.loginId) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessDm').modal('show');
+        } else if (this.domain.dmData.dmType.forceReassignComment === "T" && this.documentReassignCommentModel == "") {
             this.errorMessageShow = true;
             angular.element("#reassignCommentsModal").modal("show");
         } else {

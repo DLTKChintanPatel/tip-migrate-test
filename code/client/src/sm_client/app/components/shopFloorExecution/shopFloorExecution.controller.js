@@ -1,4 +1,4 @@
-// LINT_TAG 35D217A97CC86883542091A81F84CD1C4186FA75AAC33CA6C2D9A907B51E826B
+// LINT_TAG CD4FF9E94603640B2B8C023BAF3268D188A09986B040278CDCD931CAE71663F2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2103,7 +2103,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     enableViewTime(thisScope) {
-        thisScope.viewTimeDisabled = !thisScope.domain.sfePwAdmin || thisScope.domain.sfePwAdmin.allowViewAllWorkOrderTime != "T";
+        thisScope.viewTimeDisabled = false;
     }
 
     openSkillLevelModal(data, thisScope, validFor, fromSfeList) {
@@ -21385,10 +21385,8 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    isClockReadOnly() {
-        return this.domain.originalOperationGridData.length < 1 || this.domain.disableWOButtons
-        || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
-        || (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
+    preventNonHostStepLaborCharging() {
+        return (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
         && this.domain.currentOperationInfo.woOperationStepRecord.fromHost != 'T');
     }
 }
