@@ -34,6 +34,11 @@
     <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED" />
     </property>
+      <property name="origBusinessUnit" type="string">
+          <column name="ORIG_BUSINESS_UNIT" length="3">
+              <comment>The Business Unit Report Type originates from.</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

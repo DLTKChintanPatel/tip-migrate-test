@@ -7569,7 +7569,7 @@ SHOW_EVENT_INTERVAL_SEGMENTS=Show Event Interval Segments
 OVERDUE_ASSETS=Overdue Assets
 ALLOW_DM_CATEGORY_DROPDOWN_SELECTION=Allow DM Category dropdown selection
 WCA_COST_OF_QUALITY=WCA - Cost of Quality
-ALLOW_USER_TO_VIEW_ALL_TIME_CHARGES_AGAINST_A_WORK_ORDER=Allow user to view all Time Charges against a Work Order for this Security Group.
+ALLOW_USER_TO_VIEW_ALL_TIME_CHARGES_AGAINST_A_WORK_ORDER=Allow user to view all Time Charges against a Work Order for this Security Group
 DISABLE_SFE_CLOCK_ON_PROMPT=Auto-Clock prompt the user to clock on when selecting a Shop Floor function
 SFE_AUTO_CLOCK_DISABLED=Warning: removing the Auto-Clock prompt shall leave the responsibility of collecting Shop Floor time charges to the individual users. Do you wish to continue?
 SFE_CURRENT_WORK_ORDER_TOGGLE=Current Work Order Charges Only
@@ -11488,3 +11488,8 @@ SELECT_CONTACT_FOR_ASSIGNMENT = Please select a contact for Assignment
 DUPLICATE_SUPPLIER_FOR_APPROVAL_GROUP=A duplicate Supplier already exists for the selected Approval Group. Please re-enter.
 REASSIGN_NO_INTERNAL_CONTACT_WARN = No Customer Internal Contacts have been established. Please contact Customer Representative
 ENTER_PRIMARY_CONTACT = Please Enter a Primary Internal Contact
+DELETE_TYPE_WITH_RELATIONS_CONFIRM = The type and all the corresponding relations using this type would be deleted. Please confirm.
+DELETE_RECORD_WITH_RELATIONS_CONFIRM = The record and all the corresponding relations using this record would be deleted. Please confirm.
+PREVENT_NON_HOST_STEP_LABOR_CHARGING = Prevent Non-Host Step Labor Charging
+TCM_VIEW_TRANS_INFO_GROUP=- TCM Transaction -
+SAME_WHO_RESP_REASSIGN_WARN = The record you have selected is the currently assigned value so no update will occur.TCM_VIEW_TRANS_INFO_GROUP=- TCM Transaction -

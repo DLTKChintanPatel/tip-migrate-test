@@ -1,4 +1,4 @@
-// LINT_TAG B4B9779E412B8DED17ADA8748FF80DC7AE245D51D98CBA13C163D0C1E3854AEB
+// LINT_TAG 59B717663EAFBDF2BAA5E403580D410FE23A4C13C6DAF26132F81899E2F745B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -223,6 +223,7 @@ public class TmCodeMaintDAO extends BaseDAO{
     public List<SkillPersonnelDataDTO> getSkillPersonnelList(FindFormSkillPersonnelRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
         List<SkillPersonnelDataDTO> skillPersonnelList = null;
+        int skillLevelListSize = request.getSkillLevelList() != null ? request.getSkillLevelList().size() : 0;
         StringBuilder sql = new StringBuilder(2048);
 //        if(deepSearchLoginId(request)) {
 //            return getLoginIdListBasedOnSecGrp(request, securityGroup, session);
@@ -230,16 +231,25 @@ public class TmCodeMaintDAO extends BaseDAO{
 
         sql.append("SELECT DISTINCT LOGINID,SKILL_LEVEL,BUSINESS_UNIT, \n");
         sql.append("R_STATUS,DATE_SKILL_OBTAINED,DATE_SKILL_EXPIRES, DATE_EXTENDED \n");
-        sql.append("FROM G_SKILLS_TO_EMP WHERE BUSINESS_UNIT = :businessUnit AND LOGINID IS NOT NULL\n");
-        if (!request.isFromSfeDashboard()) {
-            sql.append(" AND SKILL_LEVEL = :skillLevel\n");
+        sql.append("FROM G_SKILLS_TO_EMP WHERE BUSINESS_UNIT = :businessUnit AND LOGINID IS NOT NULL \n");
+        if (skillLevelListSize > 0) {
+            sql.append("AND LOGINID IN ( \n");
+            sql.append(" 	SELECT STE.LOGINID FROM G_SKILLS_TO_EMP STE \n");
+            sql.append(" 	WHERE STE.BUSINESS_UNIT = :businessUnit \n");
+            sql.append(" 	AND STE.SKILL_LEVEL IN ( :skillLevels ) \n");
+            sql.append(" 	GROUP BY STE.LOGINID \n");
+            sql.append(" 	HAVING COUNT(DISTINCT STE.SKILL_LEVEL) = :skillLevelListSize \n");
+            sql.append(") \n");
+            sql.append("and SKILL_LEVEL in ( :skillLevels ) \n");
         }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", request.getBusinessUnit());
-        if (!request.isFromSfeDashboard()) {
-            query.setParameter("skillLevel", request.getSkillLevel());
+        if (skillLevelListSize > 0) {
+            query.setParameterList("skillLevels", request.getSkillLevelList());
+            query.setParameter("skillLevelListSize", skillLevelListSize);
         }
+
         //Execute query and get response:
         List<Object[]> queryResult = query.list();
         skillPersonnelList = new ArrayList<>();

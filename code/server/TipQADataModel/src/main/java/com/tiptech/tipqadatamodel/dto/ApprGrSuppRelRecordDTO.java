@@ -1,4 +1,4 @@
-// LINT_TAG 56931E49B69D9D749084F57EEECC3060C846CA7D0670574BD942DA9730DA367D
+// LINT_TAG 6B721514D77017A092406B13363250FDD178847FCED996FCF4A0C20F72D4E4BF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -6,8 +6,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 
 public class ApprGrSuppRelRecordDTO {
-    @JsonProperty("gApprGroupSuppRelPk")
-    private Long gApprGroupSuppRelPk;
+    @JsonProperty("gApprGrpSuppRelPk")
+    private Long gApprGrpSuppRelPk;
     private String approvalGroup;
     private String supplierNumber;
     private String siteCode;
@@ -17,12 +17,12 @@ public class ApprGrSuppRelRecordDTO {
     private String recordStatus;
     private Boolean deleted;
 
-    public Long getgApprGroupSuppRelPk() {
-        return gApprGroupSuppRelPk;
+    public Long getgApprGrpSuppRelPk() {
+        return gApprGrpSuppRelPk;
     }
 
-    public void setgApprGroupSuppRelPk(Long gApprGroupSuppRelPk) {
-        this.gApprGroupSuppRelPk = gApprGroupSuppRelPk;
+    public void setgApprGrpSuppRelPk(Long gApprGrpSuppRelPk) {
+        this.gApprGrpSuppRelPk = gApprGrpSuppRelPk;
     }
 
     public String getApprovalGroup() {

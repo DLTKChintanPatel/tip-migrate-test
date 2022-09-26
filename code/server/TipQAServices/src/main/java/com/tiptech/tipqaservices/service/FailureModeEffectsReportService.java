@@ -1,4 +1,4 @@
-// LINT_TAG 36588FB287476D20DA346A4FEAEF2949E37BFDE7ADCD664ECAD50AAAD16F7BE
+// LINT_TAG E07510C22880E248DBFD999B1F5750E9800E9EFB854D7D59254D54B8021261B6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
+import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -122,6 +123,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         FmeProcessReport fmeProcessReport = fmeProcessReportDAO.getFmeProcessReportRecordData(request.getFmeRptType(),
                 request.getBusinessUnit());
         if (!isNull(fmeProcessReport)) {
+            deleteFmeTypeRptTypeRelRecords(request.getFmeRptType(), request.getBusinessUnit());
             fmeProcessReportDAO.deleteObject(fmeProcessReport);
         } else {
             response.setMessage("FME_PROCESS_REPORT_NOT_FOUND");
@@ -140,8 +142,9 @@ public class FailureModeEffectsReportService extends BaseDAO {
     public FmeProcessReportUpdateSaveResponseDTO updateSaveFmeProcessReportRecord(
             FmeProcessReportUpdateSaveRequestDTO request) {
         FmeProcessReportUpdateSaveResponseDTO response = new FmeProcessReportUpdateSaveResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getFmeProcessReportRecord().getBusinessUnit());
         FmeProcessReport fmeProcessReportRecord = fmeProcessReportDAO.getFmeProcessReportRecordData(
-                request.getFmeProcessReportRecord().getFmeRptType(), request.getFmeProcessReportRecord().getBusinessUnit());
+                request.getFmeProcessReportRecord().getFmeRptType(), businessUnits);
         FmeProcessReport newFmeProcessReportRecord = new FmeProcessReport();
         if (request.isIsNew()) {
             if (!isNull(fmeProcessReportRecord)) {
@@ -601,5 +604,10 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
     private String getTextForFmeReport(Long mtsn, String businessUnit, boolean shouldPrint){
         return reportService.getTextForReport(mtsn, businessUnit, shouldPrint, "FME", "A");
+    }
+
+    public void deleteFmeTypeRptTypeRelRecords(String fmeRptType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        fmeTypeDAO.deleteFmeTypeRelations(businessUnitList, fmeRptType, "fmeRptType", FmeTypeRptTypeRel.class);
     }
 }

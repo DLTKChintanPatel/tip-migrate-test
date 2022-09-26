@@ -1,4 +1,4 @@
-// LINT_TAG E0E144219AC2E7E251F365628325C55C1CFB005066E51C7E732690A8B72306FA
+// LINT_TAG 9DEA20F7E69FF45514524876950D7B162A6329BE33865D31E3B72863B5771D06
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -421,7 +421,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             "                 G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT)\n " +
             " AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_ESCALATION = 'T')\n " +
             " AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = 'NC')\n " +
-            " LEFT JOIN G_APPR_GROUP_SUPP_REL SUP\n " +
+            " LEFT JOIN G_APPR_GRP_SUPP_REL SUP\n " +
             "             ON  (G_APPR_GROUPS.APPROVAL_GROUP =\n " +
             "                 SUP.APPROVAL_GROUP)\n " +
             "                AND (G_APPR_GROUPS.BUSINESS_UNIT =\n " +

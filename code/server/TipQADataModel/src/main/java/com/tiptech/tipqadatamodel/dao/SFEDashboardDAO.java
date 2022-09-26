@@ -1,4 +1,4 @@
-// LINT_TAG 5F05453967A192270B352B2DA0F91F7810BD70ECC49AA4B60A4B0CFB88B91960
+// LINT_TAG D63186D1E8A4F6C8E65A84D0811EFF045D5A7FF4FFF12CD691AFCD09CD9682C4
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -152,7 +152,7 @@ public class SFEDashboardDAO extends BaseDAO {
                 record.setTimeSpentPercentage(BigDecimal.ZERO);
                 record.setDuration(BigDecimal.ZERO);
                 record.setStandard(BigDecimal.ZERO);
-                record.setOperationHours(element[7] != null ? ((BigDecimal) element[7]) : BigDecimal.ZERO);
+                record.setOperationHours(element[8] != null ? ((BigDecimal) element[8]) : BigDecimal.ZERO);
                 operatorList.add(record);
                 alreadyIncludedLoginId.add((String) element[0]);
             }

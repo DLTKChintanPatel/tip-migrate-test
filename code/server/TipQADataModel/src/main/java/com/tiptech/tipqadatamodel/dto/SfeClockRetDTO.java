@@ -1,3 +1,4 @@
+// LINT_TAG E83912611E88BEEBDFA49B6EA5832BEFE40F21C82D9D9A47D4432384D5EA895
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;

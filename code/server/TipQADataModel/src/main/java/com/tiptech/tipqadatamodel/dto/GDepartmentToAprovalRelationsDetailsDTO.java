@@ -1,10 +1,13 @@
-// LINT_TAG 38371992B65A8EB35B94D3B38B6BCFA4EA17ECAF745E463D22E970EC22D49D87
+// LINT_TAG 32DA017903A6FABE086422EC43A94B7477FEE3D4A2EC156AD2DF49C2FD8491F7
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
+import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovalsExt;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+import org.springframework.beans.BeanUtils;
 
 import java.util.Date;
 
@@ -22,22 +25,14 @@ public class GDepartmentToAprovalRelationsDetailsDTO {
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateRevised;
-//    private String origBusinessUnit;
+    private String origBusinessUnit;
 
     public GDepartmentToAprovalRelationsDetailsDTO() {
     }
 
-    public GDepartmentToAprovalRelationsDetailsDTO(Object[] element) {
-        this.gdepartmentToAprovalsPk = element[0] == null ? null : ((Number) element[0]).longValue();
-        this.deptNumber = (String) element[1];
-        this.approvalGroup = (String) element[2];
-        this.asmntOrder = element[3] == null ? null : ((Number) element[3]).longValue();
-        this.approvals = (String) element[4];
-        this.notification = (String) element[5];
-        this.businessUnit = (String) element[6];
-        this.revisedBy = (String) element[7];
-        this.dateRevised = (Date) element[8];
-//        this.origBusinessUnit = (Date) element[9];
+    public GDepartmentToAprovalRelationsDetailsDTO(GDepartmentToAprovals gDepartmentToAprovals, GDepartmentToAprovalsExt gDepartmentToAprovalsExt) {
+        BeanUtils.copyProperties(gDepartmentToAprovals, this);
+        BeanUtils.copyProperties(gDepartmentToAprovalsExt, this);
     }
 
     public long getGdepartmentToAprovalsPk() {
@@ -110,5 +105,13 @@ public class GDepartmentToAprovalRelationsDetailsDTO {
 
     public void setDateRevised(Date dateRevised) {
         this.dateRevised = dateRevised;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

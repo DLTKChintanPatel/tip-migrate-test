@@ -1,4 +1,4 @@
-// LINT_TAG C60F73063AFA783E724DAC51F3A279F276BC0397EC848AF804866376E8CC519E
+// LINT_TAG 3CA4415692D9A15BA4EC625D66CD393BDBCD24C3656E0617BBE40E1AC14AC2C0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
+import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
@@ -121,6 +122,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(request.getApqRptType(),
                 businessUnits);
         if (!isNull(apqProcessReport)) {
+            apqTypeDAO.deleteApqTypeRelations(businessUnits, request.getApqRptType(), "apqRptType", ApqTypeRptTypeRel.class);
             apqProcessReportDAO.deleteObject(apqProcessReport);
         } else {
             response.setMessage("APQ_PROCESS_REPORT_NOT_FOUND");

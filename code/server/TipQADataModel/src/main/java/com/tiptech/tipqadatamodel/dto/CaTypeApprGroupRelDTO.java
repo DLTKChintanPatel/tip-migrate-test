@@ -1,12 +1,15 @@
-// LINT_TAG 752F176CE4A2180009617892E84EEC4D3151641B98DD0CBB11F604607039BEC1
+// LINT_TAG 92F11D348ADC46115D5E269E08A94C84DE1C4625D552A0CD54FDC0D5E6975666
 package com.tiptech.tipqadatamodel.dto;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import org.springframework.beans.BeanUtils;
+
 import java.util.Date;
 
 public class CaTypeApprGroupRelDTO {
@@ -23,6 +26,13 @@ public class CaTypeApprGroupRelDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
+
+    public CaTypeApprGroupRelDTO() {}
+
+    public CaTypeApprGroupRelDTO(CaApprovals caApprovals, String groupDesc) {
+        BeanUtils.copyProperties(caApprovals, this);
+        this.groupDesc = groupDesc;
+    }
    
     public long getCaApprovalsPk() {
         return this.caApprovalsPk;

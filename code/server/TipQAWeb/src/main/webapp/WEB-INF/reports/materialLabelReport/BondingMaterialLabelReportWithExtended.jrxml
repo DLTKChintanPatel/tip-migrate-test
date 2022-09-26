@@ -4,6 +4,7 @@
 	<property name="ireport.zoom" value="0.9090909090909165"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="29"/>
+	<style name="barCode" hTextAlign="Center" hImageAlign="Center" vTextAlign="Middle" vImageAlign="Middle" fontSize="12"/>
 	<queryString language="SQL">
 		<![CDATA[]]>
 	</queryString>
@@ -36,7 +37,7 @@
 	<field name="roomLifeMinutes" class="java.lang.String"/>
 	<field name="materialHandlingMinutes" class="java.lang.String"/>
 	<field name="accumulatedTime" class="java.lang.String"/>
-	<field name="stockRoomLocation" class="java.lang.String"/>
+	<field name="locationCode" class="java.lang.String"/>
 	<field name="transactionSN" class="java.lang.String"/>
 	<field name="comments" class="java.lang.String"/>
 	<background>
@@ -55,7 +56,7 @@
 		<band height="752">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="154" width="172" height="46" uuid="c3dc5f3d-8b45-47ec-8a3e-7e69e77dc1a4"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="165" width="172" height="46" uuid="c3dc5f3d-8b45-47ec-8a3e-7e69e77dc1a4"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -68,7 +69,7 @@
 				<textFieldExpression><![CDATA[$F{description}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="414" y="116" width="136" height="18" uuid="57ba31b5-c5de-460c-8808-6782229a910c">
+				<reportElement x="414" y="125" width="136" height="18" uuid="57ba31b5-c5de-460c-8808-6782229a910c">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -86,10 +87,10 @@
 				<text><![CDATA[Out Time Material Label]]></text>
 			</staticText>
 			<rectangle>
-				<reportElement mode="Opaque" x="0" y="134" width="560" height="20" forecolor="#000000" backcolor="#A7A8A3" uuid="1b65c375-3646-49af-bd30-1bb5b5bc2dfd"/>
+				<reportElement mode="Opaque" x="0" y="145" width="560" height="20" forecolor="#000000" backcolor="#A7A8A3" uuid="1b65c375-3646-49af-bd30-1bb5b5bc2dfd"/>
 			</rectangle>
 			<staticText>
-				<reportElement x="0" y="134" width="172" height="20" uuid="539b4086-40e8-415a-aa07-a6de207c7b8e"/>
+				<reportElement x="0" y="145" width="172" height="20" uuid="539b4086-40e8-415a-aa07-a6de207c7b8e"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -102,7 +103,7 @@
 				<text><![CDATA[Part Desc]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="172" y="200" width="218" height="20" backcolor="#A7A8A3" uuid="a61a96b8-5eb7-4fff-b9db-352bfc91e2b9"/>
+				<reportElement positionType="Float" mode="Opaque" x="172" y="211" width="218" height="20" backcolor="#A7A8A3" uuid="a61a96b8-5eb7-4fff-b9db-352bfc91e2b9"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -115,7 +116,7 @@
 				<text><![CDATA[Lot Code]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="390" y="200" width="170" height="20" backcolor="#A7A8A3" uuid="f0c3c51f-74a8-4215-9cc8-ef745b15f04c"/>
+				<reportElement positionType="Float" mode="Opaque" x="390" y="211" width="170" height="20" backcolor="#A7A8A3" uuid="f0c3c51f-74a8-4215-9cc8-ef745b15f04c"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -128,7 +129,7 @@
 				<text><![CDATA[Container]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="172" y="134" width="218" height="20" uuid="9601e3fd-1adc-477b-870f-2ac2098fe960"/>
+				<reportElement x="172" y="145" width="218" height="20" uuid="9601e3fd-1adc-477b-870f-2ac2098fe960"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -141,7 +142,7 @@
 				<text><![CDATA[Manufacturer]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="390" y="134" width="170" height="20" uuid="47456a0e-9010-4cc6-a2f7-80810d890dbb">
+				<reportElement x="390" y="145" width="170" height="20" uuid="47456a0e-9010-4cc6-a2f7-80810d890dbb">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<box>
@@ -153,10 +154,10 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="false" isItalic="false"/>
 				</textElement>
-				<text><![CDATA[Date Of Inventory]]></text>
+				<text><![CDATA[Date of Inventory]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="200" width="172" height="20" backcolor="#A7A8A3" uuid="e88e0a10-a305-42c8-84d4-d4b0d7368545"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="211" width="172" height="20" backcolor="#A7A8A3" uuid="e88e0a10-a305-42c8-84d4-d4b0d7368545"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -169,7 +170,7 @@
 				<text><![CDATA[Part Number]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="154" width="218" height="46" uuid="0e5ce788-2878-4faf-b67d-6f85503f0669"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="165" width="218" height="46" uuid="0e5ce788-2878-4faf-b67d-6f85503f0669"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -182,7 +183,7 @@
 				<textFieldExpression><![CDATA[$F{manufacturer}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="390" y="154" width="170" height="46" uuid="f2775325-02d4-4843-a71f-72aaab9491c5"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="390" y="165" width="170" height="46" uuid="f2775325-02d4-4843-a71f-72aaab9491c5"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -195,7 +196,7 @@
 				<textFieldExpression><![CDATA[$F{dateOfInventory}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="172" y="220" width="218" height="20" uuid="433af590-a560-4d6c-b057-80c56902a1f0"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="172" y="231" width="218" height="20" uuid="433af590-a560-4d6c-b057-80c56902a1f0"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -208,7 +209,7 @@
 				<textFieldExpression><![CDATA[$F{lotCode}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="390" y="220" width="170" height="20" uuid="719f7b67-d39f-4231-9364-c9e39611be29"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="390" y="231" width="170" height="20" uuid="719f7b67-d39f-4231-9364-c9e39611be29"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -221,17 +222,18 @@
 				<textFieldExpression><![CDATA[$F{container}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="320" y="35" width="218" height="55" isRemoveLineWhenBlank="true" uuid="7ca5dff2-8f93-4f4b-bbbf-daeb52fb28cd">
+				<reportElement style="barCode" positionType="Float" stretchType="ElementGroupHeight" x="235" y="56" width="325" height="48" isRemoveLineWhenBlank="true" uuid="7ca5dff2-8f93-4f4b-bbbf-daeb52fb28cd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.barWidth" value="px"/>
 					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barHeight="70">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barHeight="65">
 					<jr:codeExpression><![CDATA[$F{inventoryItemNumber}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="390" y="240" width="170" height="20" backcolor="#A7A8A3" uuid="b8c96c54-dddf-4bcc-a157-83df3cd4d142">
+				<reportElement positionType="Float" mode="Opaque" x="390" y="251" width="170" height="20" backcolor="#A7A8A3" uuid="b8c96c54-dddf-4bcc-a157-83df3cd4d142">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
@@ -246,7 +248,7 @@
 				<text><![CDATA[Inspection Completed By]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="240" width="172" height="20" backcolor="#A7A8A3" uuid="13766aa4-837a-45d1-a887-5922e0c5103c"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="251" width="172" height="20" backcolor="#A7A8A3" uuid="13766aa4-837a-45d1-a887-5922e0c5103c"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -268,7 +270,7 @@ $F{qrCode},
 com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 			</image>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="220" width="172" height="20" uuid="20e45022-6004-431e-9ff1-0952e9bf47f3"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="231" width="172" height="20" uuid="20e45022-6004-431e-9ff1-0952e9bf47f3"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -281,14 +283,14 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement stretchType="ElementGroupHeight" x="320" y="90" width="215" height="20" uuid="77f696b9-3d41-45ef-a7ec-b32cb8f1b5b5"/>
+				<reportElement stretchType="ElementGroupHeight" x="235" y="104" width="325" height="20" uuid="77f696b9-3d41-45ef-a7ec-b32cb8f1b5b5"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{inventoryItemNumber}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="172" y="240" width="218" height="20" backcolor="#A7A8A3" uuid="10ef2aeb-5ad3-491c-9631-0f4dc4c3ea91"/>
+				<reportElement positionType="Float" mode="Opaque" x="172" y="251" width="218" height="20" backcolor="#A7A8A3" uuid="10ef2aeb-5ad3-491c-9631-0f4dc4c3ea91"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -301,7 +303,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Inspection Completed Date]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Opaque" x="390" y="360" width="170" height="20" backcolor="#A7A8A3" uuid="824e75ab-6ca0-45f0-8ec3-56c5dfe072a8"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Opaque" x="390" y="371" width="170" height="20" backcolor="#A7A8A3" uuid="824e75ab-6ca0-45f0-8ec3-56c5dfe072a8"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -309,12 +311,12 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="12" isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Material Handling Life Minutes]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="172" y="400" width="218" height="20" backcolor="#A7A8A3" uuid="4bd6f308-6d58-4afe-96ac-7a71e70c6176"/>
+				<reportElement positionType="Float" mode="Opaque" x="172" y="411" width="218" height="20" backcolor="#A7A8A3" uuid="4bd6f308-6d58-4afe-96ac-7a71e70c6176"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -327,7 +329,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Out Date]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="390" y="400" width="170" height="20" backcolor="#A7A8A3" uuid="370b0e99-217c-4096-aff0-0e7b511ff544"/>
+				<reportElement positionType="Float" mode="Opaque" x="390" y="411" width="170" height="20" backcolor="#A7A8A3" uuid="370b0e99-217c-4096-aff0-0e7b511ff544"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -340,7 +342,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Cert. Number]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="440" width="172" height="20" backcolor="#A7A8A3" uuid="c33eebe7-b188-4ae4-bbc3-3c39c60d763a"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="451" width="172" height="20" backcolor="#A7A8A3" uuid="c33eebe7-b188-4ae4-bbc3-3c39c60d763a"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -353,7 +355,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Shelf Expiration Date]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="172" y="440" width="218" height="20" backcolor="#A7A8A3" uuid="d7102d48-54ee-4476-b0ef-78f6e1eb306d"/>
+				<reportElement positionType="Float" mode="Opaque" x="172" y="451" width="218" height="20" backcolor="#A7A8A3" uuid="d7102d48-54ee-4476-b0ef-78f6e1eb306d"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -366,7 +368,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Room Temp. Expiration Date]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="172" y="480" width="218" height="20" backcolor="#A7A8A3" uuid="79ef2e92-e1f9-4e04-bf51-df1b167e3850"/>
+				<reportElement positionType="Float" mode="Opaque" x="172" y="491" width="218" height="20" backcolor="#A7A8A3" uuid="79ef2e92-e1f9-4e04-bf51-df1b167e3850"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -379,7 +381,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Minimum Warm Up Time]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="480" width="172" height="20" backcolor="#A7A8A3" uuid="60b2978d-330a-47c4-ade2-b72526536249"/>
+				<reportElement mode="Opaque" x="0" y="491" width="172" height="20" backcolor="#A7A8A3" uuid="60b2978d-330a-47c4-ade2-b72526536249"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -392,7 +394,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Expiration Date]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="260" width="172" height="20" uuid="acc92150-82a9-427d-b93d-1eab38e4d399"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="271" width="172" height="20" uuid="acc92150-82a9-427d-b93d-1eab38e4d399"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -405,7 +407,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{receiverDisposition}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="260" width="218" height="20" uuid="60101678-ff41-46e8-845d-97610a2e0c11"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="271" width="218" height="20" uuid="60101678-ff41-46e8-845d-97610a2e0c11"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -418,7 +420,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{dateReceiverCompleted}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" isPrintRepeatedValues="false" x="390" y="260" width="170" height="20" uuid="87894256-4adb-4636-b7e4-e227a9810733"/>
+				<reportElement positionType="Float" isPrintRepeatedValues="false" x="390" y="271" width="170" height="20" uuid="87894256-4adb-4636-b7e4-e227a9810733"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -431,7 +433,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{inspectedBy}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="500" width="97" height="20" uuid="6368ca10-7348-4b34-893a-831cce5375e5"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="511" width="97" height="20" uuid="6368ca10-7348-4b34-893a-831cce5375e5"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -444,7 +446,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{minimumWarmUpMinutes}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="420" width="218" height="20" uuid="f9f0a16a-f8d5-4713-acb9-6c39dcff9d13"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="431" width="218" height="20" uuid="f9f0a16a-f8d5-4713-acb9-6c39dcff9d13"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -457,7 +459,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{outTransactionDate}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="390" y="420" width="170" height="20" uuid="5567b8ac-dce2-465f-be7c-16d55446b1b3"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="390" y="431" width="170" height="20" uuid="5567b8ac-dce2-465f-be7c-16d55446b1b3"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -470,7 +472,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{certificateNumber}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="460" width="172" height="20" uuid="18e3ad05-142e-424c-9b54-50ec2e2cf87b"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="471" width="172" height="20" uuid="18e3ad05-142e-424c-9b54-50ec2e2cf87b"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -483,7 +485,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{shelfLifeExpirationDate}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="420" width="172" height="20" uuid="3bf73c13-e5c5-46d5-a212-de829f343d53"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="431" width="172" height="20" uuid="3bf73c13-e5c5-46d5-a212-de829f343d53"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -496,7 +498,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{inTransactionDate}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="500" width="172" height="20" uuid="6a0b9445-c0c0-4020-b341-5fe0b0d8ac25"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="511" width="172" height="20" uuid="6a0b9445-c0c0-4020-b341-5fe0b0d8ac25"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -509,7 +511,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{roomTemperatureExpirationDate}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="460" width="218" height="20" uuid="0b2c85d8-423a-47ab-8ab6-f974eee60db5"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="471" width="218" height="20" uuid="0b2c85d8-423a-47ab-8ab6-f974eee60db5"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -522,7 +524,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{roomTemperatureExpirationDate}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="390" y="460" width="170" height="20" uuid="55e24be2-2e9d-4699-a4b2-c5e30e787e75"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="390" y="471" width="170" height="20" uuid="55e24be2-2e9d-4699-a4b2-c5e30e787e75"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -535,7 +537,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{preReleaseNumber}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="390" y="440" width="170" height="20" backcolor="#A7A8A3" uuid="c445b09c-94d9-4fad-8e23-477977615133"/>
+				<reportElement positionType="Float" mode="Opaque" x="390" y="451" width="170" height="20" backcolor="#A7A8A3" uuid="c445b09c-94d9-4fad-8e23-477977615133"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -548,7 +550,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Pre-Release#]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="390" y="480" width="86" height="20" backcolor="#A7A8A3" uuid="e8b00766-ea49-4341-966b-39c886cb70de"/>
+				<reportElement positionType="Float" mode="Opaque" x="390" y="491" width="86" height="20" backcolor="#A7A8A3" uuid="e8b00766-ea49-4341-966b-39c886cb70de"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -561,7 +563,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Complete]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="476" y="480" width="84" height="20" backcolor="#A7A8A3" uuid="87a2eed7-5f1c-4813-9cc8-dad9fa115656"/>
+				<reportElement positionType="Float" mode="Opaque" x="476" y="491" width="84" height="20" backcolor="#A7A8A3" uuid="87a2eed7-5f1c-4813-9cc8-dad9fa115656"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -574,7 +576,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Inspection]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="269" y="500" width="121" height="20" uuid="22a55e6f-d8d1-4a3d-8935-733e4e136952"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="269" y="511" width="121" height="20" uuid="22a55e6f-d8d1-4a3d-8935-733e4e136952"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -586,59 +588,33 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{minDate}]]></textFieldExpression>
 			</textField>
-			<componentElement>
-				<reportElement positionType="Float" x="257" y="542" width="218" height="38" isRemoveLineWhenBlank="true" uuid="cc61654b-d341-4d85-97ba-9db13806b736">
-					<property name="com.jaspersoft.studio.unit.x" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[!$F{workOrder}.equals("-")]]></printWhenExpression>
-				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
-					<jr:codeExpression><![CDATA[$F{workOrder}]]></jr:codeExpression>
-				</jr:barbecue>
-			</componentElement>
-			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="540" width="388" height="54" uuid="28c38ebb-cacf-47ad-8fdc-95e6884823fe">
-					<property name="com.jaspersoft.studio.unit.x" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="14"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{workOrder}]]></textFieldExpression>
-			</textField>
 			<staticText>
-				<reportElement x="79" y="115" width="77" height="19" uuid="8514d960-17ad-4356-9e2a-8e7fec48e81f"/>
+				<reportElement x="79" y="124" width="77" height="19" uuid="8514d960-17ad-4356-9e2a-8e7fec48e81f"/>
 				<textElement verticalAlignment="Middle"/>
 				<text><![CDATA[Transaction SN: ]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="320" y="11" width="181" height="24" uuid="bca53839-106e-4b7c-9be6-cec1c40cf9a9">
+				<reportElement x="235" y="32" width="325" height="24" uuid="bca53839-106e-4b7c-9be6-cec1c40cf9a9">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
-				<textElement verticalAlignment="Middle">
-					<font size="12" isBold="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="false"/>
 					<paragraph leftIndent="15"/>
 				</textElement>
 				<text><![CDATA[Inventory Item Number]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="156" y="115" width="100" height="19" uuid="46b86dce-9897-45d1-a16f-ceb113ccd713"/>
+				<reportElement x="156" y="124" width="100" height="19" uuid="46b86dce-9897-45d1-a16f-ceb113ccd713"/>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{transactionSN}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="257" y="116" width="157" height="18" uuid="023281d1-3342-4c0b-994c-5956fdf05106"/>
+				<reportElement x="257" y="125" width="157" height="18" uuid="023281d1-3342-4c0b-994c-5956fdf05106"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<text><![CDATA[Date/Time Label Printed:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="280" width="172" height="20" backcolor="#A7A8A3" uuid="46c72ec5-1964-4ba1-bfee-d2849f7f76ff"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="291" width="172" height="20" backcolor="#A7A8A3" uuid="46c72ec5-1964-4ba1-bfee-d2849f7f76ff"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -651,7 +627,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[PO Number]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="172" y="280" width="218" height="20" backcolor="#A7A8A3" uuid="46f5243d-da69-471e-abc4-a1232279bd82"/>
+				<reportElement positionType="Float" mode="Opaque" x="172" y="291" width="218" height="20" backcolor="#A7A8A3" uuid="46f5243d-da69-471e-abc4-a1232279bd82"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -664,7 +640,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Receiver Number]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="390" y="300" width="170" height="20" uuid="8acc04db-146c-4c5f-ba74-3186db98f413"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="390" y="311" width="170" height="20" uuid="8acc04db-146c-4c5f-ba74-3186db98f413"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -677,7 +653,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{dateOfInventory}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="172" y="300" width="218" height="20" uuid="09afff40-a6d3-4877-a20a-f35871636e8f"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="172" y="311" width="218" height="20" uuid="09afff40-a6d3-4877-a20a-f35871636e8f"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -690,7 +666,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{receiverNumber}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="300" width="172" height="20" uuid="c45902b6-7881-4fe2-a002-557fb4901f65"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="311" width="172" height="20" uuid="c45902b6-7881-4fe2-a002-557fb4901f65"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -703,7 +679,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{poNumber}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="390" y="320" width="170" height="20" backcolor="#A7A8A3" uuid="3f39de8b-7abe-4ebf-a742-e2311110cc11"/>
+				<reportElement positionType="Float" mode="Opaque" x="390" y="331" width="170" height="20" backcolor="#A7A8A3" uuid="3f39de8b-7abe-4ebf-a742-e2311110cc11"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -716,7 +692,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Date of Receipt Completion]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="172" y="320" width="218" height="20" backcolor="#A7A8A3" uuid="e8c91c5d-0a08-4736-9268-3b32c4d5c8f8"/>
+				<reportElement positionType="Float" mode="Opaque" x="172" y="331" width="218" height="20" backcolor="#A7A8A3" uuid="e8c91c5d-0a08-4736-9268-3b32c4d5c8f8"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -726,10 +702,10 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Date Of Receipt]]></text>
+				<text><![CDATA[Date of Receipt]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="320" width="172" height="20" backcolor="#A7A8A3" uuid="938e4f38-23bf-459f-9885-f86c4fb8eb38"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="331" width="172" height="20" backcolor="#A7A8A3" uuid="938e4f38-23bf-459f-9885-f86c4fb8eb38"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -739,10 +715,10 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Date Of Manufacture]]></text>
+				<text><![CDATA[Date of Manufacture]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="390" y="340" width="170" height="20" uuid="30bdeb89-6f63-4443-828c-a81c71cbe6d9"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="390" y="351" width="170" height="20" uuid="30bdeb89-6f63-4443-828c-a81c71cbe6d9"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -755,7 +731,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{dateReceiverCompleted}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="172" y="340" width="218" height="20" uuid="25b7e62b-97ef-4404-98b7-8345e3e75f65"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="172" y="351" width="218" height="20" uuid="25b7e62b-97ef-4404-98b7-8345e3e75f65"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -768,7 +744,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{dateOfReceipt}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="340" width="172" height="20" uuid="33bf9bea-b533-42a9-95bd-fa8815a7d88d"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="351" width="172" height="20" uuid="33bf9bea-b533-42a9-95bd-fa8815a7d88d"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -781,7 +757,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{dateOfManufacture}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Opaque" x="172" y="360" width="218" height="20" backcolor="#A7A8A3" uuid="d161a30c-6014-486b-ae6a-64aa1038d3a4"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Opaque" x="172" y="371" width="218" height="20" backcolor="#A7A8A3" uuid="d161a30c-6014-486b-ae6a-64aa1038d3a4"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -794,7 +770,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Mechanical Life(Room Life Minutes)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="400" width="172" height="20" backcolor="#A7A8A3" uuid="08538ad3-2e05-4370-93dc-345b86a7ddc1"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="411" width="172" height="20" backcolor="#A7A8A3" uuid="08538ad3-2e05-4370-93dc-345b86a7ddc1"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -807,7 +783,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[In Date]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Opaque" x="0" y="360" width="172" height="20" backcolor="#A7A8A3" uuid="fed138b0-7b72-47dd-8c06-ee57237936ea"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Opaque" x="0" y="371" width="172" height="20" backcolor="#A7A8A3" uuid="fed138b0-7b72-47dd-8c06-ee57237936ea"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -817,10 +793,10 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Accumulated Hours]]></text>
+				<text><![CDATA[Accumulated Time]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="390" y="380" width="170" height="20" uuid="a84d8766-dd63-4ef4-ad72-23d8686cb9d4"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="390" y="391" width="170" height="20" uuid="a84d8766-dd63-4ef4-ad72-23d8686cb9d4"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -833,7 +809,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{materialHandlingMinutes}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="380" width="218" height="20" uuid="b39d0730-7a12-488f-8a3d-d017e9c02124"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="391" width="218" height="20" uuid="b39d0730-7a12-488f-8a3d-d017e9c02124"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -846,7 +822,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{roomLifeMinutes}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="380" width="172" height="20" uuid="24739b91-c348-4036-ba7b-76a2adf25237"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="391" width="172" height="20" uuid="24739b91-c348-4036-ba7b-76a2adf25237"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -859,7 +835,56 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{accumulatedTime}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="172" y="520" width="388" height="20" backcolor="#A7A8A3" uuid="790f013a-11a5-47bf-be17-3753cb16c1ad"/>
+				<reportElement positionType="Float" mode="Opaque" x="390" y="291" width="170" height="20" backcolor="#A7A8A3" uuid="dd953264-68d4-4fdf-ab45-0477766d428b"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Date of Inventory / Receipt]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="390" y="511" width="86" height="20" uuid="40ccbfe1-d230-44f0-a5f6-7fd0df552370"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="476" y="511" width="84" height="20" uuid="0d416caa-6bee-4f52-9d37-85362d824736"/>
+			</rectangle>
+			<line>
+				<reportElement x="0" y="624" width="561" height="1" uuid="cce74312-ba5a-4cdf-b86b-7d934eee75c5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</line>
+			<componentElement>
+				<reportElement positionType="Float" x="240" y="554" width="230" height="31" isRemoveLineWhenBlank="true" uuid="61536e55-d6a6-4a68-9641-63be0f7efcef">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[!$F{workOrder}.equals("-")]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
+					<jr:codeExpression><![CDATA[$F{workOrder}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="172" y="585" width="388" height="19" uuid="a4f100e0-2dbd-435d-8e4c-132270e3053a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[!$F{workOrder}.equals("-")]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{workOrder}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Opaque" x="172" y="531" width="388" height="20" backcolor="#A7A8A3" uuid="e38d01c5-d50b-4617-b6cc-79d2e8047a2c"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -872,7 +897,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Work Order]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="594" width="560" height="20" backcolor="#A7A8A3" uuid="8fea6abc-fc02-4edc-a078-7e03298645f3"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Opaque" x="0" y="604" width="560" height="20" backcolor="#A7A8A3" uuid="9150bd7e-413a-425d-b956-1e1995949a03"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -885,8 +910,9 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<text><![CDATA[Comments]]></text>
 			</staticText>
 			<textField>
-				<reportElement positionType="Float" isPrintRepeatedValues="false" x="0" y="614" width="560" height="138" uuid="497d2f88-94d6-4f5b-bf83-657ca66ab3b3">
+				<reportElement positionType="Float" isPrintRepeatedValues="false" x="0" y="624" width="560" height="128" uuid="26e851b2-db08-4d0a-b625-c44fdd2bd0bc">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<printWhenExpression><![CDATA[!$F{comments}.equals("-")]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -900,8 +926,11 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{comments}]]></textFieldExpression>
 			</textField>
+			<line>
+				<reportElement x="560" y="551" width="1" height="37" uuid="c1b6aac8-cb89-42fc-90f9-4a0bb411eba0"/>
+			</line>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="520" width="172" height="20" backcolor="#A7A8A3" uuid="91e5811a-8b3e-46dd-ab54-c931551adb5a"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Opaque" x="0" y="531" width="172" height="20" backcolor="#A7A8A3" uuid="55b76166-6433-4161-ad1b-77a81c2a0034"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -911,10 +940,12 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Stock Room Location]]></text>
+				<text><![CDATA[Location Code]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="540" width="172" height="54" uuid="754b8f88-ff31-44ca-aa84-7fab2f108167"/>
+				<reportElement x="0" y="551" width="172" height="53" uuid="319abaab-878c-44e6-9f4d-5eb4fdfd1893">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -922,29 +953,43 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="14" isBold="false"/>
+					<font size="14"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{stockRoomLocation}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{locationCode}]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="390" y="280" width="170" height="20" backcolor="#A7A8A3" uuid="dd953264-68d4-4fdf-ab45-0477766d428b"/>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="172" y="551" width="388" height="53" uuid="a44dc9eb-a183-406b-9589-b43c5341c0e1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{workOrder}.equals("-")]]></printWhenExpression>
+				</reportElement>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="12" isBold="false"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="14"/>
 				</textElement>
-				<text><![CDATA[Date Of Inventory / Receipt]]></text>
-			</staticText>
-			<rectangle>
-				<reportElement x="390" y="500" width="86" height="20" uuid="40ccbfe1-d230-44f0-a5f6-7fd0df552370"/>
-			</rectangle>
-			<rectangle>
-				<reportElement x="476" y="500" width="84" height="20" uuid="0d416caa-6bee-4f52-9d37-85362d824736"/>
-			</rectangle>
+				<textFieldExpression><![CDATA[$F{workOrder}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" isPrintRepeatedValues="false" x="0" y="624" width="560" height="128" uuid="ae7998e0-e24d-48dc-bea6-551ba7784293">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<printWhenExpression><![CDATA[$F{comments}.equals("-")]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+					<font size="12"/>
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{comments}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 	<columnFooter>

@@ -1,4 +1,4 @@
-// LINT_TAG 8621203F7FD01D39E25A8239699FCFB7D2E87A4D27EDB89B765B2EA3C0B43342
+// LINT_TAG DC842748547943D35DA3D70C26A59D35E24E439062EF3DFBB8F5EC336A6617FB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.dto.caRelationDTO;
@@ -17,6 +18,10 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -101,34 +106,22 @@ public class CmTypeDAO extends BaseDAO {
     }
 
     public List<CmTypeApprGroupRelDTO> getCmTypeApprGroupRelList(String type, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CM_APPROVALS.CM_TYPE, ");
-        sql.append(" CM_APPROVALS.GROUP_ID, ");
-        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
-        sql.append(" CM_APPROVALS.ASMNT_ORDER, ");
-        sql.append(" CM_APPROVALS.BUSINESS_UNIT, ");
-        sql.append(" CM_APPROVALS.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CM_APPROVALS.LOCATE_CODE, ");
-        sql.append(" CM_APPROVALS.DATE_MODIFIED, ");
-        sql.append(" CM_APPROVALS.WHO_MODIFIED, ");
-        sql.append(" CM_APPROVALS.CM_APPROVALS_PK ");
-        sql.append(" FROM CM_APPROVALS CM_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CM_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
-        sql.append(" WHERE CM_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND CM_APPROVALS.CM_TYPE = :type ");
-        sql.append(" ORDER BY CM_APPROVALS.ASMNT_ORDER \n");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("type", type);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CmTypeApprGroupRelDTO> criteria = builder.createQuery(CmTypeApprGroupRelDTO.class);
+        Root<CmApprovals> cmApprovalsRoot = criteria.from(CmApprovals.class);
+        Root<GApprGroups> gApprGroupsRoot = criteria.from(GApprGroups.class);
 
-        List<Object[]> queryList = query.list();
-        List<CmTypeApprGroupRelDTO> response = new ArrayList<>();
-        if (queryList != null && !queryList.isEmpty()) {
-            response = queryList.stream().map(entry -> new CmTypeApprGroupRelDTO(entry)).collect(Collectors.toList());
-        }
-        return response;
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(cmApprovalsRoot.get("cmType"), type));
+        predicates.add(builder.in(cmApprovalsRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(cmApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(cmApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
+
+        criteria.multiselect(cmApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(cmApprovalsRoot.get("asmntOrder")));
+
+        return session.createQuery(criteria).getResultList();
     }
 
     public CmApprovals getCmTypeApprGroupRel(String type, String groupId, List<String> businessUnitList) {
@@ -149,41 +142,33 @@ public class CmTypeDAO extends BaseDAO {
     }
 
     public CmTypeApprGroupRelDTO getCmTypeApprGroupRelWithDetail(String type, String groupId, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CM_APPROVALS.CM_TYPE, ");
-        sql.append(" CM_APPROVALS.GROUP_ID, ");
-        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
-        sql.append(" CM_APPROVALS.ASMNT_ORDER, ");
-        sql.append(" CM_APPROVALS.BUSINESS_UNIT, ");
-        sql.append(" CM_APPROVALS.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CM_APPROVALS.LOCATE_CODE, ");
-        sql.append(" CM_APPROVALS.DATE_MODIFIED, ");
-        sql.append(" CM_APPROVALS.WHO_MODIFIED, ");
-        sql.append(" CM_APPROVALS.CM_APPROVALS_PK ");
-        sql.append(" FROM CM_APPROVALS CM_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CM_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
-        sql.append(" WHERE CM_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND CM_APPROVALS.CM_TYPE = :type ");
-        sql.append(" AND CM_APPROVALS.GROUP_ID = :groupId ");
-        sql.append(" ORDER BY CM_APPROVALS.ASMNT_ORDER \n");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("type", type);
-        query.setParameter("groupId", groupId);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CmTypeApprGroupRelDTO> criteria = builder.createQuery(CmTypeApprGroupRelDTO.class);
+        Root<CmApprovals> cmApprovalsRoot = criteria.from(CmApprovals.class);
+        Root<GApprGroups> gApprGroupsRoot = criteria.from(GApprGroups.class);
 
-        List<Object[]> queryList = query.list();
-        Object[] queryResponse = null;
-        if (queryList.size() > 1) {
-            queryResponse = queryList.stream().filter(x -> x[4].equals(businessUnitList.get(0))).findFirst().orElse(null);
-            if (queryResponse == null) {
-                queryResponse = queryList.get(0);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(cmApprovalsRoot.get("cmType"), type));
+        predicates.add(builder.in(cmApprovalsRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(cmApprovalsRoot.get("groupId"), groupId));
+        predicates.add(builder.equal(cmApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(cmApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
+
+        criteria.multiselect(cmApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(cmApprovalsRoot.get("asmntOrder")));
+
+        List<CmTypeApprGroupRelDTO> queryList  = session.createQuery(criteria).getResultList();
+        CmTypeApprGroupRelDTO response = new CmTypeApprGroupRelDTO();
+
+        if(!queryList.isEmpty()) {
+            response = queryList.stream().filter(x -> x.getBusinessUnit().equals(businessUnitList.get(0))).findFirst().orElse(null);
+            if(isNull(response)) {
+                response = queryList.get(0);
             }
-        } else if(!queryList.isEmpty()) {
-            queryResponse = queryList.get(0);
         }
-        return queryResponse == null ? null : new CmTypeApprGroupRelDTO(queryResponse);
+
+        return response;
     }
 
     public List<CmTypeTaskPlanTempRelDTO> getCmTypeTaskPlanTempRelList(String cmType, List<String> businessUnitList) {
@@ -192,10 +177,13 @@ public class CmTypeDAO extends BaseDAO {
         sql.append(" CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME, ");
         sql.append(" G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
         sql.append(" CM_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT, ");
-        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE_TASK_PLAN_TMPLT_PK ");
-        sql.append(" FROM CM_TYPE_TASK_PLAN_TMPLT CM_TYPE_TASK_PLAN_TMPLT LEFT JOIN G_TASK_PLAN_TEMPLATE_UPPER G_TASK_PLAN_TEMPLATE_UPPER ON CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
+        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE_TASK_PLAN_TMPLT_PK, ");
+        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.ORIG_BUSINESS_UNIT ");
+        sql.append(" FROM CM_TYPE_TASK_PLAN_TMPLT CM_TYPE_TASK_PLAN_TMPLT" +
+                   " LEFT JOIN G_TASK_PLAN_TEMPLATE_UPPER G_TASK_PLAN_TEMPLATE_UPPER" +
+                   " ON CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME" +
+                   " AND CM_TYPE_TASK_PLAN_TMPLT.ORIG_BUSINESS_UNIT = G_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT");
         sql.append(" WHERE CM_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append(" AND CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE = (:cmType) ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -217,10 +205,13 @@ public class CmTypeDAO extends BaseDAO {
         sql.append(" CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME, ");
         sql.append(" G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
         sql.append(" CM_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT, ");
-        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE_TASK_PLAN_TMPLT_PK ");
-        sql.append(" FROM CM_TYPE_TASK_PLAN_TMPLT CM_TYPE_TASK_PLAN_TMPLT LEFT JOIN G_TASK_PLAN_TEMPLATE_UPPER ON CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
+        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE_TASK_PLAN_TMPLT_PK, ");
+        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.ORIG_BUSINESS_UNIT ");
+        sql.append(" FROM CM_TYPE_TASK_PLAN_TMPLT CM_TYPE_TASK_PLAN_TMPLT" +
+                   " LEFT JOIN G_TASK_PLAN_TEMPLATE_UPPER G_TASK_PLAN_TEMPLATE_UPPER" +
+                   " ON CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME" +
+                   " AND CM_TYPE_TASK_PLAN_TMPLT.ORIG_BUSINESS_UNIT = G_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT");
         sql.append(" WHERE CM_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append(" AND CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE = (:cmType) ");
         sql.append(" AND CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = (:templateName) ");
 

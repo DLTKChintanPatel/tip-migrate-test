@@ -1,4 +1,4 @@
-// LINT_TAG 637BD7FB675180B3304CD17C13DF85B6AB68A806C333CD63D2C8D1F1C9677D48
+// LINT_TAG FE4DD57CC3197FD75472A6C3EA5E94D5DB7930CFF004342F60F090D475BD31A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
-import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
@@ -69,7 +68,7 @@ public class SfeClockDAO extends BaseDAO {
                     "LEFT JOIN AC_ID_SECGRP_REL on AC_ID_SECGRP_REL.SECURITY_GROUP IN (:securityGroups)\n" +
                     "WHERE SFE_CLOCK.WORK_ORDER=:workOrder\n" +
                     "AND AC_ID_SECGRP_REL.LOGINID = SFE_CLOCK.LOGINID\n" +
-                    "ORDER BY CLOCK_IN_OUT_TIME;");
+                    "ORDER BY CLOCK_IN_OUT_TIME");
 
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
@@ -435,10 +434,9 @@ public class SfeClockDAO extends BaseDAO {
     }
     
     public List<SfeClockSubDTO> getClockedInForWOStep(String busUnit, String wo, String opCode, Long step, Long stepSub, String machine, String allowAllWorkOrderTime, String loginId, List securityGroups) {
-        StringBuilder sql = new StringBuilder();
         List<SfeClockSubDTO> sfeClockList = new ArrayList<>();
-
         if("F".equals(allowAllWorkOrderTime)) {
+            StringBuilder sql = new StringBuilder();
             sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
                     ", AC_IDS.FIRSTNAME\n" +
                     ", AC_IDS.LASTNAME\n" +
@@ -517,6 +515,7 @@ public class SfeClockDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
             List<AcIdSecgrpRel> users = queryList(AcIdSecgrpRel.class, conditions);
             for(AcIdSecgrpRel user : users) {
+                StringBuilder sql = new StringBuilder();
                 sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
                         ", AC_IDS.FIRSTNAME\n" +
                         ", AC_IDS.LASTNAME\n" +
@@ -668,7 +667,7 @@ public class SfeClockDAO extends BaseDAO {
                             "sfe.BUSINESS_UNIT=:businessUnit\n" +
                             "AND sfe.LOGINID=:loginId\n" +
                             "AND sfe.WORK_ORDER=:workOrder)\n" +
-                            "AND SFE_CLOCK.TRANSACT_TYPE= 'I';");
+                            "AND SFE_CLOCK.TRANSACT_TYPE= 'I'");
 
                     Session session = sessionFactory.getCurrentSession();
                     NativeQuery query = session.createNativeQuery( sql.toString() );

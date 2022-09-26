@@ -136,7 +136,6 @@ public class ViewTransactionDTO {
         this.dateRevised = (Date) element[i++];
         this.revisedBy = (String) element[i++];
         this.roomTemperatureExpirationDate = (Date) element[i++];
-        this.coolerExpirationDate = (Date)element[i++];
         this.workOrder = (String)element[i++];
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;

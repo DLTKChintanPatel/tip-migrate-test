@@ -26,6 +26,11 @@
                     system.</comment>
             </column>
         </property>
+        <property name="origBusinessUnit" type="string">
+            <column name="ORIG_BUSINESS_UNIT" length="3">
+                <comment>The Business Unit Task Plan Template originates from.</comment>
+            </column>
+        </property>
 
     </class>
 

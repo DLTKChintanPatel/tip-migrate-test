@@ -1,4 +1,4 @@
-// LINT_TAG 8851E8B8253D4F8952D90523865E77D2CAFF383E38E577F6D45BA53C1D90934D
+// LINT_TAG 20A5A2D0E6F63C84065BAC288ED655F1C292E52030A9B93FF67162CB14A26476
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -24,6 +24,7 @@ public class GSecToRskType extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
+    private String origBusinessUnit;
 
     public long getGSecToRskTypePk() {
         return GSecToRskTypePk;
@@ -119,5 +120,13 @@ public class GSecToRskType extends DomainBase {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

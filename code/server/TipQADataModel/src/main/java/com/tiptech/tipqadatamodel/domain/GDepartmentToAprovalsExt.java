@@ -1,4 +1,4 @@
-// LINT_TAG 15A6E61F0C87A3731BF96D06497FC4FDD39AD67BA6D8ECE5625B1E7ACF94015D
+// LINT_TAG 7F33FA2BB5A4EEC62FD97F634E1C041ECE7673295AB229DD6090A0E631C3981E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ public class GDepartmentToAprovalsExt extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String businessUnit;
+    private String origBusinessUnit;
 
     public GDepartmentToAprovalsExt(long gdepartmentToAprovalsPk, String revisedBy, Date dateRevised, String businessUnit) {
         this.gdepartmentToAprovalsPk = gdepartmentToAprovalsPk;
@@ -65,5 +66,13 @@ public class GDepartmentToAprovalsExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

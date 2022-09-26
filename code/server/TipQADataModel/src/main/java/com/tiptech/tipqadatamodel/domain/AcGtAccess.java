@@ -1,4 +1,4 @@
-// LINT_TAG AF83C6B341A7D751C94F86F9B65ABBBCE9AF7B3367B51E33304BF1427C929D4E
+// LINT_TAG E17018D8493BD018F3785646ED3A33561BE3DF95E879304D71E734A818506595
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -28,6 +28,7 @@ public class AcGtAccess  extends DomainBase {
      @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
+     private String origBusinessUnit;
      
      // Non DB fields, May be create child class and extend this one use the child class in the future?
      private String gtTypeDesc;
@@ -127,8 +128,14 @@ public class AcGtAccess  extends DomainBase {
     public void setStockRoomDesc(String stockRoomDesc) {
         this.stockRoomDesc = stockRoomDesc;
     }
-    
-    
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 
     @Override
     public String toString() {
