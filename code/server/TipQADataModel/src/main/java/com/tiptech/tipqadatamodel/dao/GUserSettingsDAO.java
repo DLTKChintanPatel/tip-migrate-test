@@ -1,30 +1,32 @@
-// LINT_TAG D44492CCB23F07B2488A13916EDE4ED9523B7BB2459BC531D7BA8401D158BB6
+// LINT_TAG 49D45B0792D862A23ADD6794D1D43B98702AC5EB8D3365792C44AB1E7574B490
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
+import com.tiptech.tipqadatamodel.domain.GApprGrpSuppRel;
 import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.sql.Clob;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaDelete;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaDelete;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.sql.Clob;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -397,9 +399,21 @@ public class GUserSettingsDAO extends BaseDAO{
 
     public boolean checkWhoRespInternal(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIdSupplierRel.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        return cr.list().size() > 0;
+        if (isLoginId(loginId)) {
+            Criteria cr = session.createCriteria(AcIdSupplierRel.class);
+            cr.add(Restrictions.eq("loginid", loginId));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            return cr.list().size() > 0;
+        } else {
+            Criteria cr = session.createCriteria(GApprGrpSuppRel.class);
+            cr.add(Restrictions.eq("approvalGroup", loginId));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            return cr.list().size() > 0;
+        }
+
+    }
+
+    private boolean isLoginId(String loginId) {
+        return loginId.equals(loginId.toLowerCase());
     }
 }
