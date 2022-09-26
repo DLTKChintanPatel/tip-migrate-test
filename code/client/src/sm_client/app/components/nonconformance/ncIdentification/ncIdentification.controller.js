@@ -1,4 +1,4 @@
-// LINT_TAG E98BA28CBC7B062D6CDC29E1193574730B2429A0F3603443F6907C721783D56A
+// LINT_TAG 66CF4808CB868EB1CE527A2E443B2C66E3E7249CEE1C1E94FAE094CEF38C08FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,6 +28,7 @@ import { openTwoPaneForm } from '../../common/twoPaneForm/twoPaneForm.controller
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import GridController, { getGridInstance, gridDeleteRow, gridDoubleClick, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
 import NonconformanceController from '../nonconformance.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
@@ -4101,7 +4102,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "ncToolNum",
-            "elementType":             "input",
+            "elementType":             "searchableinput",
             "displayLabelID":          "TOOL_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -4109,6 +4110,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncToolNum",
             "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openToolNumberFindForm",
             "maxlength":               32,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -7643,6 +7645,21 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         return gridConfig;
+    }
+
+    openToolNumberFindForm() {
+        this.domain.findFormLoaded.toolNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#assetNumberQuery').modal('show');
+            openAssetNumberFindForm(this);
+        }, 0);
+    }
+
+    assetNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#assetNumberQuery').modal('hide');
+        this.ncRecord.ncToolNum = selectedRow[0].toolNum;
+        this.ncRecord.ncToolDesc = selectedRow[0].toolNumDesc;
+        this.dataModified();
     }
 }
 
