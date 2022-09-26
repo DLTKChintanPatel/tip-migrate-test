@@ -1,4 +1,4 @@
-// LINT_TAG 8ABA2217DF0C4032202D9A1ED20C243066EF346F429F74427A6CC64A4514C2CE
+// LINT_TAG 4AB31FC582ED678D3884EB401B8B3F2FBF15715CB01C1F35D58DADA504EFF090
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -375,10 +375,11 @@ public class StgWoPickListDAO {
         }
     }
 
-    public BigDecimal getTotalQty(String serialNum, String workOrder, String component, String rStatus, String businessUnit) {
+    public BigDecimal getTotalQty(String serialNum, String workOrder, String component, String rStatus, String businessUnit, boolean isDeltekInterface) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        if(serialNum == null || serialNum.isEmpty()) {
+        if(serialNum == null || serialNum.isEmpty() ||
+                (!serialNum.isEmpty() && isDeltekInterface)) {
             sql.append("SELECT SUM(QTY_ISSUED) ");
         } else {
             sql.append("SELECT QTY_ISSUED ");
