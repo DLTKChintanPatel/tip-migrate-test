@@ -2036,7 +2036,7 @@ public class ShopFloorService {
 
     public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
         SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
-        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), userInfo.getSecurityGroups(), sfePwadmin.getAllowViewAllWorkOrderTime() );
+        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime() );
         SFEClockResponseDTO response = new SFEClockResponseDTO();
         response.setSfeClockList( sfeClockList );
         return response;
@@ -7937,8 +7937,7 @@ public class ShopFloorService {
         ExternalClockDataResponseDTO response = new ExternalClockDataResponseDTO();
         List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInData(loginId, userInfo.getBusinessUnit(),
                 sfePwadmin != null ? sfePwadmin.getAllowViewAllWorkOrderTime() : "F");
-        List<SfeClockRetDTO> sfeClockData = sfeClockDAO.getSfeClockDataForCurrentLoggedInUser(loginId, userInfo.getBusinessUnit(), userInfo.getSecurityGroups(),
-                sfePwadmin != null ? sfePwadmin.getAllowViewAllWorkOrderTime() : "F");
+        List<SfeClockRetDTO> sfeClockData = sfeClockDAO.getSfeClockDataForCurrentLoggedInUser(loginId, userInfo.getBusinessUnit());
         response.setExternalClockData(externalClockData);
         response.setSfeClockData(sfeClockData);
         return response;
