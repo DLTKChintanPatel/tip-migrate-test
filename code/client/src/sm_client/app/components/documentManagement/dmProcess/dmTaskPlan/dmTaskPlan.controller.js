@@ -1,4 +1,4 @@
-// LINT_TAG A09315A9BF7649BE2AAF664EA034321F334ED00A762AFD56E662D40CEEB8C389
+// LINT_TAG BF34F3DCDB3BB0F94DEB229BABE655D78CA564832A8CBC4EDDBB52209655FEA7
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -1472,6 +1472,7 @@ class DmTaskPlanController extends dmProcessController {
     }
 
     openPersonApprovalGroupModal(rowIndex) {
+        this.domain.findFormLoaded.tipreassigneefindform = true;
         let datagrid = getGridInstance( this.dmTaskPlanGridContainer );
         this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
         let supplier = null;
