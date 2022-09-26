@@ -1,4 +1,4 @@
-// LINT_TAG EC522BBBB35060AADEDBF8E9147CF92AC8CFC34A43080E50864D44316D4D38CF
+// LINT_TAG 59624F852964DCDD5814994229F6150809E2FC463DC77AC26D2829547E387A2C
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -139,7 +139,7 @@ class InventoryMasterController extends ComponentController {
             params.businessUnit = this.userData.businessUnit;
             params.remainingRoomMinutes = this.selectedInventoryData[inventoryItem].remainingRoomMinutes === null ? '' : this.selectedInventoryData[inventoryItem].remainingRoomMinutes;
             params.workOrder = this.selectedInventoryData[inventoryItem].workOrder ? this.selectedInventoryData[inventoryItem].workOrder : '';
-            params.poLineNumber = this.selectedInventoryData[inventoryItem].poLineNumber;
+            params.poLineNumber = this.selectedInventoryData[inventoryItem].poLine;
             params.poNumber = this.selectedInventoryData[inventoryItem].poNumber;
             params.receiverNumber = this.selectedInventoryData[inventoryItem].receiverNumber ? this.selectedInventoryData[inventoryItem].receiverNumber : '';
             params.dateOfReceiptCompletion = this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : '';

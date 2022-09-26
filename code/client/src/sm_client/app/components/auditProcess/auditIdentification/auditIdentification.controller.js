@@ -2315,7 +2315,8 @@ class AuditIdentificationController extends AuditProcessController {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             if (!this.domain.isAuditReadOnly) {
                 this.fromAssignedTo = true;
-                openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
+                openPersonApprovalGroupModal(this, "AM_IDENTIFICATION", false, false, supplierRestObj);
             }
         }, 0);
     }
@@ -2325,7 +2326,8 @@ class AuditIdentificationController extends AuditProcessController {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             if (!this.domain.isAuditReadOnly) {
                 this.fromToBeAudited = true;
-                openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
+                openPersonApprovalGroupModal(this, "AM_IDENTIFICATION", false, false, supplierRestObj);
             }
         }, 0);
     }
