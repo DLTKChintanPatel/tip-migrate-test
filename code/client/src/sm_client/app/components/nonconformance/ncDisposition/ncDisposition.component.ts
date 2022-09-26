@@ -2422,7 +2422,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     openNcTypeModal() {
-        this.ncTypeListGridConfig = GridComponent.getGridDefaultConfig(this.ncTypeListGridContainer);
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer, this.ncTypeListGrid,this.ncTypeListGridHelper);
         this.ncTypeListGridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.createChildNc();
@@ -4704,8 +4704,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "ncLetter":     this.ncLineItem.ncLetter,
                 "lineNumber":   this.ncLineItem.lineNumber
             };
-            this.ncDispositionService.getAllocatedBasedOnLetter(params)
-                .subscribe(data => {
+            return firstValueFrom(this.ncDispositionService.getAllocatedBasedOnLetter(params))
+                .then(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.displayErrorMessage(this.warningMessage);

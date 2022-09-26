@@ -15,7 +15,7 @@
             <div [hidden]="domain.isShopFloorNc">
                 <div id="QueryParentId">
                     <tip-query-builder 
-                        [queryBuilderConfig]="queryArg" [lang]='vari[0]' 
+                        [queryBuilderConfig]="queryArg" [lang]='vari[0]' [quickFindQuery]="domain.qfQuery"
                         (query)="queryNc($event)"
                         (clearQuery)="clearNcQuery()">
                     </tip-query-builder>
