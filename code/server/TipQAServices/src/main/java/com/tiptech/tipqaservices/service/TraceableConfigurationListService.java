@@ -1,4 +1,4 @@
-// LINT_TAG A62D7155B784E67AF5761665D010C19DD8F6C2F09E94A45F521544B94EE4F25E
+// LINT_TAG 1AA14588C7263A4FA44D4FC8107337AF377DAE8B397A3ED32C2B320E998B5627
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -4757,7 +4757,7 @@ public class TraceableConfigurationListService {
         } else if (requestDTO.getReceiverNumber() != null || requestDTO.getIpsn() != null) {
             if (requestDTO.getLotCode() != null || requestDTO.getDateCode() != null || requestDTO.getHeatCode() != null || requestDTO.getTraceCode() != null) {
                 snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumberOrOtherCodes(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits,
-                        requestDTO.getrStatus(), requestDTO.getLotCode(), requestDTO.getDateCode(), requestDTO.getHeatCode(), requestDTO.getTraceCode());
+                        requestDTO.getrStatus(), requestDTO.getLotCode(), requestDTO.getDateCode(), requestDTO.getHeatCode(), requestDTO.getTraceCode(), requestDTO.getWorkOrder());
             } else if (requestDTO.getReceiverNumber() != null) {
                 snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumber(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());
             }
