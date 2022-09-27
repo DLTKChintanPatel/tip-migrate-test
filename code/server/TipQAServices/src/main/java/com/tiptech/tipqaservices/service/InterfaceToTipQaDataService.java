@@ -1,4 +1,4 @@
-// LINT_TAG 409B26841385F5C0F00576E2E57B995C98FC6D7E9078ABD9B4DC1097E20C6E06
+// LINT_TAG 6827F148583773448A8354F560A8A26D6A51C47FF2D4767FEFC1AADF2F4329C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4049,6 +4049,7 @@ public class InterfaceToTipQaDataService {
                         }
                     }
                     if (canAdd) {
+                        filteredList.get(i)[18] = pickList.getQtyIssued();
                         if (llQuantity != null && llQuantity.compareTo(totalQtyIssued) < 0) {
                             explodePicklist(agentInfo, filteredList.get(i), upperConfigurations, qtyPerLine,
                                     businessUnit, pickList, logId, logs, canUpdateTraceExceptLot, canUpdateLot);
@@ -4161,6 +4162,7 @@ public class InterfaceToTipQaDataService {
         snLowerLevel.setWhoModified((String) lowerObject[9]);
         snLowerLevel.setDateModified((Date) lowerObject[10]);
         snLowerLevel.setUlRev((BigDecimal) lowerObject[12]);
+        snLowerLevel.setIssuedQuantity((BigDecimal) lowerObject[18]);
         if (newRecord) {
             snLowerLevel.setSnLowerLevelPk(0);
             snLowerLevel.setLlsn(0);
