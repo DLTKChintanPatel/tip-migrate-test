@@ -214,9 +214,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
     }
-
     @ViewChild(NcWorkFlowHoldStatusPromptComponent) set ncWorkFlowStatusInit(element: NcWorkFlowHoldStatusPromptComponent) {
-        this.ncWorkFlowStatus.componentSetter(element);
+        this.domain.ncWorkFlowStatus.componentSetter(element);
     }
     
     ncSubscriptionComponent = new LazyLoadedChildHelper<NcSubscriptionComponent>();
@@ -258,7 +257,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     
     ngOnInit(): void {
-        this.getPwAdmin();
         this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
 		this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.tipSharedService.dataService.returnLanguage();
@@ -279,20 +277,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
             this.domain.clearProcessReportTypeLists();
         }
-        
-        if (!this.domain.startMs) {
-            this.domain.startMs = this.tipSharedService.dataService.getStartMs();
-        }
-        this.domain.externalCreateFlag = (!this.domain.isShopFloorNc);
-        this.domain.allAttachmentBarComponents = [];
-        this.domain.updateTcModalRecord = {};
-        this.domain.isNcUpdating = false;
-        this.domain.isNcCreating = false;
-        this.domain.isCustomDataLoading = false;
-        this.domain.userHasEditAccess = this.getUserHasEditAccess();
-        this.domain.userHasViewAccessNcType = this.getUserHasViewAccess();
-        this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
-        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
 
         this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.tipSharedService.dataService.returnLanguage();
@@ -323,46 +307,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.domain.previousState = this.tipSharedService.stateInfoService.getPreviousState();
     }
 
-    initModals (): void {
-        // $('#ncSubscriptionModal').find('.modal-content').resizable({ "minWidth": 600, "handles": 'e' });
-        // $('#workflowModal').find('.modal-content').resizable({ "minWidth": 600, "handles": 'e' });
-    }
-
-    getPwAdmin(): void {
-        if (this.objectIsEmpty(this.domain.getPwAdmin())) {
-            let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit
-            };
-
-            this.nonconformanceService.getNcPwAdmin(params)
-                .subscribe(data => {
-                    $log.info('get pwadmin: ', data);
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.setPwAdmin(data.ncPwAdmin);
-                        this.getCAPwAdmin();
-                    }
-                });
-        }
-    }
-
-    getCAPwAdmin(): void {
-        if (this.objectIsEmpty(this.domain.caPwAdmin)) {
-            let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.nonconformanceService.getCaPwAdmin(params).subscribe(data => {
-                $log.info('get pwadmin: ', data);
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.caPwAdmin = data.caPwadmin;
-                }
-            });
-        }
+    initModals(): void {
+        ($('#workflowModal').find('.modal-content') as any).resizable({"minWidth": 400, "handles": 'e'});
     }
 
 	populateDataSegmentsForAudit(param: NcAuditTrailCustomDataParam): void {
@@ -2840,7 +2786,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     getPwAdminExt(): NcPwadminExt {
-        let ncPwadmin = this.domain.getPwAdmin();
+        let ncPwadmin = lodash.cloneDeep(this.domain.getPwAdmin());
         if (!ncPwadmin) {
             return null;
         }

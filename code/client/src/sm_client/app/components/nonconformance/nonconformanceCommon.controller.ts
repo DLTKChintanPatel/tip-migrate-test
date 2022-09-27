@@ -66,8 +66,8 @@ import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
 import { GDefectCodes } from "../../common/dataservice/domain/gDefectCodes.model";
 import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.model";
 import { listNullOrEmpty } from "../../utils/listUtils";
-import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
+import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -196,17 +196,69 @@ export class NonconformanceCommonController extends BaseComponentController {
 	internalUser: boolean;
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService) {
 		
 			super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
 
-			// if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
-			// 	this.scope.$emit('SFE_SPLITTER_LOAD');
-			// }
 	}
+
+    onInit() {
+        super.onInit();
+        this.getPwAdmin();
+        
+        if (!this.domain.startMs) {
+            this.domain.startMs = this.tipSharedService.dataService.getStartMs();
+        }
+        this.domain.externalCreateFlag = (!this.domain.isShopFloorNc);
+        this.domain.allAttachmentBarComponents = [];
+        this.domain.updateTcModalRecord = {};
+        this.domain.isNcUpdating = false;
+        this.domain.isNcCreating = false;
+        this.domain.isCustomDataLoading = false;
+        this.domain.userHasEditAccess = this.getUserHasEditAccess();
+        this.domain.userHasViewAccessNcType = this.getUserHasViewAccess();
+        this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
+    }
+
+    getPwAdmin(): void {
+        if (this.objectIsEmpty(this.domain.getPwAdmin())) {
+            let params: pwAdminRequestDTO = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.nonconformanceService.getNcPwAdmin(params)
+                .subscribe(data => {
+                    $log.info('get pwadmin: ', data);
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.setPwAdmin(data.ncPwAdmin);
+                        this.getCAPwAdmin();
+                    }
+                });
+        }
+    }
+
+    getCAPwAdmin(): void {
+        if (this.objectIsEmpty(this.domain.caPwAdmin)) {
+            let params: pwAdminRequestDTO = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.nonconformanceService.getCaPwAdmin(params).subscribe(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.caPwAdmin = data.caPwadmin;
+                }
+            });
+        }
+    }
 
     getUserHasEditAccess(): boolean {
         return (!this.objectIsEmpty(this.userData.menuAccessMap.NCfrmNcProcess65) && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E')
@@ -791,7 +843,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 "moduleType":    "NC",
                 "businessUnit":  this.userData.businessUnit
             };
-            return this.ncWorkFlowStatus.loadComponent().then(element => {
+            return this.domain.ncWorkFlowStatus.loadComponent().then(element => {
                 return element.openNcWorkflowHoldStatusPrompt(params);
             })
         }
@@ -1387,7 +1439,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
             let ncType = selectedRows[0];
             this.domain.setSelectedListRow(null);
-            this.domain.clear();
+            this.domain.clearSelectedData();
             hideModal('#NcTypeSelect');
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if (this.domain.isShopFloorNc) {

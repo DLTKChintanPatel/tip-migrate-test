@@ -23,6 +23,7 @@ import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDri
 import { StepOrderFindFormComponent } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
 import { ExtendedNonconformanceDTO } from './nonconformanceCommon.controller';
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
+import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS";
@@ -120,6 +121,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     parentNcData: Nonconform;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
+    ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
     stepOrderOkClick: Function;
     displayLabelID: {
         "supplier":     string;

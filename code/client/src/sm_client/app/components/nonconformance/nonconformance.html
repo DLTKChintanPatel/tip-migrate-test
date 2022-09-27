@@ -62,7 +62,7 @@
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse() || !domain.relatedNcTypeAllowsEdit" (click)="reverseNc()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!allowSubscription() || domain.headerInfo.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit" (click)="showNcSubscription()">{{vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].MODIFY_KEY_DATA}}" [disabled]="!allowModifyKeyData() || !domain.relatedNcTypeAllowsEdit" (click)="showModifyKeyData()">{{vari[0].MODIFY_KEY_DATA}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="domain.headerInfo.ncStatus == 'VD' && openWorkflowModal()">{{vari[0].WORKFLOW}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="openWorkflowModal()">{{vari[0].WORKFLOW}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openNcLetterModal()" >{{vari[0].LINE_LETTER_DETAILS}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcUpdating || !domain.relatedNcTypeAllowsEdit" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
@@ -983,7 +983,7 @@
 <tip-part-number-find-form #partNumberFindFormParent [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="linkedCaCreationPrompt.componentLoaded" [vari]="vari" (cancelCreationUnlock)="cancelCreationUnlock()"></tip-linked-ca-creation-prompt>
     
-<nc-work-flow-hold-status-prompt lang="vari[0]" *ngIf="ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
+<nc-work-flow-hold-status-prompt lang="vari[0]" *ngIf="domain.ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
     
     
     

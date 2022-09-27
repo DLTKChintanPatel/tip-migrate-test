@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { NcWorkFlowHoldStatusPromptComponent } from './nc-work-flow-hold-status-prompt.component';
 import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular';
 
 
 
@@ -13,7 +14,8 @@ import { FormsModule } from '@angular/forms';
   imports: [
     CommonModule,
     FormsModule,
-    GridModule
+    GridModule,
+    DxCheckBoxModule
   ],
   exports: [
     NcWorkFlowHoldStatusPromptComponent

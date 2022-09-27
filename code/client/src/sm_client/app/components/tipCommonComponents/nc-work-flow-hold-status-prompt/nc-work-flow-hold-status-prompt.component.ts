@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { NcWorkflowHoldSerialsDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldSerialsDTO.model';
 import { NcWorkflowHoldStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -20,7 +20,7 @@ export class NcWorkFlowHoldStatusPromptComponent extends BaseComponentController
     private workFlowRejectFn: () => any;
 	ncWorkflowHoldStatusGridData: NcWorkflowHoldSerialsDTO[]; 
 	ncWorkflowHoldStatusGridConfig: TipGridConfig<NcWorkflowHoldSerialsDTO>; 
-
+    @ViewChild('ncWorkflowHoldStatusGrid') ncWorkflowHoldStatusGrid: GridComponent;
 
 	constructor(public tipSharedService: TipSharedService) { 
 		super("ncWorkFlowHoldStatusPrompt", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
@@ -55,6 +55,8 @@ export class NcWorkFlowHoldStatusPromptComponent extends BaseComponentController
                         : this.getVariMessage("ONE_OR_MORE_SERIAL_UNDER_NC_WORKFLOW_AND_CANT_BE_TRANSACTED") ;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         showModal('#ncWorkFlowHoldStatusPrompt');
+                        this.ncWorkflowHoldStatusGrid.getGridInstance().refresh();
+                        this.ncWorkflowHoldStatusGrid.getGridInstance().repaint();
                     });
                     this.workFlowRejectFn();
                 } else {
@@ -83,7 +85,7 @@ export class NcWorkFlowHoldStatusPromptComponent extends BaseComponentController
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
         };
-
+        
         return gridConfig;
     }
 

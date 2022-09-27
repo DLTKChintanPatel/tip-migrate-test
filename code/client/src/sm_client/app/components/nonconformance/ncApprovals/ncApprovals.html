@@ -164,6 +164,15 @@
                             [gridConfig]="loginIdGridConfig"
                             [lang]="vari[0]"
                             [results]="loginIdGridData"
+                            [templates]="[
+                                {
+                                    templateName: 'approvedbyDrillDown',
+                                    template: approvedbyDrillDown
+                                },
+                                {
+                                    templateName: 'prespDrillDown',
+                                    template: prespDrillDown
+                                }]"
                         ></tip-grid-angular>
                     </div>
                 </div>

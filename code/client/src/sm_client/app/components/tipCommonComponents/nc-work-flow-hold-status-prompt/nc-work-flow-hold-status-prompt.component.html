@@ -1,7 +1,7 @@
 <!-- Nc Workflow Hold Status Prompt -->
 <div class="modal" id="ncWorkFlowHoldStatusPrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width:80%;">
-        <div class="modal-content">
+        <div class="modal-content" *ngIf="parentInfo">
             <div class="modal-header">
                 <div class="col-sm-4">
                     <h5 class="modal-title text-center" style="margin-top: 20px;">{{vari[0].NC_WORKFLOW_HOLD_STATUS}}</h5>
@@ -44,6 +44,31 @@
                         [gridConfig]="ncWorkflowHoldStatusGridConfig"
                         [lang]="vari[0]"
                         [results]="ncWorkflowHoldStatusGridData"
+                        [templates]="[
+                            {
+                                templateName: 'serialNumber',
+                                template: serialNumber
+                            },
+                            {
+                                templateName: 'holdStepOrder',
+                                template: holdStepOrder
+                            },
+                            {
+                                templateName: 'holdStepOrderSub',
+                                template: holdStepOrderSub
+                            },
+                            {
+                                templateName: 'reworkStepOrder',
+                                template: reworkStepOrder
+                            },
+                            {
+                                templateName: 'reworkStepOrderSub',
+                                template: reworkStepOrderSub
+                            },
+                            {
+                                templateName: 'hold',
+                                template: hold
+                            }]"
                     ></tip-grid-angular>
                 </div>
             </div>
