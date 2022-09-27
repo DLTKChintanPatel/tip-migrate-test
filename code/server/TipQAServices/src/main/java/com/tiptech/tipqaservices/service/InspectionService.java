@@ -1,4 +1,4 @@
-// LINT_TAG 577D2E0AFB8C1058A77589ADB8AE651BD0375E493CFA1E08B1518690B4E29B3E
+// LINT_TAG B18EA482885317E0586ED182CBC05D80D2344E65B776C40749AF3AA20E563827
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -578,7 +578,7 @@ public class InspectionService {
         }
 
         // loading serial numbers
-        List<SerialDTO> serialDTOList = getIpTransectList(ipRec.getBusinessUnit(), ipRec.getIpsn());
+        List<SerialDTO> serialDTOList = getIpTransectList(ipRec.getBusinessUnit(), ipRec.getIpsn(), ipRec.getWorkOrder());
         response.setSerialList( serialDTOList );
 
         if(serialDTOList.isEmpty()) { //If non serialed
@@ -671,8 +671,8 @@ public class InspectionService {
         return response;
     }
 
-    public List<SerialDTO> getIpTransectList(String bu, Long ipsn) {
-        List<Object[]> ipTransactionListObject = transactionDAO.getTransectionList( bu, ipsn );
+    public List<SerialDTO> getIpTransectList(String bu, Long ipsn, String workOrder) {
+        List<Object[]> ipTransactionListObject = transactionDAO.getTransectionList( bu, ipsn, workOrder );
         List<SerialDTO> serialDTOList = new ArrayList<>();
         for ( Object queryObject[] : ipTransactionListObject ) {
             Nonconform nonconform = null;

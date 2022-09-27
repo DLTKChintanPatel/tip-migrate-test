@@ -1,4 +1,4 @@
-// LINT_TAG 7D14E47016D4B968198389D7FB037EB3D787C7936F2BD7055B273D690B55828
+// LINT_TAG 8E60496819790E9BD85D5BEA89EBFDFC4ED4813305D84CBD3BF6C3BD77390EA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,7 +66,7 @@ public class AgentLogDAO {
 		sql.append("  and SERVICE_TYPE = :serviceType ");
 		sql.append("  and PROCESS_TYPE = :processType ");
 		sql.append("  and AGENT_TYPE = :agentType ");
-		sql.append(" order by D.AGENT_LOG_DETAIL_ID DESC, H.LOG_ID DESC, D.LOG_DATE DESC ");
+		sql.append(" order by  H.LOG_ID DESC, D.LOG_DATE DESC ");
         if(skipRows == null) {
             skipRows = 0L;
         }
