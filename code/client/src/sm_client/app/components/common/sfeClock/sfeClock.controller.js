@@ -1663,12 +1663,23 @@ class SFEClockController extends ComponentController {
     applyFilterToSfeClockData() {
         if (this.fromAppHeader) {
             if (this.currentWorkOrderChargesOnly) {
-                this.sfeClockGridData = this.sfeClockGridOldData.filter(row =>  this.sfeDomain.selectedWorkOrderData.workOrder === row.workOrder );
+                this.sfeClockGridData = this.sfeClockGridOldData.filter(row =>  this.sfeDomain.selectedWorkOrderData.workOrder === row.workOrder || this.isNonLaborRecord(row) );
             } else {
                 this.sfeClockGridData = lodash.cloneDeep(this.sfeClockGridOldData);
             }
             let gridInstance = getGridInstance(this.sfeClockGridContainer);
             gridInstance.refresh();
+        }
+    }
+
+    isNonLaborRecord(row) {
+        switch(row.timeChargeType) {
+            case "B":
+            case "U":
+            case "M":
+                return true;
+            default:
+                return false;
         }
     }
 
