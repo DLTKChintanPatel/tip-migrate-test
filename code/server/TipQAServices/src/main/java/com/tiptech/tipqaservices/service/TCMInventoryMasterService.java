@@ -1,4 +1,4 @@
-// LINT_TAG 43F214D7D21BB5BAEE0F182A09770890E9104E9E27BEB338BA039456CC996A98
+// LINT_TAG 6220377D6444C8EC9D99B13FBBEA9A1FEC2E82DF2CE43E2A8DC6395CC8721B3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1694,7 +1694,12 @@ public class TCMInventoryMasterService {
         sql.add("LEFT JOIN RI_PO_LINE_ITEM ON (")
                 .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
                 .add("AND")
-                .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE)");
+                .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE")
+                .add("AND")
+                .add("RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM")
+                .add("AND")
+                .add("RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :businessUnitList )")
+                .add(" ) ");
 
         sql.add("LEFT JOIN TCM_INV_STAT ON (")
                 .add("TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS")
@@ -1908,7 +1913,7 @@ public class TCMInventoryMasterService {
 
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         logger.debug("Inv Date: "+ request.getDateOfInventory());
-        String dateOfInventory = ((inventoryDate == null) ? "-" : df.format(getTimeZoneConvertedDate(inventoryDate)));
+        String dateOfInventory = ((inventoryDate == null) ? "-" : df.format(inventoryDate));
         label.setDateOfInventory(dateOfInventory);
         label.setContainer(StringHelper.isNullorEmpty(request.getContainer()) ? "-" : request.getContainer());
         label.setDescription(StringHelper.isNullorEmpty(request.getDescription()) ? "-" : request.getDescription());
