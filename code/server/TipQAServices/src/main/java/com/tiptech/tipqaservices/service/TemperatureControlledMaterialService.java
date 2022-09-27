@@ -1,4 +1,4 @@
-// LINT_TAG 4B56F91D38EB46997044C25D118B8FCC4DE9671E7F52D672E4208D4EFEAA77AA
+// LINT_TAG 40B8EB38923828849B07D59FFD8A7B1233969A461479A5E5A364105018010A0C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -376,7 +376,13 @@ public class TemperatureControlledMaterialService {
         }
         return response;
     }
-
+    public void updateShelfLifeWipExpirationDate(TcmInventory inventoryRecord, Date addDate) {
+        if (isNull(inventoryRecord.getShelfLifeWipExpirationDate()) && "T".equals(inventoryRecord.getContainerOpened())
+                && inventoryRecord.getShelfLifeDaysWip() != null && inventoryRecord.getShelfLifeDaysWip() > 0L) {
+            Date newShelfLifeWipExpirationDate = dateUtils.addDay(addDate, inventoryRecord.getShelfLifeDaysWip().intValue());
+            inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
+        }
+    }
     public TcmTransactionSnListResponseDTO saveTcmTransactionOutRecord(GetInventoryRecordForTransactionOutResponseDTO req) throws SQLException {
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
@@ -402,22 +408,22 @@ public class TemperatureControlledMaterialService {
                     if ("F".equals(inventoryRecord.getContainerOpened()) && "T".equals(req.getContainerTransacCB())) {
                         inventoryRecord.setContainerOpened("T");
                         inventoryRecord.setDateContainerOpened(dateUtils.getCurrentUTCDate());
-                        String inventoryRecordPartNumber = temperatureControlledMaterialDAO.getPartNum(inventoryRecord.getPoLine(), inventoryRecord.getPoNumber(), inventoryRecord.getPoReleaseNum(), inventoryRecord.getBusinessUnit());
-                        if (inventoryRecordPartNumber != null && inventoryRecord.getShelfLifeDaysWip() != null && inventoryRecord.getShelfLifeDaysWip() > 0L) {
-                            Date newShelfLifeExpirationDate = dateUtils.addDay(inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
+                        if(isNull(inventoryRecord.getShelfLifeExpirationDate()) ) {
+                            String inventoryRecordPartNumber = temperatureControlledMaterialDAO.getPartNum(inventoryRecord.getPoLine(), inventoryRecord.getPoNumber(), inventoryRecord.getPoReleaseNum(), inventoryRecord.getBusinessUnit());
 
-                            if (newShelfLifeExpirationDate.compareTo(inventoryRecord.getShelfLifeExpirationDate()) < 0) {
-                                inventoryRecord.setShelfLifeExpirationDate(newShelfLifeExpirationDate);
+                            if (inventoryRecordPartNumber != null && inventoryRecord.getShelfLifeDaysWip() != null && inventoryRecord.getShelfLifeDaysWip() > 0L) {
+                                Date newShelfLifeExpirationDate = dateUtils.addDay(inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
+
+                                if (newShelfLifeExpirationDate.compareTo(inventoryRecord.getShelfLifeExpirationDate()) < 0) {
+                                    inventoryRecord.setShelfLifeExpirationDate(newShelfLifeExpirationDate);
+                                }
                             }
-                        }
 
+                        }
                     }
 
-                    if ("T".equals(inventoryRecord.getContainerOpened())
-                            && inventoryRecord.getShelfLifeDaysWip() != null
-                            && inventoryRecord.getDateContainerOpened() != null && inventoryRecord.getShelfLifeDaysWip() > 0L) {
-                        Date newShelfLifeWipExpirationDate = dateUtils.addDay(inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
-                        inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
+                    if (inventoryRecord.getDateContainerOpened() != null) {
+                        updateShelfLifeWipExpirationDate(inventoryRecord, inventoryRecord.getDateContainerOpened());
                     }
                     TcmTransaction transactionRecord = new TcmTransaction();
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
@@ -426,7 +432,7 @@ public class TemperatureControlledMaterialService {
                     inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
                     BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn","remainingRoomMinutes", "workOrder");
                     if(transactionInRecord != null) {
-                        BeanUtils.copyProperties(transactionInRecord, transactionRecord, "transactionSn", "workOrder", "partNumber");
+                        BeanUtils.copyProperties(transactionInRecord, transactionRecord, "transactionSn", "workOrder", "partNumber", "shelfLifeExpirationDate", "shelfLifeWipExpirationDate");
                     }
                     transactionRecord.setInventoryStatus(req.getInventoryStatus());
                     transactionRecord.setRevisedBy(req.getLoginId());
@@ -759,9 +765,8 @@ public class TemperatureControlledMaterialService {
 
                     if (canOverride && record.getShelfLifeWipExpDate() != null) {
                         inventoryRecord.setShelfLifeWipExpirationDate(record.getShelfLifeWipExpDate());
-                    } else if("T".equals(inventoryRecord.getContainerOpened()) && inventoryRecord.getShelfLifeDaysWip() != null && inventoryRecord.getShelfLifeDaysWip() > 0L) {
-                        Date newShelfLifeWipExpirationDate = dateUtils.addDay( dateUtils.getCurrentUTCDate(), inventoryRecord.getShelfLifeDaysWip().intValue());
-                        inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
+                    } else {
+                        updateShelfLifeWipExpirationDate(inventoryRecord, dateUtils.getCurrentUTCDate());
                     }
 
                     TcmTransaction transactionOutRecord = new TcmTransaction();
