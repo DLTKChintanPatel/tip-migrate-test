@@ -16199,84 +16199,84 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.serializedGroupOpVerified = true;
                     }
 
-                    this.verifyOpCodeAndFetchValidStepsListForGroupCreation(this.domain.groupManagementWoGridData[0].operationCode, false)
-                        .then(() => {
-                            if (this.domain.customElementDtoList.length == 0) {
-                                let requestDtoList = [];
-                                let dbCallSkippeIdx = [];
-                                let i = 0;
-                                this.domain.groupManagementWoGridData.forEach(record => {
-                                    this.domain.customElementDtoList.push([]);
-                                    this.domain.instructionDataList.push({});
-                                    if ( record  && (record.manufacturingPlanRequired != "T"  || (record.planNumber
+                    // this.verifyOpCodeAndFetchValidStepsListForGroupCreation(this.domain.groupManagementWoGridData[0].operationCode, false)
+                    //     .then(() => {
+                    if (this.domain.customElementDtoList.length == 0) {
+                        let requestDtoList = [];
+                        let dbCallSkippeIdx = [];
+                        let i = 0;
+                        this.domain.groupManagementWoGridData.forEach(record => {
+                            this.domain.customElementDtoList.push([]);
+                            this.domain.instructionDataList.push({});
+                            if ( record  && (record.manufacturingPlanRequired != "T"  || (record.planNumber
                                         && record.planRevision))) {
-                                        let params = {
-                                            "operationCode":        record.operationCode,
-                                            "partNumber":           record.partNumber,
-                                            "partRevision":         record.partRevision,
-                                            "workOrder":            record.workOrder,
-                                            "stepOrder":            record.stepOrder,
-                                            "subStepOrder":         record.stepOrderSub,
-                                            "routeCode":            record.templateRouterCodeUsed,
-                                            "routeNumber":          record.templateRouteNumberUsed,
-                                            "businessUnit":         this.userData.businessUnit,
-                                            'planNumber':           record.planNumber ? record.planNumber : null,
-                                            'planRevision':         record.planRevision ? record.planRevision : null,
-                                            'isFromSFEInstruction': true,
-                                            "opcodeRevision":       record.opcodeRevision,
-                                            "gOperationPk":         record.gOperationPk,
-                                        };
-                                        requestDtoList.push(params);
-                                    } else {
-                                        dbCallSkippeIdx.push(i);
-                                    }
-                                    i++;
-                                });
-                                let reqParam = {
-                                    "requestDTOs":  requestDtoList,
-                                    "businessUnit": this.userData.businessUnit
+                                let params = {
+                                    "operationCode":        record.operationCode,
+                                    "partNumber":           record.partNumber,
+                                    "partRevision":         record.partRevision,
+                                    "workOrder":            record.workOrder,
+                                    "stepOrder":            record.stepOrder,
+                                    "subStepOrder":         record.stepOrderSub,
+                                    "routeCode":            record.templateRouterCodeUsed,
+                                    "routeNumber":          record.templateRouteNumberUsed,
+                                    "businessUnit":         this.userData.businessUnit,
+                                    'planNumber':           record.planNumber ? record.planNumber : null,
+                                    'planRevision':         record.planRevision ? record.planRevision : null,
+                                    'isFromSFEInstruction': true,
+                                    "opcodeRevision":       record.opcodeRevision,
+                                    "gOperationPk":         record.gOperationPk,
                                 };
-                                this.dataService.getSfeInstructionDataForGroupManagement(reqParam).then(data => {
-                                    if (data.data.message) {
-                                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                                        angular.element('#sfeWarningMess').modal('show');
-                                    } else {
-                                        if (data.data.customElementsAssociatedToTheGroupOp) {
-                                            this.domain.customElementsAssociatedToTheGroupOp = data.data.customElementsAssociatedToTheGroupOp;
-                                        }
-                                        if (data.data.responseDTOList && data.data.responseDTOList.length > 0) {
-                                            let idx = 0;
-                                            data.data.responseDTOList.forEach(response => {
-                                                if (!dbCallSkippeIdx.includes(idx)) {
-                                                    this.domain.instructionDataList[idx] = response;
-                                                    let instData = [];
-                                                    this.domain.groupManagementWoGridData[idx].enableCustomDataCapture = false;
-                                                    if (response.instructionData && response.instructionData.length > 0) {
-                                                        response.instructionData.forEach(inst => {
-                                                            let data = {};
-                                                            if (inst.customElementsData && inst.customElementsData.length > 0) {
-                                                                data.elements = inst.customElementsData;
-                                                            }
-                                                            if (inst.customRecordDetail) {
-                                                                data.customRecordDetail = inst.customRecordDetail;
-                                                            }
-                                                            instData.push(data);
-                                                        });
-                                                    }
-                                                    this.domain.customElementDtoList[idx] = instData;
-                                                }
-                                                idx++;
-                                            });
-                                            this.domain.groupInfoSet = true;
-                                            this.setGroupInfo();
-                                        }
-                                    }
-                                });
+                                requestDtoList.push(params);
                             } else {
-                                let dataGrid = getGridInstance(this.domain.sfeGroupManagementWoGridContainer);
-                                dataGrid.selectRows(this.domain.selectedGroupManagementWoTabListingRow, false);
+                                dbCallSkippeIdx.push(i);
+                            }
+                            i++;
+                        });
+                        let reqParam = {
+                            "requestDTOs":  requestDtoList,
+                            "businessUnit": this.userData.businessUnit
+                        };
+                        this.dataService.getSfeInstructionDataForGroupManagement(reqParam).then(data => {
+                            if (data.data.message) {
+                                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                                angular.element('#sfeWarningMess').modal('show');
+                            } else {
+                                if (data.data.customElementsAssociatedToTheGroupOp) {
+                                    this.domain.customElementsAssociatedToTheGroupOp = data.data.customElementsAssociatedToTheGroupOp;
+                                }
+                                if (data.data.responseDTOList && data.data.responseDTOList.length > 0) {
+                                    let idx = 0;
+                                    data.data.responseDTOList.forEach(response => {
+                                        if (!dbCallSkippeIdx.includes(idx)) {
+                                            this.domain.instructionDataList[idx] = response;
+                                            let instData = [];
+                                            this.domain.groupManagementWoGridData[idx].enableCustomDataCapture = false;
+                                            if (response.instructionData && response.instructionData.length > 0) {
+                                                response.instructionData.forEach(inst => {
+                                                    let data = {};
+                                                    if (inst.customElementsData && inst.customElementsData.length > 0) {
+                                                        data.elements = inst.customElementsData;
+                                                    }
+                                                    if (inst.customRecordDetail) {
+                                                        data.customRecordDetail = inst.customRecordDetail;
+                                                    }
+                                                    instData.push(data);
+                                                });
+                                            }
+                                            this.domain.customElementDtoList[idx] = instData;
+                                        }
+                                        idx++;
+                                    });
+                                    this.domain.groupInfoSet = true;
+                                    this.setGroupInfo();
+                                }
                             }
                         });
+                    } else {
+                        let dataGrid = getGridInstance(this.domain.sfeGroupManagementWoGridContainer);
+                        dataGrid.selectRows(this.domain.selectedGroupManagementWoTabListingRow, false);
+                    }
+                    // });
                 }
             });
         }
