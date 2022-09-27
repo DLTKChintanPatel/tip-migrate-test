@@ -1,4 +1,4 @@
-// LINT_TAG E762D1E3846C7CF5B5E34CDB5AA311E3FE0C5DE85C9A62CE3FEE7B716C9BE032
+// LINT_TAG 1B235BE9BD29A025C81D4DC6E7DD3D83233916E4E256575BAC2CC7908130078E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3061,6 +3061,7 @@ class IpInspectResultController extends IpInspectController {
         let params = {
             "serialNum":  selectedRow.serialNum,
             "partNumber": selectedRow.partNumber,
+            "workOrder":  this.domain.inspectDetails.workOrder.workOrder,
             "snSetup":    this.snSetup,
             "snPwadmin":  this.snPwadmin,
             "lotCode":    selectedRow.lotCode,

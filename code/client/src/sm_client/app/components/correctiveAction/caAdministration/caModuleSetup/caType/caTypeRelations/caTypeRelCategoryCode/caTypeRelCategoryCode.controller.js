@@ -1,4 +1,4 @@
-// LINT_TAG AD48A2DCFC2CADF02F679AC63986A24DF9BF4AEE5995853F4E17D6E58B5DA0EB
+// LINT_TAG 5F8C33EF002DD00A96BF1BD00C1752C342881DD5DC39ADCC40D37B478D369911
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -45,7 +45,7 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsCategoryCodeRelations182 && this.userData.menuAccessMap.CAtsCategoryCodeRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord) {
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;

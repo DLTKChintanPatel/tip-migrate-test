@@ -697,7 +697,7 @@
                             <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-hide="vm.domain.shopDataOpenedFromGroupManagement" ng-disabled="vm.shopDataBatchCreateDisabled()"
                              ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelCustomElementsData(vm.domain.selectedGroupManagementWoTabListingRow, vm.domain.customElementsAssociatedToTheGroupOp)" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
                     <div class = "row" ng-hide="!vm.domain.shopDataOpenedFromGroupManagement">
