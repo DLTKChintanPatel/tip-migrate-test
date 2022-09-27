@@ -2903,6 +2903,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.shopDataInfo.stepOrderDesc = groupManagementInfo.stepOrderDesc;
             this.domain.shopDataInfo.stepOrderSub = groupManagementInfo.stepOrderSub;
             this.domain.shopDataInfo.operationCode = groupManagementInfo.operationCode;
+            this.domain.shopDataInfo.groupNumber = groupManagementInfo.groupNumber;
         } else {
             this.domain.shopDataInfo.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
             this.domain.shopDataInfo.stepOrderDesc = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc;
@@ -8155,7 +8156,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.editCustomDataRow = {};
                 this.pieceLevelDataToDelete = [];
                 let promise1 = this.loadCustomElements(groupManagementInfo, customDTO);
-                let promise2 = this.getBatchInfo();
+                let promise2 = this.getBatchInfo(groupManagementInfo);
                 Promise.all([ promise1, promise2 ]).then(data => {
                     this.getSavedElementsData(null, groupManagementInfo);
                     this.loadUILayout(groupManagementInfo);
@@ -14424,7 +14425,7 @@ class ShopFloorExecutionController extends ComponentController {
                     let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.selectedWorkOrderData.orderQty;
                     this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.workOrderSerialNumbers
                         && this.domain.workOrderSerialNumbers.length < orderQty;
-                    this.updateAlreadySetWorkOrderData(this.domain.selectedWoHasLessSerialThanOrderQty);
+                    this.updateAlreadySetWorkOrderData(this.domain.selectedWoHasLessSerialThanOrderQty, groupManagementInfo);
 
                     this.domain.scrapStatusBySerial = {};
                     for (let key in data.data.gSerialAssignList) {
@@ -21303,13 +21304,15 @@ class ShopFloorExecutionController extends ComponentController {
         return true;
     }
 
-    updateAlreadySetWorkOrderData(selectedWoHasLessSerialThanOrderQty) {
-        let alreadySetWorkOrderData = this.dataService.getSelectedWorkOrderData();
-        alreadySetWorkOrderData.selectedWoHasLessSerialThanOrderQty = selectedWoHasLessSerialThanOrderQty;
-        alreadySetWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder = () => {
-            return this.domain.getPreventionMessageForLessSerialOnAWorkOrder();
-        };
-        this.dataService.setSelectedWorkOrderData(alreadySetWorkOrderData);
+    updateAlreadySetWorkOrderData(selectedWoHasLessSerialThanOrderQty, groupManagementInfo) {
+        if (!groupManagementInfo) {
+            let alreadySetWorkOrderData = this.dataService.getSelectedWorkOrderData();
+            alreadySetWorkOrderData.selectedWoHasLessSerialThanOrderQty = selectedWoHasLessSerialThanOrderQty;
+            alreadySetWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder = () => {
+                return this.domain.getPreventionMessageForLessSerialOnAWorkOrder();
+            };
+            this.dataService.setSelectedWorkOrderData(alreadySetWorkOrderData);
+        }
     }
 
     getIsStepAlreadyReversedFromComplete(groupManagementInfo) {
@@ -21381,13 +21384,13 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.selectedOperationRecordForGroupCreation = data.operationRecord;
             this.domain.groupCreationStepsCandidateDetailInfo = data.stepsInfoList;
             this.domain.validStepsCandidateForGroupCreate = this.domain.groupCreationStepsCandidateDetailInfo.map(record => record.workOrderOperationStep);
-            this.domain.serialNumToSerialPkForGroupCreation = {};
+            //this.domain.serialNumToSerialPkForGroupCreation = {};
         }
     }
 
     preventNonHostStepLaborCharging() {
         return (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
-        && this.domain.currentOperationInfo.woOperationStepRecord.fromHost != 'T');
+        && (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.fromHost != 'T'));
     }
 }
 

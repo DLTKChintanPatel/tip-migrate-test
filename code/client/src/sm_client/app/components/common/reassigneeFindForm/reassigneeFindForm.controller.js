@@ -124,8 +124,6 @@ class ReassigneeFindFormController {
             if (parentScope.approvalGroupFindFormGridClickCancel) {
                 parentScope.approvalGroupFindFormGridClickCancel();
             }
-        } else if (this.userData.restrictSupplier) {
-            angular.element('#reassignModel').modal('hide');
         } else {
             angular.element('#reassignModel').modal('show');
         }
@@ -323,7 +321,7 @@ class ReassigneeFindFormController {
             {
                 "alignment":    'center',
                 "dataField":    'apprGrp',
-                "caption":      lang.APPR_GRP,
+                "caption":      lang.APPROVAL_GROUP,
                 "cellTemplate": (container, options) => {
                     if (options.data.apprGrp) {
                         container.append(`${options.data.apprGrp} `);
@@ -719,9 +717,6 @@ class ReassigneeFindFormController {
                     this.newWhoResp = assigneeRowData.loginId;
                 }
             }
-            if (this.userData.restrictSupplier) {
-                angular.element('#reassignModel').modal('hide');
-            }
             if (fromModuleScreen.startsWith("QB-")) {
                 parentScope.approvalGroupFindFormGridClickOK(multiResults);
                 return;
@@ -824,14 +819,6 @@ class ReassigneeFindFormController {
                     parentScope.reassignPersonGroup(this.newWhoResp);
                 } else if (fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
-                } else if (this.userData.restrictSupplier) {
-                    angular.element('#findAssigneeModel').modal('hide');
-                    angular.element('#reassignModel').modal('hide');
-                    if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
-                        this.getAppIds();
-                    } else {
-                        this.reassign();
-                    }
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;

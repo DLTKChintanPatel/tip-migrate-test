@@ -1,4 +1,4 @@
-// LINT_TAG DD9A7588FA02CA502AB2F9EBD784B2126AC69254031E68F3F65B3D1C66B6437D
+// LINT_TAG 1B235BE9BD29A025C81D4DC6E7DD3D83233916E4E256575BAC2CC7908130078E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3061,6 +3061,7 @@ class IpInspectResultController extends IpInspectController {
         let params = {
             "serialNum":  selectedRow.serialNum,
             "partNumber": selectedRow.partNumber,
+            "workOrder":  this.domain.inspectDetails.workOrder.workOrder,
             "snSetup":    this.snSetup,
             "snPwadmin":  this.snPwadmin,
             "lotCode":    selectedRow.lotCode,
@@ -3139,11 +3140,11 @@ class IpInspectResultController extends IpInspectController {
                 this.tccData.quantity = selectedRows[key].quantity ? selectedRows[key].quantity : 1;
             }
         }
-        this.tccData.lotCode = selectedRows[0].lotCode;
+        this.tccData.lotCode = lodash.toUpper(selectedRows[0].lotCode);
         this.tccData.serialListToSkipValidation = [];
-        this.tccData.dateCode = selectedRows[0].dateCode;
-        this.tccData.heatCode = selectedRows[0].heatCode;
-        this.tccData.traceCode = selectedRows[0].traceCode;
+        this.tccData.dateCode = lodash.toUpper(selectedRows[0].dateCode);
+        this.tccData.heatCode = lodash.toUpper(selectedRows[0].heatCode);
+        this.tccData.traceCode = lodash.toUpper(selectedRows[0].traceCode);
         this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
