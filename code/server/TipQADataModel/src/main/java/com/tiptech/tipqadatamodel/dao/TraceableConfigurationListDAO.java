@@ -1,4 +1,4 @@
-// LINT_TAG 5DF559E0399339EE1F5566646C479847172630500BF794C5EBC037610E04FB78
+// LINT_TAG 8C9AF3F53EA6953947003743F2073AB7C0364A90643937759034EADF01CA846A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -561,16 +561,16 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
 
         if(!isNullorEmpty(lotCode)) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+            sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_LOT_CODE) = UPPER(:lotCode)) ");
         }
         if(!isNullorEmpty(dateCode)) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE = :dateCode ");
+            sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_DATE_CODE) = UPPER(:dateCode)) ");
         }
         if(!isNullorEmpty(heatCode)) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :heatCode ");
+            sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_HEAT_CODE) = UPPER(:heatCode)) ");
         }
         if(!isNullorEmpty(traceCode)) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE = :traceCode ");
+            sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_TRACE_CODE) = UPPER(:traceCode)) ");
         }
 
         Session session = sessionFactory.getCurrentSession();
@@ -1083,7 +1083,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append(this.getSnUpperLevelQuery());
         sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
         sql.append(" AND SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
-        sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+        sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_LOT_CODE) = UPPER(:lotCode)) ");
         if(isNullorEmpty(rStatus)) {
             sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
         } else {
@@ -1125,16 +1125,16 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             }
 
             if (!isNullorEmpty(request.getLotCode())) {
-                sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+                sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_LOT_CODE) = UPPER(:lotCode)) ");
             }
             if (!isNullorEmpty(request.getDateCode())) {
-                sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE = :dateCode ");
+                sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_DATE_CODE) = UPPER(:dateCode)) ");
             }
             if (!isNullorEmpty(request.getTraceCode())) {
-                sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE = :traceCode ");
+                sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_TRACE_CODE) = UPPER(:traceCode)) ");
             }
             if (!isNullorEmpty(request.getHeatCode())) {
-                sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :heatCode ");
+                sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_HEAT_CODE) = UPPER(:heatCode)) ");
             }
             if (!isNullorEmpty(request.getReceiverNumber())) {
                 sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :receiverNumber ");

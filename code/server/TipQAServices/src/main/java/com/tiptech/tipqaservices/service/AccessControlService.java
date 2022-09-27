@@ -644,7 +644,8 @@ public class AccessControlService {
                 if(isValid) {
                     PersonnelIdFindFormResponseListDTO personnelList = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, null, request.getLoginid(), null,
                             null, null, null, null, null, null, null, null, null);
-                    if(!isNull(personnelList.getPersonnelIdList()) && personnelList.getPersonnelIdList().size() > 0  && !isNullorEmpty(request.getCurrentBusinessUnit().getDeptNum()) &&
+                    if(!isNull(personnelList.getPersonnelIdList()) && personnelList.getPersonnelIdList().size() > 0  &&
+                            !isNull(request.getCurrentBusinessUnit()) && !isNullorEmpty(request.getCurrentBusinessUnit().getDeptNum()) &&
                             !request.getCurrentBusinessUnit().getDeptNum().equals(personnelList.getPersonnelIdList().get(0).getDeptNum()) ) {
                         this.saveTmPersonnelRelatedData(personnelList, session, request.getCurrentBusinessUnit().getDeptNum());
                     }
