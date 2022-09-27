@@ -329,7 +329,7 @@ public class CaTypeService {
         if(request.isIsNew()) {
             newCaApprovalsRecord.setCaApprovalsPk(0);
             newCaApprovalsRecord.setBusinessUnit(request.getCaTypeApprGroupRelRecord().getBusinessUnit());
-            if(caTypeDAO.getCaTypeApprGroupRel(request.getCaTypeApprGroupRelRecord().getCaType(), request.getCaTypeApprGroupRelRecord().getGroupId(), businessUnits) != null) {
+            if(!isNull(caTypeDAO.getCaTypeApprGroupRel(request.getCaTypeApprGroupRelRecord().getCaType(), request.getCaTypeApprGroupRelRecord().getGroupId(), businessUnits))) {
                 response.setMessage("DUPLICATE_CA_TYPE_TO_APPR_GROUP_REL");
                 return response;
             }

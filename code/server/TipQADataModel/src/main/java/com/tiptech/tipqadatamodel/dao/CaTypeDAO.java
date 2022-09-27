@@ -446,7 +446,7 @@ public class CaTypeDAO extends BaseDAO {
         criteria.orderBy(builder.asc(caApprovalsRoot.get("asmntOrder")));
         
         List<CaTypeApprGroupRelDTO> queryList  = session.createQuery(criteria).getResultList();
-        CaTypeApprGroupRelDTO response = new CaTypeApprGroupRelDTO();
+        CaTypeApprGroupRelDTO response = null;
 
         if(!queryList.isEmpty()) {
             response = queryList.stream().filter(x -> x.getBusinessUnit().equals(businessUnits.get(0))).findFirst().orElse(null);
