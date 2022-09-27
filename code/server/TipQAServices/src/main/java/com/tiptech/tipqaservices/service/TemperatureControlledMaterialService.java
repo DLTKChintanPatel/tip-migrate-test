@@ -1,4 +1,4 @@
-// LINT_TAG 4B56F91D38EB46997044C25D118B8FCC4DE9671E7F52D672E4208D4EFEAA77AA
+// LINT_TAG 7009306D3D06DA14518C785CCE171FBC60051C5B88BAB1DC3D6A04AB6E4788FE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -80,6 +80,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
@@ -230,7 +231,6 @@ public class TemperatureControlledMaterialService {
                 response.setMessage("PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER");
             }
         } else {
-            TcmTransaction tcmTransaction = new TcmTransaction();
             for (IMInventoryTransactionRecordDTO record : inventoryRecordList) { // only one record
                 List<TCMInventoryStatus> tcmInventoryStatusList = tcmInventoryStatusDAO.getInventoryStatusByStatusList(record.getInventoryStatus(), withParentBuList);
                 TCMInventoryStatus tcmInventoryStatusRecord = null;
@@ -238,13 +238,6 @@ public class TemperatureControlledMaterialService {
                     tcmInventoryStatusRecord = tcmInventoryStatusList.get(0);
                 }
                 
-                if(!isNull(record.getTransactionSn())) {
-                    tcmTransaction = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(record.getTransactionSn().longValue(), withParentBuList);
-                    if (!isNull(tcmTransaction)) {
-                        record.setLocationCode(tcmTransaction.getLocationCode());
-                        record.setStockRoomLocation(tcmTransaction.getStockRoomLocation());
-                    }
-                }
                 // ignore validation for bad Material Allocation data.
                 if (!"WorkOrder".equals(req.getTransactionType()) || ( "WorkOrder".equals(req.getTransactionType()) && (record.getTransactionSn() != null && record.getTransactionSn() != 0))) {
 
@@ -584,11 +577,19 @@ public class TemperatureControlledMaterialService {
                 response.setMessage("PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER");
             }
         } else {
+            TcmTransaction tcmTransaction = new TcmTransaction();
             for (IMInventoryTransactionRecordDTO record : inventoryRecordList) { // only one record
                 List<TCMInventoryStatus> tcmInventoryStatusList = tcmInventoryStatusDAO.getInventoryStatusByStatusList(record.getInventoryStatus(), withParentBuList);
                 TCMInventoryStatus tcmInventoryStatusRecord = null;
                 if(tcmInventoryStatusList != null && !tcmInventoryStatusList.isEmpty())  {
                     tcmInventoryStatusRecord = tcmInventoryStatusList.get(0);
+                }
+
+                if(!isNull(record.getTransactionSn())) {
+                    tcmTransaction = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(record.getTransactionSn().longValue(), Arrays.asList(req.getBusinessUnit()));
+                    if (!isNull(tcmTransaction)) {
+                        record.setStockRoomLocation(tcmTransaction.getStockRoomLocation());
+                    }
                 }
                 // ignore validation for bad Material Allocation data.
                 if (!"WorkOrder".equals(req.getTransactionType()) || ( "WorkOrder".equals(req.getTransactionType()) && (record.getTransactionSn() != null && record.getTransactionSn() != 0))) {
