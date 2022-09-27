@@ -1,4 +1,4 @@
-// LINT_TAG EC522BBBB35060AADEDBF8E9147CF92AC8CFC34A43080E50864D44316D4D38CF
+// LINT_TAG F62BF0E71381F4493B45EF25CED41612EAD238387215B2F55D2205EED20F5ED3
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -174,6 +174,10 @@ class InventoryMasterController extends ComponentController {
                         .map(row => row.title)
                         .sort();
                     self.domain.allInventoryStatusListForChangeStatus = this.domain.allInventoryStatusList
+                        .map(row => row.title)
+                        .sort();
+                    self.domain.outStatusListForChangeStatus = this.domain.allInventoryStatusList
+                        .filter(row => row.status == this.enums.INVENTORY_STATUS_TYPES.OUT)
                         .map(row => row.title)
                         .sort();
                 }
