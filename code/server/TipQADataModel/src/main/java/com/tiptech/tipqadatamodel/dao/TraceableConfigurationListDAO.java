@@ -1,4 +1,4 @@
-// LINT_TAG 8C9AF3F53EA6953947003743F2073AB7C0364A90643937759034EADF01CA846A
+// LINT_TAG BD9039D7FD8F4BE04921033DEBC43A2A06B138738C6F0608A7130B52C1D8D323
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -548,11 +548,14 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     }
 
     public SnUpperLevelDTO getTraceableConfigurationByReceiverNumberOrOtherCodes(String ulReceiverNumber, String businessUnit, List<String> businessUnitList, String rStatus,
-                                                                                 String lotCode, String dateCode, String heatCode, String traceCode) throws Exception{
+                                                                                 String lotCode, String dateCode, String heatCode, String traceCode, String workOrder) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
         if(!isNullorEmpty(ulReceiverNumber)) {
             sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :ulReceiverNumber ");
+        }
+        if(!isNullorEmpty(workOrder)) {
+            sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
         }
         if(isNullorEmpty(rStatus)) {
             sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
@@ -579,6 +582,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(ulReceiverNumber)) {
             query.setParameter("ulReceiverNumber", ulReceiverNumber);
+        }
+        if(!isNullorEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
         }
         if(!isNullorEmpty(rStatus)) {
             query.setParameter("rStatus", rStatus);
@@ -850,7 +856,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         List<SerialDTO> assignedTransects = null;
         if(requestDTO.getIpsn() != null) {
-            assignedTransects = getIpTransectList(requestDTO.getBusinessUnit(), requestDTO.getIpsn());
+            assignedTransects = getIpTransectList(requestDTO.getBusinessUnit(), requestDTO.getIpsn(), requestDTO.getWorkOrder());
         }
         responseDTO.setAssignedTransectionList(assignedTransects);
         responseDTO.setSnUpperLevelList(snUpperLevelList);
@@ -860,8 +866,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 
     }
 
-    public List<SerialDTO> getIpTransectList(String bu, Long ipsn) {
-        List<Object[]> ipTransactionListObject = transactionDAO.getTransectionList( bu, ipsn );
+    public List<SerialDTO> getIpTransectList(String bu, Long ipsn, String workOrder) {
+        List<Object[]> ipTransactionListObject = transactionDAO.getTransectionList( bu, ipsn, workOrder );
         List<SerialDTO> serialDTOList = new ArrayList<>();
         for ( Object queryObject[] : ipTransactionListObject ) {
             SerialDTO serialDTO = new SerialDTO(queryObject, null);
