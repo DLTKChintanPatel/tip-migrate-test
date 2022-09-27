@@ -56,6 +56,7 @@ public class ViewTransactionDTO {
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date coolerExpirationDate;
     private String workOrder;
+    private String locationCode;
     
     //RI_PO_LINE_ITEM
     private String supplier;
@@ -137,6 +138,7 @@ public class ViewTransactionDTO {
         this.revisedBy = (String) element[i++];
         this.roomTemperatureExpirationDate = (Date) element[i++];
         this.workOrder = (String)element[i++];
+        this.locationCode = (String)element[i++];
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }

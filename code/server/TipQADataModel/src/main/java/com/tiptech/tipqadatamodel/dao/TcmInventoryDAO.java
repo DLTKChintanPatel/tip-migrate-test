@@ -1004,7 +1004,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.DATE_REVISED, ");
         sql.append("        TCM_TRANSACTION.REVISED_BY, ");
         sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
-        sql.append("        TCM_TRANSACTION.WORK_ORDER \n");
+        sql.append("        TCM_TRANSACTION.WORK_ORDER, \n");
+        sql.append("        TCM_TRANSACTION.LOCATION_CODE \n");
 
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
