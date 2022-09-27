@@ -1,4 +1,4 @@
-// LINT_TAG 3E3E4992A0A6A92B2977F0874D903D6B44127FFEA55EE18B65C80488D66C886F
+// LINT_TAG 7EB83C06328EF32E7787C2474D2A0410B948DE7494B5797250794B5A17F2971C
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1776,19 +1776,6 @@ class TcDetailController extends TraceableConfigurationController {
                         angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                     }
                 } );
-            } else if ( this.stateParams && this.stateParams.workOrder && this.stateParams.partNumber ) {
-                let params = {
-                    "workOrder":    this.stateParams.workOrder,
-                    "partNumber":   this.stateParams.partNumber,
-                    "businessUnit": this.userData.businessUnit
-                };
-                let self = this;
-                return this.getTcDetailData( params ).then( message => {
-                    if ( message ) {
-                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
-                        angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-                    }
-                } );
             } else if ( this.stateParams && (this.stateParams.receiverNumber || this.stateParams.ipsn)) {
                 let params = {
                     "serialNumber":   this.stateParams.serialNum,
@@ -1798,8 +1785,22 @@ class TcDetailController extends TraceableConfigurationController {
                     "heatCode":       this.stateParams.heatCode,
                     "partNumber":     this.stateParams.partNumber,
                     "receiverNumber": this.stateParams.receiverNumber,
+                    "workOrder":      this.stateParams.workOrder,
                     "ipsn":           this.stateParams.ipsn,
                     "businessUnit":   this.userData.businessUnit
+                };
+                let self = this;
+                return this.getTcDetailData( params ).then( message => {
+                    if ( message ) {
+                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                        angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                    }
+                } );
+            } else if ( this.stateParams && this.stateParams.workOrder && this.stateParams.partNumber ) {
+                let params = {
+                    "workOrder":    this.stateParams.workOrder,
+                    "partNumber":   this.stateParams.partNumber,
+                    "businessUnit": this.userData.businessUnit
                 };
                 let self = this;
                 return this.getTcDetailData( params ).then( message => {

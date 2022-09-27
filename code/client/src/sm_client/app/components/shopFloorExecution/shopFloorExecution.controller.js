@@ -8156,7 +8156,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.editCustomDataRow = {};
                 this.pieceLevelDataToDelete = [];
                 let promise1 = this.loadCustomElements(groupManagementInfo, customDTO);
-                let promise2 = this.getBatchInfo();
+                let promise2 = this.getBatchInfo(groupManagementInfo);
                 Promise.all([ promise1, promise2 ]).then(data => {
                     this.getSavedElementsData(null, groupManagementInfo);
                     this.loadUILayout(groupManagementInfo);
@@ -21384,7 +21384,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.selectedOperationRecordForGroupCreation = data.operationRecord;
             this.domain.groupCreationStepsCandidateDetailInfo = data.stepsInfoList;
             this.domain.validStepsCandidateForGroupCreate = this.domain.groupCreationStepsCandidateDetailInfo.map(record => record.workOrderOperationStep);
-            this.domain.serialNumToSerialPkForGroupCreation = {};
+            //this.domain.serialNumToSerialPkForGroupCreation = {};
         }
     }
 
