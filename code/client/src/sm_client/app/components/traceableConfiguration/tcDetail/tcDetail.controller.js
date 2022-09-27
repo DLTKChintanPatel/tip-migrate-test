@@ -1,4 +1,4 @@
-// LINT_TAG 7EB83C06328EF32E7787C2474D2A0410B948DE7494B5797250794B5A17F2971C
+// LINT_TAG 50426D03ECF29065385ED4C0296EDCA408D9A5537A88C94610123D771057584B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1984,6 +1984,13 @@ class TcDetailController extends TraceableConfigurationController {
             } );
             self.snUpperLevel = data.snUpperLevel;
 
+            self.domain.partList = [];
+            self.domain.partList.push({
+                "partNo":   self.snUpperLevel.ulPartNumber,
+                "ulsn":     self.snUpperLevel.ulsn,
+                "ulRev":    self.snUpperLevel.ulRev,
+                "partDesc": self.snUpperLevel.partDescription
+            });
             self.configurationComplete = self.snUpperLevel.isConfigComplete == 'T';
             self.userCanEditLower = !self.isScreenViewOnly && !self.configurationComplete && this.snUpperLevel.rstatus != 'D';
             self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;

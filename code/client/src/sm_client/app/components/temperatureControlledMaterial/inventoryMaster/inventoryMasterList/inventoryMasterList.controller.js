@@ -1,4 +1,4 @@
-// LINT_TAG 2541F975BD9602F6210B3AAAC8B523CF2C60F4437FB7B963ADE398A5C0D209F8
+// LINT_TAG A13FF33918667F2ECF62EDD1C5FA9F770E9A16BAAD800BD7F95B3003DA33B506
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -412,7 +412,7 @@ class InventoryMasterListController extends InventoryMasterController {
         if (this.validateAllStatusTypeEqual(this.selectedRowsDataForMassUpdate)) {
             let outStatus = this.selectedRowsDataForMassUpdate.filter(row => row.statusType == "OUT");
             if (outStatus.length > 0) {
-                this.domain.inventoryStatusListForChangeStatus = this.domain.allInventoryStatusListForChangeStatus;
+                this.domain.inventoryStatusListForChangeStatus = this.domain.outStatusListForChangeStatus;
             } else {
                 this.domain.inventoryStatusListForChangeStatus = this.domain.statusListForChangeStatus;
             }
