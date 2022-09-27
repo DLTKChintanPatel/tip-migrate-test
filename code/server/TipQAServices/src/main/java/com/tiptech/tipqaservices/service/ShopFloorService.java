@@ -7937,7 +7937,8 @@ public class ShopFloorService {
         ExternalClockDataResponseDTO response = new ExternalClockDataResponseDTO();
         List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInData(loginId, userInfo.getBusinessUnit(),
                 sfePwadmin != null ? sfePwadmin.getAllowViewAllWorkOrderTime() : "F");
-        List<SfeClockRetDTO> sfeClockData = sfeClockDAO.getSfeClockDataForCurrentLoggedInUser(loginId, userInfo.getBusinessUnit());
+        List<SfeClockRetDTO> sfeClockData = sfeClockDAO.getSfeClockDataForCurrentLoggedInUser(loginId, userInfo.getBusinessUnit(),
+                sfePwadmin != null ? sfePwadmin.getAllowViewAllWorkOrderTime() : "F");
         response.setExternalClockData(externalClockData);
         response.setSfeClockData(sfeClockData);
         return response;

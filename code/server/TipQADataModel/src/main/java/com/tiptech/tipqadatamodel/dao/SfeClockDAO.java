@@ -498,10 +498,12 @@ public class SfeClockDAO extends BaseDAO {
         return queryList(ExternalClockData.class, conditions);
     }
 
-    public List<SfeClockRetDTO> getSfeClockDataForCurrentLoggedInUser(String loginId, String businessUnit) {
+    public List<SfeClockRetDTO> getSfeClockDataForCurrentLoggedInUser(String loginId, String businessUnit, String allTimeCharges) {
         List<SfeClockRetDTO> sfeClockData = new ArrayList<>();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        if("F".equals(allTimeCharges)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "transactType", "I"));
         List<SfeClock> allClockData = queryList(SfeClock.class, conditions);
@@ -535,11 +537,19 @@ public class SfeClockDAO extends BaseDAO {
                         "AND sfe.WORK_ORDER=:workOrder)\n" +
                         "AND SFE_CLOCK.TRANSACT_TYPE= 'I'");
 
+//                if("F".equals(allTimeCharges)) {
+//                    sql.append("AND sfe.LOGINID=:loginId");
+//                }
+
                 Session session = sessionFactory.getCurrentSession();
                 NativeQuery query = session.createNativeQuery( sql.toString() );
                 query.setParameter("businessUnit", businessUnit);
-                query.setParameter("loginId", curLoginId);
                 query.setParameter("workOrder", workOrder);
+                query.setParameter("loginId", curLoginId);
+
+//                if("F".equals(allTimeCharges)){
+//                    query.setParameter("loginId", curLoginId);
+//                }
 
                 List<Object[]> resultList = query.getResultList();
                 for(Object[] element : resultList) {
