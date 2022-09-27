@@ -1,4 +1,4 @@
-// LINT_TAG EAD9B08AD2E35EB62D561E231355C2D35BFB43421A4DF1E8475FECA6BC2DFE03
+// LINT_TAG EEEA0C38F737B1639B193E0DA18CA1A2F48EE67AFAB0C4214FCEB8A56B696BCF
 'use strict';
 
 import $log from 'hlog';
@@ -34,7 +34,7 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
     setEditingAccess() {
         if (this.userData.menuAccessMap.CMfrmCmType1135 && this.userData.menuAccessMap.CMfrmCmType1135.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
-                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
             } else {
                 this.relationIsScreenReadOnly = true;
             }

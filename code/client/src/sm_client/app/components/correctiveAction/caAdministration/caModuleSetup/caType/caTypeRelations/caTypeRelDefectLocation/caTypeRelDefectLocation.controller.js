@@ -1,4 +1,4 @@
-// LINT_TAG 2F37C195213C1139C3E182C848EB25BD21D84F81881B40F2ACA6F6F6898B2F71
+// LINT_TAG 5FF203B81922260B7BCD644DDC665D8DED93BF8EEBAFF527906AE6DAE9696DA3
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -45,7 +45,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsDefectLocationRelations182 && this.userData.menuAccessMap.CAtsDefectLocationRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord) {
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
