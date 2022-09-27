@@ -176,6 +176,10 @@ class InventoryMasterController extends ComponentController {
                     self.domain.allInventoryStatusListForChangeStatus = this.domain.allInventoryStatusList
                         .map(row => row.title)
                         .sort();
+                    self.domain.outStatusListForChangeStatus = this.domain.allInventoryStatusList
+                        .filter(row => row.status == this.enums.INVENTORY_STATUS_TYPES.OUT)
+                        .map(row => row.title)
+                        .sort();
                 }
             });
     }
