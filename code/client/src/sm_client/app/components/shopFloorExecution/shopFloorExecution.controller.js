@@ -1,4 +1,4 @@
-// LINT_TAG CD4FF9E94603640B2B8C023BAF3268D188A09986B040278CDCD931CAE71663F2
+// LINT_TAG C535B2226769EA3C8AA42916C9EED48687A8ED5D727E0AC369F011D19EC01C29
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16159,6 +16159,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.stopLoginId =  this.vari[0].STOP_LOGIN_ID + " ";
         this.domain.stopDateTime = this.vari[0].STOP_DATE_TIME + " ";
 
+        //preparing for adding additional row
+        this.initializeOrResetSerializedGroupcreationValues();
+
         if (!this.objectIsEmpty(this.domain.currentlySelectedGroupManagementRow)) {
             let params = {
                 "groupNumber":  this.domain.currentlySelectedGroupManagementRow.groupNumber,
@@ -16173,6 +16176,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.groupNoteText = this.domain.groupManagementWoGridData[0].groupNoteText;
                     this.groupNoteAttachSettings.businessUnit = this.domain.groupManagementWoGridData[0].businessUnit;
                     this.groupNoteAttachSettings.attachmentGrp = this.domain.groupManagementWoGridData[0].groupNoteAttachGrp;
+                    this.domain.opCodeForGroup = this.domain.groupManagementWoGridData[0].operationCode;
 
                     if (this.domain.groupManagementWoGridData[0].serialNum) {
                         this.domain.serializedGroup = true;
@@ -16199,8 +16203,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.serializedGroupOpVerified = true;
                     }
 
-                    // this.verifyOpCodeAndFetchValidStepsListForGroupCreation(this.domain.groupManagementWoGridData[0].operationCode, false)
-                    //     .then(() => {
+                    this.verifyOpCodeAndFetchValidStepsListForGroupCreation(this.domain.groupManagementWoGridData[0].operationCode, false);
                     if (this.domain.customElementDtoList.length == 0) {
                         let requestDtoList = [];
                         let dbCallSkippeIdx = [];
@@ -16685,7 +16688,7 @@ class ShopFloorExecutionController extends ComponentController {
                 disableNew = false;
             }
         }
-        return !this.domain.serializedGroup || disableNew;
+        return !this.domain.serializedGroup || disableNew || this.disableStartGroup();
     }
 
     disableGroupNavFirst(param) {
@@ -19026,7 +19029,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.groupManagementWoTabListingSelectedIdx = this.domain.groupManagementWoGridData.length - 1;
         this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
         let dataGrid = getGridInstance(this.domain.sfeGroupManagementWoGridContainer);
-        dataGrid.selectRows(this.domain.selectedGroupManagementWoTabListingRow, false);
+        dataGrid.refresh();
+        dataGrid.selectRowsByIndexes(this.domain.groupManagementWoTabListingSelectedIdx);
     }
 
     cancelGroupMangementWoGridChanges() {
@@ -21382,7 +21386,7 @@ class ShopFloorExecutionController extends ComponentController {
     setValuesForGroupManagementCreation(data) {
         if (!this.isNullOrUndefined(data)) {
             this.domain.selectedOperationRecordForGroupCreation = data.operationRecord;
-            this.domain.groupCreationStepsCandidateDetailInfo = data.stepsInfoList;
+            this.domain.groupCreationStepsCandidateDetailInfo = lodash.size(data.stepsInfoList) > 0 ? data.stepsInfoList : [];
             this.domain.validStepsCandidateForGroupCreate = this.domain.groupCreationStepsCandidateDetailInfo.map(record => record.workOrderOperationStep);
             //this.domain.serialNumToSerialPkForGroupCreation = {};
         }
