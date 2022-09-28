@@ -112,13 +112,13 @@
                                 <input id="lineQty" type="text" validateNumber class="form-control input-sm" [(ngModel)]="newNcLines[0].lineQty" [ngClass]="{'required-field': redBorder['lineQty']}" (ngModelChange)="setChanged()" min="0"/>
                             </div>
                             <div class="col-sm-6" style="padding: 0;">
-                                <label >{{lang.DEFECT_QTY}}</label><span ng-show="typeCode.forceDefectQty == 'T'" class="required">*</span>
+                                <label >{{lang.DEFECT_QTY}}</label><span *ngIf="typeCode.forceDefectQty == 'T'" class="required">*</span>
                                 <input id="defectQty" type="text" validateNumber class="form-control input-sm" [(ngModel)]="newNcLines[0].defectQty" [ngClass]="{'required-field': redBorder['defectQty']}" (ngModelChange)="setChanged()" min="0"/>
                             </div>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-6"  ng-hide="typeCode.woValidate == 'D'">
+                        <div class="col-md-2 col-sm-6"  *ngIf="!(typeCode.woValidate == 'D')">
                             <label >{{lang.WORK_ORDER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -134,7 +134,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3 col-sm-9" ng-hide="typeCode.pnValidate == 'D'">
+                        <div class="col-md-3 col-sm-9" *ngIf="!(typeCode.pnValidate == 'D')">
                             <label >{{lang.PART_NUMBER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -150,11 +150,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-1 col-sm-3" ng-hide="typeCode.pnValidate == 'D'">
-                            <label >{{lang.PART_REVISION}}</label><span ng-show="typeCode.forcePartRevision == 'T'" class="required">*</span>
+                        <div class="col-md-1 col-sm-3" *ngIf="!(typeCode.pnValidate == 'D')">
+                            <label >{{lang.PART_REVISION}}</label><span *ngIf="typeCode.forcePartRevision == 'T'" class="required">*</span>
                             <input id="ncPnRev" maxlength = "20" type="text" class="form-control input-sm" [(ngModel)]="newNc.ncPnRev" [ngClass]="{'required-field': redBorder['ncPnRev']}" (ngModelChange)="setChanged()" name="ncPnRev" autocomplete="off"/>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.contractValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.contractValidate == 'D')">
                             <label >{{lang.CONTRACT}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -167,7 +167,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.projectValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.projectValidate == 'D')">
                             <label >{{lang.PROJECT}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -180,26 +180,25 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.priorityValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.priorityValidate == 'D')">
                             <label >{{lang.PRIORITY_RATING}}</label>
                             <input id="ncPriority" type="text" class="form-control input-sm" [(ngModel)]="newNc.ncPriority" [ngClass]="{'required-field': redBorder['ncPriority']}" (ngModelChange)="setChanged()" name="ncPriority" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-sm-12" >
-                            <label >{{lang.SUMMARY}}</label><span ng-show="typeCode.forceNcSummary == 'T'" class="required">*</span>
+                            <label >{{lang.SUMMARY}}</label><span *ngIf="typeCode.forceNcSummary == 'T'" class="required">*</span>
                             <input id="ncSummary" type="text" maxlength="255" class="form-control input-sm" [(ngModel)]="newNc.ncSummary" [ngClass]="{'required-field': redBorder['ncSummary']}" (ngModelChange)="setChanged()" name="ncSummary" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.customerNumberValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.customerNumberValidate == 'D')">
                             <label >{{lang.CUSTOMER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
                                         <input id="customerNumber" type="text" class="form-control input-sm " list="customerNumberMRUList" [(ngModel)]="newNc.customerNumber" [ngClass]="{'required-field': redBorder['customerNumber']}" (ngModelChange)="setChanged()" name="customerNumber" autocomplete="off"/>
                                         <datalist id="customerNumberMRUList">
-                                            <!-- <option ng-repeat="customerNumberMRUData in customerNumberMRUValues" value="{{customerNumberMRUData}}"></option> -->
                                             <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" [value]="customerNumberMRUData"></option>
                                         </datalist>
                                     </div>
@@ -209,24 +208,23 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.lotNumValidate == 'D'">
-                            <label >{{lang.LOT_CODE}}</label><span ng-show="typeCode.forceLotCode == 'T'" class="required">*</span>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.lotNumValidate == 'D')">
+                            <label >{{lang.LOT_CODE}}</label><span *ngIf="typeCode.forceLotCode == 'T'" class="required">*</span>
                             <input id="lotNumber" type="text" class="form-control input-sm" [(ngModel)]="newNc.lotNumber" [ngClass]="{'required-field': redBorder['lotNumber']}" (ngModelChange)="setChanged()" name="lotNumber" autocomplete="off"/>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.enditemSnValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.enditemSnValidate == 'D')">
                             <label >{{lang.END_ITEM_SN}}</label>
                             <input id="ncEndItemSn" type="text" class="form-control input-sm" [(ngModel)]="newNc.ncEndItemSn" [ngClass]="{'required-field': redBorder['ncEndItemSn']}" (ngModelChange)="setChanged()" name="ncEndItemSn" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-6"ng-hide="typeCode.rNmbrValidate == 'D'">
+                        <div class="col-md-2 col-sm-6"*ngIf="!(typeCode.rNmbrValidate == 'D')">
                             <label >{{lang.RECEIVER_NUMBER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
                                         <input id="ncRecNum" type="text" class="form-control input-sm " list="receiverNumberMRUList" [(ngModel)]="newNc.ncRecNum" [ngClass]="{'required-field': redBorder['ncRecNum']}" (ngModelChange)="setChanged()" name="ncRecNum" autocomplete="off"/>
                                         <datalist id="receiverNumberMRUList">
-                                            <!-- <option ng-repeat="receiverNumberMRUData in receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option> -->
                                             <option *ngFor="let receiverNumberMRUData of receiverNumberMRUValues" [value]="receiverNumberMRUData"></option>
                                         </datalist>
                                     </div>
@@ -236,7 +234,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.poNumberValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.poNumberValidate == 'D')">
                             <label >{{lang.PO}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -249,11 +247,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.poNumberValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.poNumberValidate == 'D')">
                             <label >{{lang.PO_LINE_NUMBER}}</label>
                             <input id="ncLn" type="text" class="form-control input-sm" [(ngModel)]="newNc.ncLn" [ngClass]="{'required-field': redBorder['ncLn']}" (ngModelChange)="setChanged()" name="ncLn" autocomplete="off"/>
                         </div>
-                        <div class="col-md-6 col-sm-12" ng-hide="typeCode.locationValidate == 'D'">
+                        <div class="col-md-6 col-sm-12" *ngIf="!(typeCode.locationValidate == 'D')">
                             <label >{{lang.LOCATION_CODE}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -267,7 +265,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row" ng-hide="typeCode.binLocationValidate == 'D'">
+                    <div class="row" *ngIf="!(typeCode.binLocationValidate == 'D')">
                         <div class="col-md-6 col-sm-12" >
                         </div>
                         <div class="col-md-6 col-sm-12" >
@@ -285,14 +283,13 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-7" ng-hide="typeCode.wcValidate == 'D'">
+                        <div class="col-md-2 col-sm-7" *ngIf="!(typeCode.wcValidate == 'D')">
                             <label >{{lang.WORK_CENTER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
                                         <input id="workCenter" type="text" class="form-control input-sm " list="workCenterMRUList" [(ngModel)]="newNc.workCenter" [ngClass]="{'required-field': redBorder['workCenter']}" (ngModelChange)="changeWorkOrder()" name="workCenter" autocomplete="off"/>
                                         <datalist id="workCenterMRUList">
-                                            <!-- <option ng-repeat="workCenterMRUData in workCenterMRUValues" value="{{workCenterMRUData}}"></option> -->
                                             <option *ngFor="let workCenterMRUData of workCenterMRUValues" [value]="workCenterMRUData"></option>
                                         </datalist>
                                     </div>
@@ -302,7 +299,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-7" ng-hide="typeCode.wcValidate == 'D'">
+                        <div class="col-md-2 col-sm-7" *ngIf="!(typeCode.wcValidate == 'D')">
                             <label >{{lang.WORK_CENTER_DESCRIPTION}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -312,7 +309,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.factryCdValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.factryCdValidate == 'D')">
                             <label >{{lang.FACTORY_CODE}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -330,7 +327,7 @@
                             <input id="ncLotQty" type="text" validateNumber class="form-control input-sm" [(ngModel)]="newNc.ncLotQty" [ngClass]="{'required-field': redBorder['ncLotQty']}" (ngModelChange)="setChanged()" min="0" />
                         </div>
                         <div class="col-md-2 col-sm-6" >
-                            <label >{{lang.QUANTITY_INSPECTED}}</label><span ng-show="typeCode.forceInspectQty == 'T'" class="required">*</span>
+                            <label >{{lang.QUANTITY_INSPECTED}}</label><span *ngIf="typeCode.forceInspectQty == 'T'" class="required">*</span>
                             <input id="ncQtyInsp" type="text" validateNumber class="form-control input-sm" [(ngModel)]="newNc.ncQtyInsp" [ngClass]="{'required-field': redBorder['ncQtyInsp']}" (ngModelChange)="setChanged()" min="0"/>
                         </div>
                         <div class="col-md-2 col-sm-6" >
@@ -339,7 +336,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.operValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.operValidate == 'D')">
                             <label >{{lang.OPERATION}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -352,7 +349,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.mfgValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.mfgValidate == 'D')">
                             <label >{{lang.MANUFACTURER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -365,14 +362,13 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3 col-sm-9" ng-hide="typeCode.snValidate == 'D'">
+                        <div class="col-md-3 col-sm-9" *ngIf="!(typeCode.snValidate == 'D')">
                             <label >{{lang.SUPPLIER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
                                         <input id="ncSupplier" type="text" class="form-control input-sm " list="supplierMRUList" [(ngModel)]="newNc.ncSupplier" [ngClass]="{'required-field': redBorder['ncSupplier']}" (ngModelChange)="setChanged()" name="ncSupplier" autocomplete="off"/>
                                         <datalist id="supplierMRUList">
-                                            <!-- <option ng-repeat="supplierMRUData in supplierMRUValues" value="{{supplierMRUData}}"></option> -->
                                             <option *ngFor="let supplierMRUData of supplierMRUValues" [value]="supplierMRUData"></option>
                                         </datalist>
                                     </div>
@@ -382,21 +378,21 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.supplierPartValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.supplierPartValidate == 'D')">
                             <label >{{lang.SUPPLIER_PART_NUMBER}}</label>
                             <input id="ncSupPn" type="text" class="form-control input-sm" [(ngModel)]="newNc.ncSupPn" [ngClass]="{'required-field': redBorder['ncSupPn']}" (ngModelChange)="setChanged()" name="ncSupPn" autocomplete="off"/>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.drawingNumValidate == 'D'">
-                            <label >{{lang.DRAWING_NUMBER}}</label><span ng-show="typeCode.forceDrawingNum == 'T'" class="required">*</span>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.drawingNumValidate == 'D')">
+                            <label >{{lang.DRAWING_NUMBER}}</label><span *ngIf="typeCode.forceDrawingNum == 'T'" class="required">*</span>
                             <input id="ncDrawNum" type="text" maxlength="30" class="form-control input-sm" [(ngModel)]="newNc.ncDrawNum" [ngClass]="{'required-field': redBorder['ncDrawNum']}" (ngModelChange)="setChanged()" name="ncDrawNum" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.drawingRevValidate == 'D'">
-                            <label >{{lang.DRAWING_REVISION}}</label><span ng-show="typeCode.forceDrawingRev == 'T'" class="required">*</span>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.drawingRevValidate == 'D')">
+                            <label >{{lang.DRAWING_REVISION}}</label><span *ngIf="typeCode.forceDrawingRev == 'T'" class="required">*</span>
                             <input id="ncDrawRev" type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="newNc.ncDrawRev" [ngClass]="{'required-field': redBorder['ncDrawRev']}" (ngModelChange)="setChanged()" name="ncDrawRev" autocomplete="off"/>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.programValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.programValidate == 'D')">
                             <label >{{lang.PROGRAM_CODE}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -409,7 +405,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.processValidate == 'D'">
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.processValidate == 'D')">
                             <label >{{lang.PROCESS_CODE}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
@@ -422,8 +418,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="typeCode.refDocValidate == 'D'">
-                            <label >{{lang.REFERENCE_DOCUMENT}}</label><span ng-show="typeCode.forceReferenceDoc == 'T'" class="required">*</span>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode.refDocValidate == 'D')">
+                            <label >{{lang.REFERENCE_DOCUMENT}}</label><span *ngIf="typeCode.forceReferenceDoc == 'T'" class="required">*</span>
                             <input id="ncReferenceDoc" type="text" validateNumber class="form-control input-sm" [(ngModel)]="newNc.ncReferenceDoc" [ngClass]="{'required-field': redBorder['ncReferenceDoc']}" (ngModelChange)="setChanged()"/>
                         </div>
                     </div>

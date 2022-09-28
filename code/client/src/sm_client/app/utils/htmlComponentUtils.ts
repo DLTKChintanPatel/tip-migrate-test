@@ -78,3 +78,38 @@ export function removeNegativeTabIndexFromExistingModals() {
         tabIndexedElements.attr('tabindex', -1);
     }
 }
+
+export function openTabFunction(evt, idName, specificTab?, specificTabLinks?) {
+    console.log(evt, idName);
+    if (!document.getElementById(idName + "Tab") || !document.getElementById(idName + "Tab").className.includes("disabled")) {
+        var i, tabcontent, tablinks;
+        if(specificTab) {
+            tabcontent = document.getElementsByClassName(specificTab);
+        } else {
+            tabcontent = document.getElementsByClassName("tabcontent");
+        }
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+        if (specificTabLinks) {
+            tablinks = document.getElementsByClassName(specificTabLinks);
+        }
+        if (!specificTabLinks || tablinks == null || tablinks.length == 0) {
+            tablinks = document.getElementsByClassName("tablinks");
+        }
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+            tablinks[i].className = tablinks[i].className.replace("active", "");
+            tablinks[i].style.height = "";
+        }
+        document.getElementById(idName).style.display = "block";
+
+        $("#" + idName + "Tab").css("height", "40px");
+        $("#" + idName + "Tab").addClass("active");
+
+        evt.target.style.height = "40px";
+        if (evt.currentTarget) {
+            evt.currentTarget.className += " active";
+        }
+    }
+}

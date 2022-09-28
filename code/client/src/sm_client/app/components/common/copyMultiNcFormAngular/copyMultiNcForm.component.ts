@@ -14,7 +14,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { makeModalResizableAndDraggable, showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { makeModalResizableAndDraggable, showModal, hideModal, openTabFunction } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { frmtDateToDate, dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -45,10 +45,8 @@ import { ProgramFindFormComponent } from "../findFormAngular/programFindForm/pro
 import { ContractFindFormComponent } from "../findFormAngular/contractFindForm/contractFindForm.component";
 import { ReceiverFindFormComponent } from "../findFormAngular/receiverFindForm/receiverFindForm.component";
 import { SupplierFindFormComponent } from "../findFormAngular/supplierFindForm/supplierFindForm.component";
-import { CommodityFindFormComponent } from "../findFormAngular/commodityFindForm/commodityFindForm.component";
 import { CustomerFindFormComponent } from "../findFormAngular/customerFindForm/customerFindForm.component";
 import { ManufacturerFindFormComponent } from "../findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
-import { PartCriticalityFindFormComponent } from "../findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import { PoNumberFindFormComponent } from "../findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { ProcessFindFormComponent } from "../findFormAngular/processFindForm/processFindForm.component";
 import { BinLocationFindFormComponent } from '../findFormAngular/binLocationFindForm/binLocationFindForm.component';
@@ -1979,5 +1977,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     openTab(event, displayName, tabName) {
         $log.info("openTan");
         // TODO: openTab function is in app.html
+        openTabFunction(event, displayName, tabName);
     }
 }
