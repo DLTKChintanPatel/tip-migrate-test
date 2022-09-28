@@ -68,6 +68,7 @@ import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManu
 import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/findSupplierRecordDataDTO.model';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'tip-copy-multi-nc-form',
@@ -86,35 +87,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     thisScope: CopyMultiNcFormComponent;
     fromModuleScreen: string;
     enums: Enums;
-    @ViewChild('copyMultiNcModal') copyMultiNcModal: ElementRef;
-    @ViewChild('copyMultiNcWarningMess') copyMultiNcWarningMess: ElementRef;
-    @ViewChild('copy_Entry') copyEntry: ElementRef;
-    @ViewChild('copyMultiNcYesNoWarnMess') copyMultiNcYesNoWarnMess: ElementRef;
-    @ViewChild('purchasingDetailModal2') purchasingDetailModal2: ElementRef;
-    @ViewChild('copyMultiNcListGrid') copyMultiNcListGrid: GridComponent;
-    @ViewChild('copyMultiNcListLineGrid') copyMultiNcListLineGrid: GridComponent;
-    @ViewChild('purchasingDetailGrid') purchasingDetailGrid: GridComponent;
-    @ViewChild("descriptionEditor") descriptionEditor: DxHtmlEditorComponent;
-    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
-    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
-    @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
-    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
-    @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent;
-    @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent: WorkOrderFindFormComponent;
-    @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
-    @ViewChild(WorkCenterFindFormComponent) workCenterFindFormComponent: WorkCenterFindFormComponent;
-    @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
-    @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
-    @ViewChild(ReceiverFindFormComponent) receiverFindFormComponent: ReceiverFindFormComponent;
-    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
-    @ViewChild(CommodityFindFormComponent) commodityFindFormComponent: CommodityFindFormComponent;
-    @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
-    @ViewChild(ManufacturerFindFormComponent) manufacturerFindFormComponent: ManufacturerFindFormComponent;
-    @ViewChild(PartCriticalityFindFormComponent) partCriticalityFindFormComponent: PartCriticalityFindFormComponent;
-    @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent: PoNumberFindFormComponent;
-    @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent;
-    @ViewChild(BinLocationFindFormComponent) binLocationFindFormComponent: BinLocationFindFormComponent;
-
     cmnfMainGrid: any;
     cmnfLineGrid: any;
     copyMultiNcListGridContainer: string;
@@ -168,15 +140,85 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     cmnfCurrentLines: any;
     purchasingDetailsData: PurchasingDetailReceipt[];
     operationFindFormParams: any;
-
-
-    // @ViewChild('approvalLoginIds') approvalLoginIds: ElementRef;
-    // @ViewChild('documentsListGrid') documentsListGrid: GridComponent;
-    // @ViewChild("actionHistTextEditor") actionHistTextEditorComponent: DxHtmlEditorComponent;
+    @ViewChild('copyMultiNcModal') copyMultiNcModal: ElementRef;
+    @ViewChild('copyMultiNcWarningMess') copyMultiNcWarningMess: ElementRef;
+    @ViewChild('copy_Entry') copyEntry: ElementRef;
+    @ViewChild('copyMultiNcYesNoWarnMess') copyMultiNcYesNoWarnMess: ElementRef;
+    @ViewChild('purchasingDetailModal2') purchasingDetailModal2: ElementRef;
+    @ViewChild('copyMultiNcListGrid') copyMultiNcListGrid: GridComponent;
+    @ViewChild('copyMultiNcListLineGrid') copyMultiNcListLineGrid: GridComponent;
+    @ViewChild('purchasingDetailGrid') purchasingDetailGrid: GridComponent;
+    @ViewChild("descriptionEditor") descriptionEditor: DxHtmlEditorComponent;
+    loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormComponentInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindFormComponent.componentSetter(element);
+    }
+    partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormComponentInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindFormComponent.componentSetter(element);
+    }
+    factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+    @ViewChild(FactoryFindFormComponent) set factoryFindFormComponentInit(element: FactoryFindFormComponent) {
+        this.factoryFindFormComponent.componentSetter(element);
+    }
+    locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    @ViewChild(LocationFindFormComponent) set locationFindFormComponentInit(element: LocationFindFormComponent) {
+        this.locationFindFormComponent.componentSetter(element);
+    }
+    projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    @ViewChild(ProjectFindFormComponent) set projectFindFormComponentInit(element: ProjectFindFormComponent) {
+        this.projectFindFormComponent.componentSetter(element);
+    }
+    workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormComponentInit(element: WorkOrderFindFormComponent) {
+        this.workOrderFindFormComponent.componentSetter(element);
+    }
+    operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    @ViewChild(OperationFindFormComponent) set operationFindFormComponentInit(element: OperationFindFormComponent) {
+        this.operationFindFormComponent.componentSetter(element);
+    }
+    workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormComponentInit(element: WorkCenterFindFormComponent) {
+        this.workCenterFindFormComponent.componentSetter(element);
+    }
+    programFindFormComponent = new LazyLoadedChildHelper<ProgramFindFormComponent>();
+    @ViewChild(ProgramFindFormComponent) set programFindFormComponentInit(element: ProgramFindFormComponent) {
+        this.programFindFormComponent.componentSetter(element);
+    }
+    contractFindFormComponent = new LazyLoadedChildHelper<ContractFindFormComponent>();
+    @ViewChild(ContractFindFormComponent) set contractFindFormComponentInit(element: ContractFindFormComponent) {
+        this.contractFindFormComponent.componentSetter(element);
+    }
+    receiverFindFormComponent = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
+    @ViewChild(ReceiverFindFormComponent) set receiverFindFormComponentInit(element: ReceiverFindFormComponent) {
+        this.receiverFindFormComponent.componentSetter(element);
+    }
+    supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormComponentInit(element: SupplierFindFormComponent) {
+        this.supplierFindFormComponent.componentSetter(element);
+    }
+    customerFindFormComponent = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    @ViewChild(CustomerFindFormComponent) set customerFindFormComponentInit(element: CustomerFindFormComponent) {
+        this.customerFindFormComponent.componentSetter(element);
+    }
+    manufacturerFindFormComponent = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
+    @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormComponentInit(element: ManufacturerFindFormComponent) {
+        this.manufacturerFindFormComponent.componentSetter(element);
+    }
+    poNumberFindFormComponent = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
+    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormComponentInit(element: PoNumberFindFormComponent) {
+        this.poNumberFindFormComponent.componentSetter(element);
+    }
+    processFindFormComponent = new LazyLoadedChildHelper<ProcessFindFormComponent>();
+    @ViewChild(ProcessFindFormComponent) set processFindFormFormComponentInit(element: ProcessFindFormComponent) {
+        this.processFindFormComponent.componentSetter(element);
+    }
+    binLocationFindFormComponent = new LazyLoadedChildHelper<BinLocationFindFormComponent>();
+    @ViewChild(BinLocationFindFormComponent) set binLocationFindFormComponentInit(element: BinLocationFindFormComponent) {
+        this.binLocationFindFormComponent.componentSetter(element);
+    }
 
     constructor(private tipSharedService: TipSharedService) {
-        $log.info("CopyMultiNcFormController constructor");
-        $log.info("CopyMultiNcFormController end of constructor");
     }
 
     ngOnInit(): void {
@@ -185,7 +227,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.dataService = this.tipSharedService.dataService;
         this.angularDataService = this.tipSharedService.angularDataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.enums = new Enums();
 
@@ -220,12 +261,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         };
         this.ncDateCreat = null;
         this.dueDate = null;
-        $log.info("CopyMultiNcFormController mid constructor");
-
-        // cmnf = this;
-        //this.buildHeight();
-
-        $log.info("CopyMultiNcFormController end of constructor");
     }
 
     ngAfterViewInit(): void {
@@ -235,16 +270,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
         makeModalResizableAndDraggable(this.copyMultiNcModal.nativeElement);
     }
-
-    // buildHeight() {
-    //     try {
-    //         $log.info("buildHeight w", this.w);
-    //     } catch (e) {
-    //         $log.info("buildHeight error", e);
-    //     }
-    //     //this.pheight = "{'height': '" + (w.innerHeight - 100) + "px'}";
-    //     $log.info("pheight", this.pheight);
-    // }
 
     cmnfInitialize() {
         $log.info("cmnfInitialize");
@@ -1081,7 +1106,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 let ncList = data.ncList;
                 this.newNcList = [];
                 this.newNcListLines = new Map();
-                //angular.element('#copy_List').trigger('click');
                 for (let i = 0; i < ncList.length; i++) {
                     this.newNc = {};
                     this.loadNewNcFromDb(ncList[i]);
@@ -1099,7 +1123,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     allDone() {
-        // angular.element('#copyMultiNcModal').modal('hide');
         hideModal(this.copyMultiNcModal.nativeElement);
         this.ncCounter = 1;
         this.newNcList = [];
@@ -1131,8 +1154,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     cancelSession() {
         $log.info("cancelSession");
-        //
-        // angular.element('#copyMultiNcModal').modal('hide');
         hideModal(this.copyMultiNcModal.nativeElement);
         this.allDone();
     }
@@ -1140,12 +1161,11 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     // lookup calls
     lookupAssignedTo() {
         $log.info("lookupAssignedTo");
-        // openLoginIdFindForm(this, false);
-        // angular.element('#loginIdQuery').modal('show');
-        this.loginIdFindFormComponent.showFindForm(null, false);
+        this.loginIdFindFormComponent.loadComponent().then(element => {
+            element.showFindForm(null, false);
+        });
     }
     loginIdFindFormGridClickOK(rows: FindFormLoginIdDTO[]) {
-        // angular.element('#loginIdQuery').modal('hide');
         if (this.newNc.ncWhoResp != rows[0].loginId) {
             this.newNc.ncWhoResp = rows[0].loginId;
             this.setChanged();
@@ -1155,12 +1175,11 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupWorkOrder() {
         $log.info("lookupWorkOrder");
-        // openWorkOrderFindForm(this, null, null);
-        // angular.element('#WorkOrderFind').modal('show');
-        this.workOrderFindFormComponent.showFindForm();
+        this.workOrderFindFormComponent.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
     selectWorkOrderFind(selectedRows: SfeWorkOrderDTO[]) {
-        // angular.element('#WorkOrderFind').modal('hide');
         let selectedRow = selectedRows[0];
         this.newNc.workOrder = selectedRow.workOrder;
         this.newNc.ncPn = selectedRow.partNumber;
@@ -1190,11 +1209,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupPartNumber() {
         $log.info("lookupPartNumber");
-        // openPartNumberFindForm(this, true);
-        this.partNumberFindFormComponent.showFindForm();
+        this.partNumberFindFormComponent.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
+    
     partNumberFindFormGridClickOK(rows: GItemMaster[]) {
-        // angular.element('#partNumberQuery').modal('hide');
         if (this.newNc.ncPn != rows[0].partNumber || this.newNc.ncPnRev != rows[0].partRevision) {
             this.newNc.ncPn = rows[0].partNumber;
             this.newNc.ncPnRev = rows[0].partRevision;
@@ -1206,12 +1226,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupContract() {
         $log.info("lookupContract");
-        // openContractFindForm(this, false);
-        // angular.element('#contractQuery').modal('show');
-        this.contractFindFormComponent.showFindForm();
+        this.contractFindFormComponent.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
+    
     contractFindFormGridClickOK(rows: GProject[]) {
-        // angular.element('#contractQuery').modal('hide');
         if (this.newNc.ncContract != rows[0].contract) {
             this.newNc.ncContract = rows[0].contract;
             this.newNc.ncProject = rows[0].project;
@@ -1230,14 +1250,13 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "useProgramToProject": this.typeCode.useProgramToProject,
                 "programCode": this.newNc.ncProgramcode
             };
-            // openProjectFindForm(this, params, false);
-            // angular.element('#projectQuery').modal('show');
-            this.projectFindFormComponent.showFindForm(params, false);
+            this.projectFindFormComponent.loadComponent().then(element => {
+                element.showFindForm(params, false);
+            });
         }
     }
 
     projectFindFormGridClickOK(rows: GProject[]) {
-        // angular.element('#projectQuery').modal('hide');
         if (this.newNc.ncProject != rows[0].project) {
             this.newNc.ncProject = rows[0].project;
             this.newNc.ncContract = rows[0].contract;
@@ -1249,14 +1268,15 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupCustomer() {
         $log.info("lookupCustomer");
-        // openCustomerFindForm(this, 'NC');
-        // angular.element('#customerQuery').modal('show');
-        this.customerFindFormComponent.showFindForm('NC');
+        this.customerFindFormComponent.loadComponent().then(element => {
+            element.showFindForm('NC');
+        });
     }
+    
     customerFindFormGridClickOK(rows: FindFormCustomerResponseDTO[]) {
-        // angular.element('#customerQuery').modal('hide');
-        // openReceiverFindForm(this);
-        this.receiverFindFormComponent.showFindForm(this);
+        this.receiverFindFormComponent.loadComponent().then(element => {
+            element.showFindForm(this);
+        });
         if (this.newNc.customerNumber != rows[0].customer) {
             this.newNc.customerNumber = rows[0].customer;
             this.setChanged();
@@ -1266,12 +1286,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupReceiver() {
         $log.info("lookupReceiver");
-        // openReceiverFindForm(this);
-        // angular.element('#receiverQuery').modal('show');
-        this.receiverFindFormComponent.showFindForm(this);
+        this.receiverFindFormComponent.loadComponent().then(element => {
+            element.showFindForm(this);
+        });
     }
+    
     receiverFindFormGridClickOK(rows: RiRecord[]) {
-        // angular.element('#receiverQuery').modal('hide');
         let row = rows[0];
         if (this.newNc.ncRecNum != row.receiverNum) {
             this.newNc.ncRecNum = row.receiverNum;
@@ -1282,12 +1302,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupPO() {
         $log.info("lookupPO");
-        // openPoNumberFindForm(this);
-        // angular.element('#poNumberQuery').modal('show');
-        this.poNumberFindFormComponent.showFindForm(this);
+        this.poNumberFindFormComponent.loadComponent().then(element=> {
+            element.showFindForm(this);
+        });
     }
+    
     poNumberFindFormGridClickOK(rows: RiPoLineItemDTO[]) {
-        // angular.element('#poNumberQuery').modal('hide');
         if (this.newNc.ncPo != rows[0].poNumber || this.newNc.ncLn != rows[0].poLine) {
             this.newNc.ncPo = rows[0].poNumber;
             this.newNc.ncLn = rows[0].poLine;
@@ -1306,12 +1326,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             "useContractToLocation": this.typeCode.useContractToLocation,
             "contract": this.newNc.ncContract
         };
-        // openLocationFindForm(this, params, false);
-        // angular.element('#locationQuery').modal('show');
-        this.locationFindFormComponent.showFindForm(params, false);
+        this.locationFindFormComponent.loadComponent().then(element => {
+            element.showFindForm(params, false);
+        });
     }
+    
     locationFindFormGridClickOK(rows: GLocationCodes[]) {
-        // angular.element('#locationQuery').modal('hide');
         if (this.newNc.ncLocation != rows[0].locateCode) {
             this.newNc.ncLocation = rows[0].locateCode;
             this.setChanged();
@@ -1321,13 +1341,13 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupBinLocation() {
         $log.info("lookupBinLocation");
-        // openBinLocationFindForm(this);
-        // angular.element('#binLocationQuery').modal('show');
-        this.binLocationFindFormComponent.showFindForm();
+        this.binLocationFindFormComponent.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
+    
     binLocFindFormGridClickOK(rows: BinLocationDTO[]) {
         $log.info("binLocFindFormGridClickOK", rows);
-        // angular.element('#binLocationQuery').modal('show');
         if (this.newNc.binLocationCode != rows[0].binLocationCode) {
             this.newNc.binLocationCode = rows[0].binLocationCode;
             this.setChanged();
@@ -1337,12 +1357,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupWorkCenter() {
         $log.info("lookupWorkCenter");
-        // openWorkCenterFindForm(this);
-        // angular.element('#workCenterQuery').modal('show');
-        this.workCenterFindFormComponent.showFindForm();
+        this.workCenterFindFormComponent.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
+    
     workCenterFindFormGridClickOK(rows: GWorkCenter[]) {
-        // angular.element('#workCenterQuery').modal('hide');
         let row = rows[0];
         if (this.newNc.workCenter != row.workCenter) {
             this.newNc.workCenter = row.workCenter;
@@ -1354,12 +1374,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupFactory() {
         $log.info("lookupFactory");
-        // openFactoryFindForm(this, 'NC', false);
-        // angular.element('#factoryQuery').modal('show');
-        this.factoryFindFormComponent.showFindForm('NC', false);
+        this.factoryFindFormComponent.loadComponent().then(element => {
+            element.showFindForm('NC', false);
+        });
     }
+    
     factoryFindFormGridClickOK(rows: GFactoryCode[]) {
-        // angular.element('#factoryQuery').modal('hide');
         if (this.newNc.ncFactoryCode != rows[0].factoryCode) {
             this.newNc.ncFactoryCode = rows[0].factoryCode;
             this.setChanged();
@@ -1377,12 +1397,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             "useFactoryToOperation": this.typeCode.useFactoryToOperation,
             "factory": this.newNc.ncFactoryCode
         };
-        // openOperationFindForm(this, params, false);
-        // angular.element('#OperationFind').modal('show');
-        this.operationFindFormComponent.showFindForm(false);
+        this.operationFindFormComponent.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
     }
+    
     selectOperationFind(rows: GOperation[]) {
-        // angular.element('#OperationFind').modal('hide');
         if (this.newNc.operationCode != rows[0].operationCode) {
             this.newNc.operationCode = rows[0].operationCode;
             this.setChanged();
@@ -1392,12 +1412,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupManufacturer() {
         $log.info("lookupManufacturer");
-        // openManufacturerFindForm(this);
-        // angular.element('#manufacturerQuery').modal('show');
-        this.manufacturerFindFormComponent.showFindForm();
+        this.manufacturerFindFormComponent.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
+    
     manufacturerFindFormGridClickOK(rows: GManufacturer[]) {
-        // angular.element('#manufacturerQuery').modal('hide');
         if (this.newNc.manufacturer != rows[0].manufacturer) {
             this.newNc.manufacturer = rows[0].manufacturer;
             this.setChanged();
@@ -1407,12 +1427,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupSupplier() {
         $log.info("lookupSupplier");
-        // openSupplierFindForm(this);
-        // angular.element('#supplierQuery').modal('show');
-        this.supplierFindFormComponent.showFindForm(this);
+        this.supplierFindFormComponent.loadComponent().then(element => {
+            element.showFindForm(this);
+        });
     }
+    
     supplierFindFormGridClickOK(rows: FindSupplierRecordDataDTO[]) {
-        // angular.element('#supplierQuery').modal('hide');
         let row = rows[0];
         if (this.newNc.ncSupplier != row.supplierNumber) {
             this.newNc.ncSupplier = row.supplierNumber;
@@ -1433,14 +1453,13 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "useProjectToProgram": this.typeCode.useProjectToProgram,
                 "project": this.newNc.ncProject
             };
-            // openProgramFindForm(this, params, false);
-            // angular.element('#programQuery').modal('show');
-            this.programFindFormComponent.showFindForm(params, false);
+            this.programFindFormComponent.loadComponent().then(element => {
+                element.showFindForm(params, false);
+            });
         }
     }
 
     programFindFormGridClickOK(rows: GProgramCode[]) {
-        // angular.element('#programQuery').modal('hide');
         if (this.newNc.ncProgramcode != rows[0].programCode) {
             this.newNc.ncProgramcode = rows[0].programCode;
             this.setChanged();
@@ -1450,12 +1469,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     lookupProcessCode() {
         $log.info("lookupProcessCode");
-        // openProcessCodeFindForm(this);
-        // angular.element('#processCodeQuery').modal('show');
-        this.processFindFormComponent.showFindForm();
+        this.processFindFormComponent.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
+    
     processCodeFindFormGridClickOK(rows: GProcessCode[]) {
-        // angular.element('#processCodeQuery').modal('hide');
         if (this.newNc.processCode != rows[0].processCode) {
             this.newNc.processCode = rows[0].processCode;
             this.setChanged();
@@ -1472,12 +1491,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = h;
-        // gridConfig.bindingOptions = {
-        //     'dataSource': 'vm.results',
-        //     'editing.allowUpdating': false,
-        //     'editing.allowDeleting': false,
-        //     'editing.allowAdding': false,
-        // };
         gridConfig.editing = {
             'allowUpdating': false,
             'allowDeleting': false,
@@ -1507,7 +1520,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     this.cmnfCurrentLines = this.newNcListLines.get(ncsn);
                     this.newNcLines = [];
                     this.newLinesFromOld(ncsn);
-                    // this.newNcLines =
                     this.changed = false;
                     this.redBorder = {};
                     this.copyEntry.nativeElement.click();
@@ -1523,19 +1535,13 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         return gridConfig;
     }
 
-    getCopyMultiNcLineGridConfig(self) {
+    getCopyMultiNcLineGridConfig() {
         let h = Math.round((this.wh - 180) * .75 * .25);
         let gridConfig = GridComponent.getGridDefaultConfig(this.copyMultiNcListLineGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.getCopyMultiNcLineGridColumns(this.lang);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = h;
-        // gridConfig.bindingOptions = {
-        //     'dataSource': 'vm.results',
-        //     'editing.allowUpdating': false,
-        //     'editing.allowDeleting': false,
-        //     'editing.allowAdding': false,
-        // };
         gridConfig.editing = {
             'allowUpdating': false,
             'allowDeleting': false,
@@ -1554,7 +1560,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.cmnfMainGrid.refresh();
         if (!this.cmnfLineGrid) {
             if (!this.copyMultiNcListLineGridConfig) {
-                this.copyMultiNcListLineGridConfig = this.getCopyMultiNcLineGridConfig(this);
+                this.copyMultiNcListLineGridConfig = this.getCopyMultiNcLineGridConfig();
             }
             this.cmnfLineGrid = this.copyMultiNcListLineGrid.getGridInstance();
         }
@@ -1803,7 +1809,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 .pipe(map(response => response.body)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
-                        // angular.element('#warningMess').modal('show');
                         this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage),
                             this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -1834,7 +1839,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                         showModal(this.copyMultiNcWarningMess.nativeElement);
                     } else {
                         this.purchasingDetailsData = data.receipts || [];
-                        // angular.element("#purchasingDetailModal2").modal("show");
                         showModal(this.purchasingDetailModal2.nativeElement)
                         this.loadPurchasingDetailGrid();
                     }
@@ -1854,8 +1858,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.height = 300;
-        // gridConfig['stateStoring'] = initGridStateStoring(this, this.purchasingDetailGridContainer, this.purchasingDetailGenericName);
-        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.gridConfigList, this.lang);
         return gridConfig;
     }
 
@@ -1959,11 +1961,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             });
         };
         editorConfig.readOnly = false;
-        // editorConfig.bindingOptions = {
-        //     "value": 'vm.newNcLines[0].description',
-        //     "readOnly": 'false',
-        //     "disabled": 'false'
-        // };
         setHtmlConfigToComponent(this.descriptionEditor, editorConfig);
     }
 

@@ -17,12 +17,10 @@ import { ProgramFindFormModule } from "../findFormAngular/programFindForm/progra
 import { ContractFindFormModule } from "../findFormAngular/contractFindForm/contractFindForm.module";
 import { ReceiverFindFormModule } from "../findFormAngular/receiverFindForm/receiverFindForm.module";
 import { SupplierFindFormModule } from "../findFormAngular/supplierFindForm/supplierFindForm.module";
-import { CommodityFindFormModule } from "../findFormAngular/commodityFindForm/commodityFindForm.module";
 import { CustomerFindFormModule } from "../findFormAngular/customerFindForm/customerFindForm.module";
 import { ManufacturerFindFormModule } from "../findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { PartCriticalityFindFormModule } from "../findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
 import { PoNumberFindFormModule } from "../findFormAngular/poNumberFindForm/poNumberFindForm.module";
-import { ProcessFindFormModule } from "../findFormAngular/processFindForm/processFindForm.module";
 import { BinLocationFindFormModule } from "../findFormAngular/binLocationFindForm/binLocationFindForm.module";
 @NgModule({
     imports: [
@@ -45,12 +43,10 @@ import { BinLocationFindFormModule } from "../findFormAngular/binLocationFindFor
         ContractFindFormModule,
         ReceiverFindFormModule,
         SupplierFindFormModule,
-        CommodityFindFormModule,
         CustomerFindFormModule,
         ManufacturerFindFormModule,
         PartCriticalityFindFormModule,
         PoNumberFindFormModule,
-        ProcessFindFormModule,
         BinLocationFindFormModule
     ],
     declarations: [
