@@ -1,4 +1,4 @@
-// LINT_TAG A5DDA5B7B48975F5F2DEDE322F13A0778020B679D01F33AB7157EFDCC4F867D3
+// LINT_TAG 38759C7BBF170F8585F989D7D82E6449BCA99A559DD926F981600B5530BC3544
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -45,6 +45,10 @@ public class AmResult  extends DomainBase {
      private String origBusinessUnit;
      private long instAttachmentGrp;
      private long attachmentGrpTemplate;
+     private String processCode;
+     private String partGroup;
+     private String commCode;
+
 
     public AmResult() {
     }
@@ -299,9 +303,19 @@ public class AmResult  extends DomainBase {
         return attachmentGrpTemplate;
     }
 
-    public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
-        this.attachmentGrpTemplate = attachmentGrpTemplate;
-    }
+    public void setAttachmentGrpTemplate(long attachmentGrpTemplate) { this.attachmentGrpTemplate = attachmentGrpTemplate; }
+
+    public String getProcessCode() { return processCode; }
+
+    public void setProcessCode(String processCode) { this.processCode = processCode; }
+
+    public String getPartGroup() { return partGroup; }
+
+    public void setPartGroup(String partGroup) { this.partGroup = partGroup; }
+
+    public String getCommCode() { return commCode; }
+
+    public void setCommCode(String commCode) { this.commCode = commCode; }
 
     @Override
     public String toString() {
