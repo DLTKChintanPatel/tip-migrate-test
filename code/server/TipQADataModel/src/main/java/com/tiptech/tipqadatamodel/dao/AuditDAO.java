@@ -1,4 +1,4 @@
-// LINT_TAG 9E7095F193BED0491DEFBFFAF435E7675FB447A3DADBEAAFD308CD69709266E2
+// LINT_TAG B22FD68C281953EEB0C952172459DFC26FCF169A8C9716AD7F7129AC54F1374C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,9 +13,12 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToPgrp;
 import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
 import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
+import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmCriteria;
 import com.tiptech.tipqadatamodel.domain.AmObjComments;
 import com.tiptech.tipqadatamodel.domain.AmPfCodes;
+import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
@@ -4204,4 +4207,51 @@ public class AuditDAO extends BaseDAO{
         query.setParameterList("businessUnitList", businessUnitList);
         query.executeUpdate();
     }
+    public String getProcessCodeValue(String critCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmProcessToCrit.class);
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<AmProcessToCrit> criteria = cr.list();
+        if(criteria.size() > 1){
+            return "Multiple";
+        } else if (criteria.size() == 1){
+            return criteria.get(0).getProcessCode();
+        } else {
+            return null;
+        }
+
+    }
+    public String getCommodityCodValue(String critCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommToCrit.class);
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<AmCommToCrit> criteria = cr.list();
+        if(criteria.size() > 1){
+            return "Multiple";
+        } else if (criteria.size() == 1){
+            return criteria.get(0).getCommRefNum();
+        } else {
+            return null;
+        }
+
+    }
+
+    public String getPartGroupValue(String critCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmPgrpToCrit.class);
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<AmPgrpToCrit> criteria = cr.list();
+        if(criteria.size() > 1){
+            return "Multiple";
+        } else if (criteria.size() == 1){
+            return criteria.get(0).getPartGroup();
+        } else {
+            return null;
+        }
+
+    }
+
 }
