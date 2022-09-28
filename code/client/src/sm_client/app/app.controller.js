@@ -1,4 +1,4 @@
-// LINT_TAG 1E036FDAAC794E1931E846BE44DEF98A49F8F8D8486A7E5DA9CF8DD73A3D74D1
+// LINT_TAG 7F1DCAA2CE8F68A01226AD59E6D4C78E3E18BA3EDC7C97D0492344A4A098ADD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6801,11 +6801,6 @@ class AppController extends ComponentController {
             this.domain.sfePwAdmin = this.sfePwadmin;
             runMultiClock(this, true, true);
         });
-    }
-
-    preventNonHostLaborCharging() {
-        let operation = this.dataService.getCurrentOperationInfo();
-        return (operation && operation.woOperationStepRecord && operation.woOperationStepRecord.fromHost != 'T' && this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T');
     }
 
     setInfoForExternalDataSend() {

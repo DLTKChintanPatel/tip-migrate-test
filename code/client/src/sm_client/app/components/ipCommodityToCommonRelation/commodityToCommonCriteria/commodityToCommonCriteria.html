@@ -1,11 +1,11 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row ">
         <div class="col-md-8">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(!vm.domain.currentSelectedCommodityRecord || vm.relationDataEdited || vm.isScreenReadOnly || vm.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.currentSelectedCommodityRecord.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)" ng-click="vm.openCommonCriteriaForm(false)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(!vm.domain.currentSelectedCommodityRecord || vm.relationDataEdited || vm.isScreenReadOnly || vm.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.currentSelectedCommodityRecord.businessUnit)" ng-click="vm.openCommonCriteriaForm(false)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.currentSelectedCommodityRecord || vm.relationDataEdited || vm.isScreenReadOnly || vm.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.currentSelectedCommodityRecord.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.currentSelectedCommodityRecord || vm.relationDataEdited || vm.isScreenReadOnly || vm.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.currentSelectedCommodityRecord.businessUnit)"
                     ng-click="vm.addCommodityCommonCrit()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
