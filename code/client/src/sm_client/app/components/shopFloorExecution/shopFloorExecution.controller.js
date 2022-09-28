@@ -2879,22 +2879,24 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    async shopData(groupManagementInfo) {
+    shopData(groupManagementInfo) {
         if ( this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" ) {
-            await new Promise((resolve) => {
-                runClockOn( this.userData.loginId, this.domain, this,  !this.objectIsEmpty(groupManagementInfo)).then( result => {
-                    $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
-                    if (result.lessSerialValidationFailed) {
-                        return;
-                    }
-                    if ( result.clockedOn ) {
-                        this.getClockState();
-                    }
-                    resolve();
-                });
+            runClockOn( this.userData.loginId, this.domain, this,  !this.objectIsEmpty(groupManagementInfo)).then( result => {
+                $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
+                if (result.lessSerialValidationFailed) {
+                    return;
+                }
+                if ( result.clockedOn ) {
+                    this.getClockState();
+                }
+                this.initiateShopData(groupManagementInfo);
             });
-        }
+        } else {
+            this.initiateShopData(groupManagementInfo);
+        }  
+    }
 
+    initiateShopData(groupManagementInfo) {
         this.domain.shopDataOpenedFromGroupManagement = !this.objectIsEmpty(groupManagementInfo);
         angular.element("#shopDataModal").modal("show");
         this.domain.shopDataInfo = {};
@@ -15302,21 +15304,24 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    async checkTraceability() {
+    checkTraceability() {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            await new Promise((resolve) => {
-                runClockOn( this.userData.loginId, this.domain, this).then( result => {
-                    $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
-                    if (result.lessSerialValidationFailed) {
-                        return;
-                    }
-                    if ( result.clockedOn ) {
-                        this.getClockState();
-                    }
-                    resolve();
-                });
+            runClockOn( this.userData.loginId, this.domain, this).then( result => {
+                $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+                if (result.lessSerialValidationFailed) {
+                    return;
+                }
+                if ( result.clockedOn ) {
+                    this.getClockState();
+                }
+                this.initiateTraceability();
             });
+        } else {
+            this.initiateTraceability();
         }
+    }
+
+    initiateTraceability() {
         let wparams = {
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
             "businessUnit": this.userData.businessUnit
