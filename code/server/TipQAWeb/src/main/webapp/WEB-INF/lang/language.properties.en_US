@@ -11493,3 +11493,4 @@ DELETE_RECORD_WITH_RELATIONS_CONFIRM = The record and all the corresponding rela
 PREVENT_NON_HOST_STEP_LABOR_CHARGING = Prevent Non-Host Step Labor Charging
 TCM_VIEW_TRANS_INFO_GROUP=- TCM Transaction -
 SAME_WHO_RESP_REASSIGN_WARN = The record you have selected is the currently assigned value so no update will occur.TCM_VIEW_TRANS_INFO_GROUP=- TCM Transaction -
+HOST_INVENTORY = Host Inventory
