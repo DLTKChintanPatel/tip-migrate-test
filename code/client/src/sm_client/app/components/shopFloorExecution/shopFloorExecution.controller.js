@@ -1,4 +1,4 @@
-// LINT_TAG C535B2226769EA3C8AA42916C9EED48687A8ED5D727E0AC369F011D19EC01C29
+// LINT_TAG FE0CAB424501BEC6852F7FA6A2528FB0F0DE5C90480E1C90EB8512E3C91E1CCD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14802,22 +14802,25 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    async createBatchClicked(groupManagementInfo, isFromSfeInstruction) {
+    createBatchClicked(groupManagementInfo, isFromSfeInstruction) {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            await new Promise((resolve) => {
-                runClockOn( this.userData.loginId, this.domain, this).then( result => {
-                    $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
-                    if (result.lessSerialValidationFailed) {
-                        return;
-                    }
-                    if ( result.clockedOn ) {
-                        this.refreshSfeOperationQuickGrid();
-                        this.getClockState();
-                    }
-                    resolve();
-                });
+            runClockOn( this.userData.loginId, this.domain, this).then( result => {
+                $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+                if (result.lessSerialValidationFailed) {
+                    return;
+                }
+                if ( result.clockedOn ) {
+                    this.refreshSfeOperationQuickGrid();
+                    this.getClockState();
+                }
+                this.validateAndInitiateBatchCreation(groupManagementInfo, isFromSfeInstruction);
             });
+        } else {
+            this.validateAndInitiateBatchCreation(groupManagementInfo, isFromSfeInstruction);
         }
+    }
+
+    validateAndInitiateBatchCreation(groupManagementInfo, isFromSfeInstruction) {
         let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
         if (orderQty == this.domain.totalBatchQty) {
             let preventionMsg = this.getVariMessage("NO_REMAINING_WORKING_QUANTITY_AVAILABLE_FOR_THIS_OPERATION");
