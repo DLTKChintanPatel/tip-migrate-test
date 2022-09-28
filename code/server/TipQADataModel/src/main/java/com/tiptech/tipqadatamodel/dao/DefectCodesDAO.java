@@ -85,7 +85,7 @@ public class DefectCodesDAO extends BaseDAO {
     public List<GDefectCodes> getDefectCodesForNc(List<String> businessUnits, String ncType, String useNcToDef){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
-        if(useNcToDef.equalsIgnoreCase("T")){
+        if("T".equalsIgnoreCase(useNcToDef)){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypDefCdRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnits));
             detachedCr.add(Restrictions.eq("ncType", ncType));
