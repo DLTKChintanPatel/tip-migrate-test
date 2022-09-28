@@ -52,7 +52,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
     }
-    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     doProcessToNextStatus: boolean;
     assignToTemp: string;
     isCreateApprovalGroup: boolean;

@@ -128,7 +128,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     @ViewChild(CorrectiveActionFindFormComponent) set causeCorrectiveFindFormInit(element: CorrectiveActionFindFormComponent) {
         this.correctiveActionFindForm.componentSetter(element);
     }
-    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }

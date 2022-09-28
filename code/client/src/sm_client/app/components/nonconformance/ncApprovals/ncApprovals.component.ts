@@ -53,8 +53,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	updateCommentsAttachSettings: TipAttachmentSettings;
 	commentsAttachSettings: TipAttachmentSettings;
 
-	
-    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }

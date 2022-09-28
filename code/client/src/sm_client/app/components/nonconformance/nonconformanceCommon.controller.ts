@@ -56,7 +56,7 @@ import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NcCreateAndUpdateRequestDTO } from "../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
-import { SupplierRestrictionObj, TipBooleanType } from "../../types/tipBasicTypes";
+import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
 import { GDispCodes } from "../../common/dataservice/domain/gDispCodes.model";
 import { NclineD } from "../../common/dataservice/domain/nclineD.model";
@@ -68,6 +68,8 @@ import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.mod
 import { listNullOrEmpty } from "../../utils/listUtils";
 import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -196,6 +198,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	internalUser: boolean;
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService) {
@@ -1913,5 +1916,37 @@ export class NonconformanceCommonController extends BaseComponentController {
     isMoveWcaToCls(): boolean {
         let ncType = this.domain.ncTypeObject;
         return ncType && ncType.moveCcaToCls == "T";
+    }
+
+    reassignNc(event: ReassignFindFormReassignEvent): void {
+        if (!isNullOrEmpty(this.ncRecord.ncsn)) {
+            let params: ReassignNcRequestDTO = {
+                "businessUnit":      this.userData.businessUnit,
+                "supplierNumber":    this.ncRecord.ncSupplier,
+                "ncsn":              this.ncRecord.ncsn,
+                "reassignComntText": event.reassignComntText ? event.reassignComntText : null,
+                "newNcWhoResp":      event.newWhoResp,
+                "isSupplier":        this.userData.restrictSupplier ? true : false,
+                "ccLoginId":         event.ccLoginId ? event.ccLoginId : ""
+            };
+            this.nonconformanceService.reassignNc(params).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.ncData.ncRecord = data.ncRecord;
+                    this.setHeaderInfo(data.ncRecord);
+                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.ncRecord.ncWhoResp;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.dispatchEvent('NC_RECORD_CHANGED');
+                }
+            });
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_NC_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        this.unlockNc(this.domain.ncData.ncsn, false, false);
+    }
+
+    cancelReassignModal(): void {
+        this.unlockNc(this.domain.ncData.ncsn, false, false);
     }
 }

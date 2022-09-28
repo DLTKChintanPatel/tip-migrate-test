@@ -34,9 +34,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 import { NcReverseRequestDTO } from '../../common/dataservice/dto/ncReverseRequestDTO.model';
 import { GApprGroupsToLoginRel } from '../../common/dataservice/domain/gApprGroupsToLoginRel.model';
-import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TraceableElementDTO } from '../../common/dataservice/dto/traceableElementDTO.model';
 import { NonconformSplitTraceRequestDTO } from '../../common/dataservice/dto/nonconformSplitTraceRequestDTO.model';
 import { NonconformSplitLetterRequestDTO } from '../../common/dataservice/dto/nonconformSplitLetterRequestDTO.model';
@@ -61,6 +59,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../common/
 import { listNullOrEmpty } from '../../utils/listUtils';
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component';
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
+import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -147,7 +146,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     splitBySerial: boolean;
     splitByLot: boolean;
     splitByLetter: boolean;
-    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     splitSelectCount: number;
     splitLabel: string;
     splitGridData: TraceableElementDTO[];
@@ -1313,37 +1311,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_NC_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
-    }
-
-    reassignNc(event: ReassignFindFormReassignEvent): void {
-        if (!isNullOrEmpty(this.ncRecord.ncsn)) {
-            let params: ReassignNcRequestDTO = {
-                "businessUnit":      this.userData.businessUnit,
-                "supplierNumber":    this.ncRecord.ncSupplier,
-                "ncsn":              this.ncRecord.ncsn,
-                "reassignComntText": event.reassignComntText ? event.reassignComntText : null,
-                "newNcWhoResp":      event.newWhoResp,
-                "isSupplier":        this.userData.restrictSupplier ? true : false,
-                "ccLoginId":         event.ccLoginId ? event.ccLoginId : ""
-            };
-            this.nonconformanceService.reassignNc(params).subscribe(data => {
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.ncData.ncRecord = data.ncRecord;
-                    this.setHeaderInfo(data.ncRecord);
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.domain.dispatchEvent('NC_RECORD_CHANGED');
-                }
-            });
-        } else {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_NC_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
-        this.unlockNc(this.domain.ncData.ncsn, false, false);
-    }
-
-    cancelReassignModal(): void {
-        this.unlockNc(this.domain.ncData.ncsn, false, false);
     }
 
     isSplitEnabled(): boolean {

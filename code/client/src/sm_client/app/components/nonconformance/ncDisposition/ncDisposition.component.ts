@@ -163,7 +163,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	@ViewChild("partNumberFindFormDisp") set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
     }
-    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
@@ -329,6 +328,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     ncTraceableHistoryData: NcTraceableHistObj[];
     ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>;
     closureCommentsModel: string;
+    thisContext: any;
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -351,6 +351,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncType = {};
         this.ncPwAdmin = {};
         this.domain.updateNcType = this.updateNcType.bind(this);
+        this.thisContext = this;
 	}
 
 	ngOnInit(): void {
@@ -2757,6 +2758,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         this.displayErrorMessage(data.message);
                     }
                     if (data.isCreateApprovalGroup) {
+                        this.isCreateApprovalGroup = true;
                         this.reassignFindFormSettings = {
                             fromModule: "NC_APPROVALS",
                             approvalOnly: false,

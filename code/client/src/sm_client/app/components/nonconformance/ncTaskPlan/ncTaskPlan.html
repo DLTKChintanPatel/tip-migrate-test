@@ -178,7 +178,7 @@
 
 <ng-template #assignToEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.assignTo" [maxLength]="8" (onValueChanged)="options.setValue($event.value)">
+        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="options.setValue($event.value)">
         </dx-text-box>
         <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
     </div>
