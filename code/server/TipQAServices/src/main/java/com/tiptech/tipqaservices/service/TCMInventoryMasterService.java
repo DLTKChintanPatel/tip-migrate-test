@@ -1,4 +1,4 @@
-// LINT_TAG 6220377D6444C8EC9D99B13FBBEA9A1FEC2E82DF2CE43E2A8DC6395CC8721B3C
+// LINT_TAG 31BCEC0040C7EC4AE65E4BCC8A84757EF8245C6145741A828BE1909E3AB5FFEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2681,15 +2681,10 @@ public class TCMInventoryMasterService {
     }
     public TcmTransaction processTransactionOutForMaterialAllocations(TcmInventory inventory,ImMaterialAllocation materialAllocation, Date curDate) {
         TcmTransaction transactionRecord = new TcmTransaction();
-        //check if already out, no need to make multiple out records
+        // TWJ-8553 - After it was decided that each material allocation record should receive a transaction out record
+        // I have removed the code which was overwriting other material allocation transactions when user does partial or over consumption.
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
-        //Finding Transaction out by work order
-        transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList, null);
-        //Finding original transaction out record to copy propertys to WO
         TcmTransaction transactionRecordInv = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, null);
-        if(isNull(transactionRecord) || !"OUT".equals(transactionRecord.getStatusType())){
-            transactionRecord = new TcmTransaction();
-        }
 
         BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
 
