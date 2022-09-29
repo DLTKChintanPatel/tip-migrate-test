@@ -1,4 +1,4 @@
-// LINT_TAG 1AA14588C7263A4FA44D4FC8107337AF377DAE8B397A3ED32C2B320E998B5627
+// LINT_TAG 2FD7F7123A5CB30EE7AF860AC19D2AFA3F21CD47896A74FD62F8DC918C5A590F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1426,14 +1426,14 @@ public class TraceableConfigurationListService {
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(oldSnLowerLevel);
                     oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(oldSnLowerLevel.getBusinessUnit(),llsn);
 
+                    if (isMaterialAllocationNeededToAdd(oldSnLowerLevel)) {
+                        updateMaterialAllocation(newSnLowerLevel.getSnLowerLevelPk(), oldSnLowerLevel);
+                    }
+
                     if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
                                 requestDTO.getBusinessUnit(), now, businessUnits, agentInfo, logId, logs);
-                    }
-                    
-                    if (isMaterialAllocationNeededToAdd(oldSnLowerLevel)) {
-                        updateMaterialAllocation(newSnLowerLevel.getSnLowerLevelPk(), oldSnLowerLevel);
                     }
 
                 }
