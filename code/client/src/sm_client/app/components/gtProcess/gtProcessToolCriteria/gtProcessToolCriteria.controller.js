@@ -1,4 +1,4 @@
-// LINT_TAG AC12798BEA68C605EC4A9D57A92FFE30A911B8F711713D99D41BED04C75DB09
+// LINT_TAG B6ED36EC099F376A3E505ED79C314063378446A985780A591C1B4A4294EFA696
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -36,7 +36,6 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.$state = $state;
         this.gtCritToolData = angular.copy(this.domain.gtToolUsageData);
         this.validationData = null;
-        this.validationMap = new Map();
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
@@ -96,11 +95,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     hasTriedValidation (critCode, gtCalResultPk) {
-        return this.validationMap.has(`${critCode}:${gtCalResultPk}`);
+        return this.domain.validationMap.has(`${critCode}:${gtCalResultPk}`);
     }
 
     hasValidationPassed (critCode, gtCalResultPk) {
-        let entry = this.validationMap.get(`${critCode}:${gtCalResultPk}`);
+        let entry = this.domain.validationMap.get(`${critCode}:${gtCalResultPk}`);
         if (entry) {
             return entry.validated;
         } else {
@@ -109,7 +108,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     hasValidationFailed (critCode, gtCalResultPk) {
-        let entry = this.validationMap.get(`${critCode}:${gtCalResultPk}`);
+        let entry = this.domain.validationMap.get(`${critCode}:${gtCalResultPk}`);
         if (entry) {
             return !entry.validated;
         } else {
@@ -1030,7 +1029,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
             "gtCalResultPk": this.validationData.gtCalResultPk,
             "validated":     this.validatedCriteria
         };
-        this.validationMap.set(key, mapEntry);
+        this.domain.validationMap.set(key, mapEntry);
         if (validation) {
             getGridInstance(this.gtToolCriteriaGridContainer).selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level

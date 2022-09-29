@@ -1,4 +1,4 @@
-// LINT_TAG B26CE923119C4BA6B12C9201C49FAC9E38F16D64B4EF30228AC8C4F6E16443F2
+// LINT_TAG E9E783392AEC8BE5DCAE76E3719DEAD42513B3C2235FC8D02BF019A17C65A34B
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,7 @@ class ReceivingInspectionDomain {
         // Query Check boxes
         this.queryCheckBoxData = {};
         this.clearQueryCheckBoxData();
+        this.validationMap = new Map();
 
         this.clear();
     }
@@ -97,6 +98,7 @@ class ReceivingInspectionDomain {
         //AssociatedSubTierSupplier Modal
         this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
+        this.validationMap = new Map();
     }
 
     clearQueryCheckBoxData() {
