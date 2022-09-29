@@ -1,12 +1,9 @@
-// LINT_TAG 251C09CE18D1C42D1EE521811F30CF9A557730472B4D0F036D93DB7602EC0AF3
+// LINT_TAG CDE60BB73384471BC070F442CC05586CC32A32B5CBD3A73D76232358C110736F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -15,6 +12,11 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -49,9 +51,11 @@ public class GtCriteriaDAO extends BaseDAO{
             "AND GT_CAL_RESULT.BUSINESS_UNIT   = G_INSP_SKILL_LEVEL.BUSINESS_UNIT \n" +
             "WHERE GT_CAL_RESULT.BUSINESS_UNIT IN (:businessUnit) \n" +
             "AND GT_CAL_RESULT.GT_CAL_RESULT_PK = :gtCalResultPk \n" +
-            "AND GT_CAL_RESULT.SKILL_LEVEL IS NOT NULL \n " +
-            "AND GT_CAL_RESULT.SKILL_LEVEL <> '' \n " +
-            "AND GT_CAL_RESULT.CRIT_CODE  = :critCode ");
+            "AND GT_CAL_RESULT.SKILL_LEVEL IS NOT NULL \n ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("            AND GT_CAL_RESULT.SKILL_LEVEL <> '' \n ");
+        }
+        sql.append(" AND GT_CAL_RESULT.CRIT_CODE  = :critCode ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("businessUnit", businessUnits);
