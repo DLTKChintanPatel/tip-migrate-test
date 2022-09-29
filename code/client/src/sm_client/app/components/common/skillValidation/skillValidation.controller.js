@@ -1,8 +1,9 @@
-// LINT_TAG A1E7A694E3636B8D4FE67A1A7BEF82400DC2B0E9392BEE5BD801E7EBE2F8D2F7
+// LINT_TAG C2868F2A539D60E1A7EA4CF520E42B6A3665FE1166D49E12A32B72A375181571
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import lodash from 'lodash';
 
 var parentScope = {};
 var lookupParams = {};
@@ -57,7 +58,12 @@ class SkillValidationController {
         this.screenIsViewOnly = lookupParams.screenIsViewOnly;
         // TWJ-5314 - Disable skill override function if user is samlUser and suppressSSOApproval param is true
         this.disableSupervisorOverride = (this.userData.samlUser === true && this.userData.setupObj.suppressSsoApproval == 'T');
-        this.checkSkill();
+        let performSkillOverride = lodash.get(this, 'userData.consolidatedSecurityGroup.performSkillOverride');
+        if (performSkillOverride == 'T') {
+            this.checkSkill();
+        } else {
+            parentScope.skillValidationDone(false);
+        }
     }
 
     getSkillValidationListGridConfig() {
