@@ -3085,7 +3085,6 @@ DIM_Y_MIN=Dim. Y Min
 DIRECT_PER_MILLION_OPPORTUNITY_RATING=Direct per Million Opportunity Rating
 DISABLE=Disable
 DISABLED=Disabled
-DISABLE_SFE_CLOCK_ON_PROMPT=Auto-Clock prompt the user to clock on when selecting a Shop Floor function
 DISAPPROVE_DEVICE_HISTORY=Disapprove Device History
 DISCONTINUE=Discontinue
 DISCONTINUE_SAMPLING=Discontinue Sampling
@@ -9239,7 +9238,6 @@ SET_WORKING_QUANTITY=Set Working Quantity
 SEVERITY=Severity
 SFE_ACTION_ITEM=SFE Action Item
 SFE_ACTION_ITEM_EMAIL_TEMPLATE=SFE Action Item Email Template
-SFE_AUTO_CLOCK_DISABLED=Warning\: removing the Auto-Clock prompt shall leave the responsibility of collecting Shop Floor time charges to the individual users. Do you wish to continue?
 SFE_CURRENT_WORK_ORDER_TOGGLE=Current Work Order Charges Only
 SFE_DS_EXP_GRP=Data Segment Export
 SFE_INSPECTION=SFE Inspection
@@ -11486,3 +11484,5 @@ ZONE_C=Zone C
 
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
+DISABLE_SFE_CLOCK_ON_PROMPT=Automatically prompt the user to clock on when selecting a Shop Floor function
+SFE_AUTO_CLOCK_DISABLED=Warning\: Disabling the parameter "Automatically prompt the user to clock on when selecting a Shop Floor function" shall leave the responsibility of collecting Shop Floor time charges to the individual users. Do you wish to continue?
