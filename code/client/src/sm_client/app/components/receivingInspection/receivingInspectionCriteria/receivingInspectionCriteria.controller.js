@@ -1,4 +1,4 @@
-// LINT_TAG E56FC34CEF5B15513FF93A24D2A77CE3803784AE9A3038D1EEE156E0D412821B
+// LINT_TAG A98061B41E8BE70E44F865C90ED11271EA1873778392449B2A2FFB2396CC085A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -43,7 +43,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.editingField = false;
         this.showCriteiaText = true;
         this.validationData = null;
-        this.validationMap = new Map();
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
@@ -201,11 +200,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     hasTriedValidation (critCode, riResultPk) {
-        return this.validationMap.has(`${critCode}:${riResultPk}`);
+        return this.domain.validationMap.has(`${critCode}:${riResultPk}`);
     }
 
     hasValidationPassed (critCode, riResultPk) {
-        let entry = this.validationMap.get(`${critCode}:${riResultPk}`);
+        let entry = this.domain.validationMap.get(`${critCode}:${riResultPk}`);
         if (entry) {
             return entry.validated;
         } else {
@@ -214,7 +213,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     hasValidationFailed (critCode, riResultPk) {
-        let entry = this.validationMap.get(`${critCode}:${riResultPk}`);
+        let entry = this.domain.validationMap.get(`${critCode}:${riResultPk}`);
         if (entry) {
             return !entry.validated;
         } else {
@@ -1142,7 +1141,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "riResultPk": this.validationData.riResultPk,
             "validated":  this.validatedCriteria
         };
-        this.validationMap.set(key, mapEntry);
+        this.domain.validationMap.set(key, mapEntry);
         if (validation) {
             getGridInstance(this.RICriteriaGridContainer).selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
