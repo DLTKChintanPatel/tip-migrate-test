@@ -1,4 +1,4 @@
-// LINT_TAG 3F825E9BC2774484677D3326EE4D562B3E0B708DD03B5F841E793052AF79301
+// LINT_TAG 7A094A157937BB564E9BC8A4D8DE88C2AF9F912C10D1E3D2EBB0F606551A7BE9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -216,6 +216,20 @@ class ApprovalGroupController extends ComponentController {
     allowNext () {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
+    // cleanup ( eventType, event ) {
+    //     $log.info( "cleanup eventType =" + eventType );
+    //     switch ( eventType ) {
+    //         case "stateChange":
+    //             super.cleanup();
+    //             if ( !this.domain.saveDataDisable ) {
+    //                 event.preventDefault();
+    //                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+    //                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //             }
+    //             break;
+    //     }
+    //     return false;
+    // }
 }
 
 export default ApprovalGroupController;

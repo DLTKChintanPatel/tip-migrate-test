@@ -1,4 +1,4 @@
-// LINT_TAG 9CB3D6367833CACE9371B6000D64DE56A5BFCA00E2BCF22294738487A8216B76
+// LINT_TAG BB8350CECF6A3F6E2AD5FA8E6429969CDD51A3E7B01AE20CACD0DBF0B1C22C79
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from '../approvalGroup.controller';
@@ -46,6 +46,14 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.approvalGroupSupplierAccessGridData.slice(),
             "paginate": false
+        });
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.relationDataEdited) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         });
     }
 
@@ -296,9 +304,12 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
         if (lodash.size(data.approvalGroupSupplierAccessList) > 0) {
             this.approvalGroupSupplierAccessGridData = data.approvalGroupSupplierAccessList;
             this.currentSelectedSupplierAccessRecord = this.approvalGroupSupplierAccessGridData[0];
+            this.domain.approvalGroupHasSupplier = true;
+            this.domain.currentSelectedRecord.forceLoginidUse = 'F';
         } else {
             this.approvalGroupSupplierAccessGridData = [];
             this.currentSelectedSupplierAccessRecord = null;
+            this.domain.approvalGroupHasSupplier = false;
         }
     }
 
@@ -310,6 +321,19 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
     checkScreenIsViewOnly() {
         return this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit || !this.userData.menuAccessMap.ACfrmGApprGroups330 ||
         this.userData.menuAccessMap.ACfrmGApprGroups330.accessType != "E";
+    }
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                if (!this.domain.saveDataDisable) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                break;
+        }
     }
 }
 
