@@ -1,4 +1,4 @@
-// LINT_TAG B9670AB05E25C98A14D358F6168C3610D838B5872BB3455E0755D2B8A46748CE
+// LINT_TAG E5009A6ED397408C55F5379F30F2C319A7F119EA13FAD29D8E7ABC42FC9733FF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -222,15 +222,6 @@ class SkillValidationController {
     }
 
     validateSupervisor() {
-        let performSkillOverride = lodash.get(this, 'userData.consolidatedSecurityGroup.performSkillOverride');
-        if (performSkillOverride == 'T') {
-            this.authenticateSuperVisor();
-        } else {
-            this.authenticateWarningMessage = this.vari[0].USER_OR_SEC_GRP_HAS_NO_PERMISSION_TO_OVERRIDE;
-        }
-    }
-
-    authenticateSuperVisor() {
         if (this.supervisorLoginId && this.supervisorPassword) {
             let params = {
                 "loginId":  this.supervisorLoginId,
