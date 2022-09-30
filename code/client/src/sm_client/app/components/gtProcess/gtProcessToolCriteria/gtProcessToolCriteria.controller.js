@@ -1,4 +1,4 @@
-// LINT_TAG B6ED36EC099F376A3E505ED79C314063378446A985780A591C1B4A4294EFA696
+// LINT_TAG C989AEC3E8C0A3EDA0CA0ECD3756DF50B2929686FD39D85916DF2A7E45348036
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -83,7 +83,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     checkSkillValidation(params) {
-        if ((!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasTriedValidation(this.validationData.critCode, this.validationData.gtCalResultPk)) {
+        if ((!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasValidationPassed(this.validationData.critCode, this.validationData.gtCalResultPk)) {
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
             this.validatingSkillLevelValueSn = params.valueSn;
@@ -399,7 +399,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                 if (e1.component.open) {
                                     e1.component.open();
                                 }
-                                if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
+                                if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
                                     let params = {
                                         "value":       e.row.data.critCode,
                                         "valueSn":     e.row.data.gtCalResultPk,
@@ -523,7 +523,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                 self.setHasChanged();
                             }
                         } else {
-                            if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
+                            if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
                                 let params = {
                                     "value":       e.row.data.critCode,
                                     "valueSn":     e.row.data.gtCalResultPk,
