@@ -27,6 +27,7 @@
             </div>
             <div class="modal-body">
                 <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.authenticateWarningMessage }}</span></div>
+                <div ng-if="vm.userData.consolidatedSecurityGroup.performSkillOverride != 'T'" ng-style="{'color': vm.userData.supervisor == vm.supervisorLoginId ? 'red' : 'black'}"><span>{{ vm.authenticateWarningMessage }}</span></div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
                         <label>{{ vm.vari[0].LOGIN_ID }}</label>
