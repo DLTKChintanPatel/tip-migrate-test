@@ -11486,4 +11486,3 @@ ZONE_C=Zone C
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 DISABLE_SFE_CLOCK_ON_PROMPT=Automatically prompt the user to clock on when selecting a Shop Floor function
 SFE_AUTO_CLOCK_DISABLED=Warning\: Disabling the parameter "Automatically prompt the user to clock on when selecting a Shop Floor function" shall leave the responsibility of collecting Shop Floor time charges to the individual users. Do you wish to continue?
-USER_OR_SEC_GRP_HAS_NO_PERMISSION_TO_OVERRIDE = User or security group does not have the permissions to enter an override.
