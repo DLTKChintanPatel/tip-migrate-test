@@ -229,13 +229,7 @@ class SkillValidationController {
                 "validateSuperviseOverride": true
             };
             this.dataService.supervisorAuthenticate(params).then(data => {
-                if (data.data.message == "INVALID_LOGIN_PASS") {
-                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
-                    this.errorMessageShow = true;
-                } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
-                    this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
-                    this.errorMessageShow = true;
-                } else if (data.data.message) {
+                if (data.data.message) {
                     this.authenticateWarningMessage = this.getVariMessage(data.data.message);
                     this.errorMessageShow = true;
                 } else {
