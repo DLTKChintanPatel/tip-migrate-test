@@ -557,7 +557,7 @@ public class RskTypeDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ, "potAreaOfImpactName", potAreaOfImpactName));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.IN, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         return querySingle(RskPotAreaOfImpact.class, conditions);
     }
 }
