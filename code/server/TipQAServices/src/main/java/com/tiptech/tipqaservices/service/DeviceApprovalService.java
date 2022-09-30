@@ -205,13 +205,11 @@ public class DeviceApprovalService {
 
                 traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
 
-                SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(aRequest.getBusinessUnit(),aSnLowerLevel.getLlsn());
-                if (traceableConfigurationListService.isMaterialAllocationNeededToAdd(oldSnLowerLevel)) {
-                    traceableConfigurationListService.updateMaterialAllocation(newSnLowerLevel.getSnLowerLevelPk(), oldSnLowerLevel);
-                }
+                newSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(aRequest.getBusinessUnit(), llsn);
+
                 if(traceableConfigurationListService.isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
                     String allocationStatus = "";
-                    ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(oldSnLowerLevel.getSnLowerLevelPk());
+                    ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(aSnLowerLevel.getSnLowerLevelPk());
                     if(imMaterialAllocation != null && !isNullorEmpty(imMaterialAllocation.getAllocationStatus())) {
                         allocationStatus = imMaterialAllocation.getAllocationStatus();
                     }
