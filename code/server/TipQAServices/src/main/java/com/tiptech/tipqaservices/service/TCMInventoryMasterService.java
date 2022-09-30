@@ -2687,7 +2687,7 @@ public class TCMInventoryMasterService {
         transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList, null, oldSnTransactionSn);
         //Finding original transaction out record to copy propertys to WO
         TcmTransaction transactionRecordInv = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, null, null);
-        if(isNull(transactionRecord) || !"OUT".equals(transactionRecord.getStatusType()) || insertedLower){
+        if(isNull(transactionRecord) || (!"OUT".equals(transactionRecord.getStatusType()) && (oldSnTransactionSn == null || oldSnTransactionSn == 0))|| insertedLower){
             transactionRecord = new TcmTransaction();
         }
 
