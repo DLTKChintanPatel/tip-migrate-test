@@ -1,4 +1,4 @@
-// LINT_TAG 5438341A69639AE4FEA4A4ADB8458413C59E44B45C8375CF02802BFDEE97F863
+// LINT_TAG 7F4129FB2E3E6FDF38385FC9ACBCECECE8DC7A12DDEF1492683E8E2FF4AD422D
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1721,7 +1721,7 @@ class FailureModeEffectsController extends ComponentController {
             this.dataService.getSupplierDefaultContacts(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMessCaIdent').modal('show');
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.data.contactList[0];
