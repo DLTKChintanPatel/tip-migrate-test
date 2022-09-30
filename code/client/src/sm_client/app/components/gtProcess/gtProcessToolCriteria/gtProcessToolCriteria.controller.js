@@ -367,10 +367,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
-            if (!this.isNullOrEmpty(e.data.skillLevel)) {
-                //user with matching skill level can only update the criteria
-                e.cancel = !(self.loggedInUserSkillLevels && self.loggedInUserSkillLevels.length > 0
-                    && self.loggedInUserSkillLevels.includes(e.data.skillLevel));
+            if (e.data && this.hasValidationFailed(e.data.critCode, e.data.pk)) {
+                e.cancel = true;
             }
             if ( e.column.dataField == "measure" ) {
                 if ( e.data.measurementType === 'A' ) {
@@ -389,10 +387,6 @@ class GtProcessToolCriteriaController extends GtProcessController {
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == 'dataRow') {
                 $log.info( 'onEditorPreparing', e );
-                if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
-                    // e.editorOptions.disabled = true;
-                    e.cancel = true;
-                } else {
                     if (e.dataField == "attribute" || e.dataField == "operationStatus") {
                         e.editorOptions.onFocusIn = function (e1) {
                             if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
@@ -536,7 +530,6 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             }
                         }
                     };
-                }
                 if (e.parentType == 'dataRow' && e.dataField == 'actionCode') {
                     e.editorOptions.maxLength = 20;
                 }
