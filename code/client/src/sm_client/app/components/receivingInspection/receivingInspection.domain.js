@@ -1,4 +1,4 @@
-// LINT_TAG E9E783392AEC8BE5DCAE76E3719DEAD42513B3C2235FC8D02BF019A17C65A34B
+// LINT_TAG 9F3EE51F586E30BEBDC684E98F80C824BEFF6B6866C0E18EED3A22FAB86EF422
 'use strict';
 import $log from 'hlog';
 
@@ -98,7 +98,6 @@ class ReceivingInspectionDomain {
         //AssociatedSubTierSupplier Modal
         this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
-        this.validationMap = new Map();
     }
 
     clearQueryCheckBoxData() {

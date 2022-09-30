@@ -1,4 +1,4 @@
-// LINT_TAG A98061B41E8BE70E44F865C90ED11271EA1873778392449B2A2FFB2396CC085A
+// LINT_TAG B536991866C597A696B3B18F6F62B144DA762E2DC2D66ADB31D51EA0C8691488
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -188,7 +188,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     checkSkillValidation(params) {
-        if (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) {
+        if ((!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasTriedValidation(this.validationData.critCode, this.validationData.riResultPk)) {
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
             this.validatingSkillLevelValueSn = params.valueSn;
