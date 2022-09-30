@@ -1,4 +1,4 @@
-// LINT_TAG 31BCEC0040C7EC4AE65E4BCC8A84757EF8245C6145741A828BE1909E3AB5FFEA
+// LINT_TAG DEE3E4D643F7BCC89EE83D043AB2B9433B61C97BD752BF2E198F2DC8D7C61943
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1136,7 +1136,7 @@ public class TCMInventoryMasterService {
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getPartNumber(), materialAllocation.getInventoryItemNumber(), null);
                 TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
 
-                TcmTransaction transactionRecord = processTransactionOutForMaterialAllocations(inventory,materialAllocation,curDate);
+                TcmTransaction transactionRecord = processTransactionOutForMaterialAllocations(inventory,materialAllocation,curDate, false, null);
                 tcmInventoryDAO.saveOrUpdate(transactionRecord);
                 materialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
                 if(!isNull(inventory.getShelfLifeExpirationDate())) {
@@ -2679,12 +2679,17 @@ public class TCMInventoryMasterService {
         }
         return timeZoneConvertedDate;
     }
-    public TcmTransaction processTransactionOutForMaterialAllocations(TcmInventory inventory,ImMaterialAllocation materialAllocation, Date curDate) {
+    public TcmTransaction processTransactionOutForMaterialAllocations(TcmInventory inventory,ImMaterialAllocation materialAllocation, Date curDate, boolean insertedLower, Long oldSnTransactionSn) {
         TcmTransaction transactionRecord = new TcmTransaction();
-        // TWJ-8553 - After it was decided that each material allocation record should receive a transaction out record
-        // I have removed the code which was overwriting other material allocation transactions when user does partial or over consumption.
+        //check if already out, no need to make multiple out records
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
-        TcmTransaction transactionRecordInv = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, null);
+        //Finding Transaction out by work order
+        transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList, null, oldSnTransactionSn);
+        //Finding original transaction out record to copy propertys to WO
+        TcmTransaction transactionRecordInv = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, null, null);
+        if(isNull(transactionRecord) || !"OUT".equals(transactionRecord.getStatusType()) || insertedLower){
+            transactionRecord = new TcmTransaction();
+        }
 
         BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
 
@@ -2703,7 +2708,7 @@ public class TCMInventoryMasterService {
             transactionRecord.setRStatus("A");
             transactionRecord.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
             //TWJ-8298 - no default out record so we are attempting to find out status based on previous records
-            TcmTransaction transactionRecordOut = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, "OUT");
+            TcmTransaction transactionRecordOut = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, "OUT", null);
             if(transactionRecordOut != null && !isNull(transactionRecordOut)) {
                 transactionRecord.setInventoryStatus(transactionRecordOut.getInventoryStatus());
             }
