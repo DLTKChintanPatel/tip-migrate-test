@@ -24,7 +24,7 @@
       <button class="btn btn-default"
               ng-click="vm.changeStatus()"
               ng-attr-title="{{vm.domain.agentData.agentStatus == 'Stopped' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}"
-              ng-disabled="vm.vm.screenIsViewOnly || vm.domain.agentData.agentStatus == 'RunOnce' || !vm.isScheduleTypePopulated()"
+              ng-disabled="vm.screenIsViewOnly || vm.domain.agentData.agentStatus == 'RunOnce' || !vm.isScheduleTypePopulated()"
       >{{vm.domain.agentData.agentStatus == 'Stopped' || vm.domain.agentData.agentStatus == 'RunOnce' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}</button>
       <button class="btn btn-default"
               ng-disabled="vm.screenIsViewOnly || vm.domain.agentData.agentStatus != 'Stopped'"
