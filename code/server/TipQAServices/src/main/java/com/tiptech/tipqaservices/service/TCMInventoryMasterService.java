@@ -2691,7 +2691,9 @@ public class TCMInventoryMasterService {
             transactionRecord = new TcmTransaction();
         }
 
-        BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
+        if(oldSnTransactionSn == null || oldSnTransactionSn == 0) {
+            BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
+        }
 
         if(transactionRecordInv != null && !isNull(transactionRecordInv) && "OUT".equals(transactionRecordInv.getStatusType())) {
             BeanUtils.copyProperties(transactionRecordInv, transactionRecord, "transactionSn", "tcmTransactionPk");
