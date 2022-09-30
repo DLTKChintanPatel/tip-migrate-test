@@ -1,4 +1,4 @@
-// LINT_TAG B536991866C597A696B3B18F6F62B144DA762E2DC2D66ADB31D51EA0C8691488
+// LINT_TAG 6F8CD797C63A1510BE9B8D86F307FBE253EC646134A579266CDE27EBE3100B6E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -188,7 +188,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     checkSkillValidation(params) {
-        if ((!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasTriedValidation(this.validationData.critCode, this.validationData.riResultPk)) {
+        if ((!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasValidationPassed(this.validationData.critCode, this.validationData.riResultPk)) {
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
             this.validatingSkillLevelValueSn = params.valueSn;
@@ -704,7 +704,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         e.editorOptions.onFocusIn = function (e1) {
                             if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                                 e1.component.open();
-                                if (self.getInspStatus() != 'W' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
+                                if (self.getInspStatus() != 'W' && !self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                                     let params = {
                                         "value":       e.row.data.critCode,
                                         "valueSn":     e.row.data.riResultPk,
@@ -858,7 +858,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
                         } else {
                             // e.component.cancelEditData();
-                            if (self.getInspStatus() != 'W' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
+                            if (self.getInspStatus() != 'W' && !self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                                 let params = {
                                     "value":       e.row.data.critCode,
                                     "valueSn":     e.row.data.riResultPk,
@@ -911,7 +911,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (e.component.hasEditData()) {
                         e.component.saveEditData();
                     }
-                    if (!this.hasTriedValidation(e.data.critCode, e.data.riResultPk)) {
+                    if (!this.hasValidationPassed(e.data.critCode, e.data.riResultPk)) {
                         if (self.getInspStatus() != 'W') {
                             let params = {
                                 "value":       e.data.critCode,
