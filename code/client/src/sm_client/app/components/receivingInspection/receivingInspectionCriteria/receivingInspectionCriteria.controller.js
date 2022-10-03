@@ -1,4 +1,4 @@
-// LINT_TAG E56FC34CEF5B15513FF93A24D2A77CE3803784AE9A3038D1EEE156E0D412821B
+// LINT_TAG 6F8CD797C63A1510BE9B8D86F307FBE253EC646134A579266CDE27EBE3100B6E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -43,7 +43,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.editingField = false;
         this.showCriteiaText = true;
         this.validationData = null;
-        this.validationMap = new Map();
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
@@ -189,7 +188,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     checkSkillValidation(params) {
-        if (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) {
+        if ((!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasValidationPassed(this.validationData.critCode, this.validationData.riResultPk)) {
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
             this.validatingSkillLevelValueSn = params.valueSn;
@@ -201,11 +200,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     hasTriedValidation (critCode, riResultPk) {
-        return this.validationMap.has(`${critCode}:${riResultPk}`);
+        return this.domain.validationMap.has(`${critCode}:${riResultPk}`);
     }
 
     hasValidationPassed (critCode, riResultPk) {
-        let entry = this.validationMap.get(`${critCode}:${riResultPk}`);
+        let entry = this.domain.validationMap.get(`${critCode}:${riResultPk}`);
         if (entry) {
             return entry.validated;
         } else {
@@ -214,7 +213,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     hasValidationFailed (critCode, riResultPk) {
-        let entry = this.validationMap.get(`${critCode}:${riResultPk}`);
+        let entry = this.domain.validationMap.get(`${critCode}:${riResultPk}`);
         if (entry) {
             return !entry.validated;
         } else {
@@ -705,7 +704,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         e.editorOptions.onFocusIn = function (e1) {
                             if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                                 e1.component.open();
-                                if (self.getInspStatus() != 'W' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
+                                if (self.getInspStatus() != 'W' && !self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                                     let params = {
                                         "value":       e.row.data.critCode,
                                         "valueSn":     e.row.data.riResultPk,
@@ -859,7 +858,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
                         } else {
                             // e.component.cancelEditData();
-                            if (self.getInspStatus() != 'W' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
+                            if (self.getInspStatus() != 'W' && !self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                                 let params = {
                                     "value":       e.row.data.critCode,
                                     "valueSn":     e.row.data.riResultPk,
@@ -912,7 +911,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (e.component.hasEditData()) {
                         e.component.saveEditData();
                     }
-                    if (!this.hasTriedValidation(e.data.critCode, e.data.riResultPk)) {
+                    if (!this.hasValidationPassed(e.data.critCode, e.data.riResultPk)) {
                         if (self.getInspStatus() != 'W') {
                             let params = {
                                 "value":       e.data.critCode,
@@ -1142,7 +1141,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "riResultPk": this.validationData.riResultPk,
             "validated":  this.validatedCriteria
         };
-        this.validationMap.set(key, mapEntry);
+        this.domain.validationMap.set(key, mapEntry);
         if (validation) {
             getGridInstance(this.RICriteriaGridContainer).selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
