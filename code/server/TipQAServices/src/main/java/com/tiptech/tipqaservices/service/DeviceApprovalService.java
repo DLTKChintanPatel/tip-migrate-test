@@ -1,15 +1,17 @@
-// LINT_TAG 907C6A959460ACF664F97DB455E11D50933845978ED038A986B36F041E0D362D
+// LINT_TAG 6D82122AFA4C6B67694CA3C2C405500AF673669E4DBF6F3E4B3BA62472FC6A70
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
@@ -87,6 +89,12 @@ public class DeviceApprovalService {
     private WorkOrderDAO workOrderDAO;
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+    @Autowired
+    private TraceableConfigurationListService traceableConfigurationListService;
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    @Autowired
+    private TcmInventoryDAO tcmInventoryDAO;
 
     final static Logger logger = LogManager.getLogger(DeviceApprovalService.class);
 
@@ -194,7 +202,24 @@ public class DeviceApprovalService {
                 newSnLowerLevelExt.setSnLowerLevelPk(0);
                 newSnLowerLevel.setSnLowerLevelExt(newSnLowerLevelExt);
                 newSnLowerLevelExt.setSnLowerLevel(newSnLowerLevel);
+
                 traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
+
+                newSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(aRequest.getBusinessUnit(), llsn);
+
+                if(traceableConfigurationListService.isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
+                    String allocationStatus = "";
+                    ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(aSnLowerLevel.getSnLowerLevelPk());
+                    if(imMaterialAllocation != null && !isNullorEmpty(imMaterialAllocation.getAllocationStatus())) {
+                        allocationStatus = imMaterialAllocation.getAllocationStatus();
+                    }
+                    traceableConfigurationListService.saveMaterialAllocationForLowerLevel(new ArrayList<>(), newSnLowerLevel,
+                            newSnUpperLevel.getWorkOrder(), allocationStatus,
+                            aRequest.getBusinessUnit(), dateUtils.getCurrentUTCDate(), businessUnitService.getBusinessUnitList(oldSnUpperLevel.getBusinessUnit()),
+                            false,
+                            (imMaterialAllocation != null && imMaterialAllocation.getTransactionSn() != 0) ? imMaterialAllocation.getTransactionSn() : null,
+                            null,0, null);
+                }
             }
 
             if(aRequest.getApproved()) {

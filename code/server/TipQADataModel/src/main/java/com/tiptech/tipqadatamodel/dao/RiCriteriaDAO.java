@@ -1,4 +1,4 @@
-// LINT_TAG 2352A14A50477C80528D7953503BE9A19CD614D72C4239E912E5A90BFB27DF2
+// LINT_TAG 505A590975E1780917D590469D12CF1FC7005295B0D3683A5CB69A420468B548
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1087,9 +1088,11 @@ public class RiCriteriaDAO extends BaseDAO{
             "AND RI_RESULT.BUSINESS_UNIT   = G_INSP_SKILL_LEVEL.BUSINESS_UNIT \n" +
             "WHERE RI_RESULT.BUSINESS_UNIT IN (:businessUnit) \n" +
             "AND RI_RESULT.RI_RESULT_PK = :risn \n" +
-            "AND RI_RESULT.SKILL_LEVEL IS NOT NULL \n " +
-            "AND RI_RESULT.SKILL_LEVEL <> '' \n " +
-            "AND RI_RESULT.CRIT_CODE  = :critCode ");
+            "AND RI_RESULT.SKILL_LEVEL IS NOT NULL \n " );
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("    AND RI_RESULT.SKILL_LEVEL <> '' \n ");
+        }
+        sql.append("    AND RI_RESULT.CRIT_CODE  = :critCode ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("businessUnit", businessUnits);
