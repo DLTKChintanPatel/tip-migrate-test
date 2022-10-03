@@ -1,4 +1,4 @@
-// LINT_TAG E98BA28CBC7B062D6CDC29E1193574730B2429A0F3603443F6907C721783D56A
+// LINT_TAG 18FB1165B4B2BD48CE62357FFC27E3BC6CE3590A48A0456D323781455770D69F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -991,31 +991,73 @@ class NcIdentificationController extends NonconformanceController {
         if (ncRecordParams.nonconformance.ncPn) {
             this.dataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
         }
-        this.ncIdentificationService.saveNcIdentification(ncRecordParams)
-            .then(data => {
-                $log.info('saveNcDataToDb Received: ', data);
-                let message = data.message;
-                if (message) {
-                    this.handleValidationErrors(message);
+        if (this.stateParams.fromModule == "IP") {
+            let params = {
+                "ncnumber":                                   "",
+                "businessUnit":                               ncRecordParams.businessUnit,
+                "loginId":                                    ncRecordParams.loginId,
+                "modLinkFrom":                                "IP",
+                "modLinkSn":                                  ncRecordParams.nonconformance.modLinkSn,
+                "defects":                                    this.stateParams.ncDataInfo.ncRecordParams.defects,
+                "traceableElements":                          this.stateParams.ncDataInfo.ncRecordParams.serialMaster,
+                "seralized":                                  this.stateParams.ncDataInfo.ncRecordParams.isSerialized,
+                "lotControlled":                              this.stateParams.ncDataInfo.ncRecordParams.isLotControlled,
+                "operationCode":                              ncRecordParams.nonconformance.operationCode,
+                "stepOrder":                                  ncRecordParams.nonconformance.stepOrder,
+                "stepOrderSub":                               ncRecordParams.nonconformance.stepOrderSub,
+                "workOrder":                                  ncRecordParams.nonconformance.workOrder,
+                "ncPn":                                       ncRecordParams.nonconformance.ncPn,
+                "ncPnRev":                                    ncRecordParams.nonconformance.ncPnRev,
+                "workCenter":                                 ncRecordParams.nonconformance.workCenter,
+                "ncLocation":                                 ncRecordParams.nonconformance.ncLocation,
+                "ncFactoryCode":                              ncRecordParams.nonconformancefactoryCode,
+                "ncType":                                     ncRecordParams.nonconformance.ncType,
+                "ncTypeRev":                                  ncRecordParams.nonconformance.typeRev,
+                "ncQtyInsp":                                  ncRecordParams.nonconformance.ncQtyInsp,
+                "ncQtyNc":                                    ncRecordParams.nonconformance.ncQtyNc,
+                "ncLotQty":                                   ncRecordParams.nonconformance.ncLotQty,
+                "isFromSFE":                                  this.stateParams.ncDataInfo.ncRecordParams.isFromSFE,
+                "isIPReinspect":                              this.stateParams.ncDataInfo.ncRecordParams.isIPReinspect,
+                "userAcceptedAllWarnings":                    this.stateParams.ncDataInfo.ncRecordParams.userAcceptedAllWarnings,
+                "fromModuleName":                             "IP",
+                "preventPopulatingFactoryCodeFromPartNumber": true,
+                "ncProgramcode":                              ncRecordParams.nonconformance.ncProgramCode,
+                "customElementsData":                         this.stateParams.ncDataInfo.ncRecordParams.customElementsData
+            };
+            this.dataService.nonconformanceCreateFromLinked( params ).then( data =>{
+                if ( data.data.message ) {
+                    this.handleValidationErrors( data.data.message );
                 } else {
-                    this.getNcRecordInfo(data).then(() => {
-                        //Can not save cutom element data without NCSN
-                        this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
-                            this.dataService.childNcCreating = false;
-                            this.saveCustomDataFromOtherModule = false;
-
-                            super.ncDataWasSaved();
-                            if (this.domain.isShopFloorNc) {
-                                this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
-                            } else {
-                                if (this.stateParams.isCreateFromOtherMod) {
-                                    this.handleCreatedNcRecordFromOtherMods(this.ncRecord);
-                                }
-                            }
-                        });
-                    });
+                    this.getNcRecordInfoAfterDescrpCreation();
                 }
-            });
+            } );
+        } else {
+            this.ncIdentificationService.saveNcIdentification(ncRecordParams)
+                .then(data => {
+                    $log.info('saveNcDataToDb Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        this.handleValidationErrors(message);
+                    } else {
+                        this.getNcRecordInfo(data).then(() => {
+                        //Can not save cutom element data without NCSN
+                            this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
+                                this.dataService.childNcCreating = false;
+                                this.saveCustomDataFromOtherModule = false;
+
+                                super.ncDataWasSaved();
+                                if (this.domain.isShopFloorNc) {
+                                    this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
+                                } else {
+                                    if (this.stateParams.isCreateFromOtherMod) {
+                                        this.handleCreatedNcRecordFromOtherMods(this.ncRecord);
+                                    }
+                                }
+                            });
+                        });
+                    }
+                });
+        }
     }
 
     getNcRecordInfo(data) {

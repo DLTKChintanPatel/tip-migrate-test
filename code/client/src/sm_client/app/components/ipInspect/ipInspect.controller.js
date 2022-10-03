@@ -1,4 +1,4 @@
-// LINT_TAG AFCD37DF265CCC58BFBE648542C58EA524A9BD17659B3B926AE05E07031D3458
+// LINT_TAG 89B341CBE35A50C921B72B1469C7790C1FB4B2762F8F5D217378C1F4A9B0FFC8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4052,47 +4052,102 @@ class IpInspectController extends ComponentController {
                         ncInspQty = nonconformanceListDto.inspectionQty;
                     }
                     ncLotQty = nonconformanceListDto.lotQty;
-                    let params = {
-                        "ncnumber":                                   "",
-                        "businessUnit":                               inspectionData.ipRec.businessUnit,
-                        "loginId":                                    this.userData.loginId,
-                        "modLinkFrom":                                "IP",
-                        "modLinkSn":                                  inspectionData.ipRec.ipsn,
+                    let ncRecordParams = {
+                        "loginId":                 this.userData.loginId,
+                        "isLotControlled":         nonconformanceListDto.lotControlled,
+                        "isNcCreating":            true,
+                        "isNcUpdating":            false,
+                        "userAcceptedAllWarnings": (acceptedAllWarnings ? true : false),
+                        "isSerialized":            nonconformanceListDto.isSerialized,
+                        "businessUnit":            inspectionData.ipRec.businessUnit,
+                        "ncsn":                    0,
+                        "nonconformance":          {
+                            "ncType":               selectedNcType.typeCode,
+                            "typeRev":              selectedNcType.typeRev,
+                            "ncStatus":             'NEW',
+                            "businessUnit":         inspectionData.ipRec.businessUnit,
+                            "ncNcnumber":           "", //This is valid only if NC is created from NC
+                            "ncRecNum":             this.parentRecord[this.propertyMap.ncRecNum] ? this.parentRecord[this.propertyMap.ncRecNum] : '',
+                            "ncPn":                 inspectionData.ipRec.partNumber,
+                            "ncPnRev":              inspectionData.ipRec.partRevision,
+                            "partDescription":      inspectionData.ipRec.partDesc,
+                            "ncSupplier":           inspectionData.ipRec.supplier,
+                            "siteCode":             this.parentRecord[this.propertyMap.siteCode] ? this.parentRecord[this.propertyMap.siteCode] : '',
+                            "workOrder":            inspectionData.ipRec.workOrder,
+                            "ncCommodity":          this.parentRecord[this.propertyMap.ncCommodity] ? this.parentRecord[this.propertyMap.ncCommodity] : '',
+                            "ncContract":           inspectionData.ipRec.contract ? inspectionData.ipRec.contract : '',
+                            "ncModelNumber":        '',
+                            "ncProject":            inspectionData.workOrder.project ? inspectionData.workOrder.project : '',
+                            "ncPo":                 '',
+                            "ncQtyNc":              ncQtyNc,
+                            "ncLotQty":             ncLotQty,
+                            "ncQtyInsp":            ncInspQty,
+                            "ncLn":                 0, //PO Line Number
+                            "releaseNum":           0,
+                            "mslLevel":             '',
+                            "ncPartCriticality":    inspectionData.ipRec.partCriticalityCode ? inspectionData.ipRec.partCriticalityCode : '',
+                            "ncPriority":           '',
+                            "modLinkFrom":          "IP",
+                            "modLinkSn":            inspectionData.ipRec.ipsn,
+                            "ncWhoResp":            this.userData.loginId,
+                            "ncLocation":           inspectionData.ipRec.location,
+                            "ncFactoryCode":        inspectionData.ipRec.factoryCode,
+                            "fracasIdentifier":     inspectionData.ipRec.fracasIdentifier,
+                            "ncProgramcode":        nonconformanceListDto.programCode,
+                            "ncSummary":            this.parentRecord[this.propertyMap.ncSummary] ? this.parentRecord[this.propertyMap.ncSummary] : '',
+                            "ncBuyer":              this.parentRecord[this.propertyMap.ncBuyer] ? this.parentRecord[this.propertyMap.ncBuyer] : '',
+                            "ncSupPn":              inspectionData.ipRec.supplierPartNumber ? inspectionData.ipRec.supplierPartNumber : '',
+                            "mfgPartNumber":        inspectionData.ipRec.mfgPartNumber,
+                            "ncDrawNum":            inspectionData.ipRec.drawingNumber,
+                            "ncDrawRev":            inspectionData.ipRec.drawingRev,
+                            "workCenter":           inspectionData.ipRec.workCenter,
+                            "planner":              inspectionData.workOrder.planner ? inspectionData.workOrder.planner : '',
+                            "lotNumber":            this.parentRecord[this.propertyMap.lotNumber] ? this.parentRecord[this.propertyMap.lotNumber] : '',
+                            "productGroup":         inspectionData.ipRec.productGroup ? inspectionData.ipRec.productGroup : '',
+                            "productSubgroup":      inspectionData.ipRec.productSubgroup ? inspectionData.ipRec.productSubgroup : '',
+                            "customerNumber":       inspectionData.ipRec.customerNumber ? inspectionData.ipRec.customerNumber : '',
+                            "salesOrderNumber":     inspectionData.ipRec.salesOrderNumber ? inspectionData.ipRec.salesOrderNumber : '',
+                            "salesOrderLineNumber": inspectionData.ipRec.salesOrderLineNumber ? inspectionData.ipRec.salesOrderLineNumber : '',
+                            "workSupervisor":       inspectionData.ipRec.workSupervisor ? inspectionData.ipRec.workSupervisor : '',
+                            "operationCode":        inspectionData.ipRec.operationCode,
+                            "stepOrder":            inspectionData.ipRec.stepOrder,
+                            "stepOrderSub":         inspectionData.ipRec.stepOrderSub,
+                            "ncToolNum":            this.parentRecord[this.propertyMap.ncToolNum] ? this.parentRecord[this.propertyMap.ncToolNum] : '',
+                            "gtCommRefNum":         inspectionData.ipRec.commRefNum ? inspectionData.ipRec.commRefNum  : '',
+                            "ncToolDesc":           this.parentRecord[this.propertyMap.ncToolDesc] ? this.parentRecord[this.propertyMap.ncToolDesc] : ''
+                        },
+                        "serialMaster":                               nonconformanceListDto.traceableElements,
+                        "customElementsData":                         [],
+                        "fromModuleName":                             "IP",
+                        "hasFlowOverData":                            true,
                         "defects":                                    nonconformanceListDto.defects,
-                        "traceableElements":                          nonconformanceListDto.traceableElements,
-                        "seralized":                                  nonconformanceListDto.isSerialized,
-                        "lotControlled":                              nonconformanceListDto.lotControlled,
-                        "operationCode":                              inspectionData.ipRec.operationCode,
-                        "stepOrder":                                  inspectionData.ipRec.stepOrder,
-                        "stepOrderSub":                               inspectionData.ipRec.stepOrderSub,
-                        "workOrder":                                  inspectionData.ipRec.workOrder,
-                        "ncPn":                                       inspectionData.ipRec.partNumber,
-                        "ncPnRev":                                    inspectionData.ipRec.partRevision,
-                        "workCenter":                                 inspectionData.ipRec.workCenter,
-                        "ncLocation":                                 inspectionData.ipRec.location,
-                        "ncFactoryCode":                              inspectionData.ipRec.factoryCode,
-                        "ncType":                                     selectedNcType.typeCode,
-                        "ncTypeRev":                                  selectedNcType.typeRev,
-                        "ncQtyInsp":                                  ncInspQty,
-                        "ncQtyNc":                                    ncQtyNc,
-                        "ncLotQty":                                   ncLotQty,
                         "isFromSFE":                                  true,
                         "isIPReinspect":                              (inspectionData.ipRec.reinspect == "T" ? true : false),
-                        "userAcceptedAllWarnings":                    (acceptedAllWarnings ? true : false),
-                        "fromModuleName":                             "IP",
                         "preventPopulatingFactoryCodeFromPartNumber": true,
-                        "ncProgramcode":                              nonconformanceListDto.programCode
                     };
                     if (this.customElementsDataforNC && this.customElementsDataforNC.length > 0) {
-                        params.customElementsData = this.customElementsDataforNC;
+                        ncRecordParams.customElementsData = this.customElementsDataforNC;
                     }
-                    this.dataService.nonconformanceCreateFromLinked( params ).then( data =>{
-                        if ( data.data.message ) {
-                            this.handleNcValidationErrors( data.data.message );
-                        } else {
-                            this.getNcRecordInfoAndNavigate( data.data.ncnumber, inspectionData.ipRec.businessUnit, this.userData.loginId, data.data.ncsn );
-                        }
-                    } );
+
+                    let ncDataInfo = {
+                        "ncRecordParams":              ncRecordParams,
+                        "parentLines":                 this.parentLines,
+                        "selectedLetters":             this.selectedLetters,
+                        "letterFieldName":             this.letterFieldName,
+                        "selectLinesNotSerialNumbers": this.selectLinesNotSerialNumbers,
+                        "selectedFailedCriteria":      this.selectedFailedCriteria,
+                        "parentRecord":                this.parentRecord,
+                        "transactionList":             this.transactionList
+                    };
+                    if (this.$state.current.name.includes("shopfloorexecution")) {
+                        this.$timeout(() => {
+                            this.$state.go('app.shopfloorexecution.sfenonconformance.ncidentification', { "ncType": selectedNcType.typeCode, "stateToReturn": this.$state.current.name, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                        }, 0);
+                    } else {
+                        this.$timeout(() => {
+                            this.$state.go('app.nonconformance.ncidentification', { "ncType": selectedNcType.typeCode, "stateToReturn": this.$state.current.name, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                        }, 0);
+                    }
                 });
             });
         });
