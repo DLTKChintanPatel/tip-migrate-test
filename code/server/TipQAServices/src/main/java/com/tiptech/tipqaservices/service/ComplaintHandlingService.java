@@ -1,4 +1,4 @@
-// LINT_TAG 2696D243E9523E148BCAE2C642550494EB868A0FADAD54F1D2569880FE387C9
+// LINT_TAG 27B17FB79B5EBE061DAF0C283F972AED36B16779B1BEE8C041A16735EAF2B372
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4050,7 +4050,7 @@ public class ComplaintHandlingService {
         List<ChType> chTypeListToSave = new ArrayList<>();
         ChType chType = request.getChType();
         String businessUnit = request.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         if (request.isHistReactivate()) {
             ChType chTypeFromHistory = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "I");

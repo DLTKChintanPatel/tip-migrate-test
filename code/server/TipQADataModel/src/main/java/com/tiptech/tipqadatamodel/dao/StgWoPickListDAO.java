@@ -1,4 +1,4 @@
-// LINT_TAG 8ABA2217DF0C4032202D9A1ED20C243066EF346F429F74427A6CC64A4514C2CE
+// LINT_TAG C719890707E5B3EB5D89370117677C3E061CE89630381298BB7C45D6D91063B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -375,10 +375,11 @@ public class StgWoPickListDAO {
         }
     }
 
-    public BigDecimal getTotalQty(String serialNum, String workOrder, String component, String rStatus, String businessUnit) {
+    public BigDecimal getTotalQty(String serialNum, String workOrder, String component, String rStatus, String businessUnit, boolean isDeltekInterface) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        if(serialNum == null || serialNum.isEmpty()) {
+        if(serialNum == null || serialNum.isEmpty() ||
+                (!serialNum.isEmpty() && isDeltekInterface)) {
             sql.append("SELECT SUM(QTY_ISSUED) ");
         } else {
             sql.append("SELECT QTY_ISSUED ");
@@ -467,6 +468,9 @@ public class StgWoPickListDAO {
                     "SN_LOWER_LEVEL.UL_REV");
         }
         sql.append(" ULSN, UL_SERIAL_NUMBER, UL_PART_NUMBER, SN_UPPER_LEVEL.UL_REV, UL_QUANTITY, SN_UPPER_LEVEL.UL_REV oldUlRev");
+        if(isLower) {
+            sql.append(", SN_LOWER_LEVEL.ISSUED_QUANTITY ");
+        }
         sql.append(" FROM SN_UPPER_LEVEL, G_ITEM_MASTER, G_OPERATION ");
         if(isLower) {
             sql.append(" , SN_LOWER_LEVEL ");

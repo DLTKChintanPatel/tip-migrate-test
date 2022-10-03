@@ -1,4 +1,4 @@
-// LINT_TAG FCC60CB6196B4E187388A43175220E866044A0442644BEAC7B3A4C77E3C831CF
+// LINT_TAG D16C54F4CC8BA320F4911EFFBD02C04CB611F6517A946B0D59E2874E86BCC25D
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -197,12 +197,10 @@ public class OperationCodeService {
                 if(isNull(existingManufacturingPlanDto)){
                     response.setMessage("INVALID_PLAN_NUMBER");
                 }else {
-                    List<String> opBusinessUnit = new ArrayList<>();
-                    opBusinessUnit.add(request.getOperationRecord().getBusinessUnit());
                     GOperation fetchedOperationRecord = operationDAO.getOperation(request.getOperationRecord().getOperationCode(),
                                 request.getOperationRecord().getPlanNumber(),
                                 request.getOperationRecord().getPlanRevision(),
-                            opBusinessUnit);
+                                businessUnits);
                     if(!isNull(request.getOperationRecord().getGOperationPk()) && request.getOperationRecord().getGOperationPk() != 0 ){
                         OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
                         requestForOpeartionCodeExistInDb.setOperationCode(request.getOperationRecord().getOperationCode());

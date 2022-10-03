@@ -1,4 +1,4 @@
-// LINT_TAG 15261281D3797EAAA619CDA010BD1030A29E41DF2BEBE5BD2A050A2C21095FE1
+// LINT_TAG 86F952575CF2B982027DAF4361761AD60F087AE105B6B037506F22697870DF26
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -644,7 +644,8 @@ public class AccessControlService {
                 if(isValid) {
                     PersonnelIdFindFormResponseListDTO personnelList = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, null, request.getLoginid(), null,
                             null, null, null, null, null, null, null, null, null);
-                    if(!isNull(personnelList.getPersonnelIdList()) && personnelList.getPersonnelIdList().size() > 0  && !isNullorEmpty(request.getCurrentBusinessUnit().getDeptNum()) &&
+                    if(!isNull(personnelList.getPersonnelIdList()) && personnelList.getPersonnelIdList().size() > 0  &&
+                            !isNull(request.getCurrentBusinessUnit()) && !isNullorEmpty(request.getCurrentBusinessUnit().getDeptNum()) &&
                             !request.getCurrentBusinessUnit().getDeptNum().equals(personnelList.getPersonnelIdList().get(0).getDeptNum()) ) {
                         this.saveTmPersonnelRelatedData(personnelList, session, request.getCurrentBusinessUnit().getDeptNum());
                     }

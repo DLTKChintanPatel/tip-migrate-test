@@ -1,4 +1,4 @@
-// LINT_TAG D64D4B8176AED6BC54119A5DC96AB56E62F0096166393D4D47B5788AF64AE136
+// LINT_TAG FBE85D271BBFC324469841801EE5AF0E0467B5D9FD5B643FB608FAD2D09A0884
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2036,7 +2036,7 @@ public class ShopFloorService {
 
     public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
         SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
-        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), userInfo.getSecurityGroups(), sfePwadmin.getAllowViewAllWorkOrderTime() );
+        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime() );
         SFEClockResponseDTO response = new SFEClockResponseDTO();
         response.setSfeClockList( sfeClockList );
         return response;
@@ -6281,7 +6281,7 @@ public class ShopFloorService {
        response.setSpecInstructionList(instructionList);
        return response;
     }
-    public SFEClockResponseDTO getClockedInForWOStep(String machine, SFEClockedInForWOStepRequestDTO req) throws Exception {
+    public SFEClockResponseDTO getClockedInForWOStep(SFEClockedInForWOStepRequestDTO req) throws Exception {
         SFEClockResponseDTO response = new SFEClockResponseDTO();
         List securityGroups = new ArrayList();
         SfePwadmin sfePwAdmin;
@@ -6300,9 +6300,9 @@ public class ShopFloorService {
         List<SfeClockSubDTO> sfeClockList = null;
 
         if (busUnit != null && "T".equals(busUnit.getAllowClockMultipleOp())) {
-            sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), null, null, null, null, sfePwAdmin.getAllowViewAllWorkOrderTime(), req.getLoginId(), securityGroups);
+            sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), null, null, null, null, sfePwAdmin.getAllowViewAllWorkOrderTime(), req.getLoginId());
         } else {
-            sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), null, sfePwAdmin.getAllowViewAllWorkOrderTime(), req.getLoginId(), securityGroups);
+            sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), null, sfePwAdmin.getAllowViewAllWorkOrderTime(), req.getLoginId());
         }
 
         if(!sfeClockList.isEmpty()) {
@@ -7937,7 +7937,7 @@ public class ShopFloorService {
         ExternalClockDataResponseDTO response = new ExternalClockDataResponseDTO();
         List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInData(loginId, userInfo.getBusinessUnit(),
                 sfePwadmin != null ? sfePwadmin.getAllowViewAllWorkOrderTime() : "F");
-        List<SfeClockRetDTO> sfeClockData = sfeClockDAO.getSfeClockDataForCurrentLoggedInUser(loginId, userInfo.getBusinessUnit(), userInfo.getSecurityGroups(),
+        List<SfeClockRetDTO> sfeClockData = sfeClockDAO.getSfeClockDataForCurrentLoggedInUser(loginId, userInfo.getBusinessUnit(),
                 sfePwadmin != null ? sfePwadmin.getAllowViewAllWorkOrderTime() : "F");
         response.setExternalClockData(externalClockData);
         response.setSfeClockData(sfeClockData);

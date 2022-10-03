@@ -1,4 +1,4 @@
-// LINT_TAG 5DF559E0399339EE1F5566646C479847172630500BF794C5EBC037610E04FB78
+// LINT_TAG FE426F700EC1725CB730AE792336382E7C050B47D5D8050CF9EFC599E887E123
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -548,11 +548,14 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     }
 
     public SnUpperLevelDTO getTraceableConfigurationByReceiverNumberOrOtherCodes(String ulReceiverNumber, String businessUnit, List<String> businessUnitList, String rStatus,
-                                                                                 String lotCode, String dateCode, String heatCode, String traceCode) throws Exception{
+                                                                                 String lotCode, String dateCode, String heatCode, String traceCode, String workOrder) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
         if(!isNullorEmpty(ulReceiverNumber)) {
             sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :ulReceiverNumber ");
+        }
+        if(!isNullorEmpty(workOrder)) {
+            sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
         }
         if(isNullorEmpty(rStatus)) {
             sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
@@ -561,16 +564,16 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
 
         if(!isNullorEmpty(lotCode)) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+            sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_LOT_CODE) = UPPER(:lotCode)) ");
         }
         if(!isNullorEmpty(dateCode)) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE = :dateCode ");
+            sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_DATE_CODE) = UPPER(:dateCode)) ");
         }
         if(!isNullorEmpty(heatCode)) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :heatCode ");
+            sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_HEAT_CODE) = UPPER(:heatCode)) ");
         }
         if(!isNullorEmpty(traceCode)) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE = :traceCode ");
+            sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_TRACE_CODE) = UPPER(:traceCode)) ");
         }
 
         Session session = sessionFactory.getCurrentSession();
@@ -579,6 +582,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(ulReceiverNumber)) {
             query.setParameter("ulReceiverNumber", ulReceiverNumber);
+        }
+        if(!isNullorEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
         }
         if(!isNullorEmpty(rStatus)) {
             query.setParameter("rStatus", rStatus);
@@ -850,7 +856,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         List<SerialDTO> assignedTransects = null;
         if(requestDTO.getIpsn() != null) {
-            assignedTransects = getIpTransectList(requestDTO.getBusinessUnit(), requestDTO.getIpsn());
+            assignedTransects = getIpTransectList(requestDTO.getBusinessUnit(), requestDTO.getIpsn(), requestDTO.getWorkOrder());
         }
         responseDTO.setAssignedTransectionList(assignedTransects);
         responseDTO.setSnUpperLevelList(snUpperLevelList);
@@ -860,8 +866,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 
     }
 
-    public List<SerialDTO> getIpTransectList(String bu, Long ipsn) {
-        List<Object[]> ipTransactionListObject = transactionDAO.getTransectionList( bu, ipsn );
+    public List<SerialDTO> getIpTransectList(String bu, Long ipsn, String workOrder) {
+        List<Object[]> ipTransactionListObject = transactionDAO.getTransectionList( bu, ipsn, workOrder );
         List<SerialDTO> serialDTOList = new ArrayList<>();
         for ( Object queryObject[] : ipTransactionListObject ) {
             SerialDTO serialDTO = new SerialDTO(queryObject, null);
@@ -1083,7 +1089,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append(this.getSnUpperLevelQuery());
         sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
         sql.append(" AND SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
-        sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+        sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_LOT_CODE) = UPPER(:lotCode)) ");
         if(isNullorEmpty(rStatus)) {
             sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
         } else {
@@ -1125,16 +1131,16 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             }
 
             if (!isNullorEmpty(request.getLotCode())) {
-                sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+                sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_LOT_CODE) = UPPER(:lotCode)) ");
             }
             if (!isNullorEmpty(request.getDateCode())) {
-                sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE = :dateCode ");
+                sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_DATE_CODE) = UPPER(:dateCode)) ");
             }
             if (!isNullorEmpty(request.getTraceCode())) {
-                sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE = :traceCode ");
+                sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_TRACE_CODE) = UPPER(:traceCode)) ");
             }
             if (!isNullorEmpty(request.getHeatCode())) {
-                sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :heatCode ");
+                sql.append(" AND (UPPER(SN_UPPER_LEVEL.UL_HEAT_CODE) = UPPER(:heatCode)) ");
             }
             if (!isNullorEmpty(request.getReceiverNumber())) {
                 sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :receiverNumber ");

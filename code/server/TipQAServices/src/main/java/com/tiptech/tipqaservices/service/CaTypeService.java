@@ -1,4 +1,4 @@
-// LINT_TAG F54F5190AE4C918FEB37E0469A9846AEE47F39E65C9A5F9E19D40AFE0B9E5402
+// LINT_TAG 6B1324E5C13ECC26154EAFBA7541AE3E98C0DE68F6E40F08A2F60DCA6C12D726
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -329,7 +329,7 @@ public class CaTypeService {
         if(request.isIsNew()) {
             newCaApprovalsRecord.setCaApprovalsPk(0);
             newCaApprovalsRecord.setBusinessUnit(request.getCaTypeApprGroupRelRecord().getBusinessUnit());
-            if(caTypeDAO.getCaTypeApprGroupRel(request.getCaTypeApprGroupRelRecord().getCaType(), request.getCaTypeApprGroupRelRecord().getGroupId(), businessUnits) != null) {
+            if(!isNull(caTypeDAO.getCaTypeApprGroupRel(request.getCaTypeApprGroupRelRecord().getCaType(), request.getCaTypeApprGroupRelRecord().getGroupId(), businessUnits))) {
                 response.setMessage("DUPLICATE_CA_TYPE_TO_APPR_GROUP_REL");
                 return response;
             }

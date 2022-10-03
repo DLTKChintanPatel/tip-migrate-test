@@ -1,4 +1,4 @@
-// LINT_TAG D00559228E97125EC68CB94C295804B94E1DB9E7BEC2187E8F970D5DA058AAD9
+// LINT_TAG A9105B427A2878780A0389D26EC074D220ABC0ED4F0B651176610E584C204747
 package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
@@ -21,7 +21,7 @@ public class TcmPwadmin extends DomainBase implements Pwadmin {
     public TcmPwadmin() {
     }
 
-    public void update(String securityGroup, String businessUnit, long conditionalFormattingAllowance, long tcmPwadminPk, String limitChangeInventoryStatusOnly, String allowInventoryRequalification, String allowPreReleaseCheckOut, String allowInventoryItemSplit, String allowTransAllocLabWork, String allowEntryShelflifeExpdate, String allowEntryRemRoomMins) {
+    public void update(String securityGroup, String businessUnit, long conditionalFormattingAllowance, long tcmPwadminPk, String limitChangeInventoryStatusOnly, String allowInventoryRequalification, String allowPreReleaseCheckOut, String allowInventoryItemSplit, String allowTransAllocLabWork, String allowEntryShelflifeExpdate, String allowEntryRemRoomMins, String allowAllocatedMaterialMassUpdate) {
         this.securityGroup = securityGroup;
         this.businessUnit = businessUnit;
         this.conditionalFormattingAllowance = conditionalFormattingAllowance;
@@ -33,6 +33,7 @@ public class TcmPwadmin extends DomainBase implements Pwadmin {
         this.allowTransAllocLabWork = allowTransAllocLabWork;
         this.allowEntryShelflifeExpdate = allowEntryShelflifeExpdate;
         this.allowEntryRemRoomMins = allowEntryRemRoomMins;
+        this.allowAllocatedMaterialMassUpdate = allowAllocatedMaterialMassUpdate;
     }
 
     
