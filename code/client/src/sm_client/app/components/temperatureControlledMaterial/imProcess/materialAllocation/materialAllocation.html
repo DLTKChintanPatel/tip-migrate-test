@@ -159,8 +159,12 @@
                 </span>
             </div>
         </div>
-		
-		<div class="col-md-offset-1 col-md-2">
+
+        <div class="col-md-offset-1 col-md-2">
+            <label class="ng-binding">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
+            <input type="text" validate-number ng-model="vm.lowerItemMaster.unitOfMeasure" class="form-control" readonly/>
+        </div>
+		<div class="col-md-2">
             <label class="ng-binding">{{vm.vari[0].QTY_PER_ASSEMBLY}}</label>
             <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly
             ng-focus="vm.helpModalListener(vm.vari[0].QTY_PER_ASSEMBLY, 'Qty_Per_Assembly', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:5')"/>
@@ -173,6 +177,7 @@
             <select class="form-control" id="partNumberFld"
                 ng-options="type for type in vm.pnList"
                 ng-model="vm.submitData.partNumber"
+                ng-change="vm.getPartNumberDetails(vm.submitData.partNumber)"
                 ng-disabled="vm.domain.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:6')">
             </select>
         </div>
