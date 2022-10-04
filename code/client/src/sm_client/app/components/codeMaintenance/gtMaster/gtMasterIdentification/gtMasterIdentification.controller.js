@@ -1,4 +1,4 @@
-// LINT_TAG FE3707377330C27A9B7F9C4E39BED850C08A1CDECC3A046D08191630A7E5F3F7
+// LINT_TAG 8AD1F7FE83CEFEF14602CF1633C692273F01A16987764029893D3B9BFC9A20EE
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -2670,10 +2670,9 @@ class GTMasterIdentificationController extends GTMasterController {
                 .then(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
-                    } else  if (data.itemMaster) {
+                    } else {
                         this.partInfoFromItemMaster(data.itemMaster);
                     }
-                    this.dataModified();
                 });
         } else {
             this.partInfoFromItemMaster({});
