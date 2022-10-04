@@ -1,4 +1,4 @@
-// LINT_TAG FE0CAB424501BEC6852F7FA6A2528FB0F0DE5C90480E1C90EB8512E3C91E1CCD
+// LINT_TAG 48055C66879BC960F43F33F2883AD079C043C7959FA0259E88833CFAFD4ADCBB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2893,7 +2893,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
         } else {
             this.initiateShopData(groupManagementInfo);
-        }  
+        }
     }
 
     initiateShopData(groupManagementInfo) {
@@ -14240,21 +14240,22 @@ class ShopFloorExecutionController extends ComponentController {
             for (let i = 0; i < selectedOpts.length; i++) {
                 serialNumberList.push(selectedOpts[i].value);
             }
-            this.deactivateCustomDataValueForCurrentBatch(serialNumberList);
-            if (this.enableCustomDataCapture || !this.objectIsEmpty(groupManagementInfo)
-                || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
-                if (!this.isNullOrEmpty(this.domain.currentSelectedBatch.batchNumber)) {
-                    this.domain.currentSelectedBatch.quantity = serialNumberList.length;
-                    if (groupManagementInfo) {
-                        groupManagementInfo.quantity = serialNumberList.length;
-                    }
-                    this.domain.batchToSerialNumsMap[this.domain.currentSelectedBatch.batchNumber] = [];
-                    this.formBatchToSerialNumsRelation(serialNumberList);
-                    this.setCurrentBatchSerialNumbers();
-                    this.updateDataSegmentsAccordingToBatchQuantity();
+        }
+        this.deactivateCustomDataValueForCurrentBatch(serialNumberList);
+        if (this.enableCustomDataCapture || !this.objectIsEmpty(groupManagementInfo)
+            || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
+            if (!this.isNullOrEmpty(this.domain.currentSelectedBatch.batchNumber)) {
+                this.domain.currentSelectedBatch.quantity = serialNumberList.length;
+                if (groupManagementInfo) {
+                    groupManagementInfo.quantity = serialNumberList.length;
                 }
+                this.domain.batchToSerialNumsMap[this.domain.currentSelectedBatch.batchNumber] = [];
+                this.formBatchToSerialNumsRelation(serialNumberList);
+                this.setCurrentBatchSerialNumbers();
+                this.updateDataSegmentsAccordingToBatchQuantity();
             }
         }
+
         if (!this.enableCustomDataCapture && (!this.domain.fromSfeInstruction || !this.domain.sfeInstEnableCustomDataCapture)) {
             this.completionQty = serialNumberList.length;
             this.initiateCompletionSerialNumberValidation(serialNumberList, false, groupManagementInfo, this.isStepAlreadyReversedFromComplete);

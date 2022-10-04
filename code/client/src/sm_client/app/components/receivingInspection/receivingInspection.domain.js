@@ -1,4 +1,4 @@
-// LINT_TAG B26CE923119C4BA6B12C9201C49FAC9E38F16D64B4EF30228AC8C4F6E16443F2
+// LINT_TAG 9F3EE51F586E30BEBDC684E98F80C824BEFF6B6866C0E18EED3A22FAB86EF422
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,7 @@ class ReceivingInspectionDomain {
         // Query Check boxes
         this.queryCheckBoxData = {};
         this.clearQueryCheckBoxData();
+        this.validationMap = new Map();
 
         this.clear();
     }
