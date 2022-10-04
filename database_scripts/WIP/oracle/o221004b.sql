@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 09/29/2022
+       date: 10/04/2022
    versions: 10.0.0.17
       issue: TWJ-8545
        desc: Update  FORCE_LOGINID_USE column for all Approval Group whose Supplier Access available.
@@ -12,15 +12,13 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   SupplierCount NUMBER;
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
   BusinessUnit varchar2(3 char);
   ApprGroup VARCHAR2(8 char);
   CURSOR ApprovalGroupCursor is 
     SELECT DISTINCT APPROVAL_GROUP, BUSINESS_UNIT FROM G_APPR_GROUPS;
   
 BEGIN
-  filename := 'o220929a';
+  filename := 'o221004b';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
