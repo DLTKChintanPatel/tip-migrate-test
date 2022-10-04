@@ -815,7 +815,12 @@ public class TemperatureControlledMaterialService {
                         if (transactionOutRecord.getOutDate() != null && transactionRecord.getInDate()!= null) {
                             outTime = TimeUnit.MILLISECONDS.toMinutes(transactionRecord.getInDate().getTime() - transactionOutRecord.getOutDate().getTime());
                         }
-                        Long remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0L : inventoryRecord.getRemainingRoomMinutes();
+                        Long remainingRoomMinutes = null;
+                        if(req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)) {
+                            remainingRoomMinutes = record.getRemainingRoomMinutes();
+                        } else {
+                            remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0L : inventoryRecord.getRemainingRoomMinutes();
+                        }
                         remainingRoomMinutes = remainingRoomMinutes - outTime;
                         if (remainingRoomMinutes < 0L) {
                             remainingRoomMinutes = 0L;

@@ -1,4 +1,4 @@
-// LINT_TAG EDFA0CBE2DE355AE152522A54028A59C92E586A224989256FC2C4C592FBD65D2
+// LINT_TAG 4A02EC591773BC74417CB1D357BD8D7E092AE5CDA8347EEB5F9FFCF618EBD9ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +70,7 @@ import com.tiptech.tipqadatamodel.domain.GTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -2801,7 +2802,10 @@ public class DMDocumentService {
     public void getProjectDescForDm(DmDocument dmDocument) {
         if (!isNullorEmpty(dmDocument.getProject())) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(dmDocument.getBusinessUnit());
-            dmDocument.setProjectDesc(projectDAO.getProject(dmDocument.getProject(), businessUnitList).getProjectDesc());
+            GProject project = projectDAO.getProject(dmDocument.getProject(), businessUnitList);
+            if(project != null && !isNullorEmpty(project.getProjectDesc())) {
+                dmDocument.setProjectDesc(project.getProjectDesc());
+            }
         }
     }
        
