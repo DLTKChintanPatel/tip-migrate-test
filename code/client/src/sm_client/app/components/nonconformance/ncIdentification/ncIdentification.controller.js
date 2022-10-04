@@ -1,4 +1,4 @@
-// LINT_TAG 18FB1165B4B2BD48CE62357FFC27E3BC6CE3590A48A0456D323781455770D69F
+// LINT_TAG 2759C53D452C4C7E40C019A419E3B8C881C98C316FC955C2DD5CB1B4659BC78C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -991,43 +991,27 @@ class NcIdentificationController extends NonconformanceController {
         if (ncRecordParams.nonconformance.ncPn) {
             this.dataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
         }
-        if (this.stateParams.fromModule == "IP") {
-            let params = {
-                "ncnumber":                                   "",
-                "businessUnit":                               ncRecordParams.businessUnit,
-                "loginId":                                    ncRecordParams.loginId,
-                "modLinkFrom":                                "IP",
-                "modLinkSn":                                  ncRecordParams.nonconformance.modLinkSn,
-                "defects":                                    this.stateParams.ncDataInfo.ncRecordParams.defects,
-                "traceableElements":                          this.stateParams.ncDataInfo.ncRecordParams.serialMaster,
-                "seralized":                                  this.stateParams.ncDataInfo.ncRecordParams.isSerialized,
-                "lotControlled":                              this.stateParams.ncDataInfo.ncRecordParams.isLotControlled,
-                "operationCode":                              ncRecordParams.nonconformance.operationCode,
-                "stepOrder":                                  ncRecordParams.nonconformance.stepOrder,
-                "stepOrderSub":                               ncRecordParams.nonconformance.stepOrderSub,
-                "workOrder":                                  ncRecordParams.nonconformance.workOrder,
-                "ncPn":                                       ncRecordParams.nonconformance.ncPn,
-                "ncPnRev":                                    ncRecordParams.nonconformance.ncPnRev,
-                "workCenter":                                 ncRecordParams.nonconformance.workCenter,
-                "ncLocation":                                 ncRecordParams.nonconformance.ncLocation,
-                "ncFactoryCode":                              ncRecordParams.nonconformancefactoryCode,
-                "ncType":                                     ncRecordParams.nonconformance.ncType,
-                "ncTypeRev":                                  ncRecordParams.nonconformance.typeRev,
-                "ncQtyInsp":                                  ncRecordParams.nonconformance.ncQtyInsp,
-                "ncQtyNc":                                    ncRecordParams.nonconformance.ncQtyNc,
-                "ncLotQty":                                   ncRecordParams.nonconformance.ncLotQty,
-                "isFromSFE":                                  this.stateParams.ncDataInfo.ncRecordParams.isFromSFE,
-                "isIPReinspect":                              this.stateParams.ncDataInfo.ncRecordParams.isIPReinspect,
-                "userAcceptedAllWarnings":                    this.stateParams.ncDataInfo.ncRecordParams.userAcceptedAllWarnings,
-                "fromModuleName":                             "IP",
-                "preventPopulatingFactoryCodeFromPartNumber": true,
-                "ncProgramcode":                              ncRecordParams.nonconformance.ncProgramCode,
-                "customElementsData":                         this.stateParams.ncDataInfo.ncRecordParams.customElementsData
-            };
-            this.dataService.nonconformanceCreateFromLinked( params ).then( data =>{
+        if (this.stateParams.fromModule == "IP" && this.domain.isNcCreating) {
+            let ncParams = angular.copy(this.ncRecord);
+            ncParams.traceableElements = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
+            ncParams.defects = this.stateParams.ncDataInfo.ncRecordParams.defects;
+            ncParams.seralized = this.stateParams.ncDataInfo.ncRecordParams.isSerialized;
+            ncParams.userAcceptedAllWarnings = this.stateParams.ncDataInfo.ncRecordParams.userAcceptedAllWarnings;
+            ncParams.fromModuleName = "IP";
+            ncParams.isIPReinspect = this.stateParams.ncDataInfo.ncRecordParams.isIPReinspect;
+            ncParams.ncnumber = "";
+            ncParams.loginId = this.userData.loginId;
+            ncParams.businessUnit = this.userData.businessUnit;
+            ncParams.lotControlled = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
+            ncParams.isFromSFE = this.stateParams.ncDataInfo.ncRecordParams.isFromSFE;
+            ncParams.preventPopulatingFactoryCodeFromPartNumber = true;
+            ncParams.customElementsData = this.stateParams.ncDataInfo.ncRecordParams.customElementsData;
+
+            this.dataService.nonconformanceCreateFromLinked( ncParams ).then( data =>{
                 if ( data.data.message ) {
                     this.handleValidationErrors( data.data.message );
                 } else {
+                    super.ncDataWasSaved();
                     this.getNcRecordInfoAfterDescrpCreation();
                 }
             } );
@@ -7138,6 +7122,7 @@ class NcIdentificationController extends NonconformanceController {
             case "GT_PROCESS":
             case "GT_REPAIR":
             case "DM":
+            case "IP":
                 this.initializeDataToCreateNcFromRI();
                 break;
             default:
@@ -7189,6 +7174,7 @@ class NcIdentificationController extends NonconformanceController {
             case "GT_REPAIR":
             case "SN":
             case "DM":
+            case "IP":
                 this.setRiDataToNc();
                 break;
             default:

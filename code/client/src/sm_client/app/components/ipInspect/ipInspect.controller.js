@@ -1,4 +1,4 @@
-// LINT_TAG 89B341CBE35A50C921B72B1469C7790C1FB4B2762F8F5D217378C1F4A9B0FFC8
+// LINT_TAG 4877C1EEEE47AEB9F2E00912BA8382C9F2B3F25499C4075DCC114CFEC580F64D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4067,14 +4067,14 @@ class IpInspectController extends ComponentController {
                             "ncStatus":             'NEW',
                             "businessUnit":         inspectionData.ipRec.businessUnit,
                             "ncNcnumber":           "", //This is valid only if NC is created from NC
-                            "ncRecNum":             this.parentRecord[this.propertyMap.ncRecNum] ? this.parentRecord[this.propertyMap.ncRecNum] : '',
+                            "ncRecNum":             '',
                             "ncPn":                 inspectionData.ipRec.partNumber,
                             "ncPnRev":              inspectionData.ipRec.partRevision,
                             "partDescription":      inspectionData.ipRec.partDesc,
                             "ncSupplier":           inspectionData.ipRec.supplier,
-                            "siteCode":             this.parentRecord[this.propertyMap.siteCode] ? this.parentRecord[this.propertyMap.siteCode] : '',
+                            "siteCode":             '',
                             "workOrder":            inspectionData.ipRec.workOrder,
-                            "ncCommodity":          this.parentRecord[this.propertyMap.ncCommodity] ? this.parentRecord[this.propertyMap.ncCommodity] : '',
+                            "ncCommodity":          '',
                             "ncContract":           inspectionData.ipRec.contract ? inspectionData.ipRec.contract : '',
                             "ncModelNumber":        '',
                             "ncProject":            inspectionData.workOrder.project ? inspectionData.workOrder.project : '',
@@ -4094,15 +4094,15 @@ class IpInspectController extends ComponentController {
                             "ncFactoryCode":        inspectionData.ipRec.factoryCode,
                             "fracasIdentifier":     inspectionData.ipRec.fracasIdentifier,
                             "ncProgramcode":        nonconformanceListDto.programCode,
-                            "ncSummary":            this.parentRecord[this.propertyMap.ncSummary] ? this.parentRecord[this.propertyMap.ncSummary] : '',
-                            "ncBuyer":              this.parentRecord[this.propertyMap.ncBuyer] ? this.parentRecord[this.propertyMap.ncBuyer] : '',
+                            "ncSummary":            '',
+                            "ncBuyer":              '',
                             "ncSupPn":              inspectionData.ipRec.supplierPartNumber ? inspectionData.ipRec.supplierPartNumber : '',
                             "mfgPartNumber":        inspectionData.ipRec.mfgPartNumber,
                             "ncDrawNum":            inspectionData.ipRec.drawingNumber,
                             "ncDrawRev":            inspectionData.ipRec.drawingRev,
                             "workCenter":           inspectionData.ipRec.workCenter,
                             "planner":              inspectionData.workOrder.planner ? inspectionData.workOrder.planner : '',
-                            "lotNumber":            this.parentRecord[this.propertyMap.lotNumber] ? this.parentRecord[this.propertyMap.lotNumber] : '',
+                            "lotNumber":            '',
                             "productGroup":         inspectionData.ipRec.productGroup ? inspectionData.ipRec.productGroup : '',
                             "productSubgroup":      inspectionData.ipRec.productSubgroup ? inspectionData.ipRec.productSubgroup : '',
                             "customerNumber":       inspectionData.ipRec.customerNumber ? inspectionData.ipRec.customerNumber : '',
@@ -4112,9 +4112,9 @@ class IpInspectController extends ComponentController {
                             "operationCode":        inspectionData.ipRec.operationCode,
                             "stepOrder":            inspectionData.ipRec.stepOrder,
                             "stepOrderSub":         inspectionData.ipRec.stepOrderSub,
-                            "ncToolNum":            this.parentRecord[this.propertyMap.ncToolNum] ? this.parentRecord[this.propertyMap.ncToolNum] : '',
+                            "ncToolNum":            '',
                             "gtCommRefNum":         inspectionData.ipRec.commRefNum ? inspectionData.ipRec.commRefNum  : '',
-                            "ncToolDesc":           this.parentRecord[this.propertyMap.ncToolDesc] ? this.parentRecord[this.propertyMap.ncToolDesc] : ''
+                            "ncToolDesc":           ''
                         },
                         "serialMaster":                               nonconformanceListDto.traceableElements,
                         "customElementsData":                         [],
@@ -4131,21 +4131,21 @@ class IpInspectController extends ComponentController {
 
                     let ncDataInfo = {
                         "ncRecordParams":              ncRecordParams,
-                        "parentLines":                 this.parentLines,
-                        "selectedLetters":             this.selectedLetters,
-                        "letterFieldName":             this.letterFieldName,
-                        "selectLinesNotSerialNumbers": this.selectLinesNotSerialNumbers,
-                        "selectedFailedCriteria":      this.selectedFailedCriteria,
-                        "parentRecord":                this.parentRecord,
-                        "transactionList":             this.transactionList
+                        "parentLines":                 "",
+                        "selectedLetters":             "",
+                        "letterFieldName":             "",
+                        "selectLinesNotSerialNumbers": false,
+                        "selectedFailedCriteria":      "",
+                        "parentRecord":                "",
+                        "transactionList":             nonconformanceListDto.transactionList
                     };
                     if (this.$state.current.name.includes("shopfloorexecution")) {
-                        this.$timeout(() => {
-                            this.$state.go('app.shopfloorexecution.sfenonconformance.ncidentification', { "ncType": selectedNcType.typeCode, "stateToReturn": this.$state.current.name, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                        this.timeout(() => {
+                            this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncType": selectedNcType, "stateToReturn": this.$state.current.name, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
                         }, 0);
                     } else {
-                        this.$timeout(() => {
-                            this.$state.go('app.nonconformance.ncidentification', { "ncType": selectedNcType.typeCode, "stateToReturn": this.$state.current.name, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                        this.timeout(() => {
+                            this.$state.go('app.nonconformance.ncidentification', { "ncType": selectedNcType, "stateToReturn": this.$state.current.name, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
                         }, 0);
                     }
                 });
