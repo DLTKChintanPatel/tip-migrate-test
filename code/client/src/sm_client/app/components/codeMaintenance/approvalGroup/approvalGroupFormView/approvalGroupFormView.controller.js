@@ -1,9 +1,10 @@
-// LINT_TAG 56E0BD7BF673C56573817FCDC42081688C149729D5054BC9E10BFB4E19B19BA6
+// LINT_TAG 4A72E1C435BFB7AA8404A41F6854AED8D66C9A2EE64123D8A2B824A8AB446D2E
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from './../../../grid/grid.controller';
+import approvalGroupFormViewService from "./approvalGroupFormView.svc";
 
 class ApprovalGroupFormViewController extends ApprovalGroupController {
     constructor(approvalGroupFormViewService, dataService, $state, approvalgroupdomain, $stateParams, $q, $scope, $location, $timeout, approvalgroupservice) {
@@ -46,6 +47,7 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
             this.loadData();
             this.setUserAccess();
         }
+        this.checkIfAppGroupSupplierExists();
     }
 
     setUserAccess() {
@@ -162,6 +164,29 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
                 break;
         }
         return doLogout;
+    }
+    checkIfAppGroupSupplierExists() {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.approvalGroup) {
+            let params = {
+                "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
+                "businessUnit":  this.userData.businessUnit
+            };
+
+            return this.approvalGroupFormViewService.getApprovalGroupSupplierAccessList(params)
+                .then(data => {
+                    if (data.message) {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.approvalGroupSupplierAccessList.length > 0) {
+                            this.domain.approvalGroupHasSupplier = true;
+                            this.segmentRecord.forceLoginidUse = false;
+                        } else {
+                            this.domain.approvalGroupHasSupplier = false;
+                        }
+                    }
+                });
+        }
     }
 }
 
