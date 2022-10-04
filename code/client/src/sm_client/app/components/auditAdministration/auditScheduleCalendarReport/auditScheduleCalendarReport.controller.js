@@ -13,10 +13,11 @@ import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.c
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class auditScheduleCalendarReportController extends auditAdministrationController {
-    constructor(auditScheduleCalendarReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
+    constructor(auditScheduleCalendarReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('auditScheduleCalendarReport', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
         this.dataService = dataService;
         this.scope = $scope;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.domain = auditadministrationdomain;
         this.auditScheduleCalendarReportService = auditScheduleCalendarReportService;
         this.record = [];
@@ -105,8 +106,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         if (month > 0 && month <= 12) {
             this.downloadReport();
         } else {
-            this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
-            angular.element('#warningMess').modal('show');
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_DATE_RANGE"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

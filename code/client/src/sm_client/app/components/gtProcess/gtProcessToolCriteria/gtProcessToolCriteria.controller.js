@@ -1,4 +1,4 @@
-// LINT_TAG AC12798BEA68C605EC4A9D57A92FFE30A911B8F711713D99D41BED04C75DB09
+// LINT_TAG C989AEC3E8C0A3EDA0CA0ECD3756DF50B2929686FD39D85916DF2A7E45348036
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -36,7 +36,6 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.$state = $state;
         this.gtCritToolData = angular.copy(this.domain.gtToolUsageData);
         this.validationData = null;
-        this.validationMap = new Map();
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
@@ -84,7 +83,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     checkSkillValidation(params) {
-        if ((!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasTriedValidation(this.validationData.critCode, this.validationData.gtCalResultPk)) {
+        if ((!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasValidationPassed(this.validationData.critCode, this.validationData.gtCalResultPk)) {
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
             this.validatingSkillLevelValueSn = params.valueSn;
@@ -96,11 +95,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     hasTriedValidation (critCode, gtCalResultPk) {
-        return this.validationMap.has(`${critCode}:${gtCalResultPk}`);
+        return this.domain.validationMap.has(`${critCode}:${gtCalResultPk}`);
     }
 
     hasValidationPassed (critCode, gtCalResultPk) {
-        let entry = this.validationMap.get(`${critCode}:${gtCalResultPk}`);
+        let entry = this.domain.validationMap.get(`${critCode}:${gtCalResultPk}`);
         if (entry) {
             return entry.validated;
         } else {
@@ -109,7 +108,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     hasValidationFailed (critCode, gtCalResultPk) {
-        let entry = this.validationMap.get(`${critCode}:${gtCalResultPk}`);
+        let entry = this.domain.validationMap.get(`${critCode}:${gtCalResultPk}`);
         if (entry) {
             return !entry.validated;
         } else {
@@ -368,10 +367,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
-            if (!this.isNullOrEmpty(e.data.skillLevel)) {
-                //user with matching skill level can only update the criteria
-                e.cancel = !(self.loggedInUserSkillLevels && self.loggedInUserSkillLevels.length > 0
-                    && self.loggedInUserSkillLevels.includes(e.data.skillLevel));
+            if (e.data && this.hasValidationFailed(e.data.critCode, e.data.pk)) {
+                e.cancel = true;
             }
             if ( e.column.dataField == "measure" ) {
                 if ( e.data.measurementType === 'A' ) {
@@ -390,17 +387,13 @@ class GtProcessToolCriteriaController extends GtProcessController {
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == 'dataRow') {
                 $log.info( 'onEditorPreparing', e );
-                if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
-                    // e.editorOptions.disabled = true;
-                    e.cancel = true;
-                } else {
                     if (e.dataField == "attribute" || e.dataField == "operationStatus") {
                         e.editorOptions.onFocusIn = function (e1) {
                             if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
                                 if (e1.component.open) {
                                     e1.component.open();
                                 }
-                                if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
+                                if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
                                     let params = {
                                         "value":       e.row.data.critCode,
                                         "valueSn":     e.row.data.gtCalResultPk,
@@ -524,7 +517,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                 self.setHasChanged();
                             }
                         } else {
-                            if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
+                            if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
                                 let params = {
                                     "value":       e.row.data.critCode,
                                     "valueSn":     e.row.data.gtCalResultPk,
@@ -537,7 +530,6 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             }
                         }
                     };
-                }
                 if (e.parentType == 'dataRow' && e.dataField == 'actionCode') {
                     e.editorOptions.maxLength = 20;
                 }
@@ -1030,7 +1022,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
             "gtCalResultPk": this.validationData.gtCalResultPk,
             "validated":     this.validatedCriteria
         };
-        this.validationMap.set(key, mapEntry);
+        this.domain.validationMap.set(key, mapEntry);
         if (validation) {
             getGridInstance(this.gtToolCriteriaGridContainer).selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level

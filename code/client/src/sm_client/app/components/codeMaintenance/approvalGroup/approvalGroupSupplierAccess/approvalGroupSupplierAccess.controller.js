@@ -1,4 +1,4 @@
-// LINT_TAG D8283014C9AF27E8D4B3A943F075AD9D85A6A0713199B9D29E1E9B24FA3BD6F0
+// LINT_TAG 9CB3D6367833CACE9371B6000D64DE56A5BFCA00E2BCF22294738487A8216B76
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from '../approvalGroup.controller';
@@ -26,7 +26,6 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
         this.addOrDeleteSupplierAccessData = [];
         this.userData = this.dataService.getUser().getUserData();
         this.approvalGroupSupplierAccessGridConfig = this.listGetGridConfig(this);
-        // this.setMenuItemAccess("ACtsSupplierAccess319");
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         this.loadApprovalGroupSupplierAccess();
         var self = this;
@@ -126,7 +125,7 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.approvalGroup) {
             let params = {
                 "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
-                "businessUnit":  this.domain.currentSelectedRecord.businessUnit
+                "businessUnit":  this.userData.businessUnit
             };
 
             return this.approvalGroupSupplierAccessService.getApprovalGroupSupplierAccessList(params)
@@ -166,7 +165,7 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
                 this.addOrDeleteSupplierAccessData.push({
                     "gApprGrpSuppRelPk": this.currentSelectedSupplierAccessRecord.gApprGrpSuppRelPk,
                     "deleted":           true,
-                    "businessUnit":      this.dataService.getUser().getUserData().businessUnit
+                    "businessUnit":      this.userData.businessUnit
                 });
                 deletedRowIndex--;
             }
@@ -199,7 +198,7 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
                     "siteCode":       this.activateBySiteCode ? data.siteCode : null,
                     "deleted":        false,
                     "approvalGroup":  this.domain.currentSelectedRecord.approvalGroup,
-                    "businessUnit":   this.domain.currentSelectedRecord.businessUnit
+                    "businessUnit":   this.userData.businessUnit
                 };
 
                 this.addOrDeleteSupplierAccessData.push({
@@ -207,7 +206,7 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
                     "supplierNumber": data.supplierNumber,
                     "siteCode":       this.activateBySiteCode ? data.siteCode : null,
                     "deleted":        false,
-                    "businessUnit":   this.dataService.getUser().getUserData().businessUnit
+                    "businessUnit":   this.userData.businessUnit
                 });
                 this.currentSelectedSupplierAccessRecord = newSupplierAccess;
                 this.changeSelectedRow();
@@ -246,7 +245,7 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
         this.supplierHistoryGridConfig = this.getAuditTrailGridConfig();
         let params = {
             "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
-            "businessUnit":  this.domain.currentSelectedRecord.businessUnit
+            "businessUnit":  this.userData.businessUnit
         };
         this.supplierHistoryData = [];
         this.approvalGroupSupplierAccessService.getApprovalGroupSupplierAccessAuditList(params).then(data => {
@@ -304,7 +303,13 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
     }
 
     addDeleteDisableForSupplierAccess() {
-        return !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.approvalGroup || this.domain.screenIsViewOnly;
+        return !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.approvalGroup
+         || this.checkScreenIsViewOnly();
+    }
+
+    checkScreenIsViewOnly() {
+        return this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit || !this.userData.menuAccessMap.ACfrmGApprGroups330 ||
+        this.userData.menuAccessMap.ACfrmGApprGroups330.accessType != "E";
     }
 }
 

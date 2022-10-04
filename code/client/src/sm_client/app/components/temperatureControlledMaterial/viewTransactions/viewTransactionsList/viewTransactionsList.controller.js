@@ -453,7 +453,12 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 "alignment": 'center',
                 "dataField": 'workOrder',
                 "caption":   lang.WORK_ORDER
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "caption":   lang.LOCATION_CODE
+            },
         ];
         return columns;
     }

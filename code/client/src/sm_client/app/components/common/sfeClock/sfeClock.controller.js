@@ -1,4 +1,4 @@
-// LINT_TAG 842A1B07DA46FA0F4BABEE0E1249A57567A83BCAB94136E791C45402324DC50E
+// LINT_TAG 6CF3CBFC6C2521C363A474D5066104D1CA73B3EC059ABDFE5BEF0E80392F5634
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -265,6 +265,9 @@ class SFEClockController extends ComponentController {
 
     priorStepOrdersIncomplete(row, gridData) {
         let response = null;
+        if (this.sfeDomain.currentOperationInfo || this.sfeDomain.originalOperationGridData) {
+            return response;
+        }
         this.failedOpCodeList = [];
         if (row && gridData && gridData.length > 1) {
             let selectedRowIndex = gridData.indexOf(row);
@@ -291,14 +294,14 @@ class SFEClockController extends ComponentController {
         this.isNcNumberDisabled = true;
         this.multiFlag = true;
         this.ncNumber = "";
-        
-        if(this.fromAppHeader) {
+
+        if (this.fromAppHeader) {
             this.currentWorkOrderChargesOnly = false;
             this.currentWorkOrderChargesOnlyViewOnly = true;
-            if(!this.$state.current.name.includes('app.shopfloorexecution')) {
+            if (!this.$state.current.name.includes('app.shopfloorexecution')) {
                 this.currentWorkOrderChargesOnlyViewOnly = true;
             } else {
-                if(this.sfeDomain.selectedWorkOrderData && this.sfeDomain.selectedWorkOrderData.workOrder) {
+                if (this.sfeDomain.selectedWorkOrderData && this.sfeDomain.selectedWorkOrderData.workOrder) {
                     this.currentWorkOrderChargesOnly = true;
                     this.currentWorkOrderChargesOnlyViewOnly = false;
                 }
@@ -352,7 +355,7 @@ class SFEClockController extends ComponentController {
         }
         if (this.validateClockMultiOn(newRecord)) {
             this.sfeClockGridData.push(newRecord);
-            this.sfeClockGridOldData.push(newRecord); 
+            this.sfeClockGridOldData.push(newRecord);
             this.confirmButtonDisabled = false;
         }
     }
@@ -668,10 +671,10 @@ class SFEClockController extends ComponentController {
             } else {
                 this.loginAuthenticated = data.loginId;
                 this.password = "";
-                if(this.fromAppHeader) {
+                if (this.fromAppHeader) {
                     let params = {
                         "businessUnit": this.userData.businessUnit,
-                        "loginId": this.loginAuthenticated
+                        "loginId":      this.loginAuthenticated
                     };
                     this.dataService.getExtClockedInDataForCurrentLoggedInUser(params).then(result => {
                         let data = result.data;
@@ -679,7 +682,7 @@ class SFEClockController extends ComponentController {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.sfeClockGridData = data.externalClockData ? data.externalClockData : [];
-                            if(data.sfeClockData) {
+                            if (data.sfeClockData) {
                                 this.sfeClockGridData = this.sfeClockGridData.concat(data.sfeClockData);
                             }
                             this.sfeClockGridOldData = lodash.cloneDeep(this.sfeClockGridData);
@@ -689,6 +692,7 @@ class SFEClockController extends ComponentController {
                         }
                     });
                 } else {
+                    this.loginAuthenticated = data.loginId;
                     let params = {
                         "businessUnit":              this.userData.businessUnit,
                         "workOrder":                 this.sfeDomain.selectedWorkOrderData.workOrder,
@@ -698,7 +702,7 @@ class SFEClockController extends ComponentController {
                         "allowViewAllWorkOrderTime": this.sfeDomain.sfePwAdmin.allowViewAllWorkOrderTime,
                         "loginId":                   this.loginAuthenticated
                     };
-    
+
                     let self = this;
                     this.dataService.getClockedInForWOStep(params).then( result => {
                         $log.info("getClockedInForWOStep result: ", result);
@@ -740,18 +744,18 @@ class SFEClockController extends ComponentController {
         this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T";
         this.isNcNumberDisabled = true;
 
-        if(this.fromAppHeader) {
+        if (this.fromAppHeader) {
             this.currentWorkOrderChargesOnly = false;
-            if(!this.$state.current.name.includes('app.shopfloorexecution')) {
+            if (!this.$state.current.name.includes('app.shopfloorexecution')) {
                 this.currentWorkOrderChargesOnlyViewOnly = true;
             } else {
-                if(this.sfeDomain.selectedWorkOrderData && this.sfeDomain.selectedWorkOrderData.workOrder) {
+                if (this.sfeDomain.selectedWorkOrderData && this.sfeDomain.selectedWorkOrderData.workOrder) {
                     this.currentWorkOrderChargesOnly = true;
                     this.currentWorkOrderChargesOnlyViewOnly = false;
                 }
             }
         }
-        
+
         if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.reworkStep == "T") {
             this.laborType = "REW";
             this.isNcNumberDisabled = false;
@@ -1250,7 +1254,7 @@ class SFEClockController extends ComponentController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.sfeClockGridData = data.externalClockData ? data.externalClockData : [];
-                    if(data.sfeClockData) {
+                    if (data.sfeClockData) {
                         this.sfeClockGridData = this.sfeClockGridData.concat(data.sfeClockData);
                     }
                     this.sfeClockGridOldData = lodash.cloneDeep(this.sfeClockGridData);
@@ -1557,7 +1561,7 @@ class SFEClockController extends ComponentController {
                 "label": "Misc"
             }
         ];
-        if (this.sfeDomain.selectedWorkOrderData && this.sfeDomain.currentOperationInfo) {
+        if (this.sfeDomain.selectedWorkOrderData && this.sfeDomain.currentOperationInfo && !this.preventNonHostStepLaborCharging()) {
             this.timeChargeType = "L";
             this.chargeTypeList.push({
                 "value": "L",
@@ -1634,6 +1638,7 @@ class SFEClockController extends ComponentController {
             gridInstance.deselectAll();
             for (let i = 0; i < rows.length; i++ ) {
                 // rows[row].highlightGray = true;
+                this.removeClockedOffDataFromPendingList(rows[0]);
                 let index = this.sfeClockGridData.indexOf(rows[i]);
                 if (index > -1) {
                     this.sfeClockGridData.splice(index, 1);
@@ -1657,14 +1662,25 @@ class SFEClockController extends ComponentController {
     }
 
     applyFilterToSfeClockData() {
-        if(this.fromAppHeader) {
-            if(this.currentWorkOrderChargesOnly) {
-                this.sfeClockGridData = this.sfeClockGridOldData.filter(row =>  this.sfeDomain.selectedWorkOrderData.workOrder === row.workOrder );
+        if (this.fromAppHeader) {
+            if (this.currentWorkOrderChargesOnly) {
+                this.sfeClockGridData = this.sfeClockGridOldData.filter(row =>  this.sfeDomain.selectedWorkOrderData.workOrder === row.workOrder || this.isNonLaborRecord(row) );
             } else {
                 this.sfeClockGridData = lodash.cloneDeep(this.sfeClockGridOldData);
             }
             let gridInstance = getGridInstance(this.sfeClockGridContainer);
             gridInstance.refresh();
+        }
+    }
+
+    isNonLaborRecord(row) {
+        switch (row.timeChargeType) {
+            case "B":
+            case "U":
+            case "M":
+                return true;
+            default:
+                return false;
         }
     }
 
@@ -1680,6 +1696,11 @@ class SFEClockController extends ComponentController {
             return false;
         }
         return true;
+    }
+
+    preventNonHostStepLaborCharging() {
+        return (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
+        && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.fromHost != 'T');
     }
 }
 
@@ -1739,7 +1760,7 @@ export function runMultiClock(pageScope, isForExternalDataSend, fromAppHeader) {
     if (!isForExternalDataSend) {
         scthis.timeChargeType = 'L';
     }
-    if (fromAppHeader) { 
+    if (fromAppHeader) {
         scthis.fromAppHeader = true;
     } else {
         scthis.fromAppHeader = false;

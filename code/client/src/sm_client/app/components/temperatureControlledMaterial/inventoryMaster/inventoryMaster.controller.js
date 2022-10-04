@@ -1,4 +1,4 @@
-// LINT_TAG AB35A4513E2E8DABD6516838A87D4D17F46E4D9D152D334136D036392AE65D48
+// LINT_TAG 59624F852964DCDD5814994229F6150809E2FC463DC77AC26D2829547E387A2C
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -7,6 +7,7 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 import moment from 'moment';
 import QRCode from 'qrcode';
 import { gridGetSelectedRowsDataAll } from "../../grid/grid.controller";
+import lodash from 'lodash';
 
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
@@ -121,9 +122,10 @@ class InventoryMasterController extends ComponentController {
     // }
 
     prepParamsForReport() {
-        this.selectedInventoryData = angular.copy(gridGetSelectedRowsDataAll(this.inventoryMasterListGridContainer));
+        this.selectedInventoryData = lodash.cloneDeep(this.domain.curretnlySelectedInventoryMasterRows);
+        let selectedInventorySize = lodash.size(this.selectedInventoryData);
         let inventoryList = [];
-        for (let inventoryItem = 0; inventoryItem < this.selectedInventoryData.length; inventoryItem++) {
+        for (let inventoryItem = 0; inventoryItem < selectedInventorySize; inventoryItem++) {
             let params = {};
             params.inventoryItemNumber = this.selectedInventoryData[inventoryItem].inventoryItemNumber;
             params.description = this.selectedInventoryData[inventoryItem].partDesc ? this.selectedInventoryData[inventoryItem].partDesc : '';
@@ -137,7 +139,7 @@ class InventoryMasterController extends ComponentController {
             params.businessUnit = this.userData.businessUnit;
             params.remainingRoomMinutes = this.selectedInventoryData[inventoryItem].remainingRoomMinutes === null ? '' : this.selectedInventoryData[inventoryItem].remainingRoomMinutes;
             params.workOrder = this.selectedInventoryData[inventoryItem].workOrder ? this.selectedInventoryData[inventoryItem].workOrder : '';
-            params.poLineNumber = this.selectedInventoryData[inventoryItem].poLineNumber;
+            params.poLineNumber = this.selectedInventoryData[inventoryItem].poLine;
             params.poNumber = this.selectedInventoryData[inventoryItem].poNumber;
             params.receiverNumber = this.selectedInventoryData[inventoryItem].receiverNumber ? this.selectedInventoryData[inventoryItem].receiverNumber : '';
             params.dateOfReceiptCompletion = this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : '';
@@ -172,6 +174,10 @@ class InventoryMasterController extends ComponentController {
                         .map(row => row.title)
                         .sort();
                     self.domain.allInventoryStatusListForChangeStatus = this.domain.allInventoryStatusList
+                        .map(row => row.title)
+                        .sort();
+                    self.domain.outStatusListForChangeStatus = this.domain.allInventoryStatusList
+                        .filter(row => row.status == this.enums.INVENTORY_STATUS_TYPES.OUT)
                         .map(row => row.title)
                         .sort();
                 }

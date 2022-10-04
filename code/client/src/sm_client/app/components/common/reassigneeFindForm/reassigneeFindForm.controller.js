@@ -1,4 +1,4 @@
-// LINT_TAG D19713EDEB714A068B31D1153D65DC3B972A6F0A4D8762F3D706A2038B3B7F8E
+// LINT_TAG 3C4A0840BE1AE1A5FB9914D6357B6A90621A340901411419C1F40C8214E7D4B7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -124,8 +124,6 @@ class ReassigneeFindFormController {
             if (parentScope.approvalGroupFindFormGridClickCancel) {
                 parentScope.approvalGroupFindFormGridClickCancel();
             }
-        } else if (this.userData.restrictSupplier) {
-            angular.element('#reassignModel').modal('hide');
         } else {
             angular.element('#reassignModel').modal('show');
         }
@@ -136,8 +134,6 @@ class ReassigneeFindFormController {
         angular.element('#approvalGroupListTab').trigger('click');
         this.assigneeRowData = {};
         let apprGroup;
-        // this.assigneeFindForm.supplier = supplier;
-        // this.assigneeFindForm.siteCode = siteCode;
         this.assigneeFindForm.includeInternalContact = includeInternalContact;
         this.showNoInternalContactsHintMessage = showNoInternalContactsHint;
         if ( this.assigneeFindForm.loginId ) {
@@ -185,6 +181,10 @@ class ReassigneeFindFormController {
         } else if (params.isSearchByApprGrp) {
             params.supplier = this.assigneeFindForm.approvalsSupplierNumber;
             params.siteCode = this.assigneeFindForm.approvalsSiteCode;
+        } else if (params.isSearchByPerson) {
+            params.supplier = '';
+            params.siteCode = '';
+            params.includeInternalContact = false;
         }
         this.dataService.findAssigneeList(params).then(data => {
             if (data.data.message) {
@@ -201,9 +201,8 @@ class ReassigneeFindFormController {
                     return;
                 }
                 if (fromModuleScreen == "LOGIN_ID" || this.searchBy === 'person' ) {
-                    let loggedInUser = this.userData.loginId;
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
-                        return (row.loginId && row.loginId != loggedInUser)? true : false;
+                        return row.loginId ? true : false;
                     });
                 /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */
                 } else if (fromModuleScreen == "PLANNING_APPROVAL_TYPE" && (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu == "F")) {
@@ -322,7 +321,7 @@ class ReassigneeFindFormController {
             {
                 "alignment":    'center',
                 "dataField":    'apprGrp',
-                "caption":      lang.APPR_GRP,
+                "caption":      lang.APPROVAL_GROUP,
                 "cellTemplate": (container, options) => {
                     if (options.data.apprGrp) {
                         container.append(`${options.data.apprGrp} `);
@@ -718,9 +717,6 @@ class ReassigneeFindFormController {
                     this.newWhoResp = assigneeRowData.loginId;
                 }
             }
-            if (this.userData.restrictSupplier) {
-                angular.element('#reassignModel').modal('hide');
-            }
             if (fromModuleScreen.startsWith("QB-")) {
                 parentScope.approvalGroupFindFormGridClickOK(multiResults);
                 return;
@@ -823,14 +819,6 @@ class ReassigneeFindFormController {
                     parentScope.reassignPersonGroup(this.newWhoResp);
                 } else if (fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
-                } else if (this.userData.restrictSupplier) {
-                    angular.element('#findAssigneeModel').modal('hide');
-                    angular.element('#reassignModel').modal('hide');
-                    if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
-                        this.getAppIds();
-                    } else {
-                        this.reassign();
-                    }
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
@@ -1098,8 +1086,10 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     funcModule = fromModule;
     thisScope.clearFields();
     thisScope.findAssignee(false);
+    thisScope.searchBy = "person";
     thisScope.personAndApprovalOnlyFindForm = false;
     if (pageScope.userData.restrictSupplier) {
+        thisScope.searchBy = "supplier";
         thisScope.personAndApprovalOnlyFindForm =   true;
         defaultContacts = pageScope.domain.defaultContacts;
         if (defaultContacts && defaultContacts.length > 0) {
@@ -1108,12 +1098,15 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
             showNoInternalContactsHint = true;
         }
     }
+    supplier = "";
+    siteCode = "";
+    includeInternalContact = false;
     if (supplierRestObj) {
         supplier = supplierRestObj.supplier;
         siteCode = supplierRestObj.siteCode;
         includeInternalContact = supplierRestObj.includeInternalContact;
     }
-    thisScope.searchBy = "person";
+
     thisScope.assigneeFindForm.supplier = supplier ? supplier : '';
     thisScope.assigneeFindForm.siteCode = siteCode ? siteCode : '';
     thisScope.assigneeFindForm.approvalsSupplierNumber = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.supplier : '';
@@ -1121,6 +1114,9 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     thisScope.contactList = [];
     thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
+    if (pageScope.userData.restrictSupplier && thisScope.emptySupplier()) {
+        thisScope.searchBy = "apprGroup";
+    }
     let modules = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
     if (modules.includes(fromModuleScreen)) {
         thisScope.showCCLoginFld = showCCLoginFld ? true : false;
@@ -1224,6 +1220,9 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     thisScope.personAndApprovalOnlyFindForm =  parentScope.userData.restrictSupplier ? true : false;
     thisScope.hideSearchOn = false;
     viewApprovalGroupOnly = approvalOnly;
+    supplier = "";
+    siteCode = "";
+    includeInternalContact = false;
     if (supplierRestObj) {
         supplier = supplierRestObj.supplier;
         siteCode = supplierRestObj.siteCode;
@@ -1235,6 +1234,12 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     thisScope.assigneeFindForm.approvalsSupplierNumber = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.supplier : '';
     thisScope.assigneeFindForm.approvalsSiteCode = pageScope.userData.restrictSupplier ? thisScope.assigneeFindForm.siteCode : '';
     thisScope.contactList = [];
+    if (pageScope.userData.restrictSupplier ) {
+        thisScope.searchBy = "supplier";
+        if (thisScope.emptySupplier()) {
+            thisScope.searchBy = "apprGroup";
+        }
+    }
     if (approvalOnly) {
         timeout(()=>{
             thisScope.searchBy = "apprGroup";

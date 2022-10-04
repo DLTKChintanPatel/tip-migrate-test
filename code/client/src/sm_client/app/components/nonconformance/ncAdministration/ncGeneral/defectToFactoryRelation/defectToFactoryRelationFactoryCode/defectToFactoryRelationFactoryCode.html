@@ -1,11 +1,11 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="((!vm.domain.selectedDefect) || vm.domain.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.selectedDefect.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)" ng-click="vm.openFactoryFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="((!vm.domain.selectedDefect) || vm.domain.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.selectedDefect.businessUnit)" ng-click="vm.openFactoryFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="((!vm.domain.selectedDefect) || vm.domain.recordEdited == true || vm.domain.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.selectedDefect.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="((!vm.domain.selectedDefect) || vm.domain.recordEdited == true || vm.domain.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.selectedDefect.businessUnit)"
                     ng-click="vm.addFactoryCodeRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
