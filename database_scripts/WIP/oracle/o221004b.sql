@@ -15,7 +15,7 @@ DECLARE
   BusinessUnit varchar2(3 char);
   ApprGroup VARCHAR2(8 char);
   CURSOR ApprovalGroupCursor is 
-    SELECT DISTINCT APPROVAL_GROUP, BUSINESS_UNIT FROM G_APPR_GROUPS;
+    SELECT APPROVAL_GROUP, BUSINESS_UNIT FROM G_APPR_GROUPS;
   
 BEGIN
   filename := 'o221004b';
