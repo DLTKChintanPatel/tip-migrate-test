@@ -1,4 +1,4 @@
-// LINT_TAG CD4FF9E94603640B2B8C023BAF3268D188A09986B040278CDCD931CAE71663F2
+// LINT_TAG 48055C66879BC960F43F33F2883AD079C043C7959FA0259E88833CFAFD4ADCBB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2879,22 +2879,24 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    async shopData(groupManagementInfo) {
+    shopData(groupManagementInfo) {
         if ( this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" ) {
-            await new Promise((resolve) => {
-                runClockOn( this.userData.loginId, this.domain, this,  !this.objectIsEmpty(groupManagementInfo)).then( result => {
-                    $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
-                    if (result.lessSerialValidationFailed) {
-                        return;
-                    }
-                    if ( result.clockedOn ) {
-                        this.getClockState();
-                    }
-                    resolve();
-                });
+            runClockOn( this.userData.loginId, this.domain, this,  !this.objectIsEmpty(groupManagementInfo)).then( result => {
+                $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
+                if (result.lessSerialValidationFailed) {
+                    return;
+                }
+                if ( result.clockedOn ) {
+                    this.getClockState();
+                }
+                this.initiateShopData(groupManagementInfo);
             });
+        } else {
+            this.initiateShopData(groupManagementInfo);
         }
+    }
 
+    initiateShopData(groupManagementInfo) {
         this.domain.shopDataOpenedFromGroupManagement = !this.objectIsEmpty(groupManagementInfo);
         angular.element("#shopDataModal").modal("show");
         this.domain.shopDataInfo = {};
@@ -14238,21 +14240,22 @@ class ShopFloorExecutionController extends ComponentController {
             for (let i = 0; i < selectedOpts.length; i++) {
                 serialNumberList.push(selectedOpts[i].value);
             }
-            this.deactivateCustomDataValueForCurrentBatch(serialNumberList);
-            if (this.enableCustomDataCapture || !this.objectIsEmpty(groupManagementInfo)
-                || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
-                if (!this.isNullOrEmpty(this.domain.currentSelectedBatch.batchNumber)) {
-                    this.domain.currentSelectedBatch.quantity = serialNumberList.length;
-                    if (groupManagementInfo) {
-                        groupManagementInfo.quantity = serialNumberList.length;
-                    }
-                    this.domain.batchToSerialNumsMap[this.domain.currentSelectedBatch.batchNumber] = [];
-                    this.formBatchToSerialNumsRelation(serialNumberList);
-                    this.setCurrentBatchSerialNumbers();
-                    this.updateDataSegmentsAccordingToBatchQuantity();
+        }
+        this.deactivateCustomDataValueForCurrentBatch(serialNumberList);
+        if (this.enableCustomDataCapture || !this.objectIsEmpty(groupManagementInfo)
+            || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
+            if (!this.isNullOrEmpty(this.domain.currentSelectedBatch.batchNumber)) {
+                this.domain.currentSelectedBatch.quantity = serialNumberList.length;
+                if (groupManagementInfo) {
+                    groupManagementInfo.quantity = serialNumberList.length;
                 }
+                this.domain.batchToSerialNumsMap[this.domain.currentSelectedBatch.batchNumber] = [];
+                this.formBatchToSerialNumsRelation(serialNumberList);
+                this.setCurrentBatchSerialNumbers();
+                this.updateDataSegmentsAccordingToBatchQuantity();
             }
         }
+
         if (!this.enableCustomDataCapture && (!this.domain.fromSfeInstruction || !this.domain.sfeInstEnableCustomDataCapture)) {
             this.completionQty = serialNumberList.length;
             this.initiateCompletionSerialNumberValidation(serialNumberList, false, groupManagementInfo, this.isStepAlreadyReversedFromComplete);
@@ -14802,22 +14805,25 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    async createBatchClicked(groupManagementInfo, isFromSfeInstruction) {
+    createBatchClicked(groupManagementInfo, isFromSfeInstruction) {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            await new Promise((resolve) => {
-                runClockOn( this.userData.loginId, this.domain, this).then( result => {
-                    $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
-                    if (result.lessSerialValidationFailed) {
-                        return;
-                    }
-                    if ( result.clockedOn ) {
-                        this.refreshSfeOperationQuickGrid();
-                        this.getClockState();
-                    }
-                    resolve();
-                });
+            runClockOn( this.userData.loginId, this.domain, this).then( result => {
+                $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+                if (result.lessSerialValidationFailed) {
+                    return;
+                }
+                if ( result.clockedOn ) {
+                    this.refreshSfeOperationQuickGrid();
+                    this.getClockState();
+                }
+                this.validateAndInitiateBatchCreation(groupManagementInfo, isFromSfeInstruction);
             });
+        } else {
+            this.validateAndInitiateBatchCreation(groupManagementInfo, isFromSfeInstruction);
         }
+    }
+
+    validateAndInitiateBatchCreation(groupManagementInfo, isFromSfeInstruction) {
         let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
         if (orderQty == this.domain.totalBatchQty) {
             let preventionMsg = this.getVariMessage("NO_REMAINING_WORKING_QUANTITY_AVAILABLE_FOR_THIS_OPERATION");
@@ -15299,21 +15305,24 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    async checkTraceability() {
+    checkTraceability() {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            await new Promise((resolve) => {
-                runClockOn( this.userData.loginId, this.domain, this).then( result => {
-                    $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
-                    if (result.lessSerialValidationFailed) {
-                        return;
-                    }
-                    if ( result.clockedOn ) {
-                        this.getClockState();
-                    }
-                    resolve();
-                });
+            runClockOn( this.userData.loginId, this.domain, this).then( result => {
+                $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+                if (result.lessSerialValidationFailed) {
+                    return;
+                }
+                if ( result.clockedOn ) {
+                    this.getClockState();
+                }
+                this.initiateTraceability();
             });
+        } else {
+            this.initiateTraceability();
         }
+    }
+
+    initiateTraceability() {
         let wparams = {
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
             "businessUnit": this.userData.businessUnit
@@ -16159,6 +16168,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.stopLoginId =  this.vari[0].STOP_LOGIN_ID + " ";
         this.domain.stopDateTime = this.vari[0].STOP_DATE_TIME + " ";
 
+        //preparing for adding additional row
+        this.initializeOrResetSerializedGroupcreationValues();
+
         if (!this.objectIsEmpty(this.domain.currentlySelectedGroupManagementRow)) {
             let params = {
                 "groupNumber":  this.domain.currentlySelectedGroupManagementRow.groupNumber,
@@ -16173,6 +16185,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.groupNoteText = this.domain.groupManagementWoGridData[0].groupNoteText;
                     this.groupNoteAttachSettings.businessUnit = this.domain.groupManagementWoGridData[0].businessUnit;
                     this.groupNoteAttachSettings.attachmentGrp = this.domain.groupManagementWoGridData[0].groupNoteAttachGrp;
+                    this.domain.opCodeForGroup = this.domain.groupManagementWoGridData[0].operationCode;
 
                     if (this.domain.groupManagementWoGridData[0].serialNum) {
                         this.domain.serializedGroup = true;
@@ -16199,8 +16212,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.serializedGroupOpVerified = true;
                     }
 
-                    // this.verifyOpCodeAndFetchValidStepsListForGroupCreation(this.domain.groupManagementWoGridData[0].operationCode, false)
-                    //     .then(() => {
+                    this.verifyOpCodeAndFetchValidStepsListForGroupCreation(this.domain.groupManagementWoGridData[0].operationCode, false);
                     if (this.domain.customElementDtoList.length == 0) {
                         let requestDtoList = [];
                         let dbCallSkippeIdx = [];
@@ -16685,7 +16697,7 @@ class ShopFloorExecutionController extends ComponentController {
                 disableNew = false;
             }
         }
-        return !this.domain.serializedGroup || disableNew;
+        return !this.domain.serializedGroup || disableNew || this.disableStartGroup();
     }
 
     disableGroupNavFirst(param) {
@@ -19026,7 +19038,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.groupManagementWoTabListingSelectedIdx = this.domain.groupManagementWoGridData.length - 1;
         this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
         let dataGrid = getGridInstance(this.domain.sfeGroupManagementWoGridContainer);
-        dataGrid.selectRows(this.domain.selectedGroupManagementWoTabListingRow, false);
+        dataGrid.refresh();
+        dataGrid.selectRowsByIndexes(this.domain.groupManagementWoTabListingSelectedIdx);
     }
 
     cancelGroupMangementWoGridChanges() {
@@ -21382,7 +21395,7 @@ class ShopFloorExecutionController extends ComponentController {
     setValuesForGroupManagementCreation(data) {
         if (!this.isNullOrUndefined(data)) {
             this.domain.selectedOperationRecordForGroupCreation = data.operationRecord;
-            this.domain.groupCreationStepsCandidateDetailInfo = data.stepsInfoList;
+            this.domain.groupCreationStepsCandidateDetailInfo = lodash.size(data.stepsInfoList) > 0 ? data.stepsInfoList : [];
             this.domain.validStepsCandidateForGroupCreate = this.domain.groupCreationStepsCandidateDetailInfo.map(record => record.workOrderOperationStep);
             //this.domain.serialNumToSerialPkForGroupCreation = {};
         }

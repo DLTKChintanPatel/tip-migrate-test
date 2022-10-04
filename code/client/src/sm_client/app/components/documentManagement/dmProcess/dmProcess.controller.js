@@ -1,4 +1,4 @@
-// LINT_TAG 90C628EB4F54D3E7AC392036F77251016A2D3AECF8594019D8C8914A389BD40
+// LINT_TAG 58020DC4B7B21E7BE9FD3B42089CABF84F311D027641C0B18D9B0AC9FE0A661B
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1787,8 +1787,8 @@ class dmProcessController extends ComponentController {
             };
             this.dataService.getSupplierDefaultContacts(params).then(data => {
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMessCm').modal('show');
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.data.contactList[0];

@@ -1,4 +1,4 @@
-// LINT_TAG 27C8ED0900C897E1571966D88E70FAD95EEFCF056C0624C2A116F2A76562963A
+// LINT_TAG 9020A93DE9C809A2B2B22BDD97E7575A5A13106D94D0FE568A381771485ACAC8
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -471,7 +471,7 @@ class IpInspectInspectController extends IpInspectController {
                     e.editorOptions.onFocusIn = function (e1) {
                         if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.pk)) {
                             e1.component.open();
-                            if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.pk) && (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
+                            if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.pk) && (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                                 let params = {
                                     "value":       e.row.data.critCode,
                                     "valueSn":     e.row.data.pk,
@@ -677,7 +677,7 @@ class IpInspectInspectController extends IpInspectController {
                             self.setHasChanged();
                         }
                     } else {
-                        if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.pk) && (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
+                        if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.pk) && (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                             let params = {
                                 "value":       e.row.data.critCode,
                                 "valueSn":     e.row.data.pk,
@@ -744,7 +744,7 @@ class IpInspectInspectController extends IpInspectController {
                     if (e.component.hasEditData()) {
                         e.component.saveEditData();
                     }
-                    if (!self.hasTriedValidation(e.data.critCode, e.data.pk)) {
+                    if (!self.hasValidationPassed(e.data.critCode, e.data.pk)) {
                         if (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
                             let params = {
                                 "value":       e.data.critCode,
