@@ -1,4 +1,4 @@
-// LINT_TAG BB8350CECF6A3F6E2AD5FA8E6429969CDD51A3E7B01AE20CACD0DBF0B1C22C79
+// LINT_TAG D1F2225197C0D6E8955FAA3DB7DAEE347F046C4B1F33A655201A5990DDFFDAE2
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from '../approvalGroup.controller';
@@ -46,14 +46,6 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.approvalGroupSupplierAccessGridData.slice(),
             "paginate": false
-        });
-
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if (self.relationDataEdited) {
-                event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
         });
     }
 
@@ -333,6 +325,8 @@ class approvalGroupSupplierAccessController extends ApprovalGroupController {
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 break;
+            default:
+                super.cleanup();
         }
     }
 }
