@@ -1,4 +1,4 @@
-// LINT_TAG DD6348928F4490615D39AFCC74FFB3B63DFF7CE0160C6D11D8CD154D3324B471
+// LINT_TAG 5EBF68245E981F27E2C1A5A6E0F3B61447C1A01D42F9D4C66E4118FA10930AA4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2229,6 +2229,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             // this.checkModifyChProductComplaint();    ////TODO - Need to implement
             this.updateHeaderComplaintDate(this.chProductComplaint);
+            this.getAllocatedBasedOnLetterForProduct();
             this.updateViews();
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
