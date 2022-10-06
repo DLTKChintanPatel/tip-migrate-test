@@ -1,4 +1,4 @@
-// LINT_TAG 2759C53D452C4C7E40C019A419E3B8C881C98C316FC955C2DD5CB1B4659BC78C
+// LINT_TAG EE573C67667E5B502B6EEB86402F3F55D7CD3A6E9A68A81DC549AE619D85A610
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1006,13 +1006,33 @@ class NcIdentificationController extends NonconformanceController {
             ncParams.isFromSFE = this.stateParams.ncDataInfo.ncRecordParams.isFromSFE;
             ncParams.preventPopulatingFactoryCodeFromPartNumber = true;
             ncParams.customElementsData = this.stateParams.ncDataInfo.ncRecordParams.customElementsData;
+            delete ncParams.partDescription;
+            delete ncParams.ncToolDesc;
+            delete ncParams.supplierList;
+            delete ncParams.docPriorityList;
+            delete ncParams.fracasIdentifierList;
+            delete ncParams.partCriticalityList;
+            delete ncParams.siteCodeList;
+            if (ncParams.ncDateCreat) {
+                ncParams.ncDateCreat = this.frmtDateDetailedToDate(ncParams.ncDateCreat);
+            } else {
+                ncParams.ncDateCreat = $('#ncDateCreat').val() ? this.frmtDateDetailedToDate($('#ncDateCreat').val(), true) : null;
+            }
+            if (ncParams.dueDate) {
+                ncParams.dueDate = this.dateToFrmtDate(ncParams.dueDate);
+            } else {
+                ncParams.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
+            }
 
             this.dataService.nonconformanceCreateFromLinked( ncParams ).then( data =>{
                 if ( data.data.message ) {
                     this.handleValidationErrors( data.data.message );
                 } else {
+                    if (this.domain.isShopFloorNc) {
+                        this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
+                    }
                     super.ncDataWasSaved();
-                    this.getNcRecordInfoAfterDescrpCreation();
+                    this.getNcRecordInfoAfterDescrpCreationFromIp(data.data.ncnumber, data.data.ncsn);
                 }
             } );
         } else {
@@ -5782,7 +5802,7 @@ class NcIdentificationController extends NonconformanceController {
 
     openOperationFindForm() {
         //Operation Select Based on Type parameters
-        if(this.ncType.filterOpcodeFindForm && this.ncType.filterOpcodeFindForm != 'T') {
+        if (this.ncType.filterOpcodeFindForm && this.ncType.filterOpcodeFindForm != 'T') {
             this.domain.findFormLoaded.operation = true;
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 let findFormParams = {};
@@ -7573,6 +7593,32 @@ class NcIdentificationController extends NonconformanceController {
                         this.domain.setNcData(ncData);
                         this.ncData = this.domain.getNcData();
                     }
+                    super.navigateToPage('ncdiscrepancy');
+                }
+            });
+    }
+
+    getNcRecordInfoAfterDescrpCreationFromIp(ncNumber, ncsn) {
+        let reqParams = {
+            "ncnumber":       ncNumber,
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "ncsn":           ncsn ? ncsn : 0,
+            "siteCode":       this.ncRecord.siteCode,
+            "supplierNumber": this.ncRecord.ncSupplier,
+            "securityGroups": this.userData.securityGroups
+        };
+
+        return this.ncIdentificationService.getNcRecord(reqParams)
+            .then(ncData => {
+                $log.info("getNcRecord: ", ncData);
+                if (ncData.message) {
+                    this.warningMessage = ncData.message;
+                    angular.element('#warningMessNcIdent').modal('show');
+                } else {
+                    //let self = this;
+                    this.domain.setNcData(ncData);
+                    this.ncData = this.domain.getNcData();
                     super.navigateToPage('ncdiscrepancy');
                 }
             });
