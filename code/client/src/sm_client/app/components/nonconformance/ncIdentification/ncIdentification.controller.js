@@ -1,4 +1,4 @@
-// LINT_TAG E98BA28CBC7B062D6CDC29E1193574730B2429A0F3603443F6907C721783D56A
+// LINT_TAG 526176C17F4E20228BFD3D6D5638291E7DCAF2DC77785D68EFF6B8BC6345A5C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -277,6 +277,8 @@ class NcIdentificationController extends NonconformanceController {
 
         this.serialMaster = [];
         this.serialMasterList = [];
+        this.serialCreateList = [];
+        this.ncLineList = [];
 
         if (this.ncsn) {
             setTimeout(function () {
@@ -929,6 +931,8 @@ class NcIdentificationController extends NonconformanceController {
                     }
                     ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
                     ncRecordParams.serialMaster = this.serialMasterList;
+                    ncRecordParams.serialCreate = this.serialCreateList;
+                    ncRecordParams.ncLineList = this.ncLineList;
                     if (this.serialMasterList && this.serialMasterList.findIndex(item => item.serialNumber) != -1) {
                         for (let index in this.serialMasterList) {
                             let snValue = this.serialMasterList[index].serialNumber;
@@ -1008,7 +1012,7 @@ class NcIdentificationController extends NonconformanceController {
                             if (this.domain.isShopFloorNc) {
                                 this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
                             } else {
-                                if (this.stateParams.isCreateFromOtherMod) {
+                                if (this.stateParams.isCreateFromOtherMod && this.stateParams.ncDataInfo.screenName != "TEST_INSPECTION") {
                                     this.handleCreatedNcRecordFromOtherMods(this.ncRecord);
                                 }
                             }
@@ -5756,7 +5760,7 @@ class NcIdentificationController extends NonconformanceController {
 
     openOperationFindForm() {
         //Operation Select Based on Type parameters
-        if(this.ncType.filterOpcodeFindForm && this.ncType.filterOpcodeFindForm != 'T') {
+        if (this.ncType.filterOpcodeFindForm && this.ncType.filterOpcodeFindForm != 'T') {
             this.domain.findFormLoaded.operation = true;
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 let findFormParams = {};
@@ -7167,6 +7171,8 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceBySerial = this.stateParams.ncDataInfo.ncRecordParams.isSerialized;
         this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
+        this.serialCreateList = this.stateParams.ncDataInfo.ncRecordParams.serialCreate;
+        this.ncLineList = this.stateParams.ncDataInfo.ncRecordParams.ncLineList;
         this.loadCustomDataFromOtherModule = true;
         this.saveCustomDataFromOtherModule = true;
         this.loadPartNumberDetails(this.ncRecord.ncPn, true);

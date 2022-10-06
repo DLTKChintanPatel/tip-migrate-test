@@ -1,4 +1,4 @@
-// LINT_TAG 6DFA1C8084AC845089E1BBEA5312F3F045853451926EB54A85E74D2C9FD07F55
+// LINT_TAG 3B484F9670301897677AA721F9A57DCFEED6795344FFBB7713D80083DC68B9E9
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -318,6 +318,18 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         }
         this.ncRecordParams.userAcceptedAllWarnings = accepted;
 
+        if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
+            this.ncRecordParams.nonconformance.ncStatus = "NEW";
+            setTimeout(() => {
+                this.$state.go("app.nonconformance.ncidentification", {
+                    "ncType":               this.domain.getNcType(),
+                    "stateToReturn":        "app.testinspect.testinspectcreate",
+                    "fromModule":           "SN",
+                    "ncDataInfo":           { "ncRecordParams": this.ncRecordParams, "screenName": "TEST_INSPECTION" },
+                    "isCreateFromOtherMod": true });
+            }, 0);
+            return;
+        }
         // if(cleanup){
         //     if(!ncRecordParams.isNcCreating){
         //         super.saveAndCleanup(ncRecordParams, cleanup);
@@ -347,12 +359,8 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                             } else {
                                 this.dataService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
-                                    this.$state.go('app.nonconformance.ncdiscrepancy');
-                                } else {
-                                    this.scope.$emit("UPDATE_STEP_NC_STATUS");
-                                    this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
-                                }
+                                this.scope.$emit("UPDATE_STEP_NC_STATUS");
+                                this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
                             }
                         });
                 }
