@@ -11486,3 +11486,6 @@ ZONE_C=Zone C
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 DISABLE_SFE_CLOCK_ON_PROMPT=Automatically prompt the user to clock on when selecting a Shop Floor function
 SFE_AUTO_CLOCK_DISABLED=Warning\: Disabling the parameter "Automatically prompt the user to clock on when selecting a Shop Floor function" shall leave the responsibility of collecting Shop Floor time charges to the individual users. Do you wish to continue?
+DEFAULT_TOTAL_QUANTITY_TO_ALLOCATE=Default Total Quantity to Allocate
+DEFAULT_TO_ZERO=Default to 0
+TOTAL_QUANTITY_ISSUED=Total Quantity Issued
