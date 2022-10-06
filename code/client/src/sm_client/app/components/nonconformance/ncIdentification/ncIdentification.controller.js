@@ -1,4 +1,4 @@
-// LINT_TAG E98BA28CBC7B062D6CDC29E1193574730B2429A0F3603443F6907C721783D56A
+// LINT_TAG C0C8239E148CFEFF3B1C3C8B5E33F93830FC26A11192C396B519640C2C2F5B87
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,6 +28,7 @@ import { openTwoPaneForm } from '../../common/twoPaneForm/twoPaneForm.controller
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import GridController, { getGridInstance, gridDeleteRow, gridDoubleClick, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
 import NonconformanceController from '../nonconformance.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
@@ -277,6 +278,8 @@ class NcIdentificationController extends NonconformanceController {
 
         this.serialMaster = [];
         this.serialMasterList = [];
+        this.serialCreateList = [];
+        this.ncLineList = [];
 
         if (this.ncsn) {
             setTimeout(function () {
@@ -929,6 +932,8 @@ class NcIdentificationController extends NonconformanceController {
                     }
                     ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
                     ncRecordParams.serialMaster = this.serialMasterList;
+                    ncRecordParams.serialCreate = this.serialCreateList;
+                    ncRecordParams.ncLineList = this.ncLineList;
                     if (this.serialMasterList && this.serialMasterList.findIndex(item => item.serialNumber) != -1) {
                         for (let index in this.serialMasterList) {
                             let snValue = this.serialMasterList[index].serialNumber;
@@ -1008,7 +1013,7 @@ class NcIdentificationController extends NonconformanceController {
                             if (this.domain.isShopFloorNc) {
                                 this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
                             } else {
-                                if (this.stateParams.isCreateFromOtherMod) {
+                                if (this.stateParams.isCreateFromOtherMod && this.stateParams.ncDataInfo.screenName != "TEST_INSPECTION") {
                                     this.handleCreatedNcRecordFromOtherMods(this.ncRecord);
                                 }
                             }
@@ -4101,7 +4106,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "ncToolNum",
-            "elementType":             "input",
+            "elementType":             "searchableinput",
             "displayLabelID":          "TOOL_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -4109,6 +4114,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncToolNum",
             "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openToolNumberFindForm",
             "maxlength":               32,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -5755,19 +5761,27 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openOperationFindForm() {
-        this.domain.findFormLoaded.operation = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            let findFormParams = {};
-            findFormParams.appliesTo = [];
-            findFormParams.unsetAll = true;
-            findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
-            findFormParams.factory = this.ncRecord.ncFactoryCode;
-            findFormParams.workOrder = this.ncRecord.workOrder;
-            findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
-            findFormParams.appliesTo.push( "APPLIES_TO_NC" );
-            openOperationFindForm(this, findFormParams);
-            angular.element('#OperationFind').modal('show');
-        }, 0);
+        //Operation Select Based on Type parameters
+        if (this.ncType.filterOpcodeFindForm && this.ncType.filterOpcodeFindForm != 'T') {
+            this.domain.findFormLoaded.operation = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                let findFormParams = {};
+                findFormParams.appliesTo = [];
+                findFormParams.unsetAll = true;
+                findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
+                findFormParams.factory = this.ncRecord.ncFactoryCode;
+                findFormParams.workOrder = this.ncRecord.workOrder;
+                findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
+                findFormParams.appliesTo.push( "APPLIES_TO_NC" );
+                openOperationFindForm(this, findFormParams);
+                angular.element('#OperationFind').modal('show');
+            }, 0);
+        } else {
+            this.domain.findFormLoaded.stepOrder = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+            }, 0);
+        }
     }
 
     selectOperationFind(selectedRow) {
@@ -7159,6 +7173,8 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceBySerial = this.stateParams.ncDataInfo.ncRecordParams.isSerialized;
         this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
+        this.serialCreateList = this.stateParams.ncDataInfo.ncRecordParams.serialCreate;
+        this.ncLineList = this.stateParams.ncDataInfo.ncRecordParams.ncLineList;
         this.loadCustomDataFromOtherModule = true;
         this.saveCustomDataFromOtherModule = true;
         this.loadPartNumberDetails(this.ncRecord.ncPn, true);
@@ -7643,6 +7659,21 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         return gridConfig;
+    }
+
+    openToolNumberFindForm() {
+        this.domain.findFormLoaded.toolNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#assetNumberQuery').modal('show');
+            openAssetNumberFindForm(this);
+        }, 0);
+    }
+
+    assetNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#assetNumberQuery').modal('hide');
+        this.ncRecord.ncToolNum = selectedRow[0].toolNum;
+        this.ncRecord.ncToolDesc = selectedRow[0].toolNumDesc;
+        this.dataModified();
     }
 }
 
