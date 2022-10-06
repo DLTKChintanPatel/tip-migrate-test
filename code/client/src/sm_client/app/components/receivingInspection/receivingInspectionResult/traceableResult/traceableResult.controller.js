@@ -1,4 +1,4 @@
-// LINT_TAG 2CBD75578BFF48A264E305BA6B6CB4A2154303B0027ED12B0BD8565FF3AD56C8
+// LINT_TAG 919260CAE4539D76B6ED3265798833FA7DC74A30FD3A0410CA638A08B1A06E86
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1101,11 +1101,11 @@ class TraceableResultController extends RIResultController {
                 this.tccData.quantity = selectedRows[key].qtySn ? selectedRows[key].qtySn : 1;
             }
         }
-        this.tccData.lotCode = selectedRows[0].lotCode;
+        this.tccData.lotCode = lodash.toUpper(selectedRows[0].lotCode);
         this.tccData.serialListToSkipValidation = [];
-        this.tccData.dateCode = selectedRows[0].dateCode;
-        this.tccData.heatCode = selectedRows[0].heatCode;
-        this.tccData.traceCode = selectedRows[0].traceCode;
+        this.tccData.dateCode = lodash.toUpper(selectedRows[0].dateCode);
+        this.tccData.heatCode = lodash.toUpper(selectedRows[0].heatCode);
+        this.tccData.traceCode = lodash.toUpper(selectedRows[0].traceCode);
         this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         this.tccData.receiverNum = this.domain.modifiedRiIdentRec.riRecord.receiverNum;
         if (this.snSetup && this.snSetup.activateTraceItemConfig == 'T') {

@@ -1,4 +1,4 @@
-// LINT_TAG 3E3E4992A0A6A92B2977F0874D903D6B44127FFEA55EE18B65C80488D66C886F
+// LINT_TAG 50426D03ECF29065385ED4C0296EDCA408D9A5537A88C94610123D771057584B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1776,19 +1776,6 @@ class TcDetailController extends TraceableConfigurationController {
                         angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                     }
                 } );
-            } else if ( this.stateParams && this.stateParams.workOrder && this.stateParams.partNumber ) {
-                let params = {
-                    "workOrder":    this.stateParams.workOrder,
-                    "partNumber":   this.stateParams.partNumber,
-                    "businessUnit": this.userData.businessUnit
-                };
-                let self = this;
-                return this.getTcDetailData( params ).then( message => {
-                    if ( message ) {
-                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
-                        angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-                    }
-                } );
             } else if ( this.stateParams && (this.stateParams.receiverNumber || this.stateParams.ipsn)) {
                 let params = {
                     "serialNumber":   this.stateParams.serialNum,
@@ -1798,8 +1785,22 @@ class TcDetailController extends TraceableConfigurationController {
                     "heatCode":       this.stateParams.heatCode,
                     "partNumber":     this.stateParams.partNumber,
                     "receiverNumber": this.stateParams.receiverNumber,
+                    "workOrder":      this.stateParams.workOrder,
                     "ipsn":           this.stateParams.ipsn,
                     "businessUnit":   this.userData.businessUnit
+                };
+                let self = this;
+                return this.getTcDetailData( params ).then( message => {
+                    if ( message ) {
+                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                        angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                    }
+                } );
+            } else if ( this.stateParams && this.stateParams.workOrder && this.stateParams.partNumber ) {
+                let params = {
+                    "workOrder":    this.stateParams.workOrder,
+                    "partNumber":   this.stateParams.partNumber,
+                    "businessUnit": this.userData.businessUnit
                 };
                 let self = this;
                 return this.getTcDetailData( params ).then( message => {
@@ -1983,6 +1984,13 @@ class TcDetailController extends TraceableConfigurationController {
             } );
             self.snUpperLevel = data.snUpperLevel;
 
+            self.domain.partList = [];
+            self.domain.partList.push({
+                "partNo":   self.snUpperLevel.ulPartNumber,
+                "ulsn":     self.snUpperLevel.ulsn,
+                "ulRev":    self.snUpperLevel.ulRev,
+                "partDesc": self.snUpperLevel.partDescription
+            });
             self.configurationComplete = self.snUpperLevel.isConfigComplete == 'T';
             self.userCanEditLower = !self.isScreenViewOnly && !self.configurationComplete && this.snUpperLevel.rstatus != 'D';
             self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;

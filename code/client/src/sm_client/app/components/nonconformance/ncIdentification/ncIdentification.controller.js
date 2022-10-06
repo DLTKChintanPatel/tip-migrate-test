@@ -5757,19 +5757,27 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openOperationFindForm() {
-        this.domain.findFormLoaded.operation = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            let findFormParams = {};
-            findFormParams.appliesTo = [];
-            findFormParams.unsetAll = true;
-            findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
-            findFormParams.factory = this.ncRecord.ncFactoryCode;
-            findFormParams.workOrder = this.ncRecord.workOrder;
-            findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
-            findFormParams.appliesTo.push( "APPLIES_TO_NC" );
-            openOperationFindForm(this, findFormParams);
-            angular.element('#OperationFind').modal('show');
-        }, 0);
+        //Operation Select Based on Type parameters
+        if(this.ncType.filterOpcodeFindForm && this.ncType.filterOpcodeFindForm != 'T') {
+            this.domain.findFormLoaded.operation = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                let findFormParams = {};
+                findFormParams.appliesTo = [];
+                findFormParams.unsetAll = true;
+                findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
+                findFormParams.factory = this.ncRecord.ncFactoryCode;
+                findFormParams.workOrder = this.ncRecord.workOrder;
+                findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
+                findFormParams.appliesTo.push( "APPLIES_TO_NC" );
+                openOperationFindForm(this, findFormParams);
+                angular.element('#OperationFind').modal('show');
+            }, 0);
+        } else {
+            this.domain.findFormLoaded.stepOrder = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+            }, 0);
+        }
     }
 
     selectOperationFind(selectedRow) {

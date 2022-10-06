@@ -27,7 +27,7 @@
         </div>
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
-                <input type="checkbox" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.segmentRecord.forceLoginidUse" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();"
+                <input type="checkbox" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.approvalGroupHasSupplier" ng-model="vm.segmentRecord.forceLoginidUse" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();"
                 ng-focus="vm.helpModalListener(vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP, 'Force_Login_ID_to_be_used', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:3')">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}">{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
             </div>

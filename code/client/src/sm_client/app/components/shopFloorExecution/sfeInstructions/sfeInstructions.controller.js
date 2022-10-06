@@ -1121,12 +1121,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited = false;
                         this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
+                        this.domain.batchInfoFetchedAfterSaving = false;
+                        this.getSavedElementsInstData();
                         this.domain.customElementsUpdated = false;
-                        this.getBatchInfo();
                         //this.domain.externalDomain.refreshData = true;
                         this.$scope.$emit('UPDATE_OP_STATUS');
-                        // this.materialExpirSupOverrides = [];
-                        this.getSavedElementsInstData();
+                        // this.materialExpirSupOverrides = [];             
                     }
                 });
             }

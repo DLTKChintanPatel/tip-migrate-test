@@ -1,4 +1,4 @@
-// LINT_TAG 27E2056BBBBB4FA51660766FF33F1A2EF4BB23DDB965CFDF0B5065D1047664DB
+// LINT_TAG F3EE792C1EFE63205CAEC36982AB750A5762A7B14F40D9DA45A662E638F029AB
 'use strict';
 
 import $log from 'hlog';
@@ -37,7 +37,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
     setEditingAccess() {
         if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
-                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
             } else {
                 this.relationIsScreenReadOnly = true;
             }

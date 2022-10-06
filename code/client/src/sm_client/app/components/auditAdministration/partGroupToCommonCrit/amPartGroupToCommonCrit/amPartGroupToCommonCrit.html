@@ -2,11 +2,11 @@
     <div id="" class="white-bk">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isScreenReadOnly || vm.relationDataEdited" ng-click="vm.openCommonCritQueryModal() || (vm.userData.businessUnit != vm.domain.currentPartGroupData.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+                <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isScreenReadOnly || vm.relationDataEdited" ng-click="vm.openCommonCritQueryModal() || (vm.userData.businessUnit != vm.domain.currentPartGroupData.businessUnit)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.getCurrentPartGroupData() || vm.relationDataEdited || vm.isScreenReadOnly) || (vm.userData.businessUnit != vm.domain.currentPartGroupData.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)"
+                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.getCurrentPartGroupData() || vm.relationDataEdited || vm.isScreenReadOnly) || (vm.userData.businessUnit != vm.domain.currentPartGroupData.businessUnit)"
                         ng-click="vm.addPartGroupCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
