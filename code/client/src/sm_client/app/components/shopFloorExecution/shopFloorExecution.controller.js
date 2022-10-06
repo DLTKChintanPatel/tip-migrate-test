@@ -1,4 +1,4 @@
-// LINT_TAG 48055C66879BC960F43F33F2883AD079C043C7959FA0259E88833CFAFD4ADCBB
+// LINT_TAG 2D4A17BA8377B9494E277FF240643AC5B3C679D50DCC75CE615103B5D3552886
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -67,6 +67,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.getSnPwadmin(); // Added from IP Inspect Result
         this.initGrids(); // Added from IP Inspect Result
         this.initModals();
+        this.getTcmSetup();
         this.completionsVisible = false;
         this.viewTimeGridContainer = "viewTimeGridContainer";
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer";
@@ -12707,16 +12708,22 @@ class ShopFloorExecutionController extends ComponentController {
 
     initialDataForTransactMaterialModal() {
         this.workingQty = 0;
+        this.totalQuantityIssued = 0;
         let selectedRows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
         selectedRows.forEach(row => {
             this.workingQty += row.ulQuantity;
+            this.totalQuantityIssued += row.totalIssuedQuantity;
         });
         if (this.isTraceableGridPopulatedWithMultipleWorkOrders()) {
             this.totalQtyRequired = this.getTheSumOfOrderQtyForDistinctWOrkOrders(this.getDistinctUlWorkOrdersForTheSelectedTraceableRecord(selectedRows));
         } else {
             this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
         }
-        this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
+        if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
+            this.transactMaterialModalTransactionQuantity = 0;
+        } else {
+            this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
+        }
         angular.element("#transactMaterialModal").modal("show");
     }
 
@@ -12755,7 +12762,11 @@ class ShopFloorExecutionController extends ComponentController {
                     $('#workingQty').focus();
                 });
             } else {
-                this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
+                if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
+                    this.transactMaterialModalTransactionQuantity = 0;
+                } else {
+                    this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
+                }
             }
         } else {
             this.domain.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -21404,6 +21415,15 @@ class ShopFloorExecutionController extends ComponentController {
     preventNonHostStepLaborCharging() {
         return (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
         && (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.fromHost != 'T'));
+    }
+
+    getTcmSetup() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getTcmImSetup(params).then(data => {
+            this.tcmSetup = data.data.imSetup || {};
+        });
     }
 }
 
