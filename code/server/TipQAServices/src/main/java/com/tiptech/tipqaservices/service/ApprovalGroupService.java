@@ -1,4 +1,4 @@
-// LINT_TAG FF04837C54A16472115DD9705F99A77B2C689EDDEE8490D850C43BA57BAA6DF8
+// LINT_TAG DBDFEB687A21F67020126BFA6D2C52E182702AB232122A8BDBC0051DA765F773
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -940,8 +940,19 @@ public class ApprovalGroupService {
         }
         gApprovalGroupsDAO.addOrDeleteApprGrSuppRel(apprGrSuppRelToDelete,true);
         gApprovalGroupsDAO.addOrDeleteApprGrSuppRel(apprGroupSuppRelToAdd,false);
+        ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
 
-        return getApprGroupSuppAccessGridData(request.getBusinessUnit(),request.getApprovalGroup());
+        response = getApprGroupSuppAccessGridData(request.getBusinessUnit(),request.getApprovalGroup());
+        if(response.getApprovalGroupSupplierAccessList().size() > 0){
+            GApprGroups group = null;
+            List<String> buList = Arrays.asList(request.getBusinessUnit());
+            group = gApprovalGroupsDAO.getGApprovalGroups(buList, request.getApprovalGroup(), null);
+            if("T".equals(group.getForceLoginidUse())){
+                group.setForceLoginidUse("F");
+                gApprovalGroupsDAO.saveGAppGroups(group, false);
+            }
+        }
+        return  response;
     }
 
     public  ApprovalGroupSuppRelResponseDTO getApprGroupSuppAccessList(ApprovalGroupSuppRelRequestDTO request) {
