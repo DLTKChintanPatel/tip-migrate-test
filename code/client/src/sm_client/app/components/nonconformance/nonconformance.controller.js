@@ -1,4 +1,4 @@
-// LINT_TAG 5D147448DB1C4E2F274648EE4BB0130F7999CB02ED3E0366200D6FC43F28D269
+// LINT_TAG FD57DED24F4629BC2C484B776363C6A7E9EF3FFCC1FB1A9E9972D461654812AB
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -96,7 +96,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcCreating = false;
         this.ncWorkflowUpdated = false;
         this.domain.isCustomDataLoading = false;
-        this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
+        this.domain.userHasEditAccess = this.getUserHasEditAccess(this) && !this.isDisabledFromSFE();
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
@@ -5573,6 +5573,10 @@ class NonconformanceController extends ComponentController {
             deferred.resolve();
         }
         return deferred.promise;
+    }
+
+    isDisabledFromSFE() {
+        return (this.domain.isShopFloorNc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
 }
 

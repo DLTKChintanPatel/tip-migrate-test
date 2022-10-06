@@ -223,25 +223,25 @@
                     {{vm.vari[0].SFE_OPERATION_NOTES}}
                 </a>
         </li> -->
-        <li id="sfeTestInspect" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfetestinspect.**'}" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.domain.userHasSkill && vm.sfeTestAccess">
+        <li id="sfeTestInspect" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfetestinspect.**'}" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.sfeTestAccess">
             <a id="testInspect" ng-attr-title="{{vm.vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_TEST_INSPECTION}}
                 </a>
         </li>
-        <li id="sfeIPInspect" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfeipinspect.**'}" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'I' && vm.domain.userHasSkill && vm.sfeIPAccess">
+        <li id="sfeIPInspect" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfeipinspect.**'}" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'I' && vm.sfeIPAccess">
             <a id="ipInspect" ng-attr-title="{{vm.vari[0].SFE_IP_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_IP_INSPECTION}}
                 </a>
         </li>
-        <li id="sfeNonconformance" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfenonconformance.**'}" style="max-width:19em"  ng-if="vm.domain.userHasSkill && vm.sfeNCAccess && vm.sfePwadmin.allowViewNonconformTab === 'T'">
+        <li id="sfeNonconformance" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfenonconformance.**'}" style="max-width:19em"  ng-if="vm.sfeNCAccess && vm.sfePwadmin.allowViewNonconformTab === 'T'">
             <a id="sfe_nonconformance" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenclist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].NONCONFORMANCE}}
                 </a>
         </li>
-        <li id="sfetransactions" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.userHasSkill">
+        <li id="sfetransactions" role="presentation" ui-sref-active="active" style="max-width:19em">
             <a id="sfe_transactions" ng-attr-title="{{vm.vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].TRANSACTIONS}}
@@ -3039,15 +3039,15 @@
                     <div class="col-md-4" style="display: inline-block;">
                         <div class="pull-right">
                             <button type="button" class="btn btn-sm btn-primary btn-inline" 
-                                ng-disabled="vm.domain.sfeViewOnly" 
+                                ng-disabled="vm.domain.sfeViewOnly || !vm.doesUserHaveSkill()" 
                                 ng-click="vm.traceabilityMultipleWorkOrderClicked()">{{vm.vari[0].MULTIPLE_WORK_ORDER}}
                             </button>
                             <button type="button" class="btn btn-sm btn-primary btn-inline" 
-                                ng-disabled="vm.domain.sfeViewOnly || !vm.valueSelected || !vm.traceableItemSelected" 
+                                ng-disabled="vm.domain.sfeViewOnly || !vm.valueSelected || !vm.traceableItemSelected || !vm.doesUserHaveSkill()" 
                                 ng-click="vm.applyValue()">{{vm.vari[0].APPLY_VALUE}}
                             </button>
                             <button type="button" class="btn btn-sm btn-primary btn-inline"
-                                ng-disabled="vm.showTcmItemsOnly || !vm.lowerLevelRowsSelected" ng-click="vm.openTransactMaterialModal()" ng-if="vm.userData.businessUnitObj.materialTransaction == 'T'">{{vm.vari[0].TRANSACT_MATERIAL}}
+                                ng-disabled="vm.showTcmItemsOnly || !vm.lowerLevelRowsSelected || !vm.doesUserHaveSkill()" ng-click="vm.openTransactMaterialModal()" ng-if="vm.userData.businessUnitObj.materialTransaction == 'T'">{{vm.vari[0].TRANSACT_MATERIAL}}
                             </button>
                             <button class="btn btn-primary btn-sm btn-inline" type="button" 
                                 ng-mousedown="vm.cancelRecordTraceability()" 
@@ -3058,12 +3058,12 @@
                             </button>
                             <button class="btn btn-md btn-sm btn-default btn-inline" title="save" 
                                 ng-click="vm.saveRecordTraceabilityGridChanges()" 
-                                ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited">
+                                ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited || !vm.doesUserHaveSkill()">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
                             <button class="btn btn-md btn-sm btn-default btn-inline" title="cancel" 
                                 ng-mousedown="vm.cancelRecordTraceability()" 
-                                ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited">
+                                ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited || !vm.doesUserHaveSkill()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>
                         </div>

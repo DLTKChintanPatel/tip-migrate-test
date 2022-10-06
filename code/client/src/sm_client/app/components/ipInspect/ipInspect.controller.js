@@ -1,4 +1,4 @@
-// LINT_TAG AFCD37DF265CCC58BFBE648542C58EA524A9BD17659B3B926AE05E07031D3458
+// LINT_TAG 989993FB2E61063B72ED0A1AF890A551D0A29206990F75172E3A8AE0741156EB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -56,7 +56,8 @@ class IpInspectController extends ComponentController {
         this.savingNewIpRecord = false;
         this.findFormLoaded = {};
         this.scope = $scope;
-        this.domain.IPAccess = (this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) ? 'V' : lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
+        this.domain.isShopFloorIP = ( $state.current.name.includes( 'shopfloorexecution' ) );
+        this.domain.IPAccess = this.isDisabledFromSFE() ? 'V' : lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;
@@ -99,7 +100,6 @@ class IpInspectController extends ComponentController {
         this.banner = "";
         this.resP = {};
 
-        this.domain.isShopFloorIP = ( $state.current.name.includes( 'shopfloorexecution' ) );
         this.domain.flagChange = false;
 
         this.ipInspectGridContainer = 'ipInspectGridContainer';
@@ -5653,6 +5653,10 @@ class IpInspectController extends ComponentController {
                 }
             });
         }
+    }
+
+    isDisabledFromSFE() {
+        return (this.domain.isShopFloorIP && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
 }
 
