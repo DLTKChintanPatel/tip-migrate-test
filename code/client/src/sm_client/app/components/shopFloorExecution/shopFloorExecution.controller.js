@@ -8190,7 +8190,7 @@ class ShopFloorExecutionController extends ComponentController {
     okShopDataCollection() {
         //checking whether any custom data calculation segment has unsaved changes
         this.expirationWarningFromMaterialAllocationLoad = false;
-
+        this.readOnlyShopDataOperationNotes = false;
         if (this.unsavedChangesInDataCollectionTab() || this.isOperationNotesEdited) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
@@ -15869,6 +15869,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     groupManagementClicked() {
         angular.element('#groupManagementModal').modal('show');
+        this.readOnlyShopDataOperationNotes = true;
         this.domain.currentGroupManagementModalState = "fullScreen";
         this.toggleBetweenFullScreenAndModal();
     }
