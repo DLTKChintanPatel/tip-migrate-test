@@ -73,8 +73,8 @@
             </column>
         </property>
         <property name="defaultTotalQtyToAllocate" type="string">
-            <column name="DEFAULT_TOTAL_QTY_TO_ALLOCATE" length="1">
-                <comment> Default Total Quantity to Allocate</comment>
+            <column name="DEFAULT_TOTAL_QTY_TO_ALLOCATE" length="1" default="'L'">
+                <comment> Default Total Quantity to Allocate. Here Value "L" = Lower Level Quantity and "Z" = Default to Zero</comment>
             </column>
         </property>
     </class>
