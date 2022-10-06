@@ -4707,6 +4707,7 @@ public class ShopFloorService {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             toolRecord = toolUsageService.update(ToolUpdateType.Tool, req, session);
+            tx.commit();
         } catch (Throwable e) {
             if(tx != null) {
                 tx.rollback();
