@@ -2133,7 +2133,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = validation.message.replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
+                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
                     this.modalYesEvent = this.saveToolNumEntered;
                     angular.element('#warningMessYesNo').modal('show');
