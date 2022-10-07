@@ -1064,6 +1064,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
             });
     }
+}
 
     getNcRecordInfo(data) {
         let reqParams = {
