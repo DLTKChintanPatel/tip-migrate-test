@@ -1,4 +1,4 @@
-// LINT_TAG 263B36A264B93FEC609E983D4A8B04E071A33320EB4C74C067EE0AA00ED88CEA
+// LINT_TAG 852CDB8C302E7A94586DCFEDB374FAE8064FC90C0626CAE9CC96ABA4C061798B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -17,7 +17,6 @@ import com.tiptech.tipqadatamodel.dto.TCMWORelationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWOValidateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationsChildResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WOMaterialInfoResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.TCMWORelationChildResponseDTO;
@@ -360,105 +359,6 @@ public class TCMWORelationsService {
         return result;
     }
     
-    public WOMaterialInfoResponseDTO getMaterialInfoForMaterialAllocation(String parentWorkOrder, boolean active) {
-        StringJoiner sql = new StringJoiner(" ");
-        sql.add("SELECT DISTINCT")
-                .add("IM_MATERIAL_ALLOCATION.WORK_ORDER PARENT_WORK_ORDER,")
-                .add("G_WORK_ORDERS.PART_NUMBER PARENT_PART_NUMBER,")
-                .add("TCM_INVENTORY.WORK_ORDER,")
-                .add("TCM_INVENTORY.PART_NUMBER,")
-                .add("G_ITEM_MASTER.PART_DESC,")
-                .add("RI_PO_LINE_ITEM.SUPPLIER,")
-                .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER,")
-                .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
-                .add("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION,")
-                .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
-                .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
-                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE ");
-
-        sql.add("FROM IM_MATERIAL_ALLOCATION");
-
-        sql.add("LEFT JOIN TCM_INVENTORY ON (")
-                .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER")
-                .add("AND")
-                .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
-
-        sql.add("LEFT JOIN TCM_TRANSACTION ON (")
-                .add("TCM_TRANSACTION.TRANSACTION_SN  = TCM_INVENTORY.TRANSACTION_SN")
-                .add("AND")
-                .add("TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
-
-        sql.add("LEFT JOIN RI_PO_LINE_ITEM ON (")
-                .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
-                .add("AND")
-                .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE")
-                .add("AND")
-                .add("RI_PO_LINE_ITEM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
-        
-        sql.add("LEFT JOIN G_WORK_ORDERS ON (")
-                .add("G_WORK_ORDERS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER")
-                .add("AND")
-                .add("G_WORK_ORDERS.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
-        
-        sql.add("LEFT JOIN G_ITEM_MASTER ON (")
-                .add("TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER")
-                .add("AND")
-                .add("G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT)");
-                
-
-        sql.add("WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder")
-                .add("AND")
-                .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN (:businessUnits)");
-        WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO();
-        Session session = factory.openSession();
-        try {
-            NativeQuery query = session.createNativeQuery(sql.toString());
-
-            query.setParameter("workOrder", parentWorkOrder);
-            query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
-
-            List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
-            for (Object item : query.getResultList()) {
-                Object[] raw = (Object[]) item;
-                results.add(new MaterialInfoQueryResultDTO(raw, null));
-            }
-
-            result = new WOMaterialInfoResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
-
-            if ((long) results.size() < 1) {
-                return result;
-            }
-
-            MaterialInfoQueryResultDTO first = results.get(0);
-            result.setPartNumber(first.getParentPartNumber());
-            results.forEach(result::appendChild);
-            
-            boolean isCured = true;
-            for(MaterialInfoQueryResultDTO record : results) {
-                if(StringHelper.isNullorEmpty(record.getAuthor())) {
-                   isCured = false;
-                }
-            }
-            if(isCured) {
-                result.setCured(isCured);
-                return result;
-            }
-
-            result.setCured(false);
-            result.setEarliestNonCuredAt(results.stream()
-                    .filter(k -> Objects.isNull(k.getAuthor()) || k.getAuthor().isEmpty())
-                    .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
-                    .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
-                    .map(k -> k.getRoomExpiresAt().getTime())
-                    .orElse(0L)
-            );
-        } finally {
-            if (session != null) {
-                session.close();
-            }
-        }
-        return result;
-    }
 
     public ViewAllocationResponseDTO getMaterialInfoForMaterialAllocationReport(String parentWorkOrder, boolean active) {
         StringJoiner sql = new StringJoiner(" ");
