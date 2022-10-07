@@ -1,4 +1,4 @@
-// LINT_TAG 2578DD93266F40F176342242F646CEAE0BDD84E22D563FBEB4D7E42C0D6E5B6
+// LINT_TAG 889B92AD625C30D82A429E307A85CA7D30DD1DE709493DB1586BF6AD12FFFFF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4074,10 +4074,10 @@ class IpInspectController extends ComponentController {
                             "ncSupplier":           inspectionData.ipRec.supplier ? inspectionData.ipRec.supplier : '',
                             "siteCode":             '',
                             "workOrder":            inspectionData.ipRec.workOrder ? inspectionData.ipRec.workOrder : '',
-                            "ncCommodity":          '',
+                            "ncCommodity":          inspectionData.ipRec.commRefNum ? inspectionData.ipRec.commRefNum  : '',
                             "ncContract":           inspectionData.ipRec.contract ? inspectionData.ipRec.contract : '',
                             "ncModelNumber":        '',
-                            "ncProject":            inspectionData.workOrder.project ? inspectionData.workOrder.project : '',
+                            "ncProject":            inspectionData.ipRec.project ? inspectionData.ipRec.project : '',
                             "ncPo":                 '',
                             "ncQtyNc":              ncQtyNc,
                             "ncLotQty":             ncLotQty,
@@ -4101,7 +4101,7 @@ class IpInspectController extends ComponentController {
                             "ncDrawNum":            inspectionData.ipRec.drawingNumber ? inspectionData.ipRec.drawingNumber : '',
                             "ncDrawRev":            inspectionData.ipRec.drawingRev ? inspectionData.ipRec.drawingRev : '',
                             "workCenter":           inspectionData.ipRec.workCenter ? inspectionData.ipRec.workCenter : '',
-                            "planner":              inspectionData.workOrder.planner ? inspectionData.workOrder.planner : '',
+                            "planner":              inspectionData.ipRec.partPlanner ? inspectionData.ipRec.partPlanner : '',
                             "lotNumber":            '',
                             "productGroup":         inspectionData.ipRec.productGroup ? inspectionData.ipRec.productGroup : '',
                             "productSubgroup":      inspectionData.ipRec.productSubgroup ? inspectionData.ipRec.productSubgroup : '',
@@ -4113,7 +4113,7 @@ class IpInspectController extends ComponentController {
                             "stepOrder":            inspectionData.ipRec.stepOrder,
                             "stepOrderSub":         inspectionData.ipRec.stepOrderSub,
                             "ncToolNum":            '',
-                            "gtCommRefNum":         inspectionData.ipRec.commRefNum ? inspectionData.ipRec.commRefNum  : '',
+                            "gtCommRefNum":         '',
                             "ncToolDesc":           ''
                         },
                         "serialMaster":                               nonconformanceListDto.traceableElements,
