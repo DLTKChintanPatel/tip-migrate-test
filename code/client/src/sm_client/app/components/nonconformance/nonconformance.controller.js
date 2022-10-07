@@ -39,7 +39,7 @@ class NonconformanceController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         let validPrevUrl = [ "/sfetcmanageindenturenc",  "/sfetcmanageindentureconfig", "/nontraceableresult",
             "/traceableresult", "/dmparentdocument", "/assetrepairformview",
-            "/traceableelementtransactionsformview", "/sfeipinspectresult" ];
+            "/traceableelementtransactionsformview", "/sfeipinspectresult", "/ipinspectresult" ];
         if (validPrevUrl.includes(this.$state.previousState.url)) {
             this.savePreviousState();
         }
