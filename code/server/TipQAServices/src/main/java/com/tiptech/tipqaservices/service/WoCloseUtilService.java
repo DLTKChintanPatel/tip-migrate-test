@@ -109,7 +109,7 @@ public class WoCloseUtilService {
         }
 
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface);
-        Boolean shouldSendEmail = null;
+        Boolean shouldSendEmail = false;
 
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             shouldSendEmail = "C".equals(newStatus) || "S".equals(newStatus);
