@@ -1,4 +1,4 @@
-// LINT_TAG 1F475DD6BE63CB984F0F2182D75253CFD78B495225BB78D28DFF8ED7203137C0
+// LINT_TAG 263B36A264B93FEC609E983D4A8B04E071A33320EB4C74C067EE0AA00ED88CEA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -35,12 +35,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
@@ -246,7 +246,7 @@ public class TCMWORelationsService {
     
     // WO Material Info
     
-    public WOMaterialInfoResponseDTO getMaterialInfo(String parentWorkOrder, boolean active) {
+    public ViewAllocationResponseDTO getMaterialInfo(String parentWorkOrder, boolean active) {
         StringJoiner sql = new StringJoiner(" ");
         sql.add("SELECT DISTINCT")
                 .add("TCM_WO_RELATION.P_NAME,")
@@ -260,7 +260,9 @@ public class TCMWORelationsService {
                 .add("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
                 .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
-                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE");
+                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ")
+                .add("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ")
+                .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES");
 
         sql.add("FROM TCM_WO_RELATION");
 
@@ -291,10 +293,9 @@ public class TCMWORelationsService {
                 .add("TCM_WO_RELATION.R_STATUS = :rStatus")
                 .add("AND")
                 .add("TCM_WO_RELATION.BUSINESS_UNIT IN (:businessUnits)");
-        WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO();
+        ViewAllocationResponseDTO result = new ViewAllocationResponseDTO();
         Session session = factory.openSession();
         try {
-            Date currentDate = dateUtils.getCurrentUTCDate();
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameter("rStatus", active ? "A" : "I");
@@ -303,10 +304,23 @@ public class TCMWORelationsService {
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                results.add(new MaterialInfoQueryResultDTO(raw, null));
+                MaterialInfoQueryResultDTO record = new MaterialInfoQueryResultDTO(raw, userInfo.getLoginId());
+                if (!Objects.isNull(raw[13])) {
+                    BigDecimal remainingTime = (BigDecimal) raw[13];
+                    String remainingRoomMinutes = remainingTime.toString() + "Min. (" +
+                            (remainingTime.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " HRS)";
+                    record.setRemainingRoomMinutes(remainingRoomMinutes);
+                }
+                
+                if (record.getMaterialHandlingExpirationDate() != null) {
+                    record.setMaterialHandlingExpirationDate(
+                            dateUtils.convertToBuTimeZone(record.getMaterialHandlingExpirationDate(), userInfo.getTimeZoneInfo().getTimeZone())
+                    );
+                }
+                results.add(record);
             }
 
-            result = new WOMaterialInfoResponseDTO(parentWorkOrder, currentDate);
+            result = new ViewAllocationResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
 
             if ((long) results.size() < 1) {
                 return result;
@@ -314,14 +328,22 @@ public class TCMWORelationsService {
 
             MaterialInfoQueryResultDTO first = results.get(0);
             result.setPartNumber(first.getParentPartNumber());
-            results.forEach(result::appendChild);
-
-            if (results.stream().filter(k -> !Objects.isNull(k.getAuthor())).noneMatch(k -> k.getAuthor().isEmpty())) {
-                result.setCured(true);
-                return result;
+            for (MaterialInfoQueryResultDTO record : results) {
+                DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+                String shelfLifeExpirationDate = new String();
+                if(record.getShelfExpiresAt() != null){
+                    shelfLifeExpirationDate = df.format(record.getShelfExpiresAt());
+                }
+                result.getChildrenWO().add(new ViewAllocationsChildResponseDTO(record, shelfLifeExpirationDate));
             }
-
-            result.setCured(false);
+            
+            boolean isCured = true;
+            for(MaterialInfoQueryResultDTO record : results) {
+                if(StringHelper.isNullorEmpty(record.getAuthor())) {
+                    isCured = false;
+                }
+            }
+            result.setCured(isCured);
             result.setEarliestNonCuredAt(results.stream()
                     .filter(k -> !Objects.isNull(k.getAuthor()))
                     .filter(k -> k.getAuthor().isEmpty())
@@ -452,7 +474,10 @@ public class TCMWORelationsService {
                 .add("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
                 .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
-                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE ");
+                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ")
+                .add("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ")
+                .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES");
+        
 
         sql.add("FROM IM_MATERIAL_ALLOCATION");
 
@@ -507,7 +532,20 @@ public class TCMWORelationsService {
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                results.add(new MaterialInfoQueryResultDTO(raw, userInfo.getLoginId()));
+                MaterialInfoQueryResultDTO record = new MaterialInfoQueryResultDTO(raw, userInfo.getLoginId());
+                if (!Objects.isNull(raw[13])) {
+                    BigDecimal remainingTime = (BigDecimal) raw[13]; 
+                    String remainingRoomMinutes = remainingTime.toString() + "Min. (" + 
+                            (remainingTime.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " HRS)";
+                    record.setRemainingRoomMinutes(remainingRoomMinutes);
+                }
+
+                if (record.getMaterialHandlingExpirationDate() != null) {
+                    record.setMaterialHandlingExpirationDate(
+                            dateUtils.convertToBuTimeZone(record.getMaterialHandlingExpirationDate(), userInfo.getTimeZoneInfo().getTimeZone())
+                    );
+                }
+                results.add(record);
             }
 
             result = new ViewAllocationResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());

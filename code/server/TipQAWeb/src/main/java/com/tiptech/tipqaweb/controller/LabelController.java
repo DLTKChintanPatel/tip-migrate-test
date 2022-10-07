@@ -1,4 +1,4 @@
-// LINT_TAG DEB91881F61D3E65E55469D8D5F38312116A5A422878152F373E13C625FF3CFC
+// LINT_TAG CB9FB8927C9DB1EEA1B5945BDDBA2E93F737DCF6844F422BCA7E7AE1A2E2A983
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
@@ -154,6 +154,36 @@ public class LabelController {
         try {
             if (req != null) {
                 ReportResponseDTO attachment = temperatureControlledMaterialService.generateViewAllocationsLabel(req);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "printWorkOrderRelationsLabel", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadWORelationsLabel(@RequestBody WOMaterialInfoRequestDTO req){
+        ResponseEntity<byte[]> response = null;
+
+        try {
+            if (req != null) {
+                ReportResponseDTO attachment = temperatureControlledMaterialService.generateWorkOrderRelationsLabel(req);
                 byte[] contents = attachment.getAttachment();
                 HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_PDF);
