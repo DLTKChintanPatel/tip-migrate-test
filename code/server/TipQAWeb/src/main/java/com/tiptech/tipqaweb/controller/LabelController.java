@@ -1,4 +1,4 @@
-// LINT_TAG CB9FB8927C9DB1EEA1B5945BDDBA2E93F737DCF6844F422BCA7E7AE1A2E2A983
+// LINT_TAG F2B9C57D287CFC73523B001CBAB9EB0EE0CC5C56F51BC6731BD037AD4D813119
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
@@ -7,7 +7,6 @@ import com.tiptech.tipqadatamodel.dto.WOMaterialInfoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
-import com.tiptech.tipqaservices.service.TCMWORelationsService;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ContentDisposition;
@@ -28,50 +27,16 @@ import static com.tiptech.tipqaweb.controller.TCMInventoryMasterController.logge
 @ResponseBody
 @RequestMapping(value = "label")
 public class LabelController {
-    private final TCMWORelationsService woRelationService;
     private final TCMInventoryMasterService inventoryService;
     private final TemperatureControlledMaterialService temperatureControlledMaterialService;
 
     @Autowired
     public LabelController(
-            TCMWORelationsService woRelationService,
             TCMInventoryMasterService inventoryService,
             TemperatureControlledMaterialService temperatureControlledMaterialService
     ) {
-        this.woRelationService = woRelationService;
         this.inventoryService = inventoryService;
         this.temperatureControlledMaterialService = temperatureControlledMaterialService;
-    }
-
-    @PutMapping(path = "getWOMaterialInfo")
-    public ResponseEntity getWOMaterialInformation(@RequestBody WOMaterialInfoRequestDTO request) {
-        try {
-            if(request.getScreenName() != null && (request.getScreenName().equals("materialAllocation") || request.getScreenName().equals("viewAllocation"))) {
-                return ResponseEntity.status(200).body(new ResponseDTO<>(woRelationService.getMaterialInfoForMaterialAllocation(
-                    request.getParentWorkOrder(),
-                    "A".equals(request.getrStatus())
-                )));
-            } else {
-                return ResponseEntity.status(200).body(new ResponseDTO<>(woRelationService.getMaterialInfo(
-                        request.getParentWorkOrder(),
-                        "A".equals(request.getrStatus())
-                )));
-            }
-        } catch (Exception e) {
-            return ResponseEntity.status(200).body(new ResponseDTO<>(e));
-        }
-    }
-
-    @PutMapping(path = "getTcmBondingMaterialInfo")
-    public ResponseEntity getTcmBondingMaterialInfo(@RequestBody TcmBondingMaterialLabelInformationRequestDTO request) {
-        try {
-            request.validate();
-            return ResponseEntity.status(200).body(new ResponseDTO<>(temperatureControlledMaterialService.getBondingMaterialInformation(
-                    request
-            )));
-        } catch (Exception e) {
-            return ResponseEntity.status(200).body(new ResponseDTO<>(e));
-        }
     }
 
     @PutMapping(path = "getMaterialInfo")
