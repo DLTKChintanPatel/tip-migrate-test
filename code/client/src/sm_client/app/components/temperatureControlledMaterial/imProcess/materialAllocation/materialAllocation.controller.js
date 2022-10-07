@@ -1,4 +1,4 @@
-// LINT_TAG DA2FAAE1446EE1FF4DAE6FD2D8D581ECAAB25109E5E5EE0B32867EB59A50AE12
+// LINT_TAG 2EC8147A1E9C469B6B7B30525E607C13A2B46393A25A425C7761DBCEB8DFAD5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -163,8 +163,12 @@ class MaterialAllocationController extends ComponentController {
             this.domain.totalQtyToAllocate = 0;
             return;
         }
-        this.domain.totalQtyToAllocate = currentUpperRecord.workingQty *
-             ((currentLowerData && currentLowerData.snBomLower) ? currentLowerData.snBomLower.llQuantity : 0);
+        if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
+            this.domain.totalQtyToAllocate = 0;
+        } else {
+            this.domain.totalQtyToAllocate = currentUpperRecord.workingQty *
+                ((currentLowerData && currentLowerData.snBomLower) ? currentLowerData.snBomLower.llQuantity : 0);
+        }
         this.domain.currentLowerSelectedRecord.totalQtyToAllocate = angular.copy(this.domain.totalQtyToAllocate);
     }
 
@@ -640,7 +644,11 @@ class MaterialAllocationController extends ComponentController {
             item.materialAllocation.totalQtyToAllocate = this.domain.currentUpperSelectedRecord.workingQty * item.materialAllocation.snBomLower.llQuantity;
             item.materialAllocation.transactionQuantity = this.domain.currentUpperSelectedRecord.workingQty * item.materialAllocation.snBomLower.llQuantity;
         }
-        this.domain.totalQtyToAllocate = angular.copy(item.materialAllocation.totalQtyToAllocate);
+        if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
+            this.domain.totalQtyToAllocate = 0;
+        } else {
+            this.domain.totalQtyToAllocate = angular.copy(item.materialAllocation.totalQtyToAllocate);
+        }
         item.materialAllocation.isNew = true;
         item.materialAllocation.key = this.domain.allocCount++;
         this.domain.lowerGridData.push(item.materialAllocation);
@@ -1051,6 +1059,7 @@ class MaterialAllocationController extends ComponentController {
                 this.pnList = data.pnList || [];
                 if (this.pnList.length == 1) {
                     this.submitData.partNumber = this.pnList[0];
+                    this.getPartNumberDetails(this.submitData.partNumber);
                 } else if (this.pnList.length == 0) {
                     this.submitData.partNumber = "";
                 }
@@ -1197,6 +1206,19 @@ class MaterialAllocationController extends ComponentController {
         window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
         window.localStorage.removeItem('overriddenFor');
         window.localStorage.removeItem('whoApproved');
+    }
+
+    getPartNumberDetails(partNumber) {
+        if (partNumber) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "partNumber":   partNumber
+            };
+            this.materialAllocationService.getItemMaster( params )
+                .then( result => {
+                    this.lowerItemMaster = result.itemMaster;
+                });
+        }
     }
 }
 export default MaterialAllocationController;

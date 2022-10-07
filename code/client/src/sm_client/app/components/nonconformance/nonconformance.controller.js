@@ -1,4 +1,4 @@
-// LINT_TAG E1AA558C97CFBD5E4AF0673DF525EFE8DD153EF49478BB0FBC54B174DFD26325
+// LINT_TAG 5D147448DB1C4E2F274648EE4BB0130F7999CB02ED3E0366200D6FC43F28D269
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2282,7 +2282,7 @@ class NonconformanceController extends ComponentController {
             this.domain.previousState = null;
         } else if (this.domain.stateToReturn) {
             let stateToGo = this.domain.stateToReturn;
-            if (this.domain.getNcData().ncRecord.modLinkFrom && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
+            if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkFrom && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
                 let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
                 this.$state.go(stateToGo, params);
                 this.domain.siState = null;

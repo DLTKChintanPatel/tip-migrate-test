@@ -1017,7 +1017,7 @@
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="row">
                             <div class="col-sm-12" id="resultInstructionsContainer">
-                                <textarea ng-readonly="vm.recordIsViewOnly && !vm.sfeViewOnly" id="instructionsMemo" style="height: 400px" ng-model="vm.operationNotes.text" ng-change = "vm.operationNotesUpdated()" class="form-control textarea-smaller" ng-blur="vm.tabSaved = false" rows="3"></textarea>
+                                <textarea ng-readonly="(vm.recordIsViewOnly && !vm.sfeViewOnly) || vm.readOnlyShopDataOperationNotes" id="instructionsMemo" style="height: 400px" ng-model="vm.operationNotes.text" ng-change = "vm.operationNotesUpdated()" class="form-control textarea-smaller" ng-blur="vm.tabSaved = false" rows="3"></textarea>
                             </div>
                         </div>
                         <div class="row">
@@ -2433,6 +2433,14 @@
                                 {{vm.domain.selectedWorkOrderData.task}}
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-sm-4 text-right">
+                                <label>{{vm.vari[0].UNIT_OF_MEASURE}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                {{vm.lowerItemMaster.unitOfMeasure}}
+                            </div>
+                        </div>
                     </div>
                     <div class="col-sm-3">
                         <div class="row">
@@ -2467,6 +2475,14 @@
                             </div>
                             <div class="col-sm-4">
                                 <input type="text" validate-number class="form-control no-spin" step="any" ng-model="vm.llQuantity" readonly/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-8 text-right">
+                                <label>{{vm.vari[0].TOTAL_QUANTITY_ISSUED}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="text" validate-number class="form-control no-spin" step="any" ng-model="vm.totalQuantityIssued" readonly/>
                             </div>
                         </div>
                         <div class="row" style="margin-top:5px;">
