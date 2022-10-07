@@ -1,4 +1,4 @@
-// LINT_TAG DEE3E4D643F7BCC89EE83D043AB2B9433B61C97BD752BF2E198F2DC8D7C61943
+// LINT_TAG 3D5D5C85C8CE5D6260D4F63E70CCB8929EC703F3D24632068D472E2CCD1D8AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -145,6 +145,7 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.math3.util.Pair;
 import org.apache.logging.log4j.LogManager;
@@ -1378,6 +1379,9 @@ public class TCMInventoryMasterService {
             inventory.setRemainingRoomMinutes(req.getRequalificationRecord().getNewRemainingRoomMinutes());
         }
         req.getRequalificationRecord().setNewRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
+        if(isNull(req.getRequalificationRecord().getNewShelfLifeExpirationDate())) {
+            req.getRequalificationRecord().setNewShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
+        }
     }
 
     public TcmReQualificationResponseDTO requalifyInventory(TcmRequalificationRequestDTO request) throws Throwable {
@@ -2024,11 +2028,13 @@ public class TCMInventoryMasterService {
 
         List<TcmInventoryMassUpdateRespObj> updatedInfo = new ArrayList<>();
         List<Long> inventoryPkList = req.getInverntoryPkList();
-        TcmRequalificationRequestDTO requestDTO = prepareRequalificationRequestData(req);
+        TcmRequalificationRequestDTO originalRequestDTO = prepareRequalificationRequestData(req);
+        TcmRequalificationRequestDTO copyRequestDTO =  new TcmRequalificationRequestDTO();
         for(Long inventoryPk : inventoryPkList){
-            requestDTO.getRequalificationRecord().setTcmInventoryPk(inventoryPk);
-            requestDTO.getRequalificationRecord().setTcmInventoryRequalificationPk(0L);
-            requalifyInventory(requestDTO);
+            copyRequestDTO = SerializationUtils.clone(originalRequestDTO);
+            copyRequestDTO.getRequalificationRecord().setTcmInventoryPk(inventoryPk);
+            copyRequestDTO.getRequalificationRecord().setTcmInventoryRequalificationPk(0L);
+            requalifyInventory(copyRequestDTO);
             TcmInventoryMassUpdateRespObj respObj = new TcmInventoryMassUpdateRespObj();
             TcmInventory inventory = tcmInventoryDAO.getTCMInventory(inventoryPk);
             createResponseObjectOfMassUpdateReq(respObj ,inventory);

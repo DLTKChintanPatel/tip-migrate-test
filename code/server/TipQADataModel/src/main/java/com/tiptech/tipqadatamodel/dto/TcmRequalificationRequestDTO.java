@@ -1,4 +1,4 @@
-// LINT_TAG A021714573C4657750E1152E58402B5239377E624727006E3056B6498B68CDCC
+// LINT_TAG 35403FE7456FAE1D4D962FEC91A81FC04CDA3D857BFCA302AF2A95D7955E48C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
+import java.io.Serializable;
 import java.util.Date;
 import lombok.Getter;
 import lombok.Setter;
@@ -21,7 +23,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class TcmRequalificationRequestDTO extends BaseRequestDTO {
+public class TcmRequalificationRequestDTO extends BaseRequestDTO implements Serializable {
     private TcmInventoryRequalification requalificationRecord;
     private String commentText;
     private boolean commentUpdated;
