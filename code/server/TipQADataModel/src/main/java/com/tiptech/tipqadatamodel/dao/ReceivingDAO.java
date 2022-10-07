@@ -1094,11 +1094,13 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.CRIT_IS_100_PCT_REQUIRED  \n"); //108
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 109
+                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES, \n"); // 109
             } else {
-                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); // 109
+                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES, \n"); // 109
             }
         }
+        sql.append("  RI_CRITERIA.ACCOUNTABILITY AS ACCOUNTABILITY, \n"); //110
+        sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2 \n"); // 111
 
         sql.append(String.format("FROM %s RES \n", resultTable));
         sql.append(String.format("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
@@ -1265,6 +1267,9 @@ public class ReceivingDAO extends BaseDAO {
                 if (!"S".equals(inspOrigin) && !isNull(item[104])) {
                     dto.setCharDimensionProperties((String) item[96]);
                 }
+                if (!isNull(item[110])) {
+                    dto.setAccountability((String) item[110]);
+                }
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1317,6 +1322,9 @@ public class ReceivingDAO extends BaseDAO {
 
                 if(item[103] != null) {
                     dto.setPositiveTolerance((BigDecimal)item[103]);
+                }
+                if (!isNull(item[111])) {
+                    dto.setAccountability((String) item[111]);
                 }
             }
             if(item[104] != null) {
@@ -1384,7 +1392,8 @@ public class ReceivingDAO extends BaseDAO {
             sql.append(" RIC.MACHINE_CAPABLE, \n");
             sql.append(" RIC.MACHINE_DATA_RETRIEVAL_METHOD, \n");
             sql.append(" RIC.MACHINE_DATA_DEVICE_ID, \n");
-            sql.append(" RIC.MACHINE_DATA_TEST_NAME \n");
+            sql.append(" RIC.MACHINE_DATA_TEST_NAME, \n");
+            sql.append(" RIC.ACCOUNTABILITY \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
             sql.append("WHERE (RIC.BUSINESS_UNIT = :parentBU) \n");
