@@ -1,4 +1,4 @@
-// LINT_TAG 491F9ED5E48A6299B3ABCAE976DB4CD63547C8B8F5D7223C203C5AEBE6D21B6D
+// LINT_TAG 630A17B26EAFE55160296D6D4C910456B2EB83B960F028E3E6CB586C9767AF8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,6 +82,39 @@ public class BaseNonconformanceDTO extends BaseDTO {
     private Boolean isIPReinspect;
     private String ncRecNum;
     private boolean preventPopulatingFactoryCodeFromPartNumber;
+    // When Nc is creating from  IP, It'll lend to ncIdentification tab.
+    //For getting all changes value we are adding this new fields
+    private String ncModelNumber;
+    private Long releaseNum;
+    private String fracasIdentifier;
+    private String mfgPartNumber;
+    private String planner;
+    private String lotNumber;
+    private String productGroup;
+    private String productSubgroup;
+    private String salesOrderNumber;
+    private String salesOrderLineNumber;
+    private String workSupervisor;
+    private String ncToolNum;
+    private String gtCommRefNum;
+    private String ncProjectDesc;
+    private String workCenterDesc;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dueDate;
+    private String ncDocumentPriority;
+    private BigDecimal partExtendedCost;
+    private String partFamily;
+    private String ncEndItemSn;
+    private String customerNcnumber;
+    private String ncReferenceDoc;
+    private String processCode;
+    private String ncFailChain;
+    private Long ncFailChainLvl;
+    private String dmDocRev;
+    private String originatingWorkOrder;
+    private String splitFromNc;
+    private String owner;
 
     public long getNcsn() {
         return ncsn;
@@ -578,5 +611,253 @@ public class BaseNonconformanceDTO extends BaseDTO {
 
     public void setPreventPopulatingFactoryCodeFromPartNumber(boolean preventPopulatingFactoryCodeFromPartNumber) {
         this.preventPopulatingFactoryCodeFromPartNumber = preventPopulatingFactoryCodeFromPartNumber;
+    }
+
+    public Boolean getFromSFE() {
+        return isFromSFE;
+    }
+
+    public void setFromSFE(Boolean fromSFE) {
+        isFromSFE = fromSFE;
+    }
+
+    public Boolean getIPReinspect() {
+        return isIPReinspect;
+    }
+
+    public void setIPReinspect(Boolean IPReinspect) {
+        isIPReinspect = IPReinspect;
+    }
+
+    public String getNcModelNumber() {
+        return ncModelNumber;
+    }
+
+    public void setNcModelNumber(String ncModelNumber) {
+        this.ncModelNumber = ncModelNumber;
+    }
+
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+
+    public String getFracasIdentifier() {
+        return fracasIdentifier;
+    }
+
+    public void setFracasIdentifier(String fracasIdentifier) {
+        this.fracasIdentifier = fracasIdentifier;
+    }
+
+    public String getMfgPartNumber() {
+        return mfgPartNumber;
+    }
+
+    public void setMfgPartNumber(String mfgPartNumber) {
+        this.mfgPartNumber = mfgPartNumber;
+    }
+
+    public String getPlanner() {
+        return planner;
+    }
+
+    public void setPlanner(String planner) {
+        this.planner = planner;
+    }
+
+    public String getLotNumber() {
+        return lotNumber;
+    }
+
+    public void setLotNumber(String lotNumber) {
+        this.lotNumber = lotNumber;
+    }
+
+    public String getProductGroup() {
+        return productGroup;
+    }
+
+    public void setProductGroup(String productGroup) {
+        this.productGroup = productGroup;
+    }
+
+    public String getProductSubgroup() {
+        return productSubgroup;
+    }
+
+    public void setProductSubgroup(String productSubgroup) {
+        this.productSubgroup = productSubgroup;
+    }
+
+    public String getSalesOrderNumber() {
+        return salesOrderNumber;
+    }
+
+    public void setSalesOrderNumber(String salesOrderNumber) {
+        this.salesOrderNumber = salesOrderNumber;
+    }
+
+    public String getSalesOrderLineNumber() {
+        return salesOrderLineNumber;
+    }
+
+    public void setSalesOrderLineNumber(String salesOrderLineNumber) {
+        this.salesOrderLineNumber = salesOrderLineNumber;
+    }
+
+    public String getWorkSupervisor() {
+        return workSupervisor;
+    }
+
+    public void setWorkSupervisor(String workSupervisor) {
+        this.workSupervisor = workSupervisor;
+    }
+
+    public String getNcToolNum() {
+        return ncToolNum;
+    }
+
+    public void setNcToolNum(String ncToolNum) {
+        this.ncToolNum = ncToolNum;
+    }
+
+    public String getGtCommRefNum() {
+        return gtCommRefNum;
+    }
+
+    public void setGtCommRefNum(String gtCommRefNum) {
+        this.gtCommRefNum = gtCommRefNum;
+    }
+
+    public String getNcProjectDesc() {
+        return ncProjectDesc;
+    }
+
+    public void setNcProjectDesc(String ncProjectDesc) {
+        this.ncProjectDesc = ncProjectDesc;
+    }
+
+    public String getWorkCenterDesc() {
+        return workCenterDesc;
+    }
+
+    public void setWorkCenterDesc(String workCenterDesc) {
+        this.workCenterDesc = workCenterDesc;
+    }
+
+    public Date getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(Date dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    public String getNcDocumentPriority() {
+        return ncDocumentPriority;
+    }
+
+    public void setNcDocumentPriority(String ncDocumentPriority) {
+        this.ncDocumentPriority = ncDocumentPriority;
+    }
+
+    public BigDecimal getPartExtendedCost() {
+        return partExtendedCost;
+    }
+
+    public void setPartExtendedCost(BigDecimal partExtendedCost) {
+        this.partExtendedCost = partExtendedCost;
+    }
+
+    public String getPartFamily() {
+        return partFamily;
+    }
+
+    public void setPartFamily(String partFamily) {
+        this.partFamily = partFamily;
+    }
+
+    public String getNcEndItemSn() {
+        return ncEndItemSn;
+    }
+
+    public void setNcEndItemSn(String ncEndItemSn) {
+        this.ncEndItemSn = ncEndItemSn;
+    }
+
+    public String getCustomerNcnumber() {
+        return customerNcnumber;
+    }
+
+    public void setCustomerNcnumber(String customerNcnumber) {
+        this.customerNcnumber = customerNcnumber;
+    }
+
+    public String getNcReferenceDoc() {
+        return ncReferenceDoc;
+    }
+
+    public void setNcReferenceDoc(String ncReferenceDoc) {
+        this.ncReferenceDoc = ncReferenceDoc;
+    }
+
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
+
+    public String getNcFailChain() {
+        return ncFailChain;
+    }
+
+    public void setNcFailChain(String ncFailChain) {
+        this.ncFailChain = ncFailChain;
+    }
+
+    public Long getNcFailChainLvl() {
+        return ncFailChainLvl;
+    }
+
+    public void setNcFailChainLvl(Long ncFailChainLvl) {
+        this.ncFailChainLvl = ncFailChainLvl;
+    }
+
+    public String getDmDocRev() {
+        return dmDocRev;
+    }
+
+    public void setDmDocRev(String dmDocRev) {
+        this.dmDocRev = dmDocRev;
+    }
+
+    public String getOriginatingWorkOrder() {
+        return originatingWorkOrder;
+    }
+
+    public void setOriginatingWorkOrder(String originatingWorkOrder) {
+        this.originatingWorkOrder = originatingWorkOrder;
+    }
+
+    public String getSplitFromNc() {
+        return splitFromNc;
+    }
+
+    public void setSplitFromNc(String splitFromNc) {
+        this.splitFromNc = splitFromNc;
+    }
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
     }
 }
