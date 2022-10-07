@@ -306,6 +306,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER " +
                 "AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION " +
                 "AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
+        sb.append( "LEFT JOIN SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                "AND SN_TRANS_CURR.BUSINESS_UNIT IN (:buList) \n" );
     }
 
     private void addCommonQueryConditionsAndJoins(StringBuilder sb, String rStatus, String customer, String projectsql) {

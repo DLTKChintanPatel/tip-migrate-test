@@ -1,4 +1,4 @@
-// LINT_TAG AEF302F53334FFF2CA2CDC3667EDBD2D429A418D711127A9C7BFC32BB2C45D1E
+// LINT_TAG C5539E89F2A2C0DED2C2B2AB8AB855C209EADD2E3C343E321CC82434F3A615B0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -41,6 +41,7 @@ public class MaterialInfoQueryResultDTO extends Child {
                 setAuthor((String) rawQueryResult[10]);
             }
             setOven((String) rawQueryResult[11]);
+            setMaterialHandlingExpirationDate((Date) rawQueryResult[12]);
         } else {
             setParentWorkOrder((String) rawQueryResult[0]);
             setParentPartNumber((String) rawQueryResult[1]);
