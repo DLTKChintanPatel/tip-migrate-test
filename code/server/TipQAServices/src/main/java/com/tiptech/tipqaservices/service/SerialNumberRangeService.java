@@ -1,10 +1,11 @@
-// LINT_TAG 6464D9A2A142474B95ED7A4BDBDE0D946D7A823DAF364C6C58C2ACDD7B18436B
+// LINT_TAG 1D471A88AF1FAE34F7B73ACF9141EADB5CFB854DCE6C49D552FFD587615DADBF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
@@ -66,6 +67,9 @@ public class SerialNumberRangeService {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private UtilDAO utilDAO;
 
     private boolean isSuccessful;
     private String errMessage;
@@ -308,6 +312,18 @@ public class SerialNumberRangeService {
             errMessage = "Invalid SerialRange request : no Starting or Ending Serial";
         } else {
             getUniqueSerials(session, serials, requestDTO, specialPat, isAutoGenerateSerial);
+        }
+        if (!serials.isEmpty() && requestDTO.isCheckEndingSnOfItemMasterExceeded() && !isNullorEmpty(requestDTO.getEndingSnOfItemMaster())) {
+            String lastSn = serials.get(serials.size() - 1);
+            List<String> comparableStrings = Arrays.asList(lastSn, requestDTO.getEndingSnOfItemMaster());
+            comparableStrings.sort(utilDAO.naturalOrderingForAlphanumericStrings());
+            // If the Item Master's Ending SN is not present in the last index of the sorted list then Serial Number has exceeded the Item Master's Ending SN.
+            if (!requestDTO.getEndingSnOfItemMaster().equals(comparableStrings.get(comparableStrings.size() - 1))) {
+                serials.clear();
+                isSuccessful = false;
+                messageCode = 1;
+                errMessage = "SN_MET_ENDING_SN_THRESHOLD";
+            }
         }
 
         if ( isSuccessful ) {

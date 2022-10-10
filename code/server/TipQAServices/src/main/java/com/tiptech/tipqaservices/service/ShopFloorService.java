@@ -1,4 +1,4 @@
-// LINT_TAG 637ACB3728B2D89CEF87C1093F955E71C90A6679E53F32BF049B76C7AC55AC49
+// LINT_TAG CF2CC097FA5D4DCBEB04AF912B7D5F76CAA7BE9A5F354D6923EBAC331EA7F7F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3124,6 +3124,8 @@ public class ShopFloorService {
         rangeDTO.setBusinessUnit(request.getBusinessUnit());
         rangeDTO.setRemoveStarting(removeStarting);
         rangeDTO.setEndingSerial(endingSerial);
+        rangeDTO.setCheckEndingSnOfItemMasterExceeded(true);
+        rangeDTO.setEndingSnOfItemMaster(gItemMaster.getEndingSerialNumber());
 
         if (removeStarting) {
             rangeDTO.setQuantity(request.getLotQuantity().intValue() + 1);
