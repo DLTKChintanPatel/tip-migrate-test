@@ -1,4 +1,4 @@
-// LINT_TAG 2D4A17BA8377B9494E277FF240643AC5B3C679D50DCC75CE615103B5D3552886
+// LINT_TAG AF60FB4E453637F401342719BB3F7D9ADA7F9BC957397ABF245AAFC9BB5C924C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1015,6 +1015,13 @@ class ShopFloorExecutionController extends ComponentController {
                     tempCondition.criteriaValue = [ this.QEValue ];
                     if ('SFE_WO' !== curType) {
                         this.domain.setQueryType('SFE_WO');
+                        this.saveSessionVars();
+                    }
+                    break;
+                case "NO_COND":
+                    params.queryType = "SFE_WO";
+                    if (curType !== "SFE_WO") {
+                        this.domain.setQueryType("SFE_WO");
                         this.saveSessionVars();
                     }
                     break;
