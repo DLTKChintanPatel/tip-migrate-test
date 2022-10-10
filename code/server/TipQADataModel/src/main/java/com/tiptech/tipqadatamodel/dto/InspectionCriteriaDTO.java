@@ -112,6 +112,8 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String actionCode;
     private String findingCode;
 
+    private String accountability;
+
     public long getIpNumResultPk() {
         return ipNumResultPk;
     }
@@ -849,6 +851,14 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setFindingCode(String findingCode) {
         this.findingCode = findingCode;
+    }
+
+    public String getAccountability() {
+        return accountability;
+    }
+
+    public void setAccountability(String accountability) {
+        this.accountability = accountability;
     }
 
     @Override

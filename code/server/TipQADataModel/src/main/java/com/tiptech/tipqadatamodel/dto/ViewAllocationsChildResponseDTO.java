@@ -1,4 +1,4 @@
-// LINT_TAG 1EAB52A842F303DF8A747695FE7E63527BF0E7A40A39400D87A041A31840674B
+// LINT_TAG 9CEF4D2F08EB2DDFAC6E63731FD0DB9954F56943493BDB4F5A1E5D85D5F011CE
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -22,6 +22,10 @@ public class ViewAllocationsChildResponseDTO{
     private String preReleaseNumber;
     private String author;
     private String oven;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
+    private String remainingRoomMinutes;
+    private Date materialHandlingExpirationDate;
 
     public ViewAllocationsChildResponseDTO() {}
 
@@ -36,6 +40,8 @@ public class ViewAllocationsChildResponseDTO{
         setPreReleaseNumber(dto.getPreReleaseNumber());
         setAuthor(dto.getAuthor());
         setOven(dto.getOven());
+        setMaterialHandlingExpirationDate(dto.getMaterialHandlingExpirationDate());
+        setRemainingRoomMinutes(dto.getRemainingRoomMinutes());
     }
 
     public String getWorkOrder() {
@@ -116,5 +122,21 @@ public class ViewAllocationsChildResponseDTO{
 
     public void setOven(String oven) {
         this.oven = oven;
+    }
+
+    public String getRemainingRoomMinutes() {
+        return remainingRoomMinutes;
+    }
+
+    public void setRemainingRoomMinutes(String remainingRoomMinutes) {
+        this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+
+    public Date getMaterialHandlingExpirationDate() {
+        return materialHandlingExpirationDate;
+    }
+
+    public void setMaterialHandlingExpirationDate(Date materialHandlingExpirationDate) {
+        this.materialHandlingExpirationDate = materialHandlingExpirationDate;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6E58DBD040DFBA4BC6F3B6EF8A6D9B2E5E0906EEBEED23FB99FC7D1B43BF075E
+// LINT_TAG CC9D9D96AAE54E453295050053C616A190DB3B0138FA357053080ADCEB21C02F
 
 package com.tiptech.tipqaservices.service;
 
@@ -768,7 +768,9 @@ public class NonconformanceService {
 //            aRequest.setNcPnRev(gWorkOrders.getPartRevision());
 //        }
 
-        ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
+        if(isNullorEmpty(ncResponse.getNcSummary())) {
+            ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
+        }
         ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), "", null,
                 ncResponse.getNcTypeObject().getForceCcPre(), ncResponse.getNcTypeObject().getForceDisPre(), ncResponse.getNcTypeObject().getForceProcessPre()));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
         ncResponse.setSerialMaster(aRequest.getTraceableElements());
@@ -1089,7 +1091,7 @@ public class NonconformanceService {
                             null, userInfo.getLoginId(), nonconformance.getBusinessUnit());
 
 //        createNcEmail(nonconformance, null, null, null, "");
-        if ( "T".equals(ncType.getUseEmailForNc()) ) {
+        if (!isNew && "T".equals(ncType.getUseEmailForNc()) ) {
             notificationTemplateService.writeEmailRecordForNc(nonconformance, ncType.getNotiTempltAssigned(), "", false, "", "", false, false, false, null);
         }
 

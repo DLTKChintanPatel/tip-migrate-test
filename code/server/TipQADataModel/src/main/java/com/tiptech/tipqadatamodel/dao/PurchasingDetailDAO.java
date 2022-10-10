@@ -913,14 +913,15 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" RIC.QUANTITY, \n");
             sql.append(" RIC.PERIOD_TYPE, \n");
             sql.append(" RIC.DATE_NEXT_LOAD, \n");
-            sql.append(" RIC.DATE_EXPIRES, \n");
+            sql.append(" RIC.DATE_EXPIRES, \n");  //40
             sql.append(" RIC.QUANTITY_TYPE, \n");
             sql.append(" RIC.TOLERANCE_TYPE, \n");
             sql.append(" RIC.FIRSTARTICLE, \n");
             sql.append(" RIC.MACHINE_CAPABLE, \n");
-            sql.append(" RIC.MACHINE_DATA_RETRIEVAL_METHOD, \n");
+            sql.append(" RIC.MACHINE_DATA_RETRIEVAL_METHOD, \n"); //45
             sql.append(" RIC.MACHINE_DATA_DEVICE_ID, \n");
             sql.append(" RIC.MACHINE_DATA_TEST_NAME, \n");
+            sql.append(" RIC.ACCOUNTABILITY, \n");  //48
             sql.append(" RIC.CHAR_DIMENSION_PROPERTIES, \n");
             sql.append(" RIC.GDT_PRIMARY, \n");
             sql.append(" RIC.GDT_DESCRIPTION, \n");
@@ -1098,8 +1099,9 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append(" COMM.FIRSTARTICLE, \n");
         sql.append(" COMM.MACHINE_CAPABLE, \n");
         sql.append(" COMM.MACHINE_DATA_RETRIEVAL_METHOD, \n");
-        sql.append(" COMM.MACHINE_DATA_DEVICE_ID, \n");
+        sql.append(" COMM.MACHINE_DATA_DEVICE_ID, \n"); //40
         sql.append(" COMM.MACHINE_DATA_TEST_NAME, \n");
+        sql.append(" COMM.ACCOUNTABILITY, \n");
         sql.append(" COMM.GDT_PRIMARY, \n");
         sql.append(" COMM.GDT_DESCRIPTION, \n");
         sql.append(" COMM.NEGATIVE_TOLERANCE, \n");
