@@ -98,7 +98,6 @@ ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION=Activate Parallel Email Approval N
 ACTIVATE_PERSONNEL_MASTER_FOR_LOGIN_ID_SETUP=Activate Personnel Master for Login ID Setup
 ACTIVATE_QUALITY_CLAUSE_ATTACHMENTS=Activate Quality Clause Attachments
 ACTIVATE_RESULT_TRACEABILITY_NO_ENTRY_FIELD=Activate "Result / Traceability No." Entry Field
-ACTIVATE_RESULT__TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION=Activate 'Result / Traceability No.' Entry Field for AS9102 First Article Inspection
 ACTIVATE_REVISION_DIFF_CHECKING=Activate Revision Difference Checking
 ACTIVATE_SAMPLE_SIZE__0_OVERRIDE_PROCESSING=Activate 'Sample Size \= 0' override processing
 ACTIVATE_SCHEDULE_COMMENTS=Activate Schedule Comments
@@ -11489,3 +11488,6 @@ SFE_AUTO_CLOCK_DISABLED=Warning\: Disabling the parameter "Automatically prompt 
 DEFAULT_TOTAL_QUANTITY_TO_ALLOCATE=Default Total Quantity to Allocate
 DEFAULT_TO_ZERO=Default to 0
 TOTAL_QUANTITY_ISSUED=Total Quantity Issued
+FAI_RESULTS=FAI Results
+FAI_CERT_CONFORMANCE_NO=FAI Cert. of Conformance Number
+ACTIVATE_RESULT_TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION=Activate FAI Result / Cert of Conformance Number Entry Field for AS9102 First Article Inspection

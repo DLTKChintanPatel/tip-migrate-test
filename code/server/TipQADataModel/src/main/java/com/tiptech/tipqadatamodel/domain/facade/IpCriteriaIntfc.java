@@ -54,5 +54,9 @@ public interface IpCriteriaIntfc extends CriteriaIntfc{
     public String getProcessCode();
 
     public void setProcessCode(String processCode);
+
+    public String getAccountability();
+
+    public void setAccountability(String accountability);
 }
 
