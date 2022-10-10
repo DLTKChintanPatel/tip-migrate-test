@@ -1,4 +1,4 @@
-// LINT_TAG DC6E50404A5F675F0D2174BAAD41C16DD9AC7578D7CB51C5F33AD5C95A92D6A7
+// LINT_TAG A2B5BD5188AC516C01CF62063F875928C1DC3D18E749A4360CA53CC45A806B9C
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -59,10 +59,13 @@ let ncIdentification = angular.module('sfeNcIdentification',  [
                 "url":      '/sfencidentification',
                 "template": '<sfencidentification></sfencidentification>',
                 "params":   {
-                    "ncType":        null,   //Used on create of new NC
-                    "ncsn":          null,
-                    "ncData":        null,
-                    "stateToReturn": null
+                    "ncType":               null,   //Used on create of new NC
+                    "ncsn":                 null,
+                    "ncData":               null,
+                    "stateToReturn":        null,
+                    "fromModule":           null,
+                    "ncDataInfo":           null,
+                    "isCreateFromOtherMod": false
                     // ncCreateObj : null, /*This parameter is used to pass the current state of the ncCreate controller.
                     // The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
                     // nonconformanceListDto: null,      /*This parameter is intended to be used to pull or create a new Nonconformance.*/
