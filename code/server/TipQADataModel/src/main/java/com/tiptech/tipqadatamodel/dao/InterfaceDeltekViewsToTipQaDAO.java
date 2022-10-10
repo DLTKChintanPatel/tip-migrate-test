@@ -1,4 +1,4 @@
-// LINT_TAG B18E4BD3E1AD647B8686A043F669D8E67CA5738FCC1321BDC5D2066C2E17DE5C
+// LINT_TAG 45A37F3BDBCA143A31275A89C5C6130D782201BA4D551CA8C384217F71544756
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -694,6 +694,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         woRoutingSql.append(viewName);
         woRoutingSql.append(" R ");
         woRoutingSql.append(" WHERE 1=1 ");
+        woRoutingSql.append(" AND ROP.WORK_ORDER = R.WORK_ORDER ");
         woRoutingSql.append(" AND ROP.ROUTE_CODE = R.ROUTE_CODE ");
         woRoutingSql.append(" AND ROP.HOST_ORGANIZATION = R.HOST_ORGANIZATION ");
         if (!agentOptions.companyID.isEmpty()) {
@@ -701,6 +702,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
 
         woRoutingSql.append("AND (R.TIME_STAMP > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
+        woRoutingSql.append("AND (ROP.TIME_STAMP > :lastRan) ");
 
         if (!agentOptions.warehouses.isEmpty()) {
             woRoutingSql.append(" AND R.WHSE_ID IN :warehouseFilter ");
