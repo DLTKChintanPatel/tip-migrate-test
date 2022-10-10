@@ -1,4 +1,4 @@
-// LINT_TAG F1AA6E0B9643FEEB86C0DD5818DEFE75EBFC053FA094808727C30B11F5CF15B6
+// LINT_TAG 75D98DB4A9EB311ECC467E17F8BDD4BF841F4D636244C5194B42BC9572A611EF
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1126,7 +1126,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         this.domain.customElementsUpdated = false;
                         //this.domain.externalDomain.refreshData = true;
                         this.$scope.$emit('UPDATE_OP_STATUS');
-                        // this.materialExpirSupOverrides = [];             
+                        // this.materialExpirSupOverrides = [];
                     }
                 });
             }
@@ -2554,7 +2554,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     batchCreateDisable() {
-        return this.domain.orderQty == 1 || this.domain.isBatchRecordEdited
+        return this.domain.orderQty == 1 || this.domain.isBatchRecordEdited || this.domain.orderQty === this.domain.totalBatchQty
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
         || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
         || this.domain.currentOperationInfo.isOperationReadOnly;
