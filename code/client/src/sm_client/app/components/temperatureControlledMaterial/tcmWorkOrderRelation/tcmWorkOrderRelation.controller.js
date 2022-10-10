@@ -1,9 +1,10 @@
-// LINT_TAG 9DACA98DEDC65F2AA6433EFA4254F43F354497D13A44B58665C0A441207E9174
+// LINT_TAG EF050A2533512F2F7202CCBFFF775F2940C847412314B31E8180F328D746767B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { downloadFileFromServer } from "../../common/downloadFile/downloadFile.controller";
 
 // import * as jsPDF from 'jspdf';
 //import 'jspdf-autotable';
@@ -432,43 +433,7 @@ class TcmWorkOrderRelationController extends ComponentController {
             "parentWorkOrder": workOrder ? workOrder : this.domain.currentInputField.parentWorkOrder,
             "rStatus":         "A"
         };
-        let that = this;
-        this.dataService.getWOYellowSheetMaterialInfo(params)
-            .then(result => {
-                let data = result.data;
-                if (data.message === null) {
-                    that.labelData = data.data;
-                    let formattedDate = new Date(that.labelData.utc);
-                    formattedDate = formattedDate.toLocaleDateString('en-US');
-                    that.labelData.printDate = formattedDate;
-                    if (that.labelData['earliestNonCuredAt']) {
-                        that.labelData['earliestNonCuredAt'] = new Date(that.labelData['earliestNonCuredAt']).toLocaleString("en-US", { "hour12": false });
-                    }
-                    that.labelData.children = that.labelData.children.map((item) => {
-                        if (item['shelfExpiresAt']) {
-                            item['shelfExpiresAt'] = new Date(item['shelfExpiresAt']).toLocaleString("en-US", { "hour12": false });
-                        }
-                        if (item['roomExpiresAt']) {
-                            item['roomExpiresAt'] = new Date(item['roomExpiresAt']).toLocaleString("en-US", { "hour12": false });
-                        }
-                        return item;
-                    });
-
-                    let labelElement = angular.element('#wo-allocation-label')[0];
-                    let opt = {
-                        "margin":      0,
-                        "filename":    that.labelData.workOrder + '.pdf',
-                        "image":       { "type": 'jpeg', "quality": 1.0 },
-                        "html2canvas": { "scale": 2 },
-                        "jsPDF":       { "unit": 'in', "format": [ 8.0, 11.0 ], "orientation": 'portrait' }
-                    };
-
-                    // Build PDF and output to new window
-                    that.timeout(() => {
-                        html2pdf().set(opt).from(labelElement).save();
-                    });
-                }
-            });
+        return downloadFileFromServer('PUT', 'label/printWorkOrderRelationsLabel', params);
     }
 }
 
