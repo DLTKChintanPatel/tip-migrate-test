@@ -1,4 +1,4 @@
-// LINT_TAG E9C7059CF2733B07B9C64B7498F24ABECFC6635784547E9B760E9B0F5B6D5593
+// LINT_TAG 4E4CF840A059158F950704CC72AEDDF91953564EF8DF42440DECF480E4EB8936
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -467,9 +467,12 @@ public class ShopFloorService {
 
         QueryOptionsDTO qOptions = null;
 
+        // isFromDashboard is True only for specific dashboard queries that are not handled using query builder
         if (req.getIsFromDashboard()) {
             res = shopFloorDAO.getWorkOrderListForDashboardQuery(userInfo.getLoginId(), buList, customer, maxplus, req);
-            stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
+            if (req.isShowRouteOperations()) {
+                stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
+            }
         } else {
             qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
             res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
