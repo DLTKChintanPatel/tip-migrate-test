@@ -1,4 +1,4 @@
-// LINT_TAG 852CDB8C302E7A94586DCFEDB374FAE8064FC90C0626CAE9CC96ABA4C061798B
+// LINT_TAG A2CDFD24653965A88D35DFDB4F3AF39ED1633C47719F82525B577D1158F2F71B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -258,7 +258,7 @@ public class TCMWORelationsService {
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
                 .add("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
-                .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
+                .add("IM_MATERIAL_ALLOCATION.WHO_MODIFIED,")
                 .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ")
                 .add("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ")
                 .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES");
@@ -303,7 +303,7 @@ public class TCMWORelationsService {
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                MaterialInfoQueryResultDTO record = new MaterialInfoQueryResultDTO(raw, userInfo.getLoginId());
+                MaterialInfoQueryResultDTO record = new MaterialInfoQueryResultDTO(raw);
                 if (!Objects.isNull(raw[13])) {
                     BigDecimal remainingTime = (BigDecimal) raw[13];
                     String remainingRoomMinutes = remainingTime.toString() + "Min. (" +
@@ -373,7 +373,7 @@ public class TCMWORelationsService {
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
                 .add("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
-                .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
+                .add("IM_MATERIAL_ALLOCATION.WHO_MODIFIED,")
                 .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ")
                 .add("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ")
                 .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES");
@@ -432,7 +432,7 @@ public class TCMWORelationsService {
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                MaterialInfoQueryResultDTO record = new MaterialInfoQueryResultDTO(raw, userInfo.getLoginId());
+                MaterialInfoQueryResultDTO record = new MaterialInfoQueryResultDTO(raw);
                 if (!Objects.isNull(raw[13])) {
                     BigDecimal remainingTime = (BigDecimal) raw[13]; 
                     String remainingRoomMinutes = remainingTime.toString() + "Min. (" + 

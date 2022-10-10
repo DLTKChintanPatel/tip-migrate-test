@@ -99,6 +99,8 @@ public class RICriteriaRecordDTO {
     private BigDecimal fValue;
     private String critIs100PctRequired;
 
+    private String accountability;
+
     public RICriteriaRecordDTO() {
     }
 
@@ -756,5 +758,13 @@ public class RICriteriaRecordDTO {
 
     public void setCritIs100PctRequired(String critIs100PctRequired) {
         this.critIs100PctRequired = critIs100PctRequired;
+    }
+
+    public String getAccountability() {
+        return accountability;
+    }
+
+    public void setAccountability(String accountability) {
+        this.accountability = accountability;
     }
 }
