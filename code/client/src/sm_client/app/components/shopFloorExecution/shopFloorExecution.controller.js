@@ -9732,7 +9732,8 @@ class ShopFloorExecutionController extends ComponentController {
 
             let filters = e.component.getCombinedFilter(true);
             if (this.tcGridLoaded && (this.isNullOrUndefined(filters) || filters.length == 0)) {
-                this.tiOnly = false;
+                // TWJ-8497 - By default the "Traceable/Bulk Items Only" switch default to the 'On' position and until the user chooses to turn it off, the switch shall not change
+                //this.tiOnly = true;
                 this.showTcmItemsOnly = false;
                 this.showOpenQuantityOnly = false;
                 this.showCurrentOperationSelected = false;
