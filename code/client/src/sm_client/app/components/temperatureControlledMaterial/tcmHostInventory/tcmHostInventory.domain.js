@@ -1,9 +1,16 @@
-// LINT_TAG 2B1AEC568237F292E0822DE5354F167C0192630E0387EC600A809074DD2D9E71
+// LINT_TAG DC8DCB23411BF2805FAB50077113BEFBE8ADEA89717BC95479AFC30D4E0130E4
 'use strict';
 
 class TcmHostInventoryDomain {
     constructor() {
+        this.activate();
+    }
 
+    activate() {
+        this.tcmHostInventoryGridData = [];
+        this.currentHostInventoryGridData = [];
+        this.currentSelectedRecord = null;
+        this.currentRecordedIndex = -1;
     }
 
     static factory() {

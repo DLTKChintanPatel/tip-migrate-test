@@ -1,1 +1,12 @@
-<h1>host Inventory</h1>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.tcmhostinventory.tcmhostinventorylist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>

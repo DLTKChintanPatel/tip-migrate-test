@@ -1,10 +1,11 @@
-// LINT_TAG DAD5F472A649F21DB68B3715CE4D4B8C8A79F9179E931A3B5400DC0F53EA27B
+// LINT_TAG 64B186A9F76C6F308733BF9B2653796D23212A37AC9ACDC2112A0C15E1183A94
 
 import ComponentController from './../../../components/components.controller';
+import $log from 'hlog';
 
-class TcmHostInventory extends ComponentController {
-    constructor(tcmHostInventoryService, tcmHostInventoryDomain, $timeout, messageDialogBoxService, dataService, $state, $q, $scope) {
-        super('tcmHostInventory', dataService, $state, $q, $scope);
+class TcmHostInventoryController extends ComponentController {
+    constructor(name, tcmHostInventoryService, tcmHostInventoryDomain, $timeout, messageDialogBoxService, dataService, $state, $q, $scope) {
+        super(name, dataService, $state, $q, $scope, tcmHostInventoryDomain);
 
         this.domain = tcmHostInventoryDomain;
         this.dataService = dataService;
@@ -12,6 +13,8 @@ class TcmHostInventory extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.tcmHostInventoryGridContainer = this.enums.TCM_HOST_INVENTORY__GRID_CONTAINER;
+        this.tcmHostInventoryGenericName = this.enums.TCM_HOST_INVENTORY__GRID_GENERIC_NAME;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -20,11 +23,9 @@ class TcmHostInventory extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
 
-        let self = this;
-
         $scope.$on('tip:logout', () => {
             $log.info("OperationCodeController tip:logout");
-            this.removeOrAddListeners(false);
+            this.removeOrAddeners(false);
             var doLogout = this.cleanup("tip:logout");
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
@@ -37,3 +38,5 @@ class TcmHostInventory extends ComponentController {
         });
     }
 }
+
+export default TcmHostInventoryController;

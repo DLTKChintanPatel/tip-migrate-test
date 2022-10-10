@@ -1,7 +1,7 @@
-// LINT_TAG 99F3C6849EAD1475527E9A70C8D6DCAAC7432A0C265A030982D2C7B7AC0FC4DF
+// LINT_TAG E9D36DFCDCAEB40162C96061B72711AFFCDE26523E9E3B609AE034CFFA362799
 'use strict';
 import template from './tcmHostInventory.html!text';
-import controller from './tcmHostInventory.controller';
+import controller from './tcmHostInventoryState.controller';
 
 let tcmHostInventoryComponent = function() {
     return {

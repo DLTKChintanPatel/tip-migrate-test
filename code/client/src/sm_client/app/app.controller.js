@@ -1,4 +1,4 @@
-// LINT_TAG 895277DE38235322E3024C096A97F8DE2732461FE15A8AD086E4E9E37C9257B9
+// LINT_TAG 9641C3167CC795D7D0AD948F079A2AE170044522760AC3087B3643EADC6B7887
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2952,7 +2952,14 @@ class AppController extends ComponentController {
                                         "url":        "app.tcmtransactionout",
                                         "parentName": "app.tcmtransactionout",
                                         "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998')
-                                    }
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmHostInventory998'),
+                                        "name":       lang.HOST_INVENTORY,
+                                        "url":        "app.tcmhostinventory.tcmhostinventorylist",
+                                        "parentName": "app.tcmhostinventory",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmHostInventory998')
+                                    },
                                 ]
                             } ]
                         }
@@ -3020,7 +3027,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('TCMfrmHostInventory998'),
                                         "name":       lang.HOST_INVENTORY,
-                                        "url":        "app.tcmhostinventory.tcmhostinventory",
+                                        "url":        "app.tcmhostinventory.tcmhostinventorylist",
                                         "parentName": "app.tcmhostinventory",
                                         "accessType": this.getUserAccessTypeValue('TCMfrmHostInventory998')
                                     },
