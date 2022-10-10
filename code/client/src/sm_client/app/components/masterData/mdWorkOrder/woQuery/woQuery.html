@@ -30,12 +30,12 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="multipleSelect">{{vm.vari[0].WO_STATUS}}</label>
                 <button type="button" class="btn-sm btn-default" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button>
-                <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.dataObject.mdWOStatus"
-                ng-focus="vm.helpModalListener(vm.vari[0].WO_STATUS, 'Work_Order_Status', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:2')" >
-                    <option value="REL">{{vm.vari[0].REL}}</option>
-                    <option value="WIP">{{vm.vari[0].WIP}}</option>
-                    <option value="CLS">{{vm.vari[0].NC_STATUS_CLS}}</option>
-                </select>
+                <div class="row">
+                    <div class="col-md-12">
+                        <select ng-model="vm.selectedWOStatusList" name="multipleSelect" id="multipleSelect" multiple 
+                         ng-options="obj.display for obj in vm.enums.workOrderStatusList track by obj.key"></select>
+                    </div>
+                </div>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdWOType">{{vm.vari[0].WORK_ORDER_TYPE}}</label>
