@@ -1,4 +1,4 @@
-// LINT_TAG 33080F10EC15DC203D14D7A6ECC64795D5C30ADE9D0616717A43CCFA2FA9BBA6
+// LINT_TAG 31A688C7AA65B42336D5651390F44238BFF09F3C4BF5C574DB8456A4D9E41B4C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14851,7 +14851,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 this.openWorkingQuantityModal(orderQty).then((data) => {
                     if (data) {
-                        this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction);
+                        this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction, false);
                     }
                 });
             }
@@ -21246,7 +21246,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     groupBatchCreateDisable() {
         let groupManagementInfo = this.domain.selectedGroupManagementWoTabListingRow;
-        return this.domain.sfeViewOnly || this.domain.isBatchRecordEdited || this.domain.orderQty === this.domain.totalBatchQty
+        return this.domain.sfeViewOnly || this.domain.isBatchRecordEdited || groupManagementInfo.workOrderQty === this.domain.totalBatchQty
         || (this.domain.selectedGroupManagementWoTabListingRow && this.domain.selectedGroupManagementWoTabListingRow.batchNumber)
         || (!this.objectIsEmpty(groupManagementInfo) && this.isNullOrEmpty(groupManagementInfo.startLoginId));
     }
