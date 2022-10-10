@@ -1,4 +1,4 @@
-// LINT_TAG 522AFE49E27E37EA4D665452B17EF5819369FB0D2B0226D2338B2D0647374D56
+// LINT_TAG 5E7D2D47AA37576224200B7596710B508308870C2B918EE46C0B3CB29223CF45
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -400,5 +400,13 @@ public class UtilDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, pkFieldName, pkValue));
         return querySingle(className, conditions);
+    }
+    
+    void getOpenWorkOrderStatusSQL(StringBuilder sql, String tableAlias, String columnName) {
+        sql.append(" AND ");
+        sql.append(tableAlias);
+        sql.append(".");
+        sql.append(columnName); 
+        sql.append("NOT IN( 'CLS', 'CMP') ");
     }
 }

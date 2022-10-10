@@ -1,4 +1,4 @@
-// LINT_TAG 637ACB3728B2D89CEF87C1093F955E71C90A6679E53F32BF049B76C7AC55AC49
+// LINT_TAG 6DA8216F4294A12392CC8AF9EB648FEBBF324EB75E4B9B7DEC027603BFF263B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4384,7 +4384,7 @@ public class ShopFloorService {
                 createOutBoudRecordsForShopFloorWO(request);
             }
             GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit() );
-            record.setWorkOrderStatus( "CLS" );
+            record.setWorkOrderStatus( "CMP" );
             woStatusDAO.updateWorkOrderStatusRecord( record );
             response.setIsWorkOrderComplete(allOperationsComplete);
         }

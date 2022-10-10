@@ -1,4 +1,4 @@
-// LINT_TAG 6827F148583773448A8354F560A8A26D6A51C47FF2D4767FEFC1AADF2F4329C8
+// LINT_TAG C4480BEA4166AF941F6A543A84DF966FD7B6B66F142601B39EE4A05153410938
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3129,7 +3129,7 @@ public class InterfaceToTipQaDataService {
                     continue;
                 }
 
-                if ("CLS".equals(gWorkOrder.getWorkOrderStatus())
+                if ("CLS".equals(gWorkOrder.getWorkOrderStatus()) || "CMP".equals(gWorkOrder.getWorkOrderStatus())
                         || !(isMfgPlanWOUpdating || "REL".equals(gWorkOrder.getWorkOrderStatus()))) {
                     statusUpdateForRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
                     continue;

@@ -1,4 +1,4 @@
-// LINT_TAG 144F1F7D9E72EE1BB183235671B00F192656588A315CCC3F3A1E3ACCABB1E9D4
+// LINT_TAG 5A1BD51F0E5476B60855FD366223A55B77C4399C8925C20243562E2FAC640582
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -3030,7 +3030,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" SELECT * FROM G_WORK_ORDERS ");
         sb.append(" WHERE G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit ");
         sb.append(" AND G_WORK_ORDERS.R_STATUS = 'A' ");
-        sb.append(" AND G_WORK_ORDERS.WORK_ORDER_STATUS <> 'CLS' ");
+        utilDAO.getOpenWorkOrderStatusSQL(sb, "G_WORK_ORDERS", "WORK_ORDER_STATUS");
         if (forChangeEventMassUpdate) {
             sb.append(" AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
             sb.append(" AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
