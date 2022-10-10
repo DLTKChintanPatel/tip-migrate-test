@@ -1,4 +1,4 @@
-// LINT_TAG F22628E50FF757335B0A3D640FFAFCB8038AEB0A1D005FFCC20DD500F8B71F3B
+// LINT_TAG 8D37095254F2389BD3FEB3D9B9F0ACA0BB430F55AF6D3088E54FA787E3B78796
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -73,8 +73,13 @@ class inventoryController extends InventoryMasterController {
         }
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
-            this.handleInventoryRecordChange(event);
-            this.findStorageLocationOnBlur();
+            if (this.domain.recordEdited && this.domain.newRecord) {
+                this.initContainerQtyFromModal = 1;
+                angular.element('#initContainerQtyModal').modal('show');
+            } else {
+                this.handleInventoryRecordChange(event);
+                this.findStorageLocationOnBlur();
+            }
         });
 
         $scope.$on('$stateChangeStart', function (event) {
@@ -134,6 +139,7 @@ class inventoryController extends InventoryMasterController {
             this.record.dateOfInventory.setSeconds(0, 0);
             this.record.stockRoomLocation = this.domain.imSetup.stockRoomLocation;
             this.gtLocationList = angular.copy(this.domain.gtLocationList);
+            this.record.initialContainerQty = this.initContainerQtyFromModal;
         } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
             this.generateCopyRecord().then(()=>{
                 this.getNextContainerVal().then(()=>{
@@ -689,6 +695,15 @@ class inventoryController extends InventoryMasterController {
                             resolve({ "data": false, "focusElement": '#shelfLifeExpirationDate' });
                         }
                     });
+                } else if (!Number.isInteger(inventory.initialContainerQty)) {
+                    if (inventory.initialContainerQty == null) {
+                        resolve({ "warningMessage": "INITIAL_CONTAINER_QTY_BLANK", "data": false, "focusElement": '#initContainerQty' });
+                    } else {
+                        resolve({ "warningMessage": "INVALID_NUMERIC_FORMAT", "data": false, "focusElement": '#initContainerQty' });
+                    }
+                } else if (inventory.initialContainerQty < 0) {
+                    let warngMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', "0");
+                    resolve({ "warningMessage": warngMessage, "data": false, "focusElement": '#initContainerQty' });
                 } else {
                     return this.continueValidateBeforeSave(inventory, resolve, reject);
                 }
@@ -1445,6 +1460,42 @@ class inventoryController extends InventoryMasterController {
 
     isPoNumberFieldsEmpty() {
         return this.isOnlyNullOrEmpty(this.record.poNumber) && this.isOnlyNullOrEmpty(this.record.poReleaseNum) && this.isOnlyNullOrEmpty(this.record.poLine);
+    }
+
+    validateInitContainerQty() {
+        let validateResult = {
+            "validation":     true,
+            "warningMessage": ""
+        };
+        if (!Number.isInteger(this.initContainerQtyFromModal)) {
+            if (this.initContainerQtyFromModal == null) {
+                validateResult.warningMessage = this.vari[0].INITIAL_CONTAINER_QTY_BLANK;
+            } else {
+                validateResult.warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+            }
+            validateResult.validation = false;
+        } else if (this.initContainerQtyFromModal < 0) {
+            validateResult.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', "0");
+            validateResult.validation = false;
+        }
+        return validateResult;
+    }
+
+    initContainerClickOk() {
+        let initConainerQtyValidation = this.validateInitContainerQty();
+
+        if (initConainerQtyValidation.validation == true) {
+            angular.element('#initContainerQtyModal').modal('hide');
+            this.handleInventoryRecordChange();
+            this.findStorageLocationOnBlur();
+        } else {
+            this.messageDialogBoxService.show(initConainerQtyValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    initContainerClickCancel() {
+        angular.element('#initContainerQtyModal').modal('hide');
+        this.clearFlags();
     }
 }
 
