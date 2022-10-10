@@ -653,7 +653,7 @@
 </div>
 
 <!-- Shop Data Modal -->
-<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow: auto;">
+<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow: auto;z-index: 1048;">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -716,7 +716,7 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
-                            <input type="text" validate-number id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
+                            <input type="text" validate-number min="0" id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
@@ -3517,6 +3517,29 @@
                 <div class="row margin-btn-rows">
                     <tipgrid gridcontainer="vm.serialGroupStepSelectGridContainer" gridconfig="vm.serialGroupStepSelectGridConfig" results="vm.serialGroupStepSelectGridData"></tipgrid>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Working Quantity Modal -->
+
+<div class="modal" id="nonSerializedWorkingQuantityModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label >{{vm.vari[0].WORKING_QUANTITY}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="text" validate-number class="form-control" ng-model="vm.domain.nonSerializedWorkingQty">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.nonSerializedWorkingQuantityModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.nonSerializedWorkingQuantityModalClickOK()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
