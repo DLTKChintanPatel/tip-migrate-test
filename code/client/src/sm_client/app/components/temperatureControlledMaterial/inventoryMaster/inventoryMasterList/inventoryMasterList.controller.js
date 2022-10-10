@@ -416,7 +416,7 @@ class InventoryMasterListController extends InventoryMasterController {
             } else {
                 this.domain.inventoryStatusListForChangeStatus = this.domain.statusListForChangeStatus;
             }
-            if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 1) {
+            if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 0) {
                 this.processSelectedListForRequalification();
                 this.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
                 angular.element("#inventoryMassUpdateModal").modal("show");

@@ -46,6 +46,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
+        this.criteriaAccountabilityType = null;
         this.reqToolListingData = [];
         this.findFormLoaded = {};
         this.toolNumEntry = {
@@ -1127,6 +1128,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             } else {
                 this.loadInspectionData();
             }
+        }
+        if (selectedRowsData && selectedRowsData.length > 0 && selectedRowsData[0]) {
+            this.criteriaAccountabilityType = selectedRowsData[0].accountability;
         }
     }
 

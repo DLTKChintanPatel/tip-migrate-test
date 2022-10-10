@@ -992,22 +992,64 @@ class NcIdentificationController extends NonconformanceController {
         });
     }
 
+    createtNcParamForNcCreationFromIP() {
+        let ncParams = angular.copy(this.ncRecord);
+        ncParams.traceableElements = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
+        ncParams.defects = this.stateParams.ncDataInfo.ncRecordParams.defects;
+        ncParams.seralized = this.stateParams.ncDataInfo.ncRecordParams.isSerialized;
+        ncParams.userAcceptedAllWarnings = this.stateParams.ncDataInfo.ncRecordParams.userAcceptedAllWarnings;
+        ncParams.fromModuleName = "IP";
+        ncParams.isIPReinspect = this.stateParams.ncDataInfo.ncRecordParams.isIPReinspect;
+        ncParams.ncnumber = "";
+        ncParams.loginId = this.userData.loginId;
+        ncParams.businessUnit = this.userData.businessUnit;
+        ncParams.lotControlled = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
+        ncParams.isFromSFE = this.stateParams.ncDataInfo.ncRecordParams.isFromSFE;
+        ncParams.preventPopulatingFactoryCodeFromPartNumber = true;
+        ncParams.customElementsData = this.stateParams.ncDataInfo.ncRecordParams.customElementsData;
+        if (ncParams.ncDateCreat) {
+            ncParams.ncDateCreat = this.frmtDateDetailedToDate(ncParams.ncDateCreat);
+        } else {
+            ncParams.ncDateCreat = $('#ncDateCreat').val() ? this.frmtDateDetailedToDate($('#ncDateCreat').val(), true) : null;
+        }
+        if (ncParams.dueDate) {
+            ncParams.dueDate = this.dateToFrmtDate(ncParams.dueDate);
+        } else {
+            ncParams.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
+        }
+        return ncParams;
+    }
+
     saveNcIdentificationData(ncRecordParams) {
         if (ncRecordParams.nonconformance.ncPn) {
             this.dataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
         }
-        this.ncIdentificationService.saveNcIdentification(ncRecordParams)
-            .then(data => {
-                $log.info('saveNcDataToDb Received: ', data);
-                let message = data.message;
-                if (message) {
-                    this.handleValidationErrors(message);
+        if (this.stateParams.fromModule == "IP" && this.domain.isNcCreating) {
+            let ncParams = this.createtNcParamForNcCreationFromIP();
+            this.dataService.nonconformanceCreateFromLinked( ncParams ).then( data =>{
+                if ( data.data.message ) {
+                    this.handleValidationErrors( data.data.message );
                 } else {
-                    this.getNcRecordInfo(data).then(() => {
+                    if (this.domain.isShopFloorNc) {
+                        this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
+                    }
+                    super.ncDataWasSaved();
+                    this.getNcRecordInfoAfterDescrpCreation(data.data.ncnumber, data.data.ncsn);
+                }
+            } );
+        } else {
+            this.ncIdentificationService.saveNcIdentification(ncRecordParams)
+                .then(data => {
+                    $log.info('saveNcDataToDb Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        this.handleValidationErrors(message);
+                    } else {
+                        this.getNcRecordInfo(data).then(() => {
                         //Can not save cutom element data without NCSN
-                        this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
-                            this.dataService.childNcCreating = false;
-                            this.saveCustomDataFromOtherModule = false;
+                            this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
+                                this.dataService.childNcCreating = false;
+                                this.saveCustomDataFromOtherModule = false;
 
                             super.ncDataWasSaved();
                             if (this.domain.isShopFloorNc) {
@@ -1022,6 +1064,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
             });
     }
+}
 
     getNcRecordInfo(data) {
         let reqParams = {
@@ -5412,27 +5455,48 @@ class NcIdentificationController extends NonconformanceController {
         if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
             this.ncRecord.ncBuyer = rec.partBuyer;
         }
-        this.ncRecord.ncPn = rec.partNumber;
-        this.ncRecord.ncPnDesc = rec.partDesc;
-        this.ncRecord.planner = rec.partPlanner;
-        /**
-         * Only if there is no workorder or receiver number or PO
-         */
-        if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum && !this.ncRecord.ncPo) {
-            this.ncRecord.ncPnRev = rec.partRevision;
+        if (this.stateParams.fromModule == "IP" && modlink) {
+            this.ncRecord.ncPn = this.ncRecord.ncPn ? this.ncRecord.ncPn : rec.partNumber;
+            this.ncRecord.ncPnDesc = this.ncRecord.ncPnDesc ? this.ncRecord.ncPnDesc : rec.partDesc;
+            this.ncRecord.planner = this.ncRecord.planner ? this.ncRecord.planner : rec.partPlanner;
+            if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum && !this.ncRecord.ncPo) {
+                this.ncRecord.ncPnRev = this.ncRecord.ncPnRev ? this.ncRecord.ncPnRev : rec.partRevision;
+            }
+            this.ncRecord.ncCommodity = this.ncRecord.ncCommodity ? this.ncRecord.ncCommodity : rec.commRefNum;
+            this.ncRecord.ncModelNumber = this.ncRecord.ncModelNumber ? this.ncRecord.ncModelNumber : rec.modelNumber;
+            this.ncRecord.ncPartCriticality = this.ncRecord.ncPartCriticality ? this.ncRecord.ncPartCriticality : rec.partCriticalityCode;
+            this.ncRecord.partFamily = this.ncRecord.partFamily ? this.ncRecord.partFamily : rec.partFamily;
+            this.ncRecord.mslLevel = this.ncRecord.mslLevel ? this.ncRecord.mslLevel : rec.mslLevel;
+            this.ncRecord.unitOfMeasure = this.ncRecord.unitOfMeasure ? this.ncRecord.unitOfMeasure : rec.unitOfMeasure;
+            this.ncRecord.productGroup = this.ncRecord.productGroup ? this.ncRecord.productGroup : rec.productGroup;
+            this.ncRecord.productSubgroup = this.ncRecord.productSubgroup ? this.ncRecord.productSubgroup : rec.productSubgroup;
+            this.ncRecord.ncEndItemSn = this.ncRecord.ncEndItemSn ? this.ncRecord.ncEndItemSn : rec.endingSerialNumber;
+            this.loadedPn = this.ncRecord.ncPn;
+            this.ncRecord.ncDrawNum = this.ncRecord.ncDrawNum ? this.ncRecord.ncDrawNum : rec.drawingNumber;
+            this.ncRecord.ncPnCost = this.ncRecord.ncPnCost ? this.ncRecord.ncPnCost : rec.partStdCost;
+        } else {
+            this.ncRecord.ncPn = rec.partNumber;
+            this.ncRecord.ncPnDesc = rec.partDesc;
+            this.ncRecord.planner = rec.partPlanner;
+            /**
+             * Only if there is no workorder or receiver number or PO
+             */
+            if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum && !this.ncRecord.ncPo) {
+                this.ncRecord.ncPnRev = rec.partRevision;
+            }
+            this.ncRecord.ncCommodity = rec.commRefNum;
+            this.ncRecord.ncModelNumber = rec.modelNumber;
+            this.ncRecord.ncPartCriticality = rec.partCriticalityCode;
+            this.ncRecord.partFamily = rec.partFamily;
+            this.ncRecord.mslLevel = rec.mslLevel;
+            this.ncRecord.unitOfMeasure = rec.unitOfMeasure;
+            this.ncRecord.productGroup = rec.prodGroup;
+            this.ncRecord.productSubgroup = rec.productSubgroup;
+            this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
+            this.loadedPn = this.ncRecord.ncPn;
+            this.ncRecord.ncDrawNum = rec.drawingNumber;
+            this.ncRecord.ncPnCost = rec.partStdCost;
         }
-        this.ncRecord.ncCommodity = rec.commRefNum;
-        this.ncRecord.ncModelNumber = rec.modelNumber;
-        this.ncRecord.ncPartCriticality = rec.partCriticalityCode;
-        this.ncRecord.partFamily = rec.partFamily;
-        this.ncRecord.mslLevel = rec.mslLevel;
-        this.ncRecord.unitOfMeasure = rec.unitOfMeasure;
-        this.ncRecord.productGroup = rec.prodGroup;
-        this.ncRecord.productSubgroup = rec.productSubgroup;
-        this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
-        this.loadedPn = this.ncRecord.ncPn;
-        this.ncRecord.ncDrawNum = rec.drawingNumber;
-        this.ncRecord.ncPnCost = rec.partStdCost;
         if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
             this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
         } else {
@@ -7110,6 +7174,7 @@ class NcIdentificationController extends NonconformanceController {
             case "GT_PROCESS":
             case "GT_REPAIR":
             case "DM":
+            case "IP":
                 this.initializeDataToCreateNcFromRI();
                 break;
             default:
@@ -7161,6 +7226,7 @@ class NcIdentificationController extends NonconformanceController {
             case "GT_REPAIR":
             case "SN":
             case "DM":
+            case "IP":
                 this.setRiDataToNc();
                 break;
             default:
@@ -7530,12 +7596,12 @@ class NcIdentificationController extends NonconformanceController {
         return deferred.promise;
     }
 
-    getNcRecordInfoAfterDescrpCreation() {
+    getNcRecordInfoAfterDescrpCreation(ncNumber, ncsn) {
         let reqParams = {
-            "ncnumber":       this.ncRecord.ncnumber,
+            "ncnumber":       ncNumber ? ncNumber : this.ncRecord.ncnumber,
             "loginId":        this.userData.loginId,
             "businessUnit":   this.userData.businessUnit,
-            "ncsn":           this.ncRecord.ncsn,
+            "ncsn":           ncsn ? ncsn : this.ncRecord.ncsn,
             "siteCode":       this.ncRecord.siteCode,
             "supplierNumber": this.ncRecord.ncSupplier,
             "securityGroups": this.userData.securityGroups
@@ -7549,7 +7615,7 @@ class NcIdentificationController extends NonconformanceController {
                     angular.element('#warningMessNcIdent').modal('show');
                 } else {
                     //let self = this;
-                    if (this.ncRecord.ncsn) {
+                    if (this.ncRecord.ncsn || ncsn) {
                         this.domain.setNcData(ncData);
                         this.ncData = this.domain.getNcData();
                     }
