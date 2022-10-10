@@ -25,7 +25,7 @@ System.config({
 
   map: {
     "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@0.9.3",
-    "DevExpress": "npm:devextreme@21.2.6",
+    "DevExpress": "npm:devextreme@22.1.5",
     "angular": "github:angular/bower-angular@1.8.2",
     "angular-animate": "github:angular/bower-angular-animate@1.8.2",
     "angular-mocks": "npm:angular-mocks@1.8.2",
@@ -153,32 +153,20 @@ System.config({
     "github:twbs/bootstrap@3.3.7": {
       "jquery": "github:components/jquery@2.1.4"
     },
-    "npm:@angular/core@11.2.14": {
-      "fs": "github:jspm/nodelibs-fs@0.1.2",
-      "path": "github:jspm/nodelibs-path@0.1.0",
-      "process": "github:jspm/nodelibs-process@0.1.2",
-      "rxjs": "npm:rxjs@6.6.7",
-      "tslib": "npm:tslib@2.3.1",
-      "zone.js": "npm:zone.js@0.11.5"
-    },
     "npm:@babel/runtime@7.16.3": {
       "regenerator-runtime": "npm:regenerator-runtime@0.13.9"
-    },
-    "npm:@devexpress/utils@1.3.13": {
-      "tslib": "npm:tslib@2.0.1"
     },
     "npm:@devexpress/utils@1.3.14": {
       "tslib": "npm:tslib@2.0.1"
     },
-    "npm:@devextreme/runtime@2.3.14": {
-      "@angular/core": "npm:@angular/core@11.2.14",
-      "buffer": "github:jspm/nodelibs-buffer@0.1.1",
+    "npm:@devexpress/utils@1.3.16": {
+      "tslib": "npm:tslib@2.0.1"
+    },
+    "npm:@devextreme/runtime@3.0.11": {
       "inferno": "npm:inferno@7.4.11",
-      "inferno-compat": "npm:inferno-compat@7.4.11",
       "inferno-create-element": "npm:inferno-create-element@7.4.11",
       "inferno-hydrate": "npm:inferno-hydrate@7.4.11",
-      "process": "github:jspm/nodelibs-process@0.1.2",
-      "vue": "npm:vue@2.6.14"
+      "process": "github:jspm/nodelibs-process@0.1.2"
     },
     "npm:acorn-globals@1.0.9": {
       "acorn": "npm:acorn@2.7.0"
@@ -472,17 +460,23 @@ System.config({
       "inherits": "npm:inherits@2.0.3",
       "minimalistic-assert": "npm:minimalistic-assert@1.0.1"
     },
-    "npm:devexpress-diagram@2.1.47": {
-      "@devexpress/utils": "npm:@devexpress/utils@1.3.13",
+    "npm:devexpress-diagram@2.1.63": {
+      "@devexpress/utils": "npm:@devexpress/utils@1.3.16",
       "es6-object-assign": "npm:es6-object-assign@1.1.0",
-      "process": "github:jspm/nodelibs-process@0.1.2"
-    },
-    "npm:devexpress-gantt@4.0.12": {
-      "@devexpress/utils": "npm:@devexpress/utils@1.3.14",
+      "fs": "github:jspm/nodelibs-fs@0.1.2",
+      "path": "github:jspm/nodelibs-path@0.1.0",
       "process": "github:jspm/nodelibs-process@0.1.2",
+      "systemjs-json": "github:systemjs/plugin-json@0.1.2"
+    },
+    "npm:devexpress-gantt@4.1.32": {
+      "@devexpress/utils": "npm:@devexpress/utils@1.3.14",
+      "fs": "github:jspm/nodelibs-fs@0.1.2",
+      "path": "github:jspm/nodelibs-path@0.1.0",
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "systemjs-json": "github:systemjs/plugin-json@0.1.2",
       "tslib": "npm:tslib@2.3.1"
     },
-    "npm:devextreme-quill@1.5.12": {
+    "npm:devextreme-quill@1.5.18": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "core-js": "npm:core-js@3.21.1",
       "eventemitter3": "npm:eventemitter3@4.0.7",
@@ -499,13 +493,13 @@ System.config({
       "systemjs-json": "github:systemjs/plugin-json@0.1.2",
       "yargs": "npm:yargs@17.3.1"
     },
-    "npm:devextreme@21.2.6": {
+    "npm:devextreme@22.1.5": {
       "@babel/runtime": "npm:@babel/runtime@7.16.3",
-      "@devextreme/runtime": "npm:@devextreme/runtime@2.3.14",
+      "@devextreme/runtime": "npm:@devextreme/runtime@3.0.11",
       "crypto": "github:jspm/nodelibs-crypto@0.1.0",
-      "devexpress-diagram": "npm:devexpress-diagram@2.1.47",
-      "devexpress-gantt": "npm:devexpress-gantt@4.0.12",
-      "devextreme-quill": "npm:devextreme-quill@1.5.12",
+      "devexpress-diagram": "npm:devexpress-diagram@2.1.63",
+      "devexpress-gantt": "npm:devexpress-gantt@4.1.32",
+      "devextreme-quill": "npm:devextreme-quill@1.5.18",
       "devextreme-showdown": "npm:devextreme-showdown@1.0.1",
       "fs": "github:jspm/nodelibs-fs@0.1.2",
       "inferno": "npm:inferno@7.4.11",
@@ -516,7 +510,7 @@ System.config({
       "path": "github:jspm/nodelibs-path@0.1.0",
       "process": "github:jspm/nodelibs-process@0.1.2",
       "rrule": "npm:rrule@2.6.6",
-      "turndown": "npm:turndown@7.0.0"
+      "turndown": "npm:turndown@7.1.1"
     },
     "npm:diffie-hellman@5.0.3": {
       "bn.js": "npm:bn.js@4.11.8",
@@ -1080,11 +1074,6 @@ System.config({
       "process": "github:jspm/nodelibs-process@0.1.2",
       "tslib": "npm:tslib@1.14.1"
     },
-    "npm:rxjs@6.6.7": {
-      "buffer": "github:jspm/nodelibs-buffer@0.1.1",
-      "path": "github:jspm/nodelibs-path@0.1.0",
-      "tslib": "npm:tslib@1.14.1"
-    },
     "npm:safe-buffer@5.1.2": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1"
     },
@@ -1186,7 +1175,7 @@ System.config({
       "tls": "github:jspm/nodelibs-tls@0.1.0",
       "util": "github:jspm/nodelibs-util@0.1.0"
     },
-    "npm:turndown@7.0.0": {
+    "npm:turndown@7.1.1": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
     "npm:type-check@0.3.2": {
@@ -1226,9 +1215,6 @@ System.config({
     },
     "npm:vm-browserify@0.0.4": {
       "indexof": "npm:indexof@0.0.1"
-    },
-    "npm:vue@2.6.14": {
-      "process": "github:jspm/nodelibs-process@0.1.2"
     },
     "npm:websocket@1.0.28": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
@@ -1303,14 +1289,6 @@ System.config({
       "string-width": "npm:string-width@4.2.3",
       "y18n": "npm:y18n@5.0.8",
       "yargs-parser": "npm:yargs-parser@21.0.0"
-    },
-    "npm:zone.js@0.11.5": {
-      "crypto": "github:jspm/nodelibs-crypto@0.1.0",
-      "events": "github:jspm/nodelibs-events@0.1.1",
-      "fs": "github:jspm/nodelibs-fs@0.1.2",
-      "process": "github:jspm/nodelibs-process@0.1.2",
-      "timers": "github:jspm/nodelibs-timers@0.1.0",
-      "tslib": "npm:tslib@2.3.1"
     }
   }
 });

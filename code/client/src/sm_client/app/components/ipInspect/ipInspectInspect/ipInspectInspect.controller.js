@@ -45,6 +45,7 @@ class IpInspectInspectController extends IpInspectController {
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
+        this.criteriaAccountabilityType = null;
         this.findFormLoaded = {};
 
         this.isReload = false;
@@ -892,6 +893,7 @@ class IpInspectInspectController extends IpInspectController {
             }
         }
         if (selectedRowsData && selectedRowsData.length > 0 && selectedRowsData[0]) {
+            this.criteriaAccountabilityType = selectedRowsData[0].accountability;
             this.loadInspectionData();
             //this.calculatePassFailQty(selectedRowsData[0]);
         }
