@@ -1,4 +1,4 @@
-// LINT_TAG 7009306D3D06DA14518C785CCE171FBC60051C5B88BAB1DC3D6A04AB6E4788FE
+// LINT_TAG 21340D14D6DF8FFED8BF0D02C7ADE4019CF0E9F9D8905710D18FD7B6F5DD65D0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1327,6 +1327,9 @@ public class TemperatureControlledMaterialService {
         if(request.getScreenName() != null && (request.getScreenName().equals("materialAllocation") || request.getScreenName().equals("viewAllocation"))) {
             label = woRelationService.getMaterialInfoForMaterialAllocationReport( request.getParentWorkOrder(), 
                     "A".equals(request.getrStatus()));
+        } else {
+            label = woRelationService.getMaterialInfo( request.getParentWorkOrder(),
+                    "A".equals(request.getrStatus()));
         }
         
         if (!isNull(label.getUtc())) {
@@ -1340,11 +1343,16 @@ public class TemperatureControlledMaterialService {
             label.setEarliestNonCuredDate(null);
         }
         
+        Boolean childAssociationExists = false;
         if (!label.getChildrenWO().isEmpty()) {
             for (ViewAllocationsChildResponseDTO child : label.getChildrenWO()) {
                 if (!isNull(child.getRoomExpiresAt())) {
                     child.setRoomExpiresAt(dateUtils.convertToBuTimeZone(child.getRoomExpiresAt(), 
                             userInfo.getTimeZoneInfo().getTimeZone()));
+                }
+                
+                if (!childAssociationExists && child.getWorkOrder() != null) {
+                    childAssociationExists = true;
                 }
             }
         }
@@ -1356,6 +1364,7 @@ public class TemperatureControlledMaterialService {
         parameters.put("utc", label.getUtc());
         parameters.put("earliestNonCuredDate", label.getEarliestNonCuredDate());
         parameters.put("cured", label.isCured());
+        parameters.put("childAssociationExists", childAssociationExists);
         
         JRBeanCollectionDataSource childrenWO = new JRBeanCollectionDataSource(label.getChildrenWO());
         parameters.put("children", childrenWO);
@@ -1366,6 +1375,17 @@ public class TemperatureControlledMaterialService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         return jasperPrint;
+    }
+
+    public ReportResponseDTO generateWorkOrderRelationsLabel(WOMaterialInfoRequestDTO request) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "viewAllocationsLabel" + File.separator + "ViewAllocationsLabel.jasper";
+
+        JasperPrint jasperPrint = fillViewAllocationsLabel(compiledReportFilePath, request);
+        String fileName = request.getParentWorkOrder();
+        reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
+        return response;
     }
 
     public TcmExcludedLocationCodeResponseDTO getExcludedLocationCodeList(TcmExcludedLocationCodeRequestDTO req) {
