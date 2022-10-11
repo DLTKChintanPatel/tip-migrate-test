@@ -1,4 +1,4 @@
-// LINT_TAG 2D4A17BA8377B9494E277FF240643AC5B3C679D50DCC75CE615103B5D3552886
+// LINT_TAG 31A688C7AA65B42336D5651390F44238BFF09F3C4BF5C574DB8456A4D9E41B4C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9732,7 +9732,8 @@ class ShopFloorExecutionController extends ComponentController {
 
             let filters = e.component.getCombinedFilter(true);
             if (this.tcGridLoaded && (this.isNullOrUndefined(filters) || filters.length == 0)) {
-                this.tiOnly = false;
+                // TWJ-8497 - By default the "Traceable/Bulk Items Only" switch default to the 'On' position and until the user chooses to turn it off, the switch shall not change
+                //this.tiOnly = true;
                 this.showTcmItemsOnly = false;
                 this.showOpenQuantityOnly = false;
                 this.showCurrentOperationSelected = false;
@@ -14305,7 +14306,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction) {
+    initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction, openSerialModal) {
         this.domain.isBatchRecordEdited = true;
         this.domain.isNewBatch = true;
         this.domain.currentSelectedBatch = {};
@@ -14313,7 +14314,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.setCurrentBatchSerialNumbers();
         let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
         if (!this.domain.workOrderSerializable) {
-            this.domain.currentSelectedBatch.quantity = orderQty - this.domain.totalBatchQty;
+            this.domain.currentSelectedBatch.quantity = this.domain.nonSerializedWorkingQty === null ? orderQty - this.domain.totalBatchQty : this.domain.nonSerializedWorkingQty;
         }
 
         let highestBatchNumber = this.domain.batchNumbers && this.domain.batchNumbers.length > 0
@@ -14363,6 +14364,9 @@ class ShopFloorExecutionController extends ComponentController {
             });
         } else if (isFromSfeInstruction) {
             this.scope.$broadcast('BATCH_NUMBER_UPDATE');
+        }
+        if (openSerialModal) {
+            this.selectSerialClicked();
         }
     }
 
@@ -14835,6 +14839,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     validateAndInitiateBatchCreation(groupManagementInfo, isFromSfeInstruction) {
+        this.domain.nonSerializedWorkingQty = null;
         let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
         if (orderQty == this.domain.totalBatchQty) {
             let preventionMsg = this.getVariMessage("NO_REMAINING_WORKING_QUANTITY_AVAILABLE_FOR_THIS_OPERATION");
@@ -14842,13 +14847,28 @@ class ShopFloorExecutionController extends ComponentController {
             return;
         }
         if (!this.domain.isTimeLapseElementInStep || this.domain.workOrderSerializable) {
-            this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction);
+            if (this.domain.workOrderSerializable) {
+                this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction, true);
+            } else {
+                this.openWorkingQuantityModal(orderQty).then((data) => {
+                    if (data) {
+                        this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction, false);
+                    }
+                });
+            }
             return;
         }
         let dataGrid = getGridInstance(this.domain.timeLapseNonSerializedBatchSelectGridContainer);
         dataGrid.deselectAll();
         this.domain.currentSelectedTimeLapseBatchRecord = null;
         angular.element('#timeLapseNonSerializedBatchSelectPrompt').modal('show');
+    }
+
+    openWorkingQuantityModal(orderQty) {
+        this.domain.workingQtyModalDeffer = this.$q.defer();
+        this.domain.nonSerializedWorkingQty = orderQty - this.domain.totalBatchQty;
+        angular.element('#nonSerializedWorkingQuantityModal').modal('show');
+        return this.domain.workingQtyModalDeffer.promise;
     }
 
     selectSerialClicked(groupManagementInfo) {
@@ -21227,7 +21247,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     groupBatchCreateDisable() {
         let groupManagementInfo = this.domain.selectedGroupManagementWoTabListingRow;
-        return this.domain.sfeViewOnly || this.domain.isBatchRecordEdited
+        return this.domain.sfeViewOnly || this.domain.isBatchRecordEdited || groupManagementInfo.workOrderQty === this.domain.totalBatchQty
         || (this.domain.selectedGroupManagementWoTabListingRow && this.domain.selectedGroupManagementWoTabListingRow.batchNumber)
         || (!this.objectIsEmpty(groupManagementInfo) && this.isNullOrEmpty(groupManagementInfo.startLoginId));
     }
@@ -21352,7 +21372,7 @@ class ShopFloorExecutionController extends ComponentController {
     shopDataBatchCreateDisabled() {
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
         return this.orderQty == 1 || this.priorStepIncomplete() || this.isCustomElementEdited || this.domain.isBatchRecordEdited
-        || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
+        || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || this.domain.totalBatchQty === this.orderQty
         || this.domain.shopDataOpenedFromGroupManagement || isStepAlreadyReversedFromComplete;
     }
 
@@ -21425,6 +21445,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.dataService.getTcmImSetup(params).then(data => {
             this.tcmSetup = data.data.imSetup || {};
         });
+    }
+
+    nonSerializedWorkingQuantityModalClickOK() {
+        this.domain.currentSelectedBatch.quantity = this.domain.nonSerializedWorkingQty;
+        this.domain.workingQtyModalDeffer.resolve(true);
+    }
+
+    nonSerializedWorkingQuantityModalClickCancel() {
+        this.domain.workingQtyModalDeffer.resolve(false);
     }
 }
 
