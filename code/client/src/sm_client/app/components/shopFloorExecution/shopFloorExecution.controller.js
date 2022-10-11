@@ -1019,6 +1019,13 @@ class ShopFloorExecutionController extends ComponentController {
                         this.saveSessionVars();
                     }
                     break;
+                case "NO_COND":
+                    params.queryType = "SFE_WO";
+                    if (curType !== "SFE_WO") {
+                        this.domain.setQueryType("SFE_WO");
+                        this.saveSessionVars();
+                    }
+                    break;
                 default:
                     return;
             }
