@@ -83,9 +83,11 @@
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                        <input id="newShelfLifeWip" type="datetime-local" max="9999-12-31" class="form-control" ng-disabled="!vm.allowShelfLifeWipExpEdit || vm.statusUpdateOnly"
-                                ng-model="vm.newShelfLifeWipExpirationDate"
-                                style="width:80%">
+                        <tip-date-field type="datetime" class-name="form-control" ng-model="vm.newShelfLifeWipExpirationDate"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            show-message-in-modal="true"
+                        ></tip-date-field>
                     </div>
                     <div class = "col-md-6">
                         <fieldset class="scheduler-border">

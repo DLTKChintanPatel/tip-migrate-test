@@ -1,4 +1,4 @@
-// LINT_TAG 2D4A17BA8377B9494E277FF240643AC5B3C679D50DCC75CE615103B5D3552886
+// LINT_TAG 485AB1DE1375FBD5E0690101D2DBD624BC2194D2AA20DE0F9D1AA109DBD0B722
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13020,18 +13020,18 @@ class ShopFloorExecutionController extends ComponentController {
                     this.savedInventoryItemData = angular.copy(data.data.inventory);
                     this.tempInventoryItemData = {};
                 }
-
-                let blankLowerRecords = this.getBlankLowerRecords();
-                const lastRecordIndex = blankLowerRecords.length - 1;
-                blankLowerRecords
-                    .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
+                this.transactBlankLowerRecords(forIssuedQuantity);
             });
         } else {
-            let blankLowerRecords = this.getBlankLowerRecords();
-            const lastRecordIndex = blankLowerRecords.length - 1;
-            blankLowerRecords
-                .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
+            this.transactBlankLowerRecords(forIssuedQuantity);
         }
+    }
+
+    transactBlankLowerRecords(forIssuedQuantity) {
+        let blankLowerRecords = this.getBlankLowerRecords();
+        const lastRecordIndex = blankLowerRecords.length - 1;
+        blankLowerRecords
+            .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
         this.clearTransactionPromptField();
     }
 

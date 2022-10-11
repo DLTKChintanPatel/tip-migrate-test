@@ -1,4 +1,4 @@
-// LINT_TAG 2C5CDC0F8F2CDBD3733AFC3B0701432C017CFF6B3F5C260EFE126067F2986C81
+// LINT_TAG 4517AF3F9CF471E0E21F371777086770B7F9DAC53417D6433388DE20598A65B8
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -10,11 +10,13 @@ import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFin
 import lodash from 'lodash';
 
 class SfeTestInspectListController extends SfeTestInspectController {
-    constructor(sfeTestInspectListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('sfeTestInspectList', dataService, shopfloorexecutiondomain, sfeTestInspectListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(sfeTestInspectListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super('sfeTestInspectList', dataService, shopfloorexecutiondomain, sfeTestInspectListService, $state, $stateParams, $q, $scope, $timeout, $compile);
         $log.info("sfeTestInspectList");
+        this.$compile = $compile;
         this.location = $location;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.currentScope = $scope;
         this.tiService = sfeTestInspectListService;
         this.sfeTestInspectionGridContainer = 'sfeTestInspectionGridContainer';
         this.sfeListgridCanEdit = false;
@@ -105,6 +107,28 @@ class SfeTestInspectListController extends SfeTestInspectController {
         };
         gridConfig['paging'] = {
             "pageSize": 10
+        };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            let self1 = this;
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'operator') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.operator) {
+                            container.append(`${options.data.operator} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.operator) {
+                            container.append(self1.$compile(`<i class="glyphicon glyphicon-info-sign pull-right" style="right: 5px" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)(self1.currentScope));
+                        }
+                    };
+                }
+            });
         };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
@@ -367,6 +391,18 @@ class SfeTestInspectListController extends SfeTestInspectController {
                 self.domain.clockState = data.data.clock;
             }
         } );
+    }
+
+    drilldownCompletedBy(index) {
+        let datagrid = getGridInstance(this.sfeTestInspectionGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.operator, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
+            });
+        }
     }
 }
 export default SfeTestInspectListController;
