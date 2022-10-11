@@ -1,4 +1,4 @@
-// LINT_TAG 5C685ABB4AE2B7017CC1DD385AC0A41AA3162892E92EB56ADBE8D8D7D32CC9B3
+// LINT_TAG 75D98DB4A9EB311ECC467E17F8BDD4BF841F4D636244C5194B42BC9572A611EF
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -2556,7 +2556,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     batchCreateDisable() {
-        return this.domain.orderQty == 1 || this.domain.isBatchRecordEdited
+        return this.domain.orderQty == 1 || this.domain.isBatchRecordEdited || this.domain.orderQty === this.domain.totalBatchQty
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
         || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
         || this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill();
