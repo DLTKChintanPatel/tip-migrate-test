@@ -61,8 +61,11 @@
                 <!-- Result/Traceability No. -->
                 <div ng-hide="vm.ipType.activateFaiRslt == 'F' || vm.instructionsExpanded || vm.resultRemarksExpanded">
                     <div class="row">
-                        <div class="col-sm-12">
-                            <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                        <div ng-if = "vm.criteriaAccountabilityType == 'P'" class="col-sm-12">
+                            <label>{{vm.vari[0].FAI_CERT_CONFORMANCE_NO}}</label>
+                        </div>
+                        <div ng-if = "vm.criteriaAccountabilityType != 'P'" class="col-sm-12">
+                            <label>{{vm.vari[0].FAI_RESULTS}}</label>
                         </div>
                     </div>
                     <div class="row">

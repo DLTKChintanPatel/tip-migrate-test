@@ -1,4 +1,4 @@
-// LINT_TAG 41A9DAF03B28117CEA4E914AB894B192203716AFB7EA68DBFD7F3E80F6BD5D0D
+// LINT_TAG B3E52D35BAE8660182271573492F37D9A310B9C089AF151CB9E5949F004C8AFD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8773,19 +8773,10 @@ class DataService {
         return this.doPut("ri/updateAssociatedInventories", params);
     }
 
-    // Yellow Sheet
-    getWOYellowSheetMaterialInfo(params) {
-        return this.doPut('label/getWOMaterialInfo', params);
-    }
-
     // view transactions list //
 
     getMaterialInfo(params) {
         return this.doPut("label/getMaterialInfo", params);
-    }
-
-    getTcmBondingMaterialInfo(params) {
-        return this.doPut("label/getTcmBondingMaterialInfo", params);
     }
 
     getProductGroupList(params) {

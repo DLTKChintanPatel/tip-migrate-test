@@ -43,6 +43,26 @@
             </fieldset>
         </div>
     </div>
+	<div class="row">
+		<div class="col-sm-6">
+			<fieldset class="scheduler-border">
+				<legend class="scheduler-border">{{vm.vari[0].MATERIAL_ALLOCATION}}</legend>
+				<fieldset class="scheduler-border">
+					<legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DEFAULT_TOTAL_QUANTITY_TO_ALLOCATE}}">{{vm.vari[0].DEFAULT_TOTAL_QUANTITY_TO_ALLOCATE}}</legend>
+					<div class="col-xs-12">
+						<div class="col-xs-12">
+							<input type="radio" value="L" ng-model="vm.domain.currentSelectedRecord.defaultTotalQtyToAllocate" ng-disabled="vm.isFieldReadOnly()" id="lowerLevelQty">
+							<label class="ng-binding">{{vm.vari[0].LOWER_LEVEL_QUANTITY}} - {{vm.domain.ncType.splitNcWithTaskPlan}}</label>
+						</div>
+						<div class="col-xs-12">
+							<input type="radio" value="Z" ng-model="vm.domain.currentSelectedRecord.defaultTotalQtyToAllocate" ng-disabled="vm.isFieldReadOnly()" id="defaultToZero">
+							<label class="ng-binding">{{vm.vari[0].DEFAULT_TO_ZERO}}</label>
+						</div>
+					</div>
+				</fieldset>
+			</fieldset>
+		</div>
+	</div>
 </div>
 <tiptooltypefindform pagescope="vm" lang="vm.vari[0]"></tiptooltypefindform>
 <tipstockroomfindform lang="vm.vari[0]" pagescope="vm"></tipstockroomfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG A13FF33918667F2ECF62EDD1C5FA9F770E9A16BAAD800BD7F95B3003DA33B506
+// LINT_TAG FA400E1D8CBAF18CE4895473A44573DDE04104FF10D5FEAD6357B65F2613BF8C
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -416,7 +416,7 @@ class InventoryMasterListController extends InventoryMasterController {
             } else {
                 this.domain.inventoryStatusListForChangeStatus = this.domain.statusListForChangeStatus;
             }
-            if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 1) {
+            if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 0) {
                 this.processSelectedListForRequalification();
                 this.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
                 angular.element("#inventoryMassUpdateModal").modal("show");
@@ -440,25 +440,8 @@ class InventoryMasterListController extends InventoryMasterController {
         return warningMessage;
     }
 
-    validateMassUpdateRequalificationInputData() {
-        if (this.massUpdateType == "update") {
-            return "";
-        }
-        if (!this.newShelfLifeExpirationDate) {
-            return  this.vari[0].INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
-        } else if (this.newRemainingRoomMinutes == null && this.remainingRoomMinutesUpdate == null) {
-            return this.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES_OR_UPDATE;
-        }
-        return "";
-    }
-
     massUpdateClickOk() {
-        let warningMessage = this.validateMassUpdateRequalificationInputData();
-        if (warningMessage != "") {
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
-        warningMessage = this.prepareWarningMessageForMassUpdateOrReq();
+        let warningMessage = this.prepareWarningMessageForMassUpdateOrReq();
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
