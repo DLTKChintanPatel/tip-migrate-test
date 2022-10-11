@@ -1,4 +1,4 @@
-// LINT_TAG E35612535362E69D17A8C7FD6C2ED47E8101E29A66D6D41097757E38BA20B2D3
+// LINT_TAG A06CFBC43EF994571027D8717ADB1C5B0EF83B33FA5C70B90A8926C5CA7CCE44
 'use strict';
 
 class inventoryMasterListService {
@@ -218,7 +218,7 @@ class inventoryMasterListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'initContainerQty',
+                "dataField": 'initialContainerQty',
                 "caption":   lang.INITIAL_CONTAINER_QTY
             },
         ];

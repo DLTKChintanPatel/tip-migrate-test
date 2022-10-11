@@ -1,4 +1,4 @@
-// LINT_TAG 8D37095254F2389BD3FEB3D9B9F0ACA0BB430F55AF6D3088E54FA787E3B78796
+// LINT_TAG BCABF7D268B3F937519BCE45A0703AC3981317FC65DA743FA8E1F79E3004C07A
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -60,6 +60,8 @@ class inventoryController extends InventoryMasterController {
             self.record.dateOfInventory.setSeconds(0, 0);
             self.record.stockRoomLocation = self.domain.imSetup.stockRoomLocation;
             self.gtLocationList = angular.copy(self.domain.gtLocationList);
+            this.initContainerQtyFromModal = 1;
+            angular.element('#initContainerQtyModal').modal('show');
         } else if (self.domain.newRecord && self.domain.copyRecordWIP) {
             self.generateCopyRecord();
         } else {
@@ -73,7 +75,7 @@ class inventoryController extends InventoryMasterController {
         }
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
-            if (this.domain.recordEdited && this.domain.newRecord) {
+            if (this.domain.recordEdited && this.domain.newRecord && !this.domain.copyRecordWIP) {
                 this.initContainerQtyFromModal = 1;
                 angular.element('#initContainerQtyModal').modal('show');
             } else {
@@ -118,7 +120,6 @@ class inventoryController extends InventoryMasterController {
     }
 
     handleInventoryRecordChange(event) {
-        this.setAttachmentConfig();
         this.poNumChanged = false;
         if (this.domain.newRecord && !this.domain.copyRecordWIP) {
             this.partNumberOnly = false;
@@ -160,6 +161,7 @@ class inventoryController extends InventoryMasterController {
             this.partNumberOnly = this.isPartNumberOnly(this);
             this.findStorageLocationOnBlur();
         }
+        this.setAttachmentConfig();
     }
 
     disableField() {
@@ -677,6 +679,15 @@ class inventoryController extends InventoryMasterController {
                     resolve({ "warningMessage": "PO_VALIDATION_MESSAGE", "data": false, "focusElement": '#poNumberInput' });
                 } else if (!inventory.partNumber) {
                     resolve({ "warningMessage": "ENTER_PART_NUMBER", "data": false, "focusElement": '#partNumberInput' });
+                } else if (!Number.isInteger(inventory.initialContainerQty)) {
+                    if (inventory.initialContainerQty == null) {
+                        resolve({ "warningMessage": "INITIAL_CONTAINER_QTY_BLANK", "data": false, "focusElement": '#initContainerQty' });
+                    } else {
+                        resolve({ "warningMessage": "INVALID_NUMERIC_FORMAT", "data": false, "focusElement": '#initContainerQty' });
+                    }
+                } else if (inventory.initialContainerQty < 0) {
+                    let warngMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', "0");
+                    resolve({ "warningMessage": warngMessage, "data": false, "focusElement": '#initContainerQty' });
                 } else if (!inventory.toolNum) {
                     if (self.domain.imSetup.reqToolNum === 'T') {
                         resolve({ "warningMessage": "TOOL_NUM_REQUIRED", "data": false, "focusElement": '#toolNumInput' });
@@ -695,15 +706,6 @@ class inventoryController extends InventoryMasterController {
                             resolve({ "data": false, "focusElement": '#shelfLifeExpirationDate' });
                         }
                     });
-                } else if (!Number.isInteger(inventory.initialContainerQty)) {
-                    if (inventory.initialContainerQty == null) {
-                        resolve({ "warningMessage": "INITIAL_CONTAINER_QTY_BLANK", "data": false, "focusElement": '#initContainerQty' });
-                    } else {
-                        resolve({ "warningMessage": "INVALID_NUMERIC_FORMAT", "data": false, "focusElement": '#initContainerQty' });
-                    }
-                } else if (inventory.initialContainerQty < 0) {
-                    let warngMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', "0");
-                    resolve({ "warningMessage": warngMessage, "data": false, "focusElement": '#initContainerQty' });
                 } else {
                     return this.continueValidateBeforeSave(inventory, resolve, reject);
                 }
@@ -1489,13 +1491,17 @@ class inventoryController extends InventoryMasterController {
             this.handleInventoryRecordChange();
             this.findStorageLocationOnBlur();
         } else {
-            this.messageDialogBoxService.show(initConainerQtyValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(initConainerQtyValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    angular.element("#initContainerQtyInModal").focus();
+                }, 100);
+            });
         }
     }
 
     initContainerClickCancel() {
         angular.element('#initContainerQtyModal').modal('hide');
-        this.clearFlags();
+        this.cancelChanges();
     }
 }
 
