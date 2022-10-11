@@ -1,10 +1,11 @@
-// LINT_TAG FD9854888F135130CD2AC6BB3B8FEF81AD199F2FC95728149C810F4B1AA517E7
+// LINT_TAG CC5132817FCE528963A943FB176992C8CF396AB85E20334BBD5972C1EDBFFBE9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { showFirstPane } from '../splitter/splitter';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import lodash from 'lodash';
 
 class TraceableConfigurationController extends ComponentController {
     constructor ( name, dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -787,6 +788,10 @@ class TraceableConfigurationController extends ComponentController {
         } else {
             this.gtLocationList = [];
         }
+    }
+
+    isDisabledFromSFE() {
+        return (this.domain.isShopFloorTc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
 }
 

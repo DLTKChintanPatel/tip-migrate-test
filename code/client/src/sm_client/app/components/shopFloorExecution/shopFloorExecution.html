@@ -223,25 +223,25 @@
                     {{vm.vari[0].SFE_OPERATION_NOTES}}
                 </a>
         </li> -->
-        <li id="sfeTestInspect" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfetestinspect.**'}" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.domain.userHasSkill && vm.sfeTestAccess">
+        <li id="sfeTestInspect" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfetestinspect.**'}" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.sfeTestAccess">
             <a id="testInspect" ng-attr-title="{{vm.vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_TEST_INSPECTION}}
                 </a>
         </li>
-        <li id="sfeIPInspect" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfeipinspect.**'}" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'I' && vm.domain.userHasSkill && vm.sfeIPAccess">
+        <li id="sfeIPInspect" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfeipinspect.**'}" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'I' && vm.sfeIPAccess">
             <a id="ipInspect" ng-attr-title="{{vm.vari[0].SFE_IP_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_IP_INSPECTION}}
                 </a>
         </li>
-        <li id="sfeNonconformance" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfenonconformance.**'}" style="max-width:19em"  ng-if="vm.domain.userHasSkill && vm.sfeNCAccess && vm.sfePwadmin.allowViewNonconformTab === 'T'">
+        <li id="sfeNonconformance" role="presentation" ui-sref-active="{'active': 'app.shopfloorexecution.sfenonconformance.**'}" style="max-width:19em"  ng-if="vm.sfeNCAccess && vm.sfePwadmin.allowViewNonconformTab === 'T'">
             <a id="sfe_nonconformance" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenclist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].NONCONFORMANCE}}
                 </a>
         </li>
-        <li id="sfetransactions" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.userHasSkill">
+        <li id="sfetransactions" role="presentation" ui-sref-active="active" style="max-width:19em">
             <a id="sfe_transactions" ng-attr-title="{{vm.vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].TRANSACTIONS}}
@@ -653,7 +653,7 @@
 </div>
 
 <!-- Shop Data Modal -->
-<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow: auto;">
+<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow: auto;z-index: 1048;">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -716,7 +716,7 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
-                            <input type="text" validate-number id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
+                            <input type="text" validate-number min="0" id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
@@ -2993,7 +2993,7 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <div class="col-md-3">
+                    <div ng-class="{'col-md-3': vm.userData.businessUnitObj.materialTransaction != 'T', 'col-md-2': vm.userData.businessUnitObj.materialTransaction == 'T'}">
                         <div class="row">
                             <div class="col-md-6" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
                                 <label> {{vm.vari[0].TRACEABLE_ITEM}}
@@ -3014,7 +3014,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-5 text-center">
+                    <div class="col-md-6 text-center"> 
                         <label ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}">{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}</label>
                         <label style="margin-right: 8px;" class="switch">
                             <input id="showCurrentOp" id="tiOnly" type="checkbox" ng-change="vm.filterChange()" ng-model="vm.tiOnly" ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
@@ -3036,18 +3036,18 @@
                             <span class="slider round"></span>
                         </label>
                     </div>
-                    <div class="col-md-4" style="display: inline-block;">
+                    <div ng-class="{'col-md-3': vm.userData.businessUnitObj.materialTransaction != 'T', 'col-md-4': vm.userData.businessUnitObj.materialTransaction == 'T'}" style="display: inline-block;">
                         <div class="pull-right">
                             <button type="button" class="btn btn-sm btn-primary btn-inline" 
-                                ng-disabled="vm.domain.sfeViewOnly" 
+                                ng-disabled="vm.domain.sfeViewOnly || !vm.doesUserHaveSkill()" 
                                 ng-click="vm.traceabilityMultipleWorkOrderClicked()">{{vm.vari[0].MULTIPLE_WORK_ORDER}}
                             </button>
                             <button type="button" class="btn btn-sm btn-primary btn-inline" 
-                                ng-disabled="vm.domain.sfeViewOnly || !vm.valueSelected || !vm.traceableItemSelected" 
+                                ng-disabled="vm.domain.sfeViewOnly || !vm.valueSelected || !vm.traceableItemSelected || !vm.doesUserHaveSkill()" 
                                 ng-click="vm.applyValue()">{{vm.vari[0].APPLY_VALUE}}
                             </button>
                             <button type="button" class="btn btn-sm btn-primary btn-inline"
-                                ng-disabled="vm.showTcmItemsOnly || !vm.lowerLevelRowsSelected" ng-click="vm.openTransactMaterialModal()" ng-if="vm.userData.businessUnitObj.materialTransaction == 'T'">{{vm.vari[0].TRANSACT_MATERIAL}}
+                                ng-disabled="vm.showTcmItemsOnly || !vm.lowerLevelRowsSelected || !vm.doesUserHaveSkill()" ng-click="vm.openTransactMaterialModal()" ng-if="vm.userData.businessUnitObj.materialTransaction == 'T'">{{vm.vari[0].TRANSACT_MATERIAL}}
                             </button>
                             <button class="btn btn-primary btn-sm btn-inline" type="button" 
                                 ng-mousedown="vm.cancelRecordTraceability()" 
@@ -3058,12 +3058,12 @@
                             </button>
                             <button class="btn btn-md btn-sm btn-default btn-inline" title="save" 
                                 ng-click="vm.saveRecordTraceabilityGridChanges()" 
-                                ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited">
+                                ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited || !vm.doesUserHaveSkill()">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
                             <button class="btn btn-md btn-sm btn-default btn-inline" title="cancel" 
                                 ng-mousedown="vm.cancelRecordTraceability()" 
-                                ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited">
+                                ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited || !vm.doesUserHaveSkill()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>
                         </div>
@@ -3517,6 +3517,29 @@
                 <div class="row margin-btn-rows">
                     <tipgrid gridcontainer="vm.serialGroupStepSelectGridContainer" gridconfig="vm.serialGroupStepSelectGridConfig" results="vm.serialGroupStepSelectGridData"></tipgrid>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Working Quantity Modal -->
+
+<div class="modal" id="nonSerializedWorkingQuantityModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label >{{vm.vari[0].WORKING_QUANTITY}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="text" validate-number class="form-control" ng-model="vm.domain.nonSerializedWorkingQty">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.nonSerializedWorkingQuantityModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.nonSerializedWorkingQuantityModalClickOK()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

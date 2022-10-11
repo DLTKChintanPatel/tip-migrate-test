@@ -1,6 +1,8 @@
 <style>
     /* TWJ-7837: Hiding 'Export all data' option for Maintenance tab grids */
-    .dx-list-item[title="Export all data"]:first-child {
+    /* TWJ-7580: Hiding 'Export all data to Excel' option for Maintenance tab grids. This is in response to DevExtreme bug in
+                 Datagrid where users get blank documents when using export all function of Datagrid on paginated grids.*/
+    .dx-list-item[title="Export all data to Excel"]:first-child {
         display: none !important;
     }
 </style>
