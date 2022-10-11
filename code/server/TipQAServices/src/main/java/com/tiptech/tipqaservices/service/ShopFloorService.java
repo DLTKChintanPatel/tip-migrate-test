@@ -465,12 +465,16 @@ public class ShopFloorService {
         List<SFEWorkOrderDTO> res = null;
         Set<Long> stepSnSet = new HashSet<>();
 
-        QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
+        QueryOptionsDTO qOptions = null;
 
+        // isFromDashboard is True only for specific dashboard queries that are not handled using query builder
         if (req.getIsFromDashboard()) {
             res = shopFloorDAO.getWorkOrderListForDashboardQuery(userInfo.getLoginId(), buList, customer, maxplus, req);
-            stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
+            if (req.isShowRouteOperations()) {
+                stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
+            }
         } else {
+            qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
             res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
         }
 
@@ -5190,7 +5194,6 @@ public class ShopFloorService {
         PropertyHelper.copyProperties(request, stepRec);
         response.setOperationStatusChanged(false);
         if ("W".equals(stepRec.getOperationStatus()) || "A".equals(stepRec.getOperationStatus())) {
-            stepRec.setOperationStatus("S");
             boolean isSuccess = startWorkOrderOperation(stepRec);
             if (isSuccess) {
                 response.setOperationStatusChanged(isSuccess);
