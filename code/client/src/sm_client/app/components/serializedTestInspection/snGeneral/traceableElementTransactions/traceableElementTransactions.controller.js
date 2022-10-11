@@ -1,4 +1,4 @@
-// LINT_TAG 9446A2AF9F4B94D054D2173F29AF7F06B90715C52DDDBB2BC1BDBF25ED536F57
+// LINT_TAG F82564762F7253A8360C9A2FF0775C7DCCBFCAFFF9FB0A5181EF3D529E2B4DA8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -204,7 +204,7 @@ class TraceableElementTransactionsController extends ComponentController {
     isTraceElemTransactionsViewOnly() {
         let isViewOnly = false;
         if ((this.domain.accessType != null && this.domain.accessType != 'E') || !this.domain.selectedGridRow || this.domain.selectedGridRow.rstatus != 'A'
-            || this.domain.selectedGridRow.businessUnit != this.userData.businessUnit || this.sfeDomain.userHasSkill) {
+            || this.domain.selectedGridRow.businessUnit != this.userData.businessUnit || !this.sfeDomain.userHasSkill) {
             isViewOnly = true;
         }
         return isViewOnly;
