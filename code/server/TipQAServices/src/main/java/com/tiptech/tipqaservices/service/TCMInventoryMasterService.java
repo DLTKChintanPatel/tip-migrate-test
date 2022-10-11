@@ -1,4 +1,4 @@
-// LINT_TAG 3D5D5C85C8CE5D6260D4F63E70CCB8929EC703F3D24632068D472E2CCD1D8AA
+// LINT_TAG 91DAC7DD21041982C79BB9FFBAEBB5A044CD7A7D6BB0273D0FE9D1A5F0A41BDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -757,6 +757,7 @@ public class TCMInventoryMasterService {
                              int res = rTrans.getQtySn().compareTo(BigDecimal.ONE);
                              if (res == 0) {
                                  rTrans.setRevision(rTrans.getRevision() + 1);
+                                 rTrans.setQtySn(BigDecimal.valueOf(tcmInventory.getInitialContainerQty()));
                                  rTrans.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
                                  rTrans.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
                                  riTransactDAO.saveRiTransact(session, rTrans);
@@ -767,7 +768,7 @@ public class TCMInventoryMasterService {
                                  BeanUtils.copyProperties(rTrans, rTransNew, excludedProperties);
                                  rTransNew.setRiTransactPk(0);
                                  rTransNew.setRiTransactSn(0);
-                                 rTransNew.setQtySn(BigDecimal.ONE);
+                                 rTransNew.setQtySn(BigDecimal.valueOf(tcmInventory.getInitialContainerQty()));
                                  rTransNew.setDateTransact(dateUtils.getCurrentUTCDate());
                                  rTransNew.setRevision(1);
                                  rTransNew.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
@@ -780,6 +781,7 @@ public class TCMInventoryMasterService {
                              }
                          } else {
                              rTrans.setRevision(rTrans.getRevision() + 1);
+                             rTrans.setQtySn(BigDecimal.valueOf(tcmInventory.getInitialContainerQty()));
                              rTrans.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
                              rTrans.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
                              riTransactDAO.saveRiTransact(session, rTrans);
@@ -822,7 +824,7 @@ public class TCMInventoryMasterService {
         riTransact.setReceiverNum(tcmInventory.getReceiverNumber());
         riTransact.setUsedInReceipt("F");
         riTransact.setLotCode(tcmInventory.getLotCode());
-        riTransact.setQtySn(BigDecimal.ONE);
+        riTransact.setQtySn(BigDecimal.valueOf(tcmInventory.getInitialContainerQty()));
         riTransact.setDateTransact(dateUtils.getCurrentUTCDate());
         riTransact.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
         riTransact.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
