@@ -11492,3 +11492,4 @@ FAI_RESULTS=FAI Results
 FAI_CERT_CONFORMANCE_NO=FAI Cert. of Conformance Number
 ACTIVATE_RESULT_TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION=Activate FAI Result / Cert of Conformance Number Entry Field for AS9102 First Article Inspection
 NO_TRACEABLE_CONFIG_ASSOCIATED_TO_WO_FOR_THIS_SN = No Traceable Configuration is associated to this Work Order for this Serial Number
+FAILED_TO_START_THE_OPERATION = Failed to start the operation
