@@ -1,4 +1,4 @@
-// LINT_TAG C7813DDB251586D07F329B9538304C7FF2836634F1FB2AE06ED50861C4B6BF3A
+// LINT_TAG 7C9EB201BCEB66004DCF4D4D4BA54BA93D4B625864EA034A3CF2BE53FA1B5435
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -46,7 +46,7 @@ import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -2002,10 +2002,10 @@ public class CriteriaDAO extends BaseDAO{
             cr.add(Restrictions.eq("commRefNum", request.getCommRefNum()));
             cr.add(Restrictions.eq("critCode", request.getCritCode()));
             cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-            if(!StringHelper.isNullorEmpty(request.getOperationCode())) {
+            if(!isNullorEmpty(request.getOperationCode())) {
                 cr.add(Restrictions.eq("operationCode", request.getOperationCode()));
             }
-            if(!StringHelper.isNullorEmpty(request.getWarehouse())) {
+            if(!isNullorEmpty(request.getWarehouse())) {
                 cr.add(Restrictions.eq("warehouse", request.getWarehouse()));
             }
             IpCommToCrit newCommCrit = (IpCommToCrit) cr.uniqueResult();
@@ -2395,9 +2395,11 @@ public class CriteriaDAO extends BaseDAO{
                         " AND IP_RESULT.BUSINESS_UNIT   = G_INSP_SKILL_LEVEL.BUSINESS_UNIT \n" +
                         " WHERE IP_RESULT.BUSINESS_UNIT IN (:businessUnit) \n" +
                         " AND IP_RESULT.IP_RESULT_PK = :ipsn \n" +
-                        " AND IP_RESULT.SKILL_LEVEL IS NOT NULL  \n " +
-                        " AND IP_RESULT.SKILL_LEVEL <> '' \n " +
-                        " AND IP_RESULT.CRIT_CODE  = :critCode ");
+                        " AND IP_RESULT.SKILL_LEVEL IS NOT NULL  \n ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("            AND IP_RESULT.SKILL_LEVEL <> '' \n ");
+        }
+        sql.append(" AND IP_RESULT.CRIT_CODE  = :critCode ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("businessUnit", businessUnits);

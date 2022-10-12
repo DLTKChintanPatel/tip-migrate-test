@@ -98,7 +98,6 @@ ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION=Activate Parallel Email Approval N
 ACTIVATE_PERSONNEL_MASTER_FOR_LOGIN_ID_SETUP=Activate Personnel Master for Login ID Setup
 ACTIVATE_QUALITY_CLAUSE_ATTACHMENTS=Activate Quality Clause Attachments
 ACTIVATE_RESULT_TRACEABILITY_NO_ENTRY_FIELD=Activate "Result / Traceability No." Entry Field
-ACTIVATE_RESULT__TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION=Activate 'Result / Traceability No.' Entry Field for AS9102 First Article Inspection
 ACTIVATE_REVISION_DIFF_CHECKING=Activate Revision Difference Checking
 ACTIVATE_SAMPLE_SIZE__0_OVERRIDE_PROCESSING=Activate 'Sample Size \= 0' override processing
 ACTIVATE_SCHEDULE_COMMENTS=Activate Schedule Comments
@@ -3085,7 +3084,6 @@ DIM_Y_MIN=Dim. Y Min
 DIRECT_PER_MILLION_OPPORTUNITY_RATING=Direct per Million Opportunity Rating
 DISABLE=Disable
 DISABLED=Disabled
-DISABLE_SFE_CLOCK_ON_PROMPT=Auto-Clock prompt the user to clock on when selecting a Shop Floor function
 DISAPPROVE_DEVICE_HISTORY=Disapprove Device History
 DISCONTINUE=Discontinue
 DISCONTINUE_SAMPLING=Discontinue Sampling
@@ -9239,7 +9237,6 @@ SET_WORKING_QUANTITY=Set Working Quantity
 SEVERITY=Severity
 SFE_ACTION_ITEM=SFE Action Item
 SFE_ACTION_ITEM_EMAIL_TEMPLATE=SFE Action Item Email Template
-SFE_AUTO_CLOCK_DISABLED=Warning\: removing the Auto-Clock prompt shall leave the responsibility of collecting Shop Floor time charges to the individual users. Do you wish to continue?
 SFE_CURRENT_WORK_ORDER_TOGGLE=Current Work Order Charges Only
 SFE_DS_EXP_GRP=Data Segment Export
 SFE_INSPECTION=SFE Inspection
@@ -11486,3 +11483,13 @@ ZONE_C=Zone C
 
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
+DISABLE_SFE_CLOCK_ON_PROMPT=Automatically prompt the user to clock on when selecting a Shop Floor function
+SFE_AUTO_CLOCK_DISABLED=Warning\: Disabling the parameter "Automatically prompt the user to clock on when selecting a Shop Floor function" shall leave the responsibility of collecting Shop Floor time charges to the individual users. Do you wish to continue?
+DEFAULT_TOTAL_QUANTITY_TO_ALLOCATE=Default Total Quantity to Allocate
+DEFAULT_TO_ZERO=Default to 0
+TOTAL_QUANTITY_ISSUED=Total Quantity Issued
+FAI_RESULTS=FAI Results
+FAI_CERT_CONFORMANCE_NO=FAI Cert. of Conformance Number
+ACTIVATE_RESULT_TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION=Activate FAI Result / Cert of Conformance Number Entry Field for AS9102 First Article Inspection
+NO_TRACEABLE_CONFIG_ASSOCIATED_TO_WO_FOR_THIS_SN = No Traceable Configuration is associated to this Work Order for this Serial Number
+FAILED_TO_START_THE_OPERATION = Failed to start the operation

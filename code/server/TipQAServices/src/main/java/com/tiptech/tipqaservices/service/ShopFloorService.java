@@ -1,4 +1,4 @@
-// LINT_TAG F75A0774C977732DF4952B846E365BECDAEAD6883BE2941510A15ED2A10DC336
+// LINT_TAG 322D52C05B615413318209A7E0E240B2C6072C66C113527640C2A8A29D8BEA39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -465,12 +465,16 @@ public class ShopFloorService {
         List<SFEWorkOrderDTO> res = null;
         Set<Long> stepSnSet = new HashSet<>();
 
-        QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
+        QueryOptionsDTO qOptions = null;
 
+        // isFromDashboard is True only for specific dashboard queries that are not handled using query builder
         if (req.getIsFromDashboard()) {
             res = shopFloorDAO.getWorkOrderListForDashboardQuery(userInfo.getLoginId(), buList, customer, maxplus, req);
-            stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
+            if (req.isShowRouteOperations()) {
+                stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
+            }
         } else {
+            qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
             res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
         }
 
@@ -2085,7 +2089,11 @@ public class ShopFloorService {
                             lastClock.getOperationCode().equals(newClock.getOperationCode()) &&
                             lastClock.getStepOrder() == newClock.getStepOrder() &&
                             lastClock.getStepOrderSub() != null && newClock.getStepOrderSub() != null &&
-                            lastClock.getStepOrderSub().compareTo(newClock.getStepOrderSub()) == 0) {
+                            lastClock.getStepOrderSub().compareTo(newClock.getStepOrderSub()) == 0
+                    ) {
+                        if(lastClock.getLoginid().equals(newClock.getLoginid())) {
+                            return response;
+                        }
                         response.setMessage( lastClock.getTransactType().equals("I") ? "ALREADY_CLOCKED_ON" : "ALREADY_CLOCKED_OFF");
                         return response;
                     }
@@ -2148,7 +2156,7 @@ public class ShopFloorService {
                     }
                     tx.commit();
                     if ( !isSuccessWoSteps ) {
-                        response.setMessage( PropertyUtil.getString("SAVE_FAILED"));
+                        response.setMessage( PropertyUtil.getString("FAILED_TO_START_THE_OPERATION"));
                     }
                 }
             } else {
@@ -4703,6 +4711,7 @@ public class ShopFloorService {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             toolRecord = toolUsageService.update(ToolUpdateType.Tool, req, session);
+            tx.commit();
         } catch (Throwable e) {
             if(tx != null) {
                 tx.rollback();
@@ -5185,7 +5194,6 @@ public class ShopFloorService {
         PropertyHelper.copyProperties(request, stepRec);
         response.setOperationStatusChanged(false);
         if ("W".equals(stepRec.getOperationStatus()) || "A".equals(stepRec.getOperationStatus())) {
-            stepRec.setOperationStatus("S");
             boolean isSuccess = startWorkOrderOperation(stepRec);
             if (isSuccess) {
                 response.setOperationStatusChanged(isSuccess);

@@ -86,6 +86,8 @@ public class InspectionPlanDTO extends BaseDTO {
     private BigDecimal bilateralTolerance;
     private BigDecimal positiveTolerance;
 
+    private String accountability;
+
     public InspectionPlanDTO() {
     }
 
@@ -175,18 +177,19 @@ public class InspectionPlanDTO extends BaseDTO {
             this.machineDataRetrievalMethod = (String) item[45];
             this.machineDataDeviceId = (String) item[46];
             this.machineDataTestName = (String) item[47];
-            if (item.length > 48) {
-                this.charDimensionProperties = (String) item[48];
-                this.gdtPrimary = (String) item[49];
-                this.gdtDescription = (String) item[50];
-                if(!isNull(item[51])) {
-                    this.negativeTolerance = (BigDecimal)item[51];
-                }
+            this.accountability = !isNull(item[48]) ? item[48].toString() : null;
+            if (item.length > 49) {
+                this.charDimensionProperties = (String) item[49];
+                this.gdtPrimary = (String) item[50];
+                this.gdtDescription = (String) item[51];
                 if(!isNull(item[52])) {
-                    this.positiveTolerance = (BigDecimal)item[52];
+                    this.negativeTolerance = (BigDecimal)item[52];
                 }
                 if(!isNull(item[53])) {
-                    this.bilateralTolerance = (BigDecimal)item[53];
+                    this.positiveTolerance = (BigDecimal)item[53];
+                }
+                if(!isNull(item[54])) {
+                    this.bilateralTolerance = (BigDecimal)item[54];
                 }
             }
         } else {
@@ -196,17 +199,18 @@ public class InspectionPlanDTO extends BaseDTO {
             this.machineDataRetrievalMethod = (String) item[39];
             this.machineDataDeviceId = (String) item[40];
             this.machineDataTestName = (String) item[41];
-            if (item.length > 42) {
-                this.gdtPrimary = (String) item[42];
-                this.gdtDescription = (String) item[43];
-                if(!isNull(item[44])) {
-                    this.negativeTolerance = (BigDecimal)item[44];
-                }
+            this.accountability = !isNull(item[42]) ? item[42].toString() : null;
+            if (item.length > 43) {
+                this.gdtPrimary = (String) item[43];
+                this.gdtDescription = (String) item[44];
                 if(!isNull(item[45])) {
-                    this.positiveTolerance = (BigDecimal)item[45];
+                    this.negativeTolerance = (BigDecimal)item[45];
                 }
                 if(!isNull(item[46])) {
-                    this.bilateralTolerance = (BigDecimal)item[46];
+                    this.positiveTolerance = (BigDecimal)item[46];
+                }
+                if(!isNull(item[47])) {
+                    this.bilateralTolerance = (BigDecimal)item[47];
                 }
             }
         }
@@ -650,6 +654,14 @@ public class InspectionPlanDTO extends BaseDTO {
 
     public void setPositiveTolerance(BigDecimal positiveTolerance) {
         this.positiveTolerance = positiveTolerance;
+    }
+
+    public String getAccountability() {
+        return accountability;
+    }
+
+    public void setAccountability(String accountability) {
+        this.accountability = accountability;
     }
 
     @Override

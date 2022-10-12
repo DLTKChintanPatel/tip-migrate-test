@@ -1,4 +1,4 @@
-// LINT_TAG 1AA14588C7263A4FA44D4FC8107337AF377DAE8B397A3ED32C2B320E998B5627
+// LINT_TAG 1ED7C746E28BDA2D960E1950282D3C5B861227D6A38DCF5BB3C769C59FC707C3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1383,7 +1383,7 @@ public class TraceableConfigurationListService {
                     if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
-                                requestDTO.getBusinessUnit(), now, businessUnits, agentInfo, logId, logs);
+                                requestDTO.getBusinessUnit(), now, businessUnits, true, null, agentInfo, logId, logs);
                     }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
@@ -1426,14 +1426,17 @@ public class TraceableConfigurationListService {
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(oldSnLowerLevel);
                     oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(oldSnLowerLevel.getBusinessUnit(),llsn);
 
-                    if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
-                        saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
-                                newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
-                                requestDTO.getBusinessUnit(), now, businessUnits, agentInfo, logId, logs);
-                    }
-                    
                     if (isMaterialAllocationNeededToAdd(oldSnLowerLevel)) {
                         updateMaterialAllocation(newSnLowerLevel.getSnLowerLevelPk(), oldSnLowerLevel);
+                    }
+
+                    if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
+                        ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(oldSnLowerLevel.getSnLowerLevelPk());
+                        saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
+                                newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
+                                requestDTO.getBusinessUnit(), now, businessUnits, false,
+                                (imMaterialAllocation != null && imMaterialAllocation.getTransactionSn() != 0) ? imMaterialAllocation.getTransactionSn() : null,
+                                agentInfo, logId, logs);
                     }
 
                 }
@@ -1488,7 +1491,7 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    private boolean isMaterialAllocationNeededToAdd(SnLowerLevel newSnLowerLevel) {
+    public boolean isMaterialAllocationNeededToAdd(SnLowerLevel newSnLowerLevel) {
         boolean response = false;
         if(newSnLowerLevel.getSnLowerLevelExt() != null && !isNullorEmpty(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber())) {
             response = true;
@@ -1496,8 +1499,9 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    private void saveMaterialAllocationForLowerLevel(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel,
-                                                     String workOrder, String allocStatus, String businessUnit, Date now, List<String> businessUnitList, AgentInfoDTO agentInfo,
+    public void saveMaterialAllocationForLowerLevel(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel,
+                                                     String workOrder, String allocStatus, String businessUnit, Date now, List<String> businessUnitList,
+                                                    boolean insertedLower, Long oldTransactionSn, AgentInfoDTO agentInfo,
                                                      long logId, List<AgentLogDTO> logs) throws Exception {
         ImMaterialAllocation imMaterialAllocation = new ImMaterialAllocation();
         imMaterialAllocation.setWorkOrder(workOrder);
@@ -1527,9 +1531,10 @@ public class TraceableConfigurationListService {
             }
             return;
         }
+        imMaterialAllocation.setRemainingCoolerMinutes(inventory.getCoolerLifeMinutes());
         TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
 
-        TcmTransaction transactionRecord = tcmInventoryMasterService.processTransactionOutForMaterialAllocations(inventory, imMaterialAllocation, curDate);
+        TcmTransaction transactionRecord = tcmInventoryMasterService.processTransactionOutForMaterialAllocations(inventory, imMaterialAllocation, curDate, insertedLower, oldTransactionSn);
         tcmInventoryDAO.saveOrUpdate(transactionRecord);
         imMaterialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
 
@@ -1541,7 +1546,7 @@ public class TraceableConfigurationListService {
         ignoreSnLowerLevelPkList.add(newSnLowerLevel.getSnLowerLevelPk());
     }
 
-    private void updateMaterialAllocation(Long oldSnLowerLevelPk, SnLowerLevel snLowerLevel) {
+    public void updateMaterialAllocation(Long oldSnLowerLevelPk, SnLowerLevel snLowerLevel) {
         ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(oldSnLowerLevelPk);
         if(imMaterialAllocation != null && !isNull(imMaterialAllocation)) {
             imMaterialAllocation.setSnLowerLevelPk(snLowerLevel.getSnLowerLevelPk());
@@ -2654,16 +2659,34 @@ public class TraceableConfigurationListService {
         //insert new llRecords
         List<LowerLevelResponseDTO> lowerLevelDTO = itemDAO.getSnLowerLevel(orgUpperLevel.getBusinessUnit(), orgUpperLevel.getUlsn(), orgUpperLevel.getUlRev(), businessUnits, null);
         for(LowerLevelResponseDTO lowerLevel1 : lowerLevelDTO) {
+            long llsn = traceableConfigurationListDAO.getLlsn(lowerLevel1.getBusinessUnit());
             SnLowerLevel lowerRecord = new SnLowerLevel();
             SnLowerLevelExt lowerRecordExt = new SnLowerLevelExt();
             BeanUtils.copyProperties(lowerRecord, lowerLevel1);
             BeanUtils.copyProperties(lowerRecordExt, lowerLevel1);
+            lowerRecord.setLlsn(llsn);
             lowerRecord.setSnLowerLevelExt(lowerRecordExt);
             lowerRecordExt.setSnLowerLevel(lowerRecord);
             lowerRecord.setUlRev(upperLevel.getUlRev());
             lowerRecord.setSnLowerLevelPk(0);
             lowerRecordExt.setSnLowerLevelPk(0);
-            itemDAO.insertSnLowerLevel(lowerRecord);
+            traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(lowerRecord);
+
+            lowerRecord = traceableConfigurationListDAO.getSnLowerLevel(lowerLevel1.getBusinessUnit(), llsn);
+
+            if(traceableConfigurationListService.isMaterialAllocationNeededToAdd(lowerRecord)) {
+                String allocationStatus = "";
+                ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(lowerLevel1.getSnLowerLevelPk());
+                if(imMaterialAllocation != null && !isNullorEmpty(imMaterialAllocation.getAllocationStatus())) {
+                    allocationStatus = imMaterialAllocation.getAllocationStatus();
+                }
+                traceableConfigurationListService.saveMaterialAllocationForLowerLevel(new ArrayList<>(), lowerRecord,
+                        upperLevel.getWorkOrder(), allocationStatus,
+                        lowerLevel1.getBusinessUnit(), dateUtils.getCurrentUTCDate(), businessUnitService.getBusinessUnitList(lowerLevel1.getBusinessUnit()),
+                        false,
+                        (imMaterialAllocation != null && imMaterialAllocation.getTransactionSn() != 0) ? imMaterialAllocation.getTransactionSn() : null,
+                        null,0, null);
+            }
 
             // Lower Level Data Segments
             List<TraceableCustomData> lowerLevelCustomData = customElementDAO.getTraceableConfigCustomData(

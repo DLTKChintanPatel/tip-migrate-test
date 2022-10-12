@@ -2436,6 +2436,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setNegativeTolerance(ipCriteria.getNegativeTolerance());
                     inspectionCriteriaDTO.setBilateralTolerance(ipCriteria.getBilateralTolerance());
                     inspectionCriteriaDTO.setUnits2(ipCriteria.getUnits2());
+                    inspectionCriteriaDTO.setAccountability(ipCriteria.getAccountability());
                 }
 
             } else {  //Common Criteria.
@@ -2478,6 +2479,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setNegativeTolerance(ipCommCrit.getNegativeTolerance());
                     inspectionCriteriaDTO.setBilateralTolerance(ipCommCrit.getBilateralTolerance());
                     inspectionCriteriaDTO.setUnits2(ipCommCrit.getUnits2());
+                    inspectionCriteriaDTO.setAccountability(ipCommCrit.getAccountability());
                 }
             }
 

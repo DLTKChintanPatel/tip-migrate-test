@@ -1,4 +1,4 @@
-// LINT_TAG 14F0C1CAC06A7674D69FD884E7724BEC61FC96DE386E6CFA852CB3937816C9E2
+// LINT_TAG 4D2874EBAD199A6DB2CC45857A429F138DEFCAEBE3822968BF4C3ED0FD7E5CDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -954,6 +954,7 @@ public class BusinessUnitService {
         imSetup.setRevision(1);
         imSetup.setStockRoom("");
         imSetup.setToolNumValidate("N");
+        imSetup.setDefaultTotalQtyToAllocate("L");
     }
         
     private void getDefaultIpType(IpType ipType, String businessUnit) throws SQLException{

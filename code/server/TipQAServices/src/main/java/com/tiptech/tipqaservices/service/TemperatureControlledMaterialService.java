@@ -1,4 +1,4 @@
-// LINT_TAG 7009306D3D06DA14518C785CCE171FBC60051C5B88BAB1DC3D6A04AB6E4788FE
+// LINT_TAG 5793E2CE1ECABD64EC884121FD5E90A8E42BF15EE1C111161F239858E7CC764F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -66,6 +66,7 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.math3.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -703,8 +704,10 @@ public class TemperatureControlledMaterialService {
         }
         return response;
     }
-
     public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride) throws SQLException {
+        return saveTcmTransactionInRecord(req, canOverride, null);
+    }
+    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride, Session session) throws SQLException {
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
 
@@ -780,7 +783,7 @@ public class TemperatureControlledMaterialService {
                         }
                     } else if(record.getTcmTransaction() != null) {
                         BeanUtils.copyProperties(record.getTcmTransaction(), transactionOutRecord);
-                    } else {
+                    } else if(isNull(req.getCreatingInventory()) || !req.getCreatingInventory()) {
                         continue;
                     }
                     transactionOutRecord.setRoomTemperatureExpirationDate(null);
@@ -815,7 +818,15 @@ public class TemperatureControlledMaterialService {
                         if (transactionOutRecord.getOutDate() != null && transactionRecord.getInDate()!= null) {
                             outTime = TimeUnit.MILLISECONDS.toMinutes(transactionRecord.getInDate().getTime() - transactionOutRecord.getOutDate().getTime());
                         }
-                        Long remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0L : inventoryRecord.getRemainingRoomMinutes();
+                        Long remainingRoomMinutes = null;
+                        if(!isNullorEmpty(req.getTransactionType()) && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)) {
+                            remainingRoomMinutes = record.getRemainingRoomMinutes();
+                        } else {
+                            remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0L : inventoryRecord.getRemainingRoomMinutes();
+                        }
+                        if (isNull(remainingRoomMinutes)) {
+                            remainingRoomMinutes = 0L;
+                        }
                         remainingRoomMinutes = remainingRoomMinutes - outTime;
                         if (remainingRoomMinutes < 0L) {
                             remainingRoomMinutes = 0L;
@@ -828,15 +839,21 @@ public class TemperatureControlledMaterialService {
                     List<Object> saveObjectList = new ArrayList<>();
                     if (!"WorkOrder".equals(req.getTransactionType())) {
                         BeanUtils.copyProperties(inventoryRecord, inventoryHist);
-                        saveObjectList.add(inventoryRecord);
-                        saveObjectList.add(inventoryHist);
+                       saveObjectList.add(inventoryRecord);
+                       saveObjectList.add(inventoryHist);
                     } else {
                         transactionRecord.setWorkOrder(record.getParentWorkOrder());
                     }
 
                     saveObjectList.add(transactionRecord);
-                    saveObjectList.add(transactionOutRecord);
-                    temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+                    if(isNull(req.getCreatingInventory()) || !req.getCreatingInventory()) {
+                        saveObjectList.add(transactionOutRecord);
+                    }
+                    if(session != null) {
+                        temperatureControlledMaterialDAO.saveOrUpdateObjects(session,saveObjectList);
+                    } else {
+                        temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+                    }
                     completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber() + (isNullorEmpty(inventoryRecord.getPartNumber()) ? "": inventoryRecord.getPartNumber()) );
 
                     TcmInventoryHist inventoryHistRecord = tcmInventoryDAO.getTCMInvetoryHistoryRecord(inventoryRecord.getInventoryItemNumber(), inventoryRecord.getBusinessUnit());
@@ -1322,6 +1339,9 @@ public class TemperatureControlledMaterialService {
         if(request.getScreenName() != null && (request.getScreenName().equals("materialAllocation") || request.getScreenName().equals("viewAllocation"))) {
             label = woRelationService.getMaterialInfoForMaterialAllocationReport( request.getParentWorkOrder(), 
                     "A".equals(request.getrStatus()));
+        } else {
+            label = woRelationService.getMaterialInfo( request.getParentWorkOrder(),
+                    "A".equals(request.getrStatus()));
         }
         
         if (!isNull(label.getUtc())) {
@@ -1335,11 +1355,16 @@ public class TemperatureControlledMaterialService {
             label.setEarliestNonCuredDate(null);
         }
         
+        Boolean childAssociationExists = false;
         if (!label.getChildrenWO().isEmpty()) {
             for (ViewAllocationsChildResponseDTO child : label.getChildrenWO()) {
                 if (!isNull(child.getRoomExpiresAt())) {
                     child.setRoomExpiresAt(dateUtils.convertToBuTimeZone(child.getRoomExpiresAt(), 
                             userInfo.getTimeZoneInfo().getTimeZone()));
+                }
+                
+                if (!childAssociationExists && child.getWorkOrder() != null) {
+                    childAssociationExists = true;
                 }
             }
         }
@@ -1351,6 +1376,7 @@ public class TemperatureControlledMaterialService {
         parameters.put("utc", label.getUtc());
         parameters.put("earliestNonCuredDate", label.getEarliestNonCuredDate());
         parameters.put("cured", label.isCured());
+        parameters.put("childAssociationExists", childAssociationExists);
         
         JRBeanCollectionDataSource childrenWO = new JRBeanCollectionDataSource(label.getChildrenWO());
         parameters.put("children", childrenWO);
@@ -1361,6 +1387,17 @@ public class TemperatureControlledMaterialService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         return jasperPrint;
+    }
+
+    public ReportResponseDTO generateWorkOrderRelationsLabel(WOMaterialInfoRequestDTO request) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "viewAllocationsLabel" + File.separator + "ViewAllocationsLabel.jasper";
+
+        JasperPrint jasperPrint = fillViewAllocationsLabel(compiledReportFilePath, request);
+        String fileName = request.getParentWorkOrder();
+        reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
+        return response;
     }
 
     public TcmExcludedLocationCodeResponseDTO getExcludedLocationCodeList(TcmExcludedLocationCodeRequestDTO req) {

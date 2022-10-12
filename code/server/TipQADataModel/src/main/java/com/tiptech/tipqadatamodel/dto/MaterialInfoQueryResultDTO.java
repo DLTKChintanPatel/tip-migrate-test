@@ -1,8 +1,7 @@
-// LINT_TAG AEF302F53334FFF2CA2CDC3667EDBD2D429A418D711127A9C7BFC32BB2C45D1E
+// LINT_TAG 60A1343D78F9CD7232603F7EDC5C0EA4221539750330476C18F50C27ECB594BF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -19,7 +18,7 @@ public class MaterialInfoQueryResultDTO extends Child {
     @JsonIgnore
     private String parentPartNumber;
 
-    public MaterialInfoQueryResultDTO(Object[] rawQueryResult, String loginID) {
+    public MaterialInfoQueryResultDTO(Object[] rawQueryResult) {
         if(rawQueryResult.length > 10) {
             setParentWorkOrder((String) rawQueryResult[0]);
             setParentPartNumber((String) rawQueryResult[1]);
@@ -35,12 +34,9 @@ public class MaterialInfoQueryResultDTO extends Child {
                 setRoomExpiresAt(new Date(((Timestamp) rawQueryResult[8]).getTime()));
             }
             setPreReleaseNumber((String) rawQueryResult[9]);
-            if(!StringHelper.isNullorEmpty(loginID)){
-                setAuthor(loginID);
-            }else{
-                setAuthor((String) rawQueryResult[10]);
-            }
+            setAuthor((String) rawQueryResult[10]);
             setOven((String) rawQueryResult[11]);
+            setMaterialHandlingExpirationDate((Date) rawQueryResult[12]);
         } else {
             setParentWorkOrder((String) rawQueryResult[0]);
             setParentPartNumber((String) rawQueryResult[1]);

@@ -1,4 +1,4 @@
-// LINT_TAG E18ED1AAF1069205C753E1ACA89C567A2566DAFD350B01BEEB14376F61500422
+// LINT_TAG 5E0BABA62C63EDE666947171E71D5B5B6587845B0ABEAFD1EAC120A6ED6A2B43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.io.Serializable;
 import java.util.Map;
 import java.util.Set;
 
@@ -13,7 +14,7 @@ import java.util.Set;
  *
  * @author mob
  */
-public class BaseRequestDTO extends BaseDTO {
+public class BaseRequestDTO extends BaseDTO implements Serializable {
 
     private String businessUnit;
     private String rStatus;    

@@ -1,4 +1,4 @@
-// LINT_TAG 549D00CD9A86C2FE58F61BA879163AA58778AC73FA69109A99E1BCF240B0ADF9
+// LINT_TAG 870E7EC09F1B2355D456B95FA15C030C02DECD4AB4A1E877D56C8B0810F8E1D9
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -71,6 +71,10 @@ class Child {
     private String author;
     @JsonProperty
     private String oven;
+    private String remainingRoomMinutes;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UnixDateDeserializer.class)
+    private Date materialHandlingExpirationDate;
 
     Child(MaterialInfoQueryResultDTO dto) {
         setWorkOrder(dto.getWorkOrder());
