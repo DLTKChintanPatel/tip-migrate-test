@@ -1,8 +1,9 @@
-// LINT_TAG A1E7A694E3636B8D4FE67A1A7BEF82400DC2B0E9392BEE5BD801E7EBE2F8D2F7
+// LINT_TAG A3C49F4AA13681A2777A2057574D200B37071E19D6B852D95AB6298BBB4250AF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import lodash from 'lodash';
 
 var parentScope = {};
 var lookupParams = {};
@@ -223,18 +224,13 @@ class SkillValidationController {
     validateSupervisor() {
         if (this.supervisorLoginId && this.supervisorPassword) {
             let params = {
-                "loginId":  this.supervisorLoginId,
-                "password": this.supervisorPassword
+                "loginId":                   this.supervisorLoginId,
+                "password":                  this.supervisorPassword,
+                "validateSuperviseOverride": true
             };
             this.dataService.supervisorAuthenticate(params).then(data => {
-                if (data.data.message == "INVALID_LOGIN_PASS") {
-                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
-                    this.errorMessageShow = true;
-                } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
-                    this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
-                    this.errorMessageShow = true;
-                } else if (data.data.message) {
-                    this.authenticateWarningMessage = data.data.message;
+                if (data.data.message) {
+                    this.authenticateWarningMessage = this.getVariMessage(data.data.message);
                     this.errorMessageShow = true;
                 } else {
                     this.errorMessageShow = false;
@@ -250,6 +246,20 @@ class SkillValidationController {
                 $("#loginIdInput").select();
             }
         }
+    }
+
+    getVariMessage(keyFori18nTranslation) {
+        /** Trim the key first and then
+         * if it exists in property file return value  else return key
+         **/
+        let translatedi18nPropertyValue = "";
+        if (keyFori18nTranslation) {
+            translatedi18nPropertyValue = keyFori18nTranslation.trim();
+            if (this.vari[0][translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+            }
+        }
+        return translatedi18nPropertyValue;
     }
 
     performOverride() {

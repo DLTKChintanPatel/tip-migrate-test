@@ -1,4 +1,4 @@
-// LINT_TAG A3F45D5C8AF508F6F0BA15DFB9405CCE5FBDECCA9CE2CFBBC6E2BDD33921BF24
+// LINT_TAG 6CF3CBFC6C2521C363A474D5066104D1CA73B3EC059ABDFE5BEF0E80392F5634
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1638,6 +1638,7 @@ class SFEClockController extends ComponentController {
             gridInstance.deselectAll();
             for (let i = 0; i < rows.length; i++ ) {
                 // rows[row].highlightGray = true;
+                this.removeClockedOffDataFromPendingList(rows[0]);
                 let index = this.sfeClockGridData.indexOf(rows[i]);
                 if (index > -1) {
                     this.sfeClockGridData.splice(index, 1);
@@ -1673,7 +1674,7 @@ class SFEClockController extends ComponentController {
     }
 
     isNonLaborRecord(row) {
-        switch(row.timeChargeType) {
+        switch (row.timeChargeType) {
             case "B":
             case "U":
             case "M":

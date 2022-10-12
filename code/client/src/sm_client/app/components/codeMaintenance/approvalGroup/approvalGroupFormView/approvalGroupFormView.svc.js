@@ -1,9 +1,14 @@
-// LINT_TAG 8F5AE5911E8965BE283D2F9B52C88273C2B104621B7C553AB8465F4BE14F8EDB
+// LINT_TAG 3E13768E22C3BEA853A6AB8B08C61712B7215B3514AA596E171258145E2711C2
 'use strict';
 
 class approvalGroupFormViewService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+    getApprovalGroupSupplierAccessList(params) {
+        return this.dataService
+            .getApprovalGroupSupplierAccessList(params)
+            .then(result => result.data);
     }
 
     static factory ( dataService ) {

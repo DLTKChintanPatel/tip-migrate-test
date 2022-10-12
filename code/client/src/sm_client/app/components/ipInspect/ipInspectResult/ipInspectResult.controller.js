@@ -1,4 +1,4 @@
-// LINT_TAG 1B235BE9BD29A025C81D4DC6E7DD3D83233916E4E256575BAC2CC7908130078E
+// LINT_TAG 6D8640AAAC304B83F9FB79480149023BC18EFDA2CC6697D4FA0037227D4B901F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2774,7 +2774,8 @@ class IpInspectResultController extends IpInspectController {
             "commRefNum":          this.inspectionData.ipRec.commRefNum,
             "project":             this.inspectionData.ipRec.project,
             "partCriticalityCode": this.inspectionData.ipRec.partCriticalityCode,
-            "drawingRev":          this.inspectionData.ipRec.drawingRev
+            "drawingRev":          this.inspectionData.ipRec.drawingRev,
+            "transactionList":     this.getSelectedMrbSerials()
         };
         if ( traceableElements.length > 0 ) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen

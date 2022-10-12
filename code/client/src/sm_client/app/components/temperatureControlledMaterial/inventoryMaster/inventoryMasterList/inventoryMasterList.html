@@ -59,13 +59,13 @@
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                        <input id="newShelfLife" type="date" ng-class="{'required-field': vm.massUpdateType != 'update'}"  max="9999-12-31" class="form-control" ng-disabled="!vm.allowShelfLifeExpEdit || vm.statusUpdateOnly"
+                        <input id="newShelfLife" type="date" max="9999-12-31" class="form-control" ng-disabled="!vm.allowShelfLifeExpEdit || vm.statusUpdateOnly"
                                     ng-model="vm.newShelfLifeExpirationDate"
                                     style="width:80%">
                     </div>
                     <div class = "col-md-6">
                         <label class="formText">{{vm.vari[0].NEW_REMAINING_ROOM_MINUTES}}</label>
-                        <input id="newRoomMinutes" ng-class="{'required-field': vm.massUpdateType != 'update' && !vm.remainingRoomMinutesUpdate}" type="text" validate-number class="form-control" ng-disabled="!vm.allowEditRemainingRoomMinutes || vm.remainingRoomMinutesUpdate || vm.statusUpdateOnly" 
+                        <input id="newRoomMinutes" type="text" validate-number class="form-control" ng-disabled="!vm.allowEditRemainingRoomMinutes || vm.remainingRoomMinutesUpdate || vm.statusUpdateOnly" 
                                 ng-model="vm.newRemainingRoomMinutes" onkeypress="return event.charCode > 47 && event.charCode < 58;"
                                 style="width:80%">
                     </div>
@@ -83,9 +83,11 @@
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                        <input id="newShelfLifeWip" type="datetime-local" max="9999-12-31" class="form-control" ng-disabled="!vm.allowShelfLifeWipExpEdit || vm.statusUpdateOnly"
-                                ng-model="vm.newShelfLifeWipExpirationDate"
-                                style="width:80%">
+                        <tip-date-field type="datetime" class-name="form-control" ng-model="vm.newShelfLifeWipExpirationDate"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            show-message-in-modal="true"
+                        ></tip-date-field>
                     </div>
                     <div class = "col-md-6">
                         <fieldset class="scheduler-border">
@@ -93,7 +95,7 @@
                                 <div class = "col-md-6">
                                     <label class="formText">{{vm.vari[0].REMAINING_ROOM_MINUTES_UPDATE}}</label>
                                     <input type="text" validate-number ng-model="vm.remainingRoomMinutesUpdate" onkeypress="return event.charCode > 47 && event.charCode < 58;"
-                                            ng-disabled="!vm.allowEditRemainingRoomMinutes || vm.newRemainingRoomMinutes || vm.statusUpdateOnly" class="form-control" ng-class="{'required-field': vm.massUpdateType != 'update'&& !vm.newRemainingRoomMinutes}" style="width:80%">
+                                            ng-disabled="!vm.allowEditRemainingRoomMinutes || vm.newRemainingRoomMinutes || vm.statusUpdateOnly" class="form-control" style="width:80%">
                                 </div>
                                 <div class ="col-md-6">
                                     <label>{{vm.vari[0].INCREASE}}</label>

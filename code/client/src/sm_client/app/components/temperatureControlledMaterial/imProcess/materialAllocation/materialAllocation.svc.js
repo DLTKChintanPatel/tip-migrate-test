@@ -1,4 +1,4 @@
-// LINT_TAG 807A2595D576C907BFF6098E76828897063B3B2FA1A15413153F20EC102F3888
+// LINT_TAG 40F795ADF229FC9A3616F09D5A4913FCB5DAD703B1D553FFFFD9D26D5D70A187
 'use strict';
 
 class MaterialAllocationService {
@@ -185,6 +185,10 @@ class MaterialAllocationService {
 
     validateMatAllocForSingleUseItemNumber(params) {
         return this.dataService.validateMatAllocForSingleUseItemNumber(params).then(result => result.data);
+    }
+
+    getItemMaster(params) {
+        return this.dataService.getItemMaster(params).then(result => result.data);
     }
 
     getDuplicateInventoryWarningGridConfigColumns(lang) {

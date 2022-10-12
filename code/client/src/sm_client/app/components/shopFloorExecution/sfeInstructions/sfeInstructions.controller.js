@@ -1,4 +1,4 @@
-// LINT_TAG F1AA6E0B9643FEEB86C0DD5818DEFE75EBFC053FA094808727C30B11F5CF15B6
+// LINT_TAG 75D98DB4A9EB311ECC467E17F8BDD4BF841F4D636244C5194B42BC9572A611EF
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -279,7 +279,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps  || this.domain.readonlyGroupOpStep
             || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly
-            || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn));
+            || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
+            || !this.doesUserHaveSkill();
         this.initializeCustomInstDataMeasurementVariables();
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
@@ -1030,7 +1031,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     disableSaveInstDataCollection() {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || (!this.domain.customElementsUpdated
-            && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther;
+            && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther
+            || !this.doesUserHaveSkill();
     }
 
     disableInstDataCollectionNavigation() {
@@ -1121,12 +1123,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited = false;
                         this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
+                        this.domain.batchInfoFetchedAfterSaving = false;
+                        this.getSavedElementsInstData();
                         this.domain.customElementsUpdated = false;
-                        this.getBatchInfo();
                         //this.domain.externalDomain.refreshData = true;
                         this.$scope.$emit('UPDATE_OP_STATUS');
                         // this.materialExpirSupOverrides = [];
-                        this.getSavedElementsInstData();
                     }
                 });
             }
@@ -1480,7 +1482,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             });
         }
 
-        if (this.domain.currentOperationInfo.isOperationReadOnly && !isStepAlreadyReversedFromComplete) {
+        if ((this.domain.currentOperationInfo.isOperationReadOnly && !isStepAlreadyReversedFromComplete) || !this.doesUserHaveSkill()) {
             super.setScreenViewOnly([ this.customDataCaptureInstView ]);
         }
         this.customDataCalcIndex = 0;
@@ -1562,7 +1564,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
             let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
             let promise1 = this.loadCustomElements();
-            let readOnlyLogic = (this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep) && !isStepAlreadyReversedFromComplete;
+            let readOnlyLogic = ((this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep)
+                && !isStepAlreadyReversedFromComplete) || !this.doesUserHaveSkill();
             this.recordIsViewOnly = (transHistSn == 0) ?  readOnlyLogic : true;
             this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
             Promise.all([ promise1 ]).then(data1 => {
@@ -2519,8 +2522,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.setCurrentBatchSerialNumbers();
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
         this.recordIsViewOnly = ((this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep)
-            && !isStepAlreadyReversedFromComplete)
-        || this.domain.currentSelectedBatch.status == 'C' || this.domain.sfeViewOnly;
+            && !isStepAlreadyReversedFromComplete) || this.domain.currentSelectedBatch.status == 'C' || this.domain.sfeViewOnly || !this.doesUserHaveSkill();
         this.checkBatchRecordLockStatus(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then( data => {
             if (!this.objectIsEmpty(data)) {
                 if (data.message) {
@@ -2554,10 +2556,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     batchCreateDisable() {
-        return this.domain.orderQty == 1 || this.domain.isBatchRecordEdited
+        return this.domain.orderQty == 1 || this.domain.isBatchRecordEdited || this.domain.orderQty === this.domain.totalBatchQty
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
         || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
-        || this.domain.currentOperationInfo.isOperationReadOnly;
+        || this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill();
     }
 }
 

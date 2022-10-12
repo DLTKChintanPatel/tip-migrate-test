@@ -1,4 +1,4 @@
-// LINT_TAG 308E40D9BBB53B4CFA4194803000B9B4A29EC71AD05A7328382FCD330835F2DF
+// LINT_TAG FD57DED24F4629BC2C484B776363C6A7E9EF3FFCC1FB1A9E9972D461654812AB
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -39,7 +39,7 @@ class NonconformanceController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         let validPrevUrl = [ "/sfetcmanageindenturenc",  "/sfetcmanageindentureconfig", "/nontraceableresult",
             "/traceableresult", "/dmparentdocument", "/assetrepairformview",
-            "/traceableelementtransactionsformview", "/sfeipinspectresult" ];
+            "/traceableelementtransactionsformview", "/sfeipinspectresult", "/ipinspectresult" ];
         if (validPrevUrl.includes(this.$state.previousState.url)) {
             this.savePreviousState();
         }
@@ -96,7 +96,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcCreating = false;
         this.ncWorkflowUpdated = false;
         this.domain.isCustomDataLoading = false;
-        this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
+        this.domain.userHasEditAccess = this.getUserHasEditAccess(this) && !this.isDisabledFromSFE();
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
@@ -1834,7 +1834,7 @@ class NonconformanceController extends ComponentController {
                 this.getClockState();
             }
             this.ncTypeSelectCreate();
-        }); 
+        });
     }
 
     getClockState() {
@@ -2282,7 +2282,7 @@ class NonconformanceController extends ComponentController {
             this.domain.previousState = null;
         } else if (this.domain.stateToReturn) {
             let stateToGo = this.domain.stateToReturn;
-            if (this.domain.getNcData().ncRecord.modLinkFrom && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
+            if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkFrom && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
                 let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
                 this.$state.go(stateToGo, params);
                 this.domain.siState = null;
@@ -5573,6 +5573,10 @@ class NonconformanceController extends ComponentController {
             deferred.resolve();
         }
         return deferred.promise;
+    }
+
+    isDisabledFromSFE() {
+        return (this.domain.isShopFloorNc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
 }
 

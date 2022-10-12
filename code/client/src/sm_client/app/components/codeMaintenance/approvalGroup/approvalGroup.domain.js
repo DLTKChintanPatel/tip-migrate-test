@@ -1,4 +1,4 @@
-// LINT_TAG F0FE074931982CAEFF1CA277CCB96445C84AB24F78298817A5516654C59C8271
+// LINT_TAG 8AA2F2CD1A5F94A1009E68A02700E99E56F9B34E822E904753C9E90620370EA5
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class ApprovalGroupDomain {
         this.isNew = false;
         this.approvalGroupGridData = [];
         this.usingChildren = false;
+        this.approvalGroupHasSupplier = false;
     }
 
     clearQueryData() {
