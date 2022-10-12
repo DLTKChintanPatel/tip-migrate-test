@@ -1,4 +1,4 @@
-// LINT_TAG 21340D14D6DF8FFED8BF0D02C7ADE4019CF0E9F9D8905710D18FD7B6F5DD65D0
+// LINT_TAG 5793E2CE1ECABD64EC884121FD5E90A8E42BF15EE1C111161F239858E7CC764F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -820,6 +820,9 @@ public class TemperatureControlledMaterialService {
                             remainingRoomMinutes = record.getRemainingRoomMinutes();
                         } else {
                             remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0L : inventoryRecord.getRemainingRoomMinutes();
+                        }
+                        if (isNull(remainingRoomMinutes)) {
+                            remainingRoomMinutes = 0L;
                         }
                         remainingRoomMinutes = remainingRoomMinutes - outTime;
                         if (remainingRoomMinutes < 0L) {

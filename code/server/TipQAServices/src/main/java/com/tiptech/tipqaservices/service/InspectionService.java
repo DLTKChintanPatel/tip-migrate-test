@@ -2479,7 +2479,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setNegativeTolerance(ipCommCrit.getNegativeTolerance());
                     inspectionCriteriaDTO.setBilateralTolerance(ipCommCrit.getBilateralTolerance());
                     inspectionCriteriaDTO.setUnits2(ipCommCrit.getUnits2());
-                    inspectionCriteriaDTO.setAccountability(ipCriteria.getAccountability());
+                    inspectionCriteriaDTO.setAccountability(ipCommCrit.getAccountability());
                 }
             }
 
