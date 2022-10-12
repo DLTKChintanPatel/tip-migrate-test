@@ -94,7 +94,7 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
-                            <input type="text" validate-number min="0" id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
+                            <input type="text" validate-number min="1" id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>

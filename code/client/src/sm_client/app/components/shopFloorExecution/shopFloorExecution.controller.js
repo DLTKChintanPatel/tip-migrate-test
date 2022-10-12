@@ -1,4 +1,4 @@
-// LINT_TAG 5F874D2321A5275F5AA79A65570ED3C329CA6BF62F10D293CD888398C21DFF5C
+// LINT_TAG 3DC22783AC6F44880E3538D4225E0107CF6231A8456251BD8616C1350685BF97
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -911,6 +911,11 @@ class ShopFloorExecutionController extends ComponentController {
 
     qeQueryBegin(fromDashboard, dashboardParams) {
         $log.info("qeQueryBegin");
+
+        if (this.domain.customElementsUpdated || this.domain.isBatchRecordEdited) {
+            angular.element('#sfe_list').trigger('click');
+            return;
+        }
         this.setQuickQueryEntry(true);
         this.domain.selectedWorkOrderData = {};
         this.domain.clearRevisionChangeWarningData();
@@ -5181,6 +5186,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     allocateSerialNumbers() {
+        this.domain.isAllocateSerialModalOpenFromAddButton = false;
         this.serialNumClickOk = this.domain.serialNumbersClickOK;
         if (this.domain.selectedGroupManagementWoTabListingRow) {
             this.serialNumClickOk(this.domain.selectedGroupManagementWoTabListingRow);
@@ -8175,6 +8181,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.loadUILayout(groupManagementInfo);
                     this.materialExpirSupOverrides = [];
                 });
+                this.scope.$broadcast('BATCH_RECORD_CANCELED');
             });
         });
     }
@@ -14377,6 +14384,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.scope.$broadcast('BATCH_NUMBER_UPDATE');
         }
         if (openSerialModal) {
+            this.domain.isAllocateSerialModalOpenFromAddButton = true;
             this.selectSerialClicked();
         }
     }
@@ -21472,6 +21480,13 @@ class ShopFloorExecutionController extends ComponentController {
 
     doesUserHaveSkill() {
         return this.domain.userHasSkill;
+    }
+
+    serialNumberCompletionModalClickCancel() {
+        if (this.domain.isAllocateSerialModalOpenFromAddButton === true) {
+            this.domain.isAllocateSerialModalOpenFromAddButton = false;
+            this.cancelCustomElementsData(this.domain.selectedGroupManagementWoTabListingRow, this.domain.customElementsAssociatedToTheGroupOp);
+        }
     }
 }
 
