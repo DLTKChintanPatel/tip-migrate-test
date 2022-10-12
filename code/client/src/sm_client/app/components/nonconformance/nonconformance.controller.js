@@ -1,4 +1,4 @@
-// LINT_TAG FD57DED24F4629BC2C484B776363C6A7E9EF3FFCC1FB1A9E9972D461654812AB
+// LINT_TAG E921F8FA504CE8F72390DC11255BE336F8CEA8E85B916E545B5987AE8191FEF4
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1824,17 +1824,21 @@ class NonconformanceController extends ComponentController {
     }
 
     checkClockOn() {
-        this.doExtendChecks = true;
-        runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
-            $log.info("checkClockOn: ", result.clockedOn);
-            if (result.lessSerialValidationFailed) {
-                return;
-            }
-            if (result.clockedOn) {
-                this.getClockState();
-            }
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            this.doExtendChecks = true;
+            runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                $log.info("checkClockOn: ", result.clockedOn);
+                if (result.lessSerialValidationFailed) {
+                    return;
+                }
+                if (result.clockedOn) {
+                    this.getClockState();
+                }
+                this.ncTypeSelectCreate();
+            });
+        } else {
             this.ncTypeSelectCreate();
-        });
+        }
     }
 
     getClockState() {

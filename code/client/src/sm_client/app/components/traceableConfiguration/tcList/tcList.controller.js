@@ -1,4 +1,4 @@
-// LINT_TAG F3922B41AD63D7CEDC62CBD341D88987DB8FE53715EF8C23A72D5EE7B1A34D10
+// LINT_TAG 48760901EDD56AC702504476A284BDC1352465F96E7609ABEECBE16562B8193A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -765,19 +765,23 @@ class TcListController extends TraceableConfigurationController {
                 if (event && this.domain.isShopFloorTc &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
-                    this.doExtendChecks = true;
-                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        if (result.lessSerialValidationFailed) {
-                            return;
-                        }
-                        this.alreadyWarnedForClockOn = true;
-                        if ( result.clockedOn ) {
-                            this.getClockState();
-                        }
-                        this.$timeout(() => {
-                            this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
-                        }, 100);
-                    });
+                    if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+                        this.doExtendChecks = true;
+                        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                            if (result.lessSerialValidationFailed) {
+                                return;
+                            }
+                            this.alreadyWarnedForClockOn = true;
+                            if ( result.clockedOn ) {
+                                this.getClockState();
+                            }
+                            this.$timeout(() => {
+                                this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                            }, 100);
+                        });
+                    } else {
+                        this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                    }
                     event.preventDefault();
                     break;
                 } else {

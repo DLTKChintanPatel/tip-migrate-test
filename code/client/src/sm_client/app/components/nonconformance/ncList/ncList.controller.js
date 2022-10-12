@@ -1,4 +1,4 @@
-// LINT_TAG 93FE34664FBC697E09693F51C9B89EC8AE364250373A1782951E526FACAC602
+// LINT_TAG 23F59EEE0F055972A59ECB69AB5CD6BDE1C1CD41D35B4D9D22055066187F3DD1
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -953,19 +953,23 @@ class NcListController extends NonconformanceController {
                 if (event && this.domain.isShopFloorNc &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
-                    this.doExtendChecks = true;
-                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        if (result.lessSerialValidationFailed) {
-                            return;
-                        }
-                        this.alreadyWarnedForClockOn = true;
-                        if ( result.clockedOn ) {
-                            this.getClockState();
-                        }
-                        this.timeout(() => {
-                            this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
-                        }, 100);
-                    });
+                    if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+                        this.doExtendChecks = true;
+                        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                            if (result.lessSerialValidationFailed) {
+                                return;
+                            }
+                            this.alreadyWarnedForClockOn = true;
+                            if ( result.clockedOn ) {
+                                this.getClockState();
+                            }
+                            this.timeout(() => {
+                                this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                            }, 100);
+                        });
+                    } else {
+                        this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                    }
                     event.preventDefault();
                     break;
                 } else {
