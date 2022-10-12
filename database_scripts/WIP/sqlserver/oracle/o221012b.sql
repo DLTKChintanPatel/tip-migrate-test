@@ -1,0 +1,488 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2022
+    mods by: Enosis
+       date: 10/12/2022
+   versions: 10.0.0.17
+      issue: TWJ-8108
+       desc: Add new elements in Q_FIELD, Q_TYPE_FIELDS, Q_TYPE_QUICKFIELD, Q_CHOICE, Q_OPERATION, Q_OP_GROUP table
+*/
+
+DECLARE 
+	filename VARCHAR(10);
+	res NUMBER;
+BEGIN
+  filename := 'o221012b';
+  res := update_begin_step(filename, '10.0.0.17');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+		-- ----------------------------------------------------------------------
+		--			Put all SQL statements here
+		-- ----------------------------------------------------------------------
+		BEGIN
+        Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+        values (1360,'COMMON_STOCK_FLAG','TCM_HOST_INV_INFO_GROUP','yesNo','G_LOT_TRANSACTIONS.COMMON_STOCK_FL');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+    BEGIN
+        Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+        values (1361,'COM_STOCK_INVENTORY_ABBREVIATIONS','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.COM_STOCK_INV');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+     BEGIN
+      Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+      values (1362,'EXPIRATION_DATE','TCM_HOST_INV_INFO_GROUP','date','G_LOT_TRANSACTIONS.EXPIRATION_DATE');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+     BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1363,'HOST_LAST_IMPORT_DATE','TCM_HOST_INV_INFO_GROUP','date','G_LOT_TRANSACTIONS.HOST_LAST_IMPORT_DATE');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+
+     BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1364,'HOST_ORGANIZATION','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.HOST_ORGANIZATION');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+     BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1365,'INVENTORY_ABBREVIATIONS','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.INV_ABREV');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+     BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1366,'LOCATION_DESCRIPTION','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.LOCATION_DESCRIPTION');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+     BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1367,'LOCATOR','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.LOCATOR');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+
+     BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1368,'LOCATOR_ID','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.LOCATOR_ID');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+     BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1369,'LOT_NUMBER','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.LOT_NUMBER');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+     BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD, FORCE_UPPER) 
+    values (1370,'PART_NUMBER','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.PART_NUMBER', 'T');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+      BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1371,'PART_DESCRIPTION','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.PART_DESC');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+      BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD, FORCE_UPPER) 
+    values (1372,'PART_REVISION','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.PART_REVISION', 'T');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+      BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1373,'PLANNING_GROUP','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.PLANNING_GROUP');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+      BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1374,'PROJECT_ID','TCM_HOST_INV_INFO_GROUP','number','G_LOT_TRANSACTIONS.PROJECT_ID');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+      BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1375,'RACK','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.RACK');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+      BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1376,'RAW_INVENTORY_ABBREVIATIONS','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.RAW_INV');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+         BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1377,'ROW','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.ROW');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+         BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1378,'SUB_INVENTORY_ABBREVIATIONS','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.SUB_INV');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+
+         BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1379,'QUANTITY','TCM_HOST_INV_INFO_GROUP','number','G_LOT_TRANSACTIONS.TRANSACTION_QUANTITY');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+
+         BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1380,'UNIT_OF_MEASURE','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.UNIT_OF_MEASURE');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+
+         BEGIN
+    Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
+    values (1381,'WAREHOUSE','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.WAREHOUSE');
+        EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+   
+--    Enter values in Q_TYPE_FIELDS
+    
+     BEGIN
+       Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+       values ('TCM_HOST_INV', 1360, 1, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+       BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1361, 2, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1362, 3, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1363, 4, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1364, 5, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1365, 6, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1366, 7, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1367, 8, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1368, 9, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1369, 10, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1370, 11, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1371, 12, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1372, 13, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1373, 14, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1374, 15, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1375, 16, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1376, 17, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1377, 18, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1378, 19, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1379, 20, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1380, 21, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+  BEGIN
+        Insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY) 
+        values ('TCM_HOST_INV', 1381, 22, 'TCM_HOST_INV_INFO_GROUP');
+      EXCEPTION
+		    WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+		 END;
+
+
+    --    Enter values in Q_TYPE_QUICKFIELD
+		
+		BEGIN
+		  Insert into Q_TYPE_QUICKFIELD
+        (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+        values('TCM_HOST_INV', 1365, 1, 'text', NULL, NULL);
+		EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+    	BEGIN
+		  Insert into Q_TYPE_QUICKFIELD
+        (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+        values('TCM_HOST_INV', 1367, 2, 'text', NULL, NULL);
+		  EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		 END;
+
+    	BEGIN
+		  Insert into Q_TYPE_QUICKFIELD
+        (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+        values('TCM_HOST_INV', 1369, 3, 'text', NULL, NULL);
+		EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+
+    	BEGIN
+		  Insert into Q_TYPE_QUICKFIELD
+        (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+        values('TCM_HOST_INV', 1370, 4, 'text', NULL, NULL);
+		EXCEPTION
+		  WHEN DUP_VAL_ON_INDEX THEN
+			NULL;
+		END;
+   
+
+--    Enter values in Q_OPERATION
+
+	BEGIN
+    Insert into Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) 
+    values ('456', 'EQUALS', 'yesNo', 'col = ''snip''', 'choice', 'T');   
+    EXCEPTION
+    WHEN DUP_VAL_ON_INDEX THEN
+        NULL;
+   END;
+
+   BEGIN
+    Insert into Q_CHOICE (op_id, q_order, q_value, display_key)
+    values ('456', 1, 'Y', 'YES');
+   EXCEPTION
+    WHEN DUP_VAL_ON_INDEX THEN
+        NULL;
+   END;
+
+  BEGIN
+    Insert into Q_CHOICE (op_id, q_order, q_value, display_key) 
+    values ('456', 2, 'N', 'NO');
+  EXCEPTION
+    WHEN DUP_VAL_ON_INDEX THEN
+        NULL;
+   END;
+
+  BEGIN
+     Insert into Q_OP_GROUP (NAME, QUERY)
+     values ('yesNo', NULL);  EXCEPTION
+    WHEN DUP_VAL_ON_INDEX THEN
+        NULL;
+   END;
+
+
+		-- ----------------------------------------------------------------------
+		-- This EXECUTE MUST be here to prevent this batch from running again
+		-- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      COMMIT;
+	  
+    END;
+  End If;	 
+END;
+/
+Exit;

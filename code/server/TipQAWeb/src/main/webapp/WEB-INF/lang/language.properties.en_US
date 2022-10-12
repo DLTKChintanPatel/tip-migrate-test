@@ -11121,3 +11121,12 @@ NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_CONTINUE=No Changes have been applie
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 DISABLE_SFE_CLOCK_ON_PROMPT=Automatically prompt the user to clock on when selecting a Shop Floor function
 SFE_AUTO_CLOCK_DISABLED=Warning\: Disabling the parameter "Automatically prompt the user to clock on when selecting a Shop Floor function" shall leave the responsibility of collecting Shop Floor time charges to the individual users. Do you wish to continue?
+HOST_INVENTORY = Host Inventory
+COMMON_STOCK_FLAG = Common Stock Flag
+LOCATION_DESCRIPTION = Location Description
+LOCATOR = Locator
+LOCATOR_ID = Locator Id
+RAW_INVENTORY_ABBREVIATIONS = Raw Inventory Abbreviations
+SUB_INVENTORY_ABBREVIATIONS = Sub Inventory Abbreviations
+COM_STOCK_INVENTORY_ABBREVIATIONS = Common Stock Inventory Abbreviations
+TCM_HOST_INV_INFO_GROUP=- Host Inventory -
