@@ -1,4 +1,4 @@
-// LINT_TAG 2127AD6BD6176A1F643C92972E9C0D1EAA1733AE966905F9E0524DD8B780D531
+// LINT_TAG 7DBEC3A9EF851F2B72EB7637601CE7F4E7EB9DBB0A52C5DEA8047250280141CF
 'use strict';
 
 class Enums {
@@ -383,6 +383,29 @@ class Enums {
         ];
 
         this.workOrderStatusList = [
+            {
+                "key":     "REL",
+                "display": "Released"
+            },
+            {
+                "key":     "WIP",
+                "display": "Started"
+            },
+            {
+                "key":     "CLS",
+                "display": "Closed"
+            },
+            {
+                "key":     "CMP",
+                "display": "Completed"
+            }
+        ];
+
+        this.workOrderStatusListWithEmptyString = [
+            {
+                "key":     "",
+                "display": ""
+            },
             {
                 "key":     "REL",
                 "display": "Released"

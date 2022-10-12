@@ -1,4 +1,4 @@
-// LINT_TAG F479130F56B4617A125725A95E061E3B69D10FEA9747CA5268D34E5200E0EF8E
+// LINT_TAG 5353A45D2EBB67FC3FA1C53F6FEEFC9C6E78CD05453B884C651657C1A6BA9B42
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -184,6 +184,7 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
                 angular.element("#warningMessTraceElementStatusQueryModal").modal("show");
             } else {
                 this.domain.clear();
+                this.convertDBValueToWOStatusForRecords(data.traceElementStatusList, woStatus);
                 this.domain.traceElementStatusGridData = data.traceElementStatusList || [];
                 this.domain.currentTraceElementStatusRecordIndex = -1;
                 this.$state.go( 'app.traceelementstatus.traceelementstatuslist' );

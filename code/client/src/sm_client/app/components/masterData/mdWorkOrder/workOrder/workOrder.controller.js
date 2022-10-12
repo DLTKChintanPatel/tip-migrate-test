@@ -1,4 +1,4 @@
-// LINT_TAG 3505B88C610DB061DAB348D9FA8C29D7E8336D69D88C11B02CB7A0EA6249BF03
+// LINT_TAG 19F76E5BA6306BAE77E35CF06476F18A23AE6FCEE08947A6CA2F05B5181599AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -131,9 +131,10 @@ class WorkOrderController extends MasterDataController {
 
     loadDefaultData() {
         this.workOrderStatusList = [
-            { "id": "REL", "name": "REL Released" },
-            { "id": "WIP", "name": "WIP Work In Progress" },
-            { "id": "CLS", "name": "CLS Closed" }
+            { "id": "REL", "name": "Released" },
+            { "id": "WIP", "name": "Started" },
+            { "id": "CLS", "name": "Cancelled" },
+            { "id": "CMP", "name": "Complete" }
         ];
         let params = {
             "businessUnit": this.userData.businessUnit
@@ -668,7 +669,7 @@ class WorkOrderController extends MasterDataController {
                         this.warningMessage = finalMessage;
                         angular.element('#warningMessWorkOrder').modal('show');
                     } else if (completeWorkOrder && this.woCanClose != "N") {
-                        this.workOrderData.workOrderStatus = "CLS";
+                        this.workOrderData.workOrderStatus = "CMP";
                         this.saveRecord();
                     } else if (!completeWorkOrder && this.woCanClose == "Y") {
                         this.warningMessage = this.vari[0].WORK_ORDER_CAN_BE_CLOSED;

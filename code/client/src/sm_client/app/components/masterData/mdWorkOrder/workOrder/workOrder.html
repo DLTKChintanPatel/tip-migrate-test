@@ -268,7 +268,7 @@
                     <button class="btn btn-primary btn-md"  ng-disabled="vm.disableRoutingTemplateAndWoRoutingBtn()" ng-click="vm.useWorkOrderRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_WORK_ORDER_ROUTING}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.workOrderData.workOrderStatus == 'CLS'" ng-click="vm.orderCloseValidation()" type="button" name="button">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
+                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.workOrderData.workOrderStatus == 'CMP'" ng-click="vm.orderCloseValidation()" type="button" name="button">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
                 </div>
             </div>
             <div class="row">
@@ -287,7 +287,7 @@
 <!--                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteRevUsed" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.workOrderData.workOrderStatus == 'CLS'" ng-click="vm.completeWO()" type="button" name="button">{{vm.vari[0].COMPLETE}}</button>
+                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.workOrderData.workOrderStatus == 'CMP'" ng-click="vm.completeWO()" type="button" name="button">{{vm.vari[0].COMPLETE}}</button>
                 </div>
             </div>
 

@@ -1,16 +1,17 @@
-// LINT_TAG 7AFF420C63AE13ABD59D9A17970BF2424DF2B81B87F15D2D25E69F8E20A9E523
+// LINT_TAG 24891DE51D52DE97F5A09815F2584AEB0EAAD7B2F45ECFEE33ED653F60E33795
 'use strict';
 import GridController from '../../../../grid/grid.controller';
 import {
     getGridInstance
 } from '../../../../grid/grid.controller';
 import Enums from "../../../../common/enums";
-import { getDefaultHtmlEditorConfig } from "../../../../components.controller";
+import ComponentController, { getDefaultHtmlEditorConfig } from "../../../../components.controller";
 
 let childScope = {};
 let parentScope = {};
-class MassUpdateWorkOrderController {
-    constructor($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService) {
+class MassUpdateWorkOrderController extends ComponentController {
+    constructor($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService, $q) {
+        super( "SfeRoutingMassUpdateWorkOrder", dataService, $state, $q, $scope, null );
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -163,6 +164,7 @@ class MassUpdateWorkOrderController {
                     this.upperGridData = data.workOrderList.map(row => {
                         row.selected = false;
                         row.updated = false;
+                        row.workOrderStatus = this.convertDBValueToWOStatus(row.workOrderStatus);
                         return row;
                     }).sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
                     this.lowerGridData = [];
@@ -518,6 +520,7 @@ class MassUpdateWorkOrderController {
 
     applyUpdates() {
         let selectedRows = this.upperGridData.filter(row => row.selected == true);
+        this.convertDBValueToWOStatusForRecords(selectedRows, workOrderStatus);
         let params = {
             "workOrderList":   selectedRows,
             "routeCode":       this.routeCode,

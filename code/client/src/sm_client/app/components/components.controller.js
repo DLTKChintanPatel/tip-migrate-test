@@ -1,4 +1,4 @@
-// LINT_TAG DFC7D840CA80321ECDEAD40428C52146DF255E103312D79E4D3BA1D49F00B4F7
+// LINT_TAG 97B1A9E7198CE689B1317E308D6DFDEE933B7A2A618330C2B90271BD1FFFAC45
 /**
  * Base controller class
  */
@@ -3310,6 +3310,44 @@ class ComponentController {
 
     checkWorkOrderCancelled(workOrder) {
         return this.objectIsEmpty(workOrder) || (workOrder.workOrderStatus == "CLS" && !this.isNullOrEmpty(workOrder.hostMrpType));
+    }
+
+    convertDBValueToWOStatus(workOrderStatus) {
+        switch (workOrderStatus) {
+            case "REL":
+                return "Released";
+            case "WIP":
+                return "Started";
+            case "CMP":
+                return "Completed";
+            case "CLS":
+                return "Cancelled";
+            default:
+                return "";
+        }
+    }
+
+    convertWOStatusToDBValue(workOrderStatus) {
+        switch (workOrderStatus) {
+            case "REL":
+                return "Released";
+            case "WIP":
+                return "Started";
+            case "CMP":
+                return "Completed";
+            case "CLS":
+                return "Cancelled";
+            default:
+                return "";
+        }
+    }
+
+    convertDBValueToWOStatusForRecords(recordList, statusInstance) {
+        let status;
+        lodash.forEach(recordList, (record) => {
+            status = lodash.get(record, statusInstance, "");
+            lodash.set(record, statusInstance, "");
+        });
     }
 }
 

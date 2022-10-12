@@ -1,4 +1,4 @@
-// LINT_TAG 195A8D462E2F064DD9306F1DB6E8124D6F94CE929DD0030D1A027E3B9C36B137
+// LINT_TAG 75336111AD767A047D130F382E2B257F56490018F94049B1C554FF6300AA81AC
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -16,6 +16,7 @@ import { openNonconformanceFindForm } from '../../../../common/nonconformanceFin
 import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 import { openWorkShiftFindForm } from '../../../../common/workShiftFindForm/workShiftFindForm.controller';
 import { openAssetNumberFindForm } from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import lodash from 'lodash';
 
 class traceableElementTransactionsQueryController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsQueryService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -236,6 +237,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             } else {
                 this.domain.clear();
                 this.domain.gridSettings = {};
+                this.convertDBValueToWOStatusForRecords(data.traceElementTransactionsList, workOrderStatus);
                 this.domain.traceElementTransactionsListFromDb = data.traceElementTransactionsList || [];
                 this.domain.selectedGridRow = null;
                 this.domain.transDataGridResults = null;
