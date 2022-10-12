@@ -1,4 +1,4 @@
-// LINT_TAG E25873EFA227687553081C5A07A00068AFBEA64B7E3C750723EA7A90230706CF
+// LINT_TAG 4FBC6AD4EEC23738EDA013C87B2BAAFB2BCAA5E37BB611E0CE056BFE62D502D1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -32,6 +32,7 @@ class TcmTransactionInController extends ComponentController {
             this.initLanguage($timeout);
         }
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.storageLocMRUValues = this.dataService.getMRUList("storageLocMRU");
         let self = this;
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
@@ -63,6 +64,8 @@ class TcmTransactionInController extends ComponentController {
         this.initAttachmentBars();
         this.loadGtLocationList();
         this.getTcmSetup();
+        this.getLocationCodesDropDownList();
+        this.getLocationCodesList();
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
@@ -77,6 +80,80 @@ class TcmTransactionInController extends ComponentController {
                     self.tabPressed(self, currentlyFocusedId);
                 }
             });
+        });
+    }
+
+    getLocationCodesList () {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getLocationList(params).then(data => {
+            if ( data.data.locationCodesList && data.data.locationCodesList.length > 0 ) {
+                this.locationCodesList = data.data.locationCodesList;
+            }
+        });
+    }
+
+    getLocationCodesDropDownList () {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   "IM",
+        };
+        this.dataService.getLocationList(params).then(data => {
+            if ( data.data.locationCodesList && data.data.locationCodesList.length > 0 ) {
+                this.locationCodeDropDownList = data.data.locationCodesList;
+                this.locationCodeDropDownList.unshift("");
+            }
+        });
+    }
+
+    validateLocationCode () {
+        return this.$q((resolve, reject) => {
+            if (this.currentRecord) {
+                if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'O') {
+                    resolve(true);
+                    return;
+                }
+
+                if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'N' && !this.currentRecord.locationCode) {
+                    resolve(true);
+                    return;
+                }
+
+                let locationCodeExists = false;
+                if (this.locationCodesList && this.locationCodesList.length > 0) {
+                    let filteredLocationCode = this.locationCodesList.filter(value => value.locateCode == this.currentRecord.locationCode)[0];
+                    if (filteredLocationCode && filteredLocationCode.locateCode) {
+                        locationCodeExists = true;
+                    }
+                }
+
+                if (!locationCodeExists) {
+                    if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'L') {
+                        this.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                resolve(true);
+                            } else {
+                                this.$timeout(() => {
+                                    $('#locationCodeId').focus();
+                                    resolve(false);
+                                }, 100);
+                            }
+                        });
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.$timeout(() => {
+                                $('#locationCodeId').focus();
+                                resolve(false);
+                            }, 100);
+                        });
+                    }
+                } else {
+                    resolve(true);
+                }
+            } else {
+                resolve(false);
+            }
         });
     }
 
@@ -495,68 +572,72 @@ class TcmTransactionInController extends ComponentController {
         if (!this.validateTransactionStatus()) {
             return;
         }
-        if (this.currentRecord.inventoryStatus) {
-            this.warningOverdueFreezerOrCoolerCalibrations().then(res => {
-                if (res === true) {
-                    this.validateStockRoomLocation().then(res => {
+        this.validateLocationCode().then(cont => {
+            if (cont) {
+                if (this.currentRecord.inventoryStatus) {
+                    this.warningOverdueFreezerOrCoolerCalibrations().then(res => {
                         if (res === true) {
-                            let params = {
-                                "inventoryList":             this.transactionGridData,
-                                "inventoryStatus":           this.currentRecord.inventoryStatus,
-                                "allocationStatus":          this.currentRecord.allocationStatus,
-                                "toolNum":                   this.currentRecord.toolNum,
-                                "businessUnit":              this.userData.businessUnit,
-                                "transactionType":           this.currentRecord.transactionType,
-                                "storageType":               this.currentRecord.storageType,
-                                "materialExpirSupOverrides": this.materialExpirSupOverrides,
-                                "loginId":                   this.userData.loginId,
-                                "validateAssetNumber":       validateAssetNumber,
-                                "stockRoomLocation":         this.currentRecord.stockRoomLocation,
-                                "transactionOutDTO":         this.prepareTransactionOutDTO()
-                            };
-                            this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
-                                if (data.message) {
-                                    if (data.message == "ASSET_NUMBER_WARN") {
-                                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                                this.submitTransactions(false);
+                            this.validateStockRoomLocation().then(res => {
+                                if (res === true) {
+                                    let params = {
+                                        "inventoryList":             this.transactionGridData,
+                                        "inventoryStatus":           this.currentRecord.inventoryStatus,
+                                        "allocationStatus":          this.currentRecord.allocationStatus,
+                                        "toolNum":                   this.currentRecord.toolNum,
+                                        "businessUnit":              this.userData.businessUnit,
+                                        "transactionType":           this.currentRecord.transactionType,
+                                        "storageType":               this.currentRecord.storageType,
+                                        "materialExpirSupOverrides": this.materialExpirSupOverrides,
+                                        "loginId":                   this.userData.loginId,
+                                        "validateAssetNumber":       validateAssetNumber,
+                                        "stockRoomLocation":         this.currentRecord.stockRoomLocation,
+                                        "transactionOutDTO":         this.prepareTransactionOutDTO()
+                                    };
+                                    this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
+                                        if (data.message) {
+                                            if (data.message == "ASSET_NUMBER_WARN") {
+                                                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                                        this.submitTransactions(false);
+                                                    } else {
+                                                        this.$timeout(() => {
+                                                            $('#assetNumberFld').focus();
+                                                        }, 100);
+                                                    }
+                                                });
+                                                return;
+                                            } else if (data.message == "ASSET_NUMBER_INVALID" || data.message == "TOOL_NUM_REQUIRED" || data.message == "ASSET_NUMBER_INVALID_AND_NOT_EMPTY") {
+                                                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                                    this.$timeout(() => {
+                                                        $('#assetNumberFld').focus();
+                                                    }, 100);
+                                                });
+                                                return;
                                             } else {
-                                                this.$timeout(() => {
-                                                    $('#assetNumberFld').focus();
-                                                }, 100);
+                                                this.showWarningMessage(data.message);
                                             }
-                                        });
-                                        return;
-                                    } else if (data.message == "ASSET_NUMBER_INVALID" || data.message == "TOOL_NUM_REQUIRED" || data.message == "ASSET_NUMBER_INVALID_AND_NOT_EMPTY") {
-                                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                            this.$timeout(() => {
-                                                $('#assetNumberFld').focus();
-                                            }, 100);
-                                        });
-                                        return;
-                                    } else {
-                                        this.showWarningMessage(data.message);
-                                    }
-                                } else {
-                                    if (this.tcmSetup.autoGenLabel == 'T') {
-                                        if (data.transactionPkList || data.transactionOutSnList) {
-                                            this.printSheet(data.transactionPkList, data.transactionOutSnList, this.currentRecord.transactionType);
+                                        } else {
+                                            if (this.tcmSetup.autoGenLabel == 'T') {
+                                                if (data.transactionPkList || data.transactionOutSnList) {
+                                                    this.printSheet(data.transactionPkList, data.transactionOutSnList, this.currentRecord.transactionType);
+                                                }
+                                            }
+                                            this.resetScreen();
+                                            if (this.userData.samlUser === true) {
+                                                console.log("Reset localstorage");
+                                                window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
+                                                window.localStorage.removeItem('inventoryItemNumberTransactionIn');
+                                                window.localStorage.removeItem('whoApproved');
+                                            }
                                         }
-                                    }
-                                    this.resetScreen();
-                                    if (this.userData.samlUser === true) {
-                                        console.log("Reset localstorage");
-                                        window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
-                                        window.localStorage.removeItem('inventoryItemNumberTransactionIn');
-                                        window.localStorage.removeItem('whoApproved');
-                                    }
+                                    });
                                 }
                             });
                         }
                     });
                 }
-            });
-        }
+            }
+        });
     }
 
     validateTransactionStatus() {
@@ -629,6 +710,9 @@ class TcmTransactionInController extends ComponentController {
                         this.dataService.addMRUEntry('workOrderMRU', this.currentRecord.workOrder);
                     }
                     this.reloadForWorkOrder();
+                }
+                if (this.currentRecord.toolNum) {
+                    this.dataService.addMRUEntry('storageLocMRU', this.record.toolNum);
                 }
             }
         }
@@ -879,6 +963,10 @@ class TcmTransactionInController extends ComponentController {
             this.currentRecord.inventoryOutStatus = "";
         }
         return disabledInventoryOutStatus;
+    }
+
+    transectionInchecked () {
+        return this.currentSelectedRecord && this.currentSelectedRecord.transactionIn;
     }
 
     allowOutStatus() {

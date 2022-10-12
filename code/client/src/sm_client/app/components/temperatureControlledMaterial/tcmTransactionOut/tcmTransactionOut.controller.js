@@ -1,4 +1,4 @@
-// LINT_TAG CB03D968BDDDD54F7F8659FC025CFDB783CF0B286C4BB99874AB6B8F2484B2CE
+// LINT_TAG E55E4133B4E19678ABE498B61BF5FDB32758C303A914B5D600D7FB7FE1B91101
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -74,6 +74,7 @@ class TcmTransactionOutController extends ComponentController {
         this.availableMaterialList = [];
         this.availableMaterialAvailableQty = 0;
         this.getLocationCodesList();
+        this.getLocationCodesDropDownList();
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         this.domain.supplierRestricted = this.domain.supplierRestrictionObj.supplierRestricted;
 
@@ -347,6 +348,19 @@ class TcmTransactionOutController extends ComponentController {
         this.dataService.getLocationList(params).then(data => {
             if ( data.data.locationCodesList && data.data.locationCodesList.length > 0 ) {
                 this.locationCodesList = data.data.locationCodesList;
+            }
+        });
+    }
+
+    getLocationCodesDropDownList () {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   "IM",
+        };
+        this.dataService.getLocationList(params).then(data => {
+            if ( data.data.locationCodesList && data.data.locationCodesList.length > 0 ) {
+                this.locationCodeDropDownList = data.data.locationCodesList;
+                this.locationCodeDropDownList.unshift("");
             }
         });
     }

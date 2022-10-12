@@ -1,4 +1,4 @@
-// LINT_TAG 2CE5FBCB199C6A98D758FAC7355274F308010151292FA5601AD28C3AC147B25A
+// LINT_TAG 66396223112FF8A7B503E96BAB486AC6B30FF81F7A33934B1ACA63FEA5E166DF
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -468,6 +468,11 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
                 "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stockRoomLocation',
+                "caption":   lang.STOCK_ROOM_LOCATION
             },
 
         ];
