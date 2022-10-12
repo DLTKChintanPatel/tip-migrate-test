@@ -1,4 +1,4 @@
-// LINT_TAG 5E1F970756E161B333F7C34BC31E1330D7EB9B43FA798A5D9799B74228F0A50B
+// LINT_TAG B7A939F12E7DDFE6C5047FA427ABA4235A0D60086948656594A52B1417F6A808
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,7 +71,7 @@ public class TcmInventoryController {
         try {
             if(req != null && req.validate()) {
                 req.setFromAPI(true);
-                response = temperatureControlledMaterialService.saveTcmTransactionInRecord(req, true, null);
+                response = temperatureControlledMaterialService.saveTcmTransactionInRecord(req, true);
             }
         } catch (Exception e) {
             response = new TcmTransactionSnListResponseDTO();

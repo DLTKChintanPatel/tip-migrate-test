@@ -1,4 +1,4 @@
-// LINT_TAG B1738C715D21838DA3A20F1188575F8C46AFDE408D39E813FD01670B9A8709C5
+// LINT_TAG 6814CD6C220D6E08D18988E43C58B38C651ED199871DB21A4C5C7DCE31013B0F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -150,6 +150,7 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.math3.util.Pair;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -1524,10 +1525,14 @@ public class TCMInventoryMasterService {
             transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(
                     ((inventory!= null && inventory.getTransactionSn() != null) ?inventory.getTransactionSn() : 0L), buList);
 
-            tcmUpdateTransactionRecordForOutStatus(transactionOutRecord, inventory);
 
+            if(transactionOutRecord != null && transactionOutRecord.getTransactionSn() > 0 ) {
+                tcmUpdateTransactionRecordForOutStatus(transactionOutRecord, inventory);
+            } else {
+                logger.log( Level.DEBUG,"Cannot Update TransactionOut Record Because Transaction Sn of Inventory Item Number" + inventory.getInventoryItemNumber() + " is less than 1" );
+            }
         } else {
-            tcmCreateTransactionRecord(inventory,null);
+            tcmCreateTransactionRecord(inventory, null);
         }
         return response;
     }
@@ -2168,8 +2173,11 @@ public class TCMInventoryMasterService {
                     TcmTransaction transactionOutRecord = new TcmTransaction();
                     transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(
                             ((inventory!= null && inventory.getTransactionSn() != null) ?inventory.getTransactionSn() : 0L), buList);
-                    tcmUpdateTransactionRecordForOutStatus(transactionOutRecord, inventory);
-
+                    if(transactionOutRecord != null && transactionOutRecord.getTransactionSn() > 0 ) {
+                        tcmUpdateTransactionRecordForOutStatus(transactionOutRecord, inventory);
+                    } else {
+                        logger.log( Level.DEBUG,"Cannot Update TransactionOut Record Because Transaction Sn of Inventory Item Number" + inventory.getInventoryItemNumber() + " is less than 1" );
+                    }
                 } else {
                     tcmCreateTransactionRecord(inventory,null);
                 }

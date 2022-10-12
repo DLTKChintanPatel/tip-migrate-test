@@ -1,4 +1,4 @@
-// LINT_TAG 2D8445474B1F108A73DC9768B3A78F798F67A53337A44A04ABDABD62449C1F59
+// LINT_TAG 4CE2D29838BB8BC48BAA9DC04DFF716A3858D3BBE0E50BAF330F8F9A92AE713
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -704,7 +704,9 @@ public class TemperatureControlledMaterialService {
         }
         return response;
     }
-
+    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride) throws SQLException {
+        return saveTcmTransactionInRecord(req, canOverride, null);
+    }
     public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride, Session session) throws SQLException {
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
@@ -781,7 +783,7 @@ public class TemperatureControlledMaterialService {
                         }
                     } else if(record.getTcmTransaction() != null) {
                         BeanUtils.copyProperties(record.getTcmTransaction(), transactionOutRecord);
-                    } else if(!req.getCreatingInventory()) {
+                    } else if(isNull(req.getCreatingInventory()) || !req.getCreatingInventory()) {
                         continue;
                     }
                     transactionOutRecord.setRoomTemperatureExpirationDate(null);
@@ -841,7 +843,7 @@ public class TemperatureControlledMaterialService {
                     }
 
                     saveObjectList.add(transactionRecord);
-                    if(!req.getCreatingInventory()) {
+                    if(isNull(req.getCreatingInventory()) || !req.getCreatingInventory()) {
                         saveObjectList.add(transactionOutRecord);
                     }
                     if(session != null) {
