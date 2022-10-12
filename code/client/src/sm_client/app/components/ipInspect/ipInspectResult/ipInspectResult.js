@@ -1,4 +1,4 @@
-// LINT_TAG ACBF3958E081A4178A7FFD746F0005F31DD3C9485925FF3C7509D3414B2B4921
+// LINT_TAG C7FF93A30CDB799724E978FDBAE2BF7C57958AB407A2B0CEA9A8B647BED3C644
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -17,10 +17,9 @@ import spcPastResultDetailsStandalone from '../../statisticalProcessControl/spcP
 // import SFEQueryPopup from '../../../common/sfeQueryPopup/sfeQueryPopup';  , 'sfequerypopup'
 // import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 // import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
-import linkedNcCreationPrompt from '../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 
 let ipInspectResult = angular.module('ipinspectresult', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'infodrilldownform', MemoTextFindForm.name, spcPastResultDetailsStandalone.name, uidForm.name, linkedNcCreationPrompt.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'infodrilldownform', MemoTextFindForm.name, spcPastResultDetailsStandalone.name, uidForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
