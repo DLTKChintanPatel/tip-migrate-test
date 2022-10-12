@@ -1,4 +1,4 @@
-// LINT_TAG 4C56D81233F9564BBC5C43618E0E50836E80E27CAF52D3C9E174FCB013EC3177
+// LINT_TAG 77075BEBE37610060D3062CA60D47E3D576BD8193C2263C19BC86CD2AAFDF466
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -65,6 +65,7 @@ class TcmTransactionInController extends ComponentController {
         this.loadGtLocationList();
         this.getTcmSetup();
         this.getLocationCodesDropDownList();
+        this.currentRecord.locationCode = "";
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
@@ -89,7 +90,7 @@ class TcmTransactionInController extends ComponentController {
         };
         this.dataService.getLocationList(params).then(data => {
             if ( data.data.locationCodesList && data.data.locationCodesList.length > 0 ) {
-                this.locationCodeDropDownList = data.data.locationCodesList;
+                this.locationCodeDropDownList = data.data.locationCodesList.map(locationCode => locationCode.locateCode);
                 this.locationCodeDropDownList.unshift("");
             }
         });
@@ -547,6 +548,9 @@ class TcmTransactionInController extends ComponentController {
     }
 
     submitTransactions(validateAssetNumber = true) {
+        if (this.currentRecord.toolNum) {
+            this.dataService.addMRUEntry('storageLocMRU', this.currentRecord.toolNum);
+        }
         if (!this.validateTransactionStatus()) {
             return;
         }
@@ -688,9 +692,6 @@ class TcmTransactionInController extends ComponentController {
                         this.dataService.addMRUEntry('workOrderMRU', this.currentRecord.workOrder);
                     }
                     this.reloadForWorkOrder();
-                }
-                if (this.currentRecord.toolNum) {
-                    this.dataService.addMRUEntry('storageLocMRU', this.record.toolNum);
                 }
             }
         }
@@ -943,7 +944,7 @@ class TcmTransactionInController extends ComponentController {
         return disabledInventoryOutStatus;
     }
 
-    transectionInchecked () {
+    transactionInChecked () {
         return this.currentSelectedRecord && this.currentSelectedRecord.transactionIn;
     }
 

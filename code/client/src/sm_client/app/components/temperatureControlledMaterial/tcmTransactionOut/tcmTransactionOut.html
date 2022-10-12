@@ -106,7 +106,7 @@
             <div class="equal-margin">
                 <label >{{vm.vari[0].LOCATION_CODE}}</label>
                 <select class="form-control" id="locationCodeld"
-                    ng-options="type.locateCode for type in vm.locationCodeDropDownList"
+                    ng-options="type for type in vm.locationCodeDropDownList"
                     ng-model="vm.currentRecord.locationCode"
                     ng-change="vm.valueChanged($event,'locationCode')"
                     ng-class="{'required-field': vm.isValidationRequired()}"
