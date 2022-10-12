@@ -1,4 +1,4 @@
-// LINT_TAG 48760901EDD56AC702504476A284BDC1352465F96E7609ABEECBE16562B8193A
+// LINT_TAG 5943F3ADF38FD10C5FAA45B1FC0AE0252357C1494DFD57D05EF8BA54A8705EC0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -779,10 +779,8 @@ class TcListController extends TraceableConfigurationController {
                                 this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
                             }, 100);
                         });
-                    } else {
-                        this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                        event.preventDefault();
                     }
-                    event.preventDefault();
                     break;
                 } else {
                     super.cleanup();

@@ -1,4 +1,4 @@
-// LINT_TAG 23F59EEE0F055972A59ECB69AB5CD6BDE1C1CD41D35B4D9D22055066187F3DD1
+// LINT_TAG 47685DED7CD8D522885ABB4F8FAB384971F71E0356344BB95695B4AD1B0384C5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -967,10 +967,8 @@ class NcListController extends NonconformanceController {
                                 this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
                             }, 100);
                         });
-                    } else {
-                        this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                        event.preventDefault();
                     }
-                    event.preventDefault();
                     break;
                 } else {
                     super.cleanup();
