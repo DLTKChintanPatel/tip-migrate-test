@@ -1,4 +1,4 @@
-// LINT_TAG 356A37406A437C6230EB4038E00AF2C10A4A4749AF06FC4B03C3D7E07E544F53
+// LINT_TAG A4F9A79E387C91DDE560146CF8B579D62DD328DAD8C7D629FD2D42FF8217E7D2
 'use strict';
 
 class TcmHostInventoryListService {
@@ -6,11 +6,11 @@ class TcmHostInventoryListService {
         this.dataService = dataService;
     }
 
-    getGLotTransactionsList(params) {
-        return this.dataService.getGLotTransactionsList(params).then(result => result.data);
+    getHostInventoryList(params) {
+        return this.dataService.getHostInventoryList(params).then(result => result.data);
     }
 
-    getListGridColumns ( lang, self = this ) {
+    getListGridColumns (lang) {
         return [
             {
                 "alignment": 'center',
@@ -21,13 +21,15 @@ class TcmHostInventoryListService {
             {
                 "alignment": 'center',
                 "dataField": 'expirationDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.EXPIRATION_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostLastImportDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.HOST_LAST_IMPORT_DATE
             },
             {
@@ -138,14 +140,14 @@ class TcmHostInventoryListService {
             {
                 "alignment": 'center',
                 "dataField": 'unitOfMeasure',
-                "dataType":  'number',
+                "dataType":  'string',
                 "caption":   lang.UNIT_OF_MEASURE
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'warehouse',
-                "dataType":  'number',
+                "dataType":  'string',
                 "caption":   lang.WAREHOUSE
 
             },
@@ -159,7 +161,7 @@ class TcmHostInventoryListService {
             {
                 "alignment": 'center',
                 "dataField": 'comStockInv',
-                "dataType":  'number',
+                "dataType":  'string',
                 "caption":   lang.COM_STOCK_INVENTORY_ABBREVIATIONS
 
             },

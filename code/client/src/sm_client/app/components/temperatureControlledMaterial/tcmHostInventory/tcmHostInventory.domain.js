@@ -1,4 +1,4 @@
-// LINT_TAG DC8DCB23411BF2805FAB50077113BEFBE8ADEA89717BC95479AFC30D4E0130E4
+// LINT_TAG DE0C82140C600C8C4A9CC78D5A8CB57CAC20F0B68CB4FBFB4E3758B2B62CAECD
 'use strict';
 
 class TcmHostInventoryDomain {
@@ -8,9 +8,9 @@ class TcmHostInventoryDomain {
 
     activate() {
         this.tcmHostInventoryGridData = [];
-        this.currentHostInventoryGridData = [];
-        this.currentSelectedRecord = null;
-        this.currentRecordedIndex = -1;
+        this.currentTcmHostInventoryGridData = [];
+        this.currentSelectedRecord = {};
+        this.currentSelectedIndex = -1;
     }
 
     static factory() {

@@ -1,4 +1,4 @@
-// LINT_TAG 64B186A9F76C6F308733BF9B2653796D23212A37AC9ACDC2112A0C15E1183A94
+// LINT_TAG 72DF125956FED8E0566342476C201131529788AD742535C5C150A97054D2F815
 
 import ComponentController from './../../../components/components.controller';
 import $log from 'hlog';
@@ -13,21 +13,20 @@ class TcmHostInventoryController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.tcmHostInventoryGridContainer = this.enums.TCM_HOST_INVENTORY__GRID_CONTAINER;
-        this.tcmHostInventoryGenericName = this.enums.TCM_HOST_INVENTORY__GRID_GENERIC_NAME;
+
         if (!this.vari) {
             this.initLanguage($timeout);
         }
 
         $scope.$on('UPDATE_LANG', function () {
-            self.vari = self.dataService.returnLanguage();
+            this.vari = this.dataService.returnLanguage();
         });
 
-        $scope.$on('tip:logout', () => {
-            $log.info("OperationCodeController tip:logout");
-            this.removeOrAddeners(false);
+        $scope.$on('tip:logout', ( ) => {
+            $log.info("ViewTransactionsController tip:logout");
+            this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
+            if ( angular.isUndefined(doLogout) ) {
                 doLogout = true;
             }
             if (doLogout) {

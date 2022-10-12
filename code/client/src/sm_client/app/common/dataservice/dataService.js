@@ -1,4 +1,4 @@
-// LINT_TAG 975904579F59C1491CED1507FD51631284A0F768415CE67489BEF2F7D1D35E60
+// LINT_TAG F4850929C30F1344A21FA47E2BC867D30A758A3BF797269EFD4D5EF9A81366EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11222,7 +11222,7 @@ class DataService {
         return this.doPut('sf/validateOperationCodeForGroupCreation', params);
     }
 
-    getGLotTransactionsList(params) {
+    getHostInventoryList(params) {
         return this.doPut('tcm/getHostInventoryList', params);
     }
 
