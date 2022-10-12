@@ -1,4 +1,4 @@
-// LINT_TAG 889B92AD625C30D82A429E307A85CA7D30DD1DE709493DB1586BF6AD12FFFFF
+// LINT_TAG 420A1AC1DB52D7373651099AD262DC09EC46B597BE43B254038D010B67052BF5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3816,17 +3816,21 @@ class IpInspectController extends ComponentController {
                 return;
             }
         }
-        this.doExtendChecks = true;
-        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-            $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
-            if (result.lessSerialValidationFailed) {
-                return;
-            }
-            if ( result.clockedOn ) {
-                this.getClockState();
-            }
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            this.doExtendChecks = true;
+            runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
+                if (result.lessSerialValidationFailed) {
+                    return;
+                }
+                if ( result.clockedOn ) {
+                    this.getClockState();
+                }
+                this.createIPInspect(true);
+            });
+        } else {
             this.createIPInspect(true);
-        });
+        }
     }
 
     getClockState () {

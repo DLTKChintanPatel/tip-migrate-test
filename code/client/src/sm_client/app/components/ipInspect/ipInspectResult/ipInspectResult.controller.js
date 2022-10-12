@@ -1,4 +1,4 @@
-// LINT_TAG 2AA0AA4CAF3BDD569444D3B7C527AC61348CFF5EC7721251C235C7A27383234
+// LINT_TAG A470C45B0D69438C97E7F975876489B93FD2301F63641FD6A58ED0F059A97BD1
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1672,13 +1672,15 @@ class IpInspectResultController extends IpInspectController {
                 }
                 woCloseVerificationMsgPromise.then(modalCloseAction => {
                     if (this.domain.locus == "SFE") {
-                        this.domain.externalDomain.offClockOffWarn = true;
-                        runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
-                            this.domain.externalDomain.offClockOffWarn = false;
-                            if ( result.clockedOff ) {
-                                this.getFinalClockState();
-                            }
-                        });
+                        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+                            this.domain.externalDomain.offClockOffWarn = true;
+                            runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                                this.domain.externalDomain.offClockOffWarn = false;
+                                if ( result.clockedOff ) {
+                                    this.getFinalClockState();
+                                }
+                            });
+                        }
                         this.$scope.$emit('UPDATE_STEP_NC_STATUS');
                     }
                 });

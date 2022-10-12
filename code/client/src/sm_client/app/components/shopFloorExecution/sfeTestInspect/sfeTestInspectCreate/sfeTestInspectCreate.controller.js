@@ -1,4 +1,4 @@
-// LINT_TAG FC3FFE66618236C808732D28E599805D0E48A834DCF03F0C60B28E8D31E37527
+// LINT_TAG 92BC717951D9CB53319C057A7A1A10638F81CA42A34F33BB530634C5342E896E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1399,13 +1399,17 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     checkClockOff() {
-        runClockOff( this.userData.loginId, this.domain, this).then( result => {
-            if ( result.clockedOff ) {
-                this.getFinalClockState();
-            } else {
-                this.navBack();
-            }
-        });
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            runClockOff( this.userData.loginId, this.domain, this).then( result => {
+                if ( result.clockedOff ) {
+                    this.getFinalClockState();
+                } else {
+                    this.navBack();
+                }
+            });
+        } else {
+            this.navBack();
+        }
     }
 
     getFinalClockState() {
@@ -2449,7 +2453,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     checkSerialsForNcHoldStatusWorkflow() {
         let deferred = this.$q.defer();
         if (!this.assignedSerialNumbers || this.assignedSerialNumbers.length == 0) {
-            return deferred.resolve();
+            deferred.resolve();
+            return deferred.promise;
         }
         let params = {
             "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,

@@ -1,4 +1,4 @@
-// LINT_TAG E9D36DFCDCAEB40162C96061B72711AFFCDE26523E9E3B609AE034CFFA362799
+// LINT_TAG 150C83A79DDC0F0B1DF32EC231181971E04AB89E95134845F60798D3E3F9E01C
 'use strict';
 import template from './tcmHostInventory.html!text';
 import controller from './tcmHostInventoryState.controller';
