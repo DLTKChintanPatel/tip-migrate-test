@@ -1,4 +1,4 @@
-// LINT_TAG 3B484F9670301897677AA721F9A57DCFEED6795344FFBB7713D80083DC68B9E9
+// LINT_TAG 6B8968685EAD54E75713343DCE4F4EDED2F2E2E63060C27DDDED81EC2112B82
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -8,8 +8,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridSelectAll, gridSelectRows, gridGetSelectedRowKeys, getToolBarConfig, getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
 class SourceNcCriteriaSelectController extends SfeTestInspectController {
-    constructor(sfeTestInspectNcCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, ncListService, messageDialogBoxService) {
-        super('sfeTestinspectnccreate', dataService, shopfloorexecutiondomain, sfeTestInspectNcCreateService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(sfeTestInspectNcCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, ncListService, messageDialogBoxService, $compile) {
+        super('sfeTestinspectnccreate', dataService, shopfloorexecutiondomain, sfeTestInspectNcCreateService, $state, $stateParams, $q, $scope, $timeout, $compile);
         this.dataService = dataService;
         this.domain = shopfloorexecutiondomain;
         this.entryStateParams = $stateParams.data;

@@ -1,4 +1,4 @@
-// LINT_TAG 208DCA8D8C068FDFAF0E7E5FB74D090D64A66FDA7FF5A2576FF60FB3BD8B9174
+// LINT_TAG 8C1490E42D1EE588F4ECFEA59056E89A4396CABBA904DAE1A4B42018542C9899
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -252,7 +252,7 @@ class DashboardController extends ComponentController {
             } else {
                 let moduleName = this.mappingValue.get(fieldName).module;
                 let isEnabledInClient = this.isEnabledInClientList(moduleName);
-                moduleName = lodash.lowerCase(moduleName);
+                moduleName = lodash.toLower(moduleName);
                 let keyValue = this.mappingValue.get(fieldName).key;
                 let accessType = menuAccessTypeList.hasOwnProperty(keyValue);
                 let isRegisteredModule = registeredModuleList[moduleName];

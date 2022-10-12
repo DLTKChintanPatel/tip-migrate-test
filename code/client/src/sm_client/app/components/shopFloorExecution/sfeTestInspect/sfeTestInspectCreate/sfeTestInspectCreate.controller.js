@@ -1,4 +1,4 @@
-// LINT_TAG 2CCD4386A92EE58DB4BE52104F9F662D47BA9777A4D9174DC68D944E44C8B115
+// LINT_TAG FC3FFE66618236C808732D28E599805D0E48A834DCF03F0C60B28E8D31E37527
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,8 +14,8 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 class SfeTestInspectCreateController extends SfeTestInspectController {
-    constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, restService, messageDialogBoxService) {
-        super('sfeTestinspectcreate', dataService, shopfloorexecutiondomain, sfeTestInspectCreateService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, restService, messageDialogBoxService, $compile) {
+        super('sfeTestinspectcreate', dataService, shopfloorexecutiondomain, sfeTestInspectCreateService, $state, $stateParams, $q, $scope, $timeout, $compile);
         // this.$compile = $compile;
         this.$scope = $scope;
         this.$state = $state;

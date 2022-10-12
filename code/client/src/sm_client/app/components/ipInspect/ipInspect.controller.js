@@ -56,7 +56,8 @@ class IpInspectController extends ComponentController {
         this.savingNewIpRecord = false;
         this.findFormLoaded = {};
         this.scope = $scope;
-        this.domain.IPAccess = (this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) ? 'V' : lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
+        this.domain.isShopFloorIP = ( $state.current.name.includes( 'shopfloorexecution' ) );
+        this.domain.IPAccess = this.isDisabledFromSFE() ? 'V' : lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;
@@ -99,7 +100,6 @@ class IpInspectController extends ComponentController {
         this.banner = "";
         this.resP = {};
 
-        this.domain.isShopFloorIP = ( $state.current.name.includes( 'shopfloorexecution' ) );
         this.domain.flagChange = false;
 
         this.ipInspectGridContainer = 'ipInspectGridContainer';
@@ -5708,6 +5708,10 @@ class IpInspectController extends ComponentController {
                 }
             });
         }
+    }
+
+    isDisabledFromSFE() {
+        return (this.domain.isShopFloorIP && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
 }
 
