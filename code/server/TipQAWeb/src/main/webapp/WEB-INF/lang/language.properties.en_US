@@ -11491,4 +11491,6 @@ TOTAL_QUANTITY_ISSUED=Total Quantity Issued
 FAI_RESULTS=FAI Results
 FAI_CERT_CONFORMANCE_NO=FAI Cert. of Conformance Number
 ACTIVATE_RESULT_TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION=Activate FAI Result / Cert of Conformance Number Entry Field for AS9102 First Article Inspection
+NO_TRACEABLE_CONFIG_ASSOCIATED_TO_WO_FOR_THIS_SN = No Traceable Configuration is associated to this Work Order for this Serial Number
+FAILED_TO_START_THE_OPERATION = Failed to start the operation
 SN_MET_ENDING_SN_THRESHOLD = Serial Number Auto-Assignment has met the Ending Serial Number threshold. No further Serial Numbers can be assigned until the Serial Number Control limits have been adjusted.

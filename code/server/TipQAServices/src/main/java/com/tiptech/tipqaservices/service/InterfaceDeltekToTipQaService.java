@@ -1,4 +1,4 @@
-// LINT_TAG 3B25E3F0E589C8F974BB14704B3B199740E727D84CA90FA7B87BBEDFD6638531
+// LINT_TAG F5F725B143B57E71F0DFCF161FCB806D013CE8DC277369982B61312876C67076
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1451,7 +1451,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             break;
                         }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Work Order Routing record: " + queryResult[3].toString(), logs);
+                                "Work Order: " + queryResult[3].toString() + 
+                                        ", Routing Information - Route Code: " + queryResult[4].toString() + 
+                                        ", Operation Code: " + queryResult[13].toString() + 
+                                        ", Step Order: " + queryResult[12].toString(), logs);
                         StgWorkOrderRouteHeader stgWoRouteHeader = new StgWorkOrderRouteHeader();
 
                         populateRouteHeaderFromView(stgWoRouteHeader, queryResult);
