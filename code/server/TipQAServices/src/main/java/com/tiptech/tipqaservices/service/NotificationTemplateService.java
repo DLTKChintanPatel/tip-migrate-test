@@ -1,4 +1,4 @@
-// LINT_TAG 841970B3748E666CB9E2DF07E0A6015B3E7A55D879EDB47418BEDFCB9C8517B6
+// LINT_TAG C09D548E1D89656BEA641513F3700B972D3A3BF0222CF39000EB856C24102C16
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -5645,6 +5645,7 @@ public class NotificationTemplateService {
         return emailResponse;
     }
 
+    @Transactional
     public Pair<Boolean,Set<String>> writeEmailRecordForSfeWoOperationSteps(SfeWoOpStepNotificationDTO sfeNotificationDTO, String toId,
                                                        String templateDescription, String businessUnit, String module,
                                                        String recordType, String recordNumber, boolean escalation, Session session) throws Exception {

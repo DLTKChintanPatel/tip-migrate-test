@@ -1,4 +1,4 @@
-// LINT_TAG 6DA8216F4294A12392CC8AF9EB648FEBBF324EB75E4B9B7DEC027603BFF263B3
+// LINT_TAG 4CD3B3319DE90F5BD0FDFFB994379034291B5D9B096E4BF9A48810C18446AE0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -465,12 +465,16 @@ public class ShopFloorService {
         List<SFEWorkOrderDTO> res = null;
         Set<Long> stepSnSet = new HashSet<>();
 
-        QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
+        QueryOptionsDTO qOptions = null;
 
+        // isFromDashboard is True only for specific dashboard queries that are not handled using query builder
         if (req.getIsFromDashboard()) {
             res = shopFloorDAO.getWorkOrderListForDashboardQuery(userInfo.getLoginId(), buList, customer, maxplus, req);
-            stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
+            if (req.isShowRouteOperations()) {
+                stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
+            }
         } else {
+            qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
             res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
         }
 
@@ -2152,7 +2156,7 @@ public class ShopFloorService {
                     }
                     tx.commit();
                     if ( !isSuccessWoSteps ) {
-                        response.setMessage( PropertyUtil.getString("SAVE_FAILED"));
+                        response.setMessage( PropertyUtil.getString("FAILED_TO_START_THE_OPERATION"));
                     }
                 }
             } else {
@@ -5190,7 +5194,6 @@ public class ShopFloorService {
         PropertyHelper.copyProperties(request, stepRec);
         response.setOperationStatusChanged(false);
         if ("W".equals(stepRec.getOperationStatus()) || "A".equals(stepRec.getOperationStatus())) {
-            stepRec.setOperationStatus("S");
             boolean isSuccess = startWorkOrderOperation(stepRec);
             if (isSuccess) {
                 response.setOperationStatusChanged(isSuccess);

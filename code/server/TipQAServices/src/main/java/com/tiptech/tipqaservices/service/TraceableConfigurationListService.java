@@ -1,4 +1,4 @@
-// LINT_TAG 50896A57C75704D94CF1E97D96ECEBB2EAAC629E0B7FB40AC102B9108548D02B
+// LINT_TAG D1C70D12CA3556F467E95F11C0108C03636FA6A4CECB0AF9E7CF69001F31CB96
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1531,6 +1531,7 @@ public class TraceableConfigurationListService {
             }
             return;
         }
+        imMaterialAllocation.setRemainingCoolerMinutes(inventory.getCoolerLifeMinutes());
         TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
 
         TcmTransaction transactionRecord = tcmInventoryMasterService.processTransactionOutForMaterialAllocations(inventory, imMaterialAllocation, curDate, insertedLower, oldTransactionSn);

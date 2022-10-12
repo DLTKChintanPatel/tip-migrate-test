@@ -1,4 +1,4 @@
-// LINT_TAG B18EA482885317E0586ED182CBC05D80D2344E65B776C40749AF3AA20E563827
+// LINT_TAG 26AF80315F260AA3874D226CCA89DA2EE7FB2B45B65AE07B131721322DABEBA6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2479,7 +2479,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setNegativeTolerance(ipCommCrit.getNegativeTolerance());
                     inspectionCriteriaDTO.setBilateralTolerance(ipCommCrit.getBilateralTolerance());
                     inspectionCriteriaDTO.setUnits2(ipCommCrit.getUnits2());
-                    inspectionCriteriaDTO.setAccountability(ipCriteria.getAccountability());
+                    inspectionCriteriaDTO.setAccountability(ipCommCrit.getAccountability());
                 }
             }
 

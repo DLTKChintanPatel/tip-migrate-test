@@ -1,4 +1,4 @@
-// LINT_TAG 8104CDFCC5C3856AAACC552E19CC87E1A6376EC342B8F7AADE086F5775319745
+// LINT_TAG 290ED8F18E156C0A7DA2076D38054FDD4BB12FF6FF2E3F769D167F6985661BAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -162,7 +162,8 @@ public class ShopFloorDAO extends BaseDAO {
         String projectsql = getProjectSql(loginId, businessUnitList );
 
         StringBuilder sb = new StringBuilder( 4092 );
-        prepareWorkOrderListQuery(sb, req.getIsFromDashboard());
+        boolean shouldFetchStepSn = req.getIsFromDashboard() && req.isShowRouteOperations();
+        prepareWorkOrderListQuery(sb, shouldFetchStepSn);
         if (isActionItemQuery) {
             addSfeWorkOrderDashboardJoinsForActionItem(sb);
         } else if (isWitnessQuery) {
@@ -195,7 +196,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist, req.getIsFromDashboard());
+        response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn);
 
         return response;
     }

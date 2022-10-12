@@ -1,4 +1,4 @@
-// LINT_TAG 78D8C333D33543805430DCB2471B0058EECA43C1719206D7256564AC3FBE3625
+// LINT_TAG C246D3A7D4F63081F92B3954D09F80A7C4C9E8179783C5098364F9603AA7DD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -480,7 +480,7 @@ public class StgWoPickListDAO {
                 + " AND G_OPERATION.PLAN_NUMBER = 0 AND G_OPERATION.PLAN_REVISION = 0");
 
         if(isLower) {
-            sql.append(" AND SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.UL_REV = SN_UPPER_LEVEL.UL_REV ");
+            sql.append(" AND SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.UL_REV = SN_UPPER_LEVEL.UL_REV AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT ");
         }
         sql.append(" AND SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit AND  SN_UPPER_LEVEL.WORK_ORDER = :workOrder AND SN_UPPER_LEVEL.R_STATUS = 'A' AND IS_CONFIG_COMPLETE = 'F'");
         SQLQuery query = session.createSQLQuery(sql.toString());

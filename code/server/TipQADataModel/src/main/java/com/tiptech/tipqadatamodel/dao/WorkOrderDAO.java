@@ -1,4 +1,4 @@
-// LINT_TAG 5A1BD51F0E5476B60855FD366223A55B77C4399C8925C20243562E2FAC640582
+// LINT_TAG F5136B522CB5802F0C6A31DDE2C2E9482AA1B1FA6E1091A7E3E81ACD7B41B84
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1606,8 +1606,7 @@ public class WorkOrderDAO extends BaseDAO {
                 + "                 WHERE     WORK_ORDER = :workOrder\n"
                 + "                       AND STEP_ORDER = :stepOrder\n"
                 + "                       AND STEP_ORDER_SUB = :stepOrderSub\n"
-                + "                       AND BUSINESS_UNIT = :businessUnit\n"
-                + "                       AND ROUTE_REV <= :routeRev)";
+                + "                       AND BUSINESS_UNIT = :businessUnit\n)";
 
         boolean success = false;
         
@@ -1637,7 +1636,6 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("workOrder", request.getWorkOrder());
         query.setParameter("stepOrder", request.getStepOrder());
         query.setParameter("stepOrderSub", request.getStepOrderSub());
-        query.setParameter("routeRev", request.getRouteRev());
         query.setParameter("modifiedBy", request.getWhoModifiedStep());
         query.setParameter("currentDate", dateUtils.getCurrentUTCDate());
         success = query.executeUpdate() > 0;
