@@ -1,4 +1,4 @@
-// LINT_TAG 21340D14D6DF8FFED8BF0D02C7ADE4019CF0E9F9D8905710D18FD7B6F5DD65D0
+// LINT_TAG 2D8445474B1F108A73DC9768B3A78F798F67A53337A44A04ABDABD62449C1F59
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -66,6 +66,7 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.math3.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -704,7 +705,7 @@ public class TemperatureControlledMaterialService {
         return response;
     }
 
-    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride) throws SQLException {
+    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride, Session session) throws SQLException {
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
 
@@ -780,7 +781,7 @@ public class TemperatureControlledMaterialService {
                         }
                     } else if(record.getTcmTransaction() != null) {
                         BeanUtils.copyProperties(record.getTcmTransaction(), transactionOutRecord);
-                    } else {
+                    } else if(!req.getCreatingInventory()) {
                         continue;
                     }
                     transactionOutRecord.setRoomTemperatureExpirationDate(null);
@@ -816,7 +817,7 @@ public class TemperatureControlledMaterialService {
                             outTime = TimeUnit.MILLISECONDS.toMinutes(transactionRecord.getInDate().getTime() - transactionOutRecord.getOutDate().getTime());
                         }
                         Long remainingRoomMinutes = null;
-                        if(req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)) {
+                        if(!isNullorEmpty(req.getTransactionType()) && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)) {
                             remainingRoomMinutes = record.getRemainingRoomMinutes();
                         } else {
                             remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0L : inventoryRecord.getRemainingRoomMinutes();
@@ -833,15 +834,21 @@ public class TemperatureControlledMaterialService {
                     List<Object> saveObjectList = new ArrayList<>();
                     if (!"WorkOrder".equals(req.getTransactionType())) {
                         BeanUtils.copyProperties(inventoryRecord, inventoryHist);
-                        saveObjectList.add(inventoryRecord);
-                        saveObjectList.add(inventoryHist);
+                       saveObjectList.add(inventoryRecord);
+                       saveObjectList.add(inventoryHist);
                     } else {
                         transactionRecord.setWorkOrder(record.getParentWorkOrder());
                     }
 
                     saveObjectList.add(transactionRecord);
-                    saveObjectList.add(transactionOutRecord);
-                    temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+                    if(!req.getCreatingInventory()) {
+                        saveObjectList.add(transactionOutRecord);
+                    }
+                    if(session != null) {
+                        temperatureControlledMaterialDAO.saveOrUpdateObjects(session,saveObjectList);
+                    } else {
+                        temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+                    }
                     completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber() + (isNullorEmpty(inventoryRecord.getPartNumber()) ? "": inventoryRecord.getPartNumber()) );
 
                     TcmInventoryHist inventoryHistRecord = tcmInventoryDAO.getTCMInvetoryHistoryRecord(inventoryRecord.getInventoryItemNumber(), inventoryRecord.getBusinessUnit());

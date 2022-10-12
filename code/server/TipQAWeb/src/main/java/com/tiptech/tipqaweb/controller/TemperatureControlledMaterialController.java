@@ -1,4 +1,4 @@
-// LINT_TAG 28E0C08BD9D7F41CF2F1BD5BE24D5BFE59DF2D96D202B88F9C254F890DE20E18
+// LINT_TAG B5FC1687CE6107D9E1EBEEF3AC811186586B42BCAE9C84C794D03C563039BC78
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -147,7 +147,7 @@ public class TemperatureControlledMaterialController {
         TcmTransactionSnListResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
-                response = temperatureControlledMaterialService.saveTcmTransactionInRecord(req, false);
+                response = temperatureControlledMaterialService.saveTcmTransactionInRecord(req, false, null);
             }
         } catch (Exception e) {
             response = new TcmTransactionSnListResponseDTO();

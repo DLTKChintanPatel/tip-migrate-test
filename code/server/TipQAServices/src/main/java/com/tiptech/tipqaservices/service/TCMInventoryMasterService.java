@@ -1,4 +1,4 @@
-// LINT_TAG 3D5D5C85C8CE5D6260D4F63E70CCB8929EC703F3D24632068D472E2CCD1D8AA
+// LINT_TAG B1738C715D21838DA3A20F1188575F8C46AFDE408D39E813FD01670B9A8709C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
+import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
@@ -125,6 +126,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryReportRequestDTO;
@@ -168,7 +170,16 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
 import static java.lang.Long.max;
@@ -494,8 +505,35 @@ public class TCMInventoryMasterService {
         } else {
             response = processedResponse;
         }
-        
+        if(!response.hasMessage()) {
+            if (!isNull(response.getInventoryList()) && response.getInventoryList().size() > 1) {
+                for (TcmInventory inventoryItem : response.getInventoryList()) {
+                    tcmCreateTransactionRecord(inventoryItem, session);
+                }
+            } else {
+                tcmCreateTransactionRecord(response.getInventory(), session);
+            }
+        }
         return response;
+    }
+
+    private void tcmCreateTransactionRecord(TcmInventory inventoryRecord, Session session) throws SQLException {
+        SaveTcmTransactionInRecordRequestDTO inventoryTransactionRequestDTO = new SaveTcmTransactionInRecordRequestDTO();
+        List<IMInventoryTransactionRecordDTO> inventoryTransactionRecords = new ArrayList<>();
+        IMInventoryTransactionRecordDTO imInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
+        imInventoryTransactionRecord.setPartNumber(inventoryRecord.getPartNumber());
+        imInventoryTransactionRecord.setInventoryItemNumber(inventoryRecord.getInventoryItemNumber());
+        inventoryTransactionRecords.add(imInventoryTransactionRecord);
+
+        inventoryTransactionRequestDTO.setInventoryList(inventoryTransactionRecords);
+        inventoryTransactionRequestDTO.setInventoryStatus(inventoryRecord.getInventoryStatus());
+        inventoryTransactionRequestDTO.setBusinessUnit(inventoryRecord.getBusinessUnit());
+        inventoryTransactionRequestDTO.setCreatingInventory(true);
+        inventoryTransactionRequestDTO.setLoginId(userInfo.getLoginId());
+        inventoryTransactionRequestDTO.setToolNum(inventoryRecord.getToolNum());
+        inventoryTransactionRequestDTO.setStockRoomLocation(inventoryRecord.getStockRoomLocation());
+
+        temperatureControlledMaterialService.saveTcmTransactionInRecord(inventoryTransactionRequestDTO,false,session);
     }
 
     private TCMInventorySaveOrUpdateResponseDTO processSaveOrUpdateInventory(Session session, TCMInventorySaveOrUpdateRequestDTO req,
@@ -1384,6 +1422,18 @@ public class TCMInventoryMasterService {
         }
     }
 
+    public void  tcmUpdateTransactionRecordForOutStatus(TcmTransaction transactionOutRecord,  TcmInventory inventory){
+        transactionOutRecord.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
+        transactionOutRecord.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
+        transactionOutRecord.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
+        transactionOutRecord.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
+        transactionOutRecord.setRevisedBy(userInfo.getLoginId());
+        transactionOutRecord.setDateRevised(dateUtils.getCurrentUTCDate());
+        transactionOutRecord.setInventoryStatus(inventory.getInventoryStatus());
+        List<Object> saveObjectList = new ArrayList<>();
+        saveObjectList.add(transactionOutRecord);
+        temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+    }
     public TcmReQualificationResponseDTO requalifyInventory(TcmRequalificationRequestDTO request) throws Throwable {
         TcmReQualificationResponseDTO response = new TcmReQualificationResponseDTO();
         ValidationType validationType = ValidationType.Lookup;
@@ -1393,6 +1443,9 @@ public class TCMInventoryMasterService {
             throw new TIPException("INVALID_LOGIN_ID");
         }
         TcmInventory inventory = tcmInventoryDAO.getTCMInventory(request.getRequalificationRecord().getTcmInventoryPk());
+        List<String> buList = new ArrayList<>();
+        buList.add(inventory.getBusinessUnit());
+        TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), buList);
         if(request.getCheckUncured() != null && request.getCheckUncured()) {
             List<ImMaterialAllocation> recs = tcmInventoryDAO.getMaterialAllocationByInventory(inventory.getInventoryItemNumber(), inventory.getBusinessUnit());
             for (ImMaterialAllocation rec : recs) {
@@ -1465,6 +1518,16 @@ public class TCMInventoryMasterService {
             response.setCureConfirm(false);
         } else {
             throw new TIPException("INVENTORY_NOT_FOUND");
+        }
+        if("OUT".equals(invStatus.getStatus())) {
+            TcmTransaction transactionOutRecord = new TcmTransaction();
+            transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(
+                    ((inventory!= null && inventory.getTransactionSn() != null) ?inventory.getTransactionSn() : 0L), buList);
+
+            tcmUpdateTransactionRecordForOutStatus(transactionOutRecord, inventory);
+
+        } else {
+            tcmCreateTransactionRecord(inventory,null);
         }
         return response;
     }
@@ -2025,7 +2088,6 @@ public class TCMInventoryMasterService {
 
     public TCMInventoryMassUpdateResponseDTO massRequalificationInventory(TCMInventoryMassUpdateRequestDTO req) throws Throwable {
         TCMInventoryMassUpdateResponseDTO response = new TCMInventoryMassUpdateResponseDTO();
-
         List<TcmInventoryMassUpdateRespObj> updatedInfo = new ArrayList<>();
         List<Long> inventoryPkList = req.getInverntoryPkList();
         TcmRequalificationRequestDTO originalRequestDTO = prepareRequalificationRequestData(req);
@@ -2050,8 +2112,12 @@ public class TCMInventoryMasterService {
         List<TcmInventoryMassUpdateRespObj> updatedInfo = new ArrayList<>();
 //        List<String> inventoryList = req.getInverntoryList();
         List<Long> inventoryPkList = req.getInverntoryPkList();
+        TCMInventoryStatus invStatus = new TCMInventoryStatus();
         for(Long inventoryPk : inventoryPkList){
             TcmInventory inventory = tcmInventoryDAO.getTCMInventory(inventoryPk);
+            List<String> buList = new ArrayList<>();
+            buList.add(inventory.getBusinessUnit());
+            invStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), buList);
             if(!isNull(inventory)) {
                 TcmInventoryMassUpdateRespObj respObj = new TcmInventoryMassUpdateRespObj();
                 populateMassUpdateInventoryProperty(inventory, req);
@@ -2096,9 +2162,17 @@ public class TCMInventoryMasterService {
                 inventory.setDateRevised(dateUtils.getCurrentUTCDate());
                 inventory.setRevision(inventory.getRevision() + 1);
                 tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
-
                 createResponseObjectOfMassUpdateReq(respObj, inventory);
                 updatedInfo.add(respObj);
+                if( "OUT".equals(invStatus.getStatus())){
+                    TcmTransaction transactionOutRecord = new TcmTransaction();
+                    transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(
+                            ((inventory!= null && inventory.getTransactionSn() != null) ?inventory.getTransactionSn() : 0L), buList);
+                    tcmUpdateTransactionRecordForOutStatus(transactionOutRecord, inventory);
+
+                } else {
+                    tcmCreateTransactionRecord(inventory,null);
+                }
             }
         }
         response.setUpdatedInfo(updatedInfo);
