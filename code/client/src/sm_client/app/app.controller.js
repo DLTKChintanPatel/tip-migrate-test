@@ -1,4 +1,4 @@
-// LINT_TAG 7F1DCAA2CE8F68A01226AD59E6D4C78E3E18BA3EDC7C97D0492344A4A098ADD
+// LINT_TAG 762DD68040B206E226DC4A8DE0101F78B6F904FEC1D2B26F437C32522C215F45
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2952,7 +2952,8 @@ class AppController extends ComponentController {
                                         "url":        "app.tcmtransactionout",
                                         "parentName": "app.tcmtransactionout",
                                         "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998')
-                                    }
+                                    },
+
                                 ]
                             } ]
                         }
@@ -3016,6 +3017,13 @@ class AppController extends ComponentController {
                                         "url":        "app.tcmworkorderrelation.tcmworkorderrelationlist",
                                         "parentName": "app.tcmworkorderrelation",
                                         "accessType": this.getUserAccessTypeValue('TCMfrmWorkOrderRelation998')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmHostInventory998'),
+                                        "name":       lang.HOST_INVENTORY,
+                                        "url":        "app.tcmhostinventory.tcmhostinventorylist",
+                                        "parentName": "app.tcmhostinventory",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmHostInventory998')
                                     },
 
                                 ]
