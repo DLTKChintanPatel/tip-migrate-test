@@ -1,4 +1,4 @@
-// LINT_TAG A37F5DF5B434BF6AC7FEF33C3FD54BE3444C342F8ABECB33B34FE5839B09926D
+// LINT_TAG 5E1F970756E161B333F7C34BC31E1330D7EB9B43FA798A5D9799B74228F0A50B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,6 @@ import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
 import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
 import com.tiptech.tipqaservices.dto.TransactOrReturnMaterialRequestDTO;
-import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
 import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
@@ -41,9 +40,6 @@ public class TcmInventoryController {
     
     @Autowired
     private TCMInventoryMasterService tcmInventoryMasterService;
-
-    @Autowired
-    private ShopFloorService shopFloorService;
 
     @Autowired
     TraceableConfigurationListService traceableConfigurationListService;
