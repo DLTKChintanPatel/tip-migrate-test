@@ -1,4 +1,4 @@
-// LINT_TAG FEA87F0943A2EB51B892CE62972A7BD9674322F1AB763FA448813CF10AA77261
+// LINT_TAG C5D1156DD92C844F02D4B12C2CE6881D5167DA7C9A83509F35A5E186C2003D0F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -468,7 +468,12 @@ public class TemperatureControlledMaterialService {
 
                     ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                     transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                    transactionRecord.setToolNum("");
+                    transactionRecord.setStockRoomLocation("");
                     inventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                    inventoryRecord.setToolNum("");
+                    inventoryRecord.setStockRoomLocation("");
+                    inventoryRecord.setLocationCode(req.getLocationCode());
                     transactionSnValue = zNextIdTransactionSn.getNextId();
 
                     transactionSnList.add(zNextIdTransactionSn.getNextId());
@@ -840,6 +845,11 @@ public class TemperatureControlledMaterialService {
                         inventoryRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                         transactionRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                     }
+                    if (record.getTransactionIn() != null && record.getTransactionIn() == false) {
+                        transactionOutRecord.setToolNum("");
+                        transactionOutRecord.setStockRoomLocation("");
+                    }
+                    inventoryRecord.setLocationCode("");
                     TcmInventoryHist inventoryHist = new TcmInventoryHist();
 
                     List<Object> saveObjectList = new ArrayList<>();

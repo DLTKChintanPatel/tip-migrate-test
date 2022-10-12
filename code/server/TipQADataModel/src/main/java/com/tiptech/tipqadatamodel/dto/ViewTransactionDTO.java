@@ -1,4 +1,4 @@
-// LINT_TAG EA19D678E829D1C5B1DBC935670D7C4D2D68943AE009516D81549D36BD36273A
+// LINT_TAG ACD6B29431A78108B5C4ECCCBD9EFE1186360EC723B16F840F6E6248888F7DDD
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -85,7 +85,8 @@ public class ViewTransactionDTO {
     private boolean requalificationsAllowed;
     private Long transactionSn;
     private String statusType;
-    
+
+    private String stockRoomLocation;
     public ViewTransactionDTO() {
         
     }
@@ -139,6 +140,7 @@ public class ViewTransactionDTO {
         this.roomTemperatureExpirationDate = (Date) element[i++];
         this.workOrder = (String)element[i++];
         this.locationCode = (String)element[i++];
+        this.stockRoomLocation = (String)element[i++];
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }

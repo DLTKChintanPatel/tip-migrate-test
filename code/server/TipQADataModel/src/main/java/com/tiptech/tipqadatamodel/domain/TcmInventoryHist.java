@@ -1,4 +1,4 @@
-// LINT_TAG E79AAE0BB90ECC77B9EB62EC5B440F69CEB2A7310EDF49DFA2E109D2DC5A788B
+// LINT_TAG 52917310F2AFEAA1489966584193E74E49DFB5F5E406BB3073FC9FFDC838A7B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -80,6 +80,7 @@ public class TcmInventoryHist extends DomainBase {
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date lifeLimitExpDate;
     private String stockRoomLocation;
+    private String locationCode;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -495,5 +496,13 @@ public class TcmInventoryHist extends DomainBase {
 
     public void setStockRoomLocation(String stockRoomLocation) {
         this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
     }
 }
