@@ -1,4 +1,4 @@
-// LINT_TAG 59980EF1BD99016A30A99808DE4D7728648E5EEC87FB9BAD018B33D71538AD4
+// LINT_TAG 3505B88C610DB061DAB348D9FA8C29D7E8336D69D88C11B02CB7A0EA6249BF03
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -300,10 +300,11 @@ class WorkOrderController extends MasterDataController {
     }
 
     checkViewOnlyState() {
-        this.viewOnlyState = this.domain.screenIsViewOnly || (
-            this.workOrderData &&
-            this.workOrderData.businessUnit &&
-            this.workOrderData.businessUnit != this.userData.businessUnit);
+        this.viewOnlyState = this.domain.screenIsViewOnly ||
+            this.objectIsEmpty(this.workOrderData) ||
+            !this.workOrderData.businessUnit ||
+            this.workOrderData.businessUnit != this.userData.businessUnit ||
+            this.checkWorkOrderCancelled(this.workOrderData);
 
         if (!this.domain.active && !this.domain.newRecord) {
             this.viewOnlyState = true;

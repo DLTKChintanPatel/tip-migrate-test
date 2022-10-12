@@ -1,4 +1,4 @@
-// LINT_TAG E6CA70CB9F5845FEC2B67399537966232A903A398486A764316A08A725857E31
+// LINT_TAG DFC7D840CA80321ECDEAD40428C52146DF255E103312D79E4D3BA1D49F00B4F7
 /**
  * Base controller class
  */
@@ -3297,6 +3297,19 @@ class ComponentController {
                 return address;
             });
         }
+    }
+
+    checkWorkOrderNotOpen(workOrder) {
+        return this.objectIsEmpty(workOrder) || this.checkWorkOrderStatusNotOpen(workOrder.workOrderStatus);
+    }
+
+    checkWorkOrderStatusNotOpen(workOrderStatus) {
+        let notEmptyStates = [ "CLS", "CMP" ];
+        return this.isNullOrEmpty(workOrderStatus) || notEmptyStates.includes(workOrderStatus);
+    }
+
+    checkWorkOrderCancelled(workOrder) {
+        return this.objectIsEmpty(workOrder) || (workOrder.workOrderStatus == "CLS" && !this.isNullOrEmpty(workOrder.hostMrpType));
     }
 }
 
