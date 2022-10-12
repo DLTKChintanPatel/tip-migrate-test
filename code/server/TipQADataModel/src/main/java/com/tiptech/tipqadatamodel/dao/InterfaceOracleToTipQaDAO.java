@@ -1,4 +1,4 @@
-// LINT_TAG E50E88C36B4D064F721054A9886DF14BE634F77C1BB241B6C896011672F09A04
+// LINT_TAG C3AFCE7054CA3822A6B91888E3746E27F5BF20CF0F1913F51BB39D3E562E8ECC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1145,7 +1145,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         continue;
                     }
 
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Routing record: " + queryResult[3].toString(), logs);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Work Order: " + queryResult[5].toString() +
+                                    ", Routing Information - Route Code: " + queryResult[4].toString() +
+                                    ", Operation Code: " + queryResult[8].toString() +
+                                    ", Step Order: " + queryResult[6].toString(), logs);
 
                     StgWorkOrderRouteHeader stgWoRouteHeader = new StgWorkOrderRouteHeader();
 
