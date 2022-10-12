@@ -1,4 +1,4 @@
-// LINT_TAG 4FBC6AD4EEC23738EDA013C87B2BAAFB2BCAA5E37BB611E0CE056BFE62D502D1
+// LINT_TAG 4C56D81233F9564BBC5C43618E0E50836E80E27CAF52D3C9E174FCB013EC3177
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -65,7 +65,6 @@ class TcmTransactionInController extends ComponentController {
         this.loadGtLocationList();
         this.getTcmSetup();
         this.getLocationCodesDropDownList();
-        this.getLocationCodesList();
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
@@ -80,17 +79,6 @@ class TcmTransactionInController extends ComponentController {
                     self.tabPressed(self, currentlyFocusedId);
                 }
             });
-        });
-    }
-
-    getLocationCodesList () {
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getLocationList(params).then(data => {
-            if ( data.data.locationCodesList && data.data.locationCodesList.length > 0 ) {
-                this.locationCodesList = data.data.locationCodesList;
-            }
         });
     }
 
@@ -115,27 +103,17 @@ class TcmTransactionInController extends ComponentController {
                     return;
                 }
 
-                if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'N' && !this.currentRecord.locationCode) {
-                    resolve(true);
-                    return;
-                }
-
-                let locationCodeExists = false;
-                if (this.locationCodesList && this.locationCodesList.length > 0) {
-                    let filteredLocationCode = this.locationCodesList.filter(value => value.locateCode == this.currentRecord.locationCode)[0];
-                    if (filteredLocationCode && filteredLocationCode.locateCode) {
-                        locationCodeExists = true;
-                    }
-                }
-
-                if (!locationCodeExists) {
-                    if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'L') {
+                if (this.isNullOrEmpty(this.currentRecord.locationCode)) {
+                    if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'N') {
+                        resolve(true);
+                        return;
+                    } else if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'L') {
                         this.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 resolve(true);
                             } else {
                                 this.$timeout(() => {
-                                    $('#locationCodeId').focus();
+                                    $('#locationCodeld').focus();
                                     resolve(false);
                                 }, 100);
                             }
@@ -143,7 +121,7 @@ class TcmTransactionInController extends ComponentController {
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.$timeout(() => {
-                                $('#locationCodeId').focus();
+                                $('#locationCodeld').focus();
                                 resolve(false);
                             }, 100);
                         });
