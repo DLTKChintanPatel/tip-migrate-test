@@ -1,4 +1,4 @@
-// LINT_TAG C53AE4CDFD120F3013C2CD488335F75E7A14EF96C6983FA760390A39CEE4F7C2
+// LINT_TAG 667C4ED51A40DFA1424B5B0C413DD1B6C993A7696B3F4CFA03F9CB35053C12C4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -117,7 +117,16 @@ class OperationCodeDetailsController extends OperationCodeController {
 
         this.updateIsApprovalStatus();
 
-        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+        this.viewOnlyBasedOnBuOnly = false;
+
+        let viewOnlyBasedOnBu = this.operationRecord.businessUnit != this.userData.businessUnit;
+        let viewOnlyNotBasedOnBu = this.operationRecord.rstatus == "I" || this.domain.accessType == "V" || !this.domain.accessType || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber);
+
+        if (!viewOnlyNotBasedOnBu && viewOnlyBasedOnBu) {
+            this.viewOnlyBasedOnBuOnly = true;
+        }
+
+        if ( viewOnlyBasedOnBu || viewOnlyNotBasedOnBu) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
@@ -805,7 +814,22 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     disableSfeOpWitnessRequired() {
-        return this.operationRecord.launchExternalType != 'N' || this.screenIsViewOnly || this.isPlanApproved || this.operationRecord.allowGroupOpCompletion === 'T' || this.userData.businessUnitObj.activateOpWitness === 'F';
+        return this.operationRecord.launchExternalType != 'N'
+            || this.isPlanApproved
+            || this.operationRecord.allowGroupOpCompletion === 'T'
+            || this.userData.businessUnitObj.activateOpWitness === 'F';
+    }
+
+    isFieldReadOnlyOnViewOnlyScreen(checkParentBu) {
+        let disable = this.screenIsViewOnly;
+        if (checkParentBu) {
+            disable = disable && !this.isRecordBuSameAsParentBu();
+        }
+        return disable;
+    }
+
+    isRecordBuSameAsParentBu() {
+        return this.viewOnlyBasedOnBuOnly && this.operationRecord.businessUnit == this.userData.businessUnitObj.parentBu;
     }
 
     openApprovalGroupFindForm(field) {
@@ -841,17 +865,29 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     disableInspectAssignmentGrpBox() {
-        return this.screenIsViewOnly || ![ 'I', 'S', 'N' ].includes(this.operationRecord.launchExternalType);
+        return ![ 'I', 'S', 'N' ].includes(this.operationRecord.launchExternalType);
     }
 
     isWitnessOrAssignementGroupBoxFindFormDisabled(field) {
-        return ((field == 'approvalGroup'
-        || field == 'witnessEmailTemplt')
-        && (this.disableSfeOpWitnessRequired()
-        || this.operationRecord.reqSfeWitness === 'N'))
-        || ((field == 'inspectApprovalGrp'
-        || field == 'actionItemEmailTemplt')
-        && this.disableInspectAssignmentGrpBox());
+        let disable = false;
+        if (field == 'approvalGroup' || 'witnessEmailTemplt') {
+            disable = this.disableSfeOpWitnessRequired();
+            if (field == 'approvalGroup') {
+                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen(true);
+            } else {
+                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen();
+            }
+        }
+
+        if (field == 'inspectApprovalGrp' || field == 'actionItemEmailTemplt') {
+            disable = this.disableInspectAssignmentGrpBox();
+            if (field == 'inspectApprovalGrp') {
+                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen(true);
+            } else {
+                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen();
+            }
+        }
+        return disable;
     }
 
     appliesTcEdit(value) {

@@ -1,4 +1,4 @@
-// LINT_TAG A06CFBC43EF994571027D8717ADB1C5B0EF83B33FA5C70B90A8926C5CA7CCE44
+// LINT_TAG 5D234DAE6DEE87F6413FA7BFF51142EEABA4EDEFD3CE28F41A4DED7179FB1D43
 'use strict';
 
 class inventoryMasterListService {
@@ -215,6 +215,16 @@ class inventoryMasterListService {
                 "dataField": 'statusType',
                 "dataType":  'string',
                 "caption":   lang.STATUS_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'coolerLifeMinutes',
+                "caption":   lang.COOLER_LIFE_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'coolerLifeWarningMinutes',
+                "caption":   lang.COOLER_LIFE_WARNING_MINUTES
             },
             {
                 "alignment": 'center',

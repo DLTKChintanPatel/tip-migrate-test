@@ -1,4 +1,4 @@
-// LINT_TAG 932C694F32AD7E4F7469947BD69A80417868F3D442399C31830540F803D125E3
+// LINT_TAG 93FE34664FBC697E09693F51C9B89EC8AE364250373A1782951E526FACAC602
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -62,7 +62,7 @@ class NcListController extends NonconformanceController {
             this.domain.externalDomain = shopfloorexecutiondomain;
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.tab = 'NC';
-                if (this.domain.externalDomain.sfeViewOnly) {
+                if (this.isDisabledFromSFE()) {
                     this.domain.userHasEditAccess = false;
                 }
             }

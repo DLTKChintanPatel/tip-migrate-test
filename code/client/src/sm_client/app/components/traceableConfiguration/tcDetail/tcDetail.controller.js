@@ -1,4 +1,4 @@
-// LINT_TAG 50426D03ECF29065385ED4C0296EDCA408D9A5537A88C94610123D771057584B
+// LINT_TAG 29B9FBCC3AF922C9609EF2200578F545FFAFA7EA106C7508D2401629D9A14AAE
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -877,7 +877,7 @@ class TcDetailController extends TraceableConfigurationController {
         };
 
         this.upperLevelAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isScreenViewOnly,
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -888,7 +888,7 @@ class TcDetailController extends TraceableConfigurationController {
             "viewingDoc":          false
         };
         this.lowerLevelAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isScreenViewOnly,
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -910,10 +910,10 @@ class TcDetailController extends TraceableConfigurationController {
         if ( !this.userData.menuAccessMap.SNfrmSnConfiguration5 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
             this.$state.go( 'error', { "data": this.warningMessage } );
-        } else if ( this.domain.accessType == "E" ) {
+        } else if (this.domain.accessType == "E" && !this.isDisabledFromSFE()) {
             this.isScreenViewOnly = false;
             this.userCanEditLower = !self.isScreenViewOnly && !this.configurationComplete && this.snUpperLevel && this.snUpperLevel.rstatus != 'D';
-        } else if ( this.domain.accessType == "V" ) {
+        } else if (this.domain.accessType == "V" || this.isDisabledFromSFE()) {
             this.isScreenViewOnly = true;
             this.userCanEditLower = false;
         }

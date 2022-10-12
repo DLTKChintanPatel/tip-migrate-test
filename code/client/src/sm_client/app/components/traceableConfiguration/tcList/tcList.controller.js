@@ -1,4 +1,4 @@
-// LINT_TAG 6B75120C27AE8C8C2675A84F5153761D4823E774DB04418FA826F6DA629390A8
+// LINT_TAG F3922B41AD63D7CEDC62CBD341D88987DB8FE53715EF8C23A72D5EE7B1A34D10
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -30,7 +30,7 @@ class TcListController extends TraceableConfigurationController {
             this.domain.accessType = $stateParams.accessType;
         }
 
-        this.isScreenViewOnly = this.domain.accessType != "E";
+        this.isScreenViewOnly = this.domain.accessType != "E" || this.isDisabledFromSFE();
         this.traceableConfigurationService = traceableconfigurationservice;
         this.needListRefresh = false;
 
@@ -682,7 +682,6 @@ class TcListController extends TraceableConfigurationController {
     disableMassCompletion() {
         return (this.isScreenViewOnly || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length == 0
             || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory()
-            || this.isDisabledFromSFE()
             || (!this.domain.tcSelectedRow || this.domain.tcSelectedRow.rstatus == 'D'));
     }
 
@@ -745,10 +744,6 @@ class TcListController extends TraceableConfigurationController {
             this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
         }
         angular.element('#assetNumberQuery').modal('hide');
-    }
-
-    isDisabledFromSFE() {
-        return (this.domain.isShopFloorTc && lodash.get(this, 'domain.externalDomain.sfeViewOnly', true));
     }
 
     clearGridSelection() {
