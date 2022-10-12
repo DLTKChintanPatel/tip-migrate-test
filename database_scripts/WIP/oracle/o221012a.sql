@@ -29,7 +29,7 @@ BEGIN
 
     BEGIN
         Insert into ac_menu_web (menu_id,module_type,module_seq,parent_menu_id,menu_type,menu_item,menu_item_desc)
-        values (1161,'TCM',16,998,'F','frmHostInventory','HOST_INVENTORY');
+        values (1159,'TCM',16,998,'F','frmHostInventory','HOST_INVENTORY');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
             NULL;

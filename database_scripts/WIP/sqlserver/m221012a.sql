@@ -26,11 +26,11 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
     
-    select @cnt = count(1) from ac_menu_web where menu_id = 1161;
+    select @cnt = count(1) from ac_menu_web where menu_id = 1159;
     if @cnt < 1
     BEGIN
         Insert into ac_menu_web (menu_id,module_type,module_seq,parent_menu_id,menu_type,menu_item,menu_item_desc) 
-        values (1161,'TCM',16,998,'F','frmHostInventory','HOST_INVENTORY');
+        values (1159,'TCM',16,998,'F','frmHostInventory','HOST_INVENTORY');
     End;
 
    
