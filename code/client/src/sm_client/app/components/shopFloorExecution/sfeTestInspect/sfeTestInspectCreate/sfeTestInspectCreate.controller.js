@@ -1,4 +1,4 @@
-// LINT_TAG F5C0CC88546B92E7937D11C37533215DD6525B957EA250172341474137DD05FF
+// LINT_TAG 92BC717951D9CB53319C057A7A1A10638F81CA42A34F33BB530634C5342E896E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2453,7 +2453,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     checkSerialsForNcHoldStatusWorkflow() {
         let deferred = this.$q.defer();
         if (!this.assignedSerialNumbers || this.assignedSerialNumbers.length == 0) {
-            return deferred.resolve();
+            deferred.resolve();
+            return deferred.promise;
         }
         let params = {
             "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
