@@ -1,4 +1,4 @@
-// LINT_TAG E0ADA60DAD8EE72000AFB9233C96AA1F1A9DA2717A48886BAF1B26A187153445
+// LINT_TAG 2CE5FBCB199C6A98D758FAC7355274F308010151292FA5601AD28C3AC147B25A
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -459,6 +459,17 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 "dataField": 'locationCode',
                 "caption":   lang.LOCATION_CODE
             },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED
+            },
+
         ];
         return columns;
     }
