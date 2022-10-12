@@ -1,4 +1,4 @@
-// LINT_TAG A4D680AD223B8257C6A068D6FC93A961F394F6902B1B30C5FC57113A468E3FE7
+// LINT_TAG 1688CD21AA2F5C32E11BF0773BFDC65EAEE3096BD1C0E8DDA89DEF55FCFA1FC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -285,7 +285,7 @@ public class TCMInventoryMasterController {
         BaseDTO response = new BaseDTO();
         try {
             if(request != null && request.validate()) {
-                tcmInventoryMasterService.saveMaterialAllocations(request);
+                response = tcmInventoryMasterService.saveMaterialAllocations(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

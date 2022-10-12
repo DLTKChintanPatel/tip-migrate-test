@@ -1,12 +1,13 @@
-// LINT_TAG F3844F3DDBFAA9EEE8307E31DF386A21D03BF898FB474DF6EC64175C9318F1FA
+// LINT_TAG 95703885FE52FBAF3361273E1EF5DFDDB324C41DF4C4A65B89F758F25C979AA2
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class TestInspectDTO extends BaseDTO{
@@ -20,8 +21,8 @@ public class TestInspectDTO extends BaseDTO{
     private String operation;
     private Long stepOrder;
     private Long stepOrderSub;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)       
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date opdatetime;
     private String operator;
 

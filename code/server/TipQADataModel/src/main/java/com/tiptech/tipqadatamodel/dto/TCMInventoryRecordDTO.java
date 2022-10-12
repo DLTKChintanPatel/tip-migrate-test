@@ -1,4 +1,4 @@
-// LINT_TAG 7F8F90EC9093B1D496AB714625F5FF4F3574EB41E1F6CB5987871D0B9AAB4CBC
+// LINT_TAG 8C55B47CC02B9800884E50703AE310E4CDA950D9B054AA9D176296480838165B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,6 +97,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private Long lifeLimitDays;
     private String stockRoomLocation;
     private Long transactionSn;
+    private long coolerLifeMinutes;
+    private long coolerLifeWarningMinutes;
     private Long initialContainerQty;
 
     public TCMInventoryRecordDTO() {
@@ -620,6 +622,22 @@ public class TCMInventoryRecordDTO extends BaseDTO {
         this.transactionSn = transactionSn;
     }
 
+    public long getCoolerLifeMinutes() {
+        return coolerLifeMinutes;
+    }
+
+    public void setCoolerLifeMinutes(long coolerLifeMinutes) {
+        this.coolerLifeMinutes = coolerLifeMinutes;
+    }
+
+    public long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
+    }
+    
     public Long getInitialContainerQty() {
         return initialContainerQty;
     }

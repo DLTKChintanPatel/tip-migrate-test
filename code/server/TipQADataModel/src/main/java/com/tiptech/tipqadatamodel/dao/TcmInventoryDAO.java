@@ -1,4 +1,4 @@
-// LINT_TAG E3E13DD9D490ABB27FD4EC9BD8E3711C6ABCECC2B8303727199A275C4527C3F2
+// LINT_TAG 9F3C0C6E7471DEBD1879114FA1288869EE6D4564FC2E6BE54BACAD7080EBA23F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -142,6 +142,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.LIFE_LIMIT_DAYS, \n");
         sql.append("    TCM_INVENTORY.STOCK_ROOM_LOCATION, \n");
         sql.append("    TCM_INVENTORY.TRANSACTION_SN, \n");
+        sql.append("    TCM_INVENTORY.COOLER_LIFE_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.COOLER_LIFE_WARNING_MINUTES, \n");
         sql.append("    TCM_INVENTORY.INITIAL_CONTAINER_QTY \n");
 
         for(SelectDTO s : selects) {
@@ -303,7 +305,13 @@ public class TcmInventoryDAO extends BaseDAO{
                 inventory.setTransactionSn(((BigDecimal) item[56]).longValue());
             }
             if(item[57] != null) {
-                inventory.setInitialContainerQty(((BigDecimal) item[57]).longValue());
+                inventory.setCoolerLifeMinutes(((BigDecimal) item[57]).longValue());
+            }
+            if(item[58] != null) {
+                inventory.setCoolerLifeWarningMinutes(((BigDecimal) item[58]).longValue());
+            }
+            if(item[59] != null) {
+                inventory.setInitialContainerQty(((BigDecimal) item[59]).longValue());
             }
             results.add(inventory);
         }
