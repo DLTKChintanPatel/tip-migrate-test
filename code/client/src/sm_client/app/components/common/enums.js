@@ -1,4 +1,4 @@
-// LINT_TAG 9250710F83F718CA40118B5E3406712164FE39B086CBB1D3E924D1802AEA2B55
+// LINT_TAG 8A1735DA17F0493DCB74550B76F28C3EC7CE10655AA554838CCE97F80E1FE74F
 'use strict';
 
 class Enums {
@@ -2214,6 +2214,10 @@ class Enums {
         this.APPROVAL_GROUP_SUPPLIER_ACCESS_GENERIC_NAME = "approvalGroupSupplierAccessGenericName";
         this.APPROVAL_GROUP_SUPPLIER_HISTORY_GRID_CONTAINER = "approvalGroupSupplierHistoryGridContainer";
         this.APPROVAL_GROUP_SUPPLIER_HISTORY_GENERIC_NAME = "approvalGroupSupplierHistoryGenericName";
+
+        //Tcm Host Inventory
+        this.TCM_HOST_INVENTORY_LIST_GRID_CONTAINER = "tcmHostInventoryGridContainer";
+        this.TCM_HOST_INVENTORY_LIST_GRID_GENERIC_NAME = "tcmHostInventoryGridGenericName";
     }
 }
 
