@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
    mods by: Enosis
-   date: 11/11/2022
+   date: 10/12/2022
    versions: 10.0.0.17
    issue: TWJ-8108
    desc: Add new elements in Q_FIELD, Q_TYPE_FIELDS, Q_TYPE_QUICKFIELD, Q_CHOICE, Q_OPERATION, Q_OP_GROUP table
