@@ -1,4 +1,4 @@
-// LINT_TAG 4517AF3F9CF471E0E21F371777086770B7F9DAC53417D6433388DE20598A65B8
+// LINT_TAG 34D5805CB09E9E6279B0C5B5D24BF5DB451EDAD2B1A901AA15623DC4336F0B32
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -195,14 +195,18 @@ class SfeTestInspectListController extends SfeTestInspectController {
     }
 
     navToTestInspectDetail(data, autoNavigated) {
-        if (this.domain.clockState) {
-            //this.checkClockOn();this.checkClockOn();
-            this.performClockOn();
-        } else {
-            this.checkClockOn();
-            if (!this.skipCreatingTestInspect) {
-                this.createTestInspect();
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            if (this.domain.clockState) {
+                //this.checkClockOn();this.checkClockOn();
+                this.performClockOn();
+            } else {
+                this.checkClockOn();
+                if (!this.skipCreatingTestInspect) {
+                    this.createTestInspect();
+                }
             }
+        } else {
+            this.createTestInspect();
         }
     }
 
