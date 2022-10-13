@@ -1,4 +1,4 @@
-// LINT_TAG 31A688C7AA65B42336D5651390F44238BFF09F3C4BF5C574DB8456A4D9E41B4C
+// LINT_TAG 5F874D2321A5275F5AA79A65570ED3C329CA6BF62F10D293CD888398C21DFF5C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -590,7 +590,8 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.enableCompletion(this, true);
                             }
                             this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
-                            || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly;
+                                || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther))
+                                || this.domain.sfeViewOnly || !this.doesUserHaveSkill();
                             if (this.domain.fromSfeInstruction) {
                                 this.scope.$broadcast('OP_STEP_READONLY_LOGIC_CHANGED', { "opStepReadOnly": this.recordIsViewOnly });
                             }
@@ -824,11 +825,11 @@ class ShopFloorExecutionController extends ComponentController {
         this.setupAttachBars(this.witnessHistCommentAttachSettings);
     }
 
-    disableSubMenu(thisScope) {
+    disableSubMenu(thisScope, keepShopDataEnabled = false) {
         $log.info("disableSubMenu");
         let self = thisScope;
         self.enableCompletion(self, false);
-        self.enableShopData(self, false);
+        self.enableShopData(self, keepShopDataEnabled && self.canInitiateOp && self.woIsActive);
         //self.activeClockOn( self, false );
         self.enableClockOn(self, false);
     }
@@ -1015,6 +1016,13 @@ class ShopFloorExecutionController extends ComponentController {
                     tempCondition.criteriaValue = [ this.QEValue ];
                     if ('SFE_WO' !== curType) {
                         this.domain.setQueryType('SFE_WO');
+                        this.saveSessionVars();
+                    }
+                    break;
+                case "NO_COND":
+                    params.queryType = "SFE_WO";
+                    if (curType !== "SFE_WO") {
+                        this.domain.setQueryType("SFE_WO");
                         this.saveSessionVars();
                     }
                     break;
@@ -1988,6 +1996,7 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.currentOperationInfo.isOperationEditable = false;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
                     self.domain.userHasSkill = false;
+                    self.disableSubMenu(self, true);
                     if (!self.$state.current.name.includes('sfelist')) {
                         if (this.userData.samlUser != true) {
                             self.openSkillLevelModal(data, self, 'USER', fromSfeList);
@@ -2038,7 +2047,6 @@ class ShopFloorExecutionController extends ComponentController {
                             });
                         }
                     }
-                    self.disableSubMenu(self);
                     if (!self.domain.opChngEventBroadcastedFromOpSelChange) {
                         self1.scope.$broadcast('OPERATION_CHANGED');
                         self.domain.opChngEventBroadcastedFromOpSelChange = true;
@@ -2960,7 +2968,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     updateShopDataViewOnlyFlag(viewOnly = false) {
-        this.recordIsViewOnly = viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep;
+        this.recordIsViewOnly = viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.sfeViewOnly || this.domain.readonlyOpSteps
+            || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
     }
@@ -3728,7 +3737,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
 
                     this.recordIsViewOnly = ((this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep) && !groupManagementInfo)
-                    || this.domain.currentSelectedBatch.status == 'C' || this.domain.sfeViewOnly || this.domain.batchLockedByOther;
+                    || this.domain.currentSelectedBatch.status == 'C' || this.domain.sfeViewOnly || this.domain.batchLockedByOther || !this.doesUserHaveSkill();
 
                     let promise1;
                     if (!this.objectIsEmpty(groupManagementInfo)) {
@@ -5629,7 +5638,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.getUserPreference().then(() => {
                         if (this.ClockOffCompletingSFEOP) {
                             this.getClockState().then(() => {
-                                if (this.clockOnActive && data.data.isStepComplete == true) {
+                                if (this.clockOnActive && data.data.isStepComplete == true && this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
                                     // if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
                                     this.domain.offClockOffWarn = true;
                                     this.clockOff(!this.objectIsEmpty(groupManagementInfo)).then(() => {
@@ -6256,7 +6265,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     clockOffWitness() {
         let self = this;
-        if (this.witnessClockState && this.witnessClockState.transactType == 'I' && this.isWitnessClockStateCurrentOp()) {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T"
+                && this.witnessClockState && this.witnessClockState.transactType == 'I' && this.isWitnessClockStateCurrentOp()) {
             runClockOff(this.witnessLoginId, this.domain, this).then(result => {
                 if (result.loggedOff) {
                     self.getClockState(self.witnessLoginId);
@@ -8436,7 +8446,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             }
-            if (this.domain.currentOperationInfo.isOperationReadOnly) {
+            if (this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill()) {
                 super.setScreenViewOnly([ this.customDataCaptureView ]);
             }
             this.assignUILayoutDataSources(this.customDataCaptureView);
@@ -13018,18 +13028,18 @@ class ShopFloorExecutionController extends ComponentController {
                     this.savedInventoryItemData = angular.copy(data.data.inventory);
                     this.tempInventoryItemData = {};
                 }
-
-                let blankLowerRecords = this.getBlankLowerRecords();
-                const lastRecordIndex = blankLowerRecords.length - 1;
-                blankLowerRecords
-                    .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
+                this.transactBlankLowerRecords(forIssuedQuantity);
             });
         } else {
-            let blankLowerRecords = this.getBlankLowerRecords();
-            const lastRecordIndex = blankLowerRecords.length - 1;
-            blankLowerRecords
-                .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
+            this.transactBlankLowerRecords(forIssuedQuantity);
         }
+    }
+
+    transactBlankLowerRecords(forIssuedQuantity) {
+        let blankLowerRecords = this.getBlankLowerRecords();
+        const lastRecordIndex = blankLowerRecords.length - 1;
+        blankLowerRecords
+            .forEach((row, index) => this.actuallyCalculateTransaction(row, forIssuedQuantity, index == lastRecordIndex)); // apply changes only once
         this.clearTransactionPromptField();
     }
 
@@ -14175,7 +14185,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableRecordTraceabilityApply() {
         return this.domain.sfeViewOnly
-        || (this.recordTraceabilityIsApplyClicked ? !this.recordTraceabilityIsApplyClicked : true);
+        || (this.recordTraceabilityIsApplyClicked ? !this.recordTraceabilityIsApplyClicked : true)
+        || !this.doesUserHaveSkill();
     }
 
     addMaterialToCustomElement() {
@@ -14334,7 +14345,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.batchList.push(this.domain.currentSelectedBatch);
         this.domain.currentBatchSerialNumbers = [];
         this.recordIsViewOnly = ((this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep)
-            && !groupManagementInfo) || this.domain.sfeViewOnly;
+            && !groupManagementInfo) || this.domain.sfeViewOnly || !this.doesUserHaveSkill();
 
         // if(!this.objectIsEmpty(groupManagementInfo)) {
         //     groupManagementInfo.batchNumber = this.domain.currentSelectedBatch.batchNumber;
@@ -15026,7 +15037,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         let isOperationStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(groupManagementInfo);
         return this.domain.workOrderSerializable || this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C' || groupManagementEditionalCondition || (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.commonOperation == 'T' && this.domain.currentOperationInfo.woOperationStepRecord.cloneAssociatedSpecInst == 'F')
-        || this.domain.batchLockedByOther || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || isOperationStepAlreadyReversedFromComplete;
+        || this.domain.batchLockedByOther || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || isOperationStepAlreadyReversedFromComplete || !this.doesUserHaveSkill();
     }
 
     viewSerialNumber() {
@@ -15063,13 +15074,15 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableSelectSerialButton(groupManagementInfo) {
-        return (this.domain.sfeViewOnly && ((!this.domain.selectedWorkOrderData) || (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrderStatus != 'CLS'))) || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.batchLockedByOther;
+        return (this.domain.sfeViewOnly && ((!this.domain.selectedWorkOrderData)
+            || (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrderStatus != 'CLS')))
+            || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.batchLockedByOther || !this.doesUserHaveSkill();
     }
 
     disableSaveDataCollection() {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || (!this.isCustomElementEdited
             && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther
-            || this.priorStepIncomplete();
+            || this.priorStepIncomplete() || !this.doesUserHaveSkill();
     }
 
     disableShopDataNavigation() {
@@ -15481,7 +15494,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     performActionFromBarcodeSFE(barCodeString) {
-        if (this.domain.originalOperationGridData.length > 0 && !this.domain.disableWOButtons && !this.domain.sfeViewOnly) {
+        if (this.domain.originalOperationGridData.length > 0 && !this.domain.disableWOButtons && !this.domain.sfeViewOnly && !this.doesUserHaveSkill()) {
             switch (barCodeString.toLowerCase()) {
                 case 'partial':
                     if (!this.completionDisabled && !this.domain.customElementsUpdated && this.completionsVisible) {
@@ -19264,7 +19277,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableReverseFunction() {
         return this.objectIsEmpty(this.domain.currentOperationInfo) || this.objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord) ||
-            this.domain.disableReverseFunction || this.checkingForStatertedOperation() || this.checkingForCompletedOperation();
+            this.domain.disableReverseFunction || this.checkingForStatertedOperation() || this.checkingForCompletedOperation() || !this.doesUserHaveSkill();
     }
 
     checkingForStatertedOperation() {
@@ -20833,12 +20846,13 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     canCreateActionItem() {
-        return !this.isNullOrUndefined(this.domain.selectedWorkOrderData) && this.domain.selectedWorkOrderData.workOrderStatus !== 'CLS' && !this.domain.sfeViewOnly && !this.recordEditedActionItem && !this.recordIsViewOnly;
+        return !this.isNullOrUndefined(this.domain.selectedWorkOrderData) && this.domain.selectedWorkOrderData.workOrderStatus !== 'CLS'
+            && !this.domain.sfeViewOnly && !this.recordEditedActionItem && !this.recordIsViewOnly && this.doesUserHaveSkill();
     }
 
     canEditActionItem() {
         return !this.isNullOrUndefined(this.selectedActionItem) && this.selectedActionItem.status !== 'CLS' && !this.domain.sfeViewOnly &&
-                (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther) && !this.recordIsViewOnly;
+                (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther) && !this.recordIsViewOnly && this.doesUserHaveSkill();
     }
 
     actionItemEdited(textUpdated) {
@@ -21373,7 +21387,7 @@ class ShopFloorExecutionController extends ComponentController {
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
         return this.orderQty == 1 || this.priorStepIncomplete() || this.isCustomElementEdited || this.domain.isBatchRecordEdited
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || this.domain.totalBatchQty === this.orderQty
-        || this.domain.shopDataOpenedFromGroupManagement || isStepAlreadyReversedFromComplete;
+        || this.domain.shopDataOpenedFromGroupManagement || isStepAlreadyReversedFromComplete || !this.doesUserHaveSkill();
     }
 
     validateOpCodeAndFetchStepsListForGroupCreation(operationCode, skipSwowingInvalidMessage) {
@@ -21454,6 +21468,10 @@ class ShopFloorExecutionController extends ComponentController {
 
     nonSerializedWorkingQuantityModalClickCancel() {
         this.domain.workingQtyModalDeffer.resolve(false);
+    }
+
+    doesUserHaveSkill() {
+        return this.domain.userHasSkill;
     }
 }
 

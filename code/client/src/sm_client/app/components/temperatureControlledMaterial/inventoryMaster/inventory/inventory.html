@@ -41,8 +41,11 @@
                 <input id="toolNumInput" ng-disabled="vm.disableFldBasedOnCondition()" capitalize="true" maxlength="50"
                        ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.showToolNumAsterisk()}" 
                        type="text" ng-model="vm.record.toolNum" ng-blur="vm.findStorageLocationOnBlur(true)"
-                       style="width:80%" name="toolNumInput" autocomplete="off"
+                       style="width:80%" name="toolNumInput" autocomplete="off" list="storageLocMRUList"
                        ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:2')">
+                <datalist id="storageLocMRUList" ng-disabled="vm.disableFldBasedOnCondition()">
+                    <option ng-repeat="mruData in vm.storageLocMRUValues" value="{{mruData}}"></option>
+                </datalist>
                 <span ng-hide="vm.disableFldBasedOnCondition()"
                 ng-click="vm.openAssetNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
@@ -314,6 +317,26 @@
         <div class="row">
             <div class="col-xs-4">
                 <div class="row">
+                    <label>{{vm.vari[0].COOLER_LIFE_MINUTES}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="text" validate-number ng-model="vm.record.coolerLifeMinutes"
+                        style="width:80%">
+                </div>
+            </div>
+
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vm.vari[0].COOLER_LIFE_WARNING_MINUTES}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="text" validate-number ng-model="vm.record.coolerLifeWarningMinutes"
+                        style="width:80%">
+                </div>
+            </div>
+
+            <div class="col-xs-4">
+                <div class="row">
                     <label >{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL}}</label>
                 </div>
                 <div class="row">
@@ -321,6 +344,8 @@
                         style="width:80%" ng-focus="vm.helpModalListener(vm.vari[0].MOISTURE_SENSITIVITY_LEVEL, 'Moisture_Sensitivity_Lvl', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:25')">
                 </div>
             </div>
+        </div>
+        <div class="row">
             <div class="col-xs-4">
                 <div class="row">
                     <label>{{vm.vari[0].SDS_NUMBER}}</label>
@@ -510,6 +535,17 @@
                         ng-disabled="vm.disableEditRecord()"
                         style="width:80%" autocomplete="off"
                         ng-options="temp.location as (temp.location  + (temp.locationDesc ? ' - ' + temp.locationDesc : '')) for temp in vm.gtLocationList"></select>
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vm.vari[0].LOCATION_CODE}}</label>
+            </div>
+            <div class="row">
+                <input capitalize="true" ng-disabled="true"
+                         class="form-control" type="text"
+                        ng-model="vm.record.locationCode"
+                        style="width:80%" name="none" autocomplete="off">
             </div>
         </div>
     </div>

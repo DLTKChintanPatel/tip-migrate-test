@@ -1,4 +1,4 @@
-// LINT_TAG B5CA6C45E3EF6756D5A78998FE80463EC8197E10C86D044888771FC3FBF5E8A5
+// LINT_TAG BCD065C77E58DBE31527008BD0170703325B924AA3B8AF916A9E971CEC498E66
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1067,6 +1067,11 @@ class GTMasterController extends CodeMaintenanceController {
             newGtMasterRecord.calStatus = "N";
             newGtMasterRecord.fromCopyWizard = "T";
             newGtMasterRecord.sourceToolNum = this.domain.currentSelectedRecord.toolNum;
+            newGtMasterRecord.gtMasterMtsn = 0;
+            newGtMasterRecord.attachmentGrp = 0;
+            newGtMasterRecord.catalogMtsn = 0;
+            newGtMasterRecord.toolLimitationMtsn = 0;
+            newGtMasterRecord.toolLimitationAttachGrp = 0;
             this.changeDateFormatForSaving(newGtMasterRecord);
 
             this.dataService.validateGtMaster(newGtMasterRecord).then(data => {

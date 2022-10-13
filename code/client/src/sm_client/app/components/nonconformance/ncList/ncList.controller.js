@@ -1,4 +1,4 @@
-// LINT_TAG 932C694F32AD7E4F7469947BD69A80417868F3D442399C31830540F803D125E3
+// LINT_TAG 47685DED7CD8D522885ABB4F8FAB384971F71E0356344BB95695B4AD1B0384C5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -62,7 +62,7 @@ class NcListController extends NonconformanceController {
             this.domain.externalDomain = shopfloorexecutiondomain;
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.tab = 'NC';
-                if (this.domain.externalDomain.sfeViewOnly) {
+                if (this.isDisabledFromSFE()) {
                     this.domain.userHasEditAccess = false;
                 }
             }
@@ -953,20 +953,22 @@ class NcListController extends NonconformanceController {
                 if (event && this.domain.isShopFloorNc &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
-                    this.doExtendChecks = true;
-                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        if (result.lessSerialValidationFailed) {
-                            return;
-                        }
-                        this.alreadyWarnedForClockOn = true;
-                        if ( result.clockedOn ) {
-                            this.getClockState();
-                        }
-                        this.timeout(() => {
-                            this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
-                        }, 100);
-                    });
-                    event.preventDefault();
+                    if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+                        this.doExtendChecks = true;
+                        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                            if (result.lessSerialValidationFailed) {
+                                return;
+                            }
+                            this.alreadyWarnedForClockOn = true;
+                            if ( result.clockedOn ) {
+                                this.getClockState();
+                            }
+                            this.timeout(() => {
+                                this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                            }, 100);
+                        });
+                        event.preventDefault();
+                    }
                     break;
                 } else {
                     super.cleanup();

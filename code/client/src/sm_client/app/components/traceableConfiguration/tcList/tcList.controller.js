@@ -1,4 +1,4 @@
-// LINT_TAG 6B75120C27AE8C8C2675A84F5153761D4823E774DB04418FA826F6DA629390A8
+// LINT_TAG 5943F3ADF38FD10C5FAA45B1FC0AE0252357C1494DFD57D05EF8BA54A8705EC0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -30,7 +30,7 @@ class TcListController extends TraceableConfigurationController {
             this.domain.accessType = $stateParams.accessType;
         }
 
-        this.isScreenViewOnly = this.domain.accessType != "E";
+        this.isScreenViewOnly = this.domain.accessType != "E" || this.isDisabledFromSFE();
         this.traceableConfigurationService = traceableconfigurationservice;
         this.needListRefresh = false;
 
@@ -682,7 +682,6 @@ class TcListController extends TraceableConfigurationController {
     disableMassCompletion() {
         return (this.isScreenViewOnly || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length == 0
             || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory()
-            || this.isDisabledFromSFE()
             || (!this.domain.tcSelectedRow || this.domain.tcSelectedRow.rstatus == 'D'));
     }
 
@@ -747,10 +746,6 @@ class TcListController extends TraceableConfigurationController {
         angular.element('#assetNumberQuery').modal('hide');
     }
 
-    isDisabledFromSFE() {
-        return (this.domain.isShopFloorTc && lodash.get(this, 'domain.externalDomain.sfeViewOnly', true));
-    }
-
     clearGridSelection() {
         this.domain.tcSelectedRow = null;
         this.domain.currentRecordIndex = -1;
@@ -770,20 +765,22 @@ class TcListController extends TraceableConfigurationController {
                 if (event && this.domain.isShopFloorTc &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
-                    this.doExtendChecks = true;
-                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        if (result.lessSerialValidationFailed) {
-                            return;
-                        }
-                        this.alreadyWarnedForClockOn = true;
-                        if ( result.clockedOn ) {
-                            this.getClockState();
-                        }
-                        this.$timeout(() => {
-                            this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
-                        }, 100);
-                    });
-                    event.preventDefault();
+                    if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+                        this.doExtendChecks = true;
+                        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                            if (result.lessSerialValidationFailed) {
+                                return;
+                            }
+                            this.alreadyWarnedForClockOn = true;
+                            if ( result.clockedOn ) {
+                                this.getClockState();
+                            }
+                            this.$timeout(() => {
+                                this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                            }, 100);
+                        });
+                        event.preventDefault();
+                    }
                     break;
                 } else {
                     super.cleanup();

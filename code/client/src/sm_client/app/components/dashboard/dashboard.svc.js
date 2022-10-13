@@ -1,4 +1,4 @@
-// LINT_TAG 5F9A54D7333CB2F98BD0E75377D43DF51F03E9B19AD083CB667A2DFAF443398
+// LINT_TAG 12BBE073ECD98D9FDF47031CEAED23FF5918CFEE7E18B3489BBB4A09A776B9D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1245,7 +1245,7 @@ class DashboardService {
                                     "loginId":           options.data.loginid,
                                     "isActionItemQuery": true,
                                     "isFromDashboard":   true,
-                                    "QEChoice":          "SN"
+                                    "QEChoice":          "NO_COND"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params.menuAccessMap = 'SFEfrmSfeProcess822';
@@ -2391,7 +2391,7 @@ class DashboardService {
                                     "approvalGroup":   options.data.approvalGroup,
                                     "isWitnessQuery":  true,
                                     "isFromDashboard": true,
-                                    "QEChoice":        "SN"
+                                    "QEChoice":        "NO_COND"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params.menuAccessMap = 'SFEfrmSfeProcess822';
@@ -2416,7 +2416,7 @@ class DashboardService {
                                     "approvalGroup":     options.data.approvalGroup,
                                     "isInspectionQuery": true,
                                     "isFromDashboard":   true,
-                                    "QEChoice":          "SN"
+                                    "QEChoice":          "NO_COND"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params.menuAccessMap = 'SFEfrmSfeProcess822';

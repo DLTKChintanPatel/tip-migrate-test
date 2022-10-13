@@ -1,4 +1,4 @@
-// LINT_TAG 2CCD4386A92EE58DB4BE52104F9F662D47BA9777A4D9174DC68D944E44C8B115
+// LINT_TAG 92BC717951D9CB53319C057A7A1A10638F81CA42A34F33BB530634C5342E896E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,8 +14,8 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 class SfeTestInspectCreateController extends SfeTestInspectController {
-    constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, restService, messageDialogBoxService) {
-        super('sfeTestinspectcreate', dataService, shopfloorexecutiondomain, sfeTestInspectCreateService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, restService, messageDialogBoxService, $compile) {
+        super('sfeTestinspectcreate', dataService, shopfloorexecutiondomain, sfeTestInspectCreateService, $state, $stateParams, $q, $scope, $timeout, $compile);
         // this.$compile = $compile;
         this.$scope = $scope;
         this.$state = $state;
@@ -1399,13 +1399,17 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     checkClockOff() {
-        runClockOff( this.userData.loginId, this.domain, this).then( result => {
-            if ( result.clockedOff ) {
-                this.getFinalClockState();
-            } else {
-                this.navBack();
-            }
-        });
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            runClockOff( this.userData.loginId, this.domain, this).then( result => {
+                if ( result.clockedOff ) {
+                    this.getFinalClockState();
+                } else {
+                    this.navBack();
+                }
+            });
+        } else {
+            this.navBack();
+        }
     }
 
     getFinalClockState() {
@@ -2449,7 +2453,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     checkSerialsForNcHoldStatusWorkflow() {
         let deferred = this.$q.defer();
         if (!this.assignedSerialNumbers || this.assignedSerialNumbers.length == 0) {
-            return deferred.resolve();
+            deferred.resolve();
+            return deferred.promise;
         }
         let params = {
             "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
