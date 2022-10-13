@@ -11505,3 +11505,6 @@ TCM_HOST_INV_INFO_GROUP=- Host Inventory -
 INITIAL_CONTAINER_QTY = Initial Container Quantity
 INITIAL_CONTAINER_QTY_BLANK = The Initial Container Quantity field cannot be blank
 ENTER_INITIAL_CONTAINER_QTY = Please enter the Initial Container Quantity
+PURCHASE_UOM = Purchase UOM
+ITEM_MASTER_UOM = Item Master UOM
+RECEIVER_QUANTITY=Receiver Quantity

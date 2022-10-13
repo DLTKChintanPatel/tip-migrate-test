@@ -1,4 +1,4 @@
-// LINT_TAG 33CA83A1EF7AB910201EFCB79987AA859A47D649638AA452AB1CC6C3A2ABE542
+// LINT_TAG F2186B0B08E412A950CDDB5631CAD0A111348796CAD223724D8101331D134890
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -101,6 +102,9 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long coolerLifeWarningMinutes;
     private String locationCode;
     private Long initialContainerQty;
+    private String itemMasterUmo;
+    private String purchasingUom;
+    private BigDecimal receiverQuantity;
 
     public TCMInventoryRecordDTO() {
     }
@@ -646,11 +650,35 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     public void setInitialContainerQty(Long initialContainerQty) {
         this.initialContainerQty = initialContainerQty;
     }
+
     public String getLocationCode() {
         return locationCode;
     }
 
     public void setLocationCode(String locationCode) {
         this.locationCode = locationCode;
+    }
+    public String getPurchasingUom() {
+        return purchasingUom;
+    }
+
+    public void setPurchasingUom(String purchasingUom) {
+        this.purchasingUom = purchasingUom;
+    }
+
+    public String getItemMasterUmo() {
+        return itemMasterUmo;
+    }
+
+    public void setItemMasterUmo(String itemMasterUmo) {
+        this.itemMasterUmo = itemMasterUmo;
+    }
+
+    public BigDecimal getReceiverQuantity() {
+        return receiverQuantity;
+    }
+
+    public void setReceiverQuantity(BigDecimal receiverQuantity) {
+        this.receiverQuantity = receiverQuantity;
     }
 }
