@@ -1,4 +1,4 @@
-// LINT_TAG 1283DE9444BAD4E5C3ADA900036B3268792FE1F422618517BEDE1578503DCF4C
+// LINT_TAG 4082F899B4080326FFE568D1E24736315F3A0BC80E6BE919ABA00E1ABA68A2B6
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -274,6 +274,7 @@ class inventoryController extends InventoryMasterController {
                 this.record.roomLifeWarningMinutes = data.data.roomLifeWarningMinutes;
                 this.record.coolerLifeMinutes = data.data.coolerLifeMinutes;
                 this.record.coolerLifeWarningMinutes = data.data.coolerLifeWarningMinutes;
+                this.record.itemMasterUmo = data.data.itemMasterUmo;
             });
 
         self.formatForUi(self.record);
@@ -294,6 +295,7 @@ class inventoryController extends InventoryMasterController {
             this.record.roomLifeMinutes = "";
             this.record.requalificationLimit = "";
             this.record.mslLevel = "";
+            this.record.itemMasterUmo = "";
 
             this.record.customerId = "";
             this.record.contract = "";
@@ -313,6 +315,7 @@ class inventoryController extends InventoryMasterController {
             this.record.roomLifeMinutes = "";
             this.record.requalificationLimit = "";
             this.record.mslLevel = "";
+            this.record.purchasingUom = "";
 
             this.record.poNumber = "";
             this.record.poReleaseNum = "";
@@ -338,6 +341,7 @@ class inventoryController extends InventoryMasterController {
             this.record.roomLifeMinutes = "";
             this.record.requalificationLimit = "";
             this.record.mslLevel = "";
+            this.record.itemMasterUmo = "";
 
             this.record.poReleaseNum = "";
             this.record.poLine = "";
@@ -362,6 +366,7 @@ class inventoryController extends InventoryMasterController {
             this.record.roomLifeMinutes = "";
             this.record.requalificationLimit = "";
             this.record.mslLevel = "";
+            this.record.itemMasterUmo = "";
 
             this.record.poReleaseNum = "";
             this.record.poLine = "";
@@ -939,6 +944,7 @@ class inventoryController extends InventoryMasterController {
             this.record.roomLifeWarningMinutes = "";
             this.record.coolerLifeMinutes = "";
             this.record.coolerLifeWarningMinutes = "";
+            this.record.itemMasterUmo = "";
         }
     }
 
@@ -1085,6 +1091,7 @@ class inventoryController extends InventoryMasterController {
             this.record.supplier = selectedRow.supplier;
             this.record.siteCode = selectedRow.siteCode;
             this.record.partNumber = selectedRow.partNumber;
+            this.record.purchasingUom = selectedRow.purchasingUom;
             if (this.record.partNumber) {
                 this.getAdditionalPartData();
             }
@@ -1111,6 +1118,7 @@ class inventoryController extends InventoryMasterController {
                         this.record.supplier = receiverData.supplier;
                         this.record.siteCode = receiverData.siteCode;
                         this.record.partNumber = receiverData.partNumber;
+                        this.record.purchasingUom = receiverData.purchasingUom;
                         if (this.record.partNumber) {
                             this.getAdditionalPartData();
                         }

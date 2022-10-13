@@ -1,4 +1,4 @@
-// LINT_TAG BA78BEF8F3B7DFD747981E713F9CBC77A0EFDC9D7AF94DACFB9FD40E420320AD
+// LINT_TAG F757529360BC729EDCD50BC241C343217075B187166EB58BCAAF24C6F2E41E85
 'use strict';
 
 class inventoryMasterListService {
@@ -242,6 +242,21 @@ class inventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'initialContainerQty',
                 "caption":   lang.INITIAL_CONTAINER_QTY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'purchasingUom',
+                "caption":   lang.PURCHASE_UOM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemMasterUmo',
+                "caption":   lang.ITEM_MASTER_UOM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'receiverQuantity',
+                "caption":   lang.RECEIVER_QUANTITY
             },
         ];
     }

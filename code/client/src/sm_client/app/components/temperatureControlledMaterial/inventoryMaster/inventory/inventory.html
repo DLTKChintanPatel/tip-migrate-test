@@ -207,6 +207,26 @@
             </div>
         </div>
     </div>
+    <div class="row">
+        <div class="col-xs-4">
+            <div class="row">
+                <label >{{vm.vari[0].PURCHASE_UOM}}</label>
+            </div>
+            <div class="row">
+                <input class="form-control" ng-disabled="true" type="text"
+                        ng-model="vm.record.purchasingUom" style="width:80%">
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label >{{vm.vari[0].RECEIVER_QUANTITY}}</label>
+            </div>
+            <div class="row">
+                <input class="form-control" ng-disabled="true" type="number"
+                        ng-model="vm.record.receiverQuantity" style="width:80%">
+            </div>
+        </div>
+    </div>
 </div>
 <fieldset class="scheduler-border" style="padding-right:0px; padding-left:40px; border:1px solid black">
     <div class="container">
@@ -353,6 +373,15 @@
                 <div class="row">
                     <input class="form-control" ng-disabled="true" type="string" ng-model="vm.record.msdsNumber"
                         style="width:80%" ng-focus="vm.helpModalListener(vm.vari[0].SDS_NUMBER, 'SDS_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:26')">
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="row">
+                    <label >{{vm.vari[0].ITEM_MASTER_UOM}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="text"
+                            ng-model="vm.record.itemMasterUmo" style="width:80%">
                 </div>
             </div>
         </div>
