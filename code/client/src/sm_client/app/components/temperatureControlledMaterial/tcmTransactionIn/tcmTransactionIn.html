@@ -92,8 +92,11 @@
                     <font color="red">*</font>
                 </span>
                 <div class="input-group">
-                    <input type="text" class="form-control" ng-class="{'required-field': (vm.tcmSetup.reqToolNum == 'T' || vm.tcmSetup.toolNumValidate == 'V') && !vm.screenReadOnly}" ng-model="vm.currentRecord.toolNum" id="assetNumberFld"
+                    <input type="text" class="form-control" ng-class="{'required-field': (vm.tcmSetup.reqToolNum == 'T' || vm.tcmSetup.toolNumValidate == 'V') && !vm.screenReadOnly}" ng-model="vm.currentRecord.toolNum" id="assetNumberFld" list="storageLocMRUList"
                         ng-change="vm.valueChanged($event,'toolNum')" capitalize="true" ng-blur="vm.findStorageLocationOnBlur()" ng-disabled="vm.screenReadOnly"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'Storage_Location_Asset_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:4')"/>
+                        <datalist id="storageLocMRUList" ng-disabled="vm.screenReadOnly">
+                            <option ng-repeat="mruData in vm.storageLocMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openAssetNumberFindForm()" ng-disabled="vm.screenReadOnly"
                             class="btn btn-default" style="line-height: inherit">
@@ -168,7 +171,7 @@
 
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-4">
+        <div class="col-md-6">
             <label class="ng-binding">{{vm.vari[0].INVENTORY_OUT_STATUS}}</label><span ng-if="vm.allowOutStatus()">
                 <font color="red">*</font>
             </span>
@@ -177,6 +180,16 @@
                 ng-model="vm.currentRecord.inventoryOutStatus"
                 ng-disabled="vm.screenReadOnly || vm.inventoryOutStatusDisabled()">
             </select>
+        </div>
+        <div class="col-md-6">
+            <div class="equal-margin">
+                <label >{{vm.vari[0].LOCATION_CODE}}</label>
+                <select class="form-control" id="locationCodeld" ng-class="{'required-field': !vm.inventoryOutStatusDisabled()}"
+                    ng-options="type for type in vm.locationCodeDropDownList"
+                    ng-model="vm.currentRecord.locationCode"
+                    ng-disabled="vm.screenReadOnly || inventoryOutStatusDisabled() || vm.transactionInChecked()">
+                </select>
+            </div>
         </div>
     </div>
     <div class="row" style="margin-top: 20px">
