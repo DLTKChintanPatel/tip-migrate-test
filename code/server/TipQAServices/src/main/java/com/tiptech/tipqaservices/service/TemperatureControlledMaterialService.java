@@ -1,4 +1,4 @@
-// LINT_TAG 21340D14D6DF8FFED8BF0D02C7ADE4019CF0E9F9D8905710D18FD7B6F5DD65D0
+// LINT_TAG C5D1156DD92C844F02D4B12C2CE6881D5167DA7C9A83509F35A5E186C2003D0F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -29,6 +30,8 @@ import com.tiptech.tipqadatamodel.dto.BondingMaterialLabel;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
@@ -54,6 +57,7 @@ import com.tiptech.tipqaservices.dto.TcmExcludedLocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmExcludedLocationCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmHostInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
@@ -66,6 +70,7 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.math3.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -151,6 +156,8 @@ public class TemperatureControlledMaterialService {
     
     @Autowired
     private TCMWORelationsService woRelationService;
+
+    @Autowired QueryService queryService;
 
     public ImSetupListResponseDTO getImSetupRevisionList(BaseRequestDTO req) {
         ImSetupListResponseDTO response = new ImSetupListResponseDTO();
@@ -461,7 +468,12 @@ public class TemperatureControlledMaterialService {
 
                     ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                     transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                    transactionRecord.setToolNum("");
+                    transactionRecord.setStockRoomLocation("");
                     inventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                    inventoryRecord.setToolNum("");
+                    inventoryRecord.setStockRoomLocation("");
+                    inventoryRecord.setLocationCode(req.getLocationCode());
                     transactionSnValue = zNextIdTransactionSn.getNextId();
 
                     transactionSnList.add(zNextIdTransactionSn.getNextId());
@@ -703,8 +715,10 @@ public class TemperatureControlledMaterialService {
         }
         return response;
     }
-
     public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride) throws SQLException {
+        return saveTcmTransactionInRecord(req, canOverride, null);
+    }
+    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride, Session session) throws SQLException {
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
 
@@ -780,7 +794,7 @@ public class TemperatureControlledMaterialService {
                         }
                     } else if(record.getTcmTransaction() != null) {
                         BeanUtils.copyProperties(record.getTcmTransaction(), transactionOutRecord);
-                    } else {
+                    } else if(isNull(req.getCreatingInventory()) || !req.getCreatingInventory()) {
                         continue;
                     }
                     transactionOutRecord.setRoomTemperatureExpirationDate(null);
@@ -816,10 +830,13 @@ public class TemperatureControlledMaterialService {
                             outTime = TimeUnit.MILLISECONDS.toMinutes(transactionRecord.getInDate().getTime() - transactionOutRecord.getOutDate().getTime());
                         }
                         Long remainingRoomMinutes = null;
-                        if(req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)) {
+                        if(!isNullorEmpty(req.getTransactionType()) && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)) {
                             remainingRoomMinutes = record.getRemainingRoomMinutes();
                         } else {
                             remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0L : inventoryRecord.getRemainingRoomMinutes();
+                        }
+                        if (isNull(remainingRoomMinutes)) {
+                            remainingRoomMinutes = 0L;
                         }
                         remainingRoomMinutes = remainingRoomMinutes - outTime;
                         if (remainingRoomMinutes < 0L) {
@@ -828,20 +845,31 @@ public class TemperatureControlledMaterialService {
                         inventoryRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                         transactionRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                     }
+                    if (record.getTransactionIn() != null && record.getTransactionIn() == false) {
+                        transactionOutRecord.setToolNum("");
+                        transactionOutRecord.setStockRoomLocation("");
+                    }
+                    inventoryRecord.setLocationCode("");
                     TcmInventoryHist inventoryHist = new TcmInventoryHist();
 
                     List<Object> saveObjectList = new ArrayList<>();
                     if (!"WorkOrder".equals(req.getTransactionType())) {
                         BeanUtils.copyProperties(inventoryRecord, inventoryHist);
-                        saveObjectList.add(inventoryRecord);
-                        saveObjectList.add(inventoryHist);
+                       saveObjectList.add(inventoryRecord);
+                       saveObjectList.add(inventoryHist);
                     } else {
                         transactionRecord.setWorkOrder(record.getParentWorkOrder());
                     }
 
                     saveObjectList.add(transactionRecord);
-                    saveObjectList.add(transactionOutRecord);
-                    temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+                    if(isNull(req.getCreatingInventory()) || !req.getCreatingInventory()) {
+                        saveObjectList.add(transactionOutRecord);
+                    }
+                    if(session != null) {
+                        temperatureControlledMaterialDAO.saveOrUpdateObjects(session,saveObjectList);
+                    } else {
+                        temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+                    }
                     completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber() + (isNullorEmpty(inventoryRecord.getPartNumber()) ? "": inventoryRecord.getPartNumber()) );
 
                     TcmInventoryHist inventoryHistRecord = tcmInventoryDAO.getTCMInvetoryHistoryRecord(inventoryRecord.getInventoryItemNumber(), inventoryRecord.getBusinessUnit());
@@ -1391,6 +1419,16 @@ public class TemperatureControlledMaterialService {
     public TcmExcludedLocationCodeResponseDTO getExcludedLocationCodeList(TcmExcludedLocationCodeRequestDTO req) {
         TcmExcludedLocationCodeResponseDTO response = new TcmExcludedLocationCodeResponseDTO();
         response.setLocateCodeList(temperatureControlledMaterialDAO.getExcludedLocationCodeList(req.getBusinessUnit(), req.getRevision()));
+        return response;
+    }
+
+    public TcmHostInventoryListResponseDTO getTcmHostInventoryList(QueryRequestDTO req) throws Exception  {
+
+        TcmHostInventoryListResponseDTO response = new TcmHostInventoryListResponseDTO();
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        List<GLotTransactions> hostInvList = temperatureControlledMaterialDAO.getGLotTransactionsList(qOptions, userInfo.getBusinessUnit());
+        response.setTcmHostInventoryList(hostInvList);
+
         return response;
     }
 }

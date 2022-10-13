@@ -1,4 +1,4 @@
-// LINT_TAG 97288DBFBD24A6CC5E230E7595B88EEF5A54637ACF292F21A46694855FBFE9CE
+// LINT_TAG 522B835805446401CFDFB9B0FE77CE1D9937B4A89C1D09BCF1ADB64C66719A38
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -141,7 +141,10 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.LIFE_LIMIT_EXP_DATE, \n");
         sql.append("    TCM_INVENTORY.LIFE_LIMIT_DAYS, \n");
         sql.append("    TCM_INVENTORY.STOCK_ROOM_LOCATION, \n");
-        sql.append("    TCM_INVENTORY.TRANSACTION_SN \n");
+        sql.append("    TCM_INVENTORY.TRANSACTION_SN, \n");
+        sql.append("    TCM_INVENTORY.COOLER_LIFE_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.COOLER_LIFE_WARNING_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.LOCATION_CODE \n");
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -300,6 +303,15 @@ public class TcmInventoryDAO extends BaseDAO{
             inventory.setStockRoomLocation((String)item[55]);
             if(item[56] != null) {
                 inventory.setTransactionSn(((BigDecimal) item[56]).longValue());
+            }
+            if(item[57] != null) {
+                inventory.setCoolerLifeMinutes(((BigDecimal) item[57]).longValue());
+            }
+            if(item[58] != null) {
+                inventory.setCoolerLifeWarningMinutes(((BigDecimal) item[58]).longValue());
+            }
+	        if(item[59] != null) {
+                inventory.setLocationCode((String) item[59]);
             }
             results.add(inventory);
         }
@@ -1005,7 +1017,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.REVISED_BY, ");
         sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
         sql.append("        TCM_TRANSACTION.WORK_ORDER, \n");
-        sql.append("        TCM_TRANSACTION.LOCATION_CODE \n");
+        sql.append("        TCM_TRANSACTION.LOCATION_CODE, \n");
+        sql.append("        TCM_TRANSACTION.STOCK_ROOM_LOCATION \n");
+
 
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
