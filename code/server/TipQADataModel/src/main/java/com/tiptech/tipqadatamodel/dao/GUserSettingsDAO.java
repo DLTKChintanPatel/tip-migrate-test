@@ -83,7 +83,11 @@ public class GUserSettingsDAO extends BaseDAO{
         cr.add(Restrictions.eq("specificName", specificName));
         cr.add(Restrictions.eq("settingType", settingType));
         cr.add(Restrictions.eq("genericName", genericName));
-        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        List<GUserSettings> gUserSettingsList = cr.list();
+        GUserSettings gUserSettings = null;
+        if (gUserSettingsList != null && gUserSettingsList.size() > 0) {
+            gUserSettings = gUserSettingsList.get(0);
+        }
         if (gUserSettings == null) {
             gUserSettings = new GUserSettings();
             gUserSettings.setLoginid(loginId);
