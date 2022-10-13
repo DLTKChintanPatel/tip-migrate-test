@@ -1,4 +1,4 @@
-// LINT_TAG 14CD379380598983A927D77B64C03835B354DC25ABBF5DD4E8E05CC2E56B3294
+// LINT_TAG FF135545BF0F59783E864B245AB5B7E4E6BC8414874AE8602EAA68FF7A6B7757
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2591,6 +2591,7 @@ class tcDetailService {
                             let inValidSnPnCombination = JSON.parse( result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination );
                             let rowIndex = dataGrid.getRowIndexByKey( result.lowerLevelRowValidationResponseDTO.id );
                             let failedRow = thisScope.tcLowerLevelList[rowIndex];
+                            thisScope.failedRow = thisScope.tcLowerLevelList[rowIndex];
                             this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
                             thisScope.isApplyClicked = false;
                         } else {

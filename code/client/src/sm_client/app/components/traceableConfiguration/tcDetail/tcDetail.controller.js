@@ -1,4 +1,4 @@
-// LINT_TAG 29B9FBCC3AF922C9609EF2200578F545FFAFA7EA106C7508D2401629D9A14AAE
+// LINT_TAG D06307EAB87859985690827EE0F4AA83FCDDDF737081D1B190C744BEE5867885
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -148,6 +148,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.uidLowerEnabled = false;
         this.uidUpperEnabled = false;
         this.targetRow = null;
+        this.failedRow = null;
 
         // TWJ-2345
         this.isFromUIConfig = false;
@@ -3302,7 +3303,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickYes () {
-        let selectedRowData = this.getSelectedRow();
+        let selectedRowData = this.failedRow ? this.failedRow : this.getSelectedRow();
 
         if ( this.warningMessageYesNo.includes( this.vari[0].HEAT_CODE ) ) {
             selectedRowData.validateHeatCode = false;
@@ -3328,16 +3329,15 @@ class TcDetailController extends TraceableConfigurationController {
         if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
             selectedRowData.validateReceiverNumber = false;
         }
-        if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID ) ) {
+        if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE ) ) {
             selectedRowData.validateSerialNumber = false;
         }
-
+        this.failedRow = null;
         this.validateRowChanges();
     }
 
     clickNo () {
-        let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
-        let selectedRowData = this.getSelectedRow();
+        let selectedRowData = this.failedRow ? this.failedRow : this.getSelectedRow();
 
         if ( this.warningMessageYesNo.includes( this.vari[0].HEAT_CODE ) ) {
             selectedRowData.heatCode = "";
