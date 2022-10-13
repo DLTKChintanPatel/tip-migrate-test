@@ -1,9 +1,10 @@
-// LINT_TAG A2CDFD24653965A88D35DFDB4F3AF39ED1633C47719F82525B577D1158F2F71B
+// LINT_TAG 34A1236551F952DEF3A32F555230FE273B15F5D471D602E3FB77B5A5CE76EF1A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.dao.TCMWORelationDAO;
+import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoQueryResultDTO;
@@ -66,6 +67,9 @@ public class TCMWORelationsService {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private WOStatusDAO workOrderStatusDAO;
 
     List<String> getBusinessUnits() {
         return businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -296,9 +300,10 @@ public class TCMWORelationsService {
         Session session = factory.openSession();
         try {
             NativeQuery query = session.createNativeQuery(sql.toString());
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameter("rStatus", active ? "A" : "I");
-            query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+            query.setParameterList("businessUnits", businessUnitList);
 
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
@@ -322,6 +327,10 @@ public class TCMWORelationsService {
             result = new ViewAllocationResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
 
             if ((long) results.size() < 1) {
+                GWorkOrders workOrderRecord = workOrderStatusDAO.getWorkOrderStatusRecord(parentWorkOrder, businessUnitList);
+                if (workOrderRecord != null) {
+                    result.setPartNumber(workOrderRecord.getPartNumber());
+                }
                 return result;
             }
 
