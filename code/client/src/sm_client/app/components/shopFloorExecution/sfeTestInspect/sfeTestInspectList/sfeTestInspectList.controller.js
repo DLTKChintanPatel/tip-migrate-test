@@ -1,4 +1,4 @@
-// LINT_TAG 34D5805CB09E9E6279B0C5B5D24BF5DB451EDAD2B1A901AA15623DC4336F0B32
+// LINT_TAG 1FF68913C7F95380E5A13BF2319FF686A76EADF9E0D612D3C6D02C75B6875666
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -370,6 +370,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
                     }
                     angular.element( "#tiClockOnModal" ).modal( "hide" );
                     this.getClockState();
+                    this.updateSfeClockStateForCurrentSelectedOperationStep(this.domain.step, this);
                     if (clockOffPreviousBeforeClockOnCurrent) {
                         this.clockOnOrClockOff(true);
                     } else {
