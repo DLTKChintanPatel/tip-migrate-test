@@ -17,8 +17,13 @@ SELECT
   , I.PLANNER_CODE                PLANNER
   , D.BOM_REVISION                PART_REVISION
   , D.JOB_TYPE                    WORK_ORDER_TYPE
-  , DECODE(D.STATUS_TYPE, 
-      3, 'REL', 'CLS')            WO_STATUS
+  , (CASE D.STATUS_TYPE
+		WHEN 3 THEN 'REL'
+		WHEN 4 THEN 'CMP'
+		WHEN 5 THEN 'CMP'
+		WHEN 7 THEN 'CLS' 
+    ELSE 'UNREL'
+	    END) 	 					  WO_STATUS
   , D.CLASS_CODE                  ACCT_CLASS_CODE
   , IP.ORGANIZATION_CODE          WAREHOUSE
   , PG.PLANNING_GROUP             PLANNING_GROUP

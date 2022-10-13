@@ -29,7 +29,7 @@ SELECT
   (CASE MOH.S_MO_STATUS_CD
       WHEN 'R' THEN 'REL'
       WHEN 'S' THEN 'WIP'
-      WHEN 'C' THEN 'CLS'
+      WHEN 'C' THEN 'CMP'
       WHEN 'L' THEN 'CLS'
 	  --WHEN 'F' THEN 'FRM' Firm Planned is not currently supported
       --WHEN 'P' THEN 'PLD' 	 Planned is not currently supported
