@@ -5814,8 +5814,8 @@ public class ShopFloorService {
         if (request.getOperationStepPk() != 0) {
             operationList = operationList.stream().filter(op -> op.getGWorkOrderOperStepsPk() == request.getOperationStepPk()).collect(Collectors.toList());
         }
-        List<TimeLapseOperationDataForAllBatchesResponseDTO> eventList = new ArrayList<>();
-        HashSet<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys = new HashSet<>();
+        List<TimeLapseOperationDataForAllBatchesResponseDTO> eventList = Collections.synchronizedList(new ArrayList<>());
+        Set<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys = Collections.synchronizedSet(new HashSet<>());
         //List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys = new ArrayList<>();
         List<WorkOrderOperationsResponseDTO> finalOperationList = operationList;
         operationList.parallelStream().forEach(operation -> {
