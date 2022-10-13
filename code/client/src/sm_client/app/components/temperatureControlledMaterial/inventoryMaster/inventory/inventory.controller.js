@@ -1,4 +1,4 @@
-// LINT_TAG 4082F899B4080326FFE568D1E24736315F3A0BC80E6BE919ABA00E1ABA68A2B6
+// LINT_TAG B64AA724154BE1D6A0D1C8C8016045D450799DA51BF225584C7EA5369AF968DE
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -47,7 +47,7 @@ class inventoryController extends InventoryMasterController {
             self.record.containerOpened = 'F';
             self.memoText = '';
             self.memoEdited = false;
-            self.partNumberOnly = false;
+            self.domain.partNumberOnly = false;
             self.record.poReleaseNum = "";
             self.record.receivedBy = this.userData.loginId;
             self.record.inventoryStatus = this.domain.defaultForNewStatus;
@@ -72,7 +72,7 @@ class inventoryController extends InventoryMasterController {
             self.getMemoText();
 
             self.updateQRImage(this.domain.currentSelectedIM);
-            self.partNumberOnly = self.isPartNumberOnly(self);
+            self.domain.partNumberOnly = self.isPartNumberOnly(self);
         }
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
@@ -123,7 +123,7 @@ class inventoryController extends InventoryMasterController {
     handleInventoryRecordChange(event) {
         this.poNumChanged = false;
         if (this.domain.newRecord && !this.domain.copyRecordWIP) {
-            this.partNumberOnly = false;
+            this.domain.partNumberOnly = false;
             this.record = {};
             this.record.containerOpened = 'F';
             this.memoText = '';
@@ -144,7 +144,8 @@ class inventoryController extends InventoryMasterController {
             this.record.initialContainerQty = this.initContainerQtyFromModal;
         } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
             this.generateCopyRecord().then(()=>{
-                this.getNextContainerVal().then(()=>{
+                this.getNextContainerVal(this.record.lotCode, this.record.partNumber).then((container)=>{
+                    this.record.container = container;
                     if (this.domain.numberOfCopies > 1) {
                         this.saveData();
                     }
@@ -159,7 +160,7 @@ class inventoryController extends InventoryMasterController {
             }
             this.loadSideData();
             this.updateQRImage(this.domain.currentSelectedIM);
-            this.partNumberOnly = this.isPartNumberOnly(this);
+            this.domain.partNumberOnly = this.isPartNumberOnly(this);
             this.findStorageLocationOnBlur();
         }
         this.setAttachmentConfig();
@@ -380,20 +381,6 @@ class inventoryController extends InventoryMasterController {
         }
     }
 
-    getNextContainerVal() {
-        let params = {
-            "lotCode":    this.record.lotCode,
-            "partNumber": this.record.partNumber
-        };
-        return this.dataService.getMaxContainerVal(params)
-            .then(data => {
-                this.record.container = '' + (parseInt(data.data.maxContainerValue) + 1);
-            })
-            .catch(() => {
-                this.record.container = '1';
-            });
-    }
-
     setAttachmentConfig() {
         this.inventoryMasterAttachSettings = {
             'isViewOnly':          this.disableEditRecord(),
@@ -503,7 +490,7 @@ class inventoryController extends InventoryMasterController {
                                         angular.element('#containerInput').focus();
                                     } else if (data.data.inventory) {
                                         self.handleLastSavedInventory(self, data.data);
-                                        this.partNumberOnly = this.isPartNumberOnly(this);
+                                        this.domain.partNumberOnly = this.isPartNumberOnly(this);
                                     } else if (data.data.inventoryList && data.data.inventoryList.length > 1) {
                                         self.inventoryList = angular.copy(data.data.inventoryList);
                                         for ( let inventoryItem = 0 ; inventoryItem <  self.inventoryList.length; inventoryItem++) {
@@ -516,7 +503,7 @@ class inventoryController extends InventoryMasterController {
                                         data.data.inventory = self.inventoryList.slice(-1)[0];
                                         this.domain.numberOfCopies = 1;
                                         self.handleLastSavedInventory(self, data.data);
-                                        this.partNumberOnly = this.isPartNumberOnly(this);
+                                        this.domain.partNumberOnly = this.isPartNumberOnly(this);
                                     }
                                 });
                             }
@@ -724,7 +711,7 @@ class inventoryController extends InventoryMasterController {
 
     continueValidateBeforeSave (inventory, resolve, reject) {
         const self = this;
-        if (!inventory.workOrder && !inventory.receiverNumber && !self.partNumberOnly) {
+        if (!inventory.workOrder && !inventory.receiverNumber && !self.domain.partNumberOnly) {
             const poValidationParam = {
                 "poLine":     inventory.poLine,
                 "releaseNum": inventory.poReleaseNum,
@@ -1092,6 +1079,8 @@ class inventoryController extends InventoryMasterController {
             this.record.siteCode = selectedRow.siteCode;
             this.record.partNumber = selectedRow.partNumber;
             this.record.purchasingUom = selectedRow.purchasingUom;
+            this.domain.associatedRecordQty = selectedRow.lotQty;
+            this.domain.risn = selectedRow.risn;
             if (this.record.partNumber) {
                 this.getAdditionalPartData();
             }
@@ -1119,6 +1108,8 @@ class inventoryController extends InventoryMasterController {
                         this.record.siteCode = receiverData.siteCode;
                         this.record.partNumber = receiverData.partNumber;
                         this.record.purchasingUom = receiverData.purchasingUom;
+                        this.domain.associatedRecordQty = receiverData.lotQty;
+                        this.domain.risn = receiverData.risn;
                         if (this.record.partNumber) {
                             this.getAdditionalPartData();
                         }
@@ -1145,6 +1136,7 @@ class inventoryController extends InventoryMasterController {
             this.dataService.getWorkOrder(params).then(data => {
                 if (data.data.workOrder) {
                     this.record.partNumber = data.data.workOrder.partNumber;
+                    this.domain.associatedRecordQty =  data.data.workOrder.orderQty;
                     if (data.data.workOrder.lotCode) {
                         this.record.lotCode = data.data.workOrder.lotCode;
                     }
@@ -1243,6 +1235,7 @@ class inventoryController extends InventoryMasterController {
             this.record.partNumber = selectedRow.partNumber;
             this.record.customerId = selectedRow.customerId;
             this.record.project = selectedRow.project;
+            this.domain.associatedRecordQty = selectedRow.orderQty;
             if (selectedRow.lotCode) {
                 this.record.lotCode = selectedRow.lotCode;
             }

@@ -1,4 +1,4 @@
-// LINT_TAG C79D155A92155C4431342EB8C1F2780BD7652919CA7653511F267E02800F3D60
+// LINT_TAG 8271D80F86C1474A869A3E6E958520DD084A179371EE6498AC7B8D5FA2D9271F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,6 +18,7 @@ import workOrderFindForm from './../../common/workOrderFindForm/workOrderFindFor
 let inventoryMaster = angular.module('app.inventorymaster', [
     'ui.router',
     'ui.bootstrap',
+    'grid',
     inventoryMasterList.name,
     inventory.name,
     messageDialogBox.name,
