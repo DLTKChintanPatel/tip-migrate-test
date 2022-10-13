@@ -1,4 +1,4 @@
-// LINT_TAG 522B835805446401CFDFB9B0FE77CE1D9937B4A89C1D09BCF1ADB64C66719A38
+// LINT_TAG 271BE9494C99CA53F8D0DCF27BC0738303C1553C183DB926FBC66A95E3405792
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -311,10 +311,11 @@ public class TcmInventoryDAO extends BaseDAO{
             if(item[58] != null) {
                 inventory.setCoolerLifeWarningMinutes(((BigDecimal) item[58]).longValue());
             }
-	    if(item[59] != null) {
+	        if(item[59] != null) {
                 inventory.setLocationCode((String) item[59]);
-            if(item[59] != null) {
-                inventory.setInitialContainerQty(((BigDecimal) item[59]).longValue());
+            }
+            if(item[60] != null) {
+                inventory.setInitialContainerQty(((BigDecimal) item[60]).longValue());
             }
             results.add(inventory);
         }
