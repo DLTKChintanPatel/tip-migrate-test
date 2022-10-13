@@ -716,7 +716,7 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
-                            <input type="text" validate-number min="1" id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
+                            <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
@@ -3533,7 +3533,7 @@
                         <label >{{vm.vari[0].WORKING_QUANTITY}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" validate-number min="1" class="form-control" ng-model="vm.domain.nonSerializedWorkingQty">
+                        <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" class="form-control" ng-model="vm.domain.nonSerializedWorkingQty">
                     </div>
                 </div>
             </div>

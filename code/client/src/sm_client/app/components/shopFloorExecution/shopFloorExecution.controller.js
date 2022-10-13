@@ -1,4 +1,4 @@
-// LINT_TAG 3DC22783AC6F44880E3538D4225E0107CF6231A8456251BD8616C1350685BF97
+// LINT_TAG 879E101EE9B30CC6E6A4640EC5C069A4A418A8AD7302F605FF4B37F54E7153F7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -913,7 +913,8 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info("qeQueryBegin");
 
         if (this.domain.customElementsUpdated || this.domain.isBatchRecordEdited) {
-            angular.element('#sfe_list').trigger('click');
+            let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
+            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         this.setQuickQueryEntry(true);
@@ -14385,6 +14386,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (openSerialModal) {
             this.domain.isAllocateSerialModalOpenFromAddButton = true;
+            if (isFromSfeInstruction) {
+                this.domain.isFromSfeInstruction = true;
+            }
             this.selectSerialClicked();
         }
     }
@@ -21483,9 +21487,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     serialNumberCompletionModalClickCancel() {
-        if (this.domain.isAllocateSerialModalOpenFromAddButton === true) {
+        if (this.domain.isAllocateSerialModalOpenFromAddButton) {
             this.domain.isAllocateSerialModalOpenFromAddButton = false;
-            this.cancelCustomElementsData(this.domain.selectedGroupManagementWoTabListingRow, this.domain.customElementsAssociatedToTheGroupOp);
+            if (this.domain.isFromSfeInstruction) {
+                this.domain.isFromSfeInstruction = false;
+                this.scope.$broadcast('BATCH_RECORD_CANCELED');
+            } else {
+                this.cancelCustomElementsData(this.domain.selectedGroupManagementWoTabListingRow, this.domain.customElementsAssociatedToTheGroupOp);
+            }
         }
     }
 }
