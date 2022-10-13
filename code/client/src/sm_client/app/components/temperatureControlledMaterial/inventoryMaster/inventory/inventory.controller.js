@@ -1,4 +1,4 @@
-// LINT_TAG 4082F899B4080326FFE568D1E24736315F3A0BC80E6BE919ABA00E1ABA68A2B6
+// LINT_TAG AD0ABDE9E08BA1179F65101E0B5AE0B56C8E99A9B0EB7EA7B3E95F798B48EB45
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -690,7 +690,7 @@ class inventoryController extends InventoryMasterController {
                     resolve({ "warningMessage": "ENTER_PART_NUMBER", "data": false, "focusElement": '#partNumberInput' });
                 } else if (!Number.isInteger(inventory.initialContainerQty)) {
                     if (inventory.initialContainerQty == null) {
-                        resolve({ "warningMessage": "INITIAL_CONTAINER_QTY_BLANK", "data": false, "focusElement": '#initContainerQty' });
+                        resolve({ "warningMessage": "ENTER_INITIAL_CONTAINER_QTY", "data": false, "focusElement": '#initContainerQty' });
                     } else {
                         resolve({ "warningMessage": "INVALID_NUMERIC_FORMAT", "data": false, "focusElement": '#initContainerQty' });
                     }
