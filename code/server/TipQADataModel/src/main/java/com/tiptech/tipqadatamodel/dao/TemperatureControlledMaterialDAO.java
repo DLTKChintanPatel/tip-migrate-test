@@ -1,6 +1,7 @@
-// LINT_TAG B13444001DD398BAF140816FFE8F091CBA9927BCD48643F7BD32E61DF91B00FD
+// LINT_TAG 570008D9AFD5FDB51C88AEC32672C6B4173656EF03663CC52D997B823CB0D558
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
@@ -10,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.dto.AvailableMaterialRecordDTO;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmFilteredWorkOrderBomDTO;
@@ -27,9 +29,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Repository(value = "TemperatureControlledMaterialDAO")
@@ -680,5 +685,92 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
        List<TcmExcludedLocationCode> resultList = (List<TcmExcludedLocationCode>)ca.list();
        List<String> locateCodeList = resultList.stream().map(item -> item.getLocateCode()).collect(Collectors.toList());
        return locateCodeList;
+   }
+
+   public List<GLotTransactions> getGLotTransactionsList(QueryOptionsDTO qOptions, String businessUnit) {
+           List<GLotTransactions> queryList  = new ArrayList<>();
+           Session session = sessionFactory.getCurrentSession();
+
+           StringBuilder sql = new StringBuilder(1024);
+
+           sql.append("SELECT G_LOT_TRANSACTIONS.G_LOT_TRANSACTIONS_PK, \n");
+           sql.append("G_LOT_TRANSACTIONS.HOST_ORGANIZATION, \n");
+           sql.append("G_LOT_TRANSACTIONS.BUSINESS_UNIT, \n");
+           sql.append("G_LOT_TRANSACTIONS.WAREHOUSE, \n");
+           sql.append("G_LOT_TRANSACTIONS.PART_NUMBER, \n");
+           sql.append("G_LOT_TRANSACTIONS.PART_DESC, \n");
+           sql.append("G_LOT_TRANSACTIONS.UNIT_OF_MEASURE, \n");
+           sql.append("G_LOT_TRANSACTIONS.PART_REVISION, \n");
+           sql.append("G_LOT_TRANSACTIONS.LOCATOR_ID, \n");
+           sql.append("G_LOT_TRANSACTIONS.LOCATION_DESCRIPTION, \n");
+           sql.append("G_LOT_TRANSACTIONS.ROW, \n");
+           sql.append("G_LOT_TRANSACTIONS.RACK, \n");
+           sql.append("G_LOT_TRANSACTIONS.PROJECT_ID, \n");
+           sql.append("G_LOT_TRANSACTIONS.LOCATOR, \n");
+           sql.append("G_LOT_TRANSACTIONS.LOT_NUMBER, \n");
+           sql.append("G_LOT_TRANSACTIONS.EXPIRATION_DATE, \n");
+           sql.append("G_LOT_TRANSACTIONS.PLANNING_GROUP, \n");
+           sql.append("G_LOT_TRANSACTIONS.TRANSACTION_QUANTITY, \n");
+           sql.append("G_LOT_TRANSACTIONS.HOST_LAST_IMPORT_DATE, \n");
+           sql.append("G_LOT_TRANSACTIONS.INV_ABREV, \n");
+           sql.append("G_LOT_TRANSACTIONS.RAW_INV, \n");
+           sql.append("G_LOT_TRANSACTIONS.SUB_INV, \n");
+           sql.append("G_LOT_TRANSACTIONS.COM_STOCK_INV, \n");
+           sql.append("G_LOT_TRANSACTIONS.COMMON_STOCK_FL \n");
+           sql.append("FROM G_LOT_TRANSACTIONS \n");
+           sql.append("WHERE G_LOT_TRANSACTIONS.BUSINESS_UNIT = :busUnit  \n");
+
+           for ( String crit : qOptions.getCriteria() ) {
+               sql.append(crit);
+               sql.append("\n");
+           }
+
+          NativeQuery query = session.createNativeQuery(sql.toString());
+          query.setParameter("busUnit", businessUnit);
+
+          Map<String, List> vars = qOptions.getLists();
+
+          for ( String key : vars.keySet() ) {
+           query.setParameterList(key, vars.get(key));
+          }
+
+          Map<String, Date> dates = qOptions.getDates();
+          for ( String key : dates.keySet() ) {
+           query.setParameter(key, dates.get(key));
+          }
+
+          List<Object[]> gLotTransList = query.list();
+
+          for(Object item[] : gLotTransList) {
+            GLotTransactions gLotTransaction = new GLotTransactions();
+            gLotTransaction.setgLotTransactionsPk(((BigDecimal) item[0]).longValue());
+            gLotTransaction.setHostOrganization((String) item[1]);
+            gLotTransaction.setBusinessUnit((String) item[2]);
+            gLotTransaction.setWarehouse((String) item[3]);
+            gLotTransaction.setPartNumber((String) item[4]);
+            gLotTransaction.setPartDesc((String) item[5]);
+            gLotTransaction.setUnitOfMeasure((String) item[6]);
+            gLotTransaction.setPartRevision((String) item[7]);
+            gLotTransaction.setLocatorId((String) item[8]);
+            gLotTransaction.setLocationDescription((String) item[9]);
+            gLotTransaction.setRow((String) item[10]);
+            gLotTransaction.setRack((String) item[11]);
+            gLotTransaction.setProjectId((item[12] != null ? ((BigDecimal) item[12]).longValue() : null));
+            gLotTransaction.setLocator((String) item[13]);
+            gLotTransaction.setLotNumber((String) item[14]);
+            gLotTransaction.setExpirationDate((Date) item[15]);
+            gLotTransaction.setPlanningGroup((String) item[16]);
+            gLotTransaction.setTransactionQuantity((BigDecimal) item[17]);
+            gLotTransaction.setHostLastImportDate((Date) item[18]);
+            gLotTransaction.setInvAbbr((String) item[19]);
+            gLotTransaction.setRawInv((String) item[20]);
+            gLotTransaction.setSubInv((String) item[21]);
+            gLotTransaction.setComStockInv((String) item[22]);
+            gLotTransaction.setCommonStockFl((String) item[23]);
+
+            queryList.add(gLotTransaction);
+       }
+
+       return queryList;
    }
 }
