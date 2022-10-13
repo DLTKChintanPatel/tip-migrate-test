@@ -1,4 +1,4 @@
-// LINT_TAG 934EFFE28740DB9745D7E4ACEBE27BDAD95849A3089C5730A8EB01B80DAF05AA
+// LINT_TAG 5742F19141E015F3BF4A9EBD38218E0C4FBD704D2C561782DB542CC97B2B8541
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -143,7 +143,6 @@ class serialNumAssignmentsTransactionsController extends SerialNumAssignmentsCon
                     this.warningMessage = data.message;
                     angular.element("#warningMessTraceEleTransactQueryModal").modal("show");
                 } else {
-                    this.convertDBValueToWOStatusForRecords(data.traceElementTransactionsList, workOrderStatus);
                     this.transGridData = data.traceElementTransactionsList || [];
                     this.activateList();
                 }

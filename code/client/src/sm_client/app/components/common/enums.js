@@ -1,4 +1,4 @@
-// LINT_TAG 7DBEC3A9EF851F2B72EB7637601CE7F4E7EB9DBB0A52C5DEA8047250280141CF
+// LINT_TAG 7D32C2FA5D2DA79A6B3255EA5F9F34F96F7FAE1C3569C63FFAEF24990D17382B
 'use strict';
 
 class Enums {
@@ -393,11 +393,11 @@ class Enums {
             },
             {
                 "key":     "CLS",
-                "display": "Closed"
+                "display": "Cancelled"
             },
             {
                 "key":     "CMP",
-                "display": "Completed"
+                "display": "Complete"
             }
         ];
 
@@ -416,11 +416,11 @@ class Enums {
             },
             {
                 "key":     "CLS",
-                "display": "Closed"
+                "display": "Cancelled"
             },
             {
                 "key":     "CMP",
-                "display": "Completed"
+                "display": "Complete"
             }
         ];
 

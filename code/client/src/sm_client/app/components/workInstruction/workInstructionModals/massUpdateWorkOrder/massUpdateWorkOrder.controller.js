@@ -1,4 +1,4 @@
-// LINT_TAG A74B52A921D54B38F91C79807F0EB0D20D417BC8684B1227395952B6D759B30A
+// LINT_TAG 6D2CF6C2EC233D145EC12449C164F2FB0B590CFD59B967A4C3C1636A8CFB2628
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -365,10 +365,25 @@ class MassUpdateWorkOrderController {
             "caption":      lang.ORDER_QTY,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'workOrderStatus',
-            "caption":      lang.WO_STATUS,
-            "allowEditing": false
+            "alignment":          'center',
+            "dataField":          'workOrderStatus',
+            "caption":            lang.WO_STATUS,
+            "allowEditing":       false,
+            //This function will be reformed to a util in migration time
+            "calculateCellValue": function (data) {
+                switch (data.workOrderStatus) {
+                    case "REL":
+                        return "Released";
+                    case "WIP":
+                        return "Started";
+                    case "CMP":
+                        return "Completed";
+                    case "CLS":
+                        return "Cancelled";
+                    default:
+                        return "";
+                }
+            },
         }, {
             "alignment":    'center',
             "dataField":    'project',

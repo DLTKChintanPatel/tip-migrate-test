@@ -1,4 +1,4 @@
-// LINT_TAG 97B1A9E7198CE689B1317E308D6DFDEE933B7A2A618330C2B90271BD1FFFAC45
+// LINT_TAG 947AEBF507E88145E013235A2FABF55F981B5CE3CEF9E6CD845264977170805
 /**
  * Base controller class
  */
@@ -3309,7 +3309,7 @@ class ComponentController {
     }
 
     checkWorkOrderCancelled(workOrder) {
-        return this.objectIsEmpty(workOrder) || (workOrder.workOrderStatus == "CLS" && !this.isNullOrEmpty(workOrder.hostMrpType));
+        return this.objectIsEmpty(workOrder) || workOrder.workOrderStatus == "CLS";
     }
 
     convertDBValueToWOStatus(workOrderStatus) {
@@ -3340,14 +3340,6 @@ class ComponentController {
             default:
                 return "";
         }
-    }
-
-    convertDBValueToWOStatusForRecords(recordList, statusInstance) {
-        let status;
-        lodash.forEach(recordList, (record) => {
-            status = lodash.get(record, statusInstance, "");
-            lodash.set(record, statusInstance, "");
-        });
     }
 }
 

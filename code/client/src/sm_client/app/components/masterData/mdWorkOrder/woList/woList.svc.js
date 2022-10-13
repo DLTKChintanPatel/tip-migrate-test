@@ -1,4 +1,4 @@
-// LINT_TAG 9BB7965F54A607656CD069E42607E54BB5BD4C7F65A4F942B24518DFC9FE09D5
+// LINT_TAG 4A9AC93EE0638898F34FEE268CAC49E6041749D746CF010BC7550873458E76E5
 'use strict';
 
 class woListService {
@@ -29,9 +29,25 @@ class woListService {
                 "caption":   lang.ORDER_QTY
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrderStatus',
-                "caption":   lang.WO_STATUS
+                "alignment":          'center',
+                "dataField":          'workOrderStatus',
+                "caption":            lang.WO_STATUS,
+                //This function will be reformed to a util in migration time
+                "calculateCellValue": function (data) {
+                    switch (data.workOrderStatus) {
+                        case "REL":
+                            return "Released";
+                        case "WIP":
+                            return "Started";
+                        case "CMP":
+                            return "Completed";
+                        case "CLS":
+                            return "Cancelled";
+                        default:
+                            return "";
+                    }
+                },
+
             },
             {
                 "alignment": 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 45CCE6A00BF6AA98E8EEF432866A67B0A734C053DF6F0945FE9B65D50D997C42
+// LINT_TAG 182E5BD7731BD7757154E25D1E1B416647102E8CF20F644A57DF71055B0CDC3B
 'use strict';
 import $log from 'hlog';
 
@@ -266,9 +266,24 @@ class traceableElementTransactionsListService {
                 "caption":   lang.WORK_ORDER_DATE_COMPLETION_SCHEDULED
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrderStatus',
-                "caption":   lang.WORK_ORDER_STATUS
+                "alignment":          'center',
+                "dataField":          'workOrderStatus',
+                "caption":            lang.WORK_ORDER_STATUS,
+                //This function will be reformed to a util in migration time
+                "calculateCellValue": function (data) {
+                    switch (data.workOrderStatus) {
+                        case "REL":
+                            return "Released";
+                        case "WIP":
+                            return "Started";
+                        case "CMP":
+                            return "Completed";
+                        case "CLS":
+                            return "Cancelled";
+                        default:
+                            return "";
+                    }
+                },
             },
             {
                 "alignment": 'center',

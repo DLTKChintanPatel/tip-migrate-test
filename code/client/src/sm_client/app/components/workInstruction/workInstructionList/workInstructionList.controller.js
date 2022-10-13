@@ -1,4 +1,4 @@
-// LINT_TAG 245068421D37AF4D1853E963FEFDDA2307257CE106DEA35A2A8EED2FBC54B0DC
+// LINT_TAG 7DB8EE36BC62FD08F2ABB145669EA376184CBE1DFF9386AC530088776022CBD2
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -426,9 +426,24 @@ class WorkInstructionListController extends WorkInstructionController {
                 "caption":   lang.ORDER_QTY
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrderStatus',
-                "caption":   lang.WO_STATUS
+                "alignment":          'center',
+                "dataField":          'workOrderStatus',
+                "caption":            lang.WO_STATUS,
+                //This function will be reformed to a util in migration time
+                "calculateCellValue": function (data) {
+                    switch (data.workOrderStatus) {
+                        case "REL":
+                            return "Released";
+                        case "WIP":
+                            return "Started";
+                        case "CMP":
+                            return "Completed";
+                        case "CLS":
+                            return "Cancelled";
+                        default:
+                            return "";
+                    }
+                },
             },
             {
                 "alignment": 'center',

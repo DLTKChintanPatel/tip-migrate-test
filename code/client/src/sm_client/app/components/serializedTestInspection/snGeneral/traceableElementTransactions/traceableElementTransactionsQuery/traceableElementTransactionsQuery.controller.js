@@ -1,4 +1,4 @@
-// LINT_TAG 75336111AD767A047D130F382E2B257F56490018F94049B1C554FF6300AA81AC
+// LINT_TAG 4B1D700FF226341DF03CA1D7BE9D9F52C91C91EF99BE19C462EB375A1F8BF621
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -237,7 +237,6 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             } else {
                 this.domain.clear();
                 this.domain.gridSettings = {};
-                this.convertDBValueToWOStatusForRecords(data.traceElementTransactionsList, workOrderStatus);
                 this.domain.traceElementTransactionsListFromDb = data.traceElementTransactionsList || [];
                 this.domain.selectedGridRow = null;
                 this.domain.transDataGridResults = null;

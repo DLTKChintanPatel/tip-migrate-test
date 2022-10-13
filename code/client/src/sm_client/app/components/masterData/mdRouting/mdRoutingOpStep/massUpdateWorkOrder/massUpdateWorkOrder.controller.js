@@ -1,17 +1,15 @@
-// LINT_TAG 24891DE51D52DE97F5A09815F2584AEB0EAAD7B2F45ECFEE33ED653F60E33795
+// LINT_TAG 25F06A891CA947B387C858E24D2A64E92FFB6910487FB4693873CC2AECEC5973
 'use strict';
 import GridController from '../../../../grid/grid.controller';
 import {
     getGridInstance
 } from '../../../../grid/grid.controller';
 import Enums from "../../../../common/enums";
-import ComponentController, { getDefaultHtmlEditorConfig } from "../../../../components.controller";
 
 let childScope = {};
 let parentScope = {};
-class MassUpdateWorkOrderController extends ComponentController {
-    constructor($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService, $q) {
-        super( "SfeRoutingMassUpdateWorkOrder", dataService, $state, $q, $scope, null );
+class MassUpdateWorkOrderController {
+    constructor($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService) {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -164,7 +162,6 @@ class MassUpdateWorkOrderController extends ComponentController {
                     this.upperGridData = data.workOrderList.map(row => {
                         row.selected = false;
                         row.updated = false;
-                        row.workOrderStatus = this.convertDBValueToWOStatus(row.workOrderStatus);
                         return row;
                     }).sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
                     this.lowerGridData = [];
@@ -318,10 +315,25 @@ class MassUpdateWorkOrderController extends ComponentController {
             "caption":      lang.ORDER_QTY,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'workOrderStatus',
-            "caption":      lang.WO_STATUS,
-            "allowEditing": false
+            "alignment":          'center',
+            "dataField":          'workOrderStatus',
+            "caption":            lang.WO_STATUS,
+            "allowEditing":       false,
+            //This function will be reformed to a util in migration time
+            "calculateCellValue": function (data) {
+                switch (data.workOrderStatus) {
+                    case "REL":
+                        return "Released";
+                    case "WIP":
+                        return "Started";
+                    case "CMP":
+                        return "Completed";
+                    case "CLS":
+                        return "Cancelled";
+                    default:
+                        return "";
+                }
+            },
         }, {
             "alignment":    'center',
             "dataField":    'project',
@@ -520,7 +532,6 @@ class MassUpdateWorkOrderController extends ComponentController {
 
     applyUpdates() {
         let selectedRows = this.upperGridData.filter(row => row.selected == true);
-        this.convertDBValueToWOStatusForRecords(selectedRows, workOrderStatus);
         let params = {
             "workOrderList":   selectedRows,
             "routeCode":       this.routeCode,
