@@ -1,4 +1,4 @@
-// LINT_TAG 485AB1DE1375FBD5E0690101D2DBD624BC2194D2AA20DE0F9D1AA109DBD0B722
+// LINT_TAG 5F874D2321A5275F5AA79A65570ED3C329CA6BF62F10D293CD888398C21DFF5C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5638,7 +5638,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.getUserPreference().then(() => {
                         if (this.ClockOffCompletingSFEOP) {
                             this.getClockState().then(() => {
-                                if (this.clockOnActive && data.data.isStepComplete == true) {
+                                if (this.clockOnActive && data.data.isStepComplete == true && this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
                                     // if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
                                     this.domain.offClockOffWarn = true;
                                     this.clockOff(!this.objectIsEmpty(groupManagementInfo)).then(() => {
@@ -6265,7 +6265,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     clockOffWitness() {
         let self = this;
-        if (this.witnessClockState && this.witnessClockState.transactType == 'I' && this.isWitnessClockStateCurrentOp()) {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T"
+                && this.witnessClockState && this.witnessClockState.transactType == 'I' && this.isWitnessClockStateCurrentOp()) {
             runClockOff(this.witnessLoginId, this.domain, this).then(result => {
                 if (result.loggedOff) {
                     self.getClockState(self.witnessLoginId);

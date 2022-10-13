@@ -1,4 +1,4 @@
-// LINT_TAG F3922B41AD63D7CEDC62CBD341D88987DB8FE53715EF8C23A72D5EE7B1A34D10
+// LINT_TAG 5943F3ADF38FD10C5FAA45B1FC0AE0252357C1494DFD57D05EF8BA54A8705EC0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -765,20 +765,22 @@ class TcListController extends TraceableConfigurationController {
                 if (event && this.domain.isShopFloorTc &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
-                    this.doExtendChecks = true;
-                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        if (result.lessSerialValidationFailed) {
-                            return;
-                        }
-                        this.alreadyWarnedForClockOn = true;
-                        if ( result.clockedOn ) {
-                            this.getClockState();
-                        }
-                        this.$timeout(() => {
-                            this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
-                        }, 100);
-                    });
-                    event.preventDefault();
+                    if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+                        this.doExtendChecks = true;
+                        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                            if (result.lessSerialValidationFailed) {
+                                return;
+                            }
+                            this.alreadyWarnedForClockOn = true;
+                            if ( result.clockedOn ) {
+                                this.getClockState();
+                            }
+                            this.$timeout(() => {
+                                this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                            }, 100);
+                        });
+                        event.preventDefault();
+                    }
                     break;
                 } else {
                     super.cleanup();

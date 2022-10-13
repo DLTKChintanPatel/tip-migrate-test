@@ -1,4 +1,4 @@
-// LINT_TAG B3E52D35BAE8660182271573492F37D9A310B9C089AF151CB9E5949F004C8AFD
+// LINT_TAG A911E581E30FB36DC44597730EF9BBFEC3A5E732917856A41FED9800B4852769
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11211,6 +11211,10 @@ class DataService {
 
     validateOperationCodeForGroupCreation(params) {
         return this.doPut('sf/validateOperationCodeForGroupCreation', params);
+    }
+
+    getHostInventoryList(params) {
+        return this.doPut('tcm/getHostInventoryList', params);
     }
 
     static factory($q, $http, restService) {

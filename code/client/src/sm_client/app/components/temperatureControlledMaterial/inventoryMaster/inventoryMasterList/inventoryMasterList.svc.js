@@ -1,4 +1,4 @@
-// LINT_TAG 5D234DAE6DEE87F6413FA7BFF51142EEABA4EDEFD3CE28F41A4DED7179FB1D43
+// LINT_TAG BA78BEF8F3B7DFD747981E713F9CBC77A0EFDC9D7AF94DACFB9FD40E420320AD
 'use strict';
 
 class inventoryMasterListService {
@@ -225,6 +225,18 @@ class inventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'coolerLifeWarningMinutes',
                 "caption":   lang.COOLER_LIFE_WARNING_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "dataType":  'string',
+                "caption":   lang.LOCATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stockRoomLocation',
+                "dataType":  'string',
+                "caption":   lang.STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
