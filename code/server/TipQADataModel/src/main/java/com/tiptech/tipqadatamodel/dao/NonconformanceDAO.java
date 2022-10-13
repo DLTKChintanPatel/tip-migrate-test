@@ -6417,6 +6417,17 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
 
+    public List<Nonconform> getNonconformListByWorkorder(List<String> businessUnits, String workOrder, String partNumber, long stepOrder) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncPn", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+
+        return queryList(Nonconform.class, conditions, session);
+    }
     public List<NcSerialList> getNcSerialList(List<String> busUnitList, String partNumber, String serialNumber){
         StringBuilder sql = new StringBuilder(512);
 
