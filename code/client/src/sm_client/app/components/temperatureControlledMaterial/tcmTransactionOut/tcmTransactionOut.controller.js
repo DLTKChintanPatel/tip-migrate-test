@@ -1,4 +1,4 @@
-// LINT_TAG CB03D968BDDDD54F7F8659FC025CFDB783CF0B286C4BB99874AB6B8F2484B2CE
+// LINT_TAG E37675D230E00099CC9D41E47C58174C509DA0E6DE568A230819BAC262EA7206
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -73,7 +73,8 @@ class TcmTransactionOutController extends ComponentController {
         this.currentSelectedAvailableMaterialRecord = {};
         this.availableMaterialList = [];
         this.availableMaterialAvailableQty = 0;
-        this.getLocationCodesList();
+        this.getLocationCodesDropDownList();
+        this.currentRecord.locationCode = "";
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         this.domain.supplierRestricted = this.domain.supplierRestrictionObj.supplierRestricted;
 
@@ -340,13 +341,15 @@ class TcmTransactionOutController extends ComponentController {
         return this.tcmSetup && this.tcmSetup.locateCodeValidate === 'V';
     }
 
-    getLocationCodesList () {
+    getLocationCodesDropDownList () {
         let params = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   "IM",
         };
         this.dataService.getLocationList(params).then(data => {
             if ( data.data.locationCodesList && data.data.locationCodesList.length > 0 ) {
-                this.locationCodesList = data.data.locationCodesList;
+                this.locationCodeDropDownList = data.data.locationCodesList.map(locationCode => locationCode.locateCode);
+                this.locationCodeDropDownList.unshift("");
             }
         });
     }
@@ -359,27 +362,17 @@ class TcmTransactionOutController extends ComponentController {
                     return;
                 }
 
-                if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'N' && !this.currentRecord.locationCode) {
-                    resolve(true);
-                    return;
-                }
-
-                let locationCodeExists = false;
-                if (this.locationCodesList && this.locationCodesList.length > 0) {
-                    let filteredLocationCode = this.locationCodesList.filter(value => value.locateCode == this.currentRecord.locationCode)[0];
-                    if (filteredLocationCode && filteredLocationCode.locateCode) {
-                        locationCodeExists = true;
-                    }
-                }
-
-                if (!locationCodeExists) {
-                    if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'L') {
+                if (this.isNullOrEmpty(this.currentRecord.locationCode)) {
+                    if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'N') {
+                        resolve(true);
+                        return;
+                    } else if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'L') {
                         this.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 resolve(true);
                             } else {
                                 this.$timeout(() => {
-                                    $('#locationCode').focus();
+                                    $('#locationCodeld').focus();
                                     resolve(false);
                                 }, 100);
                             }
@@ -387,7 +380,7 @@ class TcmTransactionOutController extends ComponentController {
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.$timeout(() => {
-                                $('#locationCode').focus();
+                                $('#locationCodeld').focus();
                                 resolve(false);
                             }, 100);
                         });

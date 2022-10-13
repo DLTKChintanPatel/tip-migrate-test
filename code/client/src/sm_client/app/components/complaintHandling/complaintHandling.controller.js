@@ -1,4 +1,4 @@
-// LINT_TAG 2EF2B4C7642DDA720A9DF020A52359C1129F5D668E73F62EC259AE0414751CF6
+// LINT_TAG 27217DF41274177501CBCACEA7AE3DC9F62069D4302F7A8247278E4AF6BA7F55
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1403,14 +1403,18 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     checkClockOn() {
-        this.doExtendChecks = true;
-        runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
-            $log.info("checkClockOn: ", result.clockedOn);
-            if (result.clockedOn) {
-                this.getClockState();
-            }
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            this.doExtendChecks = true;
+            runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                $log.info("checkClockOn: ", result.clockedOn);
+                if (result.clockedOn) {
+                    this.getClockState();
+                }
+                this.chTypeSelectCreate();
+            });
+        } else {
             this.chTypeSelectCreate();
-        });
+        }
     }
 
     getClockState() {
