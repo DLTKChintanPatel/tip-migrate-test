@@ -1,4 +1,4 @@
-// LINT_TAG 180374AA572C944FC1785899C8C7DDA1788BE34DEBBDE3E4B631142A8136A2FD
+// LINT_TAG 1AA9A03CBB69148BF120472D7BBE3112A37CFA5FD9018487BC00A79069F58C52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,6 +99,7 @@ public class TcmInventory extends DomainBase {
     private String partDesc;
     private String supplierName;
     private String locationCode;
+    private Long receiverQuantity;
 
     public TcmInventory() {
     }
@@ -577,5 +578,13 @@ public class TcmInventory extends DomainBase {
 
     public void setLocationCode(String locationCode) {
         this.locationCode = locationCode;
+    }
+
+    public Long getReceiverQuantity() {
+        return receiverQuantity;
+    }
+
+    public void setReceiverQuantity(Long receiverQuantity) {
+        this.receiverQuantity = receiverQuantity;
     }
 }

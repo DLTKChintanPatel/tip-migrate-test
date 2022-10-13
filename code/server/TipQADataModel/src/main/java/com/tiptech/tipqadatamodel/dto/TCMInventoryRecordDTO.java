@@ -1,4 +1,4 @@
-// LINT_TAG F2186B0B08E412A950CDDB5631CAD0A111348796CAD223724D8101331D134890
+// LINT_TAG B736E36B7A1E830B42323B65E4628C5E4D98AFF903CBB2DCDB55D40B2760A481
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private String itemMasterUmo;
     private String purchasingUom;
     private BigDecimal receiverQuantity;
+    private Long risn;
 
     public TCMInventoryRecordDTO() {
     }
@@ -680,5 +681,13 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setReceiverQuantity(BigDecimal receiverQuantity) {
         this.receiverQuantity = receiverQuantity;
+    }
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
     }
 }

@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 10/11/2022
+       date: 10/14/2022
    versions: 10.0.0.17
       issue: TWJ-7692
        desc: Add INITIAL_CONTAINER_QTY column to TCM_INVENTORY
@@ -13,7 +13,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o221011a';
+  filename := 'o221014a';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
@@ -27,7 +27,7 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ---------------------------------------------------------------------- 
     BEGIN
-    Execute Immediate 'ALTER TABLE TCM_INVENTORY ADD INITIAL_CONTAINER_QTY NUMERIC(10, 0)';
+    Execute Immediate 'ALTER TABLE TCM_INVENTORY ADD INITIAL_CONTAINER_QTY NUMERIC(10, 0) DEFAULT 1';
     EXCEPTION
     WHEN column_exists THEN
         NULL;

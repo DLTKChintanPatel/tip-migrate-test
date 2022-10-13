@@ -1,4 +1,4 @@
-// LINT_TAG E4D63F2357B9EE26DDF51BE5071F7D180E1E55CF074DC79E18E1C987BE7C35CE
+// LINT_TAG 9F5C0DEF2C9D653D6930FCCE272F32C89254BF8689EEEB0181D66C76555AAF9C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -148,7 +148,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.INITIAL_CONTAINER_QTY, \n");
         sql.append("    G_ITEM_MASTER.UNIT_OF_MEASURE, \n");
         sql.append("    RI_RECORD.PURCHASING_UOM, \n");
-        sql.append("    RI_TRANSACT.QTY_SN \n");
+        sql.append("    RI_TRANSACT.QTY_SN, \n");
+        sql.append("    RI_RECORD.RISN \n");
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -171,8 +172,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER.G_ITEM_MASTER_PK = G_ITEM_MASTER_EXT.G_ITEM_MASTER_PK \n");
         sql.append("LEFT JOIN TCM_INV_STAT ON TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT IN ( :buList ) \n");
-        sql.append("LEFT JOIN RI_RECORD ON RI_RECORD.RECEIVER_NUM = TCM_INVENTORY.RECEIVER_NUMBER AND RI_RECORD.BUSINESS_UNIT IN ( :buList ) \n");
-        sql.append("LEFT JOIN RI_TRANSACT ON RI_TRANSACT.RECEIVER_NUM = TCM_INVENTORY.RECEIVER_NUMBER AND RI_TRANSACT.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN RI_RECORD ON RI_RECORD.RECEIVER_NUM = TCM_INVENTORY.RECEIVER_NUMBER AND RI_RECORD.BUSINESS_UNIT  = TCM_INVENTORY.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN RI_TRANSACT ON RI_TRANSACT.RECEIVER_NUM = TCM_INVENTORY.RECEIVER_NUMBER AND RI_TRANSACT.INVENTORY_ITEM_NUMBER  = TCM_INVENTORY.INVENTORY_ITEM_NUMBER \n");
+        sql.append(" AND RI_TRANSACT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
 
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -326,6 +328,9 @@ public class TcmInventoryDAO extends BaseDAO{
             inventory.setPurchasingUom((String) item[62]);
             if(item[63] != null) {
                 inventory.setReceiverQuantity((BigDecimal) item[63]);
+            }
+            if(item[64] != null) {
+                inventory.setRisn(((BigDecimal)item[64]).longValue());
             }
             results.add(inventory);
         }
