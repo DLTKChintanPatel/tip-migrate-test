@@ -1,4 +1,4 @@
-// LINT_TAG 1FF68913C7F95380E5A13BF2319FF686A76EADF9E0D612D3C6D02C75B6875666
+// LINT_TAG D0762852A4632326B8A44D626C80A66E5AB1245AE862A5B29438B63D7A3E19A1
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -205,7 +205,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
                     this.createTestInspect();
                 }
             }
-        } else {
+        } else if (this.validateLessSerialNumerOnWorkOrder()) {
             this.createTestInspect();
         }
     }
