@@ -5850,13 +5850,15 @@ public class ShopFloorService {
                                 .findFirst()
                                 .orElse(null);
 
-                            if (dateTimeOperation != null && !"W".equals(dateTimeOperation.getOperationStatus()) && timeLapseOperationData.getCompletionDate() != null && endDate == null) {
+                        if (dateTimeOperation != null && !"W".equals(dateTimeOperation.getOperationStatus()) && timeLapseOperationData.getCompletionDate() != null && endDate == null) {
                             response.setShowTimeLapseWarning(true);
-                                if (!eventAdded) {
-                                    eventAdded = true;
-                            eventList.add(timeLapseEventData);
+                            if (!eventAdded) {
+                                eventAdded = true;
+                                synchronized (eventList) {
+                                    eventList.add(timeLapseEventData);
+                                }
+                            }
                         }
-                    }
                         }
 
                     if(endDate == null) {
@@ -5864,7 +5866,9 @@ public class ShopFloorService {
                             NonCompletableOpStepBatchDTO nonCompletableOpStepBatchDTO = new NonCompletableOpStepBatchDTO();
                             nonCompletableOpStepBatchDTO.setGworkOrderOperStepsPk(operation.getGWorkOrderOperStepsPk());
                             nonCompletableOpStepBatchDTO.setBatchNumber(timeLapseOperationData.getBatchNumber());
+                        synchronized (nonCompletableTimeLapseOpStepKeys) {
                             nonCompletableTimeLapseOpStepKeys.add(nonCompletableOpStepBatchDTO);
+                        }
                     }
                 }
             }
