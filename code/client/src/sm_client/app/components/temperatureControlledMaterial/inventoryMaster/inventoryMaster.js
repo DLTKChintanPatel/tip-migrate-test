@@ -1,4 +1,4 @@
-// LINT_TAG 8271D80F86C1474A869A3E6E958520DD084A179371EE6498AC7B8D5FA2D9271F
+// LINT_TAG D340D2DDF09BC2CE6956F8B067042AC177EA066238F6795EE6FF662F0DA67D8E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -31,7 +31,7 @@ let inventoryMaster = angular.module('app.inventorymaster', [
         $stateProvider
             .state('app.inventorymaster', {
                 'abstract': true,
-                'url': '/inventorymaster',
+                'url':      '/inventorymaster',
                 'template': '<inventorymaster></inventorymaster>'
             });
     })

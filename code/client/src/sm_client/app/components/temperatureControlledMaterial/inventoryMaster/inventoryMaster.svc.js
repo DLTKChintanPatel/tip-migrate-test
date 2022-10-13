@@ -1,4 +1,4 @@
-// LINT_TAG 66B89076EA6B331003F3DBAF697DA50AEC10144E1D3E20378B71D53F5018F5CF
+// LINT_TAG 9ED0EF8F438FB688DDCF47AED4BB3F1427DFCD3B6EC7AAD33F80C0218FAB90CB
 'use strict';
 
 class InventoryMasterService {
@@ -37,5 +37,5 @@ class InventoryMasterService {
     }
 }
 
-InventoryMasterService.factory.$inject = ['dataService'];
+InventoryMasterService.factory.$inject = [ 'dataService' ];
 export default InventoryMasterService;
