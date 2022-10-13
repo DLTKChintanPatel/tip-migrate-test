@@ -26,7 +26,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
-	SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE ID = 1342;
+	  SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE ID = 1342;
     IF @cnt < 1
     BEGIN
       INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
