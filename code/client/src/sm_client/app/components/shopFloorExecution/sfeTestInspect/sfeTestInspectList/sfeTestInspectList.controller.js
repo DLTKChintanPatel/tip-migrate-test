@@ -1,4 +1,4 @@
-// LINT_TAG 4517AF3F9CF471E0E21F371777086770B7F9DAC53417D6433388DE20598A65B8
+// LINT_TAG 1FF68913C7F95380E5A13BF2319FF686A76EADF9E0D612D3C6D02C75B6875666
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -195,14 +195,18 @@ class SfeTestInspectListController extends SfeTestInspectController {
     }
 
     navToTestInspectDetail(data, autoNavigated) {
-        if (this.domain.clockState) {
-            //this.checkClockOn();this.checkClockOn();
-            this.performClockOn();
-        } else {
-            this.checkClockOn();
-            if (!this.skipCreatingTestInspect) {
-                this.createTestInspect();
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            if (this.domain.clockState) {
+                //this.checkClockOn();this.checkClockOn();
+                this.performClockOn();
+            } else {
+                this.checkClockOn();
+                if (!this.skipCreatingTestInspect) {
+                    this.createTestInspect();
+                }
             }
+        } else {
+            this.createTestInspect();
         }
     }
 
@@ -366,6 +370,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
                     }
                     angular.element( "#tiClockOnModal" ).modal( "hide" );
                     this.getClockState();
+                    this.updateSfeClockStateForCurrentSelectedOperationStep(this.domain.step, this);
                     if (clockOffPreviousBeforeClockOnCurrent) {
                         this.clockOnOrClockOff(true);
                     } else {
