@@ -1,9 +1,10 @@
-// LINT_TAG A2CDFD24653965A88D35DFDB4F3AF39ED1633C47719F82525B577D1158F2F71B
+// LINT_TAG 19FEFA230A70577DC4577DF8F478003896B24F1D9BE0F34F059139394C2576E0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.dao.TCMWORelationDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoQueryResultDTO;
@@ -53,7 +54,7 @@ public class TCMWORelationsService {
     private TCMWORelationDAO tCMWORelationDAO;
     
     @Autowired
-    private GWorkOrderDAO workOrderDAO;
+    private GWorkOrderDAO gWorkOrderDAO;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -66,6 +67,9 @@ public class TCMWORelationsService {
     
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
 
     List<String> getBusinessUnits() {
         return businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -104,7 +108,7 @@ public class TCMWORelationsService {
                 transaction = session.beginTransaction();
                 transaction.setTimeout(1000);
 
-                final GWorkOrders parentWorkOrder = workOrderDAO.getByWorkOrder(request.getParent(), true, businessUnitList);
+                final GWorkOrders parentWorkOrder = gWorkOrderDAO.getByWorkOrder(request.getParent(), true, businessUnitList);
                 if (Objects.isNull(parentWorkOrder)) {
                     throw new Exception("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
                 }
@@ -296,9 +300,10 @@ public class TCMWORelationsService {
         Session session = factory.openSession();
         try {
             NativeQuery query = session.createNativeQuery(sql.toString());
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameter("rStatus", active ? "A" : "I");
-            query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+            query.setParameterList("businessUnits", businessUnitList);
 
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
@@ -322,6 +327,10 @@ public class TCMWORelationsService {
             result = new ViewAllocationResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
 
             if ((long) results.size() < 1) {
+                GWorkOrders workOrderRecord = workOrderDAO.getGWorkOrder(session, parentWorkOrder, businessUnitList);
+                if (workOrderRecord != null) {
+                    result.setPartNumber(workOrderRecord.getPartNumber());
+                }
                 return result;
             }
 

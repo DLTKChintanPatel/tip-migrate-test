@@ -3129,6 +3129,8 @@ public class ShopFloorService {
         rangeDTO.setBusinessUnit(request.getBusinessUnit());
         rangeDTO.setRemoveStarting(removeStarting);
         rangeDTO.setEndingSerial(endingSerial);
+        rangeDTO.setCheckEndingSnOfItemMasterExceeded(true);
+        rangeDTO.setEndingSnOfItemMaster(gItemMaster.getEndingSerialNumber());
 
         if (removeStarting) {
             rangeDTO.setQuantity(request.getLotQuantity().intValue() + 1);
