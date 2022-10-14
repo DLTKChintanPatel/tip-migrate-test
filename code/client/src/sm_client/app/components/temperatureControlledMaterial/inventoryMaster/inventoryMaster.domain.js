@@ -1,4 +1,4 @@
-// LINT_TAG E40F5CA7A849190EB593A3E12AD25F208C6B911AAB43B38492694605740DA704
+// LINT_TAG 88F39378A2B081EC89DA65F207AFFC57F6EAD9FCA6BC9B82A0F574B4014FFA7B
 'use strict';
 
 const AP = new WeakMap();
@@ -42,7 +42,6 @@ class InventoryMasterDomain {
         this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
         this.allAttachmentBarSettings = [];
         this.containerOpened = undefined;
-        this.cleare;
     }
 
     clearCopyModalData() {
@@ -51,10 +50,12 @@ class InventoryMasterDomain {
         this.numberOfCopies = 1;
         this.copyRecordGenerateList = [];
         this.containerCreateMethod = "I";
-        this.associatedRecordQty = null;
+        this.receiverTransactionQtySum = null;
+        this.associatedRecordQty = 0;
         this.gridListTotal = 0;
-        this.grandTotal = 0;
-        this.associatedContainerCnt = 0;
+        this.associatedContainerQty = 0;
+        this.grandTotal = this.gridListTotal + this.associatedContainerQty
+            + (this.currentSelectedIM.initialContainerQty != null ? this.currentSelectedIM.initialContainerQty : 0);
     }
 
     clearRequalificationData() {

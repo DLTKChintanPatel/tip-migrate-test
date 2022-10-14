@@ -1,4 +1,4 @@
-// LINT_TAG D620C9FD875A3ED0AAEDD4C2791E266D6806A373B0E036A5C0734F0A4F6503EA
+// LINT_TAG 4F8C80E6142876C87FF81B467E524FB0FA2CE67235B6F6F499715814DB45E1BE
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -275,7 +275,7 @@ class inventoryController extends InventoryMasterController {
                 this.record.roomLifeWarningMinutes = data.data.roomLifeWarningMinutes;
                 this.record.coolerLifeMinutes = data.data.coolerLifeMinutes;
                 this.record.coolerLifeWarningMinutes = data.data.coolerLifeWarningMinutes;
-                this.record.itemMasterUmo = data.data.itemMasterUmo;
+                this.record.itemMasterUom = data.data.itemMasterUom;
             });
 
         self.formatForUi(self.record);
@@ -296,7 +296,7 @@ class inventoryController extends InventoryMasterController {
             this.record.roomLifeMinutes = "";
             this.record.requalificationLimit = "";
             this.record.mslLevel = "";
-            this.record.itemMasterUmo = "";
+            this.record.itemMasterUom = "";
 
             this.record.customerId = "";
             this.record.contract = "";
@@ -342,7 +342,7 @@ class inventoryController extends InventoryMasterController {
             this.record.roomLifeMinutes = "";
             this.record.requalificationLimit = "";
             this.record.mslLevel = "";
-            this.record.itemMasterUmo = "";
+            this.record.itemMasterUom = "";
 
             this.record.poReleaseNum = "";
             this.record.poLine = "";
@@ -367,7 +367,7 @@ class inventoryController extends InventoryMasterController {
             this.record.roomLifeMinutes = "";
             this.record.requalificationLimit = "";
             this.record.mslLevel = "";
-            this.record.itemMasterUmo = "";
+            this.record.itemMasterUom = "";
 
             this.record.poReleaseNum = "";
             this.record.poLine = "";
@@ -933,7 +933,7 @@ class inventoryController extends InventoryMasterController {
             this.record.roomLifeWarningMinutes = "";
             this.record.coolerLifeMinutes = "";
             this.record.coolerLifeWarningMinutes = "";
-            this.record.itemMasterUmo = "";
+            this.record.itemMasterUom = "";
         }
     }
 

@@ -417,10 +417,10 @@
                             <label> {{vm.vari[0].UNIT_OF_MEASURE }} </label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" ng-model="vm.domain.currentSelectedIM.itemMasterUoM">
+                            <input type="text" readonly class="form-control" ng-model="vm.domain.currentSelectedIM.itemMasterUom">
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" ng-model="vm.domain.currentSelectedIM.receiverUoM">
+                            <input type="text" readonly class="form-control" ng-model="vm.domain.currentSelectedIM.purchasingUom">
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -440,7 +440,7 @@
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <button type="button" class="btn btn-primary" style="margin-top: -20px;" ng-disabled="vm.disableCopyModalGenerateBtn" 
+                                <button type="button" class="btn btn-primary" style="margin-top: -20px;" ng-disabled="vm.domain.disableCopyModalGenerateBtn" 
                                     ng-click="vm.generateContainerForCopyInventories()" ng-attr-title="{{vm.vari[0].GENERATE }}">
                                     <div>{{ vm.vari[0].GENERATE }}</div>
                                 </button>
@@ -484,7 +484,7 @@
                             <label> {{vm.vari[0].CONTAINER_ALREADY_ASSOCIATED }} </label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" ng-model="vm.domain.associatedContainerCnt">
+                            <input type="text" readonly class="form-control" ng-model="vm.domain.associatedContainerQty">
                         </div>
                     </div>
                     <div class="col-md-12">

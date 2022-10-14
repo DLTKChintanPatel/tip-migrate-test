@@ -1,4 +1,4 @@
-// LINT_TAG 4AB64BE548BBB861D282CB070B8CB77207D2DF7B3846CF95F5FE74E8416AFB25
+// LINT_TAG C9A3D82C5CB147B0E9044FF026DAA06AE4FB6D3695DA8730FBCFDA8518B8B3C8
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -6,7 +6,7 @@ import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.c
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import moment from 'moment';
 import QRCode from 'qrcode';
-import lodash, { min } from 'lodash';
+import lodash, { min, max } from 'lodash';
 import GridController from '../../grid/grid.controller';
 import {
     getGridInstance
@@ -855,55 +855,55 @@ class InventoryMasterController extends ComponentController {
         this.associatedRecordValue = this.domain.currentSelectedIM.receiverNumber
             ? this.domain.currentSelectedIM.receiverNumber
             : this.domain.currentSelectedIM.workOrder;
-        this.getAssociatedContainerCnt().then(result => {
-            this.domain.associatedContainerCnt = result;
+
+        this.getAssociatedRecordCounts().then(result => {
+            this.domain.associatedContainerQty = result.associatedContainerQty;
+            this.domain.associatedRecordQty = result.associatedRecordQty;
+            this.updateCopyModalCalculation(0, 0); // updates grandTotal value in copy modal
             angular.element('#copyRecordModal').modal('show');
         });
     }
 
-    getAssociatedContainerCnt() {
-        let result = 0;
+    getAssociatedRecordCounts() {
+        let result = {
+            "associatedContainerQty": 0,
+            "associatedRecordQty":    0
+        };
         if (this.domain.currentSelectedIM.receiverNumber) {
-            if (!this.domain.receiverTransactionQtySum) {
-                if (this.domain.currentSelectedIM.risn) {
-                    let params = {
-                        "businessUnit": this.userData.businessUnit,
-                        "risn":         this.domain.currentSelectedIM.risn
-                    };
-                    return this.dataService.getRIIdent(params).then(result => {
-                        let data = result.data;
-                        $log.info("getRIIdent results: ", data);
-                        if (data.message) {
-                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            let transactionList = data.transactList;
-                            result = transactionList.length;
-                        }
-                        return result;
-                    });
-                } else {
-                    result = 0;
-                }
-            } else {
-                result = this.domain.receiverTransactionQtySum;
+            if (this.domain.currentSelectedIM.risn) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "risn":         this.domain.currentSelectedIM.risn
+                };
+                return this.dataService.getRIIdent(params).then(response => {
+                    let data = response.data;
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let transactionList = data.transactList;
+                        result.associatedContainerQty = transactionList.length;
+                        result.associatedRecordQty = data.riRecord.lotQty;
+                    }
+                    return result;
+                });
             }
         } else if (this.domain.currentSelectedIM.workOrder) {
-            if (!this.domain.workOrderInventoryRecordSum) {
-                let params = this.getWorkOrderBasedInventoryRecordListQueryParams();
-                this.dataService.getTcmInventoryList(params)
-                    .then(data => {
-                        if (data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType, this.messageDialogBoxService)) {
-                            this.warningMessage = data.data.message;
-                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            let inventoryMasterRecords = data.data.inventoryRecords;
-                            result = max(result, inventoryMasterRecords.length - 1);
+            let params = this.getWorkOrderBasedInventoryRecordListQueryParams();
+            return this.dataService.getTcmInventoryList(params)
+                .then(response => {
+                    let data = response.data;
+                    if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
+                        this.warningMessage = data.message;
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let inventoryMasterRecords = data.inventoryRecords;
+                        result.associatedContainerQty = max([ result.associatedContainerQty, inventoryMasterRecords.length - 1 ]);
+                        if (inventoryMasterRecords.length > 0) {
+                            result.associatedRecordQty = data.inventoryRecords[0].workOrderQty;
                         }
-                        return result;
-                    });
-            } else {
-                result = this.domain.workOrderInventoryRecordSum;
-            }
+                    }
+                    return result;
+                });
         }
         return new Promise((resolve, reject) => {
             resolve(result);
@@ -921,9 +921,9 @@ class InventoryMasterController extends ComponentController {
         // Prepare conditions for query builder
         let crit = [];
         // Condition for matching Work Order
-        crit.push(this.prepateConditionForQueryBuilderParams("817", "31", this.domain.currentSelectedIM.workOrder));
+        crit.push(this.prepareConditionForQueryBuilderParams("817", "31", this.domain.currentSelectedIM.workOrder));
         // Condition for matching Inventory Record
-        crit.push(this.prepateConditionForQueryBuilderParams("748", "1", this.domain.currentSelectedIM.inventoryItemNumber));
+        crit.push(this.prepareConditionForQueryBuilderParams("748", "1", this.domain.currentSelectedIM.inventoryItemNumber));
 
         let q = {
             "conditions": crit
@@ -934,11 +934,11 @@ class InventoryMasterController extends ComponentController {
         return params;
     }
 
-    prepateConditionForQueryBuilderParams(columnVal, operationVal, criteriaVal) {
+    prepareConditionForQueryBuilderParams(columnVal, operationVal, criteriaVal) {
         let tempCondition = {};
         tempCondition.columnValue = columnVal;
         tempCondition.operationValue = operationVal;
-        tempCondition.criteriaValue = criteriaVal;
+        tempCondition.criteriaValue = [ criteriaVal ];
         return tempCondition;
     }
 
@@ -982,20 +982,21 @@ class InventoryMasterController extends ComponentController {
                 validateResult.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', minNumber.toString())
                     .replace('%2%', maxNumber.toString());
             } else {
-                if (this.domain.grandTotal >  this.domain.associatedRecordQty) {
+                if (!this.isNullOrEmpty(this.associatedRecordValue)
+                    && this.domain.grandTotal >  this.domain.associatedRecordQty) {
                     validateResult.validation = false;
                     validateResult.warningMessage = this.vari[0].TOTAL_CONTAINER_QTY_GREATER_THAN_ASSOCIATED_QTY
                         .replace('%1%', this.domain.grandTotal.toString()).replace('%2%', this.domain.associatedRecordQty.toString());
                 } else {
                     let containerList = this.domain.copyRecordGenerateList.map(item => item.container);
                     let duplicateIndex = -1;
-                    let containerListSize = containerList.length();
+                    let containerListSize = containerList.length;
 
                     for (let index1 = 0; index1 < containerListSize; index1++) {
-                        duplicateIndex = duplicateIndex < 0 ? max(duplicateIndex, index1) : min(duplicateIndex, index1);
+                        duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : min([ duplicateIndex, index1 ]);
                         for (let index2 = index1 + 1; index2 < containerListSize; index2++) {
                             if (containerList[index1] == containerList[index2]) {
-                                duplicateIndex = duplicateIndex < 0 ? max(duplicateIndex, index1) : min(duplicateIndex, index1);
+                                duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : min([ duplicateIndex, index1 ]);
                             }
                         }
                     }
@@ -1099,8 +1100,10 @@ class InventoryMasterController extends ComponentController {
                     nextAutoIncrementContainer = this.calculateNextContainerVal(nextAutoIncrementContainer);
                 }
             }
+            let dataGrid = getGridInstance(this.copyRecordGeneratorGridContainer);
+            dataGrid.repaint();
         });
-        this.disableCopyModalGenerateBtn = true;
+        this.domain.disableCopyModalGenerateBtn = true;
     }
 
     checkAndGetNextContainerValue() {
@@ -1167,8 +1170,6 @@ class InventoryMasterController extends ComponentController {
                 if (e.dataField == 'initialRecordQty') {
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? this.getToFixedOrIntegerValue(args.value, 3) : null;
-                        this.domain.gridListTotal -= args.previousValue;
-                        this.domain.gridListTotal += value;
                         this.updateCopyModalCalculation(args.previousValue, value);
                         e.row.data.initialRecordQty = value;
                     };
@@ -1181,13 +1182,19 @@ class InventoryMasterController extends ComponentController {
             }
         };
 
+        gridConfig.onCellClick = (e) => {
+            e.component.selectRowsByIndexes([ e.rowIndex ]);
+        };
+
         return gridConfig;
     }
 
     updateCopyModalCalculation(previousValue, newValue) {
         this.domain.gridListTotal -= previousValue;
         this.domain.gridListTotal += newValue;
-        this.domain.grandTotal = this.domain.gridListTotal + this.domain.associatedContainerCnt + this.domain.currentSelectedIM.initialContainerQty;
+        this.domain.grandTotal = this.domain.gridListTotal
+            + this.domain.associatedContainerQty
+            + this.domain.currentSelectedIM.initialContainerQty;
     }
 }
 
