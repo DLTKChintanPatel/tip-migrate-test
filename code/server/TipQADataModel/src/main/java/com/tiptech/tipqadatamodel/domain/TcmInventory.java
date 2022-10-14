@@ -1,4 +1,4 @@
-// LINT_TAG 1AA9A03CBB69148BF120472D7BBE3112A37CFA5FD9018487BC00A79069F58C52
+// LINT_TAG E8829E5467F589062EB7B14E3D5A3F427416EBB8CD8C5A6E89D96CF0D8481CCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -93,13 +94,13 @@ public class TcmInventory extends DomainBase {
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date lifeLimitExpDate;
     private String stockRoomLocation;
-    private Long initialContainerQty;
+    private BigDecimal initialContainerQty;
 
 //    non db fields
     private String partDesc;
     private String supplierName;
     private String locationCode;
-    private Long receiverQuantity;
+    private BigDecimal receiverQuantity;
 
     public TcmInventory() {
     }
@@ -565,13 +566,14 @@ public class TcmInventory extends DomainBase {
         this.stockRoomLocation = stockRoomLocation;
     }
 
-    public Long getInitialContainerQty() {
+    public BigDecimal getInitialContainerQty() {
         return initialContainerQty;
     }
 
-    public void setInitialContainerQty(Long initialContainerQty) {
+    public void setInitialContainerQty(BigDecimal initialContainerQty) {
         this.initialContainerQty = initialContainerQty;
     }
+
     public String getLocationCode() {
         return locationCode;
     }
@@ -580,11 +582,11 @@ public class TcmInventory extends DomainBase {
         this.locationCode = locationCode;
     }
 
-    public Long getReceiverQuantity() {
+    public BigDecimal getReceiverQuantity() {
         return receiverQuantity;
     }
 
-    public void setReceiverQuantity(Long receiverQuantity) {
+    public void setReceiverQuantity(BigDecimal receiverQuantity) {
         this.receiverQuantity = receiverQuantity;
     }
 }

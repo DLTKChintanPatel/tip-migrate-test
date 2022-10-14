@@ -1,4 +1,4 @@
-// LINT_TAG EF7E66F3F2398A599D0E46EC133B070B3E9C985DF52E727F085A31C4F42D6B86
+// LINT_TAG 96BF0F818CA0B1A8BAD09AC372CE672D2A36579B1D0F8D6D84DFEF50E265BBB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CopyInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
@@ -511,8 +512,8 @@ public class TCMInventoryMasterService {
             response.setInventoryList(inventoryList);
         } else {
             response = processedResponse;
-            if(updateQtySn) {
-                response.getInventory().setReceiverQuantity(inventory.getInitialContainerQty());
+            if(!isNull(response.getInventory()) && updateQtySn) {
+                response.getInventory().setReceiverQuantity(response.getInventory().getInitialContainerQty());
             }
         }
         if(!response.hasMessage()) {
@@ -662,14 +663,14 @@ public class TCMInventoryMasterService {
         String lotCode;
 
         inventoryList.add(processedResponse.getInventory());
-        Long numberOfCopies = req.getNumberOfCopies();
         TcmInventory inventory = req.getInventory();
+        List<CopyInventoryRecordDTO> copyInventoryRecordList = req.getCopyInventoryRecordList();
 
-        for (Long index = 2L; index <=  numberOfCopies; index++) {
-            container = inventory.getContainer();
-            Long nextContainerNumber = tcmInventoryDAO.stringToNumberConversion(container) + 1L;
-            container = nextContainerNumber.toString();
+        for (int index = 1; index <  copyInventoryRecordList.size(); index++) {
+            CopyInventoryRecordDTO copyInventoryRecord = copyInventoryRecordList.get(index);
+            container = copyInventoryRecord.getContainer();
             inventory.setContainer(container);
+            inventory.setInitialContainerQty(copyInventoryRecord.getInitialContainerQty());
 
             lotCode = inventory.getLotCode();
             inventory.setInventoryItemNumber(lotCode + '/' + container);
@@ -807,7 +808,7 @@ public class TCMInventoryMasterService {
                              if (res == 0) {
                                  rTrans.setRevision(rTrans.getRevision() + 1);
                                  if(!isNull(tcmInventory.getInitialContainerQty())){
-                                     rTrans.setQtySn(BigDecimal.valueOf(tcmInventory.getInitialContainerQty()));
+                                     rTrans.setQtySn(tcmInventory.getInitialContainerQty());
                                  }
                                  rTrans.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
                                  rTrans.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
@@ -822,7 +823,7 @@ public class TCMInventoryMasterService {
                                  if(isNull(tcmInventory.getInitialContainerQty())){
                                      rTransNew.setQtySn(BigDecimal.ONE);
                                  } else {
-                                     rTransNew.setQtySn(BigDecimal.valueOf(tcmInventory.getInitialContainerQty()));
+                                     rTransNew.setQtySn(tcmInventory.getInitialContainerQty());
                                  }
                                  rTransNew.setDateTransact(dateUtils.getCurrentUTCDate());
                                  rTransNew.setRevision(1);
@@ -837,7 +838,7 @@ public class TCMInventoryMasterService {
                          } else {
                              rTrans.setRevision(rTrans.getRevision() + 1);
                              if(updateQtySn) {
-                                 rTrans.setQtySn(BigDecimal.valueOf(tcmInventory.getInitialContainerQty()));
+                                 rTrans.setQtySn(tcmInventory.getInitialContainerQty());
                              }
                              rTrans.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
                              rTrans.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
@@ -881,7 +882,7 @@ public class TCMInventoryMasterService {
         riTransact.setReceiverNum(tcmInventory.getReceiverNumber());
         riTransact.setUsedInReceipt("F");
         riTransact.setLotCode(tcmInventory.getLotCode());
-        riTransact.setQtySn(BigDecimal.valueOf(tcmInventory.getInitialContainerQty()));
+        riTransact.setQtySn(tcmInventory.getInitialContainerQty());
         riTransact.setDateTransact(dateUtils.getCurrentUTCDate());
         riTransact.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
         riTransact.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());

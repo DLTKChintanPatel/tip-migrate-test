@@ -1,4 +1,4 @@
-// LINT_TAG 89B1FA5306BB40736DFC6E4AC59BE980DC1A9A00EE1DCD259429FF0E1FC8BD7E
+// LINT_TAG EFABF233A5848A2DF3CFD9DD347495F9307FB2181B064FD6D56617F9B7CA7478
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -662,7 +662,7 @@ public class TcmInventoryDAO extends BaseDAO{
         if(item[14] != null) {
             result.setLifeLimitDays(((BigDecimal) item[14]).longValue());
         }
-        result.setItemMasterUmo((String) item[15]);
+        result.setItemMasterUom((String) item[15]);
         return result;
     }
     

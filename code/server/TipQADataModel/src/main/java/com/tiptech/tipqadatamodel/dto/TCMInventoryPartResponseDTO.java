@@ -1,4 +1,4 @@
-// LINT_TAG 57B9C5A8E660191C25612F9C26E8E6D5AB1EAF9F307618F24936DCE14DD3813E
+// LINT_TAG A192F084BDDE9C2459B12B0DF6BADBBA7308765B50268C8AAADDDD9D6D201BB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,7 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
     private Long coolerLifeMinutes;
     private Long coolerLifeWarningMinutes;
     private Long lifeLimitDays;
-    private String itemMasterUmo;
+    private String itemMasterUom;
 
     public TCMInventoryPartResponseDTO() {
     }
@@ -176,11 +176,11 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
         this.lifeLimitDays = lifeLimitDays;
     }
 
-    public String getItemMasterUmo() {
-        return itemMasterUmo;
+    public String getItemMasterUom() {
+        return itemMasterUom;
     }
 
-    public void setItemMasterUmo(String itemMasterUmo) {
-        this.itemMasterUmo = itemMasterUmo;
+    public void setItemMasterUom(String itemMasterUom) {
+        this.itemMasterUom = itemMasterUom;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG ED2759364EA7274F91E5CA85AA62135BCBE76E346E7DD62AF8EF9BCD0406B526
+// LINT_TAG AB39DDA382D1797A7A77946E85C95F3FF6786F9BD8EA290EB62FDE532F3DD74C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
+
+import java.util.List;
 
 /**
  *
@@ -23,6 +25,7 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     private Long numberOfCopies;
     private boolean manufactureDateValidationIgnored;
     private boolean fromAPI;
+    private List<CopyInventoryRecordDTO> copyInventoryRecordList;
 
 
     public TCMInventorySaveOrUpdateRequestDTO() {
@@ -113,5 +116,13 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
 
     public void setFromAPI(boolean fromAPI) {
         this.fromAPI = fromAPI;
+    }
+
+    public List<CopyInventoryRecordDTO> getCopyInventoryRecordList() {
+        return copyInventoryRecordList;
+    }
+
+    public void setCopyInventoryRecordList(List<CopyInventoryRecordDTO> copyInventoryRecordList) {
+        this.copyInventoryRecordList = copyInventoryRecordList;
     }
 }
