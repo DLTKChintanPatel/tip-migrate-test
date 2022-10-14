@@ -1,4 +1,4 @@
-// LINT_TAG 879E101EE9B30CC6E6A4640EC5C069A4A418A8AD7302F605FF4B37F54E7153F7
+// LINT_TAG 69E7715CFC0E5DC46BFCCCB7DF14D2C166DE5B961F3B23E587B0BC1D035C4C4A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1618,7 +1618,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info("setHeaderInfo enter");
         if (rowData) {
             thisScope.woNumber = rowData.workOrder;
-            thisScope.woStatus = this.convertDBValueToWOStatus(rowData.workOrderStatus);
+            thisScope.woStatus = rowData.workOrderStatus;
             thisScope.partNumber = rowData.partNumber;
             thisScope.partNumberDesc = rowData.partDesc;
             thisScope.partRevision = rowData.partRevision;

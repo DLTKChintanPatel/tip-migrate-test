@@ -1,4 +1,4 @@
-// LINT_TAG 94BAB73520C6E1AA76D2FC050E9274065E0BCC537743B00BA08602883604F236
+// LINT_TAG 9BC89F869ECDE1FAABD913949AA2E51F43E365800AECA051521D10E7F7A99B46
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -390,7 +390,7 @@ class WOOpStepRelController extends WorkInstructionController {
         } else if (this.domain.workInstructions.selectedWo) {
             if (this.checkWorkOrderNotOpen(this.domain.workInstructions.selectedWo)) {
                 this.domain.screenIsViewOnly = true;
-            } else if (this.domain.workInstructions.selectedWo['workOrderStatus'] != 'CMP' && this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
+            } else if (this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
                 this.domain.screenIsViewOnly = false;
             } else {
                 this.domain.screenIsViewOnly = true;
