@@ -60,12 +60,12 @@
                 <!-- <span class="required">*</span> -->
             </div>
             <div class="row">
-                <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged || vm.partNumberOnly || vm.domain.supplierRestricted" id="woInput"
+                <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged || vm.domain.partNumberOnly || vm.domain.supplierRestricted" id="woInput"
                         ng-change="vm.dataChanged();vm.clearWorkOrderFields();" class="form-control" type="text"
                         ng-model="vm.record.workOrder"  maxlength="50"
                         ng-blur="vm.findWoOnBlur()"
                         style="width:80%" list="workOrderMRUList" name="woInput" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:3')">
-                        <datalist id="workOrderMRUList" ng-disabled="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged || vm.partNumberOnly">
+                        <datalist id="workOrderMRUList" ng-disabled="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged || vm.domain.partNumberOnly">
                             <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                         </datalist>
                         <span
@@ -81,7 +81,7 @@
             </div>
             <div class="row">
                 <input capitalize="true" id="receiverNumberFld"
-                        ng-disabled="vm.disableFldBasedOnConditionForReceiver() || vm.record.workOrder || vm.poNumChanged || vm.partNumberOnly || vm.domain.supplierRestricted"
+                        ng-disabled="vm.disableFldBasedOnConditionForReceiver() || vm.record.workOrder || vm.poNumChanged || vm.domain.partNumberOnly || vm.domain.supplierRestricted"
                         class="form-control" type="text"
                         ng-blur="vm.findReceiverOnBlur()" maxlength="50"
                         ng-change="vm.clearReveiverFields();"
@@ -96,10 +96,10 @@
         <div class="col-xs-4">
             <div class="row">
                 <label >{{vm.vari[0].PO_NUMBER}}</label>
-                <span class="required" ng-hide="vm.disablePoNumberFields() || vm.partNumberOnly || vm.isPoNumberFieldsEmpty()">*</span>
+                <span class="required" ng-hide="vm.disablePoNumberFields() || vm.domain.partNumberOnly || vm.isPoNumberFieldsEmpty()">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.disablePoNumberFields() || vm.partNumberOnly || vm.domain.supplierRestricted" id="poNumberInput"
+                <input ng-disabled="vm.disablePoNumberFields() || vm.domain.partNumberOnly || vm.domain.supplierRestricted" id="poNumberInput"
                        ng-change="vm.dataChanged(); vm.enableDisableWoRecFld();vm.clearPoNumberFields(); " class="form-control" type="text"
                        ng-model="vm.record.poNumber" maxlength="50"
                        ng-blur="vm.getDataByPoNumber()"
@@ -203,8 +203,28 @@
         </div>
         <div class="col-xs-4">
             <div class="row" style="margin-top:20px">
-                <input type="checkbox"  ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber || vm.record.poNumber || vm.domain.supplierRestricted" ng-model="vm.partNumberOnly"
+                <input type="checkbox"  ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber || vm.record.poNumber || vm.domain.supplierRestricted" ng-model="vm.domain.partNumberOnly"
                 ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER_ONLY, 'PART_NUMBER_ONLY', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:15')"/> <label>{{ vm.vari[0].PART_NUMBER_ONLY }} </label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-4">
+            <div class="row">
+                <label >{{vm.vari[0].PURCHASE_UOM}}</label>
+            </div>
+            <div class="row">
+                <input class="form-control uppercase" ng-disabled="true" type="text"
+                        ng-model="vm.record.purchasingUom" style="width:80%">
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label >{{vm.vari[0].RECEIVER_QUANTITY}}</label>
+            </div>
+            <div class="row">
+                <input class="form-control" ng-disabled="true" type="number"
+                        ng-model="vm.record.receiverQuantity" style="width:80%">
             </div>
         </div>
     </div>
@@ -215,15 +235,15 @@
             <div class="col-xs-4">
                 <div class="row">
                     <label >{{vm.vari[0].PART_NUMBER}}</label>
-                    <span class="required" ng-hide="!vm.partNumberOnly || (!vm.domain.newRecord && vm.record.partNumber)">*</span>
+                    <span class="required" ng-hide="!vm.domain.partNumberOnly || (!vm.domain.newRecord && vm.record.partNumber)">*</span>
                 </div>
                 <div class="row">
-                    <input class="form-control" ng-disabled="!vm.partNumberOnly || (!vm.domain.newRecord && vm.record.partNumber)" capitalize="true" type="text" ng-model="vm.record.partNumber" ng-change="vm.clearPartNumberFields();"  ng-blur="vm.findPartNumberOnBlur()" id="partNumberInput" list="partNumberMRUList" style="width:80%" name="none" autocomplete="off"
-                    ng-class="{'required-field': vm.partNumberOnly && (vm.domain.newRecord || !vm.record.partNumber)}" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:16')">
-                        <datalist id="partNumberMRUList" ng-disabled="vm.disableFldBasedOnCondition() || !vm.partNumberOnly">
+                    <input class="form-control" ng-disabled="!vm.domain.partNumberOnly || (!vm.domain.newRecord && vm.record.partNumber)" capitalize="true" type="text" ng-model="vm.record.partNumber" ng-change="vm.clearPartNumberFields();"  ng-blur="vm.findPartNumberOnBlur()" id="partNumberInput" list="partNumberMRUList" style="width:80%" name="none" autocomplete="off"
+                    ng-class="{'required-field': vm.domain.partNumberOnly && (vm.domain.newRecord || !vm.record.partNumber)}" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:16')">
+                        <datalist id="partNumberMRUList" ng-disabled="vm.disableFldBasedOnCondition() || !vm.domain.partNumberOnly">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                         </datalist>
-                        <span ng-hide="vm.disableFldBasedOnCondition() || !vm.partNumberOnly"
+                        <span ng-hide="vm.disableFldBasedOnCondition() || !vm.domain.partNumberOnly"
                         ng-click="vm.insertPartNumber()"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -354,6 +374,15 @@
                 <div class="row">
                     <input class="form-control" ng-disabled="true" type="string" ng-model="vm.record.msdsNumber"
                         style="width:80%" ng-focus="vm.helpModalListener(vm.vari[0].SDS_NUMBER, 'SDS_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:26')">
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="row">
+                    <label >{{vm.vari[0].ITEM_MASTER_UOM}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="text"
+                            ng-model="vm.record.itemMasterUom" style="width:80%">
                 </div>
             </div>
         </div>
@@ -549,6 +578,16 @@
                         style="width:80%" name="none" autocomplete="off">
             </div>
         </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vm.vari[0].INITIAL_CONTAINER_QTY}}</label>
+            </div>
+            <div class="row">
+                <input id="initContainerQty" ng-change="vm.dataChanged()" class="form-control" type="number"
+                       ng-model="vm.record.initialContainerQty" validate-number min=0 max=9999999999
+                       style="width:80%" name="none" autocomplete="off">
+            </div>
+        </div>
     </div>
 </div>
 <div class="container">
@@ -612,6 +651,36 @@
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Initial Container Quantity -->
+<div class="modal" id="initContainerQtyModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ENTER_INITIAL_CONTAINER_QTY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div id="initContainerQtyQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.initContainerClickOk()">
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].INITIAL_CONTAINER_QTY}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input id="initContainerQtyInModal" validate-number min=0 max=9999999999 type="number" class="form-control" ng-model="vm.initContainerQtyFromModal"  name="none" autocomplete="off"/>
+                        </div>
+                    </div>                  
+                    </br>
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.initContainerClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.initContainerClickOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK }}</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
