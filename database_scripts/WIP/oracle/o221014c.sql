@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis Solutions
-       date: 10/xx/2022
+       date: 10/14/2022
    versions: 10.0.0.17
       issue: TWJ-8168
        desc: Change CLS status to CMP for existing Work Orders.
@@ -14,7 +14,7 @@ DECLARE
 	column_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o2210xxb';
+  filename := 'o221014c';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
