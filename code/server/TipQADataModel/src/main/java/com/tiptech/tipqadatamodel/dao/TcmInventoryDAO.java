@@ -1,4 +1,4 @@
-// LINT_TAG 522B835805446401CFDFB9B0FE77CE1D9937B4A89C1D09BCF1ADB64C66719A38
+// LINT_TAG EFABF233A5848A2DF3CFD9DD347495F9307FB2181B064FD6D56617F9B7CA7478
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -144,7 +144,13 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.TRANSACTION_SN, \n");
         sql.append("    TCM_INVENTORY.COOLER_LIFE_MINUTES, \n");
         sql.append("    TCM_INVENTORY.COOLER_LIFE_WARNING_MINUTES, \n");
-        sql.append("    TCM_INVENTORY.LOCATION_CODE \n");
+        sql.append("    TCM_INVENTORY.LOCATION_CODE, \n");
+        sql.append("    TCM_INVENTORY.INITIAL_CONTAINER_QTY, \n");
+        sql.append("    G_ITEM_MASTER.UNIT_OF_MEASURE, \n");
+        sql.append("    RI_RECORD.PURCHASING_UOM, \n");
+        sql.append("    RI_TRANSACT.QTY_SN, \n");
+        sql.append("    RI_RECORD.RISN, \n");
+        sql.append("    G_WORK_ORDERS.ORDER_QTY \n");
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -167,7 +173,10 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER.G_ITEM_MASTER_PK = G_ITEM_MASTER_EXT.G_ITEM_MASTER_PK \n");
         sql.append("LEFT JOIN TCM_INV_STAT ON TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT IN ( :buList ) \n");
-        
+        sql.append("LEFT JOIN RI_RECORD ON RI_RECORD.RECEIVER_NUM = TCM_INVENTORY.RECEIVER_NUMBER AND RI_RECORD.BUSINESS_UNIT  = TCM_INVENTORY.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN RI_TRANSACT ON RI_TRANSACT.RECEIVER_NUM = TCM_INVENTORY.RECEIVER_NUMBER AND RI_TRANSACT.INVENTORY_ITEM_NUMBER  = TCM_INVENTORY.INVENTORY_ITEM_NUMBER \n");
+        sql.append(" AND RI_TRANSACT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
+
         for(String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
@@ -312,6 +321,20 @@ public class TcmInventoryDAO extends BaseDAO{
             }
 	        if(item[59] != null) {
                 inventory.setLocationCode((String) item[59]);
+            }
+            if(item[60] != null) {
+                inventory.setInitialContainerQty(((BigDecimal) item[60]).longValue());
+            }
+            inventory.setItemMasterUom((String) item[61]);
+            inventory.setPurchasingUom((String) item[62]);
+            if(item[63] != null) {
+                inventory.setReceiverQuantity((BigDecimal) item[63]);
+            }
+            if(item[64] != null) {
+                inventory.setRisn(((BigDecimal)item[64]).longValue());
+            }
+            if (item[65] != null) {
+                inventory.setWorkOrderQty(BigDecimal.valueOf(((Number) item[65]).longValue()));
             }
             results.add(inventory);
         }
@@ -566,7 +589,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP, \n");
         sql.append("	G_ITEM_MASTER_EXT.COOLER_LIFE_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.COOLER_LIFE_WARNING_MINUTES, \n");
-        sql.append("	G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS \n");
+        sql.append("	G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS, \n");
+        sql.append("	G_ITEM_MASTER.UNIT_OF_MEASURE \n");
         sql.append("FROM \n");
         sql.append("	G_ITEM_MASTER \n");
 //        if(!isNullorEmpty(req.getSupplier())){
@@ -638,6 +662,7 @@ public class TcmInventoryDAO extends BaseDAO{
         if(item[14] != null) {
             result.setLifeLimitDays(((BigDecimal) item[14]).longValue());
         }
+        result.setItemMasterUom((String) item[15]);
         return result;
     }
     
