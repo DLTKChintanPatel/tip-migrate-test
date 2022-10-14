@@ -314,9 +314,9 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.filterRow = {
             "visible": 'true'
         };
-        gridConfig.filterPanel = {
-            "visible": 'true'
-        };
+        // gridConfig.filterPanel = {
+        //     "visible": 'true'
+        // };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);

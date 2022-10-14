@@ -1,4 +1,4 @@
-// LINT_TAG 1283DE9444BAD4E5C3ADA900036B3268792FE1F422618517BEDE1578503DCF4C
+// LINT_TAG D620C9FD875A3ED0AAEDD4C2791E266D6806A373B0E036A5C0734F0A4F6503EA
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -693,6 +693,8 @@ class inventoryController extends InventoryMasterController {
                             resolve({ "data": false, "focusElement": '#shelfLifeExpirationDate' });
                         }
                     });
+                } else if (!inventory.inventoryStatus) {
+                    resolve({ "warningMessage": "ENTER_VALID_INVENTORY_STATUS", "data": false, "focusElement": '#inventoryStatusSelect' });
                 } else {
                     return this.continueValidateBeforeSave(inventory, resolve, reject);
                 }
