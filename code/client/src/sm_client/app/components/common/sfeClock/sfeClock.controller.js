@@ -1,4 +1,4 @@
-// LINT_TAG 6CF3CBFC6C2521C363A474D5066104D1CA73B3EC059ABDFE5BEF0E80392F5634
+// LINT_TAG 9CE2BD067EC4BB57D7B3A4856198658F1BA12245A74F8B4AE7EC5327741CB007
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1698,8 +1698,11 @@ class SFEClockController extends ComponentController {
         return true;
     }
 
-    preventNonHostStepLaborCharging() {
-        return (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
+    preventNonHostStepLaborCharging(self) {
+        if (!self) {
+            self = this;
+        }
+        return (self.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
         && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.fromHost != 'T');
     }
 }
@@ -1716,6 +1719,11 @@ export function runClockOn(userId, domain, pageScope, fromGroupManagement) {
         defaultResolveObj.lessSerialValidationFailed = true;
         return Promise.resolve(defaultResolveObj);
     }
+
+    if (scthis.preventNonHostStepLaborCharging(pageScope)) {
+        return Promise.resolve(defaultResolveObj);
+    }
+
     if (fromGroupManagement) {
         //there is no requirement for clock on group managemnent
         return Promise.resolve(defaultResolveObj);
