@@ -1,4 +1,4 @@
-// LINT_TAG 69CEB2C7A369E4265FF479A52BD2B09C32E57563AE65167DDC26A9636C1A13B1
+// LINT_TAG C3ADD98BD4C8A9AC601E07F184E84B1B0E78B0CBFB890A468C91956F86A5E510
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -995,6 +995,9 @@ class InventoryMasterController extends ComponentController {
                     let containerListSize = containerList.length;
 
                     for (let index1 = 0; index1 < containerListSize; index1++) {
+                        if (containerList[index1] == this.domain.currentSelectedIM.container) {
+                            duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : min([ duplicateIndex, index1 ]);
+                        }
                         for (let index2 = index1 + 1; index2 < containerListSize; index2++) {
                             if (containerList[index1] == containerList[index2]) {
                                 duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : min([ duplicateIndex, index1 ]);
@@ -1002,6 +1005,7 @@ class InventoryMasterController extends ComponentController {
                         }
                     }
                     if (duplicateIndex >= 0) {
+                        validateResult.duplicateIndex = duplicateIndex;
                         validateResult.validation = false;
                         validateResult.warningMessage = this.getVariMessage("ONE_OR_MORE_CONTAINER_NUMBERS_DUPLICATE");
                     }
