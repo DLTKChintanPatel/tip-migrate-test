@@ -1,4 +1,4 @@
-// LINT_TAG F5136B522CB5802F0C6A31DDE2C2E9482AA1B1FA6E1091A7E3E81ACD7B41B84
+// LINT_TAG 4DD0925B2F1BBB48B745694B640EA48EA376919878079FA321515535DAFBB2E9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -3084,7 +3084,10 @@ public class WorkOrderDAO extends BaseDAO {
     public List<GWorkOrders> getOpenWorkOrders(String routeCode, Long routeNumber, Long routeRev, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.NE, "workOrderStatus", "CLS"));
+        List<String> notOpenStatuses = new ArrayList<>();
+        notOpenStatuses.add("CLS");
+        notOpenStatuses.add("CMP");
+        conditions.add(new QueryCondition(ConditionType.NOT_IN, "workOrderStatus", notOpenStatuses));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.EQ, "templateRouteCodeUsed", routeCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "templateRouteNumberUsed", routeNumber));
