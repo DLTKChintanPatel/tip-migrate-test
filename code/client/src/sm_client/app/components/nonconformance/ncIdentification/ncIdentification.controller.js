@@ -1,4 +1,4 @@
-// LINT_TAG C0C8239E148CFEFF3B1C3C8B5E33F93830FC26A11192C396B519640C2C2F5B87
+// LINT_TAG 65C1605E7339DA16F9A22C2974130A128961ED5CDA9371DD74A86E08E2C4CF86
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -485,7 +485,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     handleLinkedSerializedAssignment(forceUseWoSerial) {    //Always use work order serials if NC is created from SFE
-        if (this.ncType.autoAllocateWoSn == "F" || forceUseWoSerial) {
+        if (!this.isDisabledFromSFE() && (this.ncType.autoAllocateWoSn == "F" || forceUseWoSerial)) {
             this.openAllocateDeallocateWorkOrderModal(this.ncRecord.workOrder, false);
         }
     }
@@ -1051,20 +1051,20 @@ class NcIdentificationController extends NonconformanceController {
                                 this.dataService.childNcCreating = false;
                                 this.saveCustomDataFromOtherModule = false;
 
-                            super.ncDataWasSaved();
-                            if (this.domain.isShopFloorNc) {
-                                this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
-                            } else {
-                                if (this.stateParams.isCreateFromOtherMod && this.stateParams.ncDataInfo.screenName != "TEST_INSPECTION") {
-                                    this.handleCreatedNcRecordFromOtherMods(this.ncRecord);
+                                super.ncDataWasSaved();
+                                if (this.domain.isShopFloorNc) {
+                                    this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
+                                } else {
+                                    if (this.stateParams.isCreateFromOtherMod && this.stateParams.ncDataInfo.screenName != "TEST_INSPECTION") {
+                                        this.handleCreatedNcRecordFromOtherMods(this.ncRecord);
+                                    }
                                 }
-                            }
+                            });
                         });
-                    });
-                }
-            });
+                    }
+                });
+        }
     }
-}
 
     getNcRecordInfo(data) {
         let reqParams = {

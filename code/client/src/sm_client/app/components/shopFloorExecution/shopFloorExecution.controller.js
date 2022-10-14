@@ -1,4 +1,4 @@
-// LINT_TAG 69E7715CFC0E5DC46BFCCCB7DF14D2C166DE5B961F3B23E587B0BC1D035C4C4A
+// LINT_TAG 4468ECEF9839BC7EAD3937D3508A6E82829F286DF4CB73BD907E1FB1FB0391E1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2895,7 +2895,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     shopData(groupManagementInfo) {
-        if ( this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" ) {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
             runClockOn( this.userData.loginId, this.domain, this,  !this.objectIsEmpty(groupManagementInfo)).then( result => {
                 $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
@@ -15362,7 +15362,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     checkTraceability() {
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
             runClockOn( this.userData.loginId, this.domain, this).then( result => {
                 $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {

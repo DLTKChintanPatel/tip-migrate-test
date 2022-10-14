@@ -1,4 +1,4 @@
-// LINT_TAG 5943F3ADF38FD10C5FAA45B1FC0AE0252357C1494DFD57D05EF8BA54A8705EC0
+// LINT_TAG F581122957ECB91F92F26D7FE60D66459D6D9448972804E425EE8DE93801ADB0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -765,7 +765,7 @@ class TcListController extends TraceableConfigurationController {
                 if (event && this.domain.isShopFloorTc &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
-                    if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+                    if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
                         this.doExtendChecks = true;
                         runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
                             if (result.lessSerialValidationFailed) {
