@@ -1,4 +1,4 @@
-// LINT_TAG EC4705C79C222E03FE061E72BD80865B78A00112D144FEED2C2C146D356AA059
+// LINT_TAG 4DD0925B2F1BBB48B745694B640EA48EA376919878079FA321515535DAFBB2E9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -3028,7 +3028,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" SELECT * FROM G_WORK_ORDERS ");
         sb.append(" WHERE G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit ");
         sb.append(" AND G_WORK_ORDERS.R_STATUS = 'A' ");
-        sb.append(" AND G_WORK_ORDERS.WORK_ORDER_STATUS <> 'CLS' ");
+        utilDAO.getOpenWorkOrderStatusSQL(sb, "G_WORK_ORDERS", "WORK_ORDER_STATUS");
         if (forChangeEventMassUpdate) {
             sb.append(" AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
             sb.append(" AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
@@ -3084,7 +3084,10 @@ public class WorkOrderDAO extends BaseDAO {
     public List<GWorkOrders> getOpenWorkOrders(String routeCode, Long routeNumber, Long routeRev, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.NE, "workOrderStatus", "CLS"));
+        List<String> notOpenStatuses = new ArrayList<>();
+        notOpenStatuses.add("CLS");
+        notOpenStatuses.add("CMP");
+        conditions.add(new QueryCondition(ConditionType.NOT_IN, "workOrderStatus", notOpenStatuses));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.EQ, "templateRouteCodeUsed", routeCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "templateRouteNumberUsed", routeNumber));
