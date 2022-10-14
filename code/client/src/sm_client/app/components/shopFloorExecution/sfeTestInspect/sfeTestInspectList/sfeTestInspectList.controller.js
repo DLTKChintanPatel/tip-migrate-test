@@ -1,4 +1,4 @@
-// LINT_TAG D0762852A4632326B8A44D626C80A66E5AB1245AE862A5B29438B63D7A3E19A1
+// LINT_TAG 1DE72FB75A2F0640F617A144C2FF4126E7AE9096CC352F612F1F471F01729D20
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -178,7 +178,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
                         angular.element('#warningMessYesNo').modal('show');
                     }
 
-                    if ((data.testInspectList && data.testInspectList.length === 0) && (this.userHasSkillLevel && !this.selectedPartOnHold) && !this.domain.sfeViewOnly) {
+                    if ((data.testInspectList && data.testInspectList.length === 0) && (!this.selectedPartOnHold) && !this.domain.sfeViewOnly) {
                         this.navToTestInspectDetail(data, false);
                     }
 
@@ -195,7 +195,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
     }
 
     navToTestInspectDetail(data, autoNavigated) {
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.userHasSkillLevel) {
             if (this.domain.clockState) {
                 //this.checkClockOn();this.checkClockOn();
                 this.performClockOn();

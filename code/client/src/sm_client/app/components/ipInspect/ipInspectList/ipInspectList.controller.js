@@ -1,4 +1,4 @@
-// LINT_TAG 19EDDB3C2DD81A743D8FF261E36BCEFD2CB1E23253D722E3BEC82F38AA6C0E77
+// LINT_TAG E6CC9FEB7D15F157CD672F2B188B4DAEB3EED602AF42496EB4DB770538321A60
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -166,7 +166,7 @@ class IpInspectListController extends IpInspectController {
                 if (event && this.domain.locus == 'SFE' &&
                         !this.domain.alreadyWarnedForClockOn &&
                         (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfeipinspect")) &&
-                        this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+                        this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
                     this.doExtendChecks = true;
                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
                         this.domain.alreadyWarnedForClockOn = true;
