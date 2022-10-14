@@ -1,4 +1,4 @@
-// LINT_TAG B04BA8A8E9536310E276818114FAD7B296F3AFC756D42A1A8CEE304DC22061AB
+// LINT_TAG 914FCEEBA99EACCEA0FA599981BD33B7F3F48264D7D6DBD1C9C42E2AE10EE2E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -302,9 +302,9 @@ class WorkOrderController extends MasterDataController {
 
     checkViewOnlyState() {
         this.viewOnlyState = this.domain.screenIsViewOnly ||
-            this.objectIsEmpty(this.workOrderData) ||
-            !this.workOrderData.businessUnit ||
-            this.workOrderData.businessUnit != this.userData.businessUnit ||
+            (this.objectIsEmpty(this.workOrderData) &&
+            this.workOrderData.businessUnit &&
+            this.workOrderData.businessUnit != this.userData.businessUnit) ||
             this.checkWorkOrderCancelled(this.workOrderData);
 
         if (!this.domain.active && !this.domain.newRecord) {
