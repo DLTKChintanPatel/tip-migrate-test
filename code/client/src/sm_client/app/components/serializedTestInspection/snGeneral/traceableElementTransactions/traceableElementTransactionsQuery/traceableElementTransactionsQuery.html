@@ -443,8 +443,9 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER_STATUS}}" >{{vm.vari[0].WORK_ORDER_STATUS}}</label>
                     </div>
                     <div class="col-md-4 col-sm-6">
-                        <select class="form-control" ng-model="vm.domain.queryObject.workOrderStatus" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER_STATUS, 'Work_Order_Status', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:50')">
-                            <option ng-repeat="select in ['','PLN','REL','WIP','CLS']" value="{{select}}">{{select}}</option>
+                        <select class="form-control" ng-model="vm.domain.queryObject.workOrderStatus" 
+                            ng-options="status.key as status.display for status in vm.workOrderStatusListWithEmptyString"
+                            ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER_STATUS, 'Work_Order_Status', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:50')">
                         </select>
                     </div>
                 </div>

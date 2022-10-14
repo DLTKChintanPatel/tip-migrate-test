@@ -717,7 +717,7 @@ class ShopFloorExecutionController extends ComponentController {
     hasViewOnlyAccess() {
         const menuAccessKey = lodash.get(this, 'sfeEntryStateParams.fromState', '') == 'app.testinspect.testinspectcreate' ? 'SNfrmSnTestInsp5' : 'SFEfrmSfeProcess822';
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E') {
-            if (this.domain.selectedWorkOrderData && (this.domain.selectedWorkOrderData.workOrderStatus === 'CLS' || this.woIsViewOnly())) {
+            if (this.domain.selectedWorkOrderData && (this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) || this.woIsViewOnly())) {
                 return true;
             } else {
                 return false;
@@ -755,7 +755,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     woIsEditable(parentScope) {
         let self = parentScope;
-        return (self.woIsActive && !self.partIsOnHold && self.woStatus != 'CLS');
+        return (self.woIsActive && !self.partIsOnHold && !self.checkWorkOrderStatusNotOpen(self.woStatus));
     }
 
     initAttachmentBars() {
@@ -1526,7 +1526,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(rowData.holdStepOrder) && this.isNullOrEmpty(rowData.holdStepOrderSub)) ||
                 (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != null && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrder) && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrderSub)) ||
                 (rowData && rowData.launchExternalType && rowData.launchExternalType == "P") ||
-                (self.domain.selectedWorkOrderData && (self.domain.selectedWorkOrderData.workOrderStatus === 'CLS' || self.woIsViewOnly()));
+                (self.domain.selectedWorkOrderData && (self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData) || self.woIsViewOnly()));
         self.domain.disableWOButtons = (this.hasViewOnlyAccess() || self.disableTraceabilityAndShopData);
         if (rowData) {
             let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
@@ -1987,8 +1987,8 @@ class ShopFloorExecutionController extends ComponentController {
                 if ((self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == selectedRow.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == selectedRow.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == selectedRow.operationCode) || data.hasSkills) {
                     //process
                     self.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, self);
-                    self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" && self.domain.selectedWorkOrderData.workOrderStatus != 'CLS');
-                    self.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" || self.domain.selectedWorkOrderData.workOrderStatus == 'CLS'
+                    self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" && !self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData));
+                    self.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" || self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData)
                         || selectedRow.isStepReversedFromComplete == "T");
                     if (!self.domain.opChngEventBroadcastedFromOpSelChange) {
                         self1.scope.$broadcast('OPERATION_CHANGED');
@@ -5708,7 +5708,7 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element('#notWitnessedSnPrev').modal('show');
             } else {
                 if (this.objectIsEmpty(groupManagementInfo)) {
-                    this.domain.selectedWorkOrderData.workOrderStatus = 'CLS';
+                    this.domain.selectedWorkOrderData.workOrderStatus = 'CMP';
                     this.domain.sfeViewOnly = this.hasViewOnlyAccess();
                 }
             }
@@ -15087,7 +15087,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableSelectSerialButton(groupManagementInfo) {
         return (this.domain.sfeViewOnly && ((!this.domain.selectedWorkOrderData)
-            || (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrderStatus != 'CLS')))
+            || (this.domain.selectedWorkOrderData && !self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData))))
             || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.batchLockedByOther || !this.doesUserHaveSkill();
     }
 
@@ -19289,6 +19289,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableReverseFunction() {
         return this.objectIsEmpty(this.domain.currentOperationInfo) || this.objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord) ||
+            this.objectIsEmpty(self.domain.selectedWorkOrderData) || this.checkWorkOrderCancelled(self.domain.selectedWorkOrderData) ||
             this.domain.disableReverseFunction || this.checkingForStatertedOperation() || this.checkingForCompletedOperation() || !this.doesUserHaveSkill();
     }
 
@@ -20858,12 +20859,12 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     canCreateActionItem() {
-        return !this.isNullOrUndefined(this.domain.selectedWorkOrderData) && this.domain.selectedWorkOrderData.workOrderStatus !== 'CLS'
+        return !this.isNullOrUndefined(this.domain.selectedWorkOrderData) && !self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData)
             && !this.domain.sfeViewOnly && !this.recordEditedActionItem && !this.recordIsViewOnly && this.doesUserHaveSkill();
     }
 
     canEditActionItem() {
-        return !this.isNullOrUndefined(this.selectedActionItem) && this.selectedActionItem.status !== 'CLS' && !this.domain.sfeViewOnly &&
+        return !this.isNullOrUndefined(this.selectedActionItem) && !self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData) && !this.domain.sfeViewOnly &&
                 (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther) && !this.recordIsViewOnly && this.doesUserHaveSkill();
     }
 

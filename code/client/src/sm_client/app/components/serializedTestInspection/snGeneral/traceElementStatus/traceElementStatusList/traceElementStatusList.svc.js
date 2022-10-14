@@ -1,4 +1,4 @@
-// LINT_TAG CA8E96401F04083CE9E0D71DDC67EE589D58DFFBD22975CBA297060C72E07FA2
+// LINT_TAG 9E1C93830C211FF74F1A6825448F9B7BF23626A06DE5F3920503381D71EC4C6D
 'use strict';
 
 class traceElementStatusListService {
@@ -217,9 +217,24 @@ class traceElementStatusListService {
                 "dataType":  'date'
             },
             {
-                "alignment": 'center',
-                "dataField": 'woStatus',
-                "caption":   lang.WORK_ORDER_STATUS
+                "alignment":          'center',
+                "dataField":          'woStatus',
+                "caption":            lang.WORK_ORDER_STATUS,
+                //This function will be reformed to a util in migration time
+                "calculateCellValue": function (data) {
+                    switch (data.woStatus) {
+                        case "REL":
+                            return lang.RELEASED;
+                        case "WIP":
+                            return lang.STARTED;
+                        case "CMP":
+                            return lang.COMPLETE;
+                        case "CLS":
+                            return lang.CANCELLED;
+                        default:
+                            return "";
+                    }
+                },
             },
             {
                 "alignment": 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG D2438C4442F049573BECB0E5CDCCBE22616B33E51AC4AE5F25FE2913AB67175
+// LINT_TAG 6B2F1797786A8E1FEA7CB3862FCADA5B2B3A594A90BE146F725D6E3EFEEBB4D7
 'use strict';
 import $log from 'hlog';
 
@@ -195,9 +195,24 @@ class sfeListService {
                 "caption":   lang.WO_DATE_RELEASED
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrderStatus',
-                "caption":   lang.WORK_ORDER_STATUS
+                "alignment":          'center',
+                "dataField":          'workOrderStatus',
+                "caption":            lang.WORK_ORDER_STATUS,
+                //This function will be reformed to a util in migration time
+                "calculateCellValue": function (data) {
+                    switch (data.workOrderStatus) {
+                        case "REL":
+                            return lang.RELEASED;
+                        case "WIP":
+                            return lang.STARTED;
+                        case "CMP":
+                            return lang.COMPLETE;
+                        case "CLS":
+                            return lang.CANCELLED;
+                        default:
+                            return "";
+                    }
+                },
             },
             {
                 "alignment": 'center',
@@ -262,9 +277,24 @@ class sfeListService {
                 "caption":   lang.PART_REVISION
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrderStatus',
-                "caption":   lang.WORK_ORDER_STATUS
+                "alignment":          'center',
+                "dataField":          'workOrderStatus',
+                "caption":            lang.WORK_ORDER_STATUS,
+                //This function will be reformed to a util in migration time
+                "calculateCellValue": function (data) {
+                    switch (data.workOrderStatus) {
+                        case "REL":
+                            return lang.RELEASED;
+                        case "WIP":
+                            return lang.STARTED;
+                        case "CMP":
+                            return lang.COMPLETE;
+                        case "CLS":
+                            return lang.CANCELLED;
+                        default:
+                            return "";
+                    }
+                },
             },
             {
                 "alignment": 'center',
@@ -695,9 +725,24 @@ class sfeListService {
                 "caption":   lang.PART_REVISION
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrderStatus',
-                "caption":   lang.WORK_ORDER_STATUS
+                "alignment":          'center',
+                "dataField":          'workOrderStatus',
+                "caption":            lang.WORK_ORDER_STATUS,
+                //This function will be reformed to a util in migration time
+                "calculateCellValue": function (data) {
+                    switch (data.workOrderStatus) {
+                        case "REL":
+                            return lang.RELEASED;
+                        case "WIP":
+                            return lang.STARTED;
+                        case "CMP":
+                            return lang.COMPLETE;
+                        case "CLS":
+                            return lang.CANCELLED;
+                        default:
+                            return "";
+                    }
+                },
             },
             {
                 "alignment": 'center',

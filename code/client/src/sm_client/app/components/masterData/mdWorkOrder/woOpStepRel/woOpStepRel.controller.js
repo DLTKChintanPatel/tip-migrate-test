@@ -1,4 +1,4 @@
-// LINT_TAG A86FF1F56701787773F4D6D1898FD88F6EAFC2603F06F9D03F5D894AB6395FB
+// LINT_TAG 5FA5A9687BA6A6E77BADCD3C5ED105580167BB197245319F073DEBD53DE13D3
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -29,8 +29,9 @@ class WOOpStepRelController extends MasterDataController {
         this.viewOnly = false;
         this.findFormLoaded = {};
 
-        if (this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS'
-                && this.domain.selectedListRow.manufacturingPlanRequired != 'T') {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CMP'
+                && this.domain.selectedListRow.manufacturingPlanRequired != 'T'
+                && !this.checkWorkOrderCancelled(this.domain.selectedListRow)) {
             this.isScreenReadOnly = false;
         }
 
@@ -1245,7 +1246,7 @@ class WOOpStepRelController extends MasterDataController {
     }
 
     canEditSteps() {
-        return this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS';
+        return this.domain.selectedListRow && !this.checkWorkOrderNotOpen(this.domain.selectedListRow);
     }
 }
 
