@@ -1,4 +1,4 @@
-// LINT_TAG 52917310F2AFEAA1489966584193E74E49DFB5F5E406BB3073FC9FFDC838A7B
+// LINT_TAG E4E95678D8E4C2763733F5BCDE939CC04B4E5926B9B2B33AE9E4EB63F24FE538
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class TcmInventoryHist extends DomainBase {
@@ -81,6 +82,7 @@ public class TcmInventoryHist extends DomainBase {
     private Date lifeLimitExpDate;
     private String stockRoomLocation;
     private String locationCode;
+    private BigDecimal initialContainerQty;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -504,5 +506,13 @@ public class TcmInventoryHist extends DomainBase {
 
     public void setLocationCode(String locationCode) {
         this.locationCode = locationCode;
+    }
+
+    public BigDecimal getInitialContainerQty() {
+        return initialContainerQty;
+    }
+
+    public void setInitialContainerQty(BigDecimal initialContainerQty) {
+        this.initialContainerQty = initialContainerQty;
     }
 }
