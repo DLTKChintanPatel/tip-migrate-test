@@ -41,7 +41,7 @@ BEGIN
 	set @ex = dbo.columnExists('AM_RESULT', 'COMM_CODE');
 	if @ex < 1
 	begin
-		ALTER TABLE AM_RESULT ADD COMM_CODE NVARCHAR(20);
+		ALTER TABLE AM_RESULT ADD COMM_CODE NVARCHAR(81);
 	end;
 	
 	
@@ -61,7 +61,7 @@ BEGIN
 	set @ex = dbo.columnExists('AM_RESULT_HIST', 'COMM_CODE');
 	if @ex < 1
 	begin
-		ALTER TABLE AM_RESULT_HIST ADD COMM_CODE NVARCHAR(20);
+		ALTER TABLE AM_RESULT_HIST ADD COMM_CODE NVARCHAR(81);
 	end;
 
 	-- ----------------------------------------------------------------------
