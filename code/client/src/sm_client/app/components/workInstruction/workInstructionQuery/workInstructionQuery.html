@@ -212,7 +212,7 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWOStatus" >{{vm.vari[0].WO_STATUS}}</label>
-                        <select ng-model="vm.domain.dataObject.mdWOStatus" class="form-control input-sm" ng-options="woStatus.key as woStatus.display for woStatus in vm.enums.workOrderStatusList" ng-focus="vm.helpModalListener(vm.vari[0].WO_STATUS, 'Work_Order_Status', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:25')"></select>
+                        <select ng-model="vm.domain.dataObject.mdWOStatus" class="form-control input-sm" ng-options="woStatus.key as woStatus.display for woStatus in vm.workOrderStatusList" ng-focus="vm.helpModalListener(vm.vari[0].WO_STATUS, 'Work_Order_Status', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:25')"></select>
                         
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">

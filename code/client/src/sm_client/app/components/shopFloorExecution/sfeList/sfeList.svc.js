@@ -1,4 +1,4 @@
-// LINT_TAG B3273CCA8060DC6EE3BC66CFAB212C22B18E2434F486EA3632F69E0B46C28769
+// LINT_TAG 6B2F1797786A8E1FEA7CB3862FCADA5B2B3A594A90BE146F725D6E3EFEEBB4D7
 'use strict';
 import $log from 'hlog';
 
@@ -202,13 +202,13 @@ class sfeListService {
                 "calculateCellValue": function (data) {
                     switch (data.workOrderStatus) {
                         case "REL":
-                            return "Released";
+                            return lang.RELEASED;
                         case "WIP":
-                            return "Started";
+                            return lang.STARTED;
                         case "CMP":
-                            return "Completed";
+                            return lang.COMPLETE;
                         case "CLS":
-                            return "Cancelled";
+                            return lang.CANCELLED;
                         default:
                             return "";
                     }
@@ -284,13 +284,13 @@ class sfeListService {
                 "calculateCellValue": function (data) {
                     switch (data.workOrderStatus) {
                         case "REL":
-                            return "Released";
+                            return lang.RELEASED;
                         case "WIP":
-                            return "Started";
+                            return lang.STARTED;
                         case "CMP":
-                            return "Completed";
+                            return lang.COMPLETE;
                         case "CLS":
-                            return "Cancelled";
+                            return lang.CANCELLED;
                         default:
                             return "";
                     }
@@ -732,13 +732,13 @@ class sfeListService {
                 "calculateCellValue": function (data) {
                     switch (data.workOrderStatus) {
                         case "REL":
-                            return "Released";
+                            return lang.RELEASED;
                         case "WIP":
-                            return "Started";
+                            return lang.STARTED;
                         case "CMP":
-                            return "Completed";
+                            return lang.COMPLETE;
                         case "CLS":
-                            return "Cancelled";
+                            return lang.CANCELLED;
                         default:
                             return "";
                     }

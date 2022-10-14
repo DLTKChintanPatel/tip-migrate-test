@@ -1,4 +1,4 @@
-// LINT_TAG 658EBB1084BF00E9DDE3A2CD3693EFC149E4FB66C69106BE64CF9484A174B6E6
+// LINT_TAG 9E1C93830C211FF74F1A6825448F9B7BF23626A06DE5F3920503381D71EC4C6D
 'use strict';
 
 class traceElementStatusListService {
@@ -224,13 +224,13 @@ class traceElementStatusListService {
                 "calculateCellValue": function (data) {
                     switch (data.woStatus) {
                         case "REL":
-                            return "Released";
+                            return lang.RELEASED;
                         case "WIP":
-                            return "Started";
+                            return lang.STARTED;
                         case "CMP":
-                            return "Completed";
+                            return lang.COMPLETE;
                         case "CLS":
-                            return "Cancelled";
+                            return lang.CANCELLED;
                         default:
                             return "";
                     }

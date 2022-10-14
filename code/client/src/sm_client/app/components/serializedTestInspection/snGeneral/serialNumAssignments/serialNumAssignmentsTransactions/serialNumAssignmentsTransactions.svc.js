@@ -1,4 +1,4 @@
-// LINT_TAG 9AF26298CA074A4EFDA1550360E3586F543D41A617C9485C901B44D2442FFFFE
+// LINT_TAG 7D139BF0111B55E85E737F6FAF732A2DAFED095D7E8A3DE0863D673E341D5FB
 'use strict';
 import $log from 'hlog';
 
@@ -273,13 +273,13 @@ class serialNumAssignmentsTransactionsService {
                 "calculateCellValue": function (data) {
                     switch (data.workOrderStatus) {
                         case "REL":
-                            return "Released";
+                            return lang.RELEASED;
                         case "WIP":
-                            return "Started";
+                            return lang.STARTED;
                         case "CMP":
-                            return "Completed";
+                            return lang.COMPLETE;
                         case "CLS":
-                            return "Cancelled";
+                            return lang.CANCELLED;
                         default:
                             return "";
                     }

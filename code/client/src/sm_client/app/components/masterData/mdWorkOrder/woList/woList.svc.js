@@ -1,4 +1,4 @@
-// LINT_TAG 4A9AC93EE0638898F34FEE268CAC49E6041749D746CF010BC7550873458E76E5
+// LINT_TAG F96457B642990AD23939282FA45B0541210CF97EFBBBD56FEF42943700F168A2
 'use strict';
 
 class woListService {
@@ -36,18 +36,17 @@ class woListService {
                 "calculateCellValue": function (data) {
                     switch (data.workOrderStatus) {
                         case "REL":
-                            return "Released";
+                            return lang.RELEASED;
                         case "WIP":
-                            return "Started";
+                            return lang.STARTED;
                         case "CMP":
-                            return "Completed";
+                            return lang.COMPLETE;
                         case "CLS":
-                            return "Cancelled";
+                            return lang.CANCELLED;
                         default:
                             return "";
                     }
                 },
-
             },
             {
                 "alignment": 'center',

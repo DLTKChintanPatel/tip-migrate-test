@@ -12,7 +12,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="workOrderStatus">{{vm.vari[0].WO_STATUS}}</label>
                 <select ng-model="vm.workOrderData.workOrderStatus" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" class="form-control input-sm"
-                ng-options="x.id as x.name for x in vm.workOrderStatusList"
+                ng-options="x.id as x.name disable when x.disabled for x in vm.workOrderStatusList"
                 ng-focus="vm.helpModalListener(vm.vari[0].WO_STATUS, 'Work_Order_Status', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:1')" ></select>
 
             </div>

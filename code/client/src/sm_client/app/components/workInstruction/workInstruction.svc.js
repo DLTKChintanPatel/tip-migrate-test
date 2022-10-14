@@ -1,4 +1,4 @@
-// LINT_TAG CDF5884FF7875ED645BD8D3BD6629DB0976E252E198C312A9201FC2762221CD8
+// LINT_TAG 645C64FC20FCE404BB148173952DA7EF96196B43F07280F7A86FF31ABBF24E5E
 'use strict';
 import $log from 'hlog';
 
@@ -256,13 +256,13 @@ class workInstructionService {
                 "calculateCellValue": function (data) {
                     switch (data.workOrderStatus) {
                         case "REL":
-                            return "Released";
+                            return lang.RELEASED;
                         case "WIP":
-                            return "Started";
+                            return lang.STARTED;
                         case "CMP":
-                            return "Completed";
+                            return lang.COMPLETE;
                         case "CLS":
-                            return "Cancelled";
+                            return lang.CANCELLED;
                         default:
                             return "";
                     }

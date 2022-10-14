@@ -1,4 +1,4 @@
-// LINT_TAG 182E5BD7731BD7757154E25D1E1B416647102E8CF20F644A57DF71055B0CDC3B
+// LINT_TAG 816AA793E2D8CC0710639C40FB0D053B6B214FF8B18CC356D0A824BE0E805BC4
 'use strict';
 import $log from 'hlog';
 
@@ -273,13 +273,13 @@ class traceableElementTransactionsListService {
                 "calculateCellValue": function (data) {
                     switch (data.workOrderStatus) {
                         case "REL":
-                            return "Released";
+                            return lang.RELEASED;
                         case "WIP":
-                            return "Started";
+                            return lang.STARTED;
                         case "CMP":
-                            return "Completed";
+                            return lang.COMPLETE;
                         case "CLS":
-                            return "Cancelled";
+                            return lang.CANCELLED;
                         default:
                             return "";
                     }

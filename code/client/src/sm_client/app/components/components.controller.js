@@ -1,4 +1,4 @@
-// LINT_TAG 947AEBF507E88145E013235A2FABF55F981B5CE3CEF9E6CD845264977170805
+// LINT_TAG 31ACD7E824BF56B82BC087C1257A48ADCE8B2B10E039120A27B1083ABD166F8E
 /**
  * Base controller class
  */
@@ -148,6 +148,7 @@ class ComponentController {
         };
 
         this.initModal();
+        this.initializeWorkOrderStatuseLists();
     }
 
     initModal() {
@@ -3312,34 +3313,48 @@ class ComponentController {
         return this.objectIsEmpty(workOrder) || workOrder.workOrderStatus == "CLS";
     }
 
-    convertDBValueToWOStatus(workOrderStatus) {
-        switch (workOrderStatus) {
-            case "REL":
-                return "Released";
-            case "WIP":
-                return "Started";
-            case "CMP":
-                return "Completed";
-            case "CLS":
-                return "Cancelled";
-            default:
-                return "";
-        }
-    }
+    initializeWorkOrderStatuseLists() {
+        this.workOrderStatusList = [
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
 
-    convertWOStatusToDBValue(workOrderStatus) {
-        switch (workOrderStatus) {
-            case "REL":
-                return "Released";
-            case "WIP":
-                return "Started";
-            case "CMP":
-                return "Completed";
-            case "CLS":
-                return "Cancelled";
-            default:
-                return "";
-        }
+        this.workOrderStatusListWithEmptyString = [
+            {
+                "key":     "",
+                "display": ""
+            },
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
     }
 }
 

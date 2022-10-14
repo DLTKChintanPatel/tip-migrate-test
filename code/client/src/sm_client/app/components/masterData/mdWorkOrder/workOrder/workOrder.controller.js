@@ -1,4 +1,4 @@
-// LINT_TAG 19F76E5BA6306BAE77E35CF06476F18A23AE6FCEE08947A6CA2F05B5181599AE
+// LINT_TAG B04BA8A8E9536310E276818114FAD7B296F3AFC756D42A1A8CEE304DC22061AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -131,10 +131,10 @@ class WorkOrderController extends MasterDataController {
 
     loadDefaultData() {
         this.workOrderStatusList = [
-            { "id": "REL", "name": "Released" },
-            { "id": "WIP", "name": "Started" },
-            { "id": "CLS", "name": "Cancelled" },
-            { "id": "CMP", "name": "Complete" }
+            { "id": "REL", "name": this.vari[0].RELEASED },
+            { "id": "WIP", "name": this.vari[0].STARTED },
+            { "id": "CLS", "name": this.vari[0].CANCELLED, "disabled": true },
+            { "id": "CMP", "name": this.vari[0].COMPLETE }
         ];
         let params = {
             "businessUnit": this.userData.businessUnit

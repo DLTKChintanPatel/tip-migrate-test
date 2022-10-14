@@ -1,4 +1,4 @@
-// LINT_TAG 6D2CF6C2EC233D145EC12449C164F2FB0B590CFD59B967A4C3C1636A8CFB2628
+// LINT_TAG 6BB131F430218D0DF4C562D7DFB8DD4BA2DCA46C9F58F2AD65832DD9EAC05BE2
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -373,13 +373,13 @@ class MassUpdateWorkOrderController {
             "calculateCellValue": function (data) {
                 switch (data.workOrderStatus) {
                     case "REL":
-                        return "Released";
+                        return lang.RELEASED;
                     case "WIP":
-                        return "Started";
+                        return lang.STARTED;
                     case "CMP":
-                        return "Completed";
+                        return lang.COMPLETE;
                     case "CLS":
-                        return "Cancelled";
+                        return lang.CANCELLED;
                     default:
                         return "";
                 }
