@@ -92,8 +92,8 @@
                         <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
                             <label for="project">{{vm.vari[0].PROJECT}}</label>
                             <input class="form-control input-sm" maxlength="50" ng-change="vm.dataChangedForWO()"
-                                   ng-disabled="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly" ng-blur="vm.getProjectData(true)" ng-model="vm.workOrderData.project"/>
-                            <span ng-hide="!vm.getCurrentSelectedWorkOrder() && !vm.domain.screenIsViewOnly" ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                   ng-disabled="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly || vm.checkWorkOrderCancelled(vm.domain.selectedListRow)" ng-blur="vm.getProjectData(true)" ng-model="vm.workOrderData.project"/>
+                            <span ng-hide="!vm.getCurrentSelectedWorkOrder() && !vm.domain.screenIsViewOnly || vm.checkWorkOrderCancelled(vm.domain.selectedListRow)" ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -110,8 +110,8 @@
                         <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
                             <label for="contract">{{vm.vari[0].CONTRACT}}</label>
                             <input class="form-control  input-sm" maxlength="130" ng-change="vm.dataChangedForWO()"
-                                   ng-disabled="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly" ng-model="vm.workOrderData.contract" capitalize="true"/>
-                            <span ng-hide="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly" ng-click="vm.openContractFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                   ng-disabled="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly || vm.checkWorkOrderCancelled(vm.domain.selectedListRow)" ng-model="vm.workOrderData.contract" capitalize="true"/>
+                            <span ng-hide="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly || vm.checkWorkOrderCancelled(vm.domain.selectedListRow)" ng-click="vm.openContractFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>

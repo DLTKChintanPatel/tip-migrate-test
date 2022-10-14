@@ -1,4 +1,4 @@
-// LINT_TAG 2745EC41D3A237B50F24F36AE876201E89F1148CDCADDCC9B71F6A05680ECD5A
+// LINT_TAG B3E1FEAFA9DC0EE6E9CD1E7049786941806C5A78E8F16E12B0F3BDE0DCA9C414
 'use strict';
 import $log from 'hlog';
 
@@ -266,7 +266,7 @@ class AuditResultService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
-                "dataField":    'processCode',
+                "dataField":    'amResult.processCode',
                 "caption":      lang.PROCESS_CODE,
                 // visible: false
             },
@@ -278,6 +278,20 @@ class AuditResultService {
                 "caption":      lang.ROW_ORDER,
                 // visible: false
             },
+            {
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'amResult.partGroup',
+                "caption":      lang.PART_GROUP
+            },
+            {
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'amResult.commCode',
+                "caption":      lang.COMMODITY_CODE,
+            }
         ];
         return columns;
     }

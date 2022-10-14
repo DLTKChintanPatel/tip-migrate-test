@@ -1,4 +1,4 @@
-// LINT_TAG 1BB4ADDE6CA651A178E22F9CB083C178937AC5B166AD1F40F58429FCE84C9FF2
+// LINT_TAG 7BF6A1A92F902C4B4D20FE6D686BE456092595B8514FC6B455ACD18A9C82C7FD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -62,13 +62,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
         this.selectedGridRow = {};
 
         if (this.domain.isShopFloorTransaction) {
-            if ( this.sfeDomain.userHasSkill ) {
-                //this.sfeDomain = shopfloorexecutiondomain;
-                this.getTransactionsData( this.sfeDomain.currentOperationInfo );
-            } else {
-                this.warningMessage = "Need Required Skills to See Transactions";
-                angular.element( '#warningMess' ).modal( 'show' );
-            }
+            this.getTransactionsData( this.sfeDomain.currentOperationInfo );
         } else {
             //TODO for Standalone.
             if (!this.domain.traceElementTransactionsListFromDb) {

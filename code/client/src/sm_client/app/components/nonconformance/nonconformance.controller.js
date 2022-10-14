@@ -1,4 +1,4 @@
-// LINT_TAG E921F8FA504CE8F72390DC11255BE336F8CEA8E85B916E545B5987AE8191FEF4
+// LINT_TAG 23F85BE28028D9ABF7B5C3EA56910F6BCC74AE0FFC384F58D290837F71A65744
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1825,7 +1825,6 @@ class NonconformanceController extends ComponentController {
 
     checkClockOn() {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            this.doExtendChecks = true;
             runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
                 $log.info("checkClockOn: ", result.clockedOn);
                 if (result.lessSerialValidationFailed) {

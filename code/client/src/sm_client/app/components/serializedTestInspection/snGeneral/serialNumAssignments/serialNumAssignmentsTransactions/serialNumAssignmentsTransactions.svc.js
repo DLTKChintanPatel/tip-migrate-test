@@ -1,4 +1,4 @@
-// LINT_TAG F717AC77B90D2983951DF677EEBE47F10EAD432C144C57424766A6801101C20A
+// LINT_TAG 7D139BF0111B55E85E737F6FAF732A2DAFED095D7E8A3DE0863D673E341D5FB
 'use strict';
 import $log from 'hlog';
 
@@ -266,9 +266,24 @@ class serialNumAssignmentsTransactionsService {
                 "caption":   lang.WORK_ORDER_DATE_COMPLETION_SCHEDULED
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrderStatus',
-                "caption":   lang.WORK_ORDER_STATUS
+                "alignment":          'center',
+                "dataField":          'workOrderStatus',
+                "caption":            lang.WORK_ORDER_STATUS,
+                //This function will be reformed to a util in migration time
+                "calculateCellValue": function (data) {
+                    switch (data.workOrderStatus) {
+                        case "REL":
+                            return lang.RELEASED;
+                        case "WIP":
+                            return lang.STARTED;
+                        case "CMP":
+                            return lang.COMPLETE;
+                        case "CLS":
+                            return lang.CANCELLED;
+                        default:
+                            return "";
+                    }
+                },
             },
             {
                 "alignment": 'center',
