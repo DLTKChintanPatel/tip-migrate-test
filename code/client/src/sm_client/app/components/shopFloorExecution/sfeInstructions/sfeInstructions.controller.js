@@ -1,4 +1,4 @@
-// LINT_TAG 75D98DB4A9EB311ECC467E17F8BDD4BF841F4D636244C5194B42BC9572A611EF
+// LINT_TAG 926D1ACADE221BD92C2B07C29A031D3CCBF79D8BFCD033C4B7A9BD73C1574D90
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -89,6 +89,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         $scope.$on( 'OP_STEP_READONLY_LOGIC_CHANGED', (event, arg) => {
             let isReadOnly = arg ? arg.opStepReadOnly : true;
             self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, isReadOnly, true);
+        } );
+
+        $scope.$on( 'BATCH_RECORD_CANCELED', (event, arg) => {
+            self.cancelInstCustomElementsData();
         } );
 
         $scope.$on( 'tip:logout', ( event ) => {

@@ -1,4 +1,4 @@
-// LINT_TAG 5F874D2321A5275F5AA79A65570ED3C329CA6BF62F10D293CD888398C21DFF5C
+// LINT_TAG 879E101EE9B30CC6E6A4640EC5C069A4A418A8AD7302F605FF4B37F54E7153F7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -911,6 +911,12 @@ class ShopFloorExecutionController extends ComponentController {
 
     qeQueryBegin(fromDashboard, dashboardParams) {
         $log.info("qeQueryBegin");
+
+        if (this.domain.customElementsUpdated || this.domain.isBatchRecordEdited) {
+            let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
+            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         this.setQuickQueryEntry(true);
         this.domain.selectedWorkOrderData = {};
         this.domain.clearRevisionChangeWarningData();
@@ -5181,6 +5187,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     allocateSerialNumbers() {
+        this.domain.isAllocateSerialModalOpenFromAddButton = false;
         this.serialNumClickOk = this.domain.serialNumbersClickOK;
         if (this.domain.selectedGroupManagementWoTabListingRow) {
             this.serialNumClickOk(this.domain.selectedGroupManagementWoTabListingRow);
@@ -8175,6 +8182,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.loadUILayout(groupManagementInfo);
                     this.materialExpirSupOverrides = [];
                 });
+                this.scope.$broadcast('BATCH_RECORD_CANCELED');
             });
         });
     }
@@ -14377,6 +14385,10 @@ class ShopFloorExecutionController extends ComponentController {
             this.scope.$broadcast('BATCH_NUMBER_UPDATE');
         }
         if (openSerialModal) {
+            this.domain.isAllocateSerialModalOpenFromAddButton = true;
+            if (isFromSfeInstruction) {
+                this.domain.isFromSfeInstruction = true;
+            }
             this.selectSerialClicked();
         }
     }
@@ -21472,6 +21484,18 @@ class ShopFloorExecutionController extends ComponentController {
 
     doesUserHaveSkill() {
         return this.domain.userHasSkill;
+    }
+
+    serialNumberCompletionModalClickCancel() {
+        if (this.domain.isAllocateSerialModalOpenFromAddButton) {
+            this.domain.isAllocateSerialModalOpenFromAddButton = false;
+            if (this.domain.isFromSfeInstruction) {
+                this.domain.isFromSfeInstruction = false;
+                this.scope.$broadcast('BATCH_RECORD_CANCELED');
+            } else {
+                this.cancelCustomElementsData(this.domain.selectedGroupManagementWoTabListingRow, this.domain.customElementsAssociatedToTheGroupOp);
+            }
+        }
     }
 }
 
