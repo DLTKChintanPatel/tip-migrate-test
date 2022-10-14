@@ -1,4 +1,4 @@
-// LINT_TAG 2C6D7D8DE2661184FF82C0CEF0B54CEF1FB75BC480D346541DC80A7C4E99FF90
+// LINT_TAG 64687D8EE8488BD13C91EB3193CAF6E372C289DC25F72555BC165B29899EE7A0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -431,6 +431,6 @@ public class UtilDAO extends BaseDAO {
         sql.append(tableAlias);
         sql.append(".");
         sql.append(columnName); 
-        sql.append("NOT IN( 'CLS', 'CMP') ");
+        sql.append(" NOT IN( 'CLS', 'CMP') ");
     }
 }
