@@ -1,4 +1,4 @@
-// LINT_TAG 96BF0F818CA0B1A8BAD09AC372CE672D2A36579B1D0F8D6D84DFEF50E265BBB0
+// LINT_TAG CCF3C26FE010CB9085056B64ECE631314E5D8F896D7ADC14746857DE3F467D7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -470,10 +470,10 @@ public class TCMInventoryMasterService {
             response.setMessage("RECORD_NOT_FOUND");
         }
 
-        boolean updateQtySn = true;
+        req.setUpdateQtySn(true);
 
         if(!req.isNew() && req.getInventory().getInitialContainerQty().equals(inventory.getInitialContainerQty())) {
-            updateQtySn = false;
+            req.setUpdateQtySn(false);
         }
         
         GetItemMasterQueryResponseObject partObj = null;
@@ -499,7 +499,7 @@ public class TCMInventoryMasterService {
             processedResponse = processSaveOrUpdateInventory(session,  req, inventory, partObj);//BADRI
 
             if(shouldPerformRiRelatedUpdates && processedResponse.getInventory() != null && StringUtils.isNotEmpty(processedResponse.getInventory().getReceiverNumber()) ) {
-                performRiRelatedUpdates(session, processedResponse, processedResponse.getInventory(), req.isIsNew(), updateQtySn);
+                performRiRelatedUpdates(session, processedResponse, processedResponse.getInventory(), req.isIsNew(), req.getUpdateQtySn());
             }
         }
 
@@ -508,11 +508,11 @@ public class TCMInventoryMasterService {
                 response.setMessage(processedResponse.getMessage());
                 response.setMessageType(processedResponse.getMessageType());
             }
-            List<TcmInventory> inventoryList = processMultipleRecordCopy(session, req, processedResponse, partObj, shouldPerformRiRelatedUpdates, updateQtySn);
+            List<TcmInventory> inventoryList = processMultipleRecordCopy(session, req, processedResponse, partObj, shouldPerformRiRelatedUpdates);
             response.setInventoryList(inventoryList);
         } else {
             response = processedResponse;
-            if(!isNull(response.getInventory()) && updateQtySn) {
+            if(!isNull(response.getInventory()) && req.getUpdateQtySn()) {
                 response.getInventory().setReceiverQuantity(response.getInventory().getInitialContainerQty());
             }
         }
@@ -587,9 +587,10 @@ public class TCMInventoryMasterService {
         }
 
         Date now = utilDAO.getCurrentUTCDate();
+        RiRecord riRecord = null;
         if ( req.isIsNew() && inventory.getDateOfInventory() == null ) {
             if ( StringUtils.isNotEmpty(inventory.getReceiverNumber()) ) {
-                RiRecord riRecord = riRecordDAO.getRiRecordByReceiverNum(session, inventory.getReceiverNumber(), inventory.getBusinessUnit(), null);
+                riRecord = riRecordDAO.getRiRecordByReceiverNum(session, inventory.getReceiverNumber(), inventory.getBusinessUnit(), null);
                 if (riRecord != null) {
                     inventory.setDateOfInventory(riRecord.getDateRec());
                 }
@@ -650,14 +651,23 @@ public class TCMInventoryMasterService {
         tcmInventoryDAO.saveOrUpdateInventory(session, inventory, req.isIsNew());
         response.setInventory(inventory);
 
+        inventory.setItemMasterUom(partObj.getUnitOfMeasure());
+        if (!isNull(riRecord)) {
+            inventory.setRisn(riRecord.getRisn());
+            inventory.setPurchasingUom(riRecord.getPurchasingUom());
+        }
+
+        if (req.getUpdateQtySn()) {
+            inventory.setReceiverQuantity(req.getInventory().getInitialContainerQty());
+        }
+
         return response;
     }
 
     private List<TcmInventory> processMultipleRecordCopy(Session session, TCMInventorySaveOrUpdateRequestDTO req,
                                                          TCMInventorySaveOrUpdateResponseDTO processedResponse,
                                                          GetItemMasterQueryResponseObject partObj,
-                                                         boolean shouldPerformRiRelatedUpdates,
-                                                         boolean updateQtySn) throws Throwable {
+                                                         boolean shouldPerformRiRelatedUpdates) throws Throwable {
         List<TcmInventory> inventoryList = new ArrayList<TcmInventory>();
         String container;
         String lotCode;
@@ -682,7 +692,7 @@ public class TCMInventoryMasterService {
             inventoryList.add(processedResponse.getInventory());
 
             if(shouldPerformRiRelatedUpdates && processedResponse.getInventory() != null && StringUtils.isNotEmpty(processedResponse.getInventory().getReceiverNumber()) ) {
-                performRiRelatedUpdates(session, processedResponse, processedResponse.getInventory(), req.isIsNew(), updateQtySn);
+                performRiRelatedUpdates(session, processedResponse, processedResponse.getInventory(), req.isIsNew(), req.getUpdateQtySn());
             }
         }
         return inventoryList;

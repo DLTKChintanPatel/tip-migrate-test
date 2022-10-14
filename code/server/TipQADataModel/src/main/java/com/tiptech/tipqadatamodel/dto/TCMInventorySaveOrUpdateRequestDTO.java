@@ -1,4 +1,4 @@
-// LINT_TAG AB39DDA382D1797A7A77946E85C95F3FF6786F9BD8EA290EB62FDE532F3DD74C
+// LINT_TAG 3DF4D2041E876E095640E7432619D2189BCF547711CF32B6EBFCF9C18F7FB2C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     private boolean manufactureDateValidationIgnored;
     private boolean fromAPI;
     private List<CopyInventoryRecordDTO> copyInventoryRecordList;
+    private Boolean updateQtySn;
 
 
     public TCMInventorySaveOrUpdateRequestDTO() {
@@ -124,5 +125,13 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
 
     public void setCopyInventoryRecordList(List<CopyInventoryRecordDTO> copyInventoryRecordList) {
         this.copyInventoryRecordList = copyInventoryRecordList;
+    }
+
+    public Boolean getUpdateQtySn() {
+        return updateQtySn;
+    }
+
+    public void setUpdateQtySn(Boolean updateQtySn) {
+        this.updateQtySn = updateQtySn;
     }
 }

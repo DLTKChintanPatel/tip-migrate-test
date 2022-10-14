@@ -1,4 +1,4 @@
-// LINT_TAG E8829E5467F589062EB7B14E3D5A3F427416EBB8CD8C5A6E89D96CF0D8481CCE
+// LINT_TAG A5ECF10009FEBA4626BE3D300F27E323DD89318EB13EB12A86D72AC789CC7C6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,9 @@ public class TcmInventory extends DomainBase {
     private String supplierName;
     private String locationCode;
     private BigDecimal receiverQuantity;
+    private String itemMasterUom;
+    private String purchasingUom;
+    private Long risn;
 
     public TcmInventory() {
     }
@@ -588,5 +591,29 @@ public class TcmInventory extends DomainBase {
 
     public void setReceiverQuantity(BigDecimal receiverQuantity) {
         this.receiverQuantity = receiverQuantity;
+    }
+
+    public String getItemMasterUom() {
+        return itemMasterUom;
+    }
+
+    public void setItemMasterUom(String itemMasterUom) {
+        this.itemMasterUom = itemMasterUom;
+    }
+
+    public String getPurchasingUom() {
+        return purchasingUom;
+    }
+
+    public void setPurchasingUom(String purchasingUom) {
+        this.purchasingUom = purchasingUom;
+    }
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
     }
 }
