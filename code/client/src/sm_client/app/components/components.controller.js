@@ -1,4 +1,4 @@
-// LINT_TAG 31ACD7E824BF56B82BC087C1257A48ADCE8B2B10E039120A27B1083ABD166F8E
+// LINT_TAG 211D2845E2878FCF0A18B51CF2FBE4A1E15C5DFC0E6806B6B3D548D862B98134
 /**
  * Base controller class
  */
@@ -3314,6 +3314,7 @@ class ComponentController {
     }
 
     initializeWorkOrderStatuseLists() {
+        this.vari = this.dataService.returnLanguage();
         this.workOrderStatusList = [
             {
                 "key":     "REL",
