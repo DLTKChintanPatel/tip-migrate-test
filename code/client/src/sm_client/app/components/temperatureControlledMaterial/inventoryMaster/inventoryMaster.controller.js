@@ -1,4 +1,4 @@
-// LINT_TAG 70665D0DC4F9BC4E993A5440DC70BEC30C90213670391E4646B229EAF4F6D2EF
+// LINT_TAG 69CEB2C7A369E4265FF479A52BD2B09C32E57563AE65167DDC26A9636C1A13B1
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -927,8 +927,6 @@ class InventoryMasterController extends ComponentController {
         let crit = [];
         // Condition for matching Work Order
         crit.push(this.prepareConditionForQueryBuilderParams("817", "31", this.domain.currentSelectedIM.workOrder));
-        // Condition for matching Inventory Record
-        crit.push(this.prepareConditionForQueryBuilderParams("748", "1", this.domain.currentSelectedIM.inventoryItemNumber));
 
         let q = {
             "conditions": crit
