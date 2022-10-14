@@ -1,4 +1,4 @@
-// LINT_TAG FAE962E3C9E1DAFDDAC23C00AD7AF209FE1B113F7E6647978E3C184B563EA500
+// LINT_TAG 70665D0DC4F9BC4E993A5440DC70BEC30C90213670391E4646B229EAF4F6D2EF
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -806,7 +806,7 @@ class InventoryMasterController extends ComponentController {
     }
 
     deleteWarning() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -915,12 +915,13 @@ class InventoryMasterController extends ComponentController {
     }
 
     getWorkOrderBasedInventoryRecordListQueryParams() {
-        let params = {};
-        params.queryType = "TCM";
-        params.businessUnit = this.userData.businessUnit;
-        params.rStatus = "A";
-        params.containerOpened = this.domain.containerOpened;
-        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+        let params = {
+            "queryType":           "TCM",
+            "businessUnit":        this.userData.businessUnit,
+            "rStatus":             "A",
+            "containerOpened":     this.domain.containerOpened,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+        };
 
         // Prepare conditions for query builder
         let crit = [];
@@ -982,13 +983,13 @@ class InventoryMasterController extends ComponentController {
         if (Number.isInteger(this.domain.numberOfCopies)) {
             if (!(minNumber <= this.domain.numberOfCopies && this.domain.numberOfCopies <= maxNumber)) {
                 validateResult.validation = false;
-                validateResult.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', minNumber.toString())
+                validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_RANGE_MIN_MAX").replace('%1%', minNumber.toString())
                     .replace('%2%', maxNumber.toString());
             } else {
                 if (!this.isNullOrEmpty(this.associatedRecordValue)
                     && this.domain.grandTotal >  this.domain.associatedRecordQty) {
                     validateResult.validation = false;
-                    validateResult.warningMessage = this.vari[0].TOTAL_CONTAINER_QTY_GREATER_THAN_ASSOCIATED_QTY
+                    validateResult.warningMessage = this.getVariMessage("TOTAL_CONTAINER_QTY_GREATER_THAN_ASSOCIATED_QTY")
                         .replace('%1%', this.domain.grandTotal.toString()).replace('%2%', this.domain.associatedRecordQty.toString());
                 } else {
                     let containerList = this.domain.copyRecordGenerateList.map(item => item.container);
@@ -1004,13 +1005,13 @@ class InventoryMasterController extends ComponentController {
                     }
                     if (duplicateIndex >= 0) {
                         validateResult.validation = false;
-                        validateResult.warningMessage = this.vari[0].ONE_OR_MORE_CONTAINER_NUMBERS_DUPLICATE;
+                        validateResult.warningMessage = this.getVariMessage("ONE_OR_MORE_CONTAINER_NUMBERS_DUPLICATE");
                     }
                 }
             }
         } else {
             validateResult.validation = false;
-            validateResult.warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+            validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_FORMAT");
         }
         return validateResult;
     }

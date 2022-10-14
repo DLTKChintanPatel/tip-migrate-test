@@ -1,4 +1,4 @@
-// LINT_TAG D12811F0966B04AAB57E23C488762A14A9B9766A32BC736CC3477C6721941FC2
+// LINT_TAG 5FED6214ADC447C2EEDC7CFADC96753FCF77B0E219BE0418997F6D0B2AAF7A46
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -684,7 +684,7 @@ class inventoryController extends InventoryMasterController {
                         resolve({ "warningMessage": "INVALID_NUMERIC_FORMAT", "data": false, "focusElement": '#initContainerQty' });
                     }
                 } else if (inventory.initialContainerQty < 0) {
-                    let warngMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', "0");
+                    let warngMessage = this.getVariMessage("INVALID_NUMERIC_RANGE_MIN").replace('%1%', "0");
                     resolve({ "warningMessage": warngMessage, "data": false, "focusElement": '#initContainerQty' });
                 } else if (!inventory.toolNum) {
                     if (self.domain.imSetup.reqToolNum === 'T') {
@@ -1478,15 +1478,15 @@ class inventoryController extends InventoryMasterController {
             "validation":     true,
             "warningMessage": ""
         };
-        if (!Number.isInteger(this.initContainerQtyFromModal)) {
+        if (Number.isNaN(this.initContainerQtyFromModal)) {
             if (this.initContainerQtyFromModal == null) {
-                validateResult.warningMessage = this.vari[0].INITIAL_CONTAINER_QTY_BLANK;
+                validateResult.warningMessage = this.getVariMessage("INITIAL_CONTAINER_QTY_BLANK");
             } else {
-                validateResult.warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+                validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_FORMAT");
             }
             validateResult.validation = false;
         } else if (this.initContainerQtyFromModal < 0) {
-            validateResult.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', "0");
+            validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_RANGE_MIN").replace('%1%', "0");
             validateResult.validation = false;
         }
         return validateResult;
