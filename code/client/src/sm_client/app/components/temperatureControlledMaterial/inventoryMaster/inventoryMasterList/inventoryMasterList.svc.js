@@ -1,4 +1,4 @@
-// LINT_TAG BA78BEF8F3B7DFD747981E713F9CBC77A0EFDC9D7AF94DACFB9FD40E420320AD
+// LINT_TAG 9382373C8EDB04618298366207B3AF433BBB00228CCF7D934187BB81E89B0BCC
 'use strict';
 
 class inventoryMasterListService {
@@ -237,6 +237,26 @@ class inventoryMasterListService {
                 "dataField": 'stockRoomLocation',
                 "dataType":  'string',
                 "caption":   lang.STOCK_ROOM_LOCATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'initialContainerQty',
+                "caption":   lang.INITIAL_CONTAINER_QTY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'purchasingUom',
+                "caption":   lang.PURCHASE_UOM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemMasterUom',
+                "caption":   lang.ITEM_MASTER_UOM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'receiverQuantity',
+                "caption":   lang.RECEIVER_QUANTITY
             },
         ];
     }
