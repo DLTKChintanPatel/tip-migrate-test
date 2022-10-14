@@ -1,4 +1,4 @@
-// LINT_TAG C0B47C86935F0828A39E506D2144D484757410BD8B22AF8F637F6E3D5870E099
+// LINT_TAG D12811F0966B04AAB57E23C488762A14A9B9766A32BC736CC3477C6721941FC2
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -436,17 +436,17 @@ class inventoryController extends InventoryMasterController {
                 ...this.record,
                 "inventoryItemNumber": this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber,
                 "rStatus":             this.domain.newRecord ? 'A' : this.record.rStatus,
-                "initialContainerQty": this.domain.numberOfCopies > 1 
-                                        ? this.domain.copyRecordGenerateList[0].initialContainerQty 
-                                        : this.record.initialContainerQty,
+                "initialContainerQty": this.domain.numberOfCopies > 1
+                    ? this.domain.copyRecordGenerateList[0].initialContainerQty
+                    : this.record.initialContainerQty,
             },
-            "businessUnit":       this.userData.businessUnit,
-            "commentUpdated":     this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
-            "commentText":        this.removeHeadAndBodyTagsFromHTML(this.memoText),
-            "isNew":              this.domain.newRecord,
-            "validationSuppress": validationSuppress ? true : false,
-            "acceptedWarn":       acceptedWarn ? true : false,
-            "numberOfCopies":     this.domain.numberOfCopies,
+            "businessUnit":            this.userData.businessUnit,
+            "commentUpdated":          this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
+            "commentText":             this.removeHeadAndBodyTagsFromHTML(this.memoText),
+            "isNew":                   this.domain.newRecord,
+            "validationSuppress":      validationSuppress ? true : false,
+            "acceptedWarn":            acceptedWarn ? true : false,
+            "numberOfCopies":          this.domain.numberOfCopies,
             "copyInventoryRecordList": this.domain.copyRecordGenerateList
         };
 

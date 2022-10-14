@@ -1,4 +1,4 @@
-// LINT_TAG 13F33A0BE7B1F196570434BC5C2A0538A840F649E2D80E83867FFA105D622BF3
+// LINT_TAG FAE962E3C9E1DAFDDAC23C00AD7AF209FE1B113F7E6647978E3C184B563EA500
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1092,9 +1092,9 @@ class InventoryMasterController extends ComponentController {
             for (let noOfRecord = 1; noOfRecord <= this.domain.numberOfCopies; noOfRecord++) {
                 let container = createMethod == "I" ? nextAutoIncrementContainer : this.domain.currentSelectedIM.container;
                 let nextRecord = {
-                    "recordNumber":      noOfRecord,
+                    "recordNumber":        noOfRecord,
                     "initialContainerQty": this.domain.currentSelectedIM.initialContainerQty,
-                    "container":        container
+                    "container":           container
                 };
                 this.domain.copyRecordGenerateList.push(nextRecord);
                 this.updateCopyModalCalculation(0, nextRecord.initialContainerQty);
