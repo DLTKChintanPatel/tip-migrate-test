@@ -123,6 +123,16 @@
     <property name="instAttachmentGrp" type="long">
       <column name="INST_ATTACHMENT_GRP" not-null="true" precision="10" scale="0"/>
     </property>
+
+    <property name="processCode" type="string">
+      <column length="20" name="PROCESS_CODE"/>
+    </property>
+    <property name="partGroup" type="string">
+      <column length="20" name="PART_GROUP"/>
+    </property>
+    <property name="commCode" type="string">
+      <column length="20" name="COMM_CODE"/>
+    </property>
   </class>
 
   <database-object>
