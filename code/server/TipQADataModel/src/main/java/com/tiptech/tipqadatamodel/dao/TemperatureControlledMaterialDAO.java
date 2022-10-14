@@ -1,4 +1,4 @@
-// LINT_TAG 570008D9AFD5FDB51C88AEC32672C6B4173656EF03663CC52D997B823CB0D558
+// LINT_TAG DAD2A01ECAA753E9EC87F45C2ECAE1D4B602F8CC261D5CB6939BCC8A9E3B2508
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -703,7 +703,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
            sql.append("G_LOT_TRANSACTIONS.PART_REVISION, \n");
            sql.append("G_LOT_TRANSACTIONS.LOCATOR_ID, \n");
            sql.append("G_LOT_TRANSACTIONS.LOCATION_DESCRIPTION, \n");
-           sql.append("G_LOT_TRANSACTIONS.ROW, \n");
+           sql.append("G_LOT_TRANSACTIONS.\"ROW\", \n");
            sql.append("G_LOT_TRANSACTIONS.RACK, \n");
            sql.append("G_LOT_TRANSACTIONS.PROJECT_ID, \n");
            sql.append("G_LOT_TRANSACTIONS.LOCATOR, \n");
