@@ -501,12 +501,12 @@
                             <label> {{vm.vari[0].GRAND_TOTAL }} </label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" ng-model="vm.domain.grandTotal">
+                            <input type="text" readonly class="form-control" ng-class="{'required-field': vm.domain.grandTotal >  vm.domain.associatedRecordQty}" ng-model="vm.domain.grandTotal">
                         </div>
                     </div>
                 </div>
                 <div>
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.startCopyRecord()">
+                    <button type="button" class="btn btn-primary" ng-disabled="!vm.domain.copyRecordGenerateList || vm.domain.copyRecordGenerateList.length == 0" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.startCopyRecord()">
                         <div>{{ vm.vari[0].OK }}</div>
                     </button>
                     <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.closeCopyModal()">

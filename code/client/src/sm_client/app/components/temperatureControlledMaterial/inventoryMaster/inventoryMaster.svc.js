@@ -1,4 +1,4 @@
-// LINT_TAG 9ED0EF8F438FB688DDCF47AED4BB3F1427DFCD3B6EC7AAD33F80C0218FAB90CB
+// LINT_TAG AB4EE9D80ED3F5C843FECDF154C0BF2840FA4BB9A72753A4537C9F881E69AAF4
 'use strict';
 
 class InventoryMasterService {
@@ -10,14 +10,14 @@ class InventoryMasterService {
         return [
             {
                 "alignment":    'center',
-                "dataField":    'recordCount',
+                "dataField":    'recordNumber',
                 "allowEditing": false,
                 "caption":      lang.NEW_RECORD_COUNT,
                 "dataType":     'number',
             },
             {
                 "alignment":    'center',
-                "dataField":    'initialRecordQty',
+                "dataField":    'initialContainerQty',
                 "dataType":     'number',
                 "allowEditing": true,
                 "caption":      lang.INITIAL_RECORD_QUANTITY

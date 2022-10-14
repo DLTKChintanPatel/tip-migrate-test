@@ -1,4 +1,4 @@
-// LINT_TAG 4F8C80E6142876C87FF81B467E524FB0FA2CE67235B6F6F499715814DB45E1BE
+// LINT_TAG C0B47C86935F0828A39E506D2144D484757410BD8B22AF8F637F6E3D5870E099
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -144,12 +144,10 @@ class inventoryController extends InventoryMasterController {
             this.record.initialContainerQty = this.initContainerQtyFromModal;
         } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
             this.generateCopyRecord().then(()=>{
-                this.getNextContainerVal(this.record.lotCode, this.record.partNumber).then((container)=>{
-                    this.record.container = container;
-                    if (this.domain.numberOfCopies > 1) {
-                        this.saveData();
-                    }
-                });
+                this.record.container = this.domain.copyRecordGenerateList[0].container;
+                if (this.domain.numberOfCopies > 1) {
+                    this.saveData();
+                }
             });
         } else {
             this.record = angular.copy(this.domain.currentSelectedIM);
@@ -438,6 +436,9 @@ class inventoryController extends InventoryMasterController {
                 ...this.record,
                 "inventoryItemNumber": this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber,
                 "rStatus":             this.domain.newRecord ? 'A' : this.record.rStatus,
+                "initialContainerQty": this.domain.numberOfCopies > 1 
+                                        ? this.domain.copyRecordGenerateList[0].initialContainerQty 
+                                        : this.record.initialContainerQty,
             },
             "businessUnit":       this.userData.businessUnit,
             "commentUpdated":     this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
@@ -445,7 +446,8 @@ class inventoryController extends InventoryMasterController {
             "isNew":              this.domain.newRecord,
             "validationSuppress": validationSuppress ? true : false,
             "acceptedWarn":       acceptedWarn ? true : false,
-            "numberOfCopies":     this.domain.numberOfCopies
+            "numberOfCopies":     this.domain.numberOfCopies,
+            "copyInventoryRecordList": this.domain.copyRecordGenerateList
         };
 
         self.queryCurrentReceiverNumber(receiverData => {
@@ -675,7 +677,7 @@ class inventoryController extends InventoryMasterController {
                     resolve({ "warningMessage": "PO_VALIDATION_MESSAGE", "data": false, "focusElement": '#poNumberInput' });
                 } else if (!inventory.partNumber) {
                     resolve({ "warningMessage": "ENTER_PART_NUMBER", "data": false, "focusElement": '#partNumberInput' });
-                } else if (!Number.isInteger(inventory.initialContainerQty)) {
+                } else if (Number.isNaN(inventory.initialContainerQty)) {
                     if (inventory.initialContainerQty == null) {
                         resolve({ "warningMessage": "ENTER_INITIAL_CONTAINER_QTY", "data": false, "focusElement": '#initContainerQty' });
                     } else {
@@ -997,10 +999,10 @@ class inventoryController extends InventoryMasterController {
         this.record.containerOpened = this.record.containerOpened ? this.record.containerOpened : "F";
         this.record.dateOfInventory = this.dateToFrmtDateDetailed(new Date().setSeconds(0, 0));
         this.formatForUi(this.record);
-        return this.gernateCopyOfAttachments(this.record);
+        return this.generateCopyOfAttachments(this.record);
     }
 
-    gernateCopyOfAttachments(record) {
+    generateCopyOfAttachments(record) {
         let attachmentPromise = Promise.resolve();
         if (record.attachmentGrp && record.attachmentGrp > 0) {
             var copyAttachmentsDTO = {

@@ -1,4 +1,4 @@
-// LINT_TAG C9A3D82C5CB147B0E9044FF026DAA06AE4FB6D3695DA8730FBCFDA8518B8B3C8
+// LINT_TAG 13F33A0BE7B1F196570434BC5C2A0538A840F649E2D80E83867FFA105D622BF3
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -856,7 +856,7 @@ class InventoryMasterController extends ComponentController {
             ? this.domain.currentSelectedIM.receiverNumber
             : this.domain.currentSelectedIM.workOrder;
 
-        this.getAssociatedRecordCounts().then(result => {
+        this.getAssociatedrecordNumbers().then(result => {
             this.domain.associatedContainerQty = result.associatedContainerQty;
             this.domain.associatedRecordQty = result.associatedRecordQty;
             this.updateCopyModalCalculation(0, 0); // updates grandTotal value in copy modal
@@ -864,7 +864,7 @@ class InventoryMasterController extends ComponentController {
         });
     }
 
-    getAssociatedRecordCounts() {
+    getAssociatedrecordNumbers() {
         let result = {
             "associatedContainerQty": 0,
             "associatedRecordQty":    0
@@ -881,8 +881,12 @@ class InventoryMasterController extends ComponentController {
                         this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let transactionList = data.transactList;
-                        result.associatedContainerQty = transactionList.length;
                         result.associatedRecordQty = data.riRecord.lotQty;
+                        transactionList.forEach(item => {
+                            if (!this.isNullOrEmpty(item.inventoryItemNumber)) {
+                                result.associatedContainerQty += item.qtySn;
+                            }
+                        });
                     }
                     return result;
                 });
@@ -949,7 +953,6 @@ class InventoryMasterController extends ComponentController {
             this.domain.copyRecordWIP = true;
             let dataGrid = getGridInstance(this.copyRecordGeneratorGridContainer);
             dataGrid.saveEditData().then((e) => {
-                // TODO: Leverage the existing mechansim to support the copy modal changes in TWJ-7692
                 this.createIm();
             });
         } else {
@@ -993,7 +996,6 @@ class InventoryMasterController extends ComponentController {
                     let containerListSize = containerList.length;
 
                     for (let index1 = 0; index1 < containerListSize; index1++) {
-                        duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : min([ duplicateIndex, index1 ]);
                         for (let index2 = index1 + 1; index2 < containerListSize; index2++) {
                             if (containerList[index1] == containerList[index2]) {
                                 duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : min([ duplicateIndex, index1 ]);
@@ -1090,12 +1092,12 @@ class InventoryMasterController extends ComponentController {
             for (let noOfRecord = 1; noOfRecord <= this.domain.numberOfCopies; noOfRecord++) {
                 let container = createMethod == "I" ? nextAutoIncrementContainer : this.domain.currentSelectedIM.container;
                 let nextRecord = {
-                    "recordCount":      noOfRecord,
-                    "initialRecordQty": this.domain.currentSelectedIM.initialContainerQty,
+                    "recordNumber":      noOfRecord,
+                    "initialContainerQty": this.domain.currentSelectedIM.initialContainerQty,
                     "container":        container
                 };
                 this.domain.copyRecordGenerateList.push(nextRecord);
-                this.updateCopyModalCalculation(0, nextRecord.initialRecordQty);
+                this.updateCopyModalCalculation(0, nextRecord.initialContainerQty);
                 if (createMethod == "I") {
                     nextAutoIncrementContainer = this.calculateNextContainerVal(nextAutoIncrementContainer);
                 }
@@ -1167,11 +1169,11 @@ class InventoryMasterController extends ComponentController {
 
         gridConfig.onEditorPreparing = (e) => {
             if (e.parentType == 'dataRow') {
-                if (e.dataField == 'initialRecordQty') {
+                if (e.dataField == 'initialContainerQty') {
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? this.getToFixedOrIntegerValue(args.value, 3) : null;
                         this.updateCopyModalCalculation(args.previousValue, value);
-                        e.row.data.initialRecordQty = value;
+                        e.row.data.initialContainerQty = value;
                     };
                 } else if (e.dataField == 'container') {
                     e.editorOptions.onValueChanged = (args) => {
