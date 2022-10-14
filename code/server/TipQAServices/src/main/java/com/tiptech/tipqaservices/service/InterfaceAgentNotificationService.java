@@ -1,4 +1,4 @@
-// LINT_TAG 7C40B32A6B492EA21D9C1DC95103F76E528422057719BA08040F01A070E1BCCF
+// LINT_TAG 9E98D037A399C73D411BDD85A919CF83253973021F3C6ED786ADAFE46B732C5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -67,6 +67,15 @@ public class InterfaceAgentNotificationService {
         agentNotifications.add(agentNotificationDTO);
     }
 
+    public void handleAgentNotifications(String warningMsg, String identifier, List<InterfaceAgentNotificationDTO> agentNotifications, boolean ignoreRecordStatus) throws Exception {
+        InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
+        agentNotificationDTO.setAgentStat(EnumTypes.AGENT_STAT.WARNING);
+        agentNotificationDTO.setIgnoreRecordStatus(ignoreRecordStatus);
+        agentNotificationDTO.setErrorMsg(warningMsg);
+        agentNotificationDTO.setRecordIdentifier(identifier);
+        agentNotifications.add(agentNotificationDTO);
+    }
+
     public void sendAgentNotifications(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> notifications) throws Exception {
         if (notifications == null || notifications.isEmpty()) {
             return;
@@ -124,7 +133,11 @@ public class InterfaceAgentNotificationService {
     private String concatErrorLogs(String text, List<InterfaceAgentNotificationDTO> notifications, AgentInfoDTO agentInfo) {
         StringBuilder textBuilder = new StringBuilder(text);
         for (InterfaceAgentNotificationDTO log : notifications) {
-            textBuilder.append(getFailureText(log, agentInfo));
+            if (log.isIgnoreRecordStatus()) {
+                textBuilder.append(getMessageText(log, agentInfo));
+            } else {
+                textBuilder.append(getFailureText(log, agentInfo));
+            }
         }
         return textBuilder.toString();
     }
@@ -132,5 +145,9 @@ public class InterfaceAgentNotificationService {
     private String getFailureText(InterfaceAgentNotificationDTO log, AgentInfoDTO agentInfo) {
         String errorMsg = StringHelper.isNullorEmpty(log.getErrorMsg()) ? "Error occurred while processing record." : log.getErrorMsg();
         return "Agent Status: [" + agentInfo.getAgentStatus() + "] Record: [" + log.getRecordIdentifier() + "] Record Status: [E] <br>" + "Error Message: " + errorMsg + "<br><br>";
+    }
+
+    private String getMessageText(InterfaceAgentNotificationDTO log, AgentInfoDTO agentInfo) {
+        return "Agent Status: [" + agentInfo.getAgentStatus() + "] Record: [" + log.getRecordIdentifier() + "] " + "<br> Warning Message: " + log.getErrorMsg() + "<br><br>";
     }
 }

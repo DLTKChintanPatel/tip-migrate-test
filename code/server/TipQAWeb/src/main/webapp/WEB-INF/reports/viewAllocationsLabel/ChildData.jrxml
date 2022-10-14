@@ -70,7 +70,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="11" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Shelf Life Expire"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Shelf Life Expiration"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="712" y="15" width="47" height="45" isPrintWhenDetailOverflows="true" backcolor="#BEBEBE" uuid="aaa2a962-e234-42bd-87c9-1d5e01bb210e"/>

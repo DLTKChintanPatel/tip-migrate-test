@@ -1,4 +1,4 @@
-// LINT_TAG 522AFE49E27E37EA4D665452B17EF5819369FB0D2B0226D2338B2D0647374D56
+// LINT_TAG 2C6D7D8DE2661184FF82C0CEF0B54CEF1FB75BC480D346541DC80A7C4E99FF90
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -20,12 +20,15 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -400,5 +403,26 @@ public class UtilDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, pkFieldName, pkValue));
         return querySingle(className, conditions);
+    }
+
+    public Comparator<String> naturalOrderingForAlphanumericStrings() {
+        Pattern compile = Pattern.compile("(\\d+)|(\\D+)");
+        return (s1, s2) -> {
+            Matcher matcher1 = compile.matcher(s1);
+            Matcher matcher2 = compile.matcher(s2);
+            while (true) {
+                boolean found1 = matcher1.find();
+                boolean found2 = matcher2.find();
+                if (!found1 || !found2) {
+                    return Boolean.compare(found1, found2);
+                } else if (!matcher1.group().equals(matcher2.group())) {
+                    if (matcher1.group(1) == null || matcher2.group(1) == null) {
+                        return matcher1.group().compareTo(matcher2.group());
+                    } else {
+                        return Integer.valueOf(matcher1.group(1)).compareTo(Integer.valueOf(matcher2.group(1)));
+                    }
+                }
+            }
+        };
     }
 }
