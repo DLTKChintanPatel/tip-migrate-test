@@ -1,4 +1,4 @@
-// LINT_TAG 420A1AC1DB52D7373651099AD262DC09EC46B597BE43B254038D010B67052BF5
+// LINT_TAG E6D84F5918260A6EE3E90BC7D3DEFCEA797157C5C4D2AF0A8FDA266DA8BA8F36
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3817,7 +3817,6 @@ class IpInspectController extends ComponentController {
             }
         }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            this.doExtendChecks = true;
             runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
                 $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
