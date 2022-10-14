@@ -1,4 +1,4 @@
-// LINT_TAG A67EB52220B8E4D1D3B55D409D4D27FEA158489E3487205470D3A7D1AAC2692C
+// LINT_TAG 36D541B5A189E5626B96932D2A811C8228943B6DBA2A1CB751EC331C6D6AB5D4
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -104,6 +104,8 @@ class ShopFloorExecutionDomain {
         this.eligibleForPerformingReverse = false;
         this.singleModalDialogInstance = null;
         this.nonSerializedWorkingQty = null;
+        this.isAllocateSerialModalOpenFromAddButton = false;
+        this.isFromSfeInstruction = false;
     }
 
     clear () {
