@@ -1,4 +1,4 @@
-// LINT_TAG 4B2F52CADF9B324E112BCB552FAB7A1621FB42A189B722E881569075008C5B6E
+// LINT_TAG AA1EC883E230FA1BAB5823F137B5FF308283AEA819A89C0E1C05BCA571CA7A90
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -75,6 +75,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
     loadDropDownInfo() {
         this.loadFracasIdentifierList();
         this.loadWarehouseList();
+        this.initializeWorkOrderStatuseLists();
     }
 
     updateQueryData(type) {

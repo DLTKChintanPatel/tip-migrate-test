@@ -1,4 +1,4 @@
-// LINT_TAG 211D2845E2878FCF0A18B51CF2FBE4A1E15C5DFC0E6806B6B3D548D862B98134
+// LINT_TAG 8CF69A90A107926C18A7FE8D639B8CFED2D5FB7AB248977A7E6AB8DB780610E6
 /**
  * Base controller class
  */
@@ -148,7 +148,6 @@ class ComponentController {
         };
 
         this.initModal();
-        this.initializeWorkOrderStatuseLists();
     }
 
     initModal() {
@@ -3314,7 +3313,6 @@ class ComponentController {
     }
 
     initializeWorkOrderStatuseLists() {
-        this.vari = this.dataService.returnLanguage();
         this.workOrderStatusList = [
             {
                 "key":     "REL",

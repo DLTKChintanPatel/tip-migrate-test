@@ -1,4 +1,4 @@
-// LINT_TAG 1AAAB64D78FD97EEEB6D7802852329C2DFEEDDBA3CD9452DBEB09FCE1A4C5C95
+// LINT_TAG FD8517C6498E4C54607679B20C88F5EEC62718A47A73361940E752A7B25A76F6
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -125,6 +125,7 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
         this.domain.queryObject.dateCompSchedTo = null;
         this.domain.queryObject.workOrderStatus = "";
         this.domain.queryObject.priority = "";
+        this.initializeWorkOrderStatuseLists();
     }
 
     performQuery() {

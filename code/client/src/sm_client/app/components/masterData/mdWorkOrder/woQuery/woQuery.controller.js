@@ -1,4 +1,4 @@
-// LINT_TAG 64726EAF9716DE50DE0992885C48140C63C35E7940299D11139CC8F18305505C
+// LINT_TAG F98BD36A1C4C418C0CC1E554ABB221C1B88D368722DDA4443725B38058F8C060
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -94,6 +94,7 @@ class WOQueryController extends MasterDataController {
             this.loadPreQueryData();
         }
 
+        this.initializeWorkOrderStatuseLists();
         this.initiateWorkOrderStatusList();
 
         // $scope.$on('WORK_ORDER_CREATE', function(event,arg){

@@ -1,4 +1,4 @@
-// LINT_TAG 4B1D700FF226341DF03CA1D7BE9D9F52C91C91EF99BE19C462EB375A1F8BF621
+// LINT_TAG F72BD55B09F5CACBEEEE3CF34BBE30D74278FC0B376CD723D3E8ED624918DFB7
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -151,6 +151,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         this.domain.queryObject.engineering = undefined;
         this.domain.queryObject.phantom = undefined;
         this.domain.queryObject.manufacturing = undefined;
+        this.initializeWorkOrderStatuseLists();
     }
 
     performQuery() {
