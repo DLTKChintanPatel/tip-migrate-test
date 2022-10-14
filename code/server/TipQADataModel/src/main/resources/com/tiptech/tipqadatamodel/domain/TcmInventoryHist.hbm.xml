@@ -171,6 +171,11 @@
                 <comment> Stock Room Location of the Inventory</comment>
             </column>
         </property>
+        <property name="locationCode" type="string">
+            <column name="LOCATION_CODE" length="60">
+                <comment> Location Code of the Inventory</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

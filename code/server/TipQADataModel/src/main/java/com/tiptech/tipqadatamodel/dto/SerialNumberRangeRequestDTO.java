@@ -1,4 +1,4 @@
-// LINT_TAG FCCC37795AA41E1B0DCF7D4E59DEB19751BD2D42D1E0BA59A6165E521826C33C
+// LINT_TAG 5E012D895FDF7908AEC9A7FABF53F30B0CE16FA3805FC9A795431CD8061032F6
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -16,6 +16,8 @@ public class SerialNumberRangeRequestDTO {
     private String snUniqueOrSnPn;
     private String partNumber;
     private boolean removeStarting;
+    private boolean checkEndingSnOfItemMasterExceeded;
+    private String endingSnOfItemMaster;
 
     public String getStartingSerial() {
         return startingSerial;
@@ -109,4 +111,19 @@ public class SerialNumberRangeRequestDTO {
         this.partNumber = partNumber;
     }
 
+    public boolean isCheckEndingSnOfItemMasterExceeded() {
+        return checkEndingSnOfItemMasterExceeded;
+    }
+
+    public void setCheckEndingSnOfItemMasterExceeded(boolean checkEndingSnOfItemMasterExceeded) {
+        this.checkEndingSnOfItemMasterExceeded = checkEndingSnOfItemMasterExceeded;
+    }
+
+    public String getEndingSnOfItemMaster() {
+        return endingSnOfItemMaster;
+    }
+
+    public void setEndingSnOfItemMaster(String endingSnOfItemMaster) {
+        this.endingSnOfItemMaster = endingSnOfItemMaster;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG B8CFDB2704B0F5930BD84FF669547D504B47FD62ECF8FCD1B25C790840241DE6
+// LINT_TAG C3DC7A8C7BB6B4B9CCEF09E1F97A2C9FC211FC2E890D51DABE06A4713530A01F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -389,3 +389,5 @@ public class GLotTransactionsDAO {
 
 
 }
+
+

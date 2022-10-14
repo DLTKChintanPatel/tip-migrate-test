@@ -1,4 +1,4 @@
-// LINT_TAG D323138B97AC49E24E4EF3A28D8F7C1E2F468CFB3777EFC8C83F7572C4A94498
+// LINT_TAG 1C3B822A2F3E62F216FF7950FBF7F8D4860F9C9E67AD5A1E990440FFFCEB05EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2112,6 +2112,7 @@ public class SnProcDAO extends BaseDAO {
             }
         }
         snTransCurr.setOperator(aRequest.getOperator());
+        snTransCurr.setWhoModified(aRequest.getLoginId());
         snTransCurr.setLastOperation(aRequest.getOperationCode());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
         if (EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue().equals(nextOp.getOperationCode())

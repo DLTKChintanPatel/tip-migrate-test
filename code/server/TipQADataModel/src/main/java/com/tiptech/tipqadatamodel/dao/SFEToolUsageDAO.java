@@ -94,6 +94,54 @@ public class SFEToolUsageDAO extends BaseDAO{
         }            
         return response;
     }
+
+    public List<SFEToolUsageDTO> getSFEToolUsagePerWo(String workOrder, String businessUnit) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+
+        Session session = sessionFactory.getCurrentSession();
+        //session.beginTransaction();
+        SQLQuery query;
+        List<SFEToolUsageDTO> response = new ArrayList();
+
+        sql.append("SELECT DISTINCT GTU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, GTU.WORK_ORDER, GTU.PART_NUMBER\n" +
+                "FROM GT_MASTER_USAGE GTU\n" +
+                "LEFT OUTER JOIN GT_MASTER GT\n" +
+                "   ON GTU.BUSINESS_UNIT = GT.BUSINESS_UNIT\n" +
+                "   AND GTU.TOOL_NUM = GT.TOOL_NUM\n" +
+                "LEFT JOIN G_WORK_ORDER_OPERATION_STEPS\n" +
+                "   ON GTU.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n" +
+                "   AND GTU.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n" +
+                "   AND GTU.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n" +
+                "   AND GTU.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n" +
+                "   AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN (SELECT MAX(STEP_SN)\n" +
+                "                                               FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1\n" +
+                "                                               WHERE G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = :workOrder\n" +
+                "                                               AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = :businessUnit\n" +
+                "                                               GROUP BY GROUP_ID)\n" +
+                "WHERE GTU.BUSINESS_UNIT = :businessUnit\n" +
+                "AND GTU.WORK_ORDER = :workOrder\n" +
+                "AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IS NOT NULL\n" +
+                "AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER IS NOT NULL\n" +
+                "AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB IS NOT NULL \n");
+
+        query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        //Convert query response to return type:
+        for (Object[] queryResponse : queryResponseList) {
+            SFEToolUsageDTO dto = new SFEToolUsageDTO();
+            dto.setToolNum((String)queryResponse[0]);
+            dto.setToolNumDesc((String)queryResponse[1]);
+            dto.setToolFamily((String)queryResponse[2]);
+            dto.setWorkOrder((String)queryResponse[3]);
+            dto.setPartNumber((String)queryResponse[4]);
+            response.add(dto);
+        }
+        return response;
+    }
         
     public List<GtMasterUsage> getGtMasterUsageData(SFEToolUsageDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
