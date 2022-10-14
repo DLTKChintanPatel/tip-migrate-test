@@ -1,4 +1,4 @@
-// LINT_TAG 73A2181CC0E9A682DF5DBA472278DE87D174C1723D940C57187FDA4B144908AF
+// LINT_TAG A08C68FBE6A9506A80E00B6523FA11408C79927A8035590B6B9F8595138CFCBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -357,6 +357,15 @@ public class AuditProcessReportService {
             }
             if(!isNull(criteria.getAmResult().getResultAttachmentGrp()) && (criteria.getAmResult().getResultAttachmentGrp() > 0)){
                 criteriaDetailReportRow.setAttachmentNames2(reportService.getAttachmentFileNameList(criteria.getAmResult().getResultAttachmentGrp(), criteria.getAmResult().getBusinessUnit(), "A","AM"));
+            }
+            if(!isNullorEmpty(criteria.getAmResult().getProcessCode())){
+                criteriaContents.add(new LabelValuePairDTO(languageMap.get("processCode"), criteria.getAmResult().getProcessCode()));
+            }
+            if(!isNullorEmpty(criteria.getAmResult().getPartGroup())){
+                criteriaContents.add(new LabelValuePairDTO(languageMap.get("partGroup"), criteria.getAmResult().getPartGroup()));
+            }
+            if(!isNullorEmpty(criteria.getAmResult().getCommCode())){
+                criteriaContents.add(new LabelValuePairDTO(languageMap.get("commCode"), criteria.getAmResult().getCommCode()));
             }
             criteriaRows.add(criteriaDetailReportRow);
         }
