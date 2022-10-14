@@ -448,10 +448,9 @@ public class WorkOrderService {
         if(gWorkOrder.getChangeEventNum() > 0) {
             response.setStepsThatAreChangedInApprovedChangeEvent(getStepsThatWereChangedInApprovedChangeEvent(resultList, gWorkOrder));
         }
-        
-        WorkOrderOperationsResponseDTO previous = null;
-        for(WorkOrderOperationsResponseDTO item : resultList) {
-            // Get NCs for each
+
+        resultList.parallelStream().forEach(item -> {
+
             List<Nonconform> ncList = nonconformanceListDAO.getNonconformList(item.getBusinessUnit(), item.getWorkOrder(), item.getOperationCode(), item.getStepOrder(), item.getStepOrderSub());
 
             int operationCnt = 0;
@@ -562,51 +561,10 @@ public class WorkOrderService {
                 }
             } // end of loop over non-conformances
 
-            // handle first step by using itself as previous
-            if(previous == null) {
-                previous = item;
-            }
-
             item.setNcFlagCount(Long.valueOf(holdCnt + operationCnt));
             item.setNcClosedFlagCount(Long.valueOf(holdCloseCnt + closeCnt));
 
-            if(reworkCnt > 0) {
-                previous.setNcFlagCount(previous.getNcFlagCount() + reworkCnt);
-            }
-            if(reworkCloseCnt > 0) {
-                previous.setNcClosedFlagCount(Long.valueOf(previous.getNcClosedFlagCount() + reworkCloseCnt));
-            }
-
-            previous = item;
-        }
-        
-        response.setSfeToolUsage(new ArrayList<>());
-        response.setRequiredToolsList(new ArrayList<>());
-        for(WorkOrderOperationsResponseDTO item : resultList) {
-            SFEToolUsageRequestDTO req = new SFEToolUsageRequestDTO(item.getOperationCode(), item.getStepOrder(), item.getStepOrderSub(), item.getBusinessUnit(), request.getPartNumber(), item.getWorkOrder(), item.getOpcodeRevision());
-            response.getSfeToolUsage().addAll(sfeToolUsageDAO.getSFEToolUsage(req));
-
-            //Remove duplicate from List
-            List<SFEToolUsageDTO> toolList = new ArrayList<>();
-            boolean unique = true;
-            for(SFEToolUsageDTO tool: response.getSfeToolUsage()){
-                if(toolList.size() < 1){
-                    toolList.add(tool);
-                }
-                for(int i=0; i< toolList.size(); i++){
-                    if(!tool.getToolNum().equals(toolList.get(i).getToolNum())){
-                        unique = true;
-                    }else{
-                        unique = false;
-                    }
-                }
-                if(unique){
-                    toolList.add(tool);
-                }
-            }
-            response.setSfeToolUsage(toolList);
-            response.getRequiredToolsList().addAll(operationDAO.getOpCriteriaReqToolList(item.getOperationCode(), item.getOpcodeRevision(), item.getBusinessUnit()));
-
+            // Would like to move logic into main query but some records do not have G_OPERATION_HIST_PK
             if (!isNullorEmpty(item.getOperationCode())) {
                 GOperation operationCode = null;
                 if (!isNull(item.getGOperationHistPk())) {
@@ -619,7 +577,10 @@ public class WorkOrderService {
                     item.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
                 }
             }
-        }
+        });
+        
+        response.setSfeToolUsage(sfeToolUsageDAO.getSFEToolUsagePerWo(request.getWorkOrder(), request.getBusinessUnit()));
+        response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolListPerWo(request.getWorkOrder(), businessUnitList));
 
         response.setWorkOrderOperationsList(resultList);
         response.setActionItemList(shopFloorDAO.getActionItemList(request.getWorkOrder(), null, null, null, request.getBusinessUnit()));

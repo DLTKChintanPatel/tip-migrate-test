@@ -1,4 +1,4 @@
-// LINT_TAG CBC4693BC56FB7DB8363BD3002D19D8D19C902581E9485794C86C7D59F33DDB
+// LINT_TAG 35F23BDCC2F1857C4D2385A97D56D23C4A2327AD9B2EE21D8CEE7AAC3AC14C13
 package com.tiptech.tipqaservices.dto;
 
 /**
@@ -16,6 +16,8 @@ public class SerialNumberRangeRequestDTO {
     private String snUniqueOrSnPn;
     private String partNumber;
     private boolean removeStarting;
+    private boolean checkEndingSnOfItemMasterExceeded;
+    private String endingSnOfItemMaster;
 
     public String getStartingSerial() {
         return startingSerial;
@@ -109,4 +111,19 @@ public class SerialNumberRangeRequestDTO {
         this.partNumber = partNumber;
     }
 
+    public boolean isCheckEndingSnOfItemMasterExceeded() {
+        return checkEndingSnOfItemMasterExceeded;
+    }
+
+    public void setCheckEndingSnOfItemMasterExceeded(boolean checkEndingSnOfItemMasterExceeded) {
+        this.checkEndingSnOfItemMasterExceeded = checkEndingSnOfItemMasterExceeded;
+    }
+
+    public String getEndingSnOfItemMaster() {
+        return endingSnOfItemMaster;
+    }
+
+    public void setEndingSnOfItemMaster(String endingSnOfItemMaster) {
+        this.endingSnOfItemMaster = endingSnOfItemMaster;
+    }
 }

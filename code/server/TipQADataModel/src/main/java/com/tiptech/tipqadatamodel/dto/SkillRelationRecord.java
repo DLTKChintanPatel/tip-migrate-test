@@ -1,4 +1,4 @@
-// LINT_TAG F2E35BA292272EF571E1CA3EC2F44D963236CCD4592593AF772D26F52DD23D6B
+// LINT_TAG 71977B993BEEEA40F010E38F8C480CDE99B594ECC98260938A48CC33665FB554
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,8 +32,8 @@ public class SkillRelationRecord extends GSkillsToEmp{
 
 
     public SkillRelationRecord(GSkillsToEmp gSkillsToEmp, GInspSkillLevel gInspSkillLevel) {
-        BeanUtils.copyProperties(gSkillsToEmp, this);
         BeanUtils.copyProperties(gInspSkillLevel, this);
+        BeanUtils.copyProperties(gSkillsToEmp, this);
         this.isCommentTextRevised = "F";
         this.commentText = "";
     }

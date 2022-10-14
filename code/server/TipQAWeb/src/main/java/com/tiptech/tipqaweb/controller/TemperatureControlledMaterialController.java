@@ -1,8 +1,9 @@
-// LINT_TAG 2B310BC06D7AF0C7E71E99166101030EF437AA4A1713ECB42CD405A0EAEA8CC7
+// LINT_TAG AF3B79B4EBA81BFAD52A360F4690232981ECB8C62E52899FE69B1D30BC877D37
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
@@ -17,6 +18,7 @@ import com.tiptech.tipqaservices.dto.TcmExcludedLocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmExcludedLocationCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmHostInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
@@ -240,6 +242,21 @@ public class TemperatureControlledMaterialController {
             }
         } catch (Exception ex) {
             response = new TcmExcludedLocationCodeResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tcm/getHostInventoryList", method = RequestMethod.PUT)
+    public TcmHostInventoryListResponseDTO getTcmHostInventoryList(@RequestBody QueryRequestDTO req)  {
+        TcmHostInventoryListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = temperatureControlledMaterialService.getTcmHostInventoryList(req);
+            }
+        } catch (Exception ex) {
+            response = new TcmHostInventoryListResponseDTO();
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
         }

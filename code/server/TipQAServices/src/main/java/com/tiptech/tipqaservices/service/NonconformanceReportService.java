@@ -1,4 +1,4 @@
-// LINT_TAG C7156B8EC7DA437BD867D71D647F859CA01A74A3B00B2E8DDE4BF05BFFEABE84
+// LINT_TAG D35E068110C07407891209CAD7DD24935DBE472E40A964FD6B03000B67C5EC5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
@@ -29,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -92,6 +94,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -254,6 +257,9 @@ public class NonconformanceReportService {
 
     @Autowired
     private DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGrpDao;
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -2686,15 +2692,8 @@ public class NonconformanceReportService {
         }
         if(!isNullorEmpty(ncRecord.getNcWhoResp())){
             headerContent.setNcWhoResp(ncRecord.getNcWhoResp());
-            AcIds author = accessConterolDAO.getLoginId(ncRecord.getNcWhoResp());
-            String authorName = "";
-            if(!isNullorEmpty(author.getFirstname())){
-                authorName += author.getFirstname();
-            }
-            if(!isNullorEmpty(author.getLastname())) {
-                authorName += " " + author.getLastname();
-            }
-            headerContent.setNcWhoRespName(authorName);
+            List<String> buList = new ArrayList<>(Arrays.asList(ncRecord.getBusinessUnit()));
+            headerContent.setNcWhoRespName(getFullNameOfAssignedTo(ncRecord.getNcWhoResp(), buList));
         }
         if(!isNullorEmpty(ncRecord.getNcInspector())){
             headerContent.setNcInspector(ncRecord.getNcInspector());
@@ -2712,6 +2711,25 @@ public class NonconformanceReportService {
             headerContent.setBusinessUnit(ncRecord.getBusinessUnit());
         }
         return headerContent;
+    }
+
+    public String getFullNameOfAssignedTo(String assignedTo, List<String> buList) {
+        String authorName = "";
+        if(TipUtils.isApprovalGroup(assignedTo)) {
+            GApprGroups gApprGrp = gApprovalGrpDao.getGApprovalGroups(buList,assignedTo,"");
+            if(gApprGrp != null) {
+                authorName = gApprGrp.getGroupName();
+            }
+        } else {
+            AcIds author = accessConterolDAO.getLoginId(assignedTo);
+            if(author != null && !isNullorEmpty(author.getFirstname())){
+                authorName += author.getFirstname();
+            }
+            if( author != null && !isNullorEmpty(author.getLastname())) {
+                authorName += " " + author.getLastname();
+            }
+        }
+        return authorName;
     }
 
     public ReportResponseDTO generateNcDfctCsv(String fileName, NcDfctCSVGenerateRequestDTO req){
