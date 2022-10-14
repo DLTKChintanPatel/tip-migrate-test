@@ -1,4 +1,4 @@
-// LINT_TAG 9F5C0DEF2C9D653D6930FCCE272F32C89254BF8689EEEB0181D66C76555AAF9C
+// LINT_TAG 89B1FA5306BB40736DFC6E4AC59BE980DC1A9A00EE1DCD259429FF0E1FC8BD7E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -149,7 +149,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    G_ITEM_MASTER.UNIT_OF_MEASURE, \n");
         sql.append("    RI_RECORD.PURCHASING_UOM, \n");
         sql.append("    RI_TRANSACT.QTY_SN, \n");
-        sql.append("    RI_RECORD.RISN \n");
+        sql.append("    RI_RECORD.RISN, \n");
+        sql.append("    G_WORK_ORDERS.ORDER_QTY \n");
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -324,13 +325,16 @@ public class TcmInventoryDAO extends BaseDAO{
             if(item[60] != null) {
                 inventory.setInitialContainerQty(((BigDecimal) item[60]).longValue());
             }
-            inventory.setItemMasterUmo((String) item[61]);
+            inventory.setItemMasterUom((String) item[61]);
             inventory.setPurchasingUom((String) item[62]);
             if(item[63] != null) {
                 inventory.setReceiverQuantity((BigDecimal) item[63]);
             }
             if(item[64] != null) {
                 inventory.setRisn(((BigDecimal)item[64]).longValue());
+            }
+            if (item[65] != null) {
+                inventory.setWorkOrderQty(BigDecimal.valueOf(((Number) item[65]).longValue()));
             }
             results.add(inventory);
         }

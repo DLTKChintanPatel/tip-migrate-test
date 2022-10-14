@@ -1,4 +1,4 @@
-// LINT_TAG B736E36B7A1E830B42323B65E4628C5E4D98AFF903CBB2DCDB55D40B2760A481
+// LINT_TAG 52140F12E53A4C9E51C7F71B8955DFA7BEEC9FE258F51BD7829F04D61F8EA73E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,10 +102,11 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long coolerLifeWarningMinutes;
     private String locationCode;
     private Long initialContainerQty;
-    private String itemMasterUmo;
+    private String itemMasterUom;
     private String purchasingUom;
     private BigDecimal receiverQuantity;
     private Long risn;
+    private BigDecimal workOrderQty;
 
     public TCMInventoryRecordDTO() {
     }
@@ -667,12 +668,12 @@ public class TCMInventoryRecordDTO extends BaseDTO {
         this.purchasingUom = purchasingUom;
     }
 
-    public String getItemMasterUmo() {
-        return itemMasterUmo;
+    public String getItemMasterUom() {
+        return itemMasterUom;
     }
 
-    public void setItemMasterUmo(String itemMasterUmo) {
-        this.itemMasterUmo = itemMasterUmo;
+    public void setItemMasterUom(String itemMasterUom) {
+        this.itemMasterUom = itemMasterUom;
     }
 
     public BigDecimal getReceiverQuantity() {
@@ -689,5 +690,13 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setRisn(Long risn) {
         this.risn = risn;
+    }
+
+    public BigDecimal getWorkOrderQty() {
+        return workOrderQty;
+    }
+
+    public void setWorkOrderQty(BigDecimal workOrderQty) {
+        this.workOrderQty = workOrderQty;
     }
 }
