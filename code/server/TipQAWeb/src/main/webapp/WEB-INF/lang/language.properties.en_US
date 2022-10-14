@@ -11503,3 +11503,4 @@ SUB_INVENTORY_ABBREVIATIONS = Sub Inventory Abbreviations
 COM_STOCK_INVENTORY_ABBREVIATIONS = Common Stock Inventory Abbreviations
 TCM_HOST_INV_INFO_GROUP=- Host Inventory -
 SN_MET_ENDING_SN_THRESHOLD = Serial Number Auto-Assignment has met the Ending Serial Number threshold. No further Serial Numbers can be assigned until the Serial Number Control limits have been adjusted.
+ENTER_VALID_INVENTORY_STATUS=Please enter a valid Inventory Status
