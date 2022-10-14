@@ -1,12 +1,15 @@
 <div class="form-horizontal white-bk">
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-            <textarea ng-disabled="vm.domain.screenIsViewOnly == true || !vm.domain.active || (vm.domain.selectedListRow && vm.domain.selectedListRow.businessUnit != vm.userData.businessUnit)" id="instructionsMemo" class="form-control textarea-smaller" rows="20" ng-model="vm.workOrderNotes.text" ng-change="vm.dataChanged()" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+            <textarea ng-disabled="vm.isScreenReadOnly()" id="instructionsMemo" class="form-control textarea-smaller" rows="20" 
+                ng-model="vm.workOrderNotes.text" ng-change="vm.dataChanged()" 
+                ng-attr-title="{{vm.validations.resultRemarks.tooltip}}">
+            </textarea>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <attachmentbar settings="vm.workOrderAttachSettings"  save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
+            <attachmentbar ng-disabled="vm.isScreenReadOnly()" settings="vm.workOrderAttachSettings"  save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
         </div>
     </div>
 </div>
