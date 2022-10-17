@@ -3555,7 +3555,7 @@ public class InspectionService {
             if("C".equals(ipRecord.getInspStatus())) {
                 nonconformanceService.processIPRecordTraceableConfigurationUpdate(ipRecord);
             }
-            
+
             logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
 
             updateIPTransactDuringSave(ipRecord, isSerializedInspection, req, currentDBDate, ipType, isFromInterface);
@@ -3911,7 +3911,6 @@ public class InspectionService {
                 if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
                         && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
                     if(isCurrentRecordMrbAccepted) {
-                        acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
                         acceptedMrbAndWriteWo.setAcceptedMrbQuantity(acceptedMrbAndWriteWo.getAcceptedMrbQuantity().add(BigDecimal.ONE));
                         acceptedMrbAndWriteWo.setWriteWoUpdates(true);
                     }
