@@ -1,4 +1,4 @@
-// LINT_TAG DAD2A01ECAA753E9EC87F45C2ECAE1D4B602F8CC261D5CB6939BCC8A9E3B2508
+// LINT_TAG 3F2609EDCBB9D7E873F57720827E6394F3BE70EE22FB4412707BDB88DC90B2EA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -343,12 +343,12 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 G_ITEM_MASTER.PART_DESC,  ");
         sql.append("                 TCM_INVENTORY.LOT_CODE,  ");
         sql.append("                 TCM_INVENTORY.CONTAINER,  ");
-        sql.append("                 TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,  ");
+        sql.append("                 IM_MATERIAL_ALLOCATION.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append("                 TCM_TRANSACTION.REMAINING_ROOM_MINUTES,  ");
         sql.append("                 TCM_INVENTORY.PRE_RELEASE_NUMBER,  ");
         sql.append("                 TCM_INVENTORY.BUSINESS_UNIT,  ");
         sql.append("                 TCM_INVENTORY.SHELF_LIFE_WARNING_DAYS,  ");
-        sql.append("                 TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append("                 IM_MATERIAL_ALLOCATION.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
         sql.append("                 TCM_INVENTORY.COOLER_LIFE_WARNING_MINUTES, ");
         sql.append("                 TCM_INVENTORY.TOOL_NUM, ");
         sql.append("                 TCM_INVENTORY.PO_NUMBER, ");
