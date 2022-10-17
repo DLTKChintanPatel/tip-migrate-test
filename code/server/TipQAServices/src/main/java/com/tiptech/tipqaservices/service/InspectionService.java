@@ -87,6 +87,7 @@ import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.AcceptedMrbAndWriteWoDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -3427,9 +3428,7 @@ public class InspectionService {
 
             inspectionDAO.saveIpRecord( ipRecord );
             logger.debug( "IPRecord saved successfully :" + ipRecord );
-            if("C".equals(ipRecord.getInspStatus())) {
-                nonconformanceService.processIPRecordTraceableConfigurationUpdate(ipRecord);
-            }
+
             BigDecimal inspectionQtyToAddOrRemove = BigDecimal.ZERO;
             BigDecimal inspectionQtyToScrap = BigDecimal.ZERO;
             BigDecimal acceptedMrbQty = BigDecimal.ZERO;
@@ -3507,9 +3506,10 @@ public class InspectionService {
                 donotExceedWoQty = true;
             }
 
+            AcceptedMrbAndWriteWoDTO acceptedMrbAndWriteWo =  determineAcceptedMRBQuantity(isSerializedInspection, ipType, req, acceptedMrbQty, writeWoUpdates);
+            writeWoUpdates = acceptedMrbAndWriteWo.getWriteWoUpdates();
+            acceptedMrbQty = acceptedMrbAndWriteWo.getAcceptedMrbQuantity();
 
-            determineAcceptedMRBQuantity(isSerializedInspection, ipType, req, acceptedMrbQty);
-            writeWoUpdates = determineWriteWoUpdates(req, ipType, isSerializedInspection);
             ncrQtyToReduce = ipInspectionQuantityDelta.getQtyMrbChange().multiply(BigDecimal.valueOf(-1));
             ncrQtyToReduce = (ncrQtyToReduce.compareTo(BigDecimal.ZERO) < 0) ? BigDecimal.ZERO : ncrQtyToReduce;
             if (updateOnlyNcrQtyInOpStep) {
@@ -3551,6 +3551,11 @@ public class InspectionService {
 
                 }
             }
+
+            if("C".equals(ipRecord.getInspStatus())) {
+                nonconformanceService.processIPRecordTraceableConfigurationUpdate(ipRecord);
+            }
+            
             logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
 
             updateIPTransactDuringSave(ipRecord, isSerializedInspection, req, currentDBDate, ipType, isFromInterface);
@@ -3894,8 +3899,12 @@ public class InspectionService {
         return response;
     }
 
-    private void determineAcceptedMRBQuantity(boolean isSerializedInspection, IpType ipType,
-                                              SaveInspectionRowRequestDTO req, BigDecimal acceptedMrbQty) {
+    private AcceptedMrbAndWriteWoDTO determineAcceptedMRBQuantity(boolean isSerializedInspection, IpType ipType,
+                                              SaveInspectionRowRequestDTO req, BigDecimal acceptedMrbQty, boolean writeWoUpdates) {
+        AcceptedMrbAndWriteWoDTO acceptedMrbAndWriteWo = new AcceptedMrbAndWriteWoDTO();
+        acceptedMrbAndWriteWo.setAcceptedMrbQuantity(acceptedMrbQty);
+        acceptedMrbAndWriteWo.setWriteWoUpdates(writeWoUpdates);
+
         if ( isSerializedInspection ) {
             for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
                 boolean isCurrentRecordMrbAccepted = "N".equals( serialNumberSaveDTO.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
@@ -3903,27 +3912,17 @@ public class InspectionService {
                         && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
                     if(isCurrentRecordMrbAccepted) {
                         acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
+                        acceptedMrbAndWriteWo.setAcceptedMrbQuantity(acceptedMrbAndWriteWo.getAcceptedMrbQuantity().add(BigDecimal.ONE));
+                        acceptedMrbAndWriteWo.setWriteWoUpdates(true);
                     }
-                }
-            }
-        }
-    }
-
-    private boolean determineWriteWoUpdates(SaveInspectionRowRequestDTO req, IpType ipType, boolean isSerializedInspection) {
-        if ( isSerializedInspection ) {
-            for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
-                boolean isCurrentRecordMrbAccepted = "N".equals( serialNumberSaveDTO.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
-                if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
-                        && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
-                    return true;
                 }
             }
         } else {
             if ( req.isIsCompleting() && "T".equals( ipType.getCreateWorkorderTransRecord() ) ) {
-                return true;
+                acceptedMrbAndWriteWo.setWriteWoUpdates(true);
             }
         }
-        return false;
+        return acceptedMrbAndWriteWo;
     }
 
     private void updateIPTransactDuringSave(IpRecord ipRecord, boolean isSerializedInspection,
