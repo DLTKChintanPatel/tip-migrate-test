@@ -1,4 +1,4 @@
-// LINT_TAG 33CA83A1EF7AB910201EFCB79987AA859A47D649638AA452AB1CC6C3A2ABE542
+// LINT_TAG 52140F12E53A4C9E51C7F71B8955DFA7BEEC9FE258F51BD7829F04D61F8EA73E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -100,7 +101,12 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long coolerLifeMinutes;
     private long coolerLifeWarningMinutes;
     private String locationCode;
-
+    private Long initialContainerQty;
+    private String itemMasterUom;
+    private String purchasingUom;
+    private BigDecimal receiverQuantity;
+    private Long risn;
+    private BigDecimal workOrderQty;
 
     public TCMInventoryRecordDTO() {
     }
@@ -638,6 +644,14 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     public void setCoolerLifeWarningMinutes(long coolerLifeWarningMinutes) {
         this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
+    
+    public Long getInitialContainerQty() {
+        return initialContainerQty;
+    }
+
+    public void setInitialContainerQty(Long initialContainerQty) {
+        this.initialContainerQty = initialContainerQty;
+    }
 
     public String getLocationCode() {
         return locationCode;
@@ -645,5 +659,44 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setLocationCode(String locationCode) {
         this.locationCode = locationCode;
+    }
+    public String getPurchasingUom() {
+        return purchasingUom;
+    }
+
+    public void setPurchasingUom(String purchasingUom) {
+        this.purchasingUom = purchasingUom;
+    }
+
+    public String getItemMasterUom() {
+        return itemMasterUom;
+    }
+
+    public void setItemMasterUom(String itemMasterUom) {
+        this.itemMasterUom = itemMasterUom;
+    }
+
+    public BigDecimal getReceiverQuantity() {
+        return receiverQuantity;
+    }
+
+    public void setReceiverQuantity(BigDecimal receiverQuantity) {
+        this.receiverQuantity = receiverQuantity;
+    }
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
+    }
+
+    public BigDecimal getWorkOrderQty() {
+        return workOrderQty;
+    }
+
+    public void setWorkOrderQty(BigDecimal workOrderQty) {
+        this.workOrderQty = workOrderQty;
     }
 }

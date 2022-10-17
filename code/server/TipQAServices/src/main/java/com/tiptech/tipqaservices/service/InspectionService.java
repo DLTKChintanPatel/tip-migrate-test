@@ -3507,68 +3507,8 @@ public class InspectionService {
                 donotExceedWoQty = true;
             }
 
-            logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
-            List<String> buList = new ArrayList<String>();
-            buList.add(ipRecord.getBusinessUnit());
-            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipRecord.getIpsn());
-            if ( isSerializedInspection ) {
-                for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
-                    IpTransact ipTransact = transactionDAO.getIpTransact(req.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
-                    if ( ipTransact == null ) {
-                        ipTransact = new IpTransact();
-                        BeanUtils.copyProperties( ipTransact, ipRecord );
-                    }
-                    String[] propertiesToIgnore = PropertyHelper.getNullPropertyNames(serialNumberSaveDTO);
-                    propertiesToIgnore =  (String[]) ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(serialNumberSaveDTO), new String[]{"mrpStatus", "ipTransactPk"});
-                    copyProperties(serialNumberSaveDTO, ipTransact, propertiesToIgnore);
-                    ipTransact.setDateTransact( currentDBDate );
 
-                    ipTransact.setHeatCode( serialNumberSaveDTO.getHeatCode() );
-                    ipTransact.setDateCode( serialNumberSaveDTO.getDateCode() );
-                    ipTransact.setLotCode( serialNumberSaveDTO.getLotCode() );
-                    ipTransact.setWhoResp(req.getInspBy() );
-                    ipTransact.setStoredUid(serialNumberSaveDTO.getStoredUid());
-                    ipTransact.setRawUid(serialNumberSaveDTO.getRawUid());
-                    ipTransact.setConcatenatedUid(serialNumberSaveDTO.getConcatenatedUid());
-                    ipTransact.setUidConfirmed( !isNullorEmpty(serialNumberSaveDTO.getUidConfirmed()) ? serialNumberSaveDTO.getUidConfirmed() : "F");
-                    ipTransact.setWhoConfirmed(serialNumberSaveDTO.getWhoConfirmed());
-                    ipTransact.setDateConfirmed(serialNumberSaveDTO.getDateConfirmed());
-                    //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the
-                    //SnTrans record when the NC is completed.
-                    // WR-II-35481-0098.02 - only create if ipType param enabled
-                    boolean isCurrentRecordMrbAccepted = "N".equals( serialNumberSaveDTO.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
-                    if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
-                            && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
-                        logger.log( Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord" );
-                        writeSnTestInspectRecord( ipRecord, ipTransact, isCurrentRecordMrbAccepted, isFromInterface);
-                        if(isCurrentRecordMrbAccepted) {
-                            acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
-                        }
-                        writeWoUpdates = true;
-                    }
-                    ipTransact.setMrpStatus( serialNumberSaveDTO.getMrpStatus() );
-                    transactionDAO.saveIpTransact( ipTransact );
-                }
-            } else {
-                // WR-II-35481-0099.1
-                if ( req.isIsCompleting() && "T".equals( ipType.getCreateWorkorderTransRecord() ) ) {
-                    IpTransact ipTransact = transactionDAO.getIpTransactByIpsn(req.getBusinessUnit(), req.getIpsn() );
-                    if ( ipTransact == null ) {
-                        ipTransact = new IpTransact();
-                        BeanUtils.copyProperties( ipTransact, ipRecord );
-                    }
-
-                    ipTransact.setDateTransact( currentDBDate );
-                    ipTransact.setMrpStatus( "A" );
-                    ipTransact.setWhoResp(req.getInspBy() );
-                    ipTransact.setUidConfirmed( "F" );
-                    ipTransact.setQuantity( ipRecord.getLotQty() );
-                    //should be writing sn record not ip transact record -- piggy backing off serialized write sn record.
-                    writeSnTestInspectRecord( ipRecord, ipTransact );
-                    //transactionDAO.saveIpTransact( ipTransact );
-                    writeWoUpdates = true;
-                }
-            }
+            determineAcceptedMRBQuantity(isSerializedInspection, ipType, req, acceptedMrbQty);
             ncrQtyToReduce = ipInspectionQuantityDelta.getQtyMrbChange().multiply(BigDecimal.valueOf(-1));
             ncrQtyToReduce = (ncrQtyToReduce.compareTo(BigDecimal.ZERO) < 0) ? BigDecimal.ZERO : ncrQtyToReduce;
             if (updateOnlyNcrQtyInOpStep) {
@@ -3596,12 +3536,29 @@ public class InspectionService {
                         donotExceedWoQty,
                         isFromInterface); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
+                // Reverting the state of IP - if WOCV fails for an SFE Inspection Step
+                boolean isFromSFE = true; //Noah TODO - Send from screen for SFE and use it from REQ.
+                if ( req.isIsCompleting() && wocvMsg.trim().length() > 0 && isFromSFE) {
+                    origIpRecord.setRevision(ipRecord.getRevision() + 1L);
+                    origIpRecord.setDateCompleted( null );
+                    origIpRecord.setInspStatus( "S" );
+                    origIpRecord.setWhoModified( "system");
+                    origIpRecord.setDateModified( currentDBDate );
+                    inspectionDAO.saveIpRecord( origIpRecord );
+                    response.setInspStatus(origIpRecord.getInspStatus());
+                    return response;
 
+                }
             }
+            logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
 
+            updateIPTransactDuringSave(ipRecord, isSerializedInspection, req, currentDBDate, ipType, isFromInterface);
             logger.log(Level.DEBUG, "saveInspectionRow prepSaveGHostTrans IsCompleting=" + req.isIsCompleting() );
             logger.log(Level.DEBUG, "saveInspectionRow gBusinessUnit BusinessUnit=" + req.getBusinessUnit() );
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit() );
+            List<String> buList = new ArrayList<String>();
+            buList.add(ipRecord.getBusinessUnit());
+            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipRecord.getIpsn());
             if ( req.isIsCompleting() ) {
                 logger.log( Level.DEBUG, "saveInspectionRow gBusinessUnit ActivateOutboundIpInspect=" + gBusinessUnit.getActivateOutboundIpInspect() + " getIpCreateOutboundOnComplete=" + gBusinessUnit.getIpCreateOutboundOnComplete() );
                 if ( "T".equals( gBusinessUnit.getActivateOutboundIpInspect() ) && ( "T".equals( gBusinessUnit.getIpCreateOutboundOnComplete() ) ) ) {
@@ -3936,6 +3893,82 @@ public class InspectionService {
         return response;
     }
 
+    private void determineAcceptedMRBQuantity(boolean isSerializedInspection, IpType ipType,
+                                              SaveInspectionRowRequestDTO req, BigDecimal acceptedMrbQty) {
+        if ( isSerializedInspection ) {
+            for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
+                boolean isCurrentRecordMrbAccepted = "N".equals( serialNumberSaveDTO.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
+                if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
+                        && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
+                                       if(isCurrentRecordMrbAccepted) {
+                        acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
+                    }
+                    //writeWoUpdates = true;
+                }
+            }
+        }
+    }
+
+    private void updateIPTransactDuringSave(IpRecord ipRecord, boolean isSerializedInspection,
+                                            SaveInspectionRowRequestDTO req, Date currentDBDate, IpType ipType,
+                                            boolean isFromInterface) throws Exception {
+        if ( isSerializedInspection ) {
+            for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
+                IpTransact ipTransact = transactionDAO.getIpTransact(req.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
+                if ( ipTransact == null ) {
+                    ipTransact = new IpTransact();
+                    BeanUtils.copyProperties( ipTransact, ipRecord );
+                }
+                String[] propertiesToIgnore = PropertyHelper.getNullPropertyNames(serialNumberSaveDTO);
+                propertiesToIgnore =  (String[]) ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(serialNumberSaveDTO), new String[]{"mrpStatus", "ipTransactPk"});
+                copyProperties(serialNumberSaveDTO, ipTransact, propertiesToIgnore);
+                ipTransact.setDateTransact( currentDBDate );
+
+                ipTransact.setHeatCode( serialNumberSaveDTO.getHeatCode() );
+                ipTransact.setDateCode( serialNumberSaveDTO.getDateCode() );
+                ipTransact.setLotCode( serialNumberSaveDTO.getLotCode() );
+                ipTransact.setWhoResp(req.getInspBy() );
+                ipTransact.setStoredUid(serialNumberSaveDTO.getStoredUid());
+                ipTransact.setRawUid(serialNumberSaveDTO.getRawUid());
+                ipTransact.setConcatenatedUid(serialNumberSaveDTO.getConcatenatedUid());
+                ipTransact.setUidConfirmed( !isNullorEmpty(serialNumberSaveDTO.getUidConfirmed()) ? serialNumberSaveDTO.getUidConfirmed() : "F");
+                ipTransact.setWhoConfirmed(serialNumberSaveDTO.getWhoConfirmed());
+                ipTransact.setDateConfirmed(serialNumberSaveDTO.getDateConfirmed());
+                //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the
+                //SnTrans record when the NC is completed.
+                // WR-II-35481-0098.02 - only create if ipType param enabled
+                boolean isCurrentRecordMrbAccepted = "N".equals( serialNumberSaveDTO.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
+                if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
+                        && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
+                    logger.log( Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord" );
+                    writeSnTestInspectRecord( ipRecord, ipTransact, isCurrentRecordMrbAccepted, isFromInterface);
+
+                    //writeWoUpdates = true;
+                }
+                ipTransact.setMrpStatus( serialNumberSaveDTO.getMrpStatus() );
+                transactionDAO.saveIpTransact( ipTransact );
+            }
+        } else {
+            // WR-II-35481-0099.1
+            if ( req.isIsCompleting() && "T".equals( ipType.getCreateWorkorderTransRecord() ) ) {
+                IpTransact ipTransact = transactionDAO.getIpTransactByIpsn(req.getBusinessUnit(), req.getIpsn() );
+                if ( ipTransact == null ) {
+                    ipTransact = new IpTransact();
+                    BeanUtils.copyProperties( ipTransact, ipRecord );
+                }
+
+                ipTransact.setDateTransact( currentDBDate );
+                ipTransact.setMrpStatus( "A" );
+                ipTransact.setWhoResp(req.getInspBy() );
+                ipTransact.setUidConfirmed( "F" );
+                ipTransact.setQuantity( ipRecord.getLotQty() );
+                //should be writing sn record not ip transact record -- piggy backing off serialized write sn record.
+                writeSnTestInspectRecord( ipRecord, ipTransact );
+                //transactionDAO.saveIpTransact( ipTransact );
+                //writeWoUpdates = true;
+            }
+        }
+    }
     @Transactional
     public IpCriteriaListResponseDTO modifyBlankIpCriteria(IpBlankCritRequestDTO req) throws Exception {
         IpCriteriaListResponseDTO response = new IpCriteriaListResponseDTO();

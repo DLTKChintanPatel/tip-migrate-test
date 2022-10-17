@@ -1,4 +1,4 @@
-// LINT_TAG D631C61FA34484F9194845A1E77705CE29CAE37AC7ACB9B67FFA89F6A3B14EA
+// LINT_TAG 7CE5FF05C5AEC39916CBA39FF69D4344E70C4C53ABBE7ADD8B535F74E929740E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1396,7 +1396,6 @@ public class AuditService {
         CriteriaDetailsResponseDTO response = new CriteriaDetailsResponseDTO();
         
         Session session = sessionFactory.getCurrentSession();
-        
         CommonCriteriaQueryResponseDTO commCrit = null;
         if ("Common".equals(req.getCritType())) {
             // get criteria
@@ -1415,7 +1414,7 @@ public class AuditService {
         amres.setRevision(1);
         amres.setWhoModified(userInfo.getLoginId());
         if ("Common".equals(req.getCritType())) {
-            amres.setCritType("Inserted");
+            amres.setCritType("I");
         }
         Date now = utilDAO.getCurrentUTCDate();
         amres.setRevisionDate(now);
@@ -1425,7 +1424,7 @@ public class AuditService {
             long mtsn = memosDAO.updateMemo(session, "AM", req.getBlankInstructions(), req.getBusinessUnit(), 0);
             amres.setBlankInstMtsn(mtsn);
         }
-        
+
         auditDAO.updateAmResult(session, amres, true);
         
         response.setAmResult(amres);
@@ -1438,7 +1437,6 @@ public class AuditService {
         
         return response;
     }
-    
     public SavedCriteriaListResponseDTO getCriteria(SavedCriteriaListRequestDTO request) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
@@ -3149,7 +3147,7 @@ public class AuditService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         AmType amType = auditDAO.getAmType(request.getAuditType(), request.getTypeRev(), businessUnits);
         
-        String critType = "Specific";
+        String critType = "S";
         String criteriaAssociationType = "specific";
         List<AmAuditToPartNumTabDTO> partNumTabDataList;
         List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(request.getAmsn(), request.getBusinessUnit());
@@ -3168,7 +3166,7 @@ public class AuditService {
              pgrpToCommonCritList.addAll(tempList);
         }
         
-        critType = "Common";
+        critType = "G";
         criteriaAssociationType = "partGroupCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(pgrpToCommonCritList, critType, request,amType, criteriaAssociationType));
         
@@ -3180,7 +3178,7 @@ public class AuditService {
             commodityToCommonCritList.addAll(tempList);
         }
         
-        critType = "Common";
+        critType = "C";
         criteriaAssociationType = "commodityCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(commodityToCommonCritList, critType, request, amType, criteriaAssociationType));
         
@@ -3192,7 +3190,7 @@ public class AuditService {
             processToCommonCritList.addAll(tempList);
         }
         
-        critType = "Common";
+        critType = "P";
         criteriaAssociationType = "processCodeCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(processToCommonCritList, critType, request, amType, criteriaAssociationType));
         
@@ -3201,7 +3199,7 @@ public class AuditService {
         List<AmCommCrit> auditTypeToCommonCritList = criteriaDAO.getCriteriaByAuditTypeForAudit(request.getAuditType(), businessUnits);
 //        }
         
-        critType = "Common";
+        critType = "A";
         criteriaAssociationType = "auditTypeCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(auditTypeToCommonCritList, critType, request, amType, criteriaAssociationType));
         
@@ -3211,6 +3209,7 @@ public class AuditService {
         }
         else{
             amResultCriteriaList = removeDuplicatesCriterias(amResultCriteriaList);
+            updateAmResultCriteria(amResultCriteriaList, businessUnits);  //Populate Process Code, Commodity Code, Part Group and Update Criteria Type
             if(!request.isIsPreview()){
                 for(AmResult amResult: amResultCriteriaList){
                     this.processDMTemplatesAndUpdateAmResultDTO(amResult, userInfo.getMasterBusinessUnit());
@@ -3249,7 +3248,46 @@ public class AuditService {
         
         return response;
     }
-    
+    private void updateAmResultCriteria( List<AmResult> amResultCriteriaList, List<String> businessUnits){
+        for(AmResult amResult: amResultCriteriaList){
+            List<AmProcessToCrit> processCodeList = auditDAO.getProcessCodeList(amResult.getCritCode(),businessUnits);
+            List<AmCommToCrit> commodityCodeList  = auditDAO.getCommodityCodeList(amResult.getCritCode(),businessUnits);
+            List<AmPgrpToCrit> partGroupList  = auditDAO.getPartGroupList(amResult.getCritCode(),businessUnits);
+            List<AmAuditToCrit> auditTypeList  = auditDAO.getAuditTypeList(amResult.getCritCode(),businessUnits);
+            int count = 0;
+            if( processCodeList.size() > 1){
+                amResult.setProcessCode("MULTIPLE");
+                count++;
+            } else if (processCodeList.size() == 1) {
+                amResult.setProcessCode(processCodeList.get(0).getProcessCode());
+                count++;
+            }
+
+            if(commodityCodeList.size() > 1){
+                amResult.setCommCode("MULTIPLE");
+                count++;
+            } else if (commodityCodeList.size() == 1) {
+                amResult.setCommCode(commodityCodeList.get(0).getCommRefNum());
+                count++;
+            }
+
+            if( partGroupList.size() > 1){
+                amResult.setPartGroup("MULTIPLE");
+                count++;
+            } else if (partGroupList.size() == 1) {
+                amResult.setPartGroup(partGroupList.get(0).getPartGroup());
+                count++;
+            }
+            if(auditTypeList.size() > 0){
+                count++;
+            }
+            if(count > 1){
+                amResult.setCritType("M");
+            } else if(auditTypeList.size() > 1){
+                amResult.setCritType("M");
+            }
+        }
+    }
     private List<CriteriaDetailsResponseDTO> generateResponseForPreview(List<AmResult> amResultCriteriaList, List<String> businessUnits){
         logger.debug(businessUnits);
         List<CriteriaDetailsResponseDTO> criteriaList = new ArrayList<>();

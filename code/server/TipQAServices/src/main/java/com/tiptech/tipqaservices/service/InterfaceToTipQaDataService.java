@@ -3130,7 +3130,7 @@ public class InterfaceToTipQaDataService {
                     continue;
                 }
 
-                if ("CLS".equals(gWorkOrder.getWorkOrderStatus())
+                if ("CLS".equals(gWorkOrder.getWorkOrderStatus()) || "CMP".equals(gWorkOrder.getWorkOrderStatus())
                         || !(isMfgPlanWOUpdating || "REL".equals(gWorkOrder.getWorkOrderStatus()))) {
                     statusUpdateForRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
                     continue;

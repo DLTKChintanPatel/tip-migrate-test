@@ -4391,7 +4391,7 @@ public class ShopFloorService {
                 createOutBoudRecordsForShopFloorWO(request);
             }
             GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit() );
-            record.setWorkOrderStatus( "CLS" );
+            record.setWorkOrderStatus( "CMP" );
             woStatusDAO.updateWorkOrderStatusRecord( record );
             response.setIsWorkOrderComplete(allOperationsComplete);
         }

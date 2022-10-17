@@ -179,6 +179,12 @@ and open the template in the editor.
                 <comment> Location Code of the Inventory</comment>
             </column>
         </property>
+        <property name="initialContainerQty" type="big_decimal">
+            <column name="INITIAL_CONTAINER_QTY" precision="14" scale="4" default='1'>
+                <comment> Initial Container Quantity when creating Inventory</comment>
+            </column>
+        </property>
+
     </class>
 
   <database-object>

@@ -155,7 +155,7 @@ Begin
     IF @cnt < 1
     BEGIN
         Insert into Q_FIELD (ID,DISPLAY_KEY,GROUPING_KEY,Q_OP_GROUP_NAME,DB_FIELD) 
-        values (1377,'ROW','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.ROW');
+        values (1377,'ROW','TCM_HOST_INV_INFO_GROUP','text','G_LOT_TRANSACTIONS.\"ROW\"');
     END;
 
      SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE ID = 1378;
