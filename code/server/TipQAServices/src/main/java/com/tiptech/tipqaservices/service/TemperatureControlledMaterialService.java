@@ -1,4 +1,4 @@
-// LINT_TAG 81B0494350BDAFA26FA5CA468A242A489EE57156AFD0A26BB867A9F393EEA2F9
+// LINT_TAG 2653E52187C9BF5A9EA0DA42BE9D33C4A1C89C9E058BB453EB05564FABC20B0B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -906,8 +906,14 @@ public class TemperatureControlledMaterialService {
                     if (record.getTransactionIn() != null && record.getTransactionIn() == false) {
                         transactionOutRecord.setToolNum("");
                         transactionOutRecord.setStockRoomLocation("");
+                        inventoryRecord.setToolNum("");
+                        inventoryRecord.setStockRoomLocation("");
+                        transactionRecord.setLocationCode(req.getLocationCode());
+                        inventoryRecord.setLocationCode(req.getLocationCode());
+                    } else {
+                        transactionRecord.setLocationCode("");
+                        inventoryRecord.setLocationCode("");
                     }
-                    inventoryRecord.setLocationCode("");
                     TcmInventoryHist inventoryHist = new TcmInventoryHist();
 
                     List<Object> saveObjectList = new ArrayList<>();
