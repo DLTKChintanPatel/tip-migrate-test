@@ -1,4 +1,4 @@
-// LINT_TAG 99082DA46DE2FDC8A3376B740C5B8FCCA45BB0F0609C6AFDC6EF081518B48714
+// LINT_TAG 9BC89F869ECDE1FAABD913949AA2E51F43E365800AECA051521D10E7F7A99B46
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -388,9 +388,9 @@ class WOOpStepRelController extends WorkInstructionController {
         if (this.objectIsEmpty(this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822) || this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType != 'E') {
             this.domain.screenIsViewOnly = true;
         } else if (this.domain.workInstructions.selectedWo) {
-            if (this.domain.workInstructions.selectedWo['workOrderStatus'] === 'CLS') {
+            if (this.checkWorkOrderNotOpen(this.domain.workInstructions.selectedWo)) {
                 this.domain.screenIsViewOnly = true;
-            } else if (this.domain.workInstructions.selectedWo['workOrderStatus'] != 'CLS' && this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
+            } else if (this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
                 this.domain.screenIsViewOnly = false;
             } else {
                 this.domain.screenIsViewOnly = true;

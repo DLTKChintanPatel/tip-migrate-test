@@ -1,4 +1,4 @@
-// LINT_TAG 33133AD95949B372DB2AA35371161E927C8FCEBF7785DBE7024F1FAAB18702D0
+// LINT_TAG F98BD36A1C4C418C0CC1E554ABB221C1B88D368722DDA4443725B38058F8C060
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -14,6 +14,7 @@ import { openProductSubGroupFindForm } from '../../../common/productSubGroupFind
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import lodash from 'lodash';
 
 class WOQueryController extends MasterDataController {
     constructor(woQueryService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -58,7 +59,7 @@ class WOQueryController extends MasterDataController {
                 this.domain.isReadOnlyFromSfeWoPriority = false;
             }
         }
-        
+
         if (this.$stateParams && this.$stateParams.module == "MD") {
             this.domain.screenIsViewOnly = false;
             if (this.domain.accessType == "V") {
@@ -70,7 +71,7 @@ class WOQueryController extends MasterDataController {
             this.domain.screenIsViewOnly = false;
             if (this.domain.accessType == "V") {
                 this.domain.screenIsViewOnly = true;
-            } 
+            }
         }
 
         $scope.$on('tip:logout', () => {
@@ -92,6 +93,9 @@ class WOQueryController extends MasterDataController {
         } else {
             this.loadPreQueryData();
         }
+
+        this.initializeWorkOrderStatuseLists();
+        this.initiateWorkOrderStatusList();
 
         // $scope.$on('WORK_ORDER_CREATE', function(event,arg){
         //     this.$state.go('app.masterdata.mdworkorder.workorder');
@@ -171,6 +175,19 @@ class WOQueryController extends MasterDataController {
         }
     }
 
+    initiateWorkOrderStatusList() {
+        this.selectedWOStatusList = [
+            {
+                "key":     "REL",
+                "display": "Released"
+            },
+            {
+                "key":     "WIP",
+                "display": "Started"
+            }
+        ];
+    }
+
     queryApply() {
         if (this.dataObject.mdWorkOrder) {
             this.dataService.addMRUEntry('workOrderMRU', this.dataObject.mdWorkOrder);
@@ -181,6 +198,10 @@ class WOQueryController extends MasterDataController {
         if (this.dataObject.mdCustomerNumber) {
             this.dataService.addMRUEntry('customerNumberMRU', this.dataObject.mdCustomerNumber);
         }
+        this.dataObject.mdWOStatus = [];
+        lodash.forEach(this.selectedWOStatusList, (record) => {
+            this.dataObject.mdWOStatus.push(record.key);
+        });
         this.domain.queryData = this.dataObject;
         this.domain.active = this.dataObject.mdActive;
         this.domain.currentWoRecordIndex = 0;
@@ -470,11 +491,20 @@ class WOQueryController extends MasterDataController {
 
     selectAllOpenStatus() {
         if (!this.allOpenStatusSelected) {
-            this.dataObject.mdWOStatus = [ "REL", "WIP" ];
+            this.selectedWOStatusList = [
+                {
+                    "key":     "REL",
+                    "display": "Released"
+                },
+                {
+                    "key":     "WIP",
+                    "display": "Started"
+                }
+            ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         } else {
-            this.dataObject.mdWOStatus = [];
+            this.selectedWOStatusList = [];
             this.toggleBtn = this.vari[0].ALL_OPEN;
             this.allOpenStatusSelected = false;
         }

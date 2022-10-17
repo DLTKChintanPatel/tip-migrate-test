@@ -1,4 +1,4 @@
-// LINT_TAG 92BC717951D9CB53319C057A7A1A10638F81CA42A34F33BB530634C5342E896E
+// LINT_TAG 9BE6B727B30C02410DC7565A886F4FCB17DB2E56C85A24E8F73BEBE40B156636
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -261,7 +261,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.inspectionViewOnly = true;
         }
 
-        if ((this.domain.selectedWorkOrderData.orderQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly) {
+        if ((this.domain.selectedWorkOrderData.orderQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
             this.inspectionViewOnly = true;
         }
 

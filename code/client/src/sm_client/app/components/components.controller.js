@@ -1,4 +1,4 @@
-// LINT_TAG E6CA70CB9F5845FEC2B67399537966232A903A398486A764316A08A725857E31
+// LINT_TAG 8CF69A90A107926C18A7FE8D639B8CFED2D5FB7AB248977A7E6AB8DB780610E6
 /**
  * Base controller class
  */
@@ -3297,6 +3297,63 @@ class ComponentController {
                 return address;
             });
         }
+    }
+
+    checkWorkOrderNotOpen(workOrder) {
+        return this.objectIsEmpty(workOrder) || this.checkWorkOrderStatusNotOpen(workOrder.workOrderStatus);
+    }
+
+    checkWorkOrderStatusNotOpen(workOrderStatus) {
+        let notEmptyStates = [ "CLS", "CMP" ];
+        return this.isNullOrEmpty(workOrderStatus) || notEmptyStates.includes(workOrderStatus);
+    }
+
+    checkWorkOrderCancelled(workOrder) {
+        return this.objectIsEmpty(workOrder) || workOrder.workOrderStatus == "CLS";
+    }
+
+    initializeWorkOrderStatuseLists() {
+        this.workOrderStatusList = [
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
+
+        this.workOrderStatusListWithEmptyString = [
+            {
+                "key":     "",
+                "display": ""
+            },
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
     }
 }
 

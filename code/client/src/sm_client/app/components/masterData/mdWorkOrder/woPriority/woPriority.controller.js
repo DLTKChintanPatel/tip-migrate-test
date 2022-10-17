@@ -1,4 +1,4 @@
-// LINT_TAG FB489586947DE99BD206124F0C72E2B2F981B36AD9A33337ACC9D852D051F4C2
+// LINT_TAG E7A64653C4B1AD20675A2A11A225D2F21457A7FFA8FA05AA7088672D03AC49D0
 'use strict';
 import lodash from 'lodash';
 import MasterDataController from '../../masterData.controller';
@@ -173,7 +173,9 @@ class WoPriorityController extends  MasterDataController {
         if (this.domain.fromSfeWoPriorty) {
             return this.domain.isReadOnlyFromSfeWoPriority;
         }
-        return this.domain.screenIsViewOnly || (this.workOrderData && this.workOrderData.businessUnit && this.workOrderData.businessUnit != this.userData.businessUnit);
+        return this.domain.screenIsViewOnly
+            || (this.workOrderData && this.workOrderData.businessUnit && this.workOrderData.businessUnit != this.userData.businessUnit)
+            || this.checkWorkOrderCancelled(this.domain.selectedListRow);
     }
 
     saveRecord() {

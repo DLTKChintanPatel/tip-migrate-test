@@ -1,4 +1,4 @@
-// LINT_TAG DBC9B88135F3DE0C43B0243B158C4AAEACCE92938B8CE4A2449D6C2E13D1197D
+// LINT_TAG 88F39378A2B081EC89DA65F207AFFC57F6EAD9FCA6BC9B82A0F574B4014FFA7B
 'use strict';
 
 const AP = new WeakMap();
@@ -13,7 +13,6 @@ class InventoryMasterDomain {
         // General
         this.recordEdited = false;
         this.newRecord = false;
-        this.copyRecordWIP = false;
         this.isScreenReadOnly = false;
         this.pwAdmin = {};
         this.imSetup = {};
@@ -36,13 +35,27 @@ class InventoryMasterDomain {
         this.statusChangedBy = '';
         this.changeStatusComment = '';
         this.inventoryStatus = '';
-        this.numberOfCopies = 1;
 
         this.clearRequalificationData();
+        this.clearCopyModalData();
 
         this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
         this.allAttachmentBarSettings = [];
         this.containerOpened = undefined;
+    }
+
+    clearCopyModalData() {
+        this.copyRecordWIP = false;
+        this.disableCopyModalGenerateBtn = false;
+        this.numberOfCopies = 1;
+        this.copyRecordGenerateList = [];
+        this.containerCreateMethod = "I";
+        this.receiverTransactionQtySum = null;
+        this.associatedRecordQty = 0;
+        this.gridListTotal = 0;
+        this.associatedContainerQty = 0;
+        this.grandTotal = this.gridListTotal + this.associatedContainerQty
+            + (this.currentSelectedIM.initialContainerQty != null ? this.currentSelectedIM.initialContainerQty : 0);
     }
 
     clearRequalificationData() {

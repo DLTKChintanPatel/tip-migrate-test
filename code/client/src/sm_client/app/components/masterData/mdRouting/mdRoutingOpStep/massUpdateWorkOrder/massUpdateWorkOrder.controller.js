@@ -1,11 +1,10 @@
-// LINT_TAG 7AFF420C63AE13ABD59D9A17970BF2424DF2B81B87F15D2D25E69F8E20A9E523
+// LINT_TAG 79A2E9343AF1FA5470B58FE5BB7A156537D1B915F50718A0767CD4B5604C99CB
 'use strict';
 import GridController from '../../../../grid/grid.controller';
 import {
     getGridInstance
 } from '../../../../grid/grid.controller';
 import Enums from "../../../../common/enums";
-import { getDefaultHtmlEditorConfig } from "../../../../components.controller";
 
 let childScope = {};
 let parentScope = {};
@@ -316,10 +315,25 @@ class MassUpdateWorkOrderController {
             "caption":      lang.ORDER_QTY,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'workOrderStatus',
-            "caption":      lang.WO_STATUS,
-            "allowEditing": false
+            "alignment":          'center',
+            "dataField":          'workOrderStatus',
+            "caption":            lang.WO_STATUS,
+            "allowEditing":       false,
+            //This function will be reformed to a util in migration time
+            "calculateCellValue": function (data) {
+                switch (data.workOrderStatus) {
+                    case "REL":
+                        return lang.RELEASED;
+                    case "WIP":
+                        return lang.STARTED;
+                    case "CMP":
+                        return lang.COMPLETE;
+                    case "CLS":
+                        return lang.CANCELLED;
+                    default:
+                        return "";
+                }
+            },
         }, {
             "alignment":    'center',
             "dataField":    'project',

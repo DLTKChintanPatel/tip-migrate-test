@@ -1,4 +1,4 @@
-// LINT_TAG 39B9B7E72633EF213BB5D13F2A915A4B21F2E517026DB1F97A51C63ED115ECE9
+// LINT_TAG C0BA7BC27179C59A9B5C79F36D7A4EED64DFE9523D0684A7E57A8F08515033F1
 'use strict';
 
 class Enums {
@@ -1211,6 +1211,7 @@ class Enums {
         this.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME = 'inventoryMasterListGenericName';
         this.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER = "inventoryMasterMassListGridContainer";
         this.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME = "inventoryMasterMassListGenericName";
+        this.COPY_RECORD_GENERATOR_GRID_CONTAINER = "copyRecordGeneratorGridContainer";
 
         //TCM Transaction OUT
         this.TCM_TRANSACTION_OUT_GRID_CONTAINER = 'tcmTransactionOutGridContainer';

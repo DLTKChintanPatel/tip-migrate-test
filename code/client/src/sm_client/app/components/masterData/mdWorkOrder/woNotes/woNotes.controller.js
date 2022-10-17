@@ -1,4 +1,4 @@
-// LINT_TAG 267D7CF9C94D1BFA5FE698CAC5137CB7B49D54BD08380CCE920A3301F3A05D29
+// LINT_TAG B7D300CAE20CED401864E2EFFEE7027E7D37E2332D113151D7CAA02323983FD7
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -35,7 +35,7 @@ class WONotesController extends MasterDataController {
         });
 
         this.workOrderAttachSettings = {
-            "isViewOnly":          this.domain.screenIsViewOnly || !this.domain.active || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit),
+            "isViewOnly":          this.isScreenReadOnly(),
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -86,6 +86,12 @@ class WONotesController extends MasterDataController {
     saveAttachments (attachmentGrp) {
         this.workOrderAttachSettings.attachmentGrp = attachmentGrp;
         this.dataChanged();
+    }
+
+    isScreenReadOnly() {
+        return this.domain.screenIsViewOnly == true || !this.domain.active
+            || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit)
+            || this.checkWorkOrderCancelled(this.domain.selectedListRow);
     }
 
     getWorkOrderNotes() {

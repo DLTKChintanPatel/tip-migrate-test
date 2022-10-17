@@ -1,4 +1,4 @@
-// LINT_TAG 195A8D462E2F064DD9306F1DB6E8124D6F94CE929DD0030D1A027E3B9C36B137
+// LINT_TAG F72BD55B09F5CACBEEEE3CF34BBE30D74278FC0B376CD723D3E8ED624918DFB7
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -16,6 +16,7 @@ import { openNonconformanceFindForm } from '../../../../common/nonconformanceFin
 import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 import { openWorkShiftFindForm } from '../../../../common/workShiftFindForm/workShiftFindForm.controller';
 import { openAssetNumberFindForm } from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import lodash from 'lodash';
 
 class traceableElementTransactionsQueryController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsQueryService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -150,6 +151,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         this.domain.queryObject.engineering = undefined;
         this.domain.queryObject.phantom = undefined;
         this.domain.queryObject.manufacturing = undefined;
+        this.initializeWorkOrderStatuseLists();
     }
 
     performQuery() {
