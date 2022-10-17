@@ -1096,9 +1096,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2 \n"); // 110
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES, \n"); // 111
+                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 111
             } else {
-                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES, \n"); // 111
+                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); // 111
             }
         }
 
