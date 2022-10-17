@@ -1091,7 +1091,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.F_CRITERION,  \n"); //105
         sql.append("  RES.K_QUALITY_INDEX,  \n"); //106
         sql.append("  RES.F_VALUE,  \n"); //107
-        sql.append("  RES.CRIT_IS_100_PCT_REQUIRED  \n"); //108
+        sql.append("  RES.CRIT_IS_100_PCT_REQUIRED,  \n"); //108
         sql.append("  RI_CRITERIA.ACCOUNTABILITY AS ACCOUNTABILITY, \n"); //109
         sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2 \n"); // 110
         if (!"S".equals(inspOrigin)) {
