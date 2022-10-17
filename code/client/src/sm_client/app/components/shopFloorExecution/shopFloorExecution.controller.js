@@ -1,4 +1,4 @@
-// LINT_TAG 4468ECEF9839BC7EAD3937D3508A6E82829F286DF4CB73BD907E1FB1FB0391E1
+// LINT_TAG 56A6AF31734CD4227530E8CD7EF2351821234B0FDCE4AFC5228BDB3C5D7159A4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -717,7 +717,7 @@ class ShopFloorExecutionController extends ComponentController {
     hasViewOnlyAccess() {
         const menuAccessKey = lodash.get(this, 'sfeEntryStateParams.fromState', '') == 'app.testinspect.testinspectcreate' ? 'SNfrmSnTestInsp5' : 'SFEfrmSfeProcess822';
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E') {
-            if (this.domain.selectedWorkOrderData && (this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) || this.woIsViewOnly())) {
+            if ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrderStatus == 'CLS') || this.woIsViewOnly()) {
                 return true;
             } else {
                 return false;
@@ -20859,12 +20859,12 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     canCreateActionItem() {
-        return !this.isNullOrUndefined(this.domain.selectedWorkOrderData) && !self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData)
+        return !this.isNullOrUndefined(this.domain.selectedWorkOrderData) && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
             && !this.domain.sfeViewOnly && !this.recordEditedActionItem && !this.recordIsViewOnly && this.doesUserHaveSkill();
     }
 
     canEditActionItem() {
-        return !this.isNullOrUndefined(this.selectedActionItem) && !self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData) && !this.domain.sfeViewOnly &&
+        return !this.isNullOrUndefined(this.selectedActionItem) && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) && !this.domain.sfeViewOnly &&
                 (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther) && !this.recordIsViewOnly && this.doesUserHaveSkill();
     }
 
