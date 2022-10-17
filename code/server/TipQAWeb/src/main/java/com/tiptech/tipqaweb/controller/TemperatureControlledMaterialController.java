@@ -1,4 +1,4 @@
-// LINT_TAG AF3B79B4EBA81BFAD52A360F4690232981ECB8C62E52899FE69B1D30BC877D37
+// LINT_TAG AB10ADB474AB95445D9D280C5397E0355EAEDAB8625B18FBC90601D067411800
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
+import com.tiptech.tipqaservices.dto.GetInventoryRecordListForTransactionRequestDTO;
+import com.tiptech.tipqaservices.dto.GetInventoryRecordListForTransactionResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolNumRequestDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
@@ -70,14 +72,14 @@ public class TemperatureControlledMaterialController {
     }
 
     @RequestMapping(value = "tcm/getInventoryRecordForTransactionOut", method = RequestMethod.PUT)
-    public GetInventoryRecordForTransactionOutResponseDTO getInventoryRecordForTransactionOut(@RequestBody GetInventoryRecordForTransactionOutRequestDTO req) {
-        GetInventoryRecordForTransactionOutResponseDTO response = null;
+    public GetInventoryRecordListForTransactionResponseDTO getInventoryRecordForTransactionOut(@RequestBody GetInventoryRecordListForTransactionRequestDTO req) {
+        GetInventoryRecordListForTransactionResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
                 response = temperatureControlledMaterialService.getInventoryRecordForTransactionOut(req);
             }
         } catch (Exception e) {
-            response = new GetInventoryRecordForTransactionOutResponseDTO();
+            response = new GetInventoryRecordListForTransactionResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -130,14 +132,14 @@ public class TemperatureControlledMaterialController {
     }
 
     @RequestMapping(value = "tcm/getInventoryRecordForTransactionIn", method = RequestMethod.PUT)
-    public GetInventoryRecordForTransactionOutResponseDTO getInventoryRecordForTransactionIn(@RequestBody GetInventoryRecordForTransactionOutRequestDTO req) {
-        GetInventoryRecordForTransactionOutResponseDTO response = null;
+    public GetInventoryRecordListForTransactionResponseDTO getInventoryRecordForTransactionIn(@RequestBody GetInventoryRecordListForTransactionRequestDTO req) {
+        GetInventoryRecordListForTransactionResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
                 response = temperatureControlledMaterialService.getInventoryRecordForTransactionIn(req);
             }
         } catch (Exception e) {
-            response = new GetInventoryRecordForTransactionOutResponseDTO();
+            response = new GetInventoryRecordListForTransactionResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
