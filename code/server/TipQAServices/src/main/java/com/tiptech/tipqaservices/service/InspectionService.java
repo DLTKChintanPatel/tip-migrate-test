@@ -3538,8 +3538,8 @@ public class InspectionService {
                         isFromInterface); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
                 // Reverting the state of IP - if WOCV fails for an SFE Inspection Step
-                boolean isFromSFE = true; //Noah TODO - Send from screen for SFE and use it from REQ.
-                if ( req.isIsCompleting() && wocvMsg.trim().length() > 0 && isFromSFE) {
+                boolean isFromSFE = true;
+                if ( req.isIsCompleting() && !StringHelper.isNullorEmpty(wocvMsg) && isFromSFE) {
                     origIpRecord.setRevision(ipRecord.getRevision() + 1L);
                     origIpRecord.setDateCompleted( null );
                     origIpRecord.setInspStatus( "S" );
