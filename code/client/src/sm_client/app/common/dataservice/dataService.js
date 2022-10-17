@@ -5091,6 +5091,10 @@ class DataService {
         return this.doPut('nc/getNonconformList', params);
     }
 
+    getNonconformListByWorkorder(params) {
+        return this.doPut('nc/getNonconformListByWorkorder', params);
+    }
+
     clearCustomElementIdCache() {
         this.customElementIdCache = {};
     }
