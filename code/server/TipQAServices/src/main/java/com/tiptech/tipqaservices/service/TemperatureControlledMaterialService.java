@@ -1,4 +1,4 @@
-// LINT_TAG 2F83FF7D57491D19D78C3AEFFA87D8884A6FCE70B04A2B3EECEE71044548C590
+// LINT_TAG 81B0494350BDAFA26FA5CA468A242A489EE57156AFD0A26BB867A9F393EEA2F9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -155,7 +155,7 @@ public class TemperatureControlledMaterialService {
 
     @Autowired
     private ValidationService validationService;
-    
+
     @Autowired
     private TCMWORelationsService woRelationService;
 
@@ -953,7 +953,7 @@ public class TemperatureControlledMaterialService {
             }
 
             List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrderTransactionSn((record.getWorkOrder() == null) ? record.getParentWorkOrder() : record.getWorkOrder(), record.getTransactionSn(), req.getBusinessUnit());
-            if (!isNullorEmpty(req.getTransactionType()) && !isNullorEmpty(req.getStorageType())
+            if (!isNullorEmpty(req.getTransactionType())
                     && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)) {
 
                 //Cooler Expiration Date Update
@@ -961,20 +961,22 @@ public class TemperatureControlledMaterialService {
                     if (transactionSnUpdatedValue != 0 && (!isNull(record.getInventoryItemNumber()) && record.getInventoryItemNumber().equals(materialAllocationRecord.getInventoryItemNumber()))) {
                         materialAllocationRecord.setTransactionSn(transactionSnUpdatedValue);
                     }
-                    if (inventoryRecord.getCoolerLifeMinutes() != null
-                            && materialAllocationRecord.getRemainingCoolerMinutes() != null
-                            && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
+                    if (!isNullorEmpty(req.getStorageType())) {
+                        if (inventoryRecord.getCoolerLifeMinutes() != null
+                                && materialAllocationRecord.getRemainingCoolerMinutes() != null
+                                && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
 
-                        Calendar cal = Calendar.getInstance();
-                        Date updatedCoolerExpirationDate = dateUtils.getCurrentUTCDate();
-                        cal.setTime(updatedCoolerExpirationDate);
-                        cal.add(Calendar.MINUTE, materialAllocationRecord.getRemainingCoolerMinutes().intValue());
-                        Date result = cal.getTime();
-                        materialAllocationRecord.setCoolerExpirationDate(result);
-                    }
-                    if(req.getStorageType().equals("FREEZER")){
-                        //room temp expiration date from TC_Transact also needs to be cleared
-                        materialAllocationRecord.setCoolerExpirationDate(null);
+                            Calendar cal = Calendar.getInstance();
+                            Date updatedCoolerExpirationDate = dateUtils.getCurrentUTCDate();
+                            cal.setTime(updatedCoolerExpirationDate);
+                            cal.add(Calendar.MINUTE, materialAllocationRecord.getRemainingCoolerMinutes().intValue());
+                            Date result = cal.getTime();
+                            materialAllocationRecord.setCoolerExpirationDate(result);
+                        }
+                        if(req.getStorageType().equals("FREEZER")){
+                            //room temp expiration date from TC_Transact also needs to be cleared
+                            materialAllocationRecord.setCoolerExpirationDate(null);
+                        }
                     }
                 }
                 tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
@@ -1228,13 +1230,13 @@ public class TemperatureControlledMaterialService {
         //label.setQrCode(materialLabelInfo.etQrCode());
         label.setQrCode(qrCodeString);
         label.setWorkOrder(isNullorEmpty(bondingMaterialInfo.getWorkOrder()) ? "-" : bondingMaterialInfo.getWorkOrder());
-        
+
         String poNumber = "-";
         if (!isNullorEmpty(bondingMaterialInfo.getPoNumber())) {
             poNumber = bondingMaterialInfo.getPoNumber() + "/" + bondingMaterialInfo.getPoLineNumber();
         }
         label.setPoNumber(poNumber);
-        
+
         label.setReceiverNumber(isNullorEmpty(bondingMaterialInfo.getReceiverNumber()) ? "-" : bondingMaterialInfo.getReceiverNumber());
 
         df = new SimpleDateFormat("MM/dd/yyyy");
@@ -1243,7 +1245,7 @@ public class TemperatureControlledMaterialService {
             dateOfManufacture = df.format(bondingMaterialInfo.getDateOfManufacture());
         }
         label.setDateOfManufacture(dateOfManufacture);
-        
+
         String dateOfReceipt = "-";
         if(bondingMaterialInfo.getDateOfReceipt() != null) {
             dateOfReceipt = df.format(bondingMaterialInfo.getDateOfReceipt());
@@ -1264,8 +1266,8 @@ public class TemperatureControlledMaterialService {
         label.setTransactionSN(isNull(bondingMaterialInfo.getTransactionSN()) ? "-" : bondingMaterialInfo.getTransactionSN().toString());
 
         String comment = tcmInventoryMasterService.getMemoHtmlForTCM(bondingMaterialInfo.getCommentMtsn(), request.getBusinessUnit());
-        label.setComments(isNullorEmpty(comment) ? "-" : comment); 
-        
+        label.setComments(isNullorEmpty(comment) ? "-" : comment);
+
         labelContents.add(label);
         JRBeanCollectionDataSource bondingMaterialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
         Map parameters = new HashMap();
@@ -1273,7 +1275,7 @@ public class TemperatureControlledMaterialService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, bondingMaterialLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        
+
         return new Pair<>(label.getInventoryItemNumber(), jasperPrint);
     }
 
@@ -1385,7 +1387,7 @@ public class TemperatureControlledMaterialService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "viewAllocationsLabel" + File.separator + "ViewAllocationsLabel.jasper";
-        
+
         if (request.getParentWorkOrderList() != null && !request.getParentWorkOrderList().isEmpty()) {
             response = generateMultipleViewAllocationsLabelInSingleReport(compiledReportFilePath, request);
         }
@@ -1411,52 +1413,52 @@ public class TemperatureControlledMaterialService {
 
         ViewAllocationResponseDTO label = new ViewAllocationResponseDTO();
         if(request.getScreenName() != null && (request.getScreenName().equals("materialAllocation") || request.getScreenName().equals("viewAllocation"))) {
-            label = woRelationService.getMaterialInfoForMaterialAllocationReport( request.getParentWorkOrder(), 
+            label = woRelationService.getMaterialInfoForMaterialAllocationReport( request.getParentWorkOrder(),
                     "A".equals(request.getrStatus()));
         } else {
             label = woRelationService.getMaterialInfo( request.getParentWorkOrder(),
                     "A".equals(request.getrStatus()));
         }
-        
+
         if (!isNull(label.getUtc())) {
             label.setUtc(dateUtils.convertToBuTimeZone(label.getUtc(), userInfo.getTimeZoneInfo().getTimeZone()));
         }
 
         if (label.getEarliestNonCuredAt() != 0L) {
-            label.setEarliestNonCuredDate(dateUtils.convertToBuTimeZone(new Date(label.getEarliestNonCuredAt()), 
+            label.setEarliestNonCuredDate(dateUtils.convertToBuTimeZone(new Date(label.getEarliestNonCuredAt()),
                     userInfo.getTimeZoneInfo().getTimeZone()));
         } else {
             label.setEarliestNonCuredDate(null);
         }
-        
+
         Boolean childAssociationExists = false;
         if (!label.getChildrenWO().isEmpty()) {
             for (ViewAllocationsChildResponseDTO child : label.getChildrenWO()) {
                 if (!isNull(child.getRoomExpiresAt())) {
-                    child.setRoomExpiresAt(dateUtils.convertToBuTimeZone(child.getRoomExpiresAt(), 
+                    child.setRoomExpiresAt(dateUtils.convertToBuTimeZone(child.getRoomExpiresAt(),
                             userInfo.getTimeZoneInfo().getTimeZone()));
                 }
-                
+
                 if (!childAssociationExists && child.getWorkOrder() != null) {
                     childAssociationExists = true;
                 }
             }
         }
-        
+
         Map parameters = new HashMap();
-        
+
         parameters.put("partNumber", label.getPartNumber());
         parameters.put("workOrder", label.getWorkOrder());
         parameters.put("utc", label.getUtc());
         parameters.put("earliestNonCuredDate", label.getEarliestNonCuredDate());
         parameters.put("cured", label.isCured());
         parameters.put("childAssociationExists", childAssociationExists);
-        
+
         JRBeanCollectionDataSource childrenWO = new JRBeanCollectionDataSource(label.getChildrenWO());
         parameters.put("children", childrenWO);
-        
-        
-        
+
+
+
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
