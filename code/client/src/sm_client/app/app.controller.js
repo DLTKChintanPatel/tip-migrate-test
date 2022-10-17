@@ -1,4 +1,4 @@
-// LINT_TAG 762DD68040B206E226DC4A8DE0101F78B6F904FEC1D2B26F437C32522C215F45
+// LINT_TAG DC85D8814966D02AA9ABD7A925C57C3249F72AD51689112C694E89C1C95DD279
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -676,13 +676,12 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('validateSuperviseOverride');
                             window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
                             window.localStorage.removeItem('overConsumptionWarningDetail');
-                            window.localStorage.removeItem('inventoryItemNumberTransactionIn');
+                            window.localStorage.removeItem('inventoryItemNumbersTransactionIn');
                             window.localStorage.removeItem('whoApproved');
-                            window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                            window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
                             window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
                             window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
                             window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
-                            window.localStorage.removeItem('inventoryItemNumberTransactionOut');
                             window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
@@ -1449,13 +1448,12 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('validateSuperviseOverride');
                     window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
                     window.localStorage.removeItem('overConsumptionWarningDetail');
-                    window.localStorage.removeItem('inventoryItemNumberTransactionIn');
+                    window.localStorage.removeItem('inventoryItemNumbersTransactionIn');
                     window.localStorage.removeItem('whoApproved');
-                    window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                    window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
                     window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
                     window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
                     window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
-                    window.localStorage.removeItem('inventoryItemNumberTransactionOut');
                     window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                 }
                 self.disableGT = true;

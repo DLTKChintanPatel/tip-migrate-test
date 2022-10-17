@@ -1,4 +1,4 @@
-// LINT_TAG 7F7C82051561A0079150CFD634D0D00AE100836499E8FE2797492788305F9B8A
+// LINT_TAG 61CD70E6D7F46469F28A3765D78183943B0BB80F56D0B199DD7853453EAD724A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -548,10 +548,14 @@ class TransferController extends ComponentController {
             });
         }  else if (window.localStorage.getItem("moduleName") == "TCM_TRANSACTION_OUT_SUPERVISOR_OVERRIDE" && this.overrideComments) {
             let inventoryOverrideItemNumbers = window.localStorage.getItem('inventoryOverrideTransactionOutItemNumbers') != null ? JSON.parse(window.localStorage.getItem('inventoryOverrideTransactionOutItemNumbers')) : [];
+            let inventoryItemNumberList = window.localStorage.getItem("inventoryItemNumbersTransactionOut");
             let record = {};
-            record.inventoryItemNumber = window.localStorage.getItem("inventoryItemNumberTransactionOut");
             record.overrideComments = this.overrideComments;
             record.attachmentGrp = this.skillLevelResultsAttachSettings.attachmentGrp;
+            inventoryItemNumberList.forEach(inventory => {
+                record.inventoryItemNumber = inventory.inventoryItemNumber;
+                inventoryOverrideItemNumbers.push(record);
+            });
             inventoryOverrideItemNumbers.push(record);
 
             window.localStorage.setItem('whoApproved', this.userData.loginId);
@@ -564,11 +568,14 @@ class TransferController extends ComponentController {
             }, 300);
         } else if (window.localStorage.getItem("moduleName") == "TCM_TRANSACTION_IN_SUPERVISOR_OVERRIDE" && this.overrideComments) {
             let inventoryOverrideItemNumbers = window.localStorage.getItem('inventoryOverrideTransactionInItemNumbers') != null ? JSON.parse(window.localStorage.getItem('inventoryOverrideTransactionInItemNumbers')) : [];
+            let inventoryItemNumberList = window.localStorage.getItem("inventoryItemNumbersTransactionIn");
             let record = {};
-            record.inventoryItemNumber = window.localStorage.getItem("inventoryItemNumberTransactionIn");
             record.overrideComments = this.overrideComments;
             record.attachmentGrp = this.skillLevelResultsAttachSettings.attachmentGrp;
-            inventoryOverrideItemNumbers.push(record);
+            inventoryItemNumberList.forEach(inventory => {
+                record.inventoryItemNumber = inventory.inventoryItemNumber;
+                inventoryOverrideItemNumbers.push(record);
+            });
             window.localStorage.setItem('whoApproved', this.userData.loginId);
             window.localStorage.setItem('inventoryOverrideTransactionInItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
             angular.element("#supervisorOverride").modal("hide");
