@@ -1,4 +1,4 @@
-// LINT_TAG 65C1605E7339DA16F9A22C2974130A128961ED5CDA9371DD74A86E08E2C4CF86
+// LINT_TAG E65A2397EEE12F5707AB05F9B60DA024F47F4D06A0E4B50901BB6716748A4165
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -34,7 +34,7 @@ import NonconformanceController from '../nonconformance.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class NcIdentificationController extends NonconformanceController {
-    constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService) {
+    constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService, shopfloorexecutiondomain) {
         super('ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService);
         this.stateName = $state.current.name;
         this.$state = $state;
@@ -79,6 +79,16 @@ class NcIdentificationController extends NonconformanceController {
             this.goToApprovals = $stateParams.goToApprovals;
         }
 
+        if (this.domain.isShopFloorNc) {
+            this.domain.externalDomain = shopfloorexecutiondomain;
+            if (this.domain.externalDomain) {
+                if (this.isDisabledFromSFE()) {
+                    this.domain.userHasEditAccess = false;
+                }
+            }
+        } else {
+            this.domain.externalDomain = null;
+        }
         this.userData = this.dataService.getUser().getUserData();
         this.ncPwAdmin = this.domain.getPwadmin();
         this.ncIdentificationService = ncIdentificationService;

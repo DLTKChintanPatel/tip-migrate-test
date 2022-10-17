@@ -1,4 +1,4 @@
-// LINT_TAG 56A6AF31734CD4227530E8CD7EF2351821234B0FDCE4AFC5228BDB3C5D7159A4
+// LINT_TAG 31992557F32453659C7890180A872D2EF9B4E695BD196E6F1DFFF9DE730D8089
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15087,7 +15087,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableSelectSerialButton(groupManagementInfo) {
         return (this.domain.sfeViewOnly && ((!this.domain.selectedWorkOrderData)
-            || (this.domain.selectedWorkOrderData && !self.checkWorkOrderNotOpen(self.domain.selectedWorkOrderData))))
+            || (this.domain.selectedWorkOrderData && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData))))
             || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.batchLockedByOther || !this.doesUserHaveSkill();
     }
 
@@ -19289,7 +19289,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableReverseFunction() {
         return this.objectIsEmpty(this.domain.currentOperationInfo) || this.objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord) ||
-            this.objectIsEmpty(self.domain.selectedWorkOrderData) || this.checkWorkOrderCancelled(self.domain.selectedWorkOrderData) ||
+            this.objectIsEmpty(this.domain.selectedWorkOrderData) || this.checkWorkOrderCancelled(this.domain.selectedWorkOrderData) ||
             this.domain.disableReverseFunction || this.checkingForStatertedOperation() || this.checkingForCompletedOperation() || !this.doesUserHaveSkill();
     }
 
