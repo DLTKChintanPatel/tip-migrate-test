@@ -187,7 +187,7 @@
                 <select class="form-control" id="locationCodeld" ng-class="{'required-field': !vm.inventoryOutStatusDisabled()}"
                     ng-options="type for type in vm.locationCodeDropDownList"
                     ng-model="vm.currentRecord.locationCode"
-                    ng-disabled="vm.screenReadOnly || inventoryOutStatusDisabled() || vm.transactionInChecked()">
+                    ng-disabled="vm.screenReadOnly || vm.inventoryOutStatusDisabled() || vm.transactionInChecked()">
                 </select>
             </div>
         </div>
