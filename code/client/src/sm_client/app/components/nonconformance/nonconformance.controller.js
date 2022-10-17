@@ -1,4 +1,4 @@
-// LINT_TAG 23F85BE28028D9ABF7B5C3EA56910F6BCC74AE0FFC384F58D290837F71A65744
+// LINT_TAG 86F163A34A560891F0471100AEF7C987ECC98F13B457F76FDE7BA9C3AEAB9FA
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -96,7 +96,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcCreating = false;
         this.ncWorkflowUpdated = false;
         this.domain.isCustomDataLoading = false;
-        this.domain.userHasEditAccess = this.getUserHasEditAccess(this) && !this.isDisabledFromSFE();
+        this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
