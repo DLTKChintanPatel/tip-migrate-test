@@ -1,4 +1,4 @@
-// LINT_TAG E37675D230E00099CC9D41E47C58174C509DA0E6DE568A230819BAC262EA7206
+// LINT_TAG 475466F8A9F0304204C3CB232794703A548434AEA467FE7CD9752D6A46473EB5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -6,10 +6,10 @@ import GridController from './../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../grid/grid.controller';
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
 import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
-import { openMaterialExpirationWarningMessages } from './../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
+import { openTransactionInAndOutWarningModal } from './../../common/transactionInAndOutWarning/transactionInAndOutWarning.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-
+import lodash from 'lodash';
 class TcmTransactionOutController extends ComponentController {
     constructor(tcmTransactionOutService, tcmTransactionOutDomain, $timeout, messageDialogBoxService,
         dataService, $state, $q, $scope) {
@@ -675,13 +675,12 @@ class TcmTransactionOutController extends ComponentController {
     openInventoryItemNumberFindForm() {
         this.findFormLoaded.tipInventoryItemNumberFindForm = true;
         this.$timeout(() => {
-            openInventoryItemNumberFindForm(this);
+            openInventoryItemNumberFindForm(this, null, null, null, "IN", true);
         }, 0);
     }
 
     selectInventoryItemNumberFind(data) {
-        this.currentRecord.inventoryItemNumber = data.inventoryItemNumber;
-        this.getPnListByInventoryNumber(this.currentRecord.inventoryItemNumber);
+        this.setParamsAndFetchTransactionList(data);
     }
 
     clearInventoryItemNumber() {
@@ -706,13 +705,13 @@ class TcmTransactionOutController extends ComponentController {
     reloadForInventoryItemNumber() {
         this.getPnListByInventoryNumber(this.currentRecord.inventoryItemNumber).then(data =>{
             if (this.currentRecord.partNumber) {
-                let params = {
+                let inventoryRecord = {
                     "inventoryItemNumber": this.currentRecord.inventoryItemNumber,
                     "businessUnit":        this.userData.businessUnit,
                     "transactionType":     this.currentRecord.transactionType,
                     "partNumber":          this.currentRecord.partNumber
                 };
-                this.fetchTransactionList(params);
+                this.setParamsAndFetchTransactionList([ inventoryRecord ]);
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_PART_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () =>{
                     this.setFocus('partNumberFld');
@@ -722,82 +721,35 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     reloadForWorkOrder() {
-        let params = {
+        let workOrder = {
             "workOrder":       this.currentRecord.workOrder,
             "businessUnit":    this.userData.businessUnit,
             "transactionType": this.currentRecord.transactionType
         };
-        this.fetchTransactionList(params);
+        this.setParamsAndFetchTransactionList([ workOrder ]);
     }
 
     fetchTransactionList(params) {
         return this.tcmTransactionOutService.getInventoryRecordForTransactionOut(params)
             .then(data => {
-                if (data.message && !data.takeConfirmation) {
-                    this.showWarningMessage(this.getVariMessage(data.message), data.errorValue).then(res => {
+                if (data.message) {
+                    this.showWarningMessage(data.message).then(() => {
                         this.setFocusToMainField();
-                        if (data.message == "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT") {
-                            this.currentRecord.inventoryItemNumber = "";
-                        }
                     });
-                } else if (data.message && data.takeConfirmation) {
-                    if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW") {
-                        this.tempInventoryGridData = data.inventoryList;
-                        let expireWarning = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                        this.findFormLoaded.tipMaterialExpirationWarningMessages = true;
-                        console.log("expireWarningr" + expireWarning);
-                        if (this.userData.samlUser != true) {
-                            this.$timeout(() => {
-                                openMaterialExpirationWarningMessages(this, expireWarning, data.inventoryList);
-                            }, 0);
-                        } else {
-                            this.openMaterialExpirationWarningMessageForSAMLUser(expireWarning, data.inventoryList);
-                        }
-                    } else if (data.message === "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION") {
-                        this.tempInventoryGridData = data.inventoryList;
-                        let expireWarning = this.vari[0].THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION;
-                        this.findFormLoaded.tipMaterialExpirationWarningMessages = true;
-                        if (this.userData.samlUser != true) {
-                            this.$timeout(() => {
-                                openMaterialExpirationWarningMessages(this, expireWarning, data.inventoryList);
-                            }, 0);
-                        } else {
-                            this.openMaterialExpirationWarningMessageForSAMLUser(expireWarning, data.inventoryList);
-                        }
-                    } else if (data.message === "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN") {
-                        let warningMessage = this.vari[0].THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN;
-
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.appendGridData(data.inventoryList);
-                            } else {
-                                this.setFocusToMainField();
-                            }
-                        });
-                    } else if (data.message === "THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN") {
-                        let warningMessage = this.vari[0].THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN;
-                        warningMessage = warningMessage.replace("%1%", '(' + data.remainingRoomMinutes + ')');
-                        warningMessage = warningMessage.replace("%2%", '(' + data.roomLifeWarningMinutes + ')');
-
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                            this.appendGridData(data.inventoryList);
-                        });
-                    } else {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.appendGridData(data.inventoryList);
-                            } else {
-                                this.setFocusToMainField();
-                            }
-                        });
-                    }
-                } else {
-                    this.appendGridData(data.inventoryList);
+                    return;
+                }
+                this.appendGridData(data.validInventoryList);
+                if (lodash.size(data.invalidInventoryList)) {
+                    let invalidInventoryList = this.prepareRecordsForWarningModal(data.invalidInventoryList);
+                    this.findFormLoaded.tiptransactioninandoutwarning = true;
+                    this.$timeout(() => {
+                        openTransactionInAndOutWarningModal(this, invalidInventoryList);
+                    }, 0);
                 }
             });
     }
 
-    openMaterialExpirationWarningMessageForSAMLUser(expireWarning, inventoryList) {
+    isAlreadyAuthenticatedForSAMLUser() {
         let storedOverrideInventoryNumber = JSON.parse(window.localStorage.getItem('inventoryOverrideTransactionOutItemNumbers'));
         let override = false;
         let overrideComments = null;
@@ -846,11 +798,10 @@ class TcmTransactionOutController extends ComponentController {
                 this.drawRedBorder = false;
                 this.materialExpirSupOverrideFlag = false;
             });
+            return true;
         } else {
             this.clearLocalStorage();
-            this.$timeout(() => {
-                openMaterialExpirationWarningMessages(this, expireWarning, inventoryList);
-            }, 0);
+            return false;
         }
     }
 
@@ -919,12 +870,12 @@ class TcmTransactionOutController extends ComponentController {
     openWorkOrderFindForm() {
         this.findFormLoaded.tipWorkOrderFindForm = true;
         this.$timeout(() => {
-            openWorkOrderFindForm(this);
+            openWorkOrderFindForm(this, null, null, null, true);
         }, 0);
     }
 
     selectWorkOrderFind(data) {
-        this.currentRecord.workOrder = data.workOrder;
+        this.setParamsAndFetchTransactionList(data);
         angular.element('#WorkOrderFind').modal('hide');
     }
 
@@ -1010,12 +961,6 @@ class TcmTransactionOutController extends ComponentController {
         }
     }
 
-    cancelClickedFromWarnModal() {
-        this.tempInventoryGridData = [];
-        this.materialExpirSupOverrideFlag = false;
-        this.setFocus('tcm-itemnumber');
-    }
-
     openMaterialExpirSupervisorOverrideModal() {
         this.errorMessageShow = false;
         this.supervisorLoginId = this.userData.supervisor;
@@ -1040,9 +985,8 @@ class TcmTransactionOutController extends ComponentController {
             window.localStorage.setItem('businessUnit', this.userData.businessUnit);
             window.localStorage.setItem('validateSuperviseOverride', false);
             window.localStorage.setItem('moduleName', 'TCM_TRANSACTION_OUT_SUPERVISOR_OVERRIDE');
-            if (this.tempInventoryGridData.length > 0) {
-                window.localStorage.setItem('inventoryItemNumberTransactionOut', this.tempInventoryGridData[0].inventoryItemNumber);
-            }
+            let inventoryItemNumberList = this.tempInventoryGridData.map(record => record.inventoryItemNumber);
+            window.localStorage.setItem('inventoryItemNumbersTransactionOut', inventoryItemNumberList);
             window.open("../saml/login", '_blank');
             $('#newuserDetectMessage').modal('show');
         }
@@ -1083,26 +1027,28 @@ class TcmTransactionOutController extends ComponentController {
     performOverride() {
         saveAttachmentBars([ this.resultsAttachSettings ]).then(() => {
             if (this.overrideComments && this.materialExpirSupOverrideFlag == true) {
-                let params = {
-                    "modLinkFrom":           "TCM_INVENTORY",
-                    "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
-                    "whoApproved":           this.supervisorLoginId,
-                    "overriddenFor":         this.userData.loginId,
-                    "businessUnit":          this.userData.businessUnit,
-                    "comments":              this.overrideComments,
-                    "inventoryItemNumber":   this.tempInventoryGridData[0].inventoryItemNumber
-                };
-                let flag = true;
-                for (let i in this.materialExpirSupOverrides) {
-                    let item = this.materialExpirSupOverrides[i];
-                    if (item.inventoryItemNumber === params.inventoryItemNumber) {
-                        this.materialExpirSupOverrides[i] = params;
-                        flag = false;
+                this.tempInventoryGridData.forEach(record => {
+                    let params = {
+                        "modLinkFrom":           "TCM_INVENTORY",
+                        "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
+                        "whoApproved":           this.supervisorLoginId,
+                        "overriddenFor":         this.userData.loginId,
+                        "businessUnit":          this.userData.businessUnit,
+                        "comments":              this.overrideComments,
+                        "inventoryItemNumber":   record.inventoryItemNumber
+                    };
+                    let flag = true;
+                    for (let i in this.materialExpirSupOverrides) {
+                        let item = this.materialExpirSupOverrides[i];
+                        if (item.inventoryItemNumber === params.inventoryItemNumber) {
+                            this.materialExpirSupOverrides[i] = params;
+                            flag = false;
+                        }
                     }
-                }
-                if (flag) {
-                    this.materialExpirSupOverrides.push(params);
-                }
+                    if (flag) {
+                        this.materialExpirSupOverrides.push(params);
+                    }
+                });
                 this.appendGridData(this.tempInventoryGridData);
                 this.tempInventoryGridData = [];
                 this.drawRedBorder = false;
@@ -1127,7 +1073,7 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     clearLocalStorage () {
-        window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+        window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
         window.localStorage.removeItem('overriddenFor');
         window.localStorage.removeItem('whoApproved');
     }
@@ -1150,6 +1096,56 @@ class TcmTransactionOutController extends ComponentController {
                 this.pnList.sort();
             }
         });
+    }
+
+    setParamsAndFetchTransactionList(recordsToFetchInventoryList) {
+        let params = {
+            "recordsToFetchInventoryList": recordsToFetchInventoryList,
+            "transactionType":             this.currentRecord.transactionType,
+            "businessUnit":                this.userData.businessUnit
+        };
+        this.fetchTransactionList(params);
+    }
+
+    prepareRecordsForWarningModal(invalidInventoryListFromServer) {
+        let invalidInventoryList = [];
+        invalidInventoryListFromServer.forEach((data) => {
+            data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber;
+            data.continue = false;
+            if (data.message === "THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN") {
+                data.message = this.getVariMessage(data.message);
+                data.message = data.message.replace("%1%", '(' + data.remainingRoomMinutes + ')');
+                data.message = data.message.replace("%2%", '(' + data.roomLifeWarningMinutes + ')');
+                invalidInventoryList.push(data);
+            } else if (data.message == "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED" ||
+            data.message == "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION") {
+                data.message = this.getVariMessage(data.message);
+                data.isMaterialExpired = true;
+                if (this.userData.samlUser) {
+                    this.tempInventoryGridData = [];
+                    this.tempInventoryGridData.push(data.inventoryRecord);
+                    if (!this.isAlreadyAuthenticatedForSAMLUser()) {
+                        invalidInventoryList.push(data);
+                    }
+                } else {
+                    invalidInventoryList.push(data);
+                }
+            } else {
+                data.message = this.getVariMessage(data.message).split('%1%').join(data.errorValue);
+                invalidInventoryList.push(data);
+            }
+        });
+        return invalidInventoryList;
+    }
+
+    transactionInAndOutWarningModalClickOk(allowedRecordList, recordsToOverride) {
+        angular.element('#transactionInAndOutWarningId').modal('hide');
+        this.findFormLoaded.tiptransactioninandoutwarning = false;
+        this.appendGridData(allowedRecordList);
+        if (lodash.size(recordsToOverride)) {
+            this.tempInventoryGridData = recordsToOverride;
+            this.openMaterialExpirSupervisorOverrideModal();
+        }
     }
 }
 
