@@ -1,4 +1,4 @@
-// LINT_TAG 683049310CEA322D6BDA2FA315CCA045755E2A5431B95282393751489CDD5604
+// LINT_TAG 68395D25C05BF79621B68E692E372A766FB58FC5471CAB6073250B0C16C0A818
 /**
  * Base controller class
  */
@@ -1638,7 +1638,7 @@ class ComponentController {
             this.auditTrailModule = (moduleName == "GT_CAL_RESULT") ? "GT" : moduleName;
             this.initAuditTrailGridHeader();
             this.initAuditTrailGridContainers();
-            this.initAuditTrailGridConfigs();
+            this.initAuditTrailGridConfigs(moduleName);
             this.initAuditTrailGridData();
             this.initAuditTrailMemoAttach();
             this.currentResultRemarkMemoText = "";
@@ -1731,10 +1731,10 @@ class ComponentController {
         }
     }
 
-    initAuditTrailGridConfigs() {
+    initAuditTrailGridConfigs(moduleName) {
         this.auditTrailGridConfigs = [];
         for (let i = 0; i < this.allAuditTrails.length; i++) {
-            this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i);
+            this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i, moduleName);
         }
     }
 
@@ -1786,9 +1786,9 @@ class ComponentController {
         }
     }
 
-    getAuditTrailGridConfig(index) {
+    getAuditTrailGridConfig(index, moduleName) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.getAuditTrailGridColumns(index);
+        gridConfig.columns = this.getAuditTrailGridColumns(index, moduleName);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onSelectionChanged = (e) => {
@@ -1870,17 +1870,17 @@ class ComponentController {
         }
     }
 
-    getAuditTrailGridColumns(index) {
+    getAuditTrailGridColumns(index, moduleName) {
         let dataFromDb = this.allAuditTrails[index];
-        return this.getAuditTrailCaptions(dataFromDb.columnNames);
+        return this.getAuditTrailCaptions(dataFromDb.columnNames, moduleName);
     }
 
-    getAuditTrailCaptions(columnNames) {
+    getAuditTrailCaptions(columnNames, moduleName) {
         columnNames = columnNames.map(nameObj => {
             let obj = { "dataField": nameObj.dataField, "alignment": 'center' };
             if (nameObj.dataField === 'rStatus') {
                 obj.caption = "R Status";
-            } else if (nameObj.dataField == 'toolNum') {
+            } else if (moduleName == "TCM" && nameObj.dataField == 'toolNum') {
                 obj.caption = this.lang.STORAGE_LOCATION;
             }
             return obj;
