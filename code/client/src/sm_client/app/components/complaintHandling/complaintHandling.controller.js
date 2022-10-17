@@ -1,4 +1,4 @@
-// LINT_TAG 27217DF41274177501CBCACEA7AE3DC9F62069D4302F7A8247278E4AF6BA7F55
+// LINT_TAG 947094DF52029B6A99286F9F3E849C29EF83A64DE7D9D4F79B4A54A03AEC91CA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1404,7 +1404,6 @@ class ComplaintHandlingController extends ComponentController {
 
     checkClockOn() {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            this.doExtendChecks = true;
             runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
                 $log.info("checkClockOn: ", result.clockedOn);
                 if (result.clockedOn) {

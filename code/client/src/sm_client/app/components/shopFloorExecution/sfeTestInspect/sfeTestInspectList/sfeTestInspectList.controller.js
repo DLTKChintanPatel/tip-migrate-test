@@ -1,4 +1,4 @@
-// LINT_TAG 1DE72FB75A2F0640F617A144C2FF4126E7AE9096CC352F612F1F471F01729D20
+// LINT_TAG D8C550B6D96867D069D6E6A51A4D91304C510A42358C920279F96ADC9A440791
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -195,7 +195,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
     }
 
     navToTestInspectDetail(data, autoNavigated) {
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.userHasSkillLevel) {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.userHasSkillLevel && !this.preventNonHostStepLaborCharging()) {
             if (this.domain.clockState) {
                 //this.checkClockOn();this.checkClockOn();
                 this.performClockOn();

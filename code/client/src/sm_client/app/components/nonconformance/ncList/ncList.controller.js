@@ -1,4 +1,4 @@
-// LINT_TAG CD6469BEE129953298F09497009C9BED795905FB9EF8A314021855BC1C066FCC
+// LINT_TAG 30C0721377B81DF147629DD5EDAA485639F529EE67473641A5B62A5259E2E171
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -954,7 +954,6 @@ class NcListController extends NonconformanceController {
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
                     if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
-                        this.doExtendChecks = true;
                         runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
                             if (result.lessSerialValidationFailed) {
                                 return;

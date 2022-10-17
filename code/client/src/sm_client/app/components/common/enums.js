@@ -1211,6 +1211,7 @@ class Enums {
         this.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME = 'inventoryMasterListGenericName';
         this.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER = "inventoryMasterMassListGridContainer";
         this.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME = "inventoryMasterMassListGenericName";
+        this.COPY_RECORD_GENERATOR_GRID_CONTAINER = "copyRecordGeneratorGridContainer";
 
         //TCM Transaction OUT
         this.TCM_TRANSACTION_OUT_GRID_CONTAINER = 'tcmTransactionOutGridContainer';
