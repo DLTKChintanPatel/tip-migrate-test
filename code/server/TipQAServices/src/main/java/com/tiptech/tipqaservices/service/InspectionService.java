@@ -3902,8 +3902,6 @@ public class InspectionService {
     private AcceptedMrbAndWriteWoDTO determineAcceptedMRBQuantity(boolean isSerializedInspection, IpType ipType,
                                               SaveInspectionRowRequestDTO req, BigDecimal acceptedMrbQty, boolean writeWoUpdates) {
         AcceptedMrbAndWriteWoDTO acceptedMrbAndWriteWo = new AcceptedMrbAndWriteWoDTO();
-        acceptedMrbAndWriteWo.setAcceptedMrbQuantity(acceptedMrbQty);
-        acceptedMrbAndWriteWo.setWriteWoUpdates(writeWoUpdates);
 
         if ( isSerializedInspection ) {
             for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
@@ -3911,16 +3909,18 @@ public class InspectionService {
                 if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
                         && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
                     if(isCurrentRecordMrbAccepted) {
-                        acceptedMrbAndWriteWo.setAcceptedMrbQuantity(acceptedMrbAndWriteWo.getAcceptedMrbQuantity().add(BigDecimal.ONE));
-                        acceptedMrbAndWriteWo.setWriteWoUpdates(true);
+                        acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
+                        writeWoUpdates = true;
                     }
                 }
             }
         } else {
             if ( req.isIsCompleting() && "T".equals( ipType.getCreateWorkorderTransRecord() ) ) {
-                acceptedMrbAndWriteWo.setWriteWoUpdates(true);
+                writeWoUpdates = true;
             }
         }
+        acceptedMrbAndWriteWo.setAcceptedMrbQuantity(acceptedMrbQty);
+        acceptedMrbAndWriteWo.setWriteWoUpdates(writeWoUpdates);
         return acceptedMrbAndWriteWo;
     }
 
