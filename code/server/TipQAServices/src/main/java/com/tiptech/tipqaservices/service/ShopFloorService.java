@@ -1,4 +1,4 @@
-// LINT_TAG D73BC821655D7EC0D3A4E969695A53D36A871F5E51BC306E6E1ADD76945D79EC
+// LINT_TAG 4BEDFADD48A8C6C4A9E1C07B7F7028BFEE78C741D94448B1D0CC80161315AF71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3666,6 +3666,8 @@ public class ShopFloorService {
         List<SnAssetCustomData> assetCustomDataList = findSnAssetCustomDataRecordsFromCustomElementDataList(request.getCustomElementsData(), request.getBatchNumber());
         List<SnCustomData> undefinedAssetCustomDataList = findUndefinedAssetCustomDataRecordsFromCustomElementDataList(request.getCustomElementsData(), request.getBatchNumber());
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit());
+        //update the mfg qty and operation status
+        this.updateMfgQtyAndStatusForOperationCompletion(request);
         String isStepReversedFromComplete = request.getWorkOrderOperationStep().getIsStepReversedFromComplete();
         boolean isStepReversedEarlier = Objects.equals(isStepReversedFromComplete, "T");
         //Updating route revision is necessary for the case when the work order or the operation steps get updated elsewhere while current user was working on shop floor
@@ -3684,6 +3686,22 @@ public class ShopFloorService {
             response = nonSNWoCompletionUpdate(request, assetCustomDataList, undefinedAssetCustomDataList, isStepReversedEarlier);
         }
         return response;
+    }
+    
+    private void updateMfgQtyAndStatusForOperationCompletion(WoOperationStepCompletionQtyUpdateRequestDTO request) {
+        long updatedMfgQty = this.getUpdatedMfgQtyForOperationCompletion(request.getCompletionQty(), request.getCurrentWoOperationStep());
+        request.getWorkOrderOperationStep().setMfgQty(updatedMfgQty);
+        String updatedOperationStatus = request.getCurrentWoOperationStep().getWorkOrderQty().longValue() <= (updatedMfgQty + request.getScrapQty()) ? "C" : "S";
+        request.getWorkOrderOperationStep().setOperationStatus(updatedOperationStatus);
+    }
+    
+    private long getUpdatedMfgQtyForOperationCompletion(long completionQty, WorkOrderOperationsResponseDTO currentOperationStep) {
+        GWorkOrderOperationSteps operationStepRecord = shopFloorDAO.getOperationSteps( currentOperationStep.getStepSn(), currentOperationStep.getBusinessUnit() );
+        Long mfgQty = (operationStepRecord != null && operationStepRecord.getQtyMfg() != null) ? operationStepRecord.getQtyMfg().longValue()
+                : (currentOperationStep.getQtyMfg() != null)  ? currentOperationStep.getQtyMfg().longValue() : 0L;
+        
+        long updateMfgQty = Math.min((mfgQty.longValue() + completionQty), currentOperationStep.getWorkOrderQty().longValue());
+        return updateMfgQty;
     }
 
     public WorkOrderCompleteResponse checkValidationForLastOperationStep(String workOrder, long routeRev, String operationStatus, String businessUnit) {
@@ -6914,6 +6932,7 @@ public class ShopFloorService {
                                 batchDto.setReqToolUsage(operationData.getReqToolUsage());
                                 batchDto.setReworkStep(operationStep.getReworkStep());
                                 batchDto.setStepOrderAttachmentGrp(operationStep.getStepOrderAttachmentGrp());
+                                batchDto.setGOperationHistPk(operationData.getGOperationHistPk());
                             }
                             List<String> businessUnitList = new ArrayList<>();
                             businessUnitList.add(record.getBusinessUnit());
@@ -7218,7 +7237,7 @@ public class ShopFloorService {
 //        }
 
         if(stepSpecificInfo.getgSerialUnassigned() != null && !stepSpecificInfo.getgSerialUnassigned().isEmpty()) {
-            List<SfeWorkOrderGroups> existingGroupsForSerials = shopFloorDAO.getGroupListBySerials(stepSpecificInfo.getgSerialUnassigned(), opStep.getBusinessUnit(), opStep.getStepSn());
+            List<SfeWorkOrderGroups> existingGroupsForSerials = shopFloorDAO.getGroupListBySerials(stepSpecificInfo.getgSerialUnassigned(), opStep.getBusinessUnit(), minStepSn);
             stepSpecificInfo.setExistingGroupsForSerials(existingGroupsForSerials);
         }
 
