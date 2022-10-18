@@ -11538,3 +11538,4 @@ CONTINUE_QUESTION_MARK = Continue?
 THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED = The Inventory Item Number Shelf Life Days Expiration Date has expired
 THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED = The Inventory Item Number Shelf Life WIP Expiration Date has expired
 THE_INVENTORY_RECORD_HAS_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED = The Inventory record has expired material and cannot be transacted
+PARENT_INVENTORY_ITEM_NUMBER=Parent Inventory Item Number
