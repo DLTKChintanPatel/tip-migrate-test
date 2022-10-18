@@ -1,4 +1,4 @@
-// LINT_TAG 4BEDFADD48A8C6C4A9E1C07B7F7028BFEE78C741D94448B1D0CC80161315AF71
+// LINT_TAG 871D16695CFB2958CB40A4966C0914CD8D3032DFB374256454DA89E92B951333
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6883,7 +6883,7 @@ public class ShopFloorService {
                 List<OperationStepBatchDTO> groupListing = new ArrayList<>();
                 for(SfeWorkOrderGroups record: groupRecords) {
                     timeZoneConvertService.convertTimeZoneForGroupData(record);
-                    GWorkOrderOperationSteps operationStep  = workOrderDAO.getWorkOrderOperationStepBySnsnAndBu(record.getSnsn(), record.getBusinessUnit());
+                    GWorkOrderOperationSteps operationStep  = workOrderDAO.getLatestWorkOrderOperationStepBySnsnAndBu(record.getSnsn(), record.getBusinessUnit());
                     if(operationStep != null) {
                         List<String> buList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
                         GWorkOrders workOrderData = workOrderDAO.getActiveWorkOrder(operationStep.getWorkOrder(), buList);
@@ -7307,7 +7307,7 @@ public class ShopFloorService {
                 GItemMaster specificPart = null;
 
                 if(stepsFetched.get(woGroup.getSnsn()) == null) {
-                    specificStep  = workOrderDAO.getWorkOrderOperationStepBySnsnAndBu(woGroup.getSnsn(), woGroup.getBusinessUnit());
+                    specificStep  = workOrderDAO.getLatestWorkOrderOperationStepBySnsnAndBu(woGroup.getSnsn(), woGroup.getBusinessUnit());
                     stepsFetched.put(woGroup.getSnsn(), specificStep);
                     if(specificStep != null) {
                         if(workOrderFetchd.get(specificStep.getWorkOrder()) == null) {
