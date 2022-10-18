@@ -1167,10 +1167,13 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.scrolling = {
-            "mode":           'standard',
-            "preloadEnabled": true
-        };
+
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+
+        // gridConfig.scrolling = {
+        //     "mode":           'standard',
+        //     "preloadEnabled": true
+        // };
         gridConfig.height = function() {
             return window.innerHeight / 1.35;
         };
@@ -1187,7 +1190,7 @@ class ShopFloorExecutionController extends ComponentController {
                 selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
                 this.changeSelectedOpRow(selectedRow);
             }
-            let gridContainer = this.domain.opGridController;
+            
             let dataGrid = e.component;
             if (self.domain.originalOperationGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -4094,8 +4097,11 @@ class ShopFloorExecutionController extends ComponentController {
         showFirstPane('ShopFloorSplitter');
         let dataGrid = getGridInstance(this.domain.sfeOperationQuickGridContainer);
         if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
-            dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
-            dataGrid.refresh();
+            let self = this;
+            setTimeout(function () {
+                dataGrid.selectRows(self.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
+                dataGrid.refresh();
+            }, 1000);
         }
         saveSplitterPosition('ShopFloorSplitter');
     }
@@ -4127,10 +4133,12 @@ class ShopFloorExecutionController extends ComponentController {
             return window.innerHeight / 1.35;
         };
 
-        gridConfig.scrolling = {
-            "mode":           'standard',
-            "preloadEnabled": true
-        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+
+        // gridConfig.scrolling = {
+        //     "mode":           'standard',
+        //     "preloadEnabled": true
+        // };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
@@ -4143,18 +4151,25 @@ class ShopFloorExecutionController extends ComponentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady - OperationQuickGetGridConfig', e);
-            superOnContentReady(e);
-            let dataGrid = e.component;
-            let selectedRow;
-            if (self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord) {
-                if (!this.domain.opQuickGridDoNotSelectRow) {
-                    selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
-                    dataGrid.selectRows(selectedRow, false);
-                } else {
-                    this.domain.opQuickGridDoNotSelectRow = false;
-                }
-            }
             if (self.domain.originalOperationGridData.length > 0) {
+                superOnContentReady(e);
+                let dataGrid = e.component;
+                let selectedRow;
+                if (self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord) {
+                    if (!this.domain.opQuickGridDoNotSelectRow) {
+                        selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
+                        //var keys = e.component.getSelectedRowKeys();
+                        dataGrid.selectRows(self.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
+                        //e.component.selectRowsByIndexes(rowIndex);
+                        //dataGrid.selectRows(selectedRow, false);
+                    } else {
+                        this.domain.opQuickGridDoNotSelectRow = false;
+                    }
+                } else {
+                    e.component.selectRowsByIndexes(0);
+                    self.domain.currentOperationInfo.woOperationStepRecord = angular.copy(e.component.getSelectedRowsData(0)[0]);
+                }
+            
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
