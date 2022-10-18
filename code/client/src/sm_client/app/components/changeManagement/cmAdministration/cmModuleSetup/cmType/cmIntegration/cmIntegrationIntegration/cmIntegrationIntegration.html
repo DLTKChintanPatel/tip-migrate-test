@@ -8,7 +8,8 @@
                         <label for="reqlinkedCaClsBefCompCm">{{vm.vari[0].REQUIRE_LINKED_CA_CLS_BEFORE_COMPLETING_CM}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" 
                                 ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.reqlinkedCaClsBefCompCm">
+                                ng-model="vm.domain.currentSelectedRecord.reqlinkedCaClsBefCompCm"
+                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_LINKED_CA_CLS_BEFORE_COMPLETING_CM, 'Require_Linked_CA_Closure')">
                             </div>
                     </div>
                 </div>
@@ -17,7 +18,8 @@
                         <label for="transferTextGenCA">{{vm.vari[0].TRANSFER_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" 
                                 ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.transferTextGenCA">
+                                ng-model="vm.domain.currentSelectedRecord.transferTextGenCA"
+                                ng-focus="vm.helpModalListener(vm.vari[0].TRANSFER_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION, 'Transfer_Crit_Instr_when_gen_CA')">
                             </div>
                     </div>
                 </div>
@@ -26,7 +28,8 @@
                         <label for="useCmTypeToCaTypeRel">{{vm.vari[0].USE_CM_TYPE_TO_CA_TYPE_REL}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" 
                                 ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.useCmTypeToCaTypeRel">
+                                ng-model="vm.domain.currentSelectedRecord.useCmTypeToCaTypeRel"
+                                ng-focus="vm.helpModalListener(vm.vari[0].USE_CM_TYPE_TO_CA_TYPE_REL, 'Use_AM_Type_to_CA')">
                             </div>
                     </div>
                 </div>
@@ -35,7 +38,8 @@
                         <label for="usingCaTrace">{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" 
                                 ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.usingCaTrace">
+                                ng-model="vm.domain.currentSelectedRecord.usingCaTrace"
+                                ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS, 'Allow_Generation_Of_Linked_CAs')">
                             </div>
                     </div>
                 </div>

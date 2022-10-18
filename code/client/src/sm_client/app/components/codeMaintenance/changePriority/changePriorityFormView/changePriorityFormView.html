@@ -5,7 +5,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHANGE_PRIORITY}}">{{vm.vari[0].CHANGE_PRIORITY}}</label>
                 <input id="Change_Priority" type="text" maxlength="20" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
                 class="form-control uppercase" ng-model="vm.record.changePriority" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].CHANGE_PRIORITY, 'Change_Priority')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].CHANGE_PRIORITY, 'Priority')" />
             </div>
         </div>
     </div>
