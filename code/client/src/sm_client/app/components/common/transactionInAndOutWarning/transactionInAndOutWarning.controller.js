@@ -1,4 +1,4 @@
-// LINT_TAG 239F0E7D8563F572DE15EBC1813FBAF24BE2ECF8BB262BA6164915CEB27606F
+// LINT_TAG 47C22756A458951E121ACCB25293B53CD38F95CAA8B821DFFF6D92725F2C3C88
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -56,6 +56,12 @@ class TransactionInAndOutWarningController {
                 'dataField':    'inventoryItemNumber',
                 'caption':      lang.INVENTORY_ITEM_NUMBER,
                 "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partNumber',
+                "allowEditing": false,
+                "caption":      lang.PART_NUMBER
             },
             {
                 "alignment":    'center',

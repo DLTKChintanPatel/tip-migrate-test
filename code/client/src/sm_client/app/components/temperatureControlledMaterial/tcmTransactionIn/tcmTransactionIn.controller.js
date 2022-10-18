@@ -1,4 +1,4 @@
-// LINT_TAG CD9942E911213284E84F9B81C530DCAC78F6D6E1663E0F3428B7430894732633
+// LINT_TAG 7521E2D543EB83B90AAE2E5A7DF86A40D04D0CEEC83CA79D273E91AF467C90B4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -866,7 +866,8 @@ class TcmTransactionInController extends ComponentController {
                 row.id = this.nextId++;
                 let findIndex = clonedTransactionGridData.findIndex(transaction =>
                     transaction.inventoryItemNumber == row.inventoryItemNumber &&
-                    transaction.workOrder == row.workOrder);
+                    transaction.workOrder == row.workOrder &&
+                    transaction.partNumber == row.partNumber);
                 if (findIndex == -1) {
                     row.transactionIn = true;
                     this.transactionGridData.push(row);
@@ -1316,6 +1317,7 @@ class TcmTransactionInController extends ComponentController {
         let invalidInventoryList = [];
         invalidInventoryListFromServer.forEach((data) => {
             data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber;
+            data.partNumber = data.inventoryRecord.partNumber;
             data.continue = false;
             if (data.message === "THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN") {
                 data.message = this.getVariMessage(data.message);
