@@ -1,4 +1,4 @@
-// LINT_TAG C9D57F27D8CDAB0F55A46455DBF6B242E6D2AF262CA07CFB63B9AC33D75FA663
+// LINT_TAG 892E2B73BBA91ED554BD3747240B1EC3830017038713E90B4A42DC4B5C4F131
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -87,6 +87,7 @@ public class IMInventoryTransactionRecordDTO {
     private Boolean transactionIn;
     private String stockRoomLocation;
     private String locationCode;
+    private String parentInventoryItemNumber;
 
     public IMInventoryTransactionRecordDTO() {
     }
@@ -595,5 +596,13 @@ public class IMInventoryTransactionRecordDTO {
 
     public void setLocationCode(String locationCode) {
         this.locationCode = locationCode;
+    }
+
+    public String getParentInventoryItemNumber() {
+        return parentInventoryItemNumber;
+    }
+
+    public void setParentInventoryItemNumber(String parentInventoryItemNumber) {
+        this.parentInventoryItemNumber = parentInventoryItemNumber;
     }
 }

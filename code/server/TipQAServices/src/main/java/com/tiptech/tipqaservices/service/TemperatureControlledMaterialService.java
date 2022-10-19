@@ -1,4 +1,4 @@
-// LINT_TAG 2653E52187C9BF5A9EA0DA42BE9D33C4A1C89C9E058BB453EB05564FABC20B0B
+// LINT_TAG 2B1135AA4E516CF6D95FC3ED3ECD10C10BB5BA5EFD59B9ACB0DBE09DB56E1EC0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1056,6 +1056,7 @@ public class TemperatureControlledMaterialService {
                 newInventoryRecord.setRevisedBy(userInfo.getLoginId());
                 newInventoryRecord.setContainer(newInventoryRecord.getContainer() + getContainerAppendAlphaFromNumber(i + alreadyUsedAlphabet));
                 newInventoryRecord.setInventoryItemNumber(newInventoryRecord.getLotCode() + "/" + newInventoryRecord.getContainer());
+                newInventoryRecord.setParentInventoryItemNumber(inventoryRecord.getInventoryItemNumber());
 
                 TcmTransaction newTransactionOut = new TcmTransaction();
                 BeanUtils.copyProperties(transactionOutRecord, newTransactionOut, "transactionSn", "workOrder");
