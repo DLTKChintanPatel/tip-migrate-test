@@ -185,10 +185,10 @@ and open the template in the editor.
             </column>
         </property>
         <property name="parentInventoryItemNumber" type="string">
-            <column name="PARENT_INVENTORY_ITEM_NUMBER" length="101">
-                <comment> Parent Inventory Item Number</comment>
-            </column>
-        </property>
+        <column name="PARENT_INVENTORY_ITEM_NUMBER" length="101">
+            <comment> Parent Inventory Item Number from which the inventory is split</comment>
+        </column>
+    </property>
 
     </class>
 

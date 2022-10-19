@@ -1,4 +1,4 @@
-// LINT_TAG 10EEB9126833521330B0927F4C0D494C7CBD4586371A97C48394893BD5BD5E56
+// LINT_TAG 1D6FCDC975FA0984F328BE9332AEA1AFBEE9FE9CB5D42573176E3DE5B3AB5F8D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -64,6 +64,7 @@ public class ViewAllocationDTO {
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
+    private String parentInventoryItemNumber;
 
     //RI_PO_LINE_ITEM
     private String supplier;
@@ -174,6 +175,7 @@ public class ViewAllocationDTO {
         this.dateRevised = (Date)element[i++];
         this.remRoomMinAtCure =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
-        this.inventoryItemNumber = (String)element[i];
+        this.inventoryItemNumber = (String)element[i++];
+        this.parentInventoryItemNumber = (String)element[i++];
     }
 }
