@@ -1,4 +1,4 @@
-// LINT_TAG 86F163A34A560891F0471100AEF7C987ECC98F13B457F76FDE7BA9C3AEAB9FA
+// LINT_TAG 60CA7AC3A03B6C8DC8D7D8CA564BA6BAF1604D9620AA0B84959FA18F69995EEF
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -22,7 +22,7 @@ import { openSerialAssignFindForm } from '../common/serialAssignFindForm/serialA
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 
 class NonconformanceController extends ComponentController {
-    constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
+    constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain) {
         super(name, dataService, $state, $q, $scope, nonconformancedomain);
         this.domain = nonconformancedomain;
         if (!this.domain.startMs) {
@@ -130,11 +130,25 @@ class NonconformanceController extends ComponentController {
         this.processReport.letters = [];
         this.initModals();
         this.validateUnAuthorizedAccess('NCfrmNcProcess65');
+        this.setUserEditAccessForSfe(this, shopfloorexecutiondomain);
     }
 
     getUserHasEditAccess(thisScope) {
         return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E')
             && !thisScope.isShopFloorNcViewOnly();
+    }
+
+    setUserEditAccessForSfe(thisScope, shopfloorexecutiondomain) {
+        if (thisScope.domain.isShopFloorNc) {
+            thisScope.domain.externalDomain = shopfloorexecutiondomain;
+            if (thisScope.domain.externalDomain) {
+                if (thisScope.isDisabledFromSFE()) {
+                    thisScope.domain.userHasEditAccess = false;
+                }
+            }
+        } else {
+            thisScope.domain.externalDomain = null;
+        }
     }
 
     getNcTypeAllowEdit(thisScope) {

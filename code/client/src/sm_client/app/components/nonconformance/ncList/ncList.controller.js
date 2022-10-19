@@ -1,4 +1,4 @@
-// LINT_TAG 30C0721377B81DF147629DD5EDAA485639F529EE67473641A5B62A5259E2E171
+// LINT_TAG 789F16D856500C3CB399F15152CC210D0BBBBCD987A6E6A8FFD8D3C2AC54347
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -15,7 +15,7 @@ import lodash from 'lodash';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService) {
-        super('ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService);
+        super('ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, shopfloorexecutiondomain);
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -55,19 +55,6 @@ class NcListController extends NonconformanceController {
             this.domain.query = '';
             this.domain.sfeWorkOrder = {};
             this.domain.sfeOperation = {};
-        }
-
-        // as we add in more external links, we'll want to conditional assign of externalDomain
-        if (this.domain.isShopFloorNc) {
-            this.domain.externalDomain = shopfloorexecutiondomain;
-            if (this.domain.externalDomain) {
-                this.domain.externalDomain.tab = 'NC';
-                if (this.isDisabledFromSFE()) {
-                    this.domain.userHasEditAccess = false;
-                }
-            }
-        } else {
-            this.domain.externalDomain = null;
         }
 
         if (this.domain.isShopFloorNc && this.domain.externalDomain && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
