@@ -1192,7 +1192,7 @@ class IpInspectResultController extends IpInspectController {
         }
     }
 
-    completionValidations () {
+    completionValidations (fromCreateNc) {
         $log.info( "completionValidations" );
         var ok = true;
         this.warningMessage = "";
@@ -1204,7 +1204,7 @@ class IpInspectResultController extends IpInspectController {
         }
 
         // Check NRC QTY  this is checked by this.checkOpenNc() method
-        if ( this.inspectionData.ipTypeObj.prvntCmpltOnNcr == "T" && this.inspectionData.ipRec.qtyMrb > 0) {
+        if ( !fromCreateNc && this.inspectionData.ipTypeObj.prvntCmpltOnNcr == "T" && this.inspectionData.ipRec.qtyMrb > 0) {
             ok = false;
             this.warningMessage = this.vari[0].THE_IN_PROCESS_INSPECTION_CANNOT_BE_COMPLETED + " " + this.vari[0].QUANTITY_NONCONFORMING_IS_GREATER_THAN_ZERO + "\n\n" + this.warningMessage;
         }
@@ -1224,7 +1224,7 @@ class IpInspectResultController extends IpInspectController {
         }
 
         //check for failed criteria without open nc's
-        if ( this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" ) {
+        if ( !fromCreateNc && this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" ) {
             let criteriaCodes = [];
             for ( let c = 0;c < this.ipInspectResultGridData.length;c++ ) {
                 for ( var a = 0;a < this.inspectionData.specificCriteriaDTOList.length;a++ ) {
@@ -1240,14 +1240,16 @@ class IpInspectResultController extends IpInspectController {
         }
 
         //validate Measurement
-        let failedMeasurementCritCodes = this.measurementsValidation(this.inspectionData.specificCriteriaDTOList);
-        if (failedMeasurementCritCodes.length > 0) {
-            this.warningMessage = this.vari[0].MEASUREMENT_REQUIRED.replace("%1%", failedMeasurementCritCodes) + "\n\n" + this.warningMessage;
-            ok = false;
+        if( !fromCreateNc ) {
+            let failedMeasurementCritCodes = this.measurementsValidation(this.inspectionData.specificCriteriaDTOList);
+            if ( failedMeasurementCritCodes.length > 0) {
+                this.warningMessage = this.vari[0].MEASUREMENT_REQUIRED.replace("%1%", failedMeasurementCritCodes) + "\n\n" + this.warningMessage;
+                ok = false;
+            }
         }
 
         //Check for Req Pass Fail Validation
-        if ("P" == this.inspectionData.ipTypeObj.reqPassFail) { //No need to do anything for parameter "M" since we already do this in performPassFailValidation()
+        if ( !fromCreateNc && "P" == this.inspectionData.ipTypeObj.reqPassFail) { //No need to do anything for parameter "M" since we already do this in performPassFailValidation()
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
             if (failedCritCodes.length > 0) {
                 this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
@@ -2230,7 +2232,7 @@ class IpInspectResultController extends IpInspectController {
         if (this.domain.inspectDetails && 
             this.domain.inspectDetails.ipTypeObj && 
             this.domain.inspectDetails.ipTypeObj.warnIpCantComplete === 'T') {
-                if(!this.completionValidations()) {
+                if(!this.completionValidations(true)) {
                     this.messageDialogBoxService.show(this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return;
