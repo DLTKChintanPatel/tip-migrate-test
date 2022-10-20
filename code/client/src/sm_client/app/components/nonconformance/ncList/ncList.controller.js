@@ -1,4 +1,4 @@
-// LINT_TAG 789F16D856500C3CB399F15152CC210D0BBBBCD987A6E6A8FFD8D3C2AC54347
+// LINT_TAG 427C850E9402AFFCC459A13B2B1127E7768E2A098F2167A5C04D8446C90EA10E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -14,8 +14,8 @@ import moment from 'moment';
 import lodash from 'lodash';
 
 class NcListController extends NonconformanceController {
-    constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService) {
-        super('ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, shopfloorexecutiondomain);
+    constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService, notificationService) {
+        super('ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain);
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
