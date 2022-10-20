@@ -7268,13 +7268,13 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element('#sfeWarningMess').modal('show');
                 } else {
                     $log.info('customElementsData', data.customElementsData);
-                    this.populateAndUpdateViewsWithSavedData(data.customElementsData, data.assetCustomData, groupManagementInfo, snTransHistSn);
+                    this.populateAndUpdateViewsWithSavedData(data.customElementsData, data.assetCustomData, groupManagementInfo, snTransHistSn, fromCompletion);
                 }
             });
         }
     }
 
-    populateAndUpdateViewsWithSavedData(customElementsData, assetCustomData, groupManagementInfo, snTransHistSn) {
+    populateAndUpdateViewsWithSavedData(customElementsData, assetCustomData, groupManagementInfo, snTransHistSn, fromCompletion) {
         if (customElementsData) {
             this.customElementsDataFromDb = customElementsData;
             if (assetCustomData && assetCustomData.length > 0) {
