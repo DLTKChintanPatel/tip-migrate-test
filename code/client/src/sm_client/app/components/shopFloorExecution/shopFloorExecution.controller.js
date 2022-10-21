@@ -1,4 +1,4 @@
-// LINT_TAG 9D013E4E39C9E768F2AC2A8B6C3F5FEE5A6700217D71B3C8D0307D2DCC841C7C
+// LINT_TAG C8D5CE901ED7C579F32C224575ABEBF28800DD5D45793B5C63ADBBB0B9BEFEB0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7789,7 +7789,7 @@ class ShopFloorExecutionController extends ComponentController {
                 deferred.resolve();
             } else {
                 if (!this.objectIsEmpty(groupManagementInfo)) {
-                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
+                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true, true);
                 } else {
                     if (this.domain.fromSfeInstruction) {
                         this.scope.$broadcast('OPERATION_CHANGED');
@@ -17054,18 +17054,46 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     validateGroupOperationRows(selectedRows) {
-        let canCreateGroup = true;
-        let referenceRow = selectedRows[0];
-        selectedRows.forEach(row => {
-            if (row.operationStatus != 'W' || row.availableQuantity <= 0
-                || row.goperationPk != referenceRow.goperationPk) {
-                canCreateGroup = false;
+        if (lodash.size(selectedRows) > 0) {
+            let canCreateGroup = true;
+            let referenceRow = selectedRows[0];
+            let preventionMessageForGroupCreation = null;
+            let iter = 0;
+            for (; iter < selectedRows.length; iter++) {
+                let groupCandidate = selectedRows[iter];
+                preventionMessageForGroupCreation = this.validateGroupCreationBySelectedRecordsForAsingleRow(groupCandidate, referenceRow);
+                if (!this.isNullOrEmpty(preventionMessageForGroupCreation)) {
+                    canCreateGroup = false;
+                    break;
+                }
             }
-        });
-        if (!canCreateGroup) {
-            this.domain.messageDialogBoxService.show(this.getVariMessage("MORE_THAN_ONE_OPERATION_CODE_IN_GROUP"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (!canCreateGroup) {
+                this.domain.messageDialogBoxService.show(preventionMessageForGroupCreation, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+            return canCreateGroup;
+        } else {
+            return false;
         }
-        return canCreateGroup;
+    }
+
+    validateGroupCreationBySelectedRecordsForAsingleRow(rowData, referenceRow) {
+        let validationFailMessage = null;
+        if (rowData.operationStatus != 'W') {
+            validationFailMessage =  this.getVariMessage("YOU_HAVE_SELECTED_A_RECORD_WHERE_THE_OPERATION_STATUS_IS_ALREADY_STARTED");
+            return validationFailMessage;
+        }
+
+        if (rowData.availableQuantity <= 0) {
+            validationFailMessage =  this.getVariMessage("YOU_HAVE_SELECTED_A_RECORD_WHERE_THERE_IS_NO_OPEN_AVAILABLE_QUANTITY");
+            return validationFailMessage;
+        }
+
+        if (rowData.goperationPk != referenceRow.goperationPk) {
+            validationFailMessage =  this.getVariMessage("MORE_THAN_ONE_OPERATION_CODE_IN_GROUP");
+            return validationFailMessage;
+        }
+
+        return validationFailMessage;
     }
 
     createSfeWorkOrderGroups(params, groupCreateOption) {
@@ -17268,7 +17296,7 @@ class ShopFloorExecutionController extends ComponentController {
         return this.domain.groupManagementCompleteBatchDeferred.promise;
     }
 
-    checkForGroupCompletionDeferResolve(groupManagementInfo, status, warningMsg, prevent) {
+    checkForGroupCompletionDeferResolve(groupManagementInfo, status, warningMsg, prevent, skipFurtherCompletion) {
         if (!this.objectIsEmpty(groupManagementInfo)) {
             let statusObj = this.domain.groupManagementCompletionStatusAndMsg.find(record => record.sfeWorkOrderGroupsPk == groupManagementInfo.sfeWorkOrderGroupsPk);
             statusObj.status = status;
@@ -17284,12 +17312,16 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
             let allDone = true;
-            for (let i = 0; i < this.domain.groupManagementCompletionStatusAndMsg.length; i++) {
-                if (this.domain.groupManagementCompletionStatusAndMsg[i].status == "not started") {
-                    allDone = false;
-                    break;
+
+            if (!skipFurtherCompletion) {
+                for (let i = 0; i < this.domain.groupManagementCompletionStatusAndMsg.length; i++) {
+                    if (this.domain.groupManagementCompletionStatusAndMsg[i].status == "not started") {
+                        allDone = false;
+                        break;
+                    }
                 }
             }
+
             if (allDone) {
                 this.domain.groupManagementCompleteBatchDeferred.resolve();
             } else {
