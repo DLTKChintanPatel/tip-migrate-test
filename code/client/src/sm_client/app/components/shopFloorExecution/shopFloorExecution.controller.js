@@ -1,4 +1,4 @@
-// LINT_TAG ACBC072CB1B3DFC344FB77E505DCAFD9F9E40698012FFC51F4283E501A5B80B8
+// LINT_TAG 3651660953718A9D249E7FF5EE395C4B1EEA1A8D6CD8EFCD4153838B3E3CDBD8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12760,6 +12760,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.clearTransactMaterialLotCodedata();
         this.currentLowerRecord = this.getSelectedRow();
         if (this.currentLowerRecord) {
+            this.populateValuesForInactiveInventory(false);
             if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
@@ -12798,10 +12799,12 @@ class ShopFloorExecutionController extends ComponentController {
     initialDataForTransactMaterialModal() {
         this.workingQty = 0;
         this.totalQuantityIssued = 0;
+        this.sumOfIssuedQuantity = 0;
         let selectedRows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
         selectedRows.forEach(row => {
             this.workingQty += row.ulQuantity;
             this.totalQuantityIssued += row.totalIssuedQuantity;
+            this.sumOfIssuedQuantity += row.issuedQuantity;
         });
         if (this.isTraceableGridPopulatedWithMultipleWorkOrders()) {
             this.totalQtyRequired = this.getTheSumOfOrderQtyForDistinctWOrkOrders(this.getDistinctUlWorkOrdersForTheSelectedTraceableRecord(selectedRows));
@@ -12809,7 +12812,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
         }
         if (this.isInactiveInventoryItemNumber) {
-            this.transactMaterialModalTransactionQuantity = this.totalQuantityIssued;
+            this.transactMaterialModalTransactionQuantity = this.sumOfIssuedQuantity;
         } else {
             if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
                 this.transactMaterialModalTransactionQuantity = 0;
@@ -12830,7 +12833,6 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.lowerLevelTransactMaterialGridConfig) {
             this.lowerLevelTransactMaterialGridConfig = this.getLowerLevelTransactionMaterialGridConfig();
         }
-        this.isInactiveInventoryItemNumber = false;
         this.lowerLevelTransactionTypeList = this.getLowerLevelTransactionTypeList();
         if (!this.suppressingMatAllocForInventory) {
             let lotNumber = inventoryItemLotCode || this.hasSelectedLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode;
@@ -13636,18 +13638,19 @@ class ShopFloorExecutionController extends ComponentController {
                 "partNumber":           llPartNumber,
                 "disableRStatusFilter": true,
             };
-            this.isInactiveInventoryItemNumber = false;
+            this.populateValuesForInactiveInventory(false);
             this.dataService.getInventoryList(params).then(result => result.data).then(data => {
                 if (data.inventoryLists && data.inventoryLists.length > 0) {
                     this.tempInventoryItemData = data.inventoryLists[0];
                     if (this.tempInventoryItemData.rStatus == "I") {
                         let warnMessage = this.getVariMessage("INVENTORY_ITEM_NUMBER_INACTIVE_ONLY_NEGATIVE_TRANSACTIONS_ALLOWED");
-                        this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        this.domain.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.isInactiveInventoryItemNumber = true;
+                                this.populateValuesForInactiveInventory(true);
                                 this.prepareLowerLevelTransactionTypeList(this.lowerLevelTransactionTypeList);
                                 this.continuePrepareTempInventoryItemDataOnBlur();
                             } else {
+                                this.selectedInventoryItemNumber = null;
                                 this.clearInventoryItemNumberdata();
                             }
                         });
@@ -13657,6 +13660,11 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         }
+    }
+
+    populateValuesForInactiveInventory(isInactive) {
+        this.isInactiveInventoryItemNumber = isInactive;
+        this.disableToalQtyToAllocate = isInactive;
     }
 
     continuePrepareTempInventoryItemDataOnBlur() {
@@ -13706,7 +13714,7 @@ class ShopFloorExecutionController extends ComponentController {
     prepareLowerLevelTransactionTypeList(allocationStatusRecords) {
         let lowerLevelTransactionTypeList = [];
         allocationStatusRecords.forEach(element => {
-            if (this.isInactiveInventoryItemNumber && element.transactionType == 'N') {
+            if (this.isInactiveInventoryItemNumber && element.transactionType != 'N') {
                 return;
             }
             lowerLevelTransactionTypeList.push(element);
@@ -15593,7 +15601,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcWorkOrderMap.set(this.domain.selectedWorkOrderData.workOrder, this.domain.selectedWorkOrderData);
         this.snUpperLevelMap = new Map();
         this.issuedQuantityMap.clear();
-        this.isInactiveInventoryItemNumber = false;
+        this.populateValuesForInactiveInventory(false);
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         this.traceabilityEdited = false;
