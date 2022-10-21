@@ -7,12 +7,12 @@
       issue: TWJ-7692
        desc: Add INITIAL_CONTAINER_QTY column to TCM_INVENTORY and TCM_INVENTORY_HIST
 */
-​
+
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
 select @filename = 'm221014e'
-​
+
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
 Begin
