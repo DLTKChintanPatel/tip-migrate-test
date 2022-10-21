@@ -1,4 +1,4 @@
-// LINT_TAG 3EE3C306734CF27653918EC4E35A792F13E70B10B0FADD27743A6F5C643E298C
+// LINT_TAG 116A184EDF90E21878A8CF23A01C9C58781F72F087FFC88C8840933E5A139095
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -64,6 +64,7 @@ class InventoryMasterController extends ComponentController {
         this.setAccess();
         this.getActiveStatuses();
         this.getPwAdmin();
+        this.prepareWarningMessageList();
 
         this.qrOpts = {
             "margin": 1,
@@ -71,6 +72,19 @@ class InventoryMasterController extends ComponentController {
 
         this.qrImage = angular.element("#inventorymaster-qrcode")[0];
         this.qrImage.src = "";
+    }
+
+    prepareWarningMessageList() {
+        this.yesNoModalMessageList = [
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_RECEIVER_IS_COMPLETE_NEEDS_MANUAL_REMOVE_CONTINUE",
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WILL_BE_REMOVED_CONTINUE",
+        ];
+
+        this.receiveNumberWarnMessages = [
+            ...this.yesNoModalMessageList,
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_LINKED_NC_CANNOT_BE_DELETED",
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED",
+        ];
     }
 
     disableChangeStatus() {
@@ -824,17 +838,6 @@ class InventoryMasterController extends ComponentController {
             "skipReceiverValidation": skipReceiverValidation,
             "rStatus":                this.domain.currentSelectedIM.rStatus,
         };
-
-        this.yesNoModalMessageList = [
-            "INVENTORY_ITEM_NUMBER_ASSOCIATED_RECEIVER_IS_COMPLETE_NEEDS_MANUAL_REMOVE_CONTINUE",
-            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WILL_BE_REMOVED_CONTINUE",
-        ];
-
-        this.receiveNumberWarnMessages = [
-            ...this.yesNoModalMessageList,
-            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_LINKED_NC_CANNOT_BE_DELETED",
-            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED",
-        ];
 
         this.dataService.deleteOrReactivateInventory(params).then(response => {
             let data = response.data;
