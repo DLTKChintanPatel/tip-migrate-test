@@ -1,4 +1,4 @@
-// LINT_TAG 6CE9ED9737C1E76209C4AD08CF4E3E2D864485B7FB245B6CAA6936DC40B5B528
+// LINT_TAG 7107D80B3466CB12321C31DAD2625209F31220ADCB7B78ED3EC0479A67B4A4E6
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -700,27 +700,6 @@ class mdRoutingOpStepController extends mdRoutingController {
                         container.append(options.data.operationHours);
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
-                    col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
-                            .appendTo(cellElement)
-                            .dxTextBox({
-                                "value":          options.data.operationHours,
-                                "readOnly":       !self.canEditOpStep(self, options.data),
-                                "onValueChanged": (e) => {
-                                    if (!self.opRecordedEdited) {
-                                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                                    }
-                                    options.setValue(e.value ? e.value : '');
-                                    options.data.operationHours = e.value ? e.value : '';
-                                    self.opRecordedEdited = true;
-                                },
-                                "onKeyUp": (e) => {
-                                    let validValue = self.makeValidFloatingPointData(e.event.target.value, 6, 4);
-                                    e.event.target.value = validValue ? validValue : '';
-                                    self.opRecordedEdited = true;
-                                }
-                            });
-                    };
                 }
                 if (col.dataField === 'priorityOverrideType') {
                     col.cellTemplate = (container, options) => {
@@ -779,6 +758,21 @@ class mdRoutingOpStepController extends mdRoutingController {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
                         e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
+                } else if ( e.dataField === 'operationHours' ) {
+                    e.editorOptions.readOnly = !canEditStep;
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value ? args.value : '');
+                        e.row.data.operationHours = e.value;
+                        self.opRecordedEdited = true;
+                    };
+                    e.editorOptions.onKeyUp = function ( args ) {
+                        let validValue = self.makeValidFloatingPointData(args.event.target.value, 6, 4);
+                        args.event.target.value = validValue;
                         self.opRecordedEdited = true;
                     };
                 } else if ( e.dataField == 'workCenter' ) {
