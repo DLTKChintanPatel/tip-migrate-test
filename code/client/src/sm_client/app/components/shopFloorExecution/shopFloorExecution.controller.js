@@ -1,4 +1,4 @@
-// LINT_TAG 504032B6EA2B50B929728513CE6CAA4E1F1CCC1B43C6A57F57F4A0CA7E869533
+// LINT_TAG 9D013E4E39C9E768F2AC2A8B6C3F5FEE5A6700217D71B3C8D0307D2DCC841C7C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1192,7 +1192,7 @@ class ShopFloorExecutionController extends ComponentController {
                 selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
                 this.changeSelectedOpRow(selectedRow);
             }
-            
+
             let dataGrid = e.component;
             if (self.domain.originalOperationGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -4197,7 +4197,7 @@ class ShopFloorExecutionController extends ComponentController {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentOperationInfo.woOperationStepRecord = angular.copy(e.component.getSelectedRowsData(0)[0]);
                 }
-            
+
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
