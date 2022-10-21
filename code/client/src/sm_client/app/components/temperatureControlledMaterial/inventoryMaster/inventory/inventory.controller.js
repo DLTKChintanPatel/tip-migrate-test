@@ -1,4 +1,4 @@
-// LINT_TAG 5FED6214ADC447C2EEDC7CFADC96753FCF77B0E219BE0418997F6D0B2AAF7A46
+// LINT_TAG 4BA429DDBC5FF296E2B722A6B84118AC0DB3E9FBA22AE10436984278A0E9F988
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -62,6 +62,7 @@ class inventoryController extends InventoryMasterController {
             self.record.stockRoomLocation = self.domain.imSetup.stockRoomLocation;
             self.gtLocationList = angular.copy(self.domain.gtLocationList);
             this.initContainerQtyFromModal = 1;
+            this.prevInitialContainerQty = 0;
             angular.element('#initContainerQtyModal').modal('show');
         } else if (self.domain.newRecord && self.domain.copyRecordWIP) {
             self.generateCopyRecord();
@@ -78,6 +79,7 @@ class inventoryController extends InventoryMasterController {
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
             if (this.domain.recordEdited && this.domain.newRecord && !this.domain.copyRecordWIP) {
                 this.initContainerQtyFromModal = 1;
+                this.prevInitialContainerQty = 0;
                 angular.element('#initContainerQtyModal').modal('show');
             } else {
                 this.handleInventoryRecordChange(event);
@@ -420,6 +422,10 @@ class inventoryController extends InventoryMasterController {
 
     saveData(validationSuppress, acceptedWarn) {
         const self = this;
+
+        if (this.isInitialQuantityFieldEmpty()) {
+            return;
+        }
 
         if (this.domain.newRecord && this.record.workOrder) {
             this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
@@ -1085,6 +1091,8 @@ class inventoryController extends InventoryMasterController {
             this.record.purchasingUom = selectedRow.purchasingUom;
             this.domain.associatedRecordQty = selectedRow.lotQty;
             this.domain.risn = selectedRow.risn;
+            this.record.purchasingUom = selectedRow.unitOfMeasure;
+            this.record.receiverQuantity = selectedRow.lotQty;
             if (this.record.partNumber) {
                 this.getAdditionalPartData();
             }
@@ -1114,6 +1122,8 @@ class inventoryController extends InventoryMasterController {
                         this.record.purchasingUom = receiverData.purchasingUom;
                         this.domain.associatedRecordQty = receiverData.lotQty;
                         this.domain.risn = receiverData.risn;
+                        this.record.purchasingUom = receiverData.unitOfMeasure;
+                        this.record.receiverQuantity = receiverData.lotQty;
                         if (this.record.partNumber) {
                             this.getAdditionalPartData();
                         }
@@ -1478,8 +1488,8 @@ class inventoryController extends InventoryMasterController {
             "validation":     true,
             "warningMessage": ""
         };
-        if (Number.isNaN(this.initContainerQtyFromModal)) {
-            if (this.initContainerQtyFromModal == null) {
+        if (Number.isNaN(this.initContainerQtyFromModal) || this.isNullOrUndefined(this.initContainerQtyFromModal)) {
+            if (this.isNullOrUndefined(this.initContainerQtyFromModal)) {
                 validateResult.warningMessage = this.getVariMessage("INITIAL_CONTAINER_QTY_BLANK");
             } else {
                 validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_FORMAT");
@@ -1511,6 +1521,16 @@ class inventoryController extends InventoryMasterController {
     initContainerClickCancel() {
         angular.element('#initContainerQtyModal').modal('hide');
         this.cancelChanges();
+    }
+
+    isInitialQuantityFieldEmpty() {
+        if ( this.isNullOrUndefined(this.record.initialContainerQty) ) {
+            this.messageDialogBoxService.show(this.getVariMessage("INITIAL_CONTAINER_QTY_BLANK"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                angular.element("#initContainerQty").trigger('focus');
+            });
+            return true;
+        }
+        return false;
     }
 }
 
