@@ -1,4 +1,4 @@
-// LINT_TAG 4B38E847921F4A594B42A6498BC8504668ED99B4DE03FD49F361D20739242B60
+// LINT_TAG 843A05B57DB131BD80B2D81E7CDB23D9E5ED1FED907359A2098B322A8F78504A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -2489,7 +2489,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     private void handleForAutoAssignSerialWarningNotification(StgWorkOrder stgWorkOrder, InterfaceAgentLogDTO logDTO) throws Exception {
-        String message = PropertyUtil.getString("SN_MET_ENDING_SN_THRESHOLD");
+        String message = "Unable to auto assign work order serial numbers because " + PropertyUtil.getString("SN_MET_ENDING_SN_THRESHOLD");
         String uniqueIdentifier = "Part Number: " + stgWorkOrder.getPartNumber() + " Work Order: " + stgWorkOrder.getWorkOrder();
         interfaceAgentNotificationService.handleAgentNotifications(message, uniqueIdentifier, logDTO.getAgentNotifications(), true);
     }

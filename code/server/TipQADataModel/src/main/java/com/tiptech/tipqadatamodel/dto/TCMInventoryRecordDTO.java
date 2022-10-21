@@ -1,4 +1,4 @@
-// LINT_TAG 52140F12E53A4C9E51C7F71B8955DFA7BEEC9FE258F51BD7829F04D61F8EA73E
+// LINT_TAG 76D7048D2FC75FBA8CFC71248970D2C0AA0A9FB378CFD90242A14D0EAF01F91B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,7 +107,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private BigDecimal receiverQuantity;
     private Long risn;
     private BigDecimal workOrderQty;
-
+    private String parentInventoryItemNumber;
     public TCMInventoryRecordDTO() {
     }
 
@@ -698,5 +698,13 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setWorkOrderQty(BigDecimal workOrderQty) {
         this.workOrderQty = workOrderQty;
+    }
+
+    public String getParentInventoryItemNumber() {
+        return parentInventoryItemNumber;
+    }
+
+    public void setParentInventoryItemNumber(String parentInventoryItemNumber) {
+        this.parentInventoryItemNumber = parentInventoryItemNumber;
     }
 }

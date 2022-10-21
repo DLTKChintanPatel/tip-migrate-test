@@ -1,4 +1,4 @@
-// LINT_TAG 19D8B2B0ED45206D4570AE3301B79605D31EC8A869DFBD9A30832A4BA4B0355B
+// LINT_TAG 74C95492DEB6A49B8A46EAC79D2D0A16C3ABCBEBA473480C12BF07603FD32D96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4207,37 +4207,37 @@ public class AuditDAO extends BaseDAO{
         query.setParameterList("businessUnitList", businessUnitList);
         query.executeUpdate();
     }
-    public List<AmProcessToCrit> getProcessCodeList(String critCode, List<String> businessUnitList){
+    public List<AmProcessToCrit> getProcessCodeList(List<String> critCodeList, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmProcessToCrit.class);
-        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.in("critCode", critCodeList));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<AmProcessToCrit> processCodeList = cr.list();
         return processCodeList;
 
     }
-    public  List<AmCommToCrit> getCommodityCodeList(String critCode, List<String> businessUnitList){
+    public  List<AmCommToCrit> getCommodityCodeList(List<String> critCodeList, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmCommToCrit.class);
-        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.in("critCode", critCodeList));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<AmCommToCrit> commodityCodeList = cr.list();
         return commodityCodeList;
     }
 
-    public List<AmPgrpToCrit> getPartGroupList(String critCode, List<String> businessUnitList){
+    public List<AmPgrpToCrit> getPartGroupList(List<String> critCodeList, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmPgrpToCrit.class);
-        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.in("critCode", critCodeList));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<AmPgrpToCrit> partGroupList = cr.list();
        return partGroupList;
     }
 
-    public List<AmAuditToCrit> getAuditTypeList(String critCode, List<String> businessUnitList){
+    public List<AmAuditToCrit> getAuditTypeList(List<String> critCodeList, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmAuditToCrit.class);
-        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.in("critCode", critCodeList));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<AmAuditToCrit> auditTypeList = cr.list();
         return auditTypeList;

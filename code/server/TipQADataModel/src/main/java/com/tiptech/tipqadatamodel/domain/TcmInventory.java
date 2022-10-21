@@ -1,4 +1,4 @@
-// LINT_TAG A5ECF10009FEBA4626BE3D300F27E323DD89318EB13EB12A86D72AC789CC7C6D
+// LINT_TAG 20B32F1F6F78E3991C88B5C891B235B3A77626160051602BDB98B7AD2A1632A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,7 +51,7 @@ public class TcmInventory extends DomainBase {
     @JsonProperty("rStatus")
     private String rStatus;
     private String businessUnit;
-    private long tcmInventoryPk;    
+    private long tcmInventoryPk;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
@@ -66,7 +66,7 @@ public class TcmInventory extends DomainBase {
     private String containerOpened;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
-    private Date dateContainerOpened;    
+    private Date dateContainerOpened;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
@@ -95,6 +95,7 @@ public class TcmInventory extends DomainBase {
     private Date lifeLimitExpDate;
     private String stockRoomLocation;
     private BigDecimal initialContainerQty;
+    private String parentInventoryItemNumber;
 
 //    non db fields
     private String partDesc;
@@ -615,5 +616,13 @@ public class TcmInventory extends DomainBase {
 
     public void setRisn(Long risn) {
         this.risn = risn;
+    }
+
+    public String getParentInventoryItemNumber() {
+        return parentInventoryItemNumber;
+    }
+
+    public void setParentInventoryItemNumber(String parentInventoryItemNumber) {
+        this.parentInventoryItemNumber = parentInventoryItemNumber;
     }
 }

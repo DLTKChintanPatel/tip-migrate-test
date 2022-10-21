@@ -11544,3 +11544,6 @@ INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_LINKED_NC_CANNOT_BE_DELETED = 
 INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED = The Inventory Item Number is associated to Receiver Number %1% with a status other than Open and cannot be deleted
 INVENTORY_ITEM_NUMBER_INACTIVE_ONLY_NEGATIVE_TRANSACTIONS_ALLOWED = The Inventory Item Number entered is an inactive record. Only negative Inventory Transactions are allowed. Do you wish to continue?
 ENTER_VALID_ACTIVE_INVENTORY_ITEM_NUMBER = Please enter a valid active Inventory Item Number before continuing
+PARENT_INVENTORY_ITEM_NUMBER=Parent Inventory Item Number
+YOU_HAVE_SELECTED_A_RECORD_WHERE_THE_OPERATION_STATUS_IS_ALREADY_STARTED = You have selected a record where the Operation Status is already started and cannot be added to the group
+YOU_HAVE_SELECTED_A_RECORD_WHERE_THERE_IS_NO_OPEN_AVAILABLE_QUANTITY = You have selected a record where there is no open available quantity

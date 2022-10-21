@@ -1,4 +1,4 @@
-// LINT_TAG ACD6B29431A78108B5C4ECCCBD9EFE1186360EC723B16F840F6E6248888F7DDD
+// LINT_TAG FD015362AFC30049A3D09EEBE9EB6D0C883AA74FD8965AA4687FDBD5997EAE5B
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -57,7 +57,8 @@ public class ViewTransactionDTO {
     private Date coolerExpirationDate;
     private String workOrder;
     private String locationCode;
-    
+    private String parentInventoryItemNumber;
+
     //RI_PO_LINE_ITEM
     private String supplier;
     private String siteCode;
@@ -141,6 +142,7 @@ public class ViewTransactionDTO {
         this.workOrder = (String)element[i++];
         this.locationCode = (String)element[i++];
         this.stockRoomLocation = (String)element[i++];
+        this.parentInventoryItemNumber = (String)element[i++];
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }

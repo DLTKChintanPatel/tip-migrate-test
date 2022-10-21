@@ -184,6 +184,11 @@ and open the template in the editor.
                 <comment> Initial Container Quantity when creating Inventory</comment>
             </column>
         </property>
+        <property name="parentInventoryItemNumber" type="string">
+        <column name="PARENT_INVENTORY_ITEM_NUMBER" length="101">
+            <comment> Parent Inventory Item Number from which the inventory is split</comment>
+        </column>
+    </property>
 
     </class>
 
