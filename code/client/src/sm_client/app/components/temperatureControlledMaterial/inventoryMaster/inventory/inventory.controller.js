@@ -1,4 +1,4 @@
-// LINT_TAG 5FED6214ADC447C2EEDC7CFADC96753FCF77B0E219BE0418997F6D0B2AAF7A46
+// LINT_TAG DC5BA3F17D331D0FB3E56E281A65ABEFF16ED8F1C4D5F5CA2F5F3765B1D95E94
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -1085,6 +1085,8 @@ class inventoryController extends InventoryMasterController {
             this.record.purchasingUom = selectedRow.purchasingUom;
             this.domain.associatedRecordQty = selectedRow.lotQty;
             this.domain.risn = selectedRow.risn;
+            this.record.purchasingUom = selectedRow.unitOfMeasure;
+            this.record.receiverQuantity = selectedRow.lotQty;
             if (this.record.partNumber) {
                 this.getAdditionalPartData();
             }
@@ -1114,6 +1116,8 @@ class inventoryController extends InventoryMasterController {
                         this.record.purchasingUom = receiverData.purchasingUom;
                         this.domain.associatedRecordQty = receiverData.lotQty;
                         this.domain.risn = receiverData.risn;
+                        this.record.purchasingUom = receiverData.unitOfMeasure;
+                        this.record.receiverQuantity = receiverData.lotQty;
                         if (this.record.partNumber) {
                             this.getAdditionalPartData();
                         }
