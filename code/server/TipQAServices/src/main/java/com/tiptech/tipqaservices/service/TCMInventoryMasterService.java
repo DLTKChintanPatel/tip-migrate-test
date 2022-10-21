@@ -1,4 +1,4 @@
-// LINT_TAG CCF3C26FE010CB9085056B64ECE631314E5D8F896D7ADC14746857DE3F467D7D
+// LINT_TAG A98E73D4E6066A26D7C36FE9561178DBD5A91027FA6D401C5EB026AA06655DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -516,7 +516,7 @@ public class TCMInventoryMasterService {
                 response.getInventory().setReceiverQuantity(response.getInventory().getInitialContainerQty());
             }
         }
-        if(!response.hasMessage()) {
+        if(req.isNew() && !response.hasMessage()) {
             if (!isNull(response.getInventoryList()) && response.getInventoryList().size() > 1) {
                 for (TcmInventory inventoryItem : response.getInventoryList()) {
                     tcmCreateTransactionRecord(inventoryItem, session);
