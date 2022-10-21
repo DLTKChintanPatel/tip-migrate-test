@@ -1,4 +1,4 @@
-// LINT_TAG A470C45B0D69438C97E7F975876489B93FD2301F63641FD6A58ED0F059A97BD1
+// LINT_TAG 837694A3F640FEF1CFBE7FF3D699186E70444CFF390353F5B74468C96CE0AD57
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1192,7 +1192,7 @@ class IpInspectResultController extends IpInspectController {
         }
     }
 
-    completionValidations () {
+    completionValidations (fromCreateNc) {
         $log.info( "completionValidations" );
         var ok = true;
         this.warningMessage = "";
@@ -1204,7 +1204,7 @@ class IpInspectResultController extends IpInspectController {
         }
 
         // Check NRC QTY  this is checked by this.checkOpenNc() method
-        if ( this.inspectionData.ipTypeObj.prvntCmpltOnNcr == "T" && this.inspectionData.ipRec.qtyMrb > 0) {
+        if ( !fromCreateNc && this.inspectionData.ipTypeObj.prvntCmpltOnNcr == "T" && this.inspectionData.ipRec.qtyMrb > 0) {
             ok = false;
             this.warningMessage = this.vari[0].THE_IN_PROCESS_INSPECTION_CANNOT_BE_COMPLETED + " " + this.vari[0].QUANTITY_NONCONFORMING_IS_GREATER_THAN_ZERO + "\n\n" + this.warningMessage;
         }
@@ -1224,7 +1224,7 @@ class IpInspectResultController extends IpInspectController {
         }
 
         //check for failed criteria without open nc's
-        if ( this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" ) {
+        if ( !fromCreateNc && this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" ) {
             let criteriaCodes = [];
             for ( let c = 0;c < this.ipInspectResultGridData.length;c++ ) {
                 for ( var a = 0;a < this.inspectionData.specificCriteriaDTOList.length;a++ ) {
@@ -1240,14 +1240,16 @@ class IpInspectResultController extends IpInspectController {
         }
 
         //validate Measurement
-        let failedMeasurementCritCodes = this.measurementsValidation(this.inspectionData.specificCriteriaDTOList);
-        if (failedMeasurementCritCodes.length > 0) {
-            this.warningMessage = this.vari[0].MEASUREMENT_REQUIRED.replace("%1%", failedMeasurementCritCodes) + "\n\n" + this.warningMessage;
-            ok = false;
+        if ( !fromCreateNc ) {
+            let failedMeasurementCritCodes = this.measurementsValidation(this.inspectionData.specificCriteriaDTOList);
+            if ( failedMeasurementCritCodes.length > 0) {
+                this.warningMessage = this.vari[0].MEASUREMENT_REQUIRED.replace("%1%", failedMeasurementCritCodes) + "\n\n" + this.warningMessage;
+                ok = false;
+            }
         }
 
         //Check for Req Pass Fail Validation
-        if ("P" == this.inspectionData.ipTypeObj.reqPassFail) { //No need to do anything for parameter "M" since we already do this in performPassFailValidation()
+        if ( !fromCreateNc && "P" == this.inspectionData.ipTypeObj.reqPassFail) { //No need to do anything for parameter "M" since we already do this in performPassFailValidation()
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
             if (failedCritCodes.length > 0) {
                 this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
@@ -1262,47 +1264,47 @@ class IpInspectResultController extends IpInspectController {
         $log.info("checkOpenUnlinkedNc", this.inspectionData.ipTypeObj.checkForOpenNc);
 
         let params = {
-            "workOrder": this.inspectionData.ipRec.workOrder,
+            "workOrder":    this.inspectionData.ipRec.workOrder,
             "ncPartNumber": this.inspectionData.ipRec.partNumber,
-            "stepOrder": this.inspectionData.ipRec.stepOrder,
+            "stepOrder":    this.inspectionData.ipRec.stepOrder,
             "businessUnit": this.userData.businessUnit,
-        }
+        };
 
         if ( this.inspectionData.ipTypeObj.checkForOpenNc == 'M' ||
              this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
-                this.ipInspectResultService.getNonconformListByWorkorder( params ).then( data => {
-                    if( data.message ) {
-                        this.warningMessage = this.getVariMessage( data.message );
-                        angular.element( '#warningMess' ).modal( 'show' );
-                    } else {
-                        if(data.ncList && data.ncList.length > 0) {
-                            let openNcList = data.ncList.filter((record) => record.ncStatus != 'CLS');
-                            if(openNcList.length > 0) {
-                                let openNcnumberumberList = [];
-                                for(let i = 0; i < openNcList.length; i++) {
-                                    openNcnumberumberList.push(openNcList[i].ncnumber);
-                                }
-                                if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
-                                    this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE_NO_SERIAL.replace( "%1%", openNcnumberumberList );
-                                    this.modalContinue = () => {
-                                        this.modalContinue = () => null;
-                                        this.modalNo = () => null;
-                                        this.continueWithOpenUnlinkedNc();
-                                    };
-                                    angular.element( '#warningMessageYesNo' ).modal( 'show' );
-                                } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
-                                    this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_NO_SERIAL.replace( "%1%", openNcnumberumberList );
-                                    angular.element( '#ipWarningMessageResult' ).modal( 'show' );
-                                } else {
-                                    this.checkOpenNc();
-                                }
+            this.ipInspectResultService.getNonconformListByWorkorder( params ).then( data => {
+                if ( data.message ) {
+                    this.warningMessage = this.getVariMessage( data.message );
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    if (data.ncList && data.ncList.length > 0) {
+                        let openNcList = data.ncList.filter((record) => record.ncStatus != 'CLS');
+                        if (openNcList.length > 0) {
+                            let openNcnumberumberList = [];
+                            for (let i = 0; i < openNcList.length; i++) {
+                                openNcnumberumberList.push(openNcList[i].ncnumber);
                             }
-                        } else {
-                            this.checkOpenNc();
+                            if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
+                                this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE_NO_SERIAL.replace( "%1%", openNcnumberumberList );
+                                this.modalContinue = () => {
+                                    this.modalContinue = () => null;
+                                    this.modalNo = () => null;
+                                    this.continueWithOpenUnlinkedNc();
+                                };
+                                angular.element( '#warningMessageYesNo' ).modal( 'show' );
+                            } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
+                                this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_NO_SERIAL.replace( "%1%", openNcnumberumberList );
+                                angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+                            } else {
+                                this.checkOpenNc();
+                            }
                         }
+                    } else {
+                        this.checkOpenNc();
                     }
-                });
-             }
+                }
+            });
+        }
     }
 
     continueWithOpenUnlinkedNc () {
@@ -2227,18 +2229,18 @@ class IpInspectResultController extends IpInspectController {
     }
 
     createNCFromIP () {
-        if (this.domain.inspectDetails && 
-            this.domain.inspectDetails.ipTypeObj && 
+        if (this.domain.inspectDetails &&
+            this.domain.inspectDetails.ipTypeObj &&
             this.domain.inspectDetails.ipTypeObj.warnIpCantComplete === 'T') {
-                if(!this.completionValidations()) {
-                    this.messageDialogBoxService.show(this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            return;
-                        });
+            if (!this.completionValidations(true)) {
+                this.messageDialogBoxService.show(this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        return;
                     });
-                } else {
-                    this.continueNcCreate();
-                }
+                });
+            } else {
+                this.continueNcCreate();
+            }
         } else {
             this.continueNcCreate();
         }
