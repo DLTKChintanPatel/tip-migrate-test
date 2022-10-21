@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
    mods by: Enosis
-   date: 10/19/2022
+   date: 10/21/2022
    versions: 10.0.0.17
    issue: TWJ-8108
    desc: Add new elements in Q_FIELD, Q_TYPE_FIELDS, Q_TYPE_QUICKFIELD, Q_CHOICE, Q_OPERATION, Q_OP_GROUP table
@@ -13,7 +13,7 @@ DECLARE
 	res NUMBER;
     nextId NUMBER;
 BEGIN
-  filename := 'o221019b';
+  filename := 'o221021c';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

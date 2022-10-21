@@ -2,7 +2,7 @@
     Quality Database Modification SQL Script
     Copyright (C) TIP Technologies, Inc. 1989-2022
         mods by: Enosis
-        date: 10/19/2022
+        date: 10/21/2022
     versions: 10.0.0.17
         issue: TWJ-8118
         desc: Add column PARENT_INVENTORY_ITEM_NUMBER to the TCM_INVENTORY and 
@@ -16,7 +16,7 @@
     column_exists EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_exists, -1430);
     BEGIN
-    filename := 'o221019a';
+    filename := 'o221021b';
     res := update_begin_step(filename, '10.0.0.17');
     if res = 1 then
         Begin
