@@ -1,4 +1,4 @@
-// LINT_TAG 398C592DD743B2E860C7DA8366BE864EA042F3C39DEFCCA8437045B3D86C778F
+// LINT_TAG 536874EF9C991D0076CFAB6B7C7D175F9E4A6BFAA1189DFE223B3DFD57F1B22
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -12,8 +12,8 @@ import {
 } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class NcTaskPlanController extends NonconformanceController {
-    constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout, messageDialogBoxService, notificationService ) {
-        super( 'ncTaskPlan', dataService, nonconformancedomain, ncTaskPlanService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
+    constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
+        super( 'ncTaskPlan', dataService, nonconformancedomain, ncTaskPlanService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain );
 
         this.fromState = $stateParams.fromState;
         this.ncTaskPlanService = ncTaskPlanService;

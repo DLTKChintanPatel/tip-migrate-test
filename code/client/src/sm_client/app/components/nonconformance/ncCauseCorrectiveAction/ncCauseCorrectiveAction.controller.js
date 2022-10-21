@@ -1,4 +1,4 @@
-// LINT_TAG D824A0AFB079A2D393F57D79E330923BC8AA9833DC112118E99DF1C84903A455
+// LINT_TAG BB2B602C4DE8CFE4501242A4FE1D5008C0351E3135AF6DBE28967716D1647581
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -11,8 +11,8 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 import lodash from 'lodash';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
-    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
-        super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
+    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
+        super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain );
         this.stateName = $state.current.name;
         this.ncScope = $scope;
         this.siState = this.domain.getSiStateData();

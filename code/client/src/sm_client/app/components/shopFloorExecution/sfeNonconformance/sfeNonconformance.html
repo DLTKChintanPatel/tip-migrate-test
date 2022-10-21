@@ -48,7 +48,7 @@
                 <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PURCH_DETAIL}}" ng-click="vm.getPurchasingDetailInfo() || vm.ncStatus == 'VD'" ng-disabled="!vm.isPurchasingDetailEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PURCH_DETAIL}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription() || vm.ncStatus == 'VD'" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.workFlowActive()" ng-click="vm.openWorkflowModal() || vm.ncStatus == 'VD'">{{vm.vari[0].WORKFLOW}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-disabled="vm.domain.isNcUpdating" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
@@ -440,10 +440,10 @@
                             <button class="btn" title="Back" ng-disabled="!vm.allowNcSubscriptionPrev()" ng-click="vm.prevNcSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn" title="Forward" ng-disabled="!vm.allowNcSubscriptionNext()" ng-click="vm.nextNcSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn" title="End" ng-disabled="!vm.allowNcSubscriptionLast()" ng-click="vm.lastNcSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-disabled="!vm.canCreateNcSubscription()" ng-click="vm.createNcSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteNcSubscription()" ng-click="vm.deleteNcSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                            <button class="btn" title="Save" ng-disabled="!vm.canSaveNcSubscription()" ng-click="vm.saveNcSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" ng-disabled="!vm.canCancelNcSubscription()" ng-mousedown="vm.cancelNcSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            <button class="btn" title="New" ng-disabled="!vm.canCreateNcSubscription() || !vm.domain.userHasEditAccess" ng-click="vm.createNcSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteNcSubscription() || !vm.domain.userHasEditAccess" ng-click="vm.deleteNcSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button class="btn" title="Save" ng-disabled="!vm.canSaveNcSubscription() || !vm.domain.userHasEditAccess" ng-click="vm.saveNcSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn" title="Cancel" ng-disabled="!vm.canCancelNcSubscription() || !vm.domain.userHasEditAccess" ng-mousedown="vm.cancelNcSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         </div>
                     </div>
                 </div>
