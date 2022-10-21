@@ -1,4 +1,4 @@
-// LINT_TAG 41383E2A46C1DA76902BF9D2632FB992E12EE19E2A7A72FB35823EB2AFA22354
+// LINT_TAG FE8F27D08ED9A039B94D025CAEA3A8A11BF46C1DBE4B555AD4B4CED8AE54D3BB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -674,6 +674,7 @@ class TcmTransactionOutController extends ComponentController {
 
     openInventoryItemNumberFindForm() {
         this.findFormLoaded.tipInventoryItemNumberFindForm = true;
+        this.findFormQueryInventoryActiveStatus = "A";
         this.$timeout(() => {
             openInventoryItemNumberFindForm(this, null, null, null, "IN", true);
         }, 0);
@@ -712,7 +713,11 @@ class TcmTransactionOutController extends ComponentController {
                     "partNumber":          this.currentRecord.partNumber
                 };
                 this.setParamsAndFetchTransactionList([ inventoryRecord ]);
-            } else {
+            } else if (this.pnList.length == 0 ) {
+                this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_ACTIVE_INVENTORY_ITEM_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () =>{
+                    this.currentRecord.inventoryItemNumber = "";
+                });
+            } else  {
                 this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_PART_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () =>{
                     this.setFocus('partNumberFld');
                 });
