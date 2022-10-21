@@ -1,4 +1,4 @@
-// LINT_TAG 1C3B822A2F3E62F216FF7950FBF7F8D4860F9C9E67AD5A1E990440FFFCEB05EF
+// LINT_TAG 8966DC1CC3E1CB24DA622EC60BBEA2F32942D7CE457C85E5CAFB54CAC6D02172
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1770,13 +1770,156 @@ public class SnProcDAO extends BaseDAO {
     }
 
     public List<SnTransCurrAudit> getSnTransCurrHistory(long snsn, String businessUnit){
+
+
+        List<SnTransCurrAudit> snTransCurrAuditList = new ArrayList<>();
+
+        StringBuilder sql = new StringBuilder();
+
+        sql.append("SELECT SN_TRANS_CURR_AUDIT.SNSN, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.SERIALNUM, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.OPERATOR, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.OPDATETIME, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.PART_NUMBER, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.PART_REVISION, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.WORK_ORDER, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.LAST_OPERATION, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.PASS_FAIL, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.NEXT_OPERATION, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.R_STATUS, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.NCSN, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.BUSINESS_UNIT, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.PREV_WORK_ORDER, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.NCNUMBER, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.NC_LETTER, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.LINE_QTY, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.WORK_CENTER, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.DATE_CODE, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.ACCEPTED, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.DATE_CODE_QUANTITY, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.LOT_CODE, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.REVISION, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.WHO_MODIFIED, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.DATE_MODIFIED, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.STORED_UID, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.RAW_UID, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.CONCATENATED_UID, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.STEP_ORDER, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.HEAT_CODE, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.FROM_HOST, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.HOST_MRP_TYPE, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.HOST_ORGANIZATION, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.HOST_LAST_IMPORT_DATE, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.TRACE_CODE, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.NEXT_OPERATION_STEP_ORDER, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.LOCATE_CODE, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.FACTORY_CODE, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.STEP_ORDER_SUB, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.REWORK_STEP, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.UID_CONFIRMED, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.DATE_UID_CONFIRMED, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.WHO_UID_CONFIRMED, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.OP_CONTROL_INSPECTION, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.OP_CONTROL_MANUFACTURING, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.OP_CONTROL_OSP, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.SN_TRANS_CURR_PK, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.SN_TRANS_CURR_AUDIT_PK, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.OPCODE_REVISION, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.SUPERVISOR, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.COMMENTS_MTSN, \n");
+        sql.append("SN_TRANS_CURR_AUDIT.ATTACHMENT_GRP, \n");
+        sql.append("G_WORK_ORDERS.WORK_ORDER_STATUS \n");
+        sql.append("FROM  SN_TRANS_CURR_AUDIT");
+        sql.append(" LEFT JOIN G_WORK_ORDERS ON ( ");
+        sql.append("SN_TRANS_CURR_AUDIT.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append("AND SN_TRANS_CURR_AUDIT.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER) \n");
+        sql.append("WHERE SN_TRANS_CURR_AUDIT.BUSINESS_UNIT = :busUnit  AND \n");
+        sql.append("SN_TRANS_CURR_AUDIT.SNSN = :serialNumber \n");
+        sql.append("ORDER BY SN_TRANS_CURR_AUDIT.REVISION DESC");
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(SnTransCurrAudit.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("snsn", snsn));
-        ca.addOrder(Order.desc("revision"));
-        List<SnTransCurrAudit> records = ca.list();
-        return records;
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("serialNumber", snsn);
+        query.setParameter("busUnit", businessUnit);
+
+        List<Object[]> records = query.list();
+
+        for(Object item[]: records) {
+            int i=0;
+            SnTransCurrAudit snTransCurrAudit = new SnTransCurrAudit();
+            snTransCurrAudit.setSnsn((item[i] != null ? ((BigDecimal)item[i]).longValue() : 0));
+            i++;
+            snTransCurrAudit.setSerialnum((String) item[i++]);
+            snTransCurrAudit.setOperator((String) item[i++]);
+            snTransCurrAudit.setOpdatetime((Date) item[i++]);
+            snTransCurrAudit.setPartNumber((String) item[i++]);
+            snTransCurrAudit.setPartRevision((String) item[i++]);
+            snTransCurrAudit.setWorkOrder((String) item[i++]);
+            snTransCurrAudit.setLastOperation((String) item[i++]);
+            snTransCurrAudit.setPassFail((String) item[i++]);
+            snTransCurrAudit.setNextOperation((String) item[i++]);
+            snTransCurrAudit.setRStatus((String) item[i++]);
+            snTransCurrAudit.setNcsn((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransCurrAudit.setBusinessUnit((String) item[i++]);
+            snTransCurrAudit.setPrevWorkOrder((String) item[i++]);
+            snTransCurrAudit.setNcnumber((String) item[i++]);
+            snTransCurrAudit.setNcLetter((String) item[i++]);
+            snTransCurrAudit.setLineQty((item[i] != null ? ((BigDecimal) item[i]).longValue() : null));
+            i++;
+            snTransCurrAudit.setWorkCenter((String) item[i++]);
+            snTransCurrAudit.setDateCode((String) item[i++]);
+            snTransCurrAudit.setAccepted((String) item[i++]);
+            snTransCurrAudit.setDateCodeQuantity((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransCurrAudit.setLotCode((String) item[i++]);
+            snTransCurrAudit.setRevision((item[i] != null ? ((BigDecimal)item[i]) .longValue() : 0L));
+            i++;
+            snTransCurrAudit.setWhoModified((String) item[i++]);
+            snTransCurrAudit.setDateModified((Date) item[i++]);
+            snTransCurrAudit.setStoredUid((String) item[i++]);
+            snTransCurrAudit.setRawUid((String) item[i++]);
+            snTransCurrAudit.setConcatenatedUid((String) item[i++]);
+            snTransCurrAudit.setStepOrder((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransCurrAudit.setHeatCode((String) item[i++]);
+            snTransCurrAudit.setFromHost((String) item[i++]);
+            snTransCurrAudit.setHostMrpType((String) item[i++]);
+            snTransCurrAudit.setHostOrganization((String) item[i++]);
+            snTransCurrAudit.setHostLastImportDate((Date) item[i++]);
+            snTransCurrAudit.setTraceCode((String) item[i++]);
+            snTransCurrAudit.setNextOperationStepOrder((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransCurrAudit.setLocateCode((String) item[i++]);
+            snTransCurrAudit.setFactoryCode((String) item[i++]);
+            snTransCurrAudit.setStepOrderSub((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransCurrAudit.setNextOperationStepOrderSub((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransCurrAudit.setReworkStep((String) item[i++]);
+            snTransCurrAudit.setUidConfirmed((String) item[i++]);
+            snTransCurrAudit.setDateUidConfirmed((Date) item[i++]);
+            snTransCurrAudit.setWhoUidConfirmed((String) item[i++]);
+            snTransCurrAudit.setOpControlInspection((String) item[i++]);
+            snTransCurrAudit.setOpControlManufacturing((String) item[i++]);
+            snTransCurrAudit.setOpControlOsp((String) item[i++]);
+            snTransCurrAudit.setSnTransCurrPk((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransCurrAudit.setSnTransCurrAuditPk((item[i] != null ? ((BigDecimal)item[i]).longValue() : 0L));
+            i++;
+            snTransCurrAudit.setOpcodeRevision((item[i] != null ? ((BigDecimal)item[i]).longValue() : 0L));
+            i++;
+            snTransCurrAudit.setSupervisor((String) item[i++]);
+            snTransCurrAudit.setCommentsMtsn((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransCurrAudit.setAttachmentGrp((item[i] != null ? ((BigDecimal)item[i++]).longValue() : null));
+            i++;
+            snTransCurrAudit.setWorkOrderStatus((String) item[i]);
+
+            snTransCurrAuditList.add(snTransCurrAudit);
+        }
+        return snTransCurrAuditList;
     }
     
     public SnTransHist getSnTransHistRecord(long snsn, String businessUnit){
@@ -1823,13 +1966,98 @@ public class SnProcDAO extends BaseDAO {
     }
     
     public List<SnTransHistAudit> getSnTransHistAuditTrail(long snsn, String businessUnit){
+
+        StringBuilder sql = new StringBuilder();
+
+        sql.append("SELECT SN_TRANS_HIST_AUDIT.PART_NUMBER, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.SERIALNUM, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.OPERATOR, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.OPDATETIME, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.WORK_ORDER, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.PART_REV, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.OPCODE_REVISION, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.STEP_ORDER, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.STEP_ORDER_SUB, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.OP_CONTROL_INSPECTION, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.OP_CONTROL_MANUFACTURING, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.OP_CONTROL_OSP, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.NEXT_OPERATION, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.NEXT_OPERATION_STEP_ORDER, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.FACTORY_CODE, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.LOCATE_CODE, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.NCSN, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.WORK_CENTER, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.REVISION, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.WHO_MODIFIED, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.STORED_UID, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.CONCATENATED_UID, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.LINE_QTY, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.HEAT_CODE, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.DATE_CODE, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.LOT_CODE, \n");
+        sql.append("SN_TRANS_HIST_AUDIT.TRACE_CODE, \n");
+        sql.append("G_WORK_ORDERS.WORK_ORDER_STATUS \n");
+        sql.append("FROM  SN_TRANS_HIST_AUDIT");
+        sql.append(" LEFT JOIN G_WORK_ORDERS ON ( ");
+        sql.append("SN_TRANS_HIST_AUDIT.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append("AND SN_TRANS_HIST_AUDIT.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER) \n");
+        sql.append("WHERE SN_TRANS_HIST_AUDIT.BUSINESS_UNIT = :busUnit  AND \n");
+        sql.append("SN_TRANS_HIST_AUDIT.SNSN = :serialNumber \n");
+        sql.append("ORDER BY SN_TRANS_HIST_AUDIT.REVISION DESC");
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(SnTransHistAudit.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("snsn", snsn));
-        ca.addOrder(Order.desc("revision"));
-        List<SnTransHistAudit> records = ca.list();
-        return records;
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("serialNumber", snsn);
+        query.setParameter("busUnit", businessUnit);
+        List<Object[]> records = query.list();
+
+        List<SnTransHistAudit> snTransHistAuditList = new ArrayList<>();
+
+        for(Object item[]: records) {
+            int i = 0;
+            SnTransHistAudit snTransHistAudit = new SnTransHistAudit();
+            snTransHistAudit.setPartNumber((String) item[i++]);
+            snTransHistAudit.setSerialnum((String) item[i++]);
+            snTransHistAudit.setOperator((String) item[i++]);
+            snTransHistAudit.setOpdatetime((Date) item[i++]);
+            snTransHistAudit.setWorkOrder((String) item[i++]);
+            snTransHistAudit.setPartRev((String) item[i++]);
+            snTransHistAudit.setOpcodeRevision((item[i]!= null ? ((BigDecimal)item[i]).longValue() : 0L));
+            i++;
+            snTransHistAudit.setStepOrder((item[i]!= null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransHistAudit.setStepOrderSub((item[i]!= null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransHistAudit.setOpControlInspection((String) item[i++]);
+            snTransHistAudit.setOpControlManufacturing((String) item[i++]);
+            snTransHistAudit.setOpControlOsp((String) item[i++]);
+            snTransHistAudit.setNextOperation((String) item[i++]);
+            snTransHistAudit.setNextOperationStepOrder((item[i]!= null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransHistAudit.setNextOperationStepOrderSub((item[i]!= null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransHistAudit.setFactoryCode((String) item[i++]);
+            snTransHistAudit.setLocateCode((String) item[i++]);
+            snTransHistAudit.setNcsn((item[i]!= null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransHistAudit.setWorkCenter((String) item[i++]);
+            snTransHistAudit.setRevision((item[i]!= null ? ((BigDecimal)item[i]).longValue() : 0L));
+            i++;
+            snTransHistAudit.setWhoModified((String) item[i++]);
+            snTransHistAudit.setStoredUid((String) item[i++]);
+            snTransHistAudit.setConcatenatedUid((String) item[i++]);
+            snTransHistAudit.setLineQty((item[i]!= null ? ((BigDecimal)item[i]).longValue() : null));
+            i++;
+            snTransHistAudit.setHeatCode((String) item[i++]);
+            snTransHistAudit.setDateCode((String) item[i++]);
+            snTransHistAudit.setLotCode((String) item[i++]);
+            snTransHistAudit.setTraceCode((String) item[i++]);
+            snTransHistAudit.setWorkOrderStatus((String) item[i++]);
+            snTransHistAuditList.add(snTransHistAudit);
+        }
+
+        return snTransHistAuditList;
     }
     
     public List<SnTransHist> getSnTransHistList(String serialnum, String partNumber, String businessUnit){

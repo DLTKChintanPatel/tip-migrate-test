@@ -1,4 +1,4 @@
-// LINT_TAG 784B89567471B03E53854F60A60FFFAC985292BD442386A0F6A86514C1AFCB9D
+// LINT_TAG BF9E73994C8024D7391B49F07AF9F3BB8F132B571507D079958F934F79AEBA00
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -109,6 +109,8 @@ public class SnTransHistAudit  extends DomainBase {
      private String supervisor;
      private Long commentsMtsn;
      private String batchNumber;
+
+     private String workOrderStatus;
 
     public SnTransHistAudit() {
     }
@@ -785,4 +787,11 @@ public class SnTransHistAudit  extends DomainBase {
         this.batchNumber = batchNumber;
     }
 
+    public String getWorkOrderStatus() {
+        return workOrderStatus;
+    }
+
+    public void setWorkOrderStatus(String workOrderStatus) {
+        this.workOrderStatus = workOrderStatus;
+    }
 }
