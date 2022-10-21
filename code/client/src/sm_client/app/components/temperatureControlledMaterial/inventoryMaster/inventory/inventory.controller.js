@@ -1,4 +1,4 @@
-// LINT_TAG DC5BA3F17D331D0FB3E56E281A65ABEFF16ED8F1C4D5F5CA2F5F3765B1D95E94
+// LINT_TAG 49C4B40378F9F7B18D4CCA48D175BF7275CE7497C3C398A115217289C99C7303
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -1482,8 +1482,8 @@ class inventoryController extends InventoryMasterController {
             "validation":     true,
             "warningMessage": ""
         };
-        if (Number.isNaN(this.initContainerQtyFromModal)) {
-            if (this.initContainerQtyFromModal == null) {
+        if (Number.isNaN(this.initContainerQtyFromModal) || this.isNullOrUndefined(this.initContainerQtyFromModal)) {
+            if (this.isNullOrUndefined(this.initContainerQtyFromModal)) {
                 validateResult.warningMessage = this.getVariMessage("INITIAL_CONTAINER_QTY_BLANK");
             } else {
                 validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_FORMAT");
