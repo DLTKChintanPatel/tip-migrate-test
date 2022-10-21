@@ -1,4 +1,4 @@
-// LINT_TAG 68395D25C05BF79621B68E692E372A766FB58FC5471CAB6073250B0C16C0A818
+// LINT_TAG 67FA8CF12606446F138F3B8C57F6932B71BA450DEA2C49A06EBE818EC4759637
 /**
  * Base controller class
  */
@@ -1881,7 +1881,7 @@ class ComponentController {
             if (nameObj.dataField === 'rStatus') {
                 obj.caption = "R Status";
             } else if (moduleName == "TCM" && nameObj.dataField == 'toolNum') {
-                obj.caption = this.lang.STORAGE_LOCATION;
+                obj.caption = this.getVariMessage("STORAGE_LOCATION_ASSET_NUMBER");
             }
             return obj;
         });
