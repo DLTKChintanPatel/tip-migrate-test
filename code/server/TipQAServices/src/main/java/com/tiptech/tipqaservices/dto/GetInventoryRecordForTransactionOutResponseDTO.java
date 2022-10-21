@@ -1,4 +1,4 @@
-// LINT_TAG 4FF982545A229131ED57C32D49BF90DF89CBD9EE7699ECA148C00FB7E86822B3
+// LINT_TAG 6A1F4BC8DD42836345BA820AFB9965A4A8CAB9344B488719A0C32C051EF88A87
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
@@ -26,8 +26,23 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
     private Long roomLifeWarningMinutes;
     private String loginId;
     private String transactionType;
+    
+    //Extra fields for each validation warning of inventory records during Transaction In/Out
+    private IMInventoryTransactionRecordDTO inventoryRecord;
+    private boolean dependsOnNextWarning;
 
     public GetInventoryRecordForTransactionOutResponseDTO() {
+    }
+
+    public GetInventoryRecordForTransactionOutResponseDTO(String errorValue, boolean takeConfirmation, Long remainingCoolerMinutes, Long coolerLifeWarningMinutes, Long remainingRoomMinutes, Long roomLifeWarningMinutes, IMInventoryTransactionRecordDTO inventoryRecord, String message) {
+        this.errorValue = errorValue;
+        this.takeConfirmation = takeConfirmation;
+        this.remainingCoolerMinutes = remainingCoolerMinutes;
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
+        this.remainingRoomMinutes = remainingRoomMinutes;
+        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
+        this.inventoryRecord = inventoryRecord;
+        this.setMessage(message);
     }
 
     public List<IMInventoryTransactionRecordDTO> getInventoryList() {
@@ -172,5 +187,21 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
 
     public void setTransactionType(String transactionType) {
         this.transactionType = transactionType;
+    }
+
+    public IMInventoryTransactionRecordDTO getInventoryRecord() {
+        return inventoryRecord;
+    }
+
+    public void setInventoryRecord(IMInventoryTransactionRecordDTO inventoryRecord) {
+        this.inventoryRecord = inventoryRecord;
+    }
+
+    public boolean isDependsOnNextWarning() {
+        return dependsOnNextWarning;
+    }
+
+    public void setDependsOnNextWarning(boolean dependsOnNextWarning) {
+        this.dependsOnNextWarning = dependsOnNextWarning;
     }
 }
