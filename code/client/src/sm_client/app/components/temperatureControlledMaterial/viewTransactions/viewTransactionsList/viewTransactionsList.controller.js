@@ -1,4 +1,4 @@
-// LINT_TAG 66396223112FF8A7B503E96BAB486AC6B30FF81F7A33934B1ACA63FEA5E166DF
+// LINT_TAG 6C1800C728164EFF3D8D3E7E5A2787ABD4E812A35B6F4F5CD5365449627666B8
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -473,6 +473,11 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 "alignment": 'center',
                 "dataField": 'stockRoomLocation',
                 "caption":   lang.STOCK_ROOM_LOCATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'parentInventoryItemNumber',
+                "caption":   lang.PARENT_INVENTORY_ITEM_NUMBER
             },
 
         ];

@@ -1,4 +1,4 @@
-// LINT_TAG 24702579B4F608802362DE0E64D7365FDE6BED91285461DEC1051F32ECE6F7F6
+// LINT_TAG A598DD3B8B2A6BF87959CFDA72584CFF1DF3958B685EAE0847613306866032F3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9,8 +9,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ncClosureController extends NonconformanceController {
-    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
-        super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
+    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
+        super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain );
         this.stateName = $state.current.name;
         // this.siState = this.domain.getSiStateData();
         this.processClick = false;

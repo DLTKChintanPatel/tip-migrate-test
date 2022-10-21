@@ -1,4 +1,4 @@
-// LINT_TAG 18BC6136A3B3BEEEC0B6CE80E0969F3E4C394C4209D0798E657BA31087E1A274
+// LINT_TAG A0EAFA3F109CDC19791839A92CFB4CD2E1543D430B65190F6AA067C737E8CF02
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -6,8 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../grid/grid.controller';
 
 class NcActionHistoryController extends NonconformanceController {
-    constructor ( ncActionHistoryService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService ) {
-        super( 'ncActionHistory', dataService, nonconformancedomain, ncActionHistoryService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
+    constructor ( ncActionHistoryService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
+        super( 'ncActionHistory', dataService, nonconformancedomain, ncActionHistoryService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain );
         super.activate();
         this.stateName = $state.current.name;
         this.domain = nonconformancedomain;

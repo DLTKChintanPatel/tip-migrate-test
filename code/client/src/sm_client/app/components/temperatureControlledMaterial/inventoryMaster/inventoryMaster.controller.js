@@ -1,4 +1,4 @@
-// LINT_TAG 116A184EDF90E21878A8CF23A01C9C58781F72F087FFC88C8840933E5A139095
+// LINT_TAG A2761EC92A6ADE3B21542287C62064F4CA2737F8CB62B34F252BA39E996A539E
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1182,6 +1182,7 @@ class InventoryMasterController extends ComponentController {
     }
 
     getCopyRecordGeneratorGridConfig() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.inventoryMasterService.getCopyGeneratorGridListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -1214,13 +1215,33 @@ class InventoryMasterController extends ComponentController {
                         this.updateCopyModalCalculation(args.previousValue, value);
                         e.row.data.initialContainerQty = value;
                     };
-                } else if (e.dataField == 'container') {
-                    e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? args.value.toUpperCase() : '';
-                        e.row.data.container = value;
-                    };
                 }
             }
+        };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function(index, col) {
+                if (col.dataField === 'container') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.container,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value.toUpperCase());
+                                }
+                            });
+                    };
+                }
+            });
         };
 
         gridConfig.onCellClick = (e) => {
