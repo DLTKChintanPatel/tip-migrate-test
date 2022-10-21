@@ -1,4 +1,4 @@
-// LINT_TAG 9382373C8EDB04618298366207B3AF433BBB00228CCF7D934187BB81E89B0BCC
+// LINT_TAG 62BC6C199FC6D7E92DA0DBE489B731AE05E8CEA1E17F52222B0E5D2342B8167F
 'use strict';
 
 class inventoryMasterListService {
@@ -257,6 +257,11 @@ class inventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'receiverQuantity',
                 "caption":   lang.RECEIVER_QUANTITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'parentInventoryItemNumber',
+                "caption":   lang.PARENT_INVENTORY_ITEM_NUMBER
             },
         ];
     }
