@@ -1,4 +1,4 @@
-// LINT_TAG 49C4B40378F9F7B18D4CCA48D175BF7275CE7497C3C398A115217289C99C7303
+// LINT_TAG 4BA429DDBC5FF296E2B722A6B84118AC0DB3E9FBA22AE10436984278A0E9F988
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -62,6 +62,7 @@ class inventoryController extends InventoryMasterController {
             self.record.stockRoomLocation = self.domain.imSetup.stockRoomLocation;
             self.gtLocationList = angular.copy(self.domain.gtLocationList);
             this.initContainerQtyFromModal = 1;
+            this.prevInitialContainerQty = 0;
             angular.element('#initContainerQtyModal').modal('show');
         } else if (self.domain.newRecord && self.domain.copyRecordWIP) {
             self.generateCopyRecord();
@@ -78,6 +79,7 @@ class inventoryController extends InventoryMasterController {
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
             if (this.domain.recordEdited && this.domain.newRecord && !this.domain.copyRecordWIP) {
                 this.initContainerQtyFromModal = 1;
+                this.prevInitialContainerQty = 0;
                 angular.element('#initContainerQtyModal').modal('show');
             } else {
                 this.handleInventoryRecordChange(event);
@@ -420,6 +422,10 @@ class inventoryController extends InventoryMasterController {
 
     saveData(validationSuppress, acceptedWarn) {
         const self = this;
+
+        if (this.isInitialQuantityFieldEmpty()) {
+            return;
+        }
 
         if (this.domain.newRecord && this.record.workOrder) {
             this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
@@ -1515,6 +1521,16 @@ class inventoryController extends InventoryMasterController {
     initContainerClickCancel() {
         angular.element('#initContainerQtyModal').modal('hide');
         this.cancelChanges();
+    }
+
+    isInitialQuantityFieldEmpty() {
+        if ( this.isNullOrUndefined(this.record.initialContainerQty) ) {
+            this.messageDialogBoxService.show(this.getVariMessage("INITIAL_CONTAINER_QTY_BLANK"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                angular.element("#initContainerQty").trigger('focus');
+            });
+            return true;
+        }
+        return false;
     }
 }
 
