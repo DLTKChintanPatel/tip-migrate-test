@@ -1,4 +1,4 @@
-// LINT_TAG 475466F8A9F0304204C3CB232794703A548434AEA467FE7CD9752D6A46473EB5
+// LINT_TAG 41383E2A46C1DA76902BF9D2632FB992E12EE19E2A7A72FB35823EB2AFA22354
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -825,7 +825,8 @@ class TcmTransactionOutController extends ComponentController {
                 row.id = this.nextId++;
                 let findIndex = clonedTransactionGridData.findIndex(transaction =>
                     transaction.inventoryItemNumber == row.inventoryItemNumber
-                    && transaction.workOrder == row.workOrder);
+                    && transaction.workOrder == row.workOrder &&
+                    transaction.partNumber == row.partNumber);
                 if (findIndex == -1) {
                     this.transactionGridData.push(row);
                 }
@@ -1111,6 +1112,7 @@ class TcmTransactionOutController extends ComponentController {
         let invalidInventoryList = [];
         invalidInventoryListFromServer.forEach((data) => {
             data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber;
+            data.partNumber = data.inventoryRecord.partNumber;
             data.continue = false;
             if (data.message === "THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN") {
                 data.message = this.getVariMessage(data.message);
