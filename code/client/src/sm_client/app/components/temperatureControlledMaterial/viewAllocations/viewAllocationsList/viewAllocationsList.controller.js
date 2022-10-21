@@ -1,4 +1,4 @@
-// LINT_TAG 5D326D6EE52786E370472D59A145C725A1252D28BEEC74E5D99B07BA135B93AB
+// LINT_TAG F5C43902C21DA937BFE9889677C73C3C246EA5EED6096A0447FD21CE0EF44E5C
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -538,6 +538,11 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "alignment": 'center',
                 "dataField": 'remRoomMinAtCure',
                 "caption":   lang.REMAINING_ROOM_MINUTES_AT_CURE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'parentInventoryItemNumber',
+                "caption":   lang.PARENT_INVENTORY_ITEM_NUMBER
             },
         ];
         return columns;
