@@ -1,4 +1,4 @@
-// LINT_TAG A98E73D4E6066A26D7C36FE9561178DBD5A91027FA6D401C5EB026AA06655DE
+// LINT_TAG FF070DBBA5CD51070E531C5C347997BDDA1D0908EB5484D68967B9A8C706599E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -512,9 +512,6 @@ public class TCMInventoryMasterService {
             response.setInventoryList(inventoryList);
         } else {
             response = processedResponse;
-            if(!isNull(response.getInventory()) && req.getUpdateQtySn()) {
-                response.getInventory().setReceiverQuantity(response.getInventory().getInitialContainerQty());
-            }
         }
         if(req.isNew() && !response.hasMessage()) {
             if (!isNull(response.getInventoryList()) && response.getInventoryList().size() > 1) {
@@ -655,10 +652,6 @@ public class TCMInventoryMasterService {
         if (!isNull(riRecord)) {
             inventory.setRisn(riRecord.getRisn());
             inventory.setPurchasingUom(riRecord.getPurchasingUom());
-        }
-
-        if (req.getUpdateQtySn()) {
-            inventory.setReceiverQuantity(req.getInventory().getInitialContainerQty());
         }
 
         return response;
