@@ -4506,5 +4506,7 @@
     <Map Name="CM_NUMBER" Link="TIPQADefinitions/maddefC/CM Number.htm" ResolvedId="4515" />
     <Map Name="CM_TYPE" Link="TIPQADefinitions/maddefC/CM Type.htm" ResolvedId="4516" />
     <Map Name="CM_STATUS" Link="TIPQADefinitions/maddefC/CM Status.htm" ResolvedId="4517" />
-    <Map Name="CRONS_EXPLAINED" Link="TIPQAHelpVideos/AC/BusinessUnit/ Crons Explained.htm" ResolvedID="4519" />    
+    <Map Name="CRONS_EXPLAINED" Link="TIPQAHelpVideos/AC/BusinessUnit/ Crons Explained.htm" ResolvedID="4519" />
+    <Map Name="LICENSED_FOR_VIEW_ONLY_ACCESS" Link="TIPQADefinitions/maddefL/Licensed for View Only Access.htm" ResolvedID="4583" />
+    <Map Name="ALLOW_USER_MANAGE_FREEFORM_DATASET" Link="TIPQADefinitions/maddefA/Allow User Manage Freeform Dataset.htm" ResolvedID="4584" />    
 </CatapultAliasFile>

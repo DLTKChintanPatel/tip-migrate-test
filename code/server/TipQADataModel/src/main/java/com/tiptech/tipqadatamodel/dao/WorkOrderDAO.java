@@ -1,4 +1,4 @@
-// LINT_TAG 4DD0925B2F1BBB48B745694B640EA48EA376919878079FA321515535DAFBB2E9
+// LINT_TAG C2A0A54065739F3DA65B2BDDD1C9DCD565AF5B541162B92760A9399124C6478D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -3679,12 +3679,35 @@ public class WorkOrderDAO extends BaseDAO {
 
         return responseList;
 }
-    public GWorkOrderOperationSteps getWorkOrderOperationStepBySnsnAndBu(long snsn, String businessUnit) {
+    public GWorkOrderOperationSteps getLatestWorkOrderOperationStepBySnsnAndBu(long snsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("SELECT * \n");
+        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS gwoos4 \n");
+        sql.append("WHERE gwoos4.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND gwoos4.STEP_SN = ( \n");
+        sql.append("SELECT MAX(gwoos.STEP_SN) \n");
+        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS gwoos  \n");
+        sql.append("JOIN (SELECT gwoos2.STEP_SN, gwoos2.GROUP_ID, gwoos2.WORK_ORDER, gwoos2.STEP_ORDER, gwoos2.STEP_ORDER_SUB, gwoos2.BUSINESS_UNIT \n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2  \n");
+        sql.append(" WHERE gwoos2.STEP_SN = :stepSn \n");
+        sql.append(" AND gwoos2.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(") gwoos3 on gwoos.WORK_ORDER  = gwoos3.WORK_ORDER  \n");
+        sql.append("AND gwoos.STEP_ORDER = gwoos3.STEP_ORDER  \n");
+        sql.append("AND gwoos.STEP_ORDER_SUB = gwoos3.STEP_ORDER_SUB  \n");
+        sql.append("AND gwoos.BUSINESS_UNIT = gwoos3.BUSINESS_UNIT  \n");
+        sql.append("GROUP BY gwoos.GROUP_ID  \n");
+        sql.append(") \n");
+        
         Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> conditions = new ArrayList();
-        conditions.add(new QueryCondition(ConditionType.EQ, "stepSn", snsn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return querySingle(session, GWorkOrderOperationSteps.class, conditions);
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.addEntity(GWorkOrderOperationSteps.class);
+        
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("stepSn", snsn);
+        
+        return (GWorkOrderOperationSteps) query.uniqueResult();
     }
 
     public BigDecimal getClosedNcCountOfAWorkOrderOperationStep(String workOrder, String operationCode, long stepOrder, long stepOrderSub, String businessUnit) {

@@ -1,4 +1,4 @@
-// LINT_TAG 139052363B3F11726497E9EF414ABA3AEEF960754060C99B9F7A584BE1588512
+// LINT_TAG B94924C667978DE6EDC79E4EE1FC4101D9C664C8F8E87DDFA8F2240341F2FB5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2911,14 +2911,16 @@ public class CustomDataCaptureService {
         if(request.getRequestDtos() != null && request.getRequestDtos().size() > 0) {
             List<StepCustomElementSaveDataDTO> stepsCustomElementData = new ArrayList<>();
             for(CustomElementGetSaveDataRequestDTO reqDto : request.getRequestDtos()) {
-                if(reqDto.getElementId()!= null && !reqDto.getElementId().isEmpty()) {
-                    List<Long> elementIdList = reqDto.getElementId();
-                    List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(reqDto.getModuleSn(), reqDto.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), reqDto.getScreenName(), null);
-                    StepCustomElementSaveDataDTO stepDto = new StepCustomElementSaveDataDTO();
-                    stepDto.setStepSn(reqDto.getModuleSn());
-                    stepDto.setCustomElementData(savedData);
-                    stepsCustomElementData.add(stepDto);
+                List<Long> elementIdList = reqDto.getElementId();
+                List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataAll(reqDto.getModuleSn(), reqDto.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), null, reqDto.getrStatus());
+                List<SnAssetCustomData> availableRecordAssetData = getAssetCustomDataIfAvailable(elementIdList, savedData);
+                StepCustomElementSaveDataDTO stepDto = new StepCustomElementSaveDataDTO();
+                stepDto.setStepSn(reqDto.getModuleSn());
+                stepDto.setCustomElementData(savedData);
+                if(availableRecordAssetData != null && !availableRecordAssetData.isEmpty()) {
+                    stepDto.setAssetCustomData(availableRecordAssetData);
                 }
+                stepsCustomElementData.add(stepDto);
             }
             response.setStepsCustomElementsData(stepsCustomElementData);
         }

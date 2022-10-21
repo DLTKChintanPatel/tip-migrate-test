@@ -1,4 +1,4 @@
-// LINT_TAG 14F05AB73CCD0D9E768826F411AE0D1377B79D2300774FFA296A7FABBBF43188
+// LINT_TAG 90AE0362709DCD0A122F517A6127EE125A83C61ED40C6C50A7F4A71034205F63
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.logging.log4j.LogManager;
@@ -107,6 +109,8 @@ public class EmailSendingService implements Callable<Boolean> {
         if(this.emailSession == null || this.emailInfoDto == null) {
             return false;
         }
+
+        this.printMachineNameInLog();
         
         if(this.emailInfoDto.isInterfaceReportEmail()) {
             return sendIntefaceReportMail(
@@ -131,6 +135,14 @@ public class EmailSendingService implements Callable<Boolean> {
                 this.emailInfoDto.getErrorMsgHeader(), this.emailInfoDto.getSuccessMessage(), 
                 this.emailInfoDto.getEmailOptions(), this.emailInfoDto.isHtmlCotent(), this.emailInfoDto.isUpdateEmailMsg()
         );
+    }
+
+    public void printMachineNameInLog() {
+        try {
+            logger.error("Initiating email from: " + InetAddress.getLocalHost().getHostName());
+        } catch (UnknownHostException ex) {
+            logger.error("Could not resolve Host name.");
+        }
     }
 
     public Boolean sendEmailAndInsertLogEmail(javax.mail.Session emailSession, Session session, GEmailMsgWeb emailMsg, Date today,
