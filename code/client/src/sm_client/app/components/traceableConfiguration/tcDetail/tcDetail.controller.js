@@ -1,4 +1,4 @@
-// LINT_TAG D06307EAB87859985690827EE0F4AA83FCDDDF737081D1B190C744BEE5867885
+// LINT_TAG 120AE6F4965137F3A1423B6B5CF0695D104EA1BB76FEE6A91383076C1FE74772
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -304,6 +304,7 @@ class TcDetailController extends TraceableConfigurationController {
                 self.initializeUILayout();
             }
         });
+        this.confirmRowButtonClicked = false;
     }
 
     setLanguageFromUiConfiguration() {
@@ -669,9 +670,7 @@ class TcDetailController extends TraceableConfigurationController {
                     changed = true;
                 }
                 if ( changed ) {
-                    row.qaConfirmed = 'F';
-                    row.whoQaConfirmed = null;
-                    row.dateQaConfirmed = null;
+                    this.clearQaConfirmedFields(row);
                     row.isModified = true;
                     this.defaultAllSelectedEdit = true;
                     this.updateModifiedRow( this.tcDetailService.convertRow( row, false, true, false ) );
@@ -1184,6 +1183,7 @@ class TcDetailController extends TraceableConfigurationController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     let params = {
                                         "partNumber":   e.value,
@@ -1232,7 +1232,10 @@ class TcDetailController extends TraceableConfigurationController {
                                         }
                                     });
                                     self.getWorkOrderForPNSN(e.value, options.row.data.llSerialNumber, options.rowIndex);
-                                }
+                                },
+                                "onFocusOut": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
+                                },
                             });
                         if (self.gridCanEdit) {
                             let template = "";
@@ -1253,6 +1256,18 @@ class TcDetailController extends TraceableConfigurationController {
                             container.addClass('readonly');
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.llSerialNumber,
+                                "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
+                                    options.setValue(e.value);
+                                },
+
+                            });
+                    };
                 } else if (col.dataField == 'lotCode') {
                     col.cellTemplate = (container, options) => {
                         // container.append('<span style="color: white">');
@@ -1263,6 +1278,18 @@ class TcDetailController extends TraceableConfigurationController {
                         } else if (self.isTraceabilityReadOnly(options.data)) {
                             container.addClass('readonly');
                         }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.lotCode,
+                                "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
+                                    options.setValue(e.value);
+                                },
+
+                            });
                     };
                 } else if (col.dataField == 'heatCode') {
                     col.cellTemplate = (container, options) => {
@@ -1275,6 +1302,18 @@ class TcDetailController extends TraceableConfigurationController {
                             container.addClass('readonly');
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.heatCode,
+                                "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
+                                    options.setValue(e.value);
+                                },
+
+                            });
+                    };
                 } else if (col.dataField == 'dateCode') {
                     col.cellTemplate = (container, options) => {
                         // container.append('<span style="color: white">');
@@ -1285,6 +1324,18 @@ class TcDetailController extends TraceableConfigurationController {
                         } else if (self.isTraceabilityReadOnly(options.data)) {
                             container.addClass('readonly');
                         }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.dateCode,
+                                "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
+                                    options.setValue(e.value);
+                                },
+
+                            });
                     };
                 } else if (col.dataField == 'traceCode') {
                     col.cellTemplate = (container, options) => {
@@ -1297,6 +1348,18 @@ class TcDetailController extends TraceableConfigurationController {
                             container.addClass('readonly');
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.traceCode,
+                                "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
+                                    options.setValue(e.value);
+                                },
+
+                            });
+                    };
                 } else if (col.dataField == 'inventoryItemNumber') {
                     col.cellTemplate = (container, options) => {
                         // container.append('<span style="color: white">');
@@ -1308,6 +1371,19 @@ class TcDetailController extends TraceableConfigurationController {
                             container.addClass('readonly');
                         }
                     };
+
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.inventoryItemNumber,
+                                "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
+                                    options.setValue(e.value);
+                                },
+
+                            });
+                    };
                 } else if (col.dataField == 'container') {
                     col.cellTemplate = (container, options) => {
                         // container.append('<span style="color: white">');
@@ -1317,6 +1393,18 @@ class TcDetailController extends TraceableConfigurationController {
                             container.addClass('readonly');
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.container,
+                                "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
+                                    options.setValue(e.value);
+                                },
+
+                            });
+                    };
                 } else if (col.dataField == 'shelfLifeExpiration') {
                     col.cellTemplate = (container, options) => {
                         // container.append('<span style="color: white">');
@@ -1325,6 +1413,18 @@ class TcDetailController extends TraceableConfigurationController {
                         if (self.isTraceabilityReadOnly(options.data)) {
                             container.addClass('readonly');
                         }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.shelfLifeExpiration,
+                                "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
+                                    options.setValue(e.value);
+                                },
+
+                            });
                     };
                 } else if (col.dataField == 'shelfLifeWipExpiration') {
                     col.cellTemplate = (container, options) => {
@@ -1340,6 +1440,18 @@ class TcDetailController extends TraceableConfigurationController {
                         if (self.isTraceabilityReadOnly(options.data)) {
                             container.addClass('readonly');
                         }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.shelfLifeWipExpiration,
+                                "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
+                                    options.setValue(e.value);
+                                },
+
+                            });
                     };
                 } else if (col.dataField == 'workOrder') {
                     col.cellTemplate = (container, options) => {
@@ -1364,8 +1476,12 @@ class TcDetailController extends TraceableConfigurationController {
                             .dxTextBox({
                                 "value":          options.data.workOrder,
                                 "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.currentLowerRecord.workOrder = (e.value ? e.value : '');
+                                },
+                                "onFocusOut": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
                                 },
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
@@ -1403,6 +1519,7 @@ class TcDetailController extends TraceableConfigurationController {
                             .dxTextBox({
                                 "value":          options.data.receiverNumber,
                                 "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
                                     // options.setValue(e.value ? e.value.toUpperCase() : '');
                                     options.data.receiverNumber = (e.value ? e.value.toUpperCase() : '');
                                     self.evaluateReceiver(options.data);
@@ -1411,6 +1528,7 @@ class TcDetailController extends TraceableConfigurationController {
                                     if (self.lowerRecordReturned) {
                                         self.evaluateReceiver(options.data);
                                     }
+                                    this.checkAndClearQaConfirmedFields(options.data);
                                 },
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
@@ -1432,6 +1550,18 @@ class TcDetailController extends TraceableConfigurationController {
                         if (options.data.traceByUid != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
                         }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.storedUid,
+                                "onValueChanged": (e) => {
+                                    this.checkAndClearQaConfirmedFields(options.data);
+                                    options.setValue(e.value);
+                                },
+
+                            });
                     };
                 }
             });
@@ -1468,6 +1598,7 @@ class TcDetailController extends TraceableConfigurationController {
                 }
                 let tempData = angular.copy(e.oldData);
                 let keys = Object.keys(e.newData);
+                this.checkAndClearQaConfirmedFields(e.newData);
                 for (let i = 0; i < keys.length; i++) {
                     tempData[keys[i]] = e.newData[keys[i]];
                 }
@@ -1519,6 +1650,7 @@ class TcDetailController extends TraceableConfigurationController {
             let rowdata = {};
             getGridInstance( this.tcLowerLevelGridContainer ).byKey( e.key ).then( result => {
                 rowdata = result;
+                this.checkAndClearQaConfirmedFields(result);
                 if (!this.skipDupRowValidation) {
                     if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
                         this.tcDetailService.checkDoubles(rowdata).then(rtn => {
@@ -2795,6 +2927,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.lowerEditingStart = false;
             this.enableApplyChanges = false;
             this.haveChangesBeenMade = false;
+            this.confirmRowButtonClicked = false;
             // this.hasAddData = false;
             this.isTcDetailFromChange = false;
             if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
@@ -2838,6 +2971,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.domain.isRowUpdated = false;
             this.latestSnUpperLevel = null;
             this.haveChangesBeenMade = true;
+            this.confirmRowButtonClicked = false;
         });
     }
 
@@ -2859,6 +2993,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.performSnUpperLevelRevValidation();
         }, () => {
         } );
+        this.confirmRowButtonClicked = true;
     }
 
     unconfirmRow () {
@@ -2866,9 +3001,7 @@ class TcDetailController extends TraceableConfigurationController {
         let rows = dataGrid.getSelectedRowsData();
         for ( let row of rows ) {
             if ( row.qaConfirmed === 'T' ) {
-                row.qaConfirmed = 'F';
-                row.whoQaConfirmed = null;
-                row.dateQaConfirmed = null;
+                this.clearQaConfirmedFields(row);
                 this.updateModifiedRow( this.tcDetailService.convertRow( row, false, true, false ) );
             }
         }
@@ -3428,7 +3561,9 @@ class TcDetailController extends TraceableConfigurationController {
                     this.latestSnUpperLevel = null;
                     for (let row of this.tcLowerLevelList) {
                         row.validateSerialNumber = row.traceBySerialNumber == 'T';
+                        this.checkAndClearQaConfirmedFields(row);
                     }
+                    this.confirmRowButtonClicked = false;
                     return this.validateRowChanges();
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage("CONFIG_HAS_BEEN_UPDATED_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -6171,6 +6306,19 @@ class TcDetailController extends TraceableConfigurationController {
                     this.getItemMasterRecordData(false, true);
                 }
             });
+    }
+
+    clearQaConfirmedFields(row) {
+        row.qaConfirmed = 'F';
+        row.whoQaConfirmed = null;
+        row.dateQaConfirmed = null;
+        this.domain.isRowUpdated = true;
+    }
+
+    checkAndClearQaConfirmedFields(row) {
+        if (row.qaConfirmed === 'T' && !this.confirmRowButtonClicked) {
+            this.clearQaConfirmedFields(row);
+        }
     }
 }
 
