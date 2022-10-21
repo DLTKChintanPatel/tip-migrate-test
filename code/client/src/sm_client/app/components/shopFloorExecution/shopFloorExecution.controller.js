@@ -1,4 +1,4 @@
-// LINT_TAG 504032B6EA2B50B929728513CE6CAA4E1F1CCC1B43C6A57F57F4A0CA7E869533
+// LINT_TAG ACBC072CB1B3DFC344FB77E505DCAFD9F9E40698012FFC51F4283E501A5B80B8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1192,7 +1192,7 @@ class ShopFloorExecutionController extends ComponentController {
                 selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
                 this.changeSelectedOpRow(selectedRow);
             }
-            
+
             let dataGrid = e.component;
             if (self.domain.originalOperationGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -4197,7 +4197,7 @@ class ShopFloorExecutionController extends ComponentController {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentOperationInfo.woOperationStepRecord = angular.copy(e.component.getSelectedRowsData(0)[0]);
                 }
-            
+
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -12676,13 +12676,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 this.lowerLevelTransactionTypeList = [];
                 if (result.allocationStatusRecords) {
-                    result.allocationStatusRecords.forEach(element => {
-                        this.lowerLevelTransactionTypeList.push(element);
-                        if (element.defaultForNewAlloc === 'T') {
-                            this.lowerLevelTransactionType = element.allocStatus;
-                        }
-                    });
-                    this.lowerLevelTransactionTypeList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
+                    this.prepareLowerLevelTransactionTypeList(result.allocationStatusRecords);
                 }
             }
         });
@@ -12814,10 +12808,14 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
         }
-        if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
-            this.transactMaterialModalTransactionQuantity = 0;
+        if (this.isInactiveInventoryItemNumber) {
+            this.transactMaterialModalTransactionQuantity = this.totalQuantityIssued;
         } else {
-            this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
+            if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
+                this.transactMaterialModalTransactionQuantity = 0;
+            } else {
+                this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
+            }
         }
         angular.element("#transactMaterialModal").modal("show");
     }
@@ -12832,6 +12830,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.lowerLevelTransactMaterialGridConfig) {
             this.lowerLevelTransactMaterialGridConfig = this.getLowerLevelTransactionMaterialGridConfig();
         }
+        this.isInactiveInventoryItemNumber = false;
         this.lowerLevelTransactionTypeList = this.getLowerLevelTransactionTypeList();
         if (!this.suppressingMatAllocForInventory) {
             let lotNumber = inventoryItemLotCode || this.hasSelectedLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode;
@@ -13633,56 +13632,90 @@ class ShopFloorExecutionController extends ComponentController {
         this.clearInventoryItemNumberdata();
         if (!this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
             let params = {
-                "inventoryItemNumber": this.selectedInventoryItemNumber,
-                "partNumber":          llPartNumber
+                "inventoryItemNumber":  this.selectedInventoryItemNumber,
+                "partNumber":           llPartNumber,
+                "disableRStatusFilter": true,
             };
+            this.isInactiveInventoryItemNumber = false;
             this.dataService.getInventoryList(params).then(result => result.data).then(data => {
                 if (data.inventoryLists && data.inventoryLists.length > 0) {
                     this.tempInventoryItemData = data.inventoryLists[0];
-                    this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
-
-                    this.dataService.getCurrentDBTime().then(result => {
-                        if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(this.tempInventoryItemData.shelfLifeExpirationDate)) {
-                            $("#shelfLifeExpiration").css("color", "red");
-                        }
-
-                        if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
-                            if (new Date(result.data.currentDate) > new Date(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
-                                $("#shelfLifeWIPExpiration").css("color", "red");
+                    if (this.tempInventoryItemData.rStatus == "I") {
+                        let warnMessage = this.getVariMessage("INVENTORY_ITEM_NUMBER_INACTIVE_ONLY_NEGATIVE_TRANSACTIONS_ALLOWED");
+                        this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.isInactiveInventoryItemNumber = true;
+                                this.prepareLowerLevelTransactionTypeList(this.lowerLevelTransactionTypeList);
+                                this.continuePrepareTempInventoryItemDataOnBlur();
+                            } else {
+                                this.clearInventoryItemNumberdata();
                             }
-                        }
-
-                        if (this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate) || this.isNullOrEmpty(this.tempInventoryItemData.dateContainerOpened)) {
-                            let params = {
-                                "businessUnit": this.tempInventoryItemData.businessUnit,
-                                "partNumber":   this.tempInventoryItemData.partNumber
-                            };
-                            this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
-                                if (result && result.itemMaster) {
-                                    let itemMaster = result.itemMaster;
-                                    if (itemMaster.shelfLifeDaysWip && itemMaster.shelfLifeDaysWip > 0) {
-                                        this.tempshelfLifeDaysWip = itemMaster.shelfLifeDaysWip;
-                                        this.tempInventoryItemData.dateContainerOpened = new Date().toLocaleString();
-                                        this.tempInventoryItemData.shelfLifeWipExpirationDate = new Date();
-                                        this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.shelfLifeWipExpirationDate.getDate() + this.tempshelfLifeDaysWip);
-                                        this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
-                                        this.isDateContainerOpenedEdit = true;
-                                        this.tempInventoryItemData.containerOpened = 'T';
-                                    }
-                                }
-                                this.timeout(() => {
-                                    $('#inventoryItemNumberOk').focus();
-                                }, 100);
-                            });
-                        } else {
-                            this.timeout(() => {
-                                $('#inventoryItemNumberOk').focus();
-                            }, 100);
-                        }
-                    });
+                        });
+                    } else {
+                        this.continuePrepareTempInventoryItemDataOnBlur();
+                    }
                 }
             });
         }
+    }
+
+    continuePrepareTempInventoryItemDataOnBlur() {
+        this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
+
+        this.dataService.getCurrentDBTime().then(result => {
+            if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(this.tempInventoryItemData.shelfLifeExpirationDate)) {
+                $("#shelfLifeExpiration").css("color", "red");
+            }
+
+            if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
+                if (new Date(result.data.currentDate) > new Date(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
+                    $("#shelfLifeWIPExpiration").css("color", "red");
+                }
+            }
+
+            if (this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate) || this.isNullOrEmpty(this.tempInventoryItemData.dateContainerOpened)) {
+                let params = {
+                    "businessUnit": this.tempInventoryItemData.businessUnit,
+                    "partNumber":   this.tempInventoryItemData.partNumber
+                };
+                this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
+                    if (result && result.itemMaster) {
+                        let itemMaster = result.itemMaster;
+                        if (itemMaster.shelfLifeDaysWip && itemMaster.shelfLifeDaysWip > 0) {
+                            this.tempshelfLifeDaysWip = itemMaster.shelfLifeDaysWip;
+                            this.tempInventoryItemData.dateContainerOpened = new Date().toLocaleString();
+                            this.tempInventoryItemData.shelfLifeWipExpirationDate = new Date();
+                            this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.shelfLifeWipExpirationDate.getDate() + this.tempshelfLifeDaysWip);
+                            this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
+                            this.isDateContainerOpenedEdit = true;
+                            this.tempInventoryItemData.containerOpened = 'T';
+                        }
+                    }
+                    this.timeout(() => {
+                        $('#inventoryItemNumberOk').focus();
+                    }, 100);
+                });
+            } else {
+                this.timeout(() => {
+                    $('#inventoryItemNumberOk').focus();
+                }, 100);
+            }
+        });
+    }
+
+    prepareLowerLevelTransactionTypeList(allocationStatusRecords) {
+        let lowerLevelTransactionTypeList = [];
+        allocationStatusRecords.forEach(element => {
+            if (this.isInactiveInventoryItemNumber && element.transactionType == 'N') {
+                return;
+            }
+            lowerLevelTransactionTypeList.push(element);
+            if (element.defaultForNewAlloc === 'T') {
+                this.lowerLevelTransactionType = element.allocStatus;
+            }
+        });
+        lowerLevelTransactionTypeList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
+        this.lowerLevelTransactionTypeList = lowerLevelTransactionTypeList;
     }
 
     selectTransactMaterialLotCode () {
@@ -15560,6 +15593,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcWorkOrderMap.set(this.domain.selectedWorkOrderData.workOrder, this.domain.selectedWorkOrderData);
         this.snUpperLevelMap = new Map();
         this.issuedQuantityMap.clear();
+        this.isInactiveInventoryItemNumber = false;
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         this.traceabilityEdited = false;

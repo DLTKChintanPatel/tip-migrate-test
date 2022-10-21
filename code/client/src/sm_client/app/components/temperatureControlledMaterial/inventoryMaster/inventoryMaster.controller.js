@@ -1,4 +1,4 @@
-// LINT_TAG C3ADD98BD4C8A9AC601E07F184E84B1B0E78B0CBFB890A468C91956F86A5E510
+// LINT_TAG 3EE3C306734CF27653918EC4E35A792F13E70B10B0FADD27743A6F5C643E298C
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -815,21 +815,54 @@ class InventoryMasterController extends ComponentController {
             });
     }
 
-    deleteOrReactivateSelectedRecord() {
-        const self = this;
+    deleteOrReactivateSelectedRecord(skipReceiverValidation) {
         let params = {
-            "tcmInventoryPk": this.domain.currentSelectedIM.tcmInventoryPk,
-            "businessUnit":   this.userData.businessUnit,
+            "tcmInventoryPk":         this.domain.currentSelectedIM.tcmInventoryPk,
+            "businessUnit":           this.userData.businessUnit,
+            "risn":                   this.domain.currentSelectedIM.risn,
+            "inventoryItemNumber":    this.domain.currentSelectedIM.inventoryItemNumber,
+            "skipReceiverValidation": skipReceiverValidation,
+            "rStatus":                this.domain.currentSelectedIM.rStatus,
         };
 
-        this.dataService.deleteOrReactivateInventory(params).then(data => {
-            if (data.data.message) {
-                let warningMessage = self.vari[0][data.data.message];
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.yesNoModalMessageList = [
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_RECEIVER_IS_COMPLETE_NEEDS_MANUAL_REMOVE_CONTINUE",
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WILL_BE_REMOVED_CONTINUE",
+        ];
+
+        this.receiveNumberWarnMessages = [
+            ...this.yesNoModalMessageList,
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_LINKED_NC_CANNOT_BE_DELETED",
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED",
+        ];
+
+        this.dataService.deleteOrReactivateInventory(params).then(response => {
+            let data = response.data;
+            if (data.message) {
+                let warningMessage = "";
+                if (this.yesNoModalMessageList.includes(data.message)) {
+                    warningMessage = this.populateWarningMessageReplaceableValues(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
+                        if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.deleteOrReactivateSelectedRecord(true);
+                        }
+                    });
+                } else {
+                    warningMessage = this.populateWarningMessageReplaceableValues(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             } else {
-                self.removeFromGrid();
+                this.removeFromGrid();
             }
         });
+    }
+
+    populateWarningMessageReplaceableValues(message) {
+        let warningMessage = this.getVariMessage(message);
+        if (this.receiveNumberWarnMessages.includes(message)) {
+            warningMessage = warningMessage.replace("%1%", this.domain.currentSelectedIM.receiverNumber);
+        }
+        return warningMessage;
     }
 
     removeFromGrid() {
