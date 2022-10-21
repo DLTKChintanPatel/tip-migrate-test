@@ -1,4 +1,4 @@
-// LINT_TAG FC3C5BB40427FAEDD090AE8A059823ABE44D08356E14B7DFD206EF9F213E4AA6
+// LINT_TAG D910AE0D0AB0663CA17FDE6825F7D3BD31A95766A8FE19477B0A0A3AB3A055E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10947,7 +10947,7 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     private void handleForAutoAssignSerialWarningNotification(StgWorkOrder stgWorkOrder, InterfaceAgentLogDTO logDTO) throws Exception {
-        String message = PropertyUtil.getString("SN_MET_ENDING_SN_THRESHOLD");
+        String message = "Unable to auto assign work order serial numbers because " + PropertyUtil.getString("SN_MET_ENDING_SN_THRESHOLD");
         String uniqueIdentifier = "Part Number: " + stgWorkOrder.getPartNumber() + " Work Order: " + stgWorkOrder.getWorkOrder();
         interfaceAgentNotificationService.handleAgentNotifications(message, uniqueIdentifier, logDTO.getAgentNotifications(), true);
     }
