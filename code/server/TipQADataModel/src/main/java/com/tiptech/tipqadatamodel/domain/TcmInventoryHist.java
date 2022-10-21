@@ -1,4 +1,4 @@
-// LINT_TAG E4E95678D8E4C2763733F5BCDE939CC04B4E5926B9B2B33AE9E4EB63F24FE538
+// LINT_TAG B6FD421B9E6F094AD752329A37FBE7F4EDA4EEAF26E0D98D80084D19AEA11802
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -83,6 +83,7 @@ public class TcmInventoryHist extends DomainBase {
     private String stockRoomLocation;
     private String locationCode;
     private BigDecimal initialContainerQty;
+    private String parentInventoryItemNumber;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -451,7 +452,7 @@ public class TcmInventoryHist extends DomainBase {
     public void setPriorityRating(String priorityRating) {
         this.priorityRating = priorityRating;
     }
-    
+
     public Date getManufactureDate() {
         return manufactureDate;
     }
@@ -514,5 +515,13 @@ public class TcmInventoryHist extends DomainBase {
 
     public void setInitialContainerQty(BigDecimal initialContainerQty) {
         this.initialContainerQty = initialContainerQty;
+    }
+
+    public String getParentInventoryItemNumber() {
+        return parentInventoryItemNumber;
+    }
+
+    public void setParentInventoryItemNumber(String parentInventoryItemNumber) {
+        this.parentInventoryItemNumber = parentInventoryItemNumber;
     }
 }
