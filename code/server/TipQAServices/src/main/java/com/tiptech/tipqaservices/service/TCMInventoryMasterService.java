@@ -1,4 +1,4 @@
-// LINT_TAG A5640B740B08634AF0281C8C2F52C5BB0609B29F1637E2E880A2D76ADFFE4CC0
+// LINT_TAG 7835FE27DCAB4ADA33D40E18D233004D2ECB66B6E2EF9ADBEC2D6845BC9D513A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1038,13 +1038,13 @@ public class TCMInventoryMasterService {
         List<RiTransact> riTransactList = receivingDAO.getRiTransactList(receiverDTO.getRiRecord().getReceiverNum(), receiverDTO.getRiRecord().getBusinessUnit());
         if (!"C".equals(receiverDTO.getRiRecord().getInspStatus()) && !isNull(riTransactList)) {
             for (RiTransact riTransact: riTransactList) {
-                if (!req.getInventoryItemNumber().equals(riTransact.getInventoryItemNumber())) {
-                    continue;
+                if (req.getInventoryItemNumber().equals(riTransact.getInventoryItemNumber())
+                        && "O".equals(riTransact.getAction())) {
+                    riTransact.setInventoryItemNumber(null);
+                    riTransact.setShelfLifeExpire(null);
+                    riTransact.setWhoResp(userInfo.getLoginId());
+                    riTransactDAO.saveRiTransact(riTransact);
                 }
-                riTransact.setInventoryItemNumber(null);
-                riTransact.setShelfLifeExpire(null);
-                riTransact.setWhoResp(userInfo.getLoginId());
-                riTransactDAO.saveRiTransact(riTransact);
             }
 
             if (riTransactList.size() == 1 ) {
@@ -1054,13 +1054,14 @@ public class TCMInventoryMasterService {
                     riTransact.setWhoResp(userInfo.getLoginId());
                     riTransactDAO.saveRiTransact(riTransact);
                 }
-            } else if (riTransactList.size() > 1) {
-                // The Inventory Item Number would be unique and it would only exist on one row, even if other rows exist.
-                RiTransact riTransact = riTransactList.stream()
+            } else if (riTransactList.size() > 1 && isNullorEmpty(receiverDTO.getRiRecord().getTraceFromHost())) {
+                List<RiTransact> riTransactlistForCurrentInventory = riTransactList.stream()
                         .filter(item -> req.getInventoryItemNumber().equals(item.getInventoryItemNumber()))
-                        .toList()
-                        .get(0);
-                if (!isNull(riTransact)) {
+                        .toList();
+
+                if (!isNull(riTransactlistForCurrentInventory) && riTransactlistForCurrentInventory.size() > 0) {
+                    // The Inventory Item Number would be unique and it would only exist on one row, even if other rows exist.
+                    RiTransact riTransact = riTransactlistForCurrentInventory.get(0);
                     riTransact.setRStatus("I");
                     riTransact.setWhoResp(userInfo.getLoginId());
                     riTransactDAO.saveRiTransact(riTransact);
