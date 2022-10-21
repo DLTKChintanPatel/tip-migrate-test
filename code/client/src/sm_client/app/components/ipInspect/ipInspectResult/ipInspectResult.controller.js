@@ -2232,15 +2232,15 @@ class IpInspectResultController extends IpInspectController {
         if (this.domain.inspectDetails &&
             this.domain.inspectDetails.ipTypeObj &&
             this.domain.inspectDetails.ipTypeObj.warnIpCantComplete === 'T') {
-            if (!this.completionValidations(true)) {
-                this.messageDialogBoxService.show(this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        return;
+                if(!this.completionValidations()) {
+                    this.messageDialogBoxService.show(this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            return;
+                        });
                     });
-                });
-            } else {
-                this.continueNcCreate();
-            }
+                } else {
+                    this.continueNcCreate();
+                }
         } else {
             this.continueNcCreate();
         }
@@ -3599,7 +3599,7 @@ class IpInspectResultController extends IpInspectController {
         let returnVal = true;
         if (this.domain.lockedByOther) {
             returnVal = false;
-        } else if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType != 'E' ) {
+        } else if ( this.domain.IPAccess !== 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
             returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) && !this.domain.ncHoldStatusWorkflow;

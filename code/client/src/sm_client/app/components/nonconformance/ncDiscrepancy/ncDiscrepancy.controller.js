@@ -1,4 +1,4 @@
-// LINT_TAG 269129B85DC795738CBB5E4753F572EC46ACA6190C5492E48FB23711103FB46E
+// LINT_TAG FE5A2B84BDA35D24E777BA5598654F72B1696B275FDB8B080B7D7E03E8554B55
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11,8 +11,8 @@ import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindF
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ncDiscrepancyController extends NonconformanceController {
-    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
-        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService  );
+    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
+        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain  );
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
         this.domain = nonconformancedomain;
