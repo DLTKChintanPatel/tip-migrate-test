@@ -1,4 +1,4 @@
-// LINT_TAG DFCC5088EE105F5CC5E9C0DCCCF4B2AB3CD3820C5653B0BFE63A0654918276
+// LINT_TAG 351448B814AEFE1F16BA5A38EB471D8431DBEB48C604845DA549DCEE72666F74
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -499,7 +499,6 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public BaseDTO deleteOrReactivateInventory(long tcmInventoryPk) {
         BaseDTO response = new BaseDTO();
-//        return response;
         Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -1222,6 +1221,7 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         
         sql.append("        WHERE IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND TCM_INVENTORY.R_STATUS = 'A'");
         sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
                 "FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
         
@@ -1449,6 +1449,7 @@ public class TcmInventoryDAO extends BaseDAO{
         String workOrder = req.getWorkOrder();
         String receiverNumber = req.getReceiverNumber();
         String partNumber = req.getPartNumber();
+        String rStatus = req.getrStatus();
         StringBuilder sql = new StringBuilder(4096);
 
         sql.append("  SELECT \n");
@@ -1488,6 +1489,9 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(partNumber)) {
             sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
         }
+        if(!isNullOrEmpty(rStatus)) {
+            sql.append(("AND TCM_INVENTORY.R_STATUS = :rStatus "));
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1522,6 +1526,9 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         if (!isNullOrEmpty(partNumber)) {
             query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullOrEmpty(rStatus)){
+            query.setParameter("rStatus", rStatus);
         }
 
 
@@ -1567,6 +1574,7 @@ public class TcmInventoryDAO extends BaseDAO{
         String workOrder = req.getWorkOrder();
         String receiverNumber = req.getReceiverNumber();
         String partNumber = req.getPartNumber();
+        String rStatus = req.getrStatus();
         StringBuilder sql = new StringBuilder(4096);
 
         sql.append("  SELECT \n");
@@ -1605,6 +1613,9 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(partNumber)) {
             sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
         }
+        if(!isNullOrEmpty(rStatus)) {
+            sql.append(("AND TCM_INVENTORY.R_STATUS = :rStatus "));
+        }
         sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE"));
 
 
@@ -1641,6 +1652,9 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         if (!isNullOrEmpty(partNumber)) {
             query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullOrEmpty(rStatus)){
+            query.setParameter("rStatus", rStatus);
         }
 
 
