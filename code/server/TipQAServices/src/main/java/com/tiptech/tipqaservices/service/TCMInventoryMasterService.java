@@ -1,4 +1,4 @@
-// LINT_TAG A98E73D4E6066A26D7C36FE9561178DBD5A91027FA6D401C5EB026AA06655DE
+// LINT_TAG A5640B740B08634AF0281C8C2F52C5BB0609B29F1637E2E880A2D76ADFFE4CC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,6 +80,7 @@ import com.tiptech.tipqadatamodel.dto.MaterialInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialLabel;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
@@ -125,6 +126,7 @@ import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideResponseListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
@@ -184,6 +186,7 @@ import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.lang.Long.max;
 import static java.util.Objects.isNull;
 
@@ -321,6 +324,9 @@ public class TCMInventoryMasterService {
     @Autowired
     private ShopFloorService shopFloorService;
 
+    @Autowired
+    private ReceivingInspectionService receivingInspectionService;
+
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -370,7 +376,7 @@ public class TCMInventoryMasterService {
         setDefaultValuesForNewInventory(inventory, businessUnit, currentDate, businessUnitList);
         populatePartRelatedFieldsForInventory(inventory, partNumber, businessUnitList);
         inventory.setWorkOrder(workOrder);
-        if(StringHelper.isNullorEmpty(lotCode)) {
+        if(isNullorEmpty(lotCode)) {
             lotCode = workOrder;
         }
         inventory.setLotCode(lotCode);
@@ -554,7 +560,7 @@ public class TCMInventoryMasterService {
         String currentLoggedInUser = utilService.getCurrentLoginId();
         TcmInventory reqInventory = req.getInventory();
 
-        if(req.isFromAPI() && StringHelper.isNullorEmpty(reqInventory.getStockRoomLocation())) {
+        if(req.isFromAPI() && isNullorEmpty(reqInventory.getStockRoomLocation())) {
             ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(
                     req.getBusinessUnit()), req.getBusinessUnit());
             reqInventory.setStockRoomLocation(imSetup.getStockRoomLocation());
@@ -571,17 +577,17 @@ public class TCMInventoryMasterService {
         String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision" };
         PropertyHelper.copyProperties(reqInventory, inventory, exclude);
 
-        if (StringHelper.isNullorEmpty(inventory.getContainerOpened())) {
+        if (isNullorEmpty(inventory.getContainerOpened())) {
             inventory.setContainerOpened("F");
         }
 
-        if (StringHelper.isNullorEmpty(inventory.getMslLevel())) {
+        if (isNullorEmpty(inventory.getMslLevel())) {
             inventory.setMslLevel("1");
         }
 
         if(req.isIsNew()){
             this.checkRiRelatedInfo(session, response, inventory);
-            if(!StringHelper.isNullorEmpty(response.getMessage())){
+            if(!isNullorEmpty(response.getMessage())){
                 return response;
             }
         }
@@ -721,7 +727,7 @@ public class TCMInventoryMasterService {
     }
 
     private void checkRiRelatedInfo(Session session, TCMInventorySaveOrUpdateResponseDTO response, TcmInventory tcmInventory){
-        if(!StringHelper.isNullorEmpty(tcmInventory.getReceiverNumber())){
+        if(!isNullorEmpty(tcmInventory.getReceiverNumber())){
             List<String> buList = businessUnitService.getBusinessUnitList(session, tcmInventory.getBusinessUnit());
             RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(session, tcmInventory.getReceiverNumber(), tcmInventory.getBusinessUnit(), "A");
             if(!isNull(riRecord)){
@@ -736,14 +742,14 @@ public class TCMInventoryMasterService {
                         response.setLname(acIds.getLastname());
                     }
                 }
-                if(StringHelper.isNullorEmpty(response.getMessage())){
+                if(isNullorEmpty(response.getMessage())){
                     List<RiTransact> transList = riTransactDAO.getRiTransactByReceiver(riRecord.getBusinessUnit(), tcmInventory.getReceiverNumber());
                     BigDecimal transQty = BigDecimal.ZERO;
                     for(RiTransact trans : transList) {
                         transQty = transQty.add(trans.getQtySn());
                     }
                     List<String> traceFromHost = new ArrayList<>();
-                    if (!StringHelper.isNullorEmpty(riRecord.getTraceFromHost())) {
+                    if (!isNullorEmpty(riRecord.getTraceFromHost())) {
                         traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
                     }
                     boolean fromHost =  "T".equals(riRecord.getFromHost()) && traceFromHost.contains("LOT");
@@ -756,7 +762,7 @@ public class TCMInventoryMasterService {
                         rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber());
                         if(rTrans.size() > 0) {
                             RiTransact rTran = rTrans.get(0);
-                            if(!StringHelper.isNullorEmpty(rTran.getInventoryItemNumber()) && (rTran.getQtySn().compareTo(BigDecimal.ONE) == 0 || riRecord.getLotQty().compareTo(transQty) == -1)) {
+                            if(!isNullorEmpty(rTran.getInventoryItemNumber()) && (rTran.getQtySn().compareTo(BigDecimal.ONE) == 0 || riRecord.getLotQty().compareTo(transQty) == -1)) {
                                 invalidForRIFromHost = true;
                             }
                         } else {
@@ -775,7 +781,7 @@ public class TCMInventoryMasterService {
     
     public void performRiRelatedUpdates(Session session, TCMInventorySaveOrUpdateResponseDTO response, TcmInventory tcmInventory, boolean isNew, boolean updateQtySn) throws Exception, Throwable{
         boolean firstInventoryNumber = false;
-        if(!StringHelper.isNullorEmpty(tcmInventory.getReceiverNumber())){
+        if(!isNullorEmpty(tcmInventory.getReceiverNumber())){
 //            List<String> buList = businessUnitService.getBusinessUnitList(tcmInventory.getBusinessUnit());
             RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(session, tcmInventory.getReceiverNumber(), tcmInventory.getBusinessUnit(), "A");
             if(!isNull(riRecord)){
@@ -785,7 +791,7 @@ public class TCMInventoryMasterService {
                 }
                 else{
                      List<String> traceFromHost = new ArrayList<>();
-                     if (!StringHelper.isNullorEmpty(riRecord.getTraceFromHost())) {
+                     if (!isNullorEmpty(riRecord.getTraceFromHost())) {
                          traceFromHost = Arrays.asList(riRecord.getTraceFromHost().split(","));
                      }
                      boolean fromHost =  "T".equals(riRecord.getFromHost()) && traceFromHost.contains("LOT");
@@ -873,7 +879,7 @@ public class TCMInventoryMasterService {
         riTransList.addAll(riTransList1);
         if(riTransList.size() > 0 && fromHost) {
             RiTransact riTransact = riTransList.get(0);
-            if(StringHelper.isNullorEmpty(riTransact.getInventoryItemNumber())) {
+            if(isNullorEmpty(riTransact.getInventoryItemNumber())) {
                 return true;
             }
         }
@@ -978,12 +984,89 @@ public class TCMInventoryMasterService {
 
     public BaseDTO deleteOrReactivateInventory(TCMInventoryDeleteOrReactivateRequestDTO req) throws Exception {
         MaterialAllocationDTO matAlloc = tcmInventoryDAO.getMaterialAllocationByInventoryItemNumber(req.getTcmInventoryPk());
-        
+
         if(matAlloc != null) {
             throw new TIPException("INVENTORY_RECORD_CAN_NOT_BE_DELETED_AS_ONE_OR_MORE_MATERIAL_ALLOCATION_EXIST");
         }
-        
+
+        if (!isNull(req.getRisn()) && "A".equals(req.getrStatus())) {
+            this.validateUpdateReceiverWhenDeletingInventory(req);
+        }
+
         return tcmInventoryDAO.deleteOrReactivateInventory(req.getTcmInventoryPk());
+    }
+
+    public void validateUpdateReceiverWhenDeletingInventory(TCMInventoryDeleteOrReactivateRequestDTO req) throws Exception {
+        RIIdentificationRequestDTO requestDTO = new RIIdentificationRequestDTO();
+        requestDTO.setRisn(req.getRisn());
+        requestDTO.setBusinessUnit(req.getBusinessUnit());
+
+        RIIdentificationRecordDTO receiverDTO = receivingInspectionService.getRiIdentificationRecord(requestDTO);
+        if (isNull(receiverDTO.getTransactList())) {
+            return;
+        }
+
+        List<RiTransactDTO> transactDTOListForInventory = receiverDTO.getTransactList().stream()
+                .filter(item -> req.getInventoryItemNumber().equals(item.getInventoryItemNumber()))
+                .toList();
+        if (isNull(transactDTOListForInventory)) {
+            return;
+        }
+
+        if (transactDTOListForInventory.size() > 0 && (isNull(req.getSkipReceiverValidation()) || !req.getSkipReceiverValidation())) {
+            if ("C".equals(receiverDTO.getRiRecord().getInspStatus())) {
+                throw new TIPException("INVENTORY_ITEM_NUMBER_ASSOCIATED_RECEIVER_IS_COMPLETE_NEEDS_MANUAL_REMOVE_CONTINUE");
+            } else {
+                throw new TIPException("INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WILL_BE_REMOVED_CONTINUE");
+            }
+        }
+
+        List<RiTransactDTO> transactDTOListForInventoryWithNc = transactDTOListForInventory.stream()
+                .filter(item -> !isNull(item.getNcnumber()))
+                .toList();
+        if (!isNull(transactDTOListForInventoryWithNc) && transactDTOListForInventoryWithNc.size() > 0) {
+            throw new TIPException("INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_LINKED_NC_CANNOT_BE_DELETED");
+        }
+
+        List<RiTransactDTO> transactDTOListForInventoryWithNotOpenAction = transactDTOListForInventory.stream()
+                .filter(item -> !"O".equals(item.getAction()))
+                .toList();
+        if (!isNull(transactDTOListForInventoryWithNotOpenAction) && transactDTOListForInventoryWithNotOpenAction.size() > 0) {
+            throw new TIPException("INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED");
+        }
+
+        List<RiTransact> riTransactList = receivingDAO.getRiTransactList(receiverDTO.getRiRecord().getReceiverNum(), receiverDTO.getRiRecord().getBusinessUnit());
+        if (!"C".equals(receiverDTO.getRiRecord().getInspStatus()) && !isNull(riTransactList)) {
+            for (RiTransact riTransact: riTransactList) {
+                if (!req.getInventoryItemNumber().equals(riTransact.getInventoryItemNumber())) {
+                    continue;
+                }
+                riTransact.setInventoryItemNumber(null);
+                riTransact.setShelfLifeExpire(null);
+                riTransact.setWhoResp(userInfo.getLoginId());
+                riTransactDAO.saveRiTransact(riTransact);
+            }
+
+            if (riTransactList.size() == 1 ) {
+                if (isNullorEmpty(receiverDTO.getRiRecord().getTraceFromHost())) {
+                    RiTransact riTransact = riTransactList.get(0);
+                    riTransact.setLotCode(null);
+                    riTransact.setWhoResp(userInfo.getLoginId());
+                    riTransactDAO.saveRiTransact(riTransact);
+                }
+            } else if (riTransactList.size() > 1) {
+                // The Inventory Item Number would be unique and it would only exist on one row, even if other rows exist.
+                RiTransact riTransact = riTransactList.stream()
+                        .filter(item -> req.getInventoryItemNumber().equals(item.getInventoryItemNumber()))
+                        .toList()
+                        .get(0);
+                if (!isNull(riTransact)) {
+                    riTransact.setRStatus("I");
+                    riTransact.setWhoResp(userInfo.getLoginId());
+                    riTransactDAO.saveRiTransact(riTransact);
+                }
+            }
+        }
     }
 
     public boolean validatePoData(TCMInventoryPoValidationDTO req) {
@@ -1026,7 +1109,7 @@ public class TCMInventoryMasterService {
         ImSetup imSetup = getImSetup(request);
         if("T".equals(imSetup.getMatlAllocProjectValidate())){
             GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(workOrder.getPartNumber(), businessUnitList);
-            if (itemMasterExt != null && !"T".equals(itemMasterExt.getSuppressMatAllocToHost()) && !StringHelper.isNullorEmpty(workOrder.getProject()) && !validateProject(workOrder, inventory, businessUnitList)) {
+            if (itemMasterExt != null && !"T".equals(itemMasterExt.getSuppressMatAllocToHost()) && !isNullorEmpty(workOrder.getProject()) && !validateProject(workOrder, inventory, businessUnitList)) {
                 throw new TIPException("MATERIAL_PROJECT_VALIDATION_FAILED");
             }
         }
@@ -1382,7 +1465,7 @@ public class TCMInventoryMasterService {
                             .findFirst()
                             .orElse(null);
                     if(expirSupOverride != null) {
-                        if(!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
+                        if(!isNullorEmpty(expirSupOverride.getComments())) {
                             long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), 0L);
                             expirSupOverride.setOverrideMtsn(mtsn);
                         }
@@ -1405,7 +1488,7 @@ public class TCMInventoryMasterService {
                 throw new TIPException("RECORD_NOT_FOUND");
             }
             tcmInventoryDAO.deleteObject(materialAllocation);
-        } else if(!StringHelper.isNullorEmpty(request.getWorkOrder())) {
+        } else if(!isNullorEmpty(request.getWorkOrder())) {
             List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
             tcmInventoryDAO.deleteObjects(materialAllocations);
         } 
@@ -1422,7 +1505,7 @@ public class TCMInventoryMasterService {
             inventory.setShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
         }
 
-        if(!StringHelper.isNullorEmpty(req.getNewInvnStatus())) {
+        if(!isNullorEmpty(req.getNewInvnStatus())) {
             inventory.setInventoryStatus(req.getNewInvnStatus());
         }
 
@@ -1488,7 +1571,7 @@ public class TCMInventoryMasterService {
             inventory.setRequalificationPerformed(inventory.getRequalificationPerformed() + 1);
             inventory.setDateRevised(dateUtils.getCurrentUTCDate());
             inventory.setLifeLimitExpDate(request.getRequalificationRecord().getNewLifeLimitExpDate());
-            if(!StringHelper.isNullorEmpty(request.getCommentText())){
+            if(!isNullorEmpty(request.getCommentText())){
                 String existingMemoText = "";
                 if(inventory.getCommentMtsn() > 0){
                     MemoRequestDTO memoReq = new MemoRequestDTO();
@@ -1653,7 +1736,7 @@ public class TCMInventoryMasterService {
                         .findFirst()
                         .orElse(null);
                 if(expirSupOverride != null) {
-                    if(!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
+                    if(!isNullorEmpty(expirSupOverride.getComments())) {
                         long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), 0L);
                         expirSupOverride.setOverrideMtsn(mtsn);
                     }
@@ -1719,7 +1802,7 @@ public class TCMInventoryMasterService {
                             .findFirst()
                             .orElse(null);
                     if(expirSupOverride != null) {
-                        if(!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
+                        if(!isNullorEmpty(expirSupOverride.getComments())) {
                             long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), 0L);
                             expirSupOverride.setOverrideMtsn(mtsn);
                         }
@@ -1883,10 +1966,10 @@ public class TCMInventoryMasterService {
         String accumulatedTime = "-";
         String roomLifeMinutes = "-";
         String mathandlingLifeMinutes = "-";
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+        if (!isNullorEmpty(request.getPartNumber())) {
             GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(request.getPartNumber(), businessUnitList);
             if (itemMasterExt != null) {
-                if (!isNull(itemMasterExt.getRoomLifeMinutes()) && !StringHelper.isNullorEmpty(request.getRemainingRoomMinutes())) {
+                if (!isNull(itemMasterExt.getRoomLifeMinutes()) && !isNullorEmpty(request.getRemainingRoomMinutes())) {
                     Long remainingRoomMinutes = Long.valueOf(request.getRemainingRoomMinutes());
                     Long accumulatedTimeInLong = (itemMasterExt.getRoomLifeMinutes().longValue()) - remainingRoomMinutes;
                     accumulatedTime = accumulatedTimeInLong.toString() + "minutes(" + Double.toString(Math.round((accumulatedTimeInLong/60) * 10) / 10.0) + "hours)";
@@ -1908,14 +1991,14 @@ public class TCMInventoryMasterService {
     
     public void fillReceiverRelatedvalues(MaterialLabel label, TcmLabelDTO request, List<String> businessUnitList) {
         String poNumber = "-";
-        if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
+        if (!isNullorEmpty(request.getPoNumber())) {
             poNumber = request.getPoNumber() + "/" + request.getPoLineNumber();
         }
         label.setPoNumber(poNumber);
 
-        label.setReceiverNumber(StringHelper.isNullorEmpty(request.getReceiverNumber()) ? "-" : request.getReceiverNumber());
+        label.setReceiverNumber(isNullorEmpty(request.getReceiverNumber()) ? "-" : request.getReceiverNumber());
         String dateOfReceipt = "-";
-        if (!StringHelper.isNullorEmpty(request.getReceiverNumber())) {
+        if (!isNullorEmpty(request.getReceiverNumber())) {
             RiRecord receiver = receivingDAO.getRiRecordByReceiverNumber(request.getReceiverNumber(), businessUnitList);
             if(receiver != null && receiver.getDateRec() != null) {
                 DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
@@ -1931,7 +2014,7 @@ public class TCMInventoryMasterService {
         String transactionSN = "-";
         String comment = "-";
         String dateReceiverCompleted = "-";
-        if (!StringHelper.isNullorEmpty(request.getInventoryItemNumber())) {
+        if (!isNullorEmpty(request.getInventoryItemNumber())) {
             TcmInventory tcmInventory = tcmInventoryDAO.getInventoryByItemNumber(request.getInventoryItemNumber(), request.getPartNumber(), businessUnitList);
             if (tcmInventory != null) {
                 DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
@@ -1939,9 +2022,9 @@ public class TCMInventoryMasterService {
                     dateOfmanufacture = df.format(tcmInventory.getManufactureDate());
                 }
 
-                stockRoomLocation = StringHelper.isNullorEmpty(tcmInventory.getToolNum()) ? "-" : tcmInventory.getToolNum();
+                stockRoomLocation = isNullorEmpty(tcmInventory.getToolNum()) ? "-" : tcmInventory.getToolNum();
                 stockRoomLocation = stockRoomLocation + "/";
-                if (StringHelper.isNullorEmpty(tcmInventory.getStockRoomLocation())) {
+                if (isNullorEmpty(tcmInventory.getStockRoomLocation())) {
                     stockRoomLocation = stockRoomLocation + "-";
                 } else {
                     stockRoomLocation = stockRoomLocation + tcmInventory.getStockRoomLocation();
@@ -1957,7 +2040,7 @@ public class TCMInventoryMasterService {
                 }
 
                 String memoText = getMemoHtmlForTCM(tcmInventory.getCommentMtsn(), request.getBusinessUnit());
-                if (!StringHelper.isNullorEmpty(memoText)) {
+                if (!isNullorEmpty(memoText)) {
                     comment = memoText;
                 }
             }
@@ -1974,26 +2057,26 @@ public class TCMInventoryMasterService {
 
         MaterialLabel label = new MaterialLabel();
 
-        label.setLotCode(StringHelper.isNullorEmpty(request.getSupplierLotCode()) ? "-" : request.getSupplierLotCode());
-        if(StringHelper.isNullorEmpty(request.getSupplier())) {
+        label.setLotCode(isNullorEmpty(request.getSupplierLotCode()) ? "-" : request.getSupplierLotCode());
+        if(isNullorEmpty(request.getSupplier())) {
             label.setManufacturer(request.getBusinessUnit());
         }
         else {
-            if(StringHelper.isNullorEmpty(request.getSiteCode()) || request.getSiteCode().equals(userInfo.getDefaultSiteCode())){
+            if(isNullorEmpty(request.getSiteCode()) || request.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                 label.setManufacturer(request.getSupplier());
             }
             else {
                 label.setManufacturer(request.getSupplier() + "-" + request.getSiteCode());
             }
         }
-        label.setPartNumber(StringHelper.isNullorEmpty(request.getPartNumber()) ? "-" : request.getPartNumber());
-        label.setInventoryItemNumber(StringHelper.isNullorEmpty(request.getInventoryItemNumber()) ? "-" : request.getInventoryItemNumber());
+        label.setPartNumber(isNullorEmpty(request.getPartNumber()) ? "-" : request.getPartNumber());
+        label.setInventoryItemNumber(isNullorEmpty(request.getInventoryItemNumber()) ? "-" : request.getInventoryItemNumber());
         logger.debug("Mat Expiration Date: "+ request.getMaterialExpirationDate());
         Date materialExpirationDate = null;
         Date inventoryDate = null;
         try {
-            materialExpirationDate = StringHelper.isNullorEmpty(request.getMaterialExpirationDate()) == true ? null : new SimpleDateFormat("MM/dd/yyyy").parse(request.getMaterialExpirationDate());
-            inventoryDate = StringHelper.isNullorEmpty(request.getDateOfInventory()) == true ? null : new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(request.getDateOfInventory());
+            materialExpirationDate = isNullorEmpty(request.getMaterialExpirationDate()) == true ? null : new SimpleDateFormat("MM/dd/yyyy").parse(request.getMaterialExpirationDate());
+            inventoryDate = isNullorEmpty(request.getDateOfInventory()) == true ? null : new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(request.getDateOfInventory());
         } catch (ParseException e) {
             e.printStackTrace();
         }
@@ -2005,8 +2088,8 @@ public class TCMInventoryMasterService {
         logger.debug("Inv Date: "+ request.getDateOfInventory());
         String dateOfInventory = ((inventoryDate == null) ? "-" : df.format(inventoryDate));
         label.setDateOfInventory(dateOfInventory);
-        label.setContainer(StringHelper.isNullorEmpty(request.getContainer()) ? "-" : request.getContainer());
-        label.setDescription(StringHelper.isNullorEmpty(request.getDescription()) ? "-" : request.getDescription());
+        label.setContainer(isNullorEmpty(request.getContainer()) ? "-" : request.getContainer());
+        label.setDescription(isNullorEmpty(request.getDescription()) ? "-" : request.getDescription());
         Date printDate = dateUtils.getCurrentUTCDate();
         label.setDate(df.format(getTimeZoneConvertedDate(printDate)));
         label.setRemainingRoomMinutes(request.getRemainingRoomMinutes() != null ? request.getRemainingRoomMinutes() : "-");
@@ -2018,7 +2101,7 @@ public class TCMInventoryMasterService {
         qrCodeString += "EXPIR:" + label.getExpirationDate() + "; ";
         qrCodeString += "R/T S/L:" + label.getRemainingRoomMinutes() + " Min";
         label.setQrCode(qrCodeString);
-        label.setWorkOrder(StringHelper.isNullorEmpty(request.getWorkOrder()) ? "-" : request.getWorkOrder());
+        label.setWorkOrder(isNullorEmpty(request.getWorkOrder()) ? "-" : request.getWorkOrder());
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
@@ -2048,7 +2131,7 @@ public class TCMInventoryMasterService {
             inventory.setShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
         }
 
-        if(!StringHelper.isNullorEmpty(req.getNewInvnStatus())) {
+        if(!isNullorEmpty(req.getNewInvnStatus())) {
             inventory.setInventoryStatus(req.getNewInvnStatus());
         }
 
@@ -2144,7 +2227,7 @@ public class TCMInventoryMasterService {
             if(!isNull(inventory)) {
                 TcmInventoryMassUpdateRespObj respObj = new TcmInventoryMassUpdateRespObj();
                 populateMassUpdateInventoryProperty(inventory, req);
-                if(!StringHelper.isNullorEmpty(req.getMassComments())){
+                if(!isNullorEmpty(req.getMassComments())){
                     String existingMemoText = "";
                     if(inventory.getCommentMtsn() > 0){
                         MemoRequestDTO memoReq = new MemoRequestDTO();
@@ -2370,21 +2453,21 @@ public class TCMInventoryMasterService {
 
         MaterialLabel label = new MaterialLabel();
         MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(request.getTransactionId(), "A".equals(request.getrStatus()), request.getBusinessUnit());
-        label.setLotCode(StringHelper.isNullorEmpty(materialLabelInfo.getLotCode()) ? "-" : materialLabelInfo.getLotCode());
+        label.setLotCode(isNullorEmpty(materialLabelInfo.getLotCode()) ? "-" : materialLabelInfo.getLotCode());
         
-        if(StringHelper.isNullorEmpty(materialLabelInfo.getSupplier())) {
+        if(isNullorEmpty(materialLabelInfo.getSupplier())) {
             label.setManufacturer(request.getBusinessUnit());
         }
         else {
-            if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
+            if(isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                 label.setManufacturer(materialLabelInfo.getSupplier());
             }
             else {
                 label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
             }
         }
-        label.setWorkOrder(StringHelper.isNullorEmpty(materialLabelInfo.getWorkOrder()) ? "-" : materialLabelInfo.getWorkOrder());
-        label.setPartNumber(StringHelper.isNullorEmpty(materialLabelInfo.getPartNumber()) ? "-" : materialLabelInfo.getPartNumber());
+        label.setWorkOrder(isNullorEmpty(materialLabelInfo.getWorkOrder()) ? "-" : materialLabelInfo.getWorkOrder());
+        label.setPartNumber(isNullorEmpty(materialLabelInfo.getPartNumber()) ? "-" : materialLabelInfo.getPartNumber());
         label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if (materialLabelInfo.getExpiresAt() != null){
@@ -2404,8 +2487,8 @@ public class TCMInventoryMasterService {
         else {
             label.setDateOfInventory("-");
         }
-        label.setContainer(StringHelper.isNullorEmpty(materialLabelInfo.getContainerCode()) ? "-" : materialLabelInfo.getContainerCode());
-        label.setDescription(StringHelper.isNullorEmpty(materialLabelInfo.getDescription()) ? "-" : materialLabelInfo.getDescription());
+        label.setContainer(isNullorEmpty(materialLabelInfo.getContainerCode()) ? "-" : materialLabelInfo.getContainerCode());
+        label.setDescription(isNullorEmpty(materialLabelInfo.getDescription()) ? "-" : materialLabelInfo.getDescription());
         Date printDate = dateUtils.getCurrentUTCDate();
         label.setDate(df.format(getTimeZoneConvertedDate(printDate)));
         String remainingRoomMinutes = "-";
@@ -2424,12 +2507,12 @@ public class TCMInventoryMasterService {
         label.setQrCode(qrCodeString);
 
         String poNumber = "-";
-        if (!StringHelper.isNullorEmpty(materialLabelInfo.getPoNumber())) {
+        if (!isNullorEmpty(materialLabelInfo.getPoNumber())) {
             poNumber = materialLabelInfo.getPoNumber() + "/" + materialLabelInfo.getPoLineNumber();
         }
         label.setPoNumber(poNumber);
 
-        label.setReceiverNumber(StringHelper.isNullorEmpty(materialLabelInfo.getReceiverNumber()) ? "-" : materialLabelInfo.getReceiverNumber());
+        label.setReceiverNumber(isNullorEmpty(materialLabelInfo.getReceiverNumber()) ? "-" : materialLabelInfo.getReceiverNumber());
 
         df = new SimpleDateFormat("MM/dd/yyyy");
         String dateOfManufacture = "-";
@@ -2455,9 +2538,9 @@ public class TCMInventoryMasterService {
         label.setRoomLifeMinutes(isNull(materialLabelInfo.getRoomLifeMinutes()) ? "-" : materialLabelInfo.getRoomLifeMinutes().toString());
         label.setMaterialHandlingMinutes(isNull(materialLabelInfo.getMaterialHandlingMinutes()) ? "-" : materialLabelInfo.getMaterialHandlingMinutes().toString());
 
-        String stockRoomLocation = StringHelper.isNullorEmpty(materialLabelInfo.getToolNum()) ? "-" : materialLabelInfo.getToolNum();
+        String stockRoomLocation = isNullorEmpty(materialLabelInfo.getToolNum()) ? "-" : materialLabelInfo.getToolNum();
         stockRoomLocation = stockRoomLocation + "/";
-        if (StringHelper.isNullorEmpty(materialLabelInfo.getStockRoomLocation())) {
+        if (isNullorEmpty(materialLabelInfo.getStockRoomLocation())) {
             stockRoomLocation = stockRoomLocation + "-";
         } else {
             stockRoomLocation = stockRoomLocation + materialLabelInfo.getStockRoomLocation();
@@ -2466,7 +2549,7 @@ public class TCMInventoryMasterService {
         
         label.setTransactionSN(isNull(materialLabelInfo.getTransactionSN()) ? "-" : materialLabelInfo.getTransactionSN().toString());
         String comment = getMemoHtmlForTCM(materialLabelInfo.getCommentMtsn(), request.getBusinessUnit());
-        label.setComments(StringHelper.isNullorEmpty(comment) ? "-" : comment);
+        label.setComments(isNullorEmpty(comment) ? "-" : comment);
 
         String dateReceiverCompleted = "-";
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
@@ -2525,11 +2608,11 @@ public class TCMInventoryMasterService {
                 request.getBusinessUnit(), request.getTransactionType(), businessUniList);
         label.setLotCode(materialLabelInfo.getLotCode());
 
-        if(StringHelper.isNullorEmpty(materialLabelInfo.getSupplier())) {
+        if(isNullorEmpty(materialLabelInfo.getSupplier())) {
             label.setManufacturer(request.getBusinessUnit());
         }
         else {
-            if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || 
+            if(isNullorEmpty(materialLabelInfo.getSiteCode()) ||
                     materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                 label.setManufacturer(materialLabelInfo.getSupplier());
             }
@@ -2537,9 +2620,9 @@ public class TCMInventoryMasterService {
                 label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
             }
         }
-        label.setWorkOrder(StringHelper.isNullorEmpty(materialLabelInfo.getWorkOrder()) ? "-" : 
+        label.setWorkOrder(isNullorEmpty(materialLabelInfo.getWorkOrder()) ? "-" :
                 materialLabelInfo.getWorkOrder());
-        label.setPartNumber(StringHelper.isNullorEmpty(materialLabelInfo.getPartNumber()) ? "-" : materialLabelInfo.getPartNumber());
+        label.setPartNumber(isNullorEmpty(materialLabelInfo.getPartNumber()) ? "-" : materialLabelInfo.getPartNumber());
         label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
 
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
@@ -2560,8 +2643,8 @@ public class TCMInventoryMasterService {
         else {
             label.setDateOfInventory("-");
         }
-        label.setContainer(StringHelper.isNullorEmpty(materialLabelInfo.getContainerCode()) ? "-" : materialLabelInfo.getContainerCode());
-        label.setDescription(StringHelper.isNullorEmpty(materialLabelInfo.getDescription()) ? "-" : materialLabelInfo.getDescription());
+        label.setContainer(isNullorEmpty(materialLabelInfo.getContainerCode()) ? "-" : materialLabelInfo.getContainerCode());
+        label.setDescription(isNullorEmpty(materialLabelInfo.getDescription()) ? "-" : materialLabelInfo.getDescription());
         Date printDate = dateUtils.getCurrentUTCDate();
         label.setDate(df.format(getTimeZoneConvertedDate(printDate)));
         String remainingRoomMinutes = "-";
@@ -2579,12 +2662,12 @@ public class TCMInventoryMasterService {
         label.setQrCode(qrCodeString);
         
         String poNumber = "-";
-        if (StringHelper.isNullorEmpty(materialLabelInfo.getPoNumber())) {
+        if (isNullorEmpty(materialLabelInfo.getPoNumber())) {
             poNumber = materialLabelInfo.getPoNumber() + "/" + materialLabelInfo.getPoLineNumber();
         }
         label.setPoNumber(poNumber);
 
-        label.setReceiverNumber(StringHelper.isNullorEmpty(materialLabelInfo.getReceiverNumber()) ? "-" : materialLabelInfo.getReceiverNumber());
+        label.setReceiverNumber(isNullorEmpty(materialLabelInfo.getReceiverNumber()) ? "-" : materialLabelInfo.getReceiverNumber());
 
         df = new SimpleDateFormat("MM/dd/yyyy");
         String dateOfManufacture = "-";
@@ -2610,9 +2693,9 @@ public class TCMInventoryMasterService {
         label.setRoomLifeMinutes(isNull(materialLabelInfo.getRoomLifeMinutes()) ? "-" : materialLabelInfo.getRoomLifeMinutes().toString());
         label.setMaterialHandlingMinutes(isNull(materialLabelInfo.getMaterialHandlingMinutes()) ? "-" : materialLabelInfo.getMaterialHandlingMinutes().toString());
 
-        String stockRoomLocation = StringHelper.isNullorEmpty(materialLabelInfo.getToolNum()) ? "-" : materialLabelInfo.getToolNum();
+        String stockRoomLocation = isNullorEmpty(materialLabelInfo.getToolNum()) ? "-" : materialLabelInfo.getToolNum();
         stockRoomLocation = stockRoomLocation + "/";
-        if (StringHelper.isNullorEmpty(materialLabelInfo.getStockRoomLocation())) {
+        if (isNullorEmpty(materialLabelInfo.getStockRoomLocation())) {
             stockRoomLocation = stockRoomLocation + "-";
         } else {
             stockRoomLocation = stockRoomLocation + materialLabelInfo.getStockRoomLocation();
@@ -2621,7 +2704,7 @@ public class TCMInventoryMasterService {
         label.setTransactionSN(isNull(materialLabelInfo.getTransactionSN()) ? "-" : materialLabelInfo.getTransactionSN().toString());
         
         String comment = getMemoHtmlForTCM(materialLabelInfo.getCommentMtsn(), request.getBusinessUnit());
-        label.setComments(StringHelper.isNullorEmpty(comment) ? "-" : comment);
+        label.setComments(isNullorEmpty(comment) ? "-" : comment);
 
         String dateReceiverCompleted = "-";
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
@@ -2688,7 +2771,8 @@ public class TCMInventoryMasterService {
     public TCMInventoryListDTO getTcmInventoryList(TCMInventoryFindFormQueryRequestDTO req) {
         TCMInventoryListDTO tcmInventoryListDTO = new TCMInventoryListDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getPartNumber(), req.getInventoryItemNumber(), "A");
+        String rStatus = !isNull(req.getDisableRStatusFilter()) && req.getDisableRStatusFilter() ? null: "A";
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getPartNumber(), req.getInventoryItemNumber(), rStatus);
 
         if(!isNull(inventory)){
             List<TcmInventory> inventoryList = new ArrayList<>();
@@ -2721,12 +2805,12 @@ public class TCMInventoryMasterService {
                 List<String> buList = new ArrayList<>();
                 buList.add(inventoryWorkOrderDataDTO.getBusinessUnit());
                 TcmInventory inventory = null;
-                if (!StringHelper.isNullorEmpty(inventoryWorkOrderDataDTO.getWorkOrder()) && !"N/A".equals(inventoryWorkOrderDataDTO.getWorkOrder())) {
+                if (!isNullorEmpty(inventoryWorkOrderDataDTO.getWorkOrder()) && !"N/A".equals(inventoryWorkOrderDataDTO.getWorkOrder())) {
                     GWorkOrders workOrders = workOrderDAO.getGWorkOrder(inventoryWorkOrderDataDTO.getWorkOrder(), inventoryWorkOrderDataDTO.getBusinessUnit());
                     inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, workOrders.getPartNumber(),
                             inventoryWorkOrderDataDTO.getInventoryItemNumber(), null);
                 }
-                if (isNull(inventory) && !StringHelper.isNullorEmpty(inventoryWorkOrderDataDTO.getInventoryItemNumber())) {
+                if (isNull(inventory) && !isNullorEmpty(inventoryWorkOrderDataDTO.getInventoryItemNumber())) {
                     inventory = tcmInventoryDAO.getTCMInventory(buList, inventoryWorkOrderDataDTO.getInventoryItemNumber());
                 }
                 if (inventory != null) {
@@ -2744,7 +2828,7 @@ public class TCMInventoryMasterService {
         ImSetup imSetup = getImSetup(request);
         ValidationType validation = ValidationType.fromString( imSetup.getStockRoomLocationValidate() == null ?
                 "O" : imSetup.getStockRoomLocationValidate());
-        if(validation == ValidationType.Off || ( validation == ValidationType.NullAllow && StringHelper.isNullorEmpty(request.getToolNum()))) {
+        if(validation == ValidationType.Off || ( validation == ValidationType.NullAllow && isNullorEmpty(request.getToolNum()))) {
             return response;
         }
         GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());

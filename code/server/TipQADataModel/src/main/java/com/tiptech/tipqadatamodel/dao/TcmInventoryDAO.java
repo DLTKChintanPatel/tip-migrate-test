@@ -1,4 +1,4 @@
-// LINT_TAG EFABF233A5848A2DF3CFD9DD347495F9307FB2181B064FD6D56617F9B7CA7478
+// LINT_TAG F62A5406D89F6B8BC362448A0011A3DADF2EC2C20FCE17886A756C50CA245F6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -333,6 +333,7 @@ public class TcmInventoryDAO extends BaseDAO{
             if(item[64] != null) {
                 inventory.setRisn(((BigDecimal)item[64]).longValue());
             }
+            inventory.setRisn(isNull(item[64])? 0L: ((BigDecimal)item[64]).longValue());
             if (item[65] != null) {
                 inventory.setWorkOrderQty(BigDecimal.valueOf(((Number) item[65]).longValue()));
             }
@@ -499,6 +500,7 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public BaseDTO deleteOrReactivateInventory(long tcmInventoryPk) {
         BaseDTO response = new BaseDTO();
+//        return response;
         Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
