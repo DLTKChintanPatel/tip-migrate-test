@@ -1,4 +1,4 @@
-// LINT_TAG 7CE5FF05C5AEC39916CBA39FF69D4344E70C4C53ABBE7ADD8B535F74E929740E
+// LINT_TAG 93A9D9217B7C1B5BA8F853F507C9CDBA6B0C54458AE8FD9E2BDB1140D9753935
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -154,6 +154,7 @@ import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPwadminDTO;
 import com.tiptech.tipqaservices.dto.AmReactivateScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmRecordAndDescriptionDTO;
+import com.tiptech.tipqaservices.dto.AmResultCriteriaDTO;
 import com.tiptech.tipqaservices.dto.AmReverseAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReverseAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
@@ -228,6 +229,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -3202,14 +3204,18 @@ public class AuditService {
         critType = "A";
         criteriaAssociationType = "auditTypeCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(auditTypeToCommonCritList, critType, request, amType, criteriaAssociationType));
-        
+        AmResultCriteriaDTO amResultCriteria = new AmResultCriteriaDTO();
+        amResultCriteria.setCommodityToCommonCritList(commodityToCommonCritList);
+        amResultCriteria.setPgrpToCommonCritList(pgrpToCommonCritList);
+        amResultCriteria.setProcessToCommonCritList(processToCommonCritList);
+        amResultCriteria.setAuditTypeToCommonCritList(auditTypeToCommonCritList);
         if ((amResultCriteriaList.isEmpty())) {
             response.setMessage("NO_CRITERIA_EXIST");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         else{
             amResultCriteriaList = removeDuplicatesCriterias(amResultCriteriaList);
-            updateAmResultCriteria(amResultCriteriaList, businessUnits);  //Populate Process Code, Commodity Code, Part Group and Update Criteria Type
+            updateAmResultCriteria(amResultCriteriaList, businessUnits, amResultCriteria);  //Populate Process Code, Commodity Code, Part Group and Update Criteria Type
             if(!request.isIsPreview()){
                 for(AmResult amResult: amResultCriteriaList){
                     this.processDMTemplatesAndUpdateAmResultDTO(amResult, userInfo.getMasterBusinessUnit());
@@ -3248,42 +3254,67 @@ public class AuditService {
         
         return response;
     }
-    private void updateAmResultCriteria( List<AmResult> amResultCriteriaList, List<String> businessUnits){
+    private void updateAmResultCriteria( List<AmResult> amResultCriteriaList, List<String> businessUnits,  AmResultCriteriaDTO amResultCriteria){
+        List<String> criteriaList = new ArrayList<>();
         for(AmResult amResult: amResultCriteriaList){
-            List<AmProcessToCrit> processCodeList = auditDAO.getProcessCodeList(amResult.getCritCode(),businessUnits);
-            List<AmCommToCrit> commodityCodeList  = auditDAO.getCommodityCodeList(amResult.getCritCode(),businessUnits);
-            List<AmPgrpToCrit> partGroupList  = auditDAO.getPartGroupList(amResult.getCritCode(),businessUnits);
-            List<AmAuditToCrit> auditTypeList  = auditDAO.getAuditTypeList(amResult.getCritCode(),businessUnits);
+            criteriaList.add(amResult.getCritCode());
+        }
+        List<AmProcessToCrit> processCodeList = auditDAO.getProcessCodeList( criteriaList, businessUnits );
+        List<AmCommToCrit> commodityCodeList  = auditDAO.getCommodityCodeList( criteriaList, businessUnits );
+        List<AmPgrpToCrit> partGroupList  = auditDAO.getPartGroupList( criteriaList, businessUnits );
+        List<AmAuditToCrit> auditTypeList  = auditDAO.getAuditTypeList( criteriaList, businessUnits );
+
+        for(AmResult amResult: amResultCriteriaList){
             int count = 0;
-            if( processCodeList.size() > 1){
-                amResult.setProcessCode("MULTIPLE");
-                count++;
-            } else if (processCodeList.size() == 1) {
-                amResult.setProcessCode(processCodeList.get(0).getProcessCode());
-                count++;
+            List<AmProcessToCrit> filteredProcessCodeList = processCodeList.stream().filter(item -> item.getCritCode().equals(amResult.getCritCode()))
+                    .collect(Collectors.toList());
+            List<AmCommCrit> filteredPCodeCriteList = amResultCriteria.getProcessToCommonCritList().stream().filter(item -> item.getCritCode().equals(amResult.getCritCode()))
+                    .collect(Collectors.toList());
+            if(!filteredPCodeCriteList.isEmpty()) {
+                if (filteredProcessCodeList.size() > 1) {
+                    amResult.setProcessCode("MULTIPLE");
+                    count++;
+                } else if (filteredProcessCodeList.size() == 1) {
+                    amResult.setProcessCode(filteredProcessCodeList.get(0).getProcessCode());
+                    count++;
+                }
             }
-
-            if(commodityCodeList.size() > 1){
-                amResult.setCommCode("MULTIPLE");
-                count++;
-            } else if (commodityCodeList.size() == 1) {
-                amResult.setCommCode(commodityCodeList.get(0).getCommRefNum());
-                count++;
+            List<AmCommToCrit> filteredCommodityCodeList  = commodityCodeList.stream().filter(item -> item.getCritCode().equals(amResult.getCritCode()))
+                    .collect(Collectors.toList());
+            List<AmCommCrit> filteredCommCodeCriteList = amResultCriteria.getCommodityToCommonCritList().stream().filter(item -> item.getCritCode().equals(amResult.getCritCode()))
+                    .collect(Collectors.toList());
+            if(!filteredCommCodeCriteList.isEmpty()) {
+                if (filteredCommodityCodeList.size() > 1) {
+                    amResult.setCommCode("MULTIPLE");
+                    count++;
+                } else if (filteredCommodityCodeList.size() == 1) {
+                    amResult.setCommCode(filteredCommodityCodeList.get(0).getCommRefNum());
+                    count++;
+                }
             }
-
-            if( partGroupList.size() > 1){
-                amResult.setPartGroup("MULTIPLE");
-                count++;
-            } else if (partGroupList.size() == 1) {
-                amResult.setPartGroup(partGroupList.get(0).getPartGroup());
-                count++;
+            List<AmPgrpToCrit> fileredPartGroupList = partGroupList.stream().filter(item -> item.getCritCode().equals(amResult.getCritCode()))
+                    .collect(Collectors.toList());
+            List<AmCommCrit> filteredPGCriteList = amResultCriteria.getPgrpToCommonCritList().stream().filter(item -> item.getCritCode().equals(amResult.getCritCode()))
+                    .collect(Collectors.toList());
+            if(!filteredPGCriteList.isEmpty()) {
+                if (fileredPartGroupList.size() > 1) {
+                    amResult.setPartGroup("MULTIPLE");
+                    count++;
+                } else if (fileredPartGroupList.size() == 1) {
+                    amResult.setPartGroup(fileredPartGroupList.get(0).getPartGroup());
+                    count++;
+                }
             }
-            if(auditTypeList.size() > 0){
+            List<AmAuditToCrit> filteredAuditTypeList = auditTypeList.stream().filter(item -> item.getCritCode().equals(amResult.getCritCode()))
+                    .collect(Collectors.toList());
+            List<AmCommCrit> filteredAuditTypeCriteList = amResultCriteria.getAuditTypeToCommonCritList().stream().filter(item -> item.getCritCode().equals(amResult.getCritCode()))
+                    .collect(Collectors.toList());
+            if(!filteredAuditTypeCriteList.isEmpty() && filteredAuditTypeCriteList.size() > 0){
                 count++;
             }
             if(count > 1){
                 amResult.setCritType("M");
-            } else if(auditTypeList.size() > 1){
+            } else if(!filteredAuditTypeCriteList.isEmpty() && filteredAuditTypeList.size() > 1){
                 amResult.setCritType("M");
             }
         }
