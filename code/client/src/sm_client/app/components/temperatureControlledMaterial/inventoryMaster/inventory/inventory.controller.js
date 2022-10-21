@@ -1,4 +1,4 @@
-// LINT_TAG 4BA429DDBC5FF296E2B722A6B84118AC0DB3E9FBA22AE10436984278A0E9F988
+// LINT_TAG C74C9DF1A9A3F179A7BCADAD340A9ABBFF713B54E7520D7475945E3F0C9EC9BE
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -174,8 +174,8 @@ class inventoryController extends InventoryMasterController {
         return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || this.domain.isScreenReadOnly || this.domain.copyRecordWIP;
     }
 
-    showToolNumAsterisk() {
-        return this.domain.imSetup && this.domain.imSetup.reqToolNum === 'T';
+    assetNumberRequired() {
+        return this.domain.imSetup && (this.domain.imSetup.reqToolNum === 'T' || this.domain.imSetup.toolNumValidate == 'V');
     }
 
     allowShelfLifeExpirationDate() {
@@ -693,7 +693,7 @@ class inventoryController extends InventoryMasterController {
                     let warngMessage = this.getVariMessage("INVALID_NUMERIC_RANGE_MIN").replace('%1%', "0");
                     resolve({ "warningMessage": warngMessage, "data": false, "focusElement": '#initContainerQty' });
                 } else if (!inventory.toolNum) {
-                    if (self.domain.imSetup.reqToolNum === 'T') {
+                    if (self.assetNumberRequired()) {
                         resolve({ "warningMessage": "TOOL_NUM_REQUIRED", "data": false, "focusElement": '#toolNumInput' });
                     } else {
                         resolve({ "data": true });
