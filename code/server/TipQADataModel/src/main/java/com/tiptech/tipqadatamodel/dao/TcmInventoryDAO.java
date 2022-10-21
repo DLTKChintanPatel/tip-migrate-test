@@ -1,4 +1,4 @@
-// LINT_TAG 9AEDF9C9D0E38D349F994F9271EF77F1BF429CBCDC652682F4849850DF86F375
+// LINT_TAG C673035142A0A86C2D9507D24C717A3DBAD2895772EA9C535800C6375DC7104F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1142,7 +1142,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_INVENTORY.LOT_CODE, ");
         sql.append("        TCM_INVENTORY.CONTAINER, ");
         sql.append("        TCM_TRANSACTION.INVENTORY_STATUS, ");
-        sql.append("        TCM_INVENTORY.TOOL_NUM, ");
+        sql.append("        TCM_TRANSACTION.TOOL_NUM, ");
         sql.append("        TCM_INVENTORY.PO_NUMBER, ");
         sql.append("        TCM_INVENTORY.PO_RELEASE_NUM, ");
         sql.append("        TCM_INVENTORY.PO_LINE, ");
