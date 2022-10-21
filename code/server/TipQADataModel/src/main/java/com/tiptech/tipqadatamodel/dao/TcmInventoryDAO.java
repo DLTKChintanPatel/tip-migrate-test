@@ -1,4 +1,4 @@
-// LINT_TAG CDEF98A76F0184BC95246840ED8B1D6A07F9829EAAA587B71061836E71CABF5A
+// LINT_TAG 9AEDF9C9D0E38D349F994F9271EF77F1BF429CBCDC652682F4849850DF86F375
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -147,11 +147,12 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.LOCATION_CODE, \n");
         sql.append("    TCM_INVENTORY.INITIAL_CONTAINER_QTY, \n");
         sql.append("    G_ITEM_MASTER.UNIT_OF_MEASURE, \n");
-        sql.append("    RI_RECORD.PURCHASING_UOM, \n");
+        sql.append("    RI_RECORD.UNIT_OF_MEASURE AS PURCHASING_UOM, \n");
         sql.append("    RI_TRANSACT.QTY_SN, \n");
         sql.append("    RI_RECORD.RISN, \n");
         sql.append("    G_WORK_ORDERS.ORDER_QTY, \n");
-        sql.append("    TCM_INVENTORY.PARENT_INVENTORY_ITEM_NUMBER \n");
+        sql.append("    TCM_INVENTORY.PARENT_INVENTORY_ITEM_NUMBER, \n");
+        sql.append("    RI_RECORD.LOT_QTY \n");
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -340,6 +341,7 @@ public class TcmInventoryDAO extends BaseDAO{
             if (item[66] != null) {
                 inventory.setParentInventoryItemNumber((String) item[66]);
             }
+            inventory.setReceiverQuantity((BigDecimal) item[67]);
             results.add(inventory);
         }
         
