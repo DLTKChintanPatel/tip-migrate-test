@@ -580,6 +580,16 @@ public class SupplierPerformanceBlendService {
                     || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO.equals(poActivity)
                     || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.ACTIVITY_NC.equals(ncActivity);
     }
+
+    private boolean isBlendSupplierMonthActive(SupplierRating blendSupplierRate) {
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE riActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.valueOf(blendSupplierRate.getRiActivity());
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE poActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.valueOf(blendSupplierRate.getPoActivity());
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE ncActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.valueOf(blendSupplierRate.getNcActivity());
+        return EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE.equals(riActivity)
+                || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY.equals(riActivity)
+                || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO.equals(poActivity)
+                || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.ACTIVITY_NC.equals(ncActivity);
+    }
     
     private void calculateBlend(SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
             EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth, List<SupplierRating> supplierBlendRecords
@@ -630,10 +640,10 @@ public class SupplierPerformanceBlendService {
                 for (int i = 0; i < supplierBlendRecords.size() && (ratingMonthsFound < blendMonth.getValue()); i++) {
                     vendorBlend = supplierBlendRecords.get(i);
                     
-                    if ("C".equals(calcByActiveOrCalendar) || isSupplierActive(spSupplierRatingResult)) {
+                    if ("C".equals(calcByActiveOrCalendar) || isBlendSupplierMonthActive(vendorBlend)) {
                         ratingMonthsFound++;
+                        setBlendRate(blendRate, vendorBlend);
                     }
-                    setBlendRate(blendRate, vendorBlend);
                 }
             } 
         }

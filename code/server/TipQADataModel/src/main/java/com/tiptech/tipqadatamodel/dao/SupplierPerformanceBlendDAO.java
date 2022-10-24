@@ -232,7 +232,7 @@ public class SupplierPerformanceBlendDAO {
                 sql.append("  AND VR.O_12_MONTH ").append(filterCriteria.getOverallTwelveMonth());
             }
         }
-        sql.append(" ORDER BY VR.R_YR ASC, VR.R_MNT ASC");
+        sql.append(" ORDER BY VR.R_YR DESC, VR.R_MNT DESC");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
