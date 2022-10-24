@@ -1,4 +1,4 @@
-// LINT_TAG 2EC8147A1E9C469B6B7B30525E607C13A2B46393A25A425C7761DBCEB8DFAD5
+// LINT_TAG 824B741D15F282A8A26646ADEED624F3C58CDC3F4FA3E02C78D1CF457D2155EC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -110,6 +110,7 @@ class MaterialAllocationController extends ComponentController {
     }
 
     openInventoryItemNumberFindForm() {
+        this.findFormQueryInventoryActiveStatus = "A";
         openInventoryItemNumberFindForm(this);
     }
     selectInventoryItemNumberFind(data) {
@@ -541,7 +542,11 @@ class MaterialAllocationController extends ComponentController {
                     }
                 });
             } else {
-                if (!this.submitData.partNumber) {
+                if (this.pnList.length == 0 ) {
+                    this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_ACTIVE_INVENTORY_ITEM_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () =>{
+                        this.currentRecord.inventoryItemNumber = "";
+                    });
+                } else if (!this.submitData.partNumber) {
                     this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_PART_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(res =>{
                         setTimeout(() => {
                             $('#partNumberFld').focus();
