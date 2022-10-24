@@ -1,4 +1,4 @@
-// LINT_TAG C8D5CE901ED7C579F32C224575ABEBF28800DD5D45793B5C63ADBBB0B9BEFEB0
+// LINT_TAG 6A4F9BFCE22FBC2AF3D4B9660F7025454D67BD21F2C3E1981DF9E64AC076F8C7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19484,7 +19484,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableReverseFunction() {
         return this.objectIsEmpty(this.domain.currentOperationInfo) || this.objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord) ||
-            this.objectIsEmpty(this.domain.selectedWorkOrderData) || this.checkWorkOrderCancelled(this.domain.selectedWorkOrderData) ||
+            this.objectIsEmpty(this.domain.selectedWorkOrderData) || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) ||
             this.domain.disableReverseFunction || this.checkingForStatertedOperation() || this.checkingForCompletedOperation() || !this.doesUserHaveSkill();
     }
 
