@@ -1,4 +1,4 @@
-// LINT_TAG 6A4F9BFCE22FBC2AF3D4B9660F7025454D67BD21F2C3E1981DF9E64AC076F8C7
+// LINT_TAG B5B66031A556851C77CD9757640F2C407869FAA0AB3287920D59A0C325E5861D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17141,7 +17141,7 @@ class ShopFloorExecutionController extends ComponentController {
             return validationFailMessage;
         }
 
-        if (rowData.goperationPk != referenceRow.goperationPk) {
+        if (rowData.operationCode != referenceRow.operationCode || rowData.opcodeRevision != referenceRow.opcodeRevision) {
             validationFailMessage =  this.getVariMessage("MORE_THAN_ONE_OPERATION_CODE_IN_GROUP");
             return validationFailMessage;
         }
