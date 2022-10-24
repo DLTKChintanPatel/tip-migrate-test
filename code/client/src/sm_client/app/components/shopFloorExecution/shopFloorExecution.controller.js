@@ -11672,6 +11672,14 @@ class ShopFloorExecutionController extends ComponentController {
         let self = this;
         let currentStepPk = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord ? this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk : 0 : groupManagementInfo.gworkOrderOperStepsPk;
 
+        if(this.objectIsEmpty(groupManagementInfo) && (this.domain.timeLapsePrevCheck == null || this.domain.timeLapsePrevCheck == undefined)) {
+            //clear out work order if data segments exist below -- attempting to improve performance by not calling timelapse warning
+            //if call was already made and no time lapse data segments on work order
+            this.domain.timeLapsePrevCheck = this.domain.selectedWorkOrderData.workOrder;
+        } else if(this.objectIsEmpty(groupManagementInfo) && this.domain.timeLapsePrevCheck == this.domain.selectedWorkOrderData.workOrder) {
+            deferred.resolve();
+            return deferred.promise;
+        }
         var params = {
             "businessUnit":    this.userData.businessUnit,
             "workOrder":       this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
@@ -11683,10 +11691,12 @@ class ShopFloorExecutionController extends ComponentController {
         self.dataService.getTimeLapseWarningData(params).then(data => { //is not a function - Badri
             data = data.data;
             if (data.message) {
+                self.domain.timeLapsePrevCheck = null;
                 self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                 angular.element('#sfeWarningMess').modal('show');
                 deferred.reject();
             } else if (isCompletion && data.nonCompletableTimeLapseOpStepKeys) {
+                self.domain.timeLapsePrevCheck = null;
                 let index;
                 if (fromClockOn) {
                     index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x => x.gworkOrderOperStepsPk === currentStepPk);
@@ -11711,6 +11721,7 @@ class ShopFloorExecutionController extends ComponentController {
                     deferred.resolve();
                 }
             } else if (!isCompletion && data.showTimeLapseWarning) {
+                self.domain.timeLapsePrevCheck = null;
                 self.timeLapseWarningResponseData = data;
                 self.currentTimeLapseWarneBatchIndex = 0;
                 self.isSerialized = self.domain.workOrderSerializable;
