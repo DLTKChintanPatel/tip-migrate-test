@@ -12687,13 +12687,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 this.lowerLevelTransactionTypeList = [];
                 if (result.allocationStatusRecords) {
-                    result.allocationStatusRecords.forEach(element => {
-                        this.lowerLevelTransactionTypeList.push(element);
-                        if (element.defaultForNewAlloc === 'T') {
-                            this.lowerLevelTransactionType = element.allocStatus;
-                        }
-                    });
-                    this.lowerLevelTransactionTypeList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
+                    this.prepareLowerLevelTransactionTypeList(result.allocationStatusRecords);
                 }
             }
         });
@@ -12777,6 +12771,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.clearTransactMaterialLotCodedata();
         this.currentLowerRecord = this.getSelectedRow();
         if (this.currentLowerRecord) {
+            this.populateValuesForInactiveInventory(false);
             if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
@@ -12815,20 +12810,26 @@ class ShopFloorExecutionController extends ComponentController {
     initialDataForTransactMaterialModal() {
         this.workingQty = 0;
         this.totalQuantityIssued = 0;
+        this.sumOfIssuedQuantity = 0;
         let selectedRows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
         selectedRows.forEach(row => {
             this.workingQty += row.ulQuantity;
             this.totalQuantityIssued += row.totalIssuedQuantity;
+            this.sumOfIssuedQuantity += row.issuedQuantity;
         });
         if (this.isTraceableGridPopulatedWithMultipleWorkOrders()) {
             this.totalQtyRequired = this.getTheSumOfOrderQtyForDistinctWOrkOrders(this.getDistinctUlWorkOrdersForTheSelectedTraceableRecord(selectedRows));
         } else {
             this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
         }
-        if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
-            this.transactMaterialModalTransactionQuantity = 0;
+        if (this.isInactiveInventoryItemNumber) {
+            this.transactMaterialModalTransactionQuantity = this.sumOfIssuedQuantity;
         } else {
-            this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
+            if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
+                this.transactMaterialModalTransactionQuantity = 0;
+            } else {
+                this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
+            }
         }
         angular.element("#transactMaterialModal").modal("show");
     }
@@ -13644,56 +13645,96 @@ class ShopFloorExecutionController extends ComponentController {
         this.clearInventoryItemNumberdata();
         if (!this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
             let params = {
-                "inventoryItemNumber": this.selectedInventoryItemNumber,
-                "partNumber":          llPartNumber
+                "inventoryItemNumber":  this.selectedInventoryItemNumber,
+                "partNumber":           llPartNumber,
+                "disableRStatusFilter": true,
             };
+            this.populateValuesForInactiveInventory(false);
             this.dataService.getInventoryList(params).then(result => result.data).then(data => {
                 if (data.inventoryLists && data.inventoryLists.length > 0) {
                     this.tempInventoryItemData = data.inventoryLists[0];
-                    this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
-
-                    this.dataService.getCurrentDBTime().then(result => {
-                        if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(this.tempInventoryItemData.shelfLifeExpirationDate)) {
-                            $("#shelfLifeExpiration").css("color", "red");
-                        }
-
-                        if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
-                            if (new Date(result.data.currentDate) > new Date(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
-                                $("#shelfLifeWIPExpiration").css("color", "red");
+                    if (this.tempInventoryItemData.rStatus == "I") {
+                        let warnMessage = this.getVariMessage("INVENTORY_ITEM_NUMBER_INACTIVE_ONLY_NEGATIVE_TRANSACTIONS_ALLOWED");
+                        this.domain.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.populateValuesForInactiveInventory(true);
+                                this.prepareLowerLevelTransactionTypeList(this.lowerLevelTransactionTypeList);
+                                this.continuePrepareTempInventoryItemDataOnBlur();
+                            } else {
+                                this.selectedInventoryItemNumber = null;
+                                this.clearInventoryItemNumberdata();
                             }
-                        }
-
-                        if (this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate) || this.isNullOrEmpty(this.tempInventoryItemData.dateContainerOpened)) {
-                            let params = {
-                                "businessUnit": this.tempInventoryItemData.businessUnit,
-                                "partNumber":   this.tempInventoryItemData.partNumber
-                            };
-                            this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
-                                if (result && result.itemMaster) {
-                                    let itemMaster = result.itemMaster;
-                                    if (itemMaster.shelfLifeDaysWip && itemMaster.shelfLifeDaysWip > 0) {
-                                        this.tempshelfLifeDaysWip = itemMaster.shelfLifeDaysWip;
-                                        this.tempInventoryItemData.dateContainerOpened = new Date().toLocaleString();
-                                        this.tempInventoryItemData.shelfLifeWipExpirationDate = new Date();
-                                        this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.shelfLifeWipExpirationDate.getDate() + this.tempshelfLifeDaysWip);
-                                        this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
-                                        this.isDateContainerOpenedEdit = true;
-                                        this.tempInventoryItemData.containerOpened = 'T';
-                                    }
-                                }
-                                this.timeout(() => {
-                                    $('#inventoryItemNumberOk').focus();
-                                }, 100);
-                            });
-                        } else {
-                            this.timeout(() => {
-                                $('#inventoryItemNumberOk').focus();
-                            }, 100);
-                        }
-                    });
+                        });
+                    } else {
+                        this.continuePrepareTempInventoryItemDataOnBlur();
+                    }
                 }
             });
         }
+    }
+
+    populateValuesForInactiveInventory(isInactive) {
+        this.isInactiveInventoryItemNumber = isInactive;
+        this.disableToalQtyToAllocate = isInactive;
+    }
+
+    continuePrepareTempInventoryItemDataOnBlur() {
+        this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
+
+        this.dataService.getCurrentDBTime().then(result => {
+            if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(this.tempInventoryItemData.shelfLifeExpirationDate)) {
+                $("#shelfLifeExpiration").css("color", "red");
+            }
+
+            if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
+                if (new Date(result.data.currentDate) > new Date(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
+                    $("#shelfLifeWIPExpiration").css("color", "red");
+                }
+            }
+
+            if (this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate) || this.isNullOrEmpty(this.tempInventoryItemData.dateContainerOpened)) {
+                let params = {
+                    "businessUnit": this.tempInventoryItemData.businessUnit,
+                    "partNumber":   this.tempInventoryItemData.partNumber
+                };
+                this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
+                    if (result && result.itemMaster) {
+                        let itemMaster = result.itemMaster;
+                        if (itemMaster.shelfLifeDaysWip && itemMaster.shelfLifeDaysWip > 0) {
+                            this.tempshelfLifeDaysWip = itemMaster.shelfLifeDaysWip;
+                            this.tempInventoryItemData.dateContainerOpened = new Date().toLocaleString();
+                            this.tempInventoryItemData.shelfLifeWipExpirationDate = new Date();
+                            this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.shelfLifeWipExpirationDate.getDate() + this.tempshelfLifeDaysWip);
+                            this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
+                            this.isDateContainerOpenedEdit = true;
+                            this.tempInventoryItemData.containerOpened = 'T';
+                        }
+                    }
+                    this.timeout(() => {
+                        $('#inventoryItemNumberOk').focus();
+                    }, 100);
+                });
+            } else {
+                this.timeout(() => {
+                    $('#inventoryItemNumberOk').focus();
+                }, 100);
+            }
+        });
+    }
+
+    prepareLowerLevelTransactionTypeList(allocationStatusRecords) {
+        let lowerLevelTransactionTypeList = [];
+        allocationStatusRecords.forEach(element => {
+            if (this.isInactiveInventoryItemNumber && element.transactionType != 'N') {
+                return;
+            }
+            lowerLevelTransactionTypeList.push(element);
+            if (element.defaultForNewAlloc === 'T') {
+                this.lowerLevelTransactionType = element.allocStatus;
+            }
+        });
+        lowerLevelTransactionTypeList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
+        this.lowerLevelTransactionTypeList = lowerLevelTransactionTypeList;
     }
 
     selectTransactMaterialLotCode () {
@@ -15571,6 +15612,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcWorkOrderMap.set(this.domain.selectedWorkOrderData.workOrder, this.domain.selectedWorkOrderData);
         this.snUpperLevelMap = new Map();
         this.issuedQuantityMap.clear();
+        this.populateValuesForInactiveInventory(false);
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         this.traceabilityEdited = false;

@@ -1,4 +1,4 @@
-// LINT_TAG A2761EC92A6ADE3B21542287C62064F4CA2737F8CB62B34F252BA39E996A539E
+// LINT_TAG A6AD06E4C180774CA24F09D5702E1F5F8364A60B07D7D0689F794BF9FF20663A
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -64,6 +64,7 @@ class InventoryMasterController extends ComponentController {
         this.setAccess();
         this.getActiveStatuses();
         this.getPwAdmin();
+        this.prepareWarningMessageList();
 
         this.qrOpts = {
             "margin": 1,
@@ -71,6 +72,19 @@ class InventoryMasterController extends ComponentController {
 
         this.qrImage = angular.element("#inventorymaster-qrcode")[0];
         this.qrImage.src = "";
+    }
+
+    prepareWarningMessageList() {
+        this.yesNoModalMessageList = [
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_RECEIVER_IS_COMPLETE_NEEDS_MANUAL_REMOVE_CONTINUE",
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WILL_BE_REMOVED_CONTINUE",
+        ];
+
+        this.receiveNumberWarnMessages = [
+            ...this.yesNoModalMessageList,
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_LINKED_NC_CANNOT_BE_DELETED",
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED",
+        ];
     }
 
     disableChangeStatus() {
@@ -127,7 +141,13 @@ class InventoryMasterController extends ComponentController {
     // }
 
     prepParamsForReport() {
-        this.selectedInventoryData = lodash.cloneDeep(this.domain.curretnlySelectedInventoryMasterRows);
+        this.selectedInventoryData = [];
+        if (!this.$state.current.name.includes('inventorymasterlist')) {
+            let currentInventoryMasterRecord = lodash.cloneDeep(this.domain.currentSelectedIM);
+            this.selectedInventoryData.push(currentInventoryMasterRecord);
+        } else {
+            this.selectedInventoryData = lodash.cloneDeep(this.domain.curretnlySelectedInventoryMasterRows);
+        }
         let selectedInventorySize = lodash.size(this.selectedInventoryData);
         let inventoryList = [];
         for (let inventoryItem = 0; inventoryItem < selectedInventorySize; inventoryItem++) {
@@ -815,21 +835,43 @@ class InventoryMasterController extends ComponentController {
             });
     }
 
-    deleteOrReactivateSelectedRecord() {
-        const self = this;
+    deleteOrReactivateSelectedRecord(skipReceiverValidation) {
         let params = {
-            "tcmInventoryPk": this.domain.currentSelectedIM.tcmInventoryPk,
-            "businessUnit":   this.userData.businessUnit,
+            "tcmInventoryPk":         this.domain.currentSelectedIM.tcmInventoryPk,
+            "businessUnit":           this.userData.businessUnit,
+            "risn":                   this.domain.currentSelectedIM.risn,
+            "inventoryItemNumber":    this.domain.currentSelectedIM.inventoryItemNumber,
+            "skipReceiverValidation": skipReceiverValidation,
+            "rStatus":                this.domain.currentSelectedIM.rStatus,
         };
 
-        this.dataService.deleteOrReactivateInventory(params).then(data => {
-            if (data.data.message) {
-                let warningMessage = self.vari[0][data.data.message];
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.dataService.deleteOrReactivateInventory(params).then(response => {
+            let data = response.data;
+            if (data.message) {
+                let warningMessage = "";
+                if (this.yesNoModalMessageList.includes(data.message)) {
+                    warningMessage = this.populateWarningMessageReplaceableValues(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
+                        if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.deleteOrReactivateSelectedRecord(true);
+                        }
+                    });
+                } else {
+                    warningMessage = this.populateWarningMessageReplaceableValues(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             } else {
-                self.removeFromGrid();
+                this.removeFromGrid();
             }
         });
+    }
+
+    populateWarningMessageReplaceableValues(message) {
+        let warningMessage = this.getVariMessage(message);
+        if (this.receiveNumberWarnMessages.includes(message)) {
+            warningMessage = warningMessage.replace("%1%", this.domain.currentSelectedIM.receiverNumber);
+        }
+        return warningMessage;
     }
 
     removeFromGrid() {
