@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 10/14/2022
+       date: 10/13/2022
    versions: 10.0.0.17
       issue: TWJ-6421
        desc: Populate "Process Code", "Part Group", "Commodity Code" and Update Criteria Type for existing record in AM_RESULT and AM_RESULT_HIST table.
@@ -28,12 +28,7 @@ DECLARE @CriteriaType NVARCHAR(10);
 DECLARE @MaxRevHist int 
 SET @Counter = 0;
 DECLARE @MaxRev int
-DECLARE @CriteCount int
-DECLARE @Amsn int
-DECLARE @CriteCountAT int
-DECLARE @CriteCountPROC int
-DECLARE @CriteCountCOM int
-DECLARE @CriteCountPG int
+DECLARE @Amsn_val int
 DECLARE @AuditType NVARCHAR(10);
 select @filename = 'm221014b'
 
@@ -58,58 +53,50 @@ Begin
 
 			OPEN @AmResultCursor 
 			FETCH NEXT FROM @AmResultCursor 
-			INTO @AmResultPk, @CritCode, @CritType, @BusinessUnit, @Amsn
+			INTO @AmResultPk, @CritCode, @CritType, @BusinessUnit, @Amsn_val
 
 			WHILE @@FETCH_STATUS = 0
 			BEGIN
 				BEGIN
 				set @Counter = 0;
-				select @MaxRev = MAX(BUSINESS_UNIT_REV)  from G_BUSINESS_UNIT where BUSINESS_UNIT = @BusinessUnit;
-				select @ParentBu = PARENT_BU from G_BUSINESS_UNIT where BUSINESS_UNIT = @BusinessUnit and BUSINESS_UNIT_REV = @MaxRev;
 				
-				select @CriteCountPROC = count(*) from AM_AUDIT_TO_PROC  where AMSN = @Amsn AND BUSINESS_UNIT = @BusinessUnit
-				                      AND PROCESS_CODE IN ( SELECT PROCESS_CODE from AM_PROCESS_TO_CRIT  WHERE BUSINESS_UNIT = @BusinessUnit AND CRIT_CODE = @CritCode );
-				IF @CriteCountPROC > 0
+				select @ProcessCount = COUNT(*) from AM_PROCESS_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT = @BusinessUnit and 
+				                           PROCESS_CODE IN ( select PROCESS_CODE from AM_AUDIT_TO_PROC where AMSN = @Amsn_val and BUSINESS_UNIT = @BusinessUnit);
+				IF  @ProcessCount > 1
 				BEGIN
-					select @processCount = Count(*) from AM_PROCESS_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT IN (@BusinessUnit, @ParentBu);
-					IF  @ProcessCount > 1
-					BEGIN
-						UPDATE AM_RESULT SET PROCESS_CODE = 'MULTIPLE'
-						WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
-						SET @Counter = @Counter + 1;
-					END;
-					ELSE IF @ProcessCount = 1
-					BEGIN
-						select @processCode = PROCESS_CODE from AM_PROCESS_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT IN (@BusinessUnit, @ParentBu);
-						UPDATE AM_RESULT SET PROCESS_CODE = @processCode
-						WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
-						SET @Counter = @Counter + 1;
-					END;
+					UPDATE AM_RESULT SET PROCESS_CODE = 'MULTIPLE'
+					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
+					SET @Counter = @Counter + 1;
 				END;
-				ELSE 
+				ELSE IF @ProcessCount = 1
+				BEGIN
+					select @processCode = PROCESS_CODE from AM_PROCESS_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT = @BusinessUnit and 
+				                           PROCESS_CODE IN ( select PROCESS_CODE from AM_AUDIT_TO_PROC where AMSN = @Amsn_val and BUSINESS_UNIT = @BusinessUnit);
+					UPDATE AM_RESULT SET PROCESS_CODE = @processCode
+					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
+					SET @Counter = @Counter + 1;
+				END;
+				ELSE
 				BEGIN
 					UPDATE AM_RESULT SET PROCESS_CODE = NULL
 					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
 				END;
 				
-				select @CriteCountCOM = count(*) from AM_AUDIT_TO_COMM  where AMSN = @Amsn AND BUSINESS_UNIT = @BusinessUnit
-				                      AND COMM_REF_NUM IN ( SELECT COMM_REF_NUM from AM_COMM_TO_CRIT  WHERE BUSINESS_UNIT = @BusinessUnit AND CRIT_CODE = @CritCode );
-				IF @CriteCountCOM > 0
+				select @CommodityCount = COUNT(*) from AM_COMM_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT = @BusinessUnit and 
+				                           COMM_REF_NUM IN ( select COMM_REF_NUM from AM_AUDIT_TO_COMM where AMSN = @Amsn_val and BUSINESS_UNIT = @BusinessUnit);
+				IF  @CommodityCount > 1
 				BEGIN
-					select @CommodityCount = Count(*) from AM_COMM_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT IN (@BusinessUnit, @ParentBu);
-					IF  @CommodityCount > 1
-					BEGIN
-						UPDATE AM_RESULT SET COMM_CODE = 'MULTIPLE'
-						WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
-						SET @Counter = @Counter + 1;
-					END;
-					ELSE IF @CommodityCount = 1
-					BEGIN
-						select @CommCode = COMM_REF_NUM from AM_COMM_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT IN (@BusinessUnit, @ParentBu);
-						UPDATE AM_RESULT SET COMM_CODE = @CommCode
-						WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
-						SET @Counter = @Counter + 1;
-					END;
+					UPDATE AM_RESULT SET COMM_CODE = 'MULTIPLE'
+					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
+					SET @Counter = @Counter + 1;
+				END;
+				ELSE IF @CommodityCount = 1
+				BEGIN
+					select @CommCode = COMM_REF_NUM from AM_COMM_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT = @BusinessUnit and 
+				                           COMM_REF_NUM IN ( select COMM_REF_NUM from AM_AUDIT_TO_COMM where AMSN = @Amsn_val and BUSINESS_UNIT = @BusinessUnit);
+					UPDATE AM_RESULT SET COMM_CODE = @CommCode
+					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
+					SET @Counter = @Counter + 1;
 				END;
 				ELSE 
 				BEGIN
@@ -117,24 +104,21 @@ Begin
 					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
 				END;
 				
-				select @CriteCountPG = count(*) from AM_AUDIT_TO_PGRP  where AMSN = @Amsn AND BUSINESS_UNIT = @BusinessUnit
-				                      AND PART_GROUP IN ( SELECT PART_GROUP from AM_PGRP_TO_CRIT  WHERE BUSINESS_UNIT = @BusinessUnit AND CRIT_CODE = @CritCode );
-				IF @CriteCountPG > 0
+				select @PartGroupCount = COUNT(*) from AM_PGRP_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT = @BusinessUnit and 
+				                           PART_GROUP IN ( select PART_GROUP from AM_AUDIT_TO_PGRP where AMSN = @Amsn_val and BUSINESS_UNIT = @BusinessUnit);
+				IF  @PartGroupCount > 1
 				BEGIN
-					select @PartGroupCount = Count(*) from AM_PGRP_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT IN (@BusinessUnit, @ParentBu);
-					IF  @PartGroupCount > 1
-					BEGIN
-						UPDATE AM_RESULT SET PART_GROUP = 'MULTIPLE'
-						WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
-						SET @Counter = @Counter + 1;
-					END;
-					ELSE IF @PartGroupCount = 1
-					BEGIN
-						select @PartGroup = PART_GROUP from AM_PGRP_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT IN (@BusinessUnit, @ParentBu);
-						UPDATE AM_RESULT SET PART_GROUP = @PartGroup
-						WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
-						SET @Counter = @Counter + 1;
-					END;
+					UPDATE AM_RESULT SET PART_GROUP = 'MULTIPLE'
+					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
+					SET @Counter = @Counter + 1;
+				END;
+				ELSE IF @PartGroupCount = 1
+				BEGIN
+					select @PartGroup = PART_GROUP from AM_PGRP_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT = @BusinessUnit and 
+				                           PART_GROUP IN ( select PART_GROUP from AM_AUDIT_TO_PGRP where AMSN = @Amsn_val and BUSINESS_UNIT = @BusinessUnit);
+					UPDATE AM_RESULT SET PART_GROUP = @PartGroup
+					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
+					SET @Counter = @Counter + 1;
 				END;
 				ELSE 
 				BEGIN
@@ -154,40 +138,36 @@ Begin
 					UPDATE AM_RESULT SET CRIT_TYPE = 'I'
 					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
 				END;
-				select @AuditType =  AUDIT_TYPE from AM_RECORD where AMSN = @Amsn AND BUSINESS_UNIT = @BusinessUnit;
-				SELECT @CriteCountAT = Count(*) from AM_AUDIT_TO_CRIT  WHERE BUSINESS_UNIT = @BusinessUnit AND CRIT_CODE = @CritCode AND AUDIT_TYPE_CODE = @AuditType;
-				select @AuditTypeCount = Count(*) from AM_AUDIT_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT IN (@BusinessUnit, @ParentBu);
-				IF @CriteCountAT > 0
+				select @AuditType =  AUDIT_TYPE from AM_RECORD where AMSN = @Amsn_val AND BUSINESS_UNIT = @BusinessUnit;
+				select @AuditTypeCount = Count(*) from AM_AUDIT_TO_CRIT where CRIT_CODE = @CritCode and BUSINESS_UNIT = @BusinessUnit and AUDIT_TYPE_CODE = @AuditType;
+				IF @AuditTypeCount > 0
 				BEGIN
-					IF @AuditTypeCount > 0
-					BEGIN
-					SET @Counter = @Counter + 1;
-					END;
-				END;
-				IF @Counter > 1 OR (@CriteCountAT > 0 and @AuditTypeCount > 1)
+				SET @Counter = @Counter + 1;
+				END
+				IF @Counter > 1 
 				BEGIN
 					UPDATE AM_RESULT SET CRIT_TYPE = 'M'
 					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
 				END;
-			    ELSE IF @CriteCountAT > 0 and @AuditTypeCount > 0
+			    ELSE IF @AuditTypeCount > 0
 				BEGIN
 					UPDATE AM_RESULT SET CRIT_TYPE = 'A'
 					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
 				END;
 				
-				ELSE IF @CriteCountPROC > 0 and @processCount > 0
+				ELSE IF @processCount > 0
 				BEGIN
 					UPDATE AM_RESULT SET CRIT_TYPE = 'P'
 					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
 				END;
 				
-				ELSE IF @CriteCountCOM > 0 and @CommodityCount > 0
+				ELSE IF @CommodityCount > 0
 				BEGIN
 					UPDATE AM_RESULT SET CRIT_TYPE = 'C'
 					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
 				END;
 				
-				ELSE IF @CriteCountPG > 0 and @PartGroupCount > 0
+				ELSE IF @PartGroupCount > 0
 				BEGIN
 					UPDATE AM_RESULT SET CRIT_TYPE = 'G'
 					WHERE AM_RESULT_PK = @AmResultPk AND BUSINESS_UNIT = @BusinessUnit;
@@ -211,7 +191,7 @@ Begin
 			 
 				
 			  FETCH NEXT FROM @AmResultCursor 
-			  INTO @AmResultPk, @CritCode, @CritType, @BusinessUnit, @Amsn
+			  INTO @AmResultPk, @CritCode, @CritType, @BusinessUnit, @Amsn_val
 			END; 
 
 			CLOSE @AmResultCursor ;
