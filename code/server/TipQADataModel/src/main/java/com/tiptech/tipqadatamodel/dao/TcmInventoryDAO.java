@@ -1,4 +1,4 @@
-// LINT_TAG C673035142A0A86C2D9507D24C717A3DBAD2895772EA9C535800C6375DC7104F
+// LINT_TAG 510D2DEAC8A794F3A1611511ABFFEAAD1D391D0CA7F5D95755AF3F6685E8C9A5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
-import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
@@ -745,31 +744,6 @@ public class TcmInventoryDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
         return inventory;
-    }
-
-    @Transactional
-    public List<ImMaterialAllocationTransactionInDTO> getMaterialAllocationByInventoryNumberExt(String inventoryItemNumber, String businessUnit) {
-        StringBuilder sql = new StringBuilder(2056);
-        sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, IM_MATERIAL_ALLOCATION.WORK_ORDER, IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER, IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS, IM_MATERIAL_ALLOCATION.WHO_MODIFIED, IM_MATERIAL_ALLOCATION.DATE_MODIFIED, IM_MATERIAL_ALLOCATION.BUSINESS_UNIT, IM_MATERIAL_ALLOCATION.ELEMENT_ID, IM_MATERIAL_ALLOCATION.IS_CURED, IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID, IM_MATERIAL_ALLOCATION.DATE_CURED, IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, TCM_INVENTORY.COOLER_LIFE_MINUTES, TCM_INVENTORY.COOLER_LIFE_WARNING_MINUTES");
-        sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
-        sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
-        sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
-        sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ) ");
-        sql.append("       WHERE IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = :inventoryItemNumber AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-
-        query.setParameter("inventoryItemNumber", inventoryItemNumber);
-        query.setParameter("businessUnit", businessUnit);
-        List<Object[]> resultList = query.list();
-        List<ImMaterialAllocationTransactionInDTO> response = new ArrayList<>();
-        for(Object[] element: resultList) {
-            ImMaterialAllocationTransactionInDTO record = new ImMaterialAllocationTransactionInDTO(element);
-            response.add(record);
-        }
-
-        return response;
     }
     
     @Transactional

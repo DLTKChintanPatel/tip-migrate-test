@@ -1,4 +1,4 @@
-// LINT_TAG 3F2609EDCBB9D7E873F57720827E6394F3BE70EE22FB4412707BDB88DC90B2EA
+// LINT_TAG 4B3B047F145DA9EB384DF9DA7733FE18A5678D187FE4302D75ECE79B342EE413
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -384,7 +384,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 TCM_INVENTORY.LIFE_LIMIT_EXP_DATE, ");
         sql.append("                 IM_MATERIAL_ALLOCATION.WORK_ORDER,  ");
         sql.append("                 IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS,  ");
-        sql.append("                 TCM_WO_RELATION.P_NAME  ");
+        sql.append("                 TCM_WO_RELATION.P_NAME,  ");
+        sql.append("                 IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES  ");
         sql.append(" FROM   IM_MATERIAL_ALLOCATION  ");
         sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
         sql.append("               ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");

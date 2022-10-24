@@ -1,4 +1,4 @@
-// LINT_TAG 2B1135AA4E516CF6D95FC3ED3ECD10C10BB5BA5EFD59B9ACB0DBE09DB56E1EC0
+// LINT_TAG D40E957BF0A42A1F3DE2213CB9C71B584C7DC5CA86D65EE1B8FD81E4BBFCD264
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -28,7 +28,6 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BondingMaterialLabel;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
-import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -703,15 +702,12 @@ public class TemperatureControlledMaterialService {
                 }
             }
 
-            List<ImMaterialAllocationTransactionInDTO> materialAllocations = tcmInventoryDAO.getMaterialAllocationByInventoryNumberExt(record.getInventoryItemNumber(), req.getBusinessUnit());
-            for (ImMaterialAllocationTransactionInDTO allocRecord : materialAllocations) {
-                if (allocRecord != null && allocRecord.getRemainingCoolerMinutes() != null && record.getCoolerLifeWarningMinutes() != null
-                        && allocRecord.getRemainingCoolerMinutes().compareTo(record.getCoolerLifeWarningMinutes()) < 0) {
-                    valid = false;
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true, 
-                            allocRecord.getRemainingCoolerMinutes(), record.getCoolerLifeWarningMinutes(), null, null, 
-                            record, "THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN"));
-                }
+            if (record.getRemainingCoolerMinutes() != null && record.getCoolerLifeWarningMinutes() != null
+                    && record.getRemainingCoolerMinutes().compareTo(record.getCoolerLifeWarningMinutes()) < 0) {
+                valid = false;
+                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true, 
+                        record.getRemainingCoolerMinutes(), record.getCoolerLifeWarningMinutes(), null, null, 
+                        record, "THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN"));
             }
             Calendar currentDate = Calendar.getInstance();
             currentDate.setTime(dateUtils.getCurrentUTCDate());
