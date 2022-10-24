@@ -1,4 +1,4 @@
-// LINT_TAG 510D2DEAC8A794F3A1611511ABFFEAAD1D391D0CA7F5D95755AF3F6685E8C9A5
+// LINT_TAG 86EFEE91B36DDDD3B14D9176F4D458A6B147AFD72EFBB1620B6A94A5F27C212B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -865,8 +865,8 @@ public class TcmInventoryDAO extends BaseDAO{
             
             MaterialAllocationDTO matAlloc = new MaterialAllocationDTO();
             if(!isNull(queryResponse) && !queryResponse.isEmpty()) {
-                Object item[] = queryResponse.get(0);
-                matAlloc.setInventoryItemNumber((String) item[0]);
+                Object item = queryResponse.get(0);
+                matAlloc.setInventoryItemNumber((String) item);
                 return matAlloc;
             } else {
                 return null;
