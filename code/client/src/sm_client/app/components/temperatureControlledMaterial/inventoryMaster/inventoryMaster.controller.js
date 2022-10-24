@@ -1,4 +1,4 @@
-// LINT_TAG A2761EC92A6ADE3B21542287C62064F4CA2737F8CB62B34F252BA39E996A539E
+// LINT_TAG A6AD06E4C180774CA24F09D5702E1F5F8364A60B07D7D0689F794BF9FF20663A
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -141,7 +141,13 @@ class InventoryMasterController extends ComponentController {
     // }
 
     prepParamsForReport() {
-        this.selectedInventoryData = lodash.cloneDeep(this.domain.curretnlySelectedInventoryMasterRows);
+        this.selectedInventoryData = [];
+        if (!this.$state.current.name.includes('inventorymasterlist')) {
+            let currentInventoryMasterRecord = lodash.cloneDeep(this.domain.currentSelectedIM);
+            this.selectedInventoryData.push(currentInventoryMasterRecord);
+        } else {
+            this.selectedInventoryData = lodash.cloneDeep(this.domain.curretnlySelectedInventoryMasterRows);
+        }
         let selectedInventorySize = lodash.size(this.selectedInventoryData);
         let inventoryList = [];
         for (let inventoryItem = 0; inventoryItem < selectedInventorySize; inventoryItem++) {
