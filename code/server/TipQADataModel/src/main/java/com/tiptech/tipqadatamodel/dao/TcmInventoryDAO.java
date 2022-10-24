@@ -1229,6 +1229,7 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         
         sql.append("        WHERE IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND TCM_INVENTORY.R_STATUS = 'A'");
         sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
                 "FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
         
@@ -1456,6 +1457,7 @@ public class TcmInventoryDAO extends BaseDAO{
         String workOrder = req.getWorkOrder();
         String receiverNumber = req.getReceiverNumber();
         String partNumber = req.getPartNumber();
+        String rStatus = req.getrStatus();
         StringBuilder sql = new StringBuilder(4096);
 
         sql.append("  SELECT \n");
@@ -1495,6 +1497,9 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(partNumber)) {
             sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
         }
+        if(!isNullOrEmpty(rStatus)) {
+            sql.append(("AND TCM_INVENTORY.R_STATUS = :rStatus "));
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1529,6 +1534,9 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         if (!isNullOrEmpty(partNumber)) {
             query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullOrEmpty(rStatus)){
+            query.setParameter("rStatus", rStatus);
         }
 
 
@@ -1574,6 +1582,7 @@ public class TcmInventoryDAO extends BaseDAO{
         String workOrder = req.getWorkOrder();
         String receiverNumber = req.getReceiverNumber();
         String partNumber = req.getPartNumber();
+        String rStatus = req.getrStatus();
         StringBuilder sql = new StringBuilder(4096);
 
         sql.append("  SELECT \n");
@@ -1612,6 +1621,9 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(partNumber)) {
             sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
         }
+        if(!isNullOrEmpty(rStatus)) {
+            sql.append(("AND TCM_INVENTORY.R_STATUS = :rStatus "));
+        }
         sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE"));
 
 
@@ -1648,6 +1660,9 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         if (!isNullOrEmpty(partNumber)) {
             query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullOrEmpty(rStatus)){
+            query.setParameter("rStatus", rStatus);
         }
 
 

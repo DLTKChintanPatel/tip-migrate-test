@@ -1,4 +1,4 @@
-// LINT_TAG F7493126FD2B6806A5D9B05291CAD77FD9CFC977FC769D873901D86700C2A34F
+// LINT_TAG E25B7FA141DBAC4D96B8166F3C6C22E93D3F7460BB7A32A48A6F493A1233019A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,8 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
     private String receiverNumber;
     private String partNumber;
     Map<String, Set<String>> supplierSiteCodeMap;
+    private Boolean disableRStatusFilter;
+    private String rStatus;
     
     public TCMInventoryFindFormQueryRequestDTO() {
     
@@ -113,6 +115,22 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
 
     public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
         this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
+
+    public Boolean getDisableRStatusFilter() {
+        return disableRStatusFilter;
+    }
+
+    public void setDisableRStatusFilter(Boolean disableRStatusFilter) {
+        this.disableRStatusFilter = disableRStatusFilter;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
     @Override
