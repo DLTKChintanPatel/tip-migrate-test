@@ -41,10 +41,10 @@
                             ng-disabled="!vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()"
                             ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F' || (vm.ncRecord.ncStatus == 'WPD' && vm.ncType.activateDis == 'T') || (vm.ncRecord.ncStatus == 'SPR' && vm.ncType.activateDis == 'T')"
-                            ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable || vm.isFromNcUIConfig || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].TASK_PLANNING}}</button>
+                            ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable || vm.isFromNcUIConfig || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit || !vm.domain.userHasEditAccess">{{vm.vari[0].TASK_PLANNING}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openPopup75()"
                             ng-hide="vm.ncType.typePrePopup != 75"
-                            ng-disabled="vm.isFromNcUIConfig || vm.isPopup75ModalReadOnly || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].POP_UP_DETAILS}}</button>
+                            ng-disabled="vm.isFromNcUIConfig || vm.isPopup75ModalReadOnly || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit || !vm.domain.userHasEditAccess">{{vm.vari[0].POP_UP_DETAILS}}</button>
                             <button class="btn btn-primary btn-md" ng-disabled = "!vm.domain.relatedNcTypeAllowsEdit" type="button" name="button" ng-click="vm.openWcaComments()" ng-if="!vm.isStatusViewOnly && vm.ncPwAdmin.allowEarlyEditWclComments == 'T' &&(vm.ncRecord.ncStatus =='NEW' || vm.ncRecord.ncStatus =='SPR' ) ">{{vm.vari[0].PRE_FILL_WCA_COMMENTS}}</button>
                     </div>
                 </div>
