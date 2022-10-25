@@ -1,4 +1,4 @@
-// LINT_TAG 19FEFA230A70577DC4577DF8F478003896B24F1D9BE0F34F059139394C2576E0
+// LINT_TAG 2FC9144C181A911B67E0B078CA8F0A4DE01596FB058AE2ACD1A684671D452FB8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -398,7 +398,9 @@ public class TCMWORelationsService {
                 .add("AND")
                 .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT")
                 .add("AND")
-                .add("TCM_INVENTORY.PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER)");
+                .add("TCM_INVENTORY.PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER")
+                .add("AND")
+                .add("TCM_INVENTORY.R_STATUS = 'A')");
 
         sql.add("LEFT JOIN TCM_TRANSACTION ON (")
                 .add("TCM_TRANSACTION.TRANSACTION_SN  = IM_MATERIAL_ALLOCATION.TRANSACTION_SN")

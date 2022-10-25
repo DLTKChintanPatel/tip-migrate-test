@@ -1091,16 +1091,16 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.F_CRITERION,  \n"); //105
         sql.append("  RES.K_QUALITY_INDEX,  \n"); //106
         sql.append("  RES.F_VALUE,  \n"); //107
-        sql.append("  RES.CRIT_IS_100_PCT_REQUIRED  \n"); //108
+        sql.append("  RES.CRIT_IS_100_PCT_REQUIRED,  \n"); //108
+        sql.append("  RI_CRITERIA.ACCOUNTABILITY AS ACCOUNTABILITY, \n"); //109
+        sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2 \n"); // 110
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES, \n"); // 109
+                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 111
             } else {
-                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES, \n"); // 109
+                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); // 111
             }
         }
-        sql.append("  RI_CRITERIA.ACCOUNTABILITY AS ACCOUNTABILITY, \n"); //110
-        sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2 \n"); // 111
 
         sql.append(String.format("FROM %s RES \n", resultTable));
         sql.append(String.format("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
@@ -1267,8 +1267,8 @@ public class ReceivingDAO extends BaseDAO {
                 if (!"S".equals(inspOrigin) && !isNull(item[104])) {
                     dto.setCharDimensionProperties((String) item[96]);
                 }
-                if (!isNull(item[110])) {
-                    dto.setAccountability((String) item[110]);
+                if (!isNull(item[109])) {
+                    dto.setAccountability((String) item[109]);
                 }
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
@@ -1323,8 +1323,8 @@ public class ReceivingDAO extends BaseDAO {
                 if(item[103] != null) {
                     dto.setPositiveTolerance((BigDecimal)item[103]);
                 }
-                if (!isNull(item[111])) {
-                    dto.setAccountability((String) item[111]);
+                if (!isNull(item[110])) {
+                    dto.setAccountability((String) item[110]);
                 }
             }
             if(item[104] != null) {
@@ -1340,8 +1340,8 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setfValue((BigDecimal)item[107]);
             }
             dto.setCritIs100PctRequired((String) item[108]);
-            if ((!"S".equals(inspOrigin)) && (!isNull(item[109]))) {
-                dto.setCharDimensionProperties((String) item[109]);
+            if ((!"S".equals(inspOrigin)) && (!isNull(item[111]))) {
+                dto.setCharDimensionProperties((String) item[111]);
             }
 
             response.add(dto);

@@ -1,4 +1,4 @@
-// LINT_TAG 6C903A7D374AACCE16AE63F1032C3BCB88475C0753CA6AAAEAED37A166CD8B12
+// LINT_TAG 6C903A7D374AACCE16AE63F1032C3BCB88475C0753CA6AAAEAED37A166CD8B13
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -87,6 +87,7 @@ import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.AcceptedMrbAndWriteWoDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -595,9 +596,9 @@ public class InspectionService {
             List<IpCritRequiredTools> critRequiredTools = new ArrayList<>();
             for(InspectionCriteriaDTO item : response.getSpecificCriteriaDTOList()) {
                 if(criteriaRequiredTolsRequestDTO.stream().filter(item2 -> item.getCritCode().equals(item2.getCritCode())
-                && item.getCritSN().longValue() == item2.getCritSn()
-                && item.getCritRev().equals(item2.getCritRev())
-                && item.getBusinessUnit().equals(item2.getBusinessUnit()))
+                                && item.getCritSN().longValue() == item2.getCritSn()
+                                && item.getCritRev().equals(item2.getCritRev())
+                                && item.getBusinessUnit().equals(item2.getBusinessUnit()))
                         .collect(Collectors.toList())
                         .size() < 1) {
                     criteriaRequiredTolsRequestDTO.add(new IpCritRequiredTools(item.getCritSN(), item.getCritCode(), item.getCritRev(), item.getBusinessUnit()));
@@ -614,8 +615,8 @@ public class InspectionService {
         }
         List<GSkillsToEmp> gSkillsToEmpList
                 = userService.getGSkillsToEmpList(
-                        userInfo.getLoginId(),
-                        userInfo.getBusinessUnit() );
+                userInfo.getLoginId(),
+                userInfo.getBusinessUnit() );
         response.setgSkillsToEmpList( gSkillsToEmpList );
 
         //get relation of process codes
@@ -643,9 +644,9 @@ public class InspectionService {
 
         List<GDefectCodes> gDefectCodeList
                 = inspectionDAO.getDefectCodeList( businessUnits,
-                        ipTypeDBObj.getUseProcessToDefect(),
-                        ipTypeDBObj.getUseDefectLocRel(),
-                        processCodeStringList );  //mob 10/4/2016 #33271
+                ipTypeDBObj.getUseProcessToDefect(),
+                ipTypeDBObj.getUseDefectLocRel(),
+                processCodeStringList );  //mob 10/4/2016 #33271
 
         List<DefectCodeSubsetDTO> defectCodeSubsetDTOList = new ArrayList();
         for ( GDefectCodes dto : gDefectCodeList ) {
@@ -810,10 +811,10 @@ public class InspectionService {
                 }
                 RecordLockingResponseDTO recordLockingResponseDTO
                         = recordLockingService.lockRecord(
-                                inspectionListingRequestDTO.getIpsn(),
-                                "IP",
-                                inspectionListingRequestDTO.getLoginId(),
-                                inspectionListingRequestDTO.getBusinessUnit(), isActivateTimeTrac );
+                        inspectionListingRequestDTO.getIpsn(),
+                        "IP",
+                        inspectionListingRequestDTO.getLoginId(),
+                        inspectionListingRequestDTO.getBusinessUnit(), isActivateTimeTrac );
 
                 boolean recordLockOk = recordLockingResponseDTO.isSuccess();
                 if ( !recordLockOk ) {
@@ -837,15 +838,15 @@ public class InspectionService {
 
         List<GSkillsToEmp> gSkillsToEmpList
                 = userService.getGSkillsToEmpList(
-                        inspectionListingRequestDTO.getLoginId(),
-                        inspectionListingRequestDTO.getBusinessUnit() );
+                inspectionListingRequestDTO.getLoginId(),
+                inspectionListingRequestDTO.getBusinessUnit() );
         inspectionResponseDTO.setgSkillsToEmpList( gSkillsToEmpList );
 
         List<GDefectCodes> gDefectCodeList
                 = inspectionDAO.getDefectCodeList( businessUnits,
-                        ipTypeDBObj.getUseProcessToDefect(),
-                        ipTypeDBObj.getUseDefectLocRel(),
-                        inspectionResponseDTO.getProcessCodeList() );  //mob 10/4/2016 #33271
+                ipTypeDBObj.getUseProcessToDefect(),
+                ipTypeDBObj.getUseDefectLocRel(),
+                inspectionResponseDTO.getProcessCodeList() );  //mob 10/4/2016 #33271
 
         List<DefectCodeSubsetDTO> defectCodeSubsetDTOList = new ArrayList();
         for ( GDefectCodes dto : gDefectCodeList ) {
@@ -1077,17 +1078,17 @@ public class InspectionService {
         }
 
         if (!req.getIsFromIpMaintainance()) {
-        //traceability validation
-        String validationType = isNull(ipType.getIpTypeExt()) ? "P" : ipType.getIpTypeExt().getInvokeTraceabilityControlIp();
-        if(!"N".equals(validationType) && !req.getUserAcceptedWarnings().contains("TRACEABLE_WARNING")) {
-            String ipTraceabilityValidationErrors = validateIpTraceability(req.getSerialList(), req.getIpRec().getPartNumber(),
-                    req.getIpRec().getBusinessUnit(), validationType);
-            if (!ipTraceabilityValidationErrors.isEmpty()) {
-                response.setMessage("TRACEABLE_WARNING");
-                response.setTraceableWarningMessage(ipTraceabilityValidationErrors);
-                return response;
+            //traceability validation
+            String validationType = isNull(ipType.getIpTypeExt()) ? "P" : ipType.getIpTypeExt().getInvokeTraceabilityControlIp();
+            if(!"N".equals(validationType) && !req.getUserAcceptedWarnings().contains("TRACEABLE_WARNING")) {
+                String ipTraceabilityValidationErrors = validateIpTraceability(req.getSerialList(), req.getIpRec().getPartNumber(),
+                        req.getIpRec().getBusinessUnit(), validationType);
+                if (!ipTraceabilityValidationErrors.isEmpty()) {
+                    response.setMessage("TRACEABLE_WARNING");
+                    response.setTraceableWarningMessage(ipTraceabilityValidationErrors);
+                    return response;
+                }
             }
-        }
         }
 
         // Do Defaults for IpRecord
@@ -1217,7 +1218,7 @@ public class InspectionService {
                             && "T".equals(sl.getDiscontinue())
                             && ("Z14".equals(inspectionCriteriaDTO.getPlanCode())
                             || "1916".equals(inspectionCriteriaDTO.getPlanCode())
-                            );
+                    );
                     if(discontinueSampling) {
                         inspectionCriteriaDTO.setInspectionLevel("%");
                         inspectionCriteriaDTO.setPercentQty(100L);
@@ -1413,7 +1414,7 @@ public class InspectionService {
                             boolean found = false;
                             for(int i = 0; i < ipRecordToProcsList.size() && !found; i++) {
                                 found = ((!isNullorEmpty(ipRecordToProcsList.get(i)) && ipRecordToProcsList.get(i).equals(ipRecordToProcFromDb.getProcessCode())));
-            }
+                            }
                             if (!found) {
                                 try {
                                     gProcessCodesDAO.deleteObject(ipRecordToProcFromDb);
@@ -1450,7 +1451,7 @@ public class InspectionService {
             }
             if("S".equals(ipRecord.getInspStatus()) && (
                     !isNullorEmpty(ipRecord.getWorkOrder())
-                )){
+            )){
                 GetWorkOrderOperationStepsForMassUpdateRequestDTO workOrderUpdateDto = new GetWorkOrderOperationStepsForMassUpdateRequestDTO();
                 workOrderUpdateDto.setWorkOrder(ipRecord.getWorkOrder());
                 workOrderUpdateDto.setBusinessUnit(ipRecord.getBusinessUnit());
@@ -1471,7 +1472,7 @@ public class InspectionService {
             if(!isNull(req.getIsInitiating()) && req.getIsInitiating()){
                 List<SerialDTO> listTemp = list;
                 List<IpTransact> ipTransactListFromDb = transactionDAO.getTransactionList(ipRecord.getBusinessUnit(), ipRecord.getIpsn());
-                 if(!isNull(ipTransactListFromDb)){
+                if(!isNull(ipTransactListFromDb)){
                     ipTransactListFromDb.forEach((ipTransactFromDb) -> {
                         boolean found = false;
                         for(int i = 0; i < listTemp.size() && !found; i++) {
@@ -1750,7 +1751,7 @@ public class InspectionService {
             if ( "T".equalsIgnoreCase( ipType.getRequireSerialMeasurements() )
                     && ( serialNos.length == 1
                     || ( ( serialNos.length > 1 ) && ( ipRecord.getLotQty().compareTo( BigDecimal.valueOf( sampleSize ) ) == 0 ) )
-                        && !isSerialNumArrEmpty(serialNos)) ) {
+                    && !isSerialNumArrEmpty(serialNos)) ) {
                 Collections.addAll( serials, serialNos );
                 Collections.sort( serials );
             }
@@ -1796,7 +1797,7 @@ public class InspectionService {
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( inspectionResponseDTO.getBusinessUnit() );
         List<String> businessUnits = businessUnitService.getBusinessUnitList( inspectionResponseDTO.getBusinessUnit() );
-    //Get GOperation & get its
+        //Get GOperation & get its
         createInspectionAndUpdateResponse( inspectionResponseDTO, inspectionListingRequestDTO, ipType, gBusinessUnit );
         //JPC 3/8/16 If no criteria have been generated then skip creation of the inspection.
         if ( !inspectionResponseDTO.getSpecificCriteriaDTOList().isEmpty() ) {
@@ -1827,10 +1828,10 @@ public class InspectionService {
             }
             RecordLockingResponseDTO recordLockingResponseDTO
                     = recordLockingService.lockRecord(
-                            ipRecord.getIpsn(),
-                            "IP",
-                            inspectionListingRequestDTO.getLoginId(),
-                            inspectionListingRequestDTO.getBusinessUnit(), isActivateTimeTrac );
+                    ipRecord.getIpsn(),
+                    "IP",
+                    inspectionListingRequestDTO.getLoginId(),
+                    inspectionListingRequestDTO.getBusinessUnit(), isActivateTimeTrac );
 
             recordLockOk = recordLockingResponseDTO.isSuccess();
             if ( !recordLockOk ) {
@@ -2620,9 +2621,9 @@ public class InspectionService {
             } else {
                 //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection.
                 StringBuilder message = new StringBuilder();
-               if(!isNullorEmpty(ipType.getNoCritCmnt1())) {
-                   message.append(ipType.getNoCritCmnt1());
-               }
+                if(!isNullorEmpty(ipType.getNoCritCmnt1())) {
+                    message.append(ipType.getNoCritCmnt1());
+                }
                 if(!isNullorEmpty(ipType.getNoCritCmnt2())) {
                     if(message.length() > 0) {
                         message.append( "\n" );
@@ -2911,9 +2912,9 @@ public class InspectionService {
 
                 long resultAttachmentGrp
                         = attachmentsService.copyDMTemplatesToModule(
-                                attachmentCopyRequestDTO,
-                                responseDTO.getMasterBusinessUnit(),
-                                responseDTO.getLoginId() );
+                        attachmentCopyRequestDTO,
+                        responseDTO.getMasterBusinessUnit(),
+                        responseDTO.getLoginId() );
 
                 if ( resultAttachmentGrp > 0 ) {
                     inspectionCriteriaDTO.setResultAttachmentGrp( resultAttachmentGrp );
@@ -3427,9 +3428,7 @@ public class InspectionService {
 
             inspectionDAO.saveIpRecord( ipRecord );
             logger.debug( "IPRecord saved successfully :" + ipRecord );
-            if("C".equals(ipRecord.getInspStatus())) {
-                nonconformanceService.processIPRecordTraceableConfigurationUpdate(ipRecord);
-            }
+
             BigDecimal inspectionQtyToAddOrRemove = BigDecimal.ZERO;
             BigDecimal inspectionQtyToScrap = BigDecimal.ZERO;
             BigDecimal acceptedMrbQty = BigDecimal.ZERO;
@@ -3464,12 +3463,12 @@ public class InspectionService {
                         }
                         if(!isPassed) { //Don't worry if qty is accepted
                             BigDecimal qtyToScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(ipRecord.getWorkOrder(),
-                                                    ipRecord.getOperationCode(),
-                                                    ( ( ipRecord.getStepOrder() != null ) ? ipRecord.getStepOrder() : 0 ),
-                                                    ( ( ipRecord.getStepOrderSub() != null ) ? ipRecord.getStepOrderSub() : 0 ),
-                                                    serialNumberSaveDTO.getSerialNum(),
-                                                    ipRecord.getBusinessUnit(),
-                                                    isPassed);
+                                    ipRecord.getOperationCode(),
+                                    ( ( ipRecord.getStepOrder() != null ) ? ipRecord.getStepOrder() : 0 ),
+                                    ( ( ipRecord.getStepOrderSub() != null ) ? ipRecord.getStepOrderSub() : 0 ),
+                                    serialNumberSaveDTO.getSerialNum(),
+                                    ipRecord.getBusinessUnit(),
+                                    isPassed);
                             if ( qtyToScrap.equals( BigDecimal.ONE ) ) {
                                 inspectionQtyToScrap = inspectionQtyToScrap.add(serialQty);
                             } else if ( qtyToScrap.equals( ( BigDecimal.ZERO ).subtract( BigDecimal.ONE ) ) ) {
@@ -3507,68 +3506,10 @@ public class InspectionService {
                 donotExceedWoQty = true;
             }
 
-            logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
-            List<String> buList = new ArrayList<String>();
-            buList.add(ipRecord.getBusinessUnit());
-            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipRecord.getIpsn());
-            if ( isSerializedInspection ) {
-                for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
-                    IpTransact ipTransact = transactionDAO.getIpTransact(req.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
-                    if ( ipTransact == null ) {
-                        ipTransact = new IpTransact();
-                        BeanUtils.copyProperties( ipTransact, ipRecord );
-                    }
-                    String[] propertiesToIgnore = PropertyHelper.getNullPropertyNames(serialNumberSaveDTO);
-                    propertiesToIgnore =  (String[]) ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(serialNumberSaveDTO), new String[]{"mrpStatus", "ipTransactPk"});
-                    copyProperties(serialNumberSaveDTO, ipTransact, propertiesToIgnore);
-                    ipTransact.setDateTransact( currentDBDate );
+            AcceptedMrbAndWriteWoDTO acceptedMrbAndWriteWo =  determineAcceptedMRBQuantity(isSerializedInspection, ipType, req, acceptedMrbQty, writeWoUpdates);
+            writeWoUpdates = acceptedMrbAndWriteWo.getWriteWoUpdates();
+            acceptedMrbQty = acceptedMrbAndWriteWo.getAcceptedMrbQuantity();
 
-                    ipTransact.setHeatCode( serialNumberSaveDTO.getHeatCode() );
-                    ipTransact.setDateCode( serialNumberSaveDTO.getDateCode() );
-                    ipTransact.setLotCode( serialNumberSaveDTO.getLotCode() );
-                    ipTransact.setWhoResp(req.getInspBy() );
-                    ipTransact.setStoredUid(serialNumberSaveDTO.getStoredUid());
-                    ipTransact.setRawUid(serialNumberSaveDTO.getRawUid());
-                    ipTransact.setConcatenatedUid(serialNumberSaveDTO.getConcatenatedUid());
-                    ipTransact.setUidConfirmed( !isNullorEmpty(serialNumberSaveDTO.getUidConfirmed()) ? serialNumberSaveDTO.getUidConfirmed() : "F");
-                    ipTransact.setWhoConfirmed(serialNumberSaveDTO.getWhoConfirmed());
-                    ipTransact.setDateConfirmed(serialNumberSaveDTO.getDateConfirmed());
-                    //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the
-                    //SnTrans record when the NC is completed.
-                    // WR-II-35481-0098.02 - only create if ipType param enabled
-                    boolean isCurrentRecordMrbAccepted = "N".equals( serialNumberSaveDTO.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
-                    if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
-                            && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
-                        logger.log( Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord" );
-                        writeSnTestInspectRecord( ipRecord, ipTransact, isCurrentRecordMrbAccepted, isFromInterface);
-                        if(isCurrentRecordMrbAccepted) {
-                            acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
-                        }
-                        writeWoUpdates = true;
-                    }
-                    ipTransact.setMrpStatus( serialNumberSaveDTO.getMrpStatus() );
-                    transactionDAO.saveIpTransact( ipTransact );
-                }
-            } else {
-                // WR-II-35481-0099.1
-                if ( req.isIsCompleting() && "T".equals( ipType.getCreateWorkorderTransRecord() ) ) {
-                    IpTransact ipTransact = transactionDAO.getIpTransactByIpsn(req.getBusinessUnit(), req.getIpsn() );
-                    if ( ipTransact == null ) {
-                        ipTransact = new IpTransact();
-                        BeanUtils.copyProperties( ipTransact, ipRecord );
-                    }
-
-                    ipTransact.setDateTransact( currentDBDate );
-                    ipTransact.setMrpStatus( "A" );
-                    ipTransact.setWhoResp(req.getInspBy() );
-                    ipTransact.setUidConfirmed( "F" );
-                    ipTransact.setQuantity( ipRecord.getLotQty() );
-                    //should be writing sn record not ip transact record -- piggy backing off serialized write sn record.
-                    writeSnTestInspectRecord( ipRecord, ipTransact );
-                    //transactionDAO.saveIpTransact( ipTransact );
-                    writeWoUpdates = true;
-                }
-            }
             ncrQtyToReduce = ipInspectionQuantityDelta.getQtyMrbChange().multiply(BigDecimal.valueOf(-1));
             ncrQtyToReduce = (ncrQtyToReduce.compareTo(BigDecimal.ZERO) < 0) ? BigDecimal.ZERO : ncrQtyToReduce;
             if (updateOnlyNcrQtyInOpStep) {
@@ -3596,12 +3537,34 @@ public class InspectionService {
                         donotExceedWoQty,
                         isFromInterface); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
+                // Reverting the state of IP - if WOCV fails for an SFE Inspection Step
+                boolean isFromSFE = true;
+                if ( req.isIsCompleting() && !StringHelper.isNullorEmpty(wocvMsg) && isFromSFE) {
+                    origIpRecord.setRevision(ipRecord.getRevision() + 1L);
+                    origIpRecord.setDateCompleted( null );
+                    origIpRecord.setInspStatus( "S" );
+                    origIpRecord.setWhoModified( "system");
+                    origIpRecord.setDateModified( currentDBDate );
+                    inspectionDAO.saveIpRecord( origIpRecord );
+                    response.setInspStatus(origIpRecord.getInspStatus());
+                    return response;
 
+                }
             }
 
+            if("C".equals(ipRecord.getInspStatus())) {
+                nonconformanceService.processIPRecordTraceableConfigurationUpdate(ipRecord);
+            }
+
+            logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
+
+            updateIPTransactDuringSave(ipRecord, isSerializedInspection, req, currentDBDate, ipType, isFromInterface);
             logger.log(Level.DEBUG, "saveInspectionRow prepSaveGHostTrans IsCompleting=" + req.isIsCompleting() );
             logger.log(Level.DEBUG, "saveInspectionRow gBusinessUnit BusinessUnit=" + req.getBusinessUnit() );
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit() );
+            List<String> buList = new ArrayList<String>();
+            buList.add(ipRecord.getBusinessUnit());
+            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipRecord.getIpsn());
             if ( req.isIsCompleting() ) {
                 logger.log( Level.DEBUG, "saveInspectionRow gBusinessUnit ActivateOutboundIpInspect=" + gBusinessUnit.getActivateOutboundIpInspect() + " getIpCreateOutboundOnComplete=" + gBusinessUnit.getIpCreateOutboundOnComplete() );
                 if ( "T".equals( gBusinessUnit.getActivateOutboundIpInspect() ) && ( "T".equals( gBusinessUnit.getIpCreateOutboundOnComplete() ) ) ) {
@@ -3936,6 +3899,91 @@ public class InspectionService {
         return response;
     }
 
+    private AcceptedMrbAndWriteWoDTO determineAcceptedMRBQuantity(boolean isSerializedInspection, IpType ipType,
+                                              SaveInspectionRowRequestDTO req, BigDecimal acceptedMrbQty, boolean writeWoUpdates) {
+        AcceptedMrbAndWriteWoDTO acceptedMrbAndWriteWo = new AcceptedMrbAndWriteWoDTO();
+
+        if ( isSerializedInspection ) {
+            for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
+                boolean isCurrentRecordMrbAccepted = "N".equals( serialNumberSaveDTO.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
+                if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
+                        && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
+                    if(isCurrentRecordMrbAccepted) {
+                        acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
+                        writeWoUpdates = true;
+                    }
+                }
+            }
+        } else {
+            if ( req.isIsCompleting() && "T".equals( ipType.getCreateWorkorderTransRecord() ) ) {
+                writeWoUpdates = true;
+            }
+        }
+        acceptedMrbAndWriteWo.setAcceptedMrbQuantity(acceptedMrbQty);
+        acceptedMrbAndWriteWo.setWriteWoUpdates(writeWoUpdates);
+        return acceptedMrbAndWriteWo;
+    }
+
+    private void updateIPTransactDuringSave(IpRecord ipRecord, boolean isSerializedInspection,
+                                            SaveInspectionRowRequestDTO req, Date currentDBDate, IpType ipType,
+                                            boolean isFromInterface) throws Exception {
+        if ( isSerializedInspection ) {
+            for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
+                IpTransact ipTransact = transactionDAO.getIpTransact(req.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
+                if ( ipTransact == null ) {
+                    ipTransact = new IpTransact();
+                    BeanUtils.copyProperties( ipTransact, ipRecord );
+                }
+                String[] propertiesToIgnore = PropertyHelper.getNullPropertyNames(serialNumberSaveDTO);
+                propertiesToIgnore =  (String[]) ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(serialNumberSaveDTO), new String[]{"mrpStatus", "ipTransactPk"});
+                copyProperties(serialNumberSaveDTO, ipTransact, propertiesToIgnore);
+                ipTransact.setDateTransact( currentDBDate );
+
+                ipTransact.setHeatCode( serialNumberSaveDTO.getHeatCode() );
+                ipTransact.setDateCode( serialNumberSaveDTO.getDateCode() );
+                ipTransact.setLotCode( serialNumberSaveDTO.getLotCode() );
+                ipTransact.setWhoResp(req.getInspBy() );
+                ipTransact.setStoredUid(serialNumberSaveDTO.getStoredUid());
+                ipTransact.setRawUid(serialNumberSaveDTO.getRawUid());
+                ipTransact.setConcatenatedUid(serialNumberSaveDTO.getConcatenatedUid());
+                ipTransact.setUidConfirmed( !isNullorEmpty(serialNumberSaveDTO.getUidConfirmed()) ? serialNumberSaveDTO.getUidConfirmed() : "F");
+                ipTransact.setWhoConfirmed(serialNumberSaveDTO.getWhoConfirmed());
+                ipTransact.setDateConfirmed(serialNumberSaveDTO.getDateConfirmed());
+                //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the
+                //SnTrans record when the NC is completed.
+                // WR-II-35481-0098.02 - only create if ipType param enabled
+                boolean isCurrentRecordMrbAccepted = "N".equals( serialNumberSaveDTO.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
+                if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
+                        && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
+                    logger.log( Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord" );
+                    writeSnTestInspectRecord( ipRecord, ipTransact, isCurrentRecordMrbAccepted, isFromInterface);
+
+                    //writeWoUpdates = true;
+                }
+                ipTransact.setMrpStatus( serialNumberSaveDTO.getMrpStatus() );
+                transactionDAO.saveIpTransact( ipTransact );
+            }
+        } else {
+            // WR-II-35481-0099.1
+            if ( req.isIsCompleting() && "T".equals( ipType.getCreateWorkorderTransRecord() ) ) {
+                IpTransact ipTransact = transactionDAO.getIpTransactByIpsn(req.getBusinessUnit(), req.getIpsn() );
+                if ( ipTransact == null ) {
+                    ipTransact = new IpTransact();
+                    BeanUtils.copyProperties( ipTransact, ipRecord );
+                }
+
+                ipTransact.setDateTransact( currentDBDate );
+                ipTransact.setMrpStatus( "A" );
+                ipTransact.setWhoResp(req.getInspBy() );
+                ipTransact.setUidConfirmed( "F" );
+                ipTransact.setQuantity( ipRecord.getLotQty() );
+                //should be writing sn record not ip transact record -- piggy backing off serialized write sn record.
+                writeSnTestInspectRecord( ipRecord, ipTransact );
+                //transactionDAO.saveIpTransact( ipTransact );
+                //writeWoUpdates = true;
+            }
+        }
+    }
     @Transactional
     public IpCriteriaListResponseDTO modifyBlankIpCriteria(IpBlankCritRequestDTO req) throws Exception {
         IpCriteriaListResponseDTO response = new IpCriteriaListResponseDTO();
@@ -4107,18 +4155,18 @@ public class InspectionService {
         Map<Long, IpTransact> olRiTransactByPk = olIpTransactList.stream().collect(toMap(IpTransact::getIpTransactPk, Function.identity()));
         for (IpTransact ipTransact : transactList) {
             BigDecimal qtySn = !isNull(ipTransact.getQuantity()) ? ipTransact.getQuantity() : BigDecimal.ZERO;
-                String newDisposition = !isNullorEmpty(ipTransact.getMrpStatus()) ? ipTransact.getMrpStatus() : "";
-                String oldDisposition = null;
-                if (olRiTransactByPk.get(ipTransact.getIpTransactPk()) != null) {
-                    oldDisposition = olRiTransactByPk.get(ipTransact.getIpTransactPk()).getMrpStatus();
-                    oldDisposition = !isNullorEmpty(oldDisposition) ? oldDisposition : "";
-                }
+            String newDisposition = !isNullorEmpty(ipTransact.getMrpStatus()) ? ipTransact.getMrpStatus() : "";
+            String oldDisposition = null;
+            if (olRiTransactByPk.get(ipTransact.getIpTransactPk()) != null) {
+                oldDisposition = olRiTransactByPk.get(ipTransact.getIpTransactPk()).getMrpStatus();
+                oldDisposition = !isNullorEmpty(oldDisposition) ? oldDisposition : "";
+            }
 
-                if ((!isNullorEmpty(newDisposition) && !newDisposition.equals(oldDisposition))) {
-                    oldDisposition = isNullorEmpty(oldDisposition) ? "N" : oldDisposition;
-                    BigDecimal qtyToDecrement = qtySn.negate();
-                    addToQtyMap(hostOrderNumberToDispositionMap, oldDisposition, qtyToDecrement, hostOrderNumber);
-                    addToQtyMap(hostOrderNumberToDispositionMap, ipTransact.getMrpStatus(), qtySn, hostOrderNumber);
+            if ((!isNullorEmpty(newDisposition) && !newDisposition.equals(oldDisposition))) {
+                oldDisposition = isNullorEmpty(oldDisposition) ? "N" : oldDisposition;
+                BigDecimal qtyToDecrement = qtySn.negate();
+                addToQtyMap(hostOrderNumberToDispositionMap, oldDisposition, qtyToDecrement, hostOrderNumber);
+                addToQtyMap(hostOrderNumberToDispositionMap, ipTransact.getMrpStatus(), qtySn, hostOrderNumber);
             }
         }
         return hostOrderNumberToDispositionMap;
@@ -4921,110 +4969,110 @@ public class InspectionService {
         tx.setTimeout(10000);
         try {
 
-        List<String> warningsAccepted = new ArrayList<>();
-        // set up defaults for not null
-        if ( StringUtils.isEmpty( req.getCustomerApprovalReq() ) ) {
-            req.setCustomerApprovalReq( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getCustomerEngEval() ) ) {
-            req.setCustomerEngEval( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getCustomerOversightReq() ) ) {
-            req.setCustomerOversightReq( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getDesignChange() ) ) {
-            req.setDesignChange( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getFaiComplete() ) ) {
-            req.setFaiComplete( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getForceFiOnNextR() ) ) {
-            req.setForceFiOnNextR( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getHardCopy() ) ) {
-            req.setHardCopy( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getIsFaiAttachmentRevised() ) ) {
-            req.setIsFaiAttachmentRevised( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getIsFaiScopeTextRevised() ) ) {
-            req.setIsFaiScopeTextRevised( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getMfgInspMethods() ) ) {
-            req.setMfgInspMethods( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getMfgLocation() ) ) {
-            req.setMfgLocation( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getMfgProcesses() ) ) {
-            req.setMfgProcesses( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getMfgSources() ) ) {
-            req.setMfgSources( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getNaturalManMadeEvent() ) ) {
-            req.setNaturalManMadeEvent( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getOperationCode() ) ) {
-            req.setOperationCode( ipSetup.getDfltKeyValue() );
-        }
-        if ( StringUtils.isEmpty( req.getProductionLapse() ) ) {
-            req.setProductionLapse( "F" );
-        }
-        if ( StringUtils.isEmpty( req.getToolingMaterials() ) ) {
-            req.setToolingMaterials( "F" );
-        }
-        req.setRevision( Long.valueOf( 1 ) );
-        if ( StringUtils.isEmpty( req.getFaiType() ) ) {
-            req.setFaiType( "X" );
-        }
-        if ( StringUtils.isEmpty( req.getPartType() ) ) {
-            req.setPartType( "X" );
-        }
-        if ( req.getFaiScopeAttachGrp() == null ) {
-            req.setFaiScopeAttachGrp( Long.valueOf( 0 ) );
-        }
-        if ( req.getIpFirstReceiptPk() == null ) {
-            req.setIpFirstReceiptPk( Long.valueOf( 0 ) );
-        }
-        if ( req.getIpFirstRecptId() == null ) {
-            req.setIpFirstRecptId( Long.valueOf( 0 ) );
-        }
-        if ( StringUtils.isEmpty( req.getBusinessUnit() ) ) {
-            req.setBusinessUnit( userInfo.getBusinessUnit() );
-        }
+            List<String> warningsAccepted = new ArrayList<>();
+            // set up defaults for not null
+            if ( StringUtils.isEmpty( req.getCustomerApprovalReq() ) ) {
+                req.setCustomerApprovalReq( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getCustomerEngEval() ) ) {
+                req.setCustomerEngEval( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getCustomerOversightReq() ) ) {
+                req.setCustomerOversightReq( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getDesignChange() ) ) {
+                req.setDesignChange( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getFaiComplete() ) ) {
+                req.setFaiComplete( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getForceFiOnNextR() ) ) {
+                req.setForceFiOnNextR( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getHardCopy() ) ) {
+                req.setHardCopy( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getIsFaiAttachmentRevised() ) ) {
+                req.setIsFaiAttachmentRevised( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getIsFaiScopeTextRevised() ) ) {
+                req.setIsFaiScopeTextRevised( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getMfgInspMethods() ) ) {
+                req.setMfgInspMethods( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getMfgLocation() ) ) {
+                req.setMfgLocation( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getMfgProcesses() ) ) {
+                req.setMfgProcesses( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getMfgSources() ) ) {
+                req.setMfgSources( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getNaturalManMadeEvent() ) ) {
+                req.setNaturalManMadeEvent( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getOperationCode() ) ) {
+                req.setOperationCode( ipSetup.getDfltKeyValue() );
+            }
+            if ( StringUtils.isEmpty( req.getProductionLapse() ) ) {
+                req.setProductionLapse( "F" );
+            }
+            if ( StringUtils.isEmpty( req.getToolingMaterials() ) ) {
+                req.setToolingMaterials( "F" );
+            }
+            req.setRevision( Long.valueOf( 1 ) );
+            if ( StringUtils.isEmpty( req.getFaiType() ) ) {
+                req.setFaiType( "X" );
+            }
+            if ( StringUtils.isEmpty( req.getPartType() ) ) {
+                req.setPartType( "X" );
+            }
+            if ( req.getFaiScopeAttachGrp() == null ) {
+                req.setFaiScopeAttachGrp( Long.valueOf( 0 ) );
+            }
+            if ( req.getIpFirstReceiptPk() == null ) {
+                req.setIpFirstReceiptPk( Long.valueOf( 0 ) );
+            }
+            if ( req.getIpFirstRecptId() == null ) {
+                req.setIpFirstRecptId( Long.valueOf( 0 ) );
+            }
+            if ( StringUtils.isEmpty( req.getBusinessUnit() ) ) {
+                req.setBusinessUnit( userInfo.getBusinessUnit() );
+            }
 
-        if (!isNullorEmpty(req.getFaiComplete())
-                && "T".equals(req.getFaiComplete())
-                && req.getDateCompleted() == null) {
-            req.setDateCompleted(utilDAO.getCurrentUTCDate());
-        }
+            if (!isNullorEmpty(req.getFaiComplete())
+                    && "T".equals(req.getFaiComplete())
+                    && req.getDateCompleted() == null) {
+                req.setDateCompleted(utilDAO.getCurrentUTCDate());
+            }
 
-        IpFirstReceipt rec = new IpFirstReceipt();
-        copyProperties( req, rec );
+            IpFirstReceipt rec = new IpFirstReceipt();
+            copyProperties( req, rec );
 
-        // check for duplicate / required
-        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup , req.getTypeCode(), req.getTypeRev());
-        if ( StringUtils.isNotEmpty( errors ) ) {
-            response.setMessage( errors );
-            return response;
-        }
+            // check for duplicate / required
+            String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup , req.getTypeCode(), req.getTypeRev());
+            if ( StringUtils.isNotEmpty( errors ) ) {
+                response.setMessage( errors );
+                return response;
+            }
 
-        long mtsn = memoService.saveMemo( "IP", req.getBusinessUnit(), req.getFaiScope(), null );
-        rec.setFaiScopeMtsn( mtsn );
+            long mtsn = memoService.saveMemo( "IP", req.getBusinessUnit(), req.getFaiScope(), null );
+            rec.setFaiScopeMtsn( mtsn );
 
-        updateModified( rec );
+            updateModified( rec );
 
-        inspectionDAO.saveIpFirstReceipt ( session, rec );
-        Long id = rec.getIpFirstRecptId();
+            inspectionDAO.saveIpFirstReceipt ( session, rec );
+            Long id = rec.getIpFirstRecptId();
 
-        tx.commit();
-        session.close();
+            tx.commit();
+            session.close();
 
-        IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( id, rec.getRevision(), rec.getBusinessUnit() );
-        if ( newrec != null ) {
-            copyProperties( newrec, response );
-        }
+            IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( id, rec.getRevision(), rec.getBusinessUnit() );
+            if ( newrec != null ) {
+                copyProperties( newrec, response );
+            }
 
         } catch (Exception e) {
             tx.rollback();
@@ -5041,55 +5089,55 @@ public class InspectionService {
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
         try {
-        List<String> warningsAccepted = new ArrayList<>();
-        IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( session, req.getIpFirstReceiptPk() );
+            List<String> warningsAccepted = new ArrayList<>();
+            IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( session, req.getIpFirstReceiptPk() );
 
-        if (!isNullorEmpty(req.getFaiComplete())
-                && "T".equals(req.getFaiComplete())
-                && req.getDateCompleted() == null) {
-            req.setDateCompleted(utilDAO.getCurrentUTCDate());
-        }
-
-        copyProperties( req, rec );
-
-        // check for duplicate / required
-        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup , req.getTypeCode(), req.getTypeRev());
-        if ( StringUtils.isNotEmpty( errors ) ) {
-            response.setMessage( errors );
-            return response;
-        }
-
-        if ( "T".equals( req.getIsFaiScopeTextRevised() ) ) {
-            Long reqMtsn = req.getFaiScopeMtsn();
-            if ( reqMtsn == null ) {
-                reqMtsn = Long.valueOf( 0L );
+            if (!isNullorEmpty(req.getFaiComplete())
+                    && "T".equals(req.getFaiComplete())
+                    && req.getDateCompleted() == null) {
+                req.setDateCompleted(utilDAO.getCurrentUTCDate());
             }
-            long mtsn = 0;
-            if ( reqMtsn > 0 ) {
-                MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(req.getBusinessUnit(), "IP", "A", reqMtsn, false );
-                if ( ! memoTextIntfc.getMemoText().equals( req.getFaiScope() ) ) {
-                    mtsn = memoService.saveMemo( "IP", req.getBusinessUnit(), req.getFaiScope(), reqMtsn );
-                } else {
-                    mtsn = reqMtsn;
+
+            copyProperties( req, rec );
+
+            // check for duplicate / required
+            String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup , req.getTypeCode(), req.getTypeRev());
+            if ( StringUtils.isNotEmpty( errors ) ) {
+                response.setMessage( errors );
+                return response;
+            }
+
+            if ( "T".equals( req.getIsFaiScopeTextRevised() ) ) {
+                Long reqMtsn = req.getFaiScopeMtsn();
+                if ( reqMtsn == null ) {
+                    reqMtsn = Long.valueOf( 0L );
                 }
-            } else {
-                mtsn = memoService.saveMemo( "IP", req.getBusinessUnit(), req.getFaiScope(), reqMtsn );
+                long mtsn = 0;
+                if ( reqMtsn > 0 ) {
+                    MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(req.getBusinessUnit(), "IP", "A", reqMtsn, false );
+                    if ( ! memoTextIntfc.getMemoText().equals( req.getFaiScope() ) ) {
+                        mtsn = memoService.saveMemo( "IP", req.getBusinessUnit(), req.getFaiScope(), reqMtsn );
+                    } else {
+                        mtsn = reqMtsn;
+                    }
+                } else {
+                    mtsn = memoService.saveMemo( "IP", req.getBusinessUnit(), req.getFaiScope(), reqMtsn );
+                }
+                rec.setFaiScopeMtsn( mtsn );
             }
-            rec.setFaiScopeMtsn( mtsn );
-        }
-        // increment revision
-        rec.setRevision( rec.getRevision() + 1 );
+            // increment revision
+            rec.setRevision( rec.getRevision() + 1 );
 
-        updateModified( rec );
+            updateModified( rec );
 
-        inspectionDAO.saveIpFirstReceipt ( session, rec );
+            inspectionDAO.saveIpFirstReceipt ( session, rec );
 
-        copyProperties( rec, response );
+            copyProperties( rec, response );
 
-        response.setWorkOrder( req.getWorkOrder() );
-        response.setFactoryCode( req.getFactoryCode() );
-        tx.commit();
-        session.close();
+            response.setWorkOrder( req.getWorkOrder() );
+            response.setFactoryCode( req.getFactoryCode() );
+            tx.commit();
+            session.close();
         } catch (Exception e) {
             tx.rollback();
             session.close();
@@ -5105,7 +5153,7 @@ public class InspectionService {
             OperationCodeQueryRequestDTO opReq = new OperationCodeQueryRequestDTO();
             opReq.setOperationCode(req.getOperationCode());
             List<String> businessUnits = new ArrayList() {{
-               add(req.getBusinessUnit());
+                add(req.getBusinessUnit());
             }};
             List<GOperation> validOperations = operationDAO.getOperationCodes(opReq, businessUnits);
             if(validOperations == null || validOperations.isEmpty()) {
@@ -5118,7 +5166,7 @@ public class InspectionService {
         IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
 
         if (req.getIpsn() != null && (req.getIpsn().compareTo(0L) != 0)
-            && (req.getTypeCode() == null || req.getTypeRev() == null || (req.getTypeRev().compareTo(0L) <= 0))) {
+                && (req.getTypeCode() == null || req.getTypeRev() == null || (req.getTypeRev().compareTo(0L) <= 0))) {
 
             IpRecord ipRec = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn());
             req.setTypeCode(ipRec.getTypeCode());
@@ -5718,7 +5766,7 @@ public class InspectionService {
 //            if (request.isIsCreating()) {
 //                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
 //            } else if(request.isIsUpdating()){
-                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList(), instMtsnForHist, reviewMtsnForHist);
+            inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList(), instMtsnForHist, reviewMtsnForHist);
 //            }
 
             org.springframework.beans.BeanUtils.copyProperties(ipCommonCriteria, requestData);
@@ -5771,9 +5819,9 @@ public class InspectionService {
         long tempMtsn;
 
         if (instMtsn == null) {
-                tempMtsn = 0;
+            tempMtsn = 0;
         } else {
-                tempMtsn = instMtsn;
+            tempMtsn = instMtsn;
         }
         //TODO lgh: check to see if memo text is already the same?
         long mtsn = memosDAO.updateMemo("IP", instTextInRtf, businessUnit, tempMtsn);
@@ -5906,12 +5954,12 @@ public class InspectionService {
                 }
                 inspectionDAO.deleteSpcSession(session, request.getBusinessUnit(), request.getIpsn());
                 tx.commit();
-               session.close();
-           } catch (Exception e) {
-               tx.rollback();
-               session.close();
-               throw e;
-           }
+                session.close();
+            } catch (Exception e) {
+                tx.rollback();
+                session.close();
+                throw e;
+            }
 
             inspectionDAO.deleteIpRecordAuditTrail(request.getBusinessUnit(), request.getIpsn());
             inspectionDAO.saveIpRecord(ipRecord);
@@ -6161,11 +6209,11 @@ public class InspectionService {
         String inspectLevel = null;
         switch(planCode) {
             case "%":
-            // this continues to F as neither has an inspection level
+                // this continues to F as neither has an inspection level
             case "F":
                 break;
             case "AUTO":
-            // this continues to Z14, as inspection level is set the same
+                // this continues to Z14, as inspection level is set the same
             case "Z14":
                 if(StringUtils.isEmpty(inspectionLevel)) {
                     GAutoLevel autoLevel = null;
@@ -6725,7 +6773,7 @@ public class InspectionService {
 
             if ("A".equals(ipCriteriaData.getMeasurementType()) &&
                     ("PASS".equals(measurementData.getAttribute()) ||
-                    "FAIL".equals(measurementData.getAttribute()))) {
+                            "FAIL".equals(measurementData.getAttribute()))) {
                 ipCriteriaData.setAttribute(measurementData.getAttribute());
             }
 

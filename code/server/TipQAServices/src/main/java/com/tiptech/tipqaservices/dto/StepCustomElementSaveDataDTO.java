@@ -1,6 +1,7 @@
-// LINT_TAG A6ACBACB6080DFF9014493E37D39A38CB1D6759A7C557098C40B861E74E32905
+// LINT_TAG EE73A5D9DAF31F52C01BC697562EAC381E23471B58C8238B7EA4D3D095DF4DE1
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 
 import java.util.List;
@@ -8,6 +9,7 @@ import java.util.List;
 public class StepCustomElementSaveDataDTO {
     private long stepSn;
     private List<SnCustomData> customElementData;
+    private List<SnAssetCustomData> assetCustomData;
 
 
     public long getStepSn() {
@@ -24,6 +26,14 @@ public class StepCustomElementSaveDataDTO {
 
     public void setCustomElementData(List<SnCustomData> customElementData) {
         this.customElementData = customElementData;
+    }
+
+    public List<SnAssetCustomData> getAssetCustomData() {
+        return assetCustomData;
+    }
+
+    public void setAssetCustomData(List<SnAssetCustomData> assetCustomData) {
+        this.assetCustomData = assetCustomData;
     }
 
 }

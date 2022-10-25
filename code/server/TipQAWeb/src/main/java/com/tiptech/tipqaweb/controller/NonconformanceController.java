@@ -49,6 +49,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
@@ -1872,7 +1874,22 @@ public class NonconformanceController {
         }
         return response;        
     }
-    
+    @RequestMapping(value="/nc/getNonconformListByWorkorder", method = RequestMethod.PUT)
+    public @ResponseBody NonconformListByWorkorderResponseDTO getNonconformListByWorkorder(@RequestBody NonconformListByWorkorderRequestDTO req) {
+        NonconformListByWorkorderResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNonconformListByWorkorder(req);
+            }
+        } catch (Exception e) {
+            response = new NonconformListByWorkorderResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/nc/getNonconformList", method = RequestMethod.PUT)
     public @ResponseBody NonconformListResponseDTO getNonconformList(@RequestBody NonconformListRequestDTO req) {
         NonconformListResponseDTO response = null;

@@ -1,4 +1,4 @@
-// LINT_TAG C9D57F27D8CDAB0F55A46455DBF6B242E6D2AF262CA07CFB63B9AC33D75FA663
+// LINT_TAG 1AF06D77FC43475F6CEEC3D04E36DA6575DC54E5E79111E1805A81E470C3813E
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -87,6 +87,8 @@ public class IMInventoryTransactionRecordDTO {
     private Boolean transactionIn;
     private String stockRoomLocation;
     private String locationCode;
+    private String parentInventoryItemNumber;
+    private Long remainingCoolerMinutes;
 
     public IMInventoryTransactionRecordDTO() {
     }
@@ -162,6 +164,7 @@ public class IMInventoryTransactionRecordDTO {
               this.parentWorkOrder = this.workOrder;
               this.workOrder = null;
           }
+          this.remainingCoolerMinutes = ((BigDecimal) element[i++]).longValue();
         }
     }
 
@@ -595,5 +598,21 @@ public class IMInventoryTransactionRecordDTO {
 
     public void setLocationCode(String locationCode) {
         this.locationCode = locationCode;
+    }
+
+    public String getParentInventoryItemNumber() {
+        return parentInventoryItemNumber;
+    }
+
+    public void setParentInventoryItemNumber(String parentInventoryItemNumber) {
+        this.parentInventoryItemNumber = parentInventoryItemNumber;
+    }
+
+    public Long getRemainingCoolerMinutes() {
+        return remainingCoolerMinutes;
+    }
+
+    public void setRemainingCoolerMinutes(Long remainingCoolerMinutes) {
+        this.remainingCoolerMinutes = remainingCoolerMinutes;
     }
 }

@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 10/11/2022
+       date: 10/14/2022
    versions: 10.0.0.17
       issue: TWJ-8168
        desc: Update Q_CHOICE table so that Work Order Status options show proper labels  	
@@ -10,7 +10,8 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm2210XXa'
+DECLARE @cnt int
+select @filename = 'm221014d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1

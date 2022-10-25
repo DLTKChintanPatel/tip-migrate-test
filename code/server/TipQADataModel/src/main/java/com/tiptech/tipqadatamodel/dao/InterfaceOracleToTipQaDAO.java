@@ -1,4 +1,4 @@
-// LINT_TAG C3AFCE7054CA3822A6B91888E3746E27F5BF20CF0F1913F51BB39D3E562E8ECC
+// LINT_TAG A90D2F8819DDA1931AE4C32F1C68730CDA52BA1134601D1A7B5E05060B63AA80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5642,7 +5642,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private void handleForAutoAssignSerialWarningNotification(StgWorkOrder stgWorkOrder, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
-        String message = PropertyUtil.getString("SN_MET_ENDING_SN_THRESHOLD");
+        String message = "Unable to auto assign work order serial numbers because " + PropertyUtil.getString("SN_MET_ENDING_SN_THRESHOLD");
         String uniqueIdentifier = "Part Number: " + stgWorkOrder.getPartNumber() + " Work Order: " + stgWorkOrder.getWorkOrder();
         handleAgentNotifications(message, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications(), true);
     }

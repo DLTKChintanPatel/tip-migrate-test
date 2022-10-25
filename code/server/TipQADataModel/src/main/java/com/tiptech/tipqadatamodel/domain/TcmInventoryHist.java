@@ -1,4 +1,4 @@
-// LINT_TAG 52917310F2AFEAA1489966584193E74E49DFB5F5E406BB3073FC9FFDC838A7B
+// LINT_TAG B6FD421B9E6F094AD752329A37FBE7F4EDA4EEAF26E0D98D80084D19AEA11802
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class TcmInventoryHist extends DomainBase {
@@ -81,6 +82,8 @@ public class TcmInventoryHist extends DomainBase {
     private Date lifeLimitExpDate;
     private String stockRoomLocation;
     private String locationCode;
+    private BigDecimal initialContainerQty;
+    private String parentInventoryItemNumber;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -449,7 +452,7 @@ public class TcmInventoryHist extends DomainBase {
     public void setPriorityRating(String priorityRating) {
         this.priorityRating = priorityRating;
     }
-    
+
     public Date getManufactureDate() {
         return manufactureDate;
     }
@@ -504,5 +507,21 @@ public class TcmInventoryHist extends DomainBase {
 
     public void setLocationCode(String locationCode) {
         this.locationCode = locationCode;
+    }
+
+    public BigDecimal getInitialContainerQty() {
+        return initialContainerQty;
+    }
+
+    public void setInitialContainerQty(BigDecimal initialContainerQty) {
+        this.initialContainerQty = initialContainerQty;
+    }
+
+    public String getParentInventoryItemNumber() {
+        return parentInventoryItemNumber;
+    }
+
+    public void setParentInventoryItemNumber(String parentInventoryItemNumber) {
+        this.parentInventoryItemNumber = parentInventoryItemNumber;
     }
 }

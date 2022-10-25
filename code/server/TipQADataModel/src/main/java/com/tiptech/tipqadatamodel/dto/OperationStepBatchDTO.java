@@ -1,4 +1,4 @@
-// LINT_TAG 1DA408E5FB6BFAC5AD43E5A710D4EC28BDBCFDCFF42CB9A4944A290F09C1E328
+// LINT_TAG 9788593CF30E9AA0940BD1D018A938C079FAB6D4FAFD3793DF03411DB2D1CB90
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -47,6 +47,7 @@ public class OperationStepBatchDTO {
     private long stepOrderAttachmentGrp;
     private String reworkStep;
     private long gworkOrderOperStepsPk;
+    private Long GOperationHistPk;
 
     //Group related fields
     private long sfeWorkOrderGroupsPk;
@@ -593,5 +594,14 @@ public class OperationStepBatchDTO {
 
     public void setReworkStep(String reworkStep) {
         this.reworkStep = reworkStep;
+    }
+
+
+    public Long getGOperationHistPk() {
+        return GOperationHistPk;
+    }
+
+    public void setGOperationHistPk(Long GOperationHistPk) {
+        this.GOperationHistPk = GOperationHistPk;
     }
 }

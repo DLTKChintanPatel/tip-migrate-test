@@ -1,4 +1,4 @@
-// LINT_TAG 570008D9AFD5FDB51C88AEC32672C6B4173656EF03663CC52D997B823CB0D558
+// LINT_TAG 4B3B047F145DA9EB384DF9DA7733FE18A5678D187FE4302D75ECE79B342EE413
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -343,12 +343,12 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 G_ITEM_MASTER.PART_DESC,  ");
         sql.append("                 TCM_INVENTORY.LOT_CODE,  ");
         sql.append("                 TCM_INVENTORY.CONTAINER,  ");
-        sql.append("                 TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,  ");
+        sql.append("                 IM_MATERIAL_ALLOCATION.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append("                 TCM_TRANSACTION.REMAINING_ROOM_MINUTES,  ");
         sql.append("                 TCM_INVENTORY.PRE_RELEASE_NUMBER,  ");
         sql.append("                 TCM_INVENTORY.BUSINESS_UNIT,  ");
         sql.append("                 TCM_INVENTORY.SHELF_LIFE_WARNING_DAYS,  ");
-        sql.append("                 TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append("                 IM_MATERIAL_ALLOCATION.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
         sql.append("                 TCM_INVENTORY.COOLER_LIFE_WARNING_MINUTES, ");
         sql.append("                 TCM_INVENTORY.TOOL_NUM, ");
         sql.append("                 TCM_INVENTORY.PO_NUMBER, ");
@@ -384,7 +384,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 TCM_INVENTORY.LIFE_LIMIT_EXP_DATE, ");
         sql.append("                 IM_MATERIAL_ALLOCATION.WORK_ORDER,  ");
         sql.append("                 IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS,  ");
-        sql.append("                 TCM_WO_RELATION.P_NAME  ");
+        sql.append("                 TCM_WO_RELATION.P_NAME,  ");
+        sql.append("                 IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES  ");
         sql.append(" FROM   IM_MATERIAL_ALLOCATION  ");
         sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
         sql.append("               ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
@@ -703,7 +704,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
            sql.append("G_LOT_TRANSACTIONS.PART_REVISION, \n");
            sql.append("G_LOT_TRANSACTIONS.LOCATOR_ID, \n");
            sql.append("G_LOT_TRANSACTIONS.LOCATION_DESCRIPTION, \n");
-           sql.append("G_LOT_TRANSACTIONS.ROW, \n");
+           sql.append("G_LOT_TRANSACTIONS.\"ROW\", \n");
            sql.append("G_LOT_TRANSACTIONS.RACK, \n");
            sql.append("G_LOT_TRANSACTIONS.PROJECT_ID, \n");
            sql.append("G_LOT_TRANSACTIONS.LOCATOR, \n");
