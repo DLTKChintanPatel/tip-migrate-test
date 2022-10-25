@@ -138,6 +138,15 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
+
+        public static SUPPLIER_PERFORMANCE_ACTIVITY_TYPE getByStringValue (String stringValue) {
+            for (SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activity : values()) {
+                if (activity.value.equals(stringValue)) {
+                    return activity;
+                }
+            }
+            return null;
+        }
     };
               
     public static enum SUPPLIER_PERFORMANCE_SR_SCALE_TYPE {

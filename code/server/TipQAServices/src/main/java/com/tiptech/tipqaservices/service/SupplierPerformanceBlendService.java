@@ -582,9 +582,9 @@ public class SupplierPerformanceBlendService {
     }
 
     private boolean isBlendSupplierMonthActive(SupplierRating blendSupplierRate) {
-        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE riActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.valueOf(blendSupplierRate.getRiActivity());
-        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE poActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.valueOf(blendSupplierRate.getPoActivity());
-        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE ncActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.valueOf(blendSupplierRate.getNcActivity());
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE riActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.getByStringValue(blendSupplierRate.getRiActivity());
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE poActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.getByStringValue(blendSupplierRate.getPoActivity());
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE ncActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.getByStringValue(blendSupplierRate.getNcActivity());
         return EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE.equals(riActivity)
                 || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY.equals(riActivity)
                 || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO.equals(poActivity)
