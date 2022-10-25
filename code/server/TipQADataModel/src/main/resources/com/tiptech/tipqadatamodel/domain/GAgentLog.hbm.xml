@@ -3,8 +3,8 @@
 <!-- Generated May 23, 2019 10:59:59 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GAgentLog" optimistic-lock="version" table="G_AGENT_LOG">
-        <id name="GAgentLogPk" type="long">
-            <column precision="10" scale="0" name="G_AGENT_LOG_PK" not-null="true">
+        <id name="GAgentLogId" type="long">
+            <column precision="10" scale="0" name="G_AGENT_LOG_ID" not-null="true">
                 <comment>
                     Primary key of G_AGENT_LOG table.
                 </comment>

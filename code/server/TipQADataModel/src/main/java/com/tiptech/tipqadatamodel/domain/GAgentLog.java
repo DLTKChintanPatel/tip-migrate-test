@@ -1,4 +1,4 @@
-// LINT_TAG D6408BE3CC8D679EA08C23C5FE992A517FEBAB5DEA1D265F897FCD214FB6438
+// LINT_TAG 3DBE1B1D0000966168F5DB420FC597A39C3D320E7078B52029621B7CA0896869
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -10,7 +10,7 @@ import java.util.Date;
 
 public class GAgentLog extends DomainBase {
 
-    private long GAgentLogPk;
+    private long GAgentLogId;
 
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -28,12 +28,12 @@ public class GAgentLog extends DomainBase {
 
     private String businessUnit;
 
-    public long getGAgentLogPk() {
-        return GAgentLogPk;
+    public long getGAgentLogId() {
+        return GAgentLogId;
     }
 
-    public void setGAgentLogPk(long GAgentLogPk) {
-        this.GAgentLogPk = GAgentLogPk;
+    public void setGAgentLogId(long GAgentLogId) {
+        this.GAgentLogId = GAgentLogId;
     }
 
     public Date getLogDate() {
@@ -95,7 +95,7 @@ public class GAgentLog extends DomainBase {
     @Override
     public String toString() {
         return "GAgentLog{" +
-                "gAgentLogPk=" + GAgentLogPk +
+                "gAgentLogPk=" + GAgentLogId +
                 ", logDate=" + logDate +
                 ", logLevel=" + logLevel +
                 ", logTrace='" + logTrace + '\'' +
