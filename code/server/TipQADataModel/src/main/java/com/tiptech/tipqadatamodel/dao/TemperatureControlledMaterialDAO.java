@@ -1,4 +1,4 @@
-// LINT_TAG 35C17FCA907A29280B9AD06DFDBBD29C076EED2ED2A36E512140ABEB9A8BA017
+// LINT_TAG E21F208BDFD8DAB1980FD70D03CAEC26DA9214CC48DE3A11618FC8D85DF9386B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -779,17 +779,25 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
        return queryList;
    }
 
-    public Boolean saveOrUpdateInvMastAuditAndTransaction(List<? extends Object> objects, TcmInventory inventoryRecord) {
-        Session session = sessionFactory.openSession();
-        return saveOrUpdateInvMastAuditAndTransaction(objects, inventoryRecord, session);
+    public Boolean saveOrUpdateInvMastAuditAndTransaction(List<? extends Object> objects, TcmInventory inventoryRecord, Session session) {
+        boolean isNew = inventoryRecord.getTcmInventoryPk() == 0;
+        tcmInventoryDAO.saveOrUpdateInventory(session, inventoryRecord, isNew);
+        for (Object object: objects) {
+            session.saveOrUpdate(object);
+        }
+        return true;
     }
-    public Boolean saveOrUpdateInvMastAuditAndTransaction(List<? extends Object> objects, TcmInventory tcmInventoryRecord, Session session) {
+
+    public Boolean saveOrUpdateInvMastAuditAndTransaction(List<? extends Object> objects, TcmInventory tcmInventoryRecord) {
         Transaction tx = null;
         Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
 
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(5000);
+            if(tx==null) {
+                tx = session.beginTransaction();
+                tx.setTimeout(5000);
+            }
             boolean isNew = tcmInventoryRecord.getTcmInventoryPk() == 0;
             tcmInventoryDAO.saveOrUpdateInventory(session, tcmInventoryRecord, isNew);
             for (Object object: objects) {
