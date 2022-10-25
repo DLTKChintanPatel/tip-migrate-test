@@ -30,6 +30,12 @@
             </column>
         </property>
 
+        <property name="logIdForEachRun" type="long">
+            <column precision="10" scale="0" name="LOG_ID_FOR_EACH_RUN" not-null="true">
+                <comment>Log header ID</comment>
+            </column>
+        </property>
+
         <property name="serviceType" type="string">
             <column length="20" name="SERVICE_TYPE" not-null="true">
                 <comment>Interface or Cron type (eg ORACLE or CRONS)</comment>
@@ -46,11 +52,12 @@
             </column>
         </property>
         <property name="businessUnit" type="string">
-            <column length="3" name="BUSINESS_UNIT">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
                 <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
                     system.</comment>
             </column>
         </property>
+
     </class>
 
     <database-object>
@@ -70,7 +77,14 @@
 
     <database-object>
         <create>
-            CREATE INDEX G_AGENT_LOG001 ON G_AGENT_LOG (SERVICE_TYPE, PROCESS_TYPE, AGENT_TYPE, BUSINESS_UNIT)
+            CREATE INDEX "G_AGENT_LOG001" ON "G_AGENT_LOG" ("SERVICE_TYPE", "PROCESS_TYPE", "AGENT_TYPE", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_AGENT_LOG002" ON "G_AGENT_LOG" ("LOG_ID_FOR_EACH_RUN", "LOG_DATE")
         </create>
         <drop></drop>
     </database-object>

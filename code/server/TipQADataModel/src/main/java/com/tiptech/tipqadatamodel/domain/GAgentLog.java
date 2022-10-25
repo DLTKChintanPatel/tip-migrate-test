@@ -1,4 +1,4 @@
-// LINT_TAG 43CE753E147633D59FA1F85F3807BFF7A0693CE77256D192553B738794F69EDA
+// LINT_TAG 555527E8D1C50126345BFF5BAEB4D3E1E0B1ADE8F128C92439D91DE44A0F94BE
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -20,6 +20,8 @@ public class GAgentLog extends DomainBase {
 
     private String logTrace;
 
+    private long logIdForEachRun;
+
     private String serviceType;
 
     private String processType;
@@ -27,6 +29,8 @@ public class GAgentLog extends DomainBase {
     private String agentType;
 
     private String businessUnit;
+
+
 
     public long getLogId() {
         return logId;
@@ -92,10 +96,18 @@ public class GAgentLog extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public long getLogIdForEachRun() {
+        return logIdForEachRun;
+    }
+
+    public void setLogIdForEachRun(long logIdForEachRun) {
+        this.logIdForEachRun = logIdForEachRun;
+    }
+
     @Override
     public String toString() {
         return "GAgentLog{" +
-                "gAgentLogPk=" + logId +
+                "logId=" + logId +
                 ", logDate=" + logDate +
                 ", logLevel=" + logLevel +
                 ", logTrace='" + logTrace + '\'' +
@@ -103,6 +115,7 @@ public class GAgentLog extends DomainBase {
                 ", processType='" + processType + '\'' +
                 ", agentType='" + agentType + '\'' +
                 ", businessUnit='" + businessUnit + '\'' +
+                ", logIdForEachRun=" + logIdForEachRun +
                 '}';
     }
 }
