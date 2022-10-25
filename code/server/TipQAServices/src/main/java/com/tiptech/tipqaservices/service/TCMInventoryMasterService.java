@@ -1,4 +1,4 @@
-// LINT_TAG FF070DBBA5CD51070E531C5C347997BDDA1D0908EB5484D68967B9A8C706599E
+// LINT_TAG FD7F4EC0EB5139952BA20CCCBD1FD4700F9B8CFF21F2ADD815B28877F8C7E600
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1828,7 +1828,7 @@ public class TCMInventoryMasterService {
 
         sql.add("SELECT")
                 .add("TCM_TRANSACTION.TCM_TRANSACTION_PK,")
-                .add("TCM_INV_STAT.DESCRIPTION,")
+                .add("G_ITEM_MASTER.PART_DESC,")
                 .add("TCM_INVENTORY.PART_NUMBER,")
                 .add("RI_PO_LINE_ITEM.SUPPLIER,")
                 .add("RI_PO_LINE_ITEM.SITE_CODE,")
@@ -1868,11 +1868,6 @@ public class TCMInventoryMasterService {
                 .add("RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :businessUnitList )")
                 .add(" ) ");
 
-        sql.add("LEFT JOIN TCM_INV_STAT ON (")
-                .add("TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS")
-                .add("AND")
-                .add("TCM_INV_STAT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
-
         sql.add("LEFT JOIN IM_MATERIAL_ALLOCATION ON (")
                 .add("IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER")
                 .add(" AND IM_MATERIAL_ALLOCATION.TRANSACTION_SN = TCM_TRANSACTION.TRANSACTION_SN")
@@ -1886,6 +1881,11 @@ public class TCMInventoryMasterService {
         sql.add(" LEFT JOIN G_ITEM_MASTER_EXT ON ( ")
                 .add("TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ")
                 .add("AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ")
+                .add(" ) ");
+
+        sql.add(" LEFT JOIN G_ITEM_MASTER ON ( ")
+                .add("TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ")
+                .add("AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ")
                 .add(" ) ");
 
         sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId")
@@ -2656,7 +2656,7 @@ public class TCMInventoryMasterService {
         label.setQrCode(qrCodeString);
         
         String poNumber = "-";
-        if (isNullorEmpty(materialLabelInfo.getPoNumber())) {
+        if (!isNullorEmpty(materialLabelInfo.getPoNumber())) {
             poNumber = materialLabelInfo.getPoNumber() + "/" + materialLabelInfo.getPoLineNumber();
         }
         label.setPoNumber(poNumber);
