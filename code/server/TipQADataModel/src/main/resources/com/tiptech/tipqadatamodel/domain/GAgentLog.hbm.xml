@@ -3,8 +3,8 @@
 <!-- Generated May 23, 2019 10:59:59 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GAgentLog" optimistic-lock="version" table="G_AGENT_LOG">
-        <id name="GAgentLogId" type="long">
-            <column precision="10" scale="0" name="G_AGENT_LOG_ID" not-null="true">
+        <id name="logId" type="long">
+            <column precision="10" scale="0" name="LOG_ID" not-null="true">
                 <comment>
                     Primary key of G_AGENT_LOG table.
                 </comment>
@@ -55,7 +55,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "G_AGENT_LOG_PK" ON "G_AGENT_LOG" ("G_AGENT_LOG_PK")
+            CREATE UNIQUE INDEX "G_AGENT_LOG_ID_PK" ON "G_AGENT_LOG" ("LOG_ID")
         </create>
         <drop></drop>
     </database-object>
@@ -81,8 +81,8 @@
             CREATE OR REPLACE TRIGGER "G_AGENT_LOG_TRG"
             BEFORE INSERT ON G_AGENT_LOG
             FOR EACH ROW
-            WHEN ((NEW.G_AGENT_LOG_PK IS NULL) OR (NEW.G_AGENT_LOG_OK &lt; 1)) BEGIN
-            :NEW.G_AGENT_LOG_PK := G_AGENT_LOG_SEQ.NEXTVAL;
+            WHEN ((NEW.LOG_ID IS NULL) OR (NEW.LOG_ID &lt; 1)) BEGIN
+            :NEW.LOG_ID := G_AGENT_LOG_SEQ.NEXTVAL;
             END;
         </create>
         <drop></drop>
