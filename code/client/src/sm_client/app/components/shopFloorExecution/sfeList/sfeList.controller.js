@@ -1,4 +1,4 @@
-// LINT_TAG 8DA7B7BD5E50944D3ECD5BA6482B8D618C0E2F87E49C1B7619960E58DC16E2DE
+// LINT_TAG 329902023D358007D81707F895B88EFAA5DBE90B0650DEFEE75D87A739467921
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -359,6 +359,9 @@ class SfeListController extends ShopFloorExecutionController {
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.setCurrentGridResults(items);
+                            if (self.domain.showGroupOperationList) {
+                                self.deselectFilteredOutRows();
+                            }
                             if (!self.firstLoad) {
                                 self.domain.current.recordIndex = 0;
                                 // self.setRecord((self.domain.getCurrentGridResults()[self.domain.current.recordIndex]), self.parentScope);
@@ -577,6 +580,16 @@ class SfeListController extends ShopFloorExecutionController {
             }
         };
         return gridConfig;
+    }
+
+    deselectFilteredOutRows() {
+        let dataGrid = getGridInstance(this.domain.current.gridController);
+        if (dataGrid && lodash.size(this.domain.selectedGroupOperationListRows) > 0) {
+            let selectedRowsThoseAreFilteredOut = this.domain.selectedGroupOperationListRows.filter(record => (this.domain.current.gridResults.indexOf(record)) == -1);
+            if (!lodash.isEmpty(selectedRowsThoseAreFilteredOut)) {
+                dataGrid.deselectRows(selectedRowsThoseAreFilteredOut);
+            }
+        }
     }
 
     openQueryPopup() {

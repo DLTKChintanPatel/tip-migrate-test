@@ -43,7 +43,7 @@
                     <i class="fa fa-history"></i></button>
                 <button class="btn btn-primary" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-if="vm.domain.currentSelectedIM.rStatus === 'I'"
-                        ng-click="vm.deleteOrReactivateSelectedRecord('A')">{{ vm.vari[0].REACTIVATE }}</i></button>
+                        ng-click="vm.deleteOrReactivateSelectedRecord()">{{ vm.vari[0].REACTIVATE }}</i></button>
             </div>
         </h4>
     </div>
@@ -417,10 +417,10 @@
                             <label> {{vm.vari[0].UNIT_OF_MEASURE }} </label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" ng-model="vm.domain.currentSelectedIM.itemMasterUom">
+                            <input type="text" uppercase readonly class="form-control" ng-model="vm.domain.currentSelectedIM.purchasingUom">
                         </div>
                         <div class="col-md-3">
-                            <input type="text" readonly class="form-control" ng-model="vm.domain.currentSelectedIM.purchasingUom">
+                            <input type="text" readonly class="form-control" ng-model="vm.domain.currentSelectedIM.itemMasterUom">
                         </div>
                     </div>
                     <div class="col-md-12">

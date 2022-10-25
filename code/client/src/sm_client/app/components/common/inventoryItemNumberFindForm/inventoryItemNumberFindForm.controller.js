@@ -1,4 +1,4 @@
-// LINT_TAG DA8E9C48E31C9D6D7AF5FD153AFC773C9EE0106D17072EEA792FCBFEC174D8F4
+// LINT_TAG 2BD30CBC53E7A4AE68F1F5696B757DAC4D620FB89DD1126A81E5ED53ED88200E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -93,6 +93,8 @@ class InventoryItemNumberFindFormController extends ComponentController {
             this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
         }
 
+        let inventoryRStatus = this.pagescope.findFormQueryInventoryActiveStatus; // Added for TWJ-8624. Requirment was to show only active inventory item number when making query from screenNameForActiveRecord's screen
+
         let params = {
             "inventoryItemNumber": this.findForm.inventoryItemNumber,
             "lotCode":             this.findForm.lotCode,
@@ -104,7 +106,8 @@ class InventoryItemNumberFindFormController extends ComponentController {
             "workOrder":           this.findForm.workOrder,
             "receiverNumber":      this.findForm.receiverNumber,
             "partNumber":          this.findForm.partNumber,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+            "rStatus":             inventoryRStatus
         };
         this.dataService.findInventoryItemNumberList( params ).then( data => {
             if ( data.data.message ) {

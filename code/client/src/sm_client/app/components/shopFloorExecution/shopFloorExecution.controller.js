@@ -1,4 +1,4 @@
-// LINT_TAG 9D013E4E39C9E768F2AC2A8B6C3F5FEE5A6700217D71B3C8D0307D2DCC841C7C
+// LINT_TAG B5B66031A556851C77CD9757640F2C407869FAA0AB3287920D59A0C325E5861D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7789,7 +7789,7 @@ class ShopFloorExecutionController extends ComponentController {
                 deferred.resolve();
             } else {
                 if (!this.objectIsEmpty(groupManagementInfo)) {
-                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
+                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true, true);
                 } else {
                     if (this.domain.fromSfeInstruction) {
                         this.scope.$broadcast('OPERATION_CHANGED');
@@ -11672,6 +11672,14 @@ class ShopFloorExecutionController extends ComponentController {
         let self = this;
         let currentStepPk = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord ? this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk : 0 : groupManagementInfo.gworkOrderOperStepsPk;
 
+        if(this.objectIsEmpty(groupManagementInfo) && (this.domain.timeLapsePrevCheck == null || this.domain.timeLapsePrevCheck == undefined)) {
+            //clear out work order if data segments exist below -- attempting to improve performance by not calling timelapse warning
+            //if call was already made and no time lapse data segments on work order
+            this.domain.timeLapsePrevCheck = this.domain.selectedWorkOrderData.workOrder;
+        } else if(this.objectIsEmpty(groupManagementInfo) && this.domain.timeLapsePrevCheck == this.domain.selectedWorkOrderData.workOrder) {
+            deferred.resolve();
+            return deferred.promise;
+        }
         var params = {
             "businessUnit":    this.userData.businessUnit,
             "workOrder":       this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
@@ -11683,10 +11691,12 @@ class ShopFloorExecutionController extends ComponentController {
         self.dataService.getTimeLapseWarningData(params).then(data => { //is not a function - Badri
             data = data.data;
             if (data.message) {
+                self.domain.timeLapsePrevCheck = null;
                 self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                 angular.element('#sfeWarningMess').modal('show');
                 deferred.reject();
             } else if (isCompletion && data.nonCompletableTimeLapseOpStepKeys) {
+                self.domain.timeLapsePrevCheck = null;
                 let index;
                 if (fromClockOn) {
                     index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x => x.gworkOrderOperStepsPk === currentStepPk);
@@ -11711,6 +11721,7 @@ class ShopFloorExecutionController extends ComponentController {
                     deferred.resolve();
                 }
             } else if (!isCompletion && data.showTimeLapseWarning) {
+                self.domain.timeLapsePrevCheck = null;
                 self.timeLapseWarningResponseData = data;
                 self.currentTimeLapseWarneBatchIndex = 0;
                 self.isSerialized = self.domain.workOrderSerializable;
@@ -12676,13 +12687,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 this.lowerLevelTransactionTypeList = [];
                 if (result.allocationStatusRecords) {
-                    result.allocationStatusRecords.forEach(element => {
-                        this.lowerLevelTransactionTypeList.push(element);
-                        if (element.defaultForNewAlloc === 'T') {
-                            this.lowerLevelTransactionType = element.allocStatus;
-                        }
-                    });
-                    this.lowerLevelTransactionTypeList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
+                    this.prepareLowerLevelTransactionTypeList(result.allocationStatusRecords);
                 }
             }
         });
@@ -12766,6 +12771,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.clearTransactMaterialLotCodedata();
         this.currentLowerRecord = this.getSelectedRow();
         if (this.currentLowerRecord) {
+            this.populateValuesForInactiveInventory(false);
             if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
@@ -12804,20 +12810,26 @@ class ShopFloorExecutionController extends ComponentController {
     initialDataForTransactMaterialModal() {
         this.workingQty = 0;
         this.totalQuantityIssued = 0;
+        this.sumOfIssuedQuantity = 0;
         let selectedRows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
         selectedRows.forEach(row => {
             this.workingQty += row.ulQuantity;
             this.totalQuantityIssued += row.totalIssuedQuantity;
+            this.sumOfIssuedQuantity += row.issuedQuantity;
         });
         if (this.isTraceableGridPopulatedWithMultipleWorkOrders()) {
             this.totalQtyRequired = this.getTheSumOfOrderQtyForDistinctWOrkOrders(this.getDistinctUlWorkOrdersForTheSelectedTraceableRecord(selectedRows));
         } else {
             this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
         }
-        if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
-            this.transactMaterialModalTransactionQuantity = 0;
+        if (this.isInactiveInventoryItemNumber) {
+            this.transactMaterialModalTransactionQuantity = this.sumOfIssuedQuantity;
         } else {
-            this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
+            if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
+                this.transactMaterialModalTransactionQuantity = 0;
+            } else {
+                this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
+            }
         }
         angular.element("#transactMaterialModal").modal("show");
     }
@@ -13633,56 +13645,96 @@ class ShopFloorExecutionController extends ComponentController {
         this.clearInventoryItemNumberdata();
         if (!this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
             let params = {
-                "inventoryItemNumber": this.selectedInventoryItemNumber,
-                "partNumber":          llPartNumber
+                "inventoryItemNumber":  this.selectedInventoryItemNumber,
+                "partNumber":           llPartNumber,
+                "disableRStatusFilter": true,
             };
+            this.populateValuesForInactiveInventory(false);
             this.dataService.getInventoryList(params).then(result => result.data).then(data => {
                 if (data.inventoryLists && data.inventoryLists.length > 0) {
                     this.tempInventoryItemData = data.inventoryLists[0];
-                    this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
-
-                    this.dataService.getCurrentDBTime().then(result => {
-                        if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(this.tempInventoryItemData.shelfLifeExpirationDate)) {
-                            $("#shelfLifeExpiration").css("color", "red");
-                        }
-
-                        if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
-                            if (new Date(result.data.currentDate) > new Date(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
-                                $("#shelfLifeWIPExpiration").css("color", "red");
+                    if (this.tempInventoryItemData.rStatus == "I") {
+                        let warnMessage = this.getVariMessage("INVENTORY_ITEM_NUMBER_INACTIVE_ONLY_NEGATIVE_TRANSACTIONS_ALLOWED");
+                        this.domain.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.populateValuesForInactiveInventory(true);
+                                this.prepareLowerLevelTransactionTypeList(this.lowerLevelTransactionTypeList);
+                                this.continuePrepareTempInventoryItemDataOnBlur();
+                            } else {
+                                this.selectedInventoryItemNumber = null;
+                                this.clearInventoryItemNumberdata();
                             }
-                        }
-
-                        if (this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate) || this.isNullOrEmpty(this.tempInventoryItemData.dateContainerOpened)) {
-                            let params = {
-                                "businessUnit": this.tempInventoryItemData.businessUnit,
-                                "partNumber":   this.tempInventoryItemData.partNumber
-                            };
-                            this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
-                                if (result && result.itemMaster) {
-                                    let itemMaster = result.itemMaster;
-                                    if (itemMaster.shelfLifeDaysWip && itemMaster.shelfLifeDaysWip > 0) {
-                                        this.tempshelfLifeDaysWip = itemMaster.shelfLifeDaysWip;
-                                        this.tempInventoryItemData.dateContainerOpened = new Date().toLocaleString();
-                                        this.tempInventoryItemData.shelfLifeWipExpirationDate = new Date();
-                                        this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.shelfLifeWipExpirationDate.getDate() + this.tempshelfLifeDaysWip);
-                                        this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
-                                        this.isDateContainerOpenedEdit = true;
-                                        this.tempInventoryItemData.containerOpened = 'T';
-                                    }
-                                }
-                                this.timeout(() => {
-                                    $('#inventoryItemNumberOk').focus();
-                                }, 100);
-                            });
-                        } else {
-                            this.timeout(() => {
-                                $('#inventoryItemNumberOk').focus();
-                            }, 100);
-                        }
-                    });
+                        });
+                    } else {
+                        this.continuePrepareTempInventoryItemDataOnBlur();
+                    }
                 }
             });
         }
+    }
+
+    populateValuesForInactiveInventory(isInactive) {
+        this.isInactiveInventoryItemNumber = isInactive;
+        this.disableToalQtyToAllocate = isInactive;
+    }
+
+    continuePrepareTempInventoryItemDataOnBlur() {
+        this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
+
+        this.dataService.getCurrentDBTime().then(result => {
+            if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(this.tempInventoryItemData.shelfLifeExpirationDate)) {
+                $("#shelfLifeExpiration").css("color", "red");
+            }
+
+            if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
+                if (new Date(result.data.currentDate) > new Date(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
+                    $("#shelfLifeWIPExpiration").css("color", "red");
+                }
+            }
+
+            if (this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate) || this.isNullOrEmpty(this.tempInventoryItemData.dateContainerOpened)) {
+                let params = {
+                    "businessUnit": this.tempInventoryItemData.businessUnit,
+                    "partNumber":   this.tempInventoryItemData.partNumber
+                };
+                this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
+                    if (result && result.itemMaster) {
+                        let itemMaster = result.itemMaster;
+                        if (itemMaster.shelfLifeDaysWip && itemMaster.shelfLifeDaysWip > 0) {
+                            this.tempshelfLifeDaysWip = itemMaster.shelfLifeDaysWip;
+                            this.tempInventoryItemData.dateContainerOpened = new Date().toLocaleString();
+                            this.tempInventoryItemData.shelfLifeWipExpirationDate = new Date();
+                            this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.shelfLifeWipExpirationDate.getDate() + this.tempshelfLifeDaysWip);
+                            this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
+                            this.isDateContainerOpenedEdit = true;
+                            this.tempInventoryItemData.containerOpened = 'T';
+                        }
+                    }
+                    this.timeout(() => {
+                        $('#inventoryItemNumberOk').focus();
+                    }, 100);
+                });
+            } else {
+                this.timeout(() => {
+                    $('#inventoryItemNumberOk').focus();
+                }, 100);
+            }
+        });
+    }
+
+    prepareLowerLevelTransactionTypeList(allocationStatusRecords) {
+        let lowerLevelTransactionTypeList = [];
+        allocationStatusRecords.forEach(element => {
+            if (this.isInactiveInventoryItemNumber && element.transactionType != 'N') {
+                return;
+            }
+            lowerLevelTransactionTypeList.push(element);
+            if (element.defaultForNewAlloc === 'T') {
+                this.lowerLevelTransactionType = element.allocStatus;
+            }
+        });
+        lowerLevelTransactionTypeList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
+        this.lowerLevelTransactionTypeList = lowerLevelTransactionTypeList;
     }
 
     selectTransactMaterialLotCode () {
@@ -15560,6 +15612,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcWorkOrderMap.set(this.domain.selectedWorkOrderData.workOrder, this.domain.selectedWorkOrderData);
         this.snUpperLevelMap = new Map();
         this.issuedQuantityMap.clear();
+        this.populateValuesForInactiveInventory(false);
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         this.traceabilityEdited = false;
@@ -17054,18 +17107,46 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     validateGroupOperationRows(selectedRows) {
-        let canCreateGroup = true;
-        let referenceRow = selectedRows[0];
-        selectedRows.forEach(row => {
-            if (row.operationStatus != 'W' || row.availableQuantity <= 0
-                || row.goperationPk != referenceRow.goperationPk) {
-                canCreateGroup = false;
+        if (lodash.size(selectedRows) > 0) {
+            let canCreateGroup = true;
+            let referenceRow = selectedRows[0];
+            let preventionMessageForGroupCreation = null;
+            let iter = 0;
+            for (; iter < selectedRows.length; iter++) {
+                let groupCandidate = selectedRows[iter];
+                preventionMessageForGroupCreation = this.validateGroupCreationBySelectedRecordsForAsingleRow(groupCandidate, referenceRow);
+                if (!this.isNullOrEmpty(preventionMessageForGroupCreation)) {
+                    canCreateGroup = false;
+                    break;
+                }
             }
-        });
-        if (!canCreateGroup) {
-            this.domain.messageDialogBoxService.show(this.getVariMessage("MORE_THAN_ONE_OPERATION_CODE_IN_GROUP"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (!canCreateGroup) {
+                this.domain.messageDialogBoxService.show(preventionMessageForGroupCreation, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+            return canCreateGroup;
+        } else {
+            return false;
         }
-        return canCreateGroup;
+    }
+
+    validateGroupCreationBySelectedRecordsForAsingleRow(rowData, referenceRow) {
+        let validationFailMessage = null;
+        if (rowData.operationStatus != 'W') {
+            validationFailMessage =  this.getVariMessage("YOU_HAVE_SELECTED_A_RECORD_WHERE_THE_OPERATION_STATUS_IS_ALREADY_STARTED");
+            return validationFailMessage;
+        }
+
+        if (rowData.availableQuantity <= 0) {
+            validationFailMessage =  this.getVariMessage("YOU_HAVE_SELECTED_A_RECORD_WHERE_THERE_IS_NO_OPEN_AVAILABLE_QUANTITY");
+            return validationFailMessage;
+        }
+
+        if (rowData.operationCode != referenceRow.operationCode || rowData.opcodeRevision != referenceRow.opcodeRevision) {
+            validationFailMessage =  this.getVariMessage("MORE_THAN_ONE_OPERATION_CODE_IN_GROUP");
+            return validationFailMessage;
+        }
+
+        return validationFailMessage;
     }
 
     createSfeWorkOrderGroups(params, groupCreateOption) {
@@ -17268,7 +17349,7 @@ class ShopFloorExecutionController extends ComponentController {
         return this.domain.groupManagementCompleteBatchDeferred.promise;
     }
 
-    checkForGroupCompletionDeferResolve(groupManagementInfo, status, warningMsg, prevent) {
+    checkForGroupCompletionDeferResolve(groupManagementInfo, status, warningMsg, prevent, skipFurtherCompletion) {
         if (!this.objectIsEmpty(groupManagementInfo)) {
             let statusObj = this.domain.groupManagementCompletionStatusAndMsg.find(record => record.sfeWorkOrderGroupsPk == groupManagementInfo.sfeWorkOrderGroupsPk);
             statusObj.status = status;
@@ -17284,12 +17365,16 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
             let allDone = true;
-            for (let i = 0; i < this.domain.groupManagementCompletionStatusAndMsg.length; i++) {
-                if (this.domain.groupManagementCompletionStatusAndMsg[i].status == "not started") {
-                    allDone = false;
-                    break;
+
+            if (!skipFurtherCompletion) {
+                for (let i = 0; i < this.domain.groupManagementCompletionStatusAndMsg.length; i++) {
+                    if (this.domain.groupManagementCompletionStatusAndMsg[i].status == "not started") {
+                        allDone = false;
+                        break;
+                    }
                 }
             }
+
             if (allDone) {
                 this.domain.groupManagementCompleteBatchDeferred.resolve();
             } else {
@@ -19410,7 +19495,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableReverseFunction() {
         return this.objectIsEmpty(this.domain.currentOperationInfo) || this.objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord) ||
-            this.objectIsEmpty(this.domain.selectedWorkOrderData) || this.checkWorkOrderCancelled(this.domain.selectedWorkOrderData) ||
+            this.objectIsEmpty(this.domain.selectedWorkOrderData) || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) ||
             this.domain.disableReverseFunction || this.checkingForStatertedOperation() || this.checkingForCompletedOperation() || !this.doesUserHaveSkill();
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7BF6A1A92F902C4B4D20FE6D686BE456092595B8514FC6B455ACD18A9C82C7FD
+// LINT_TAG 5CCBE0B2438378B5C2FF4458DB54814427F8AC499C48AE5F66AFC6B998F3BEB4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -84,24 +84,31 @@ class traceableElementTransactionsListController extends traceableElementTransac
     }
 
     getTransactionsData () {
-        let params = {
-            "partNumber":   this.sfeDomain.selectedWorkOrderData.partNumber,
-            "workOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder,
-            "stepOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder,
-            "subStepOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.traceableElementTransactionsListService.getTransactionsHistory( params )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message && data.messageType == 'ERROR' ) {
-                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.traceElementTransactionsListFromDb = data.snTransHist;
-                    this.loadMapSource();
-                    this.clearDomainSelectedRow();
-                }
-            } );
+        let workOrderOperationRecord = lodash.get(this, 'sfeDomain.currentOperationInfo.woOperationStepRecord', null);
+        if (workOrderOperationRecord != null) {
+            let params = {
+                "partNumber":   lodash.get(this, 'sfeDomain.selectedWorkOrderData.partNumber', null),
+                "workOrder":    lodash.get(this, 'sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder', null),
+                "stepOrder":    lodash.get(this, 'sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder', null),
+                "subStepOrder": lodash.get(this, 'sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub', null),
+                "businessUnit": this.userData.businessUnit
+            };
+            this.traceableElementTransactionsListService.getTransactionsHistory( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message && data.messageType == 'ERROR' ) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.traceElementTransactionsListFromDb = data.snTransHist;
+                        this.loadMapSource();
+                        this.clearDomainSelectedRow();
+                    }
+                });
+        } else {
+            this.domain.traceElementTransactionsListFromDb = [];
+            this.loadMapSource();
+            this.clearDomainSelectedRow();
+        }
     }
 
     clearDomainSelectedRow() {
