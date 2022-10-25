@@ -1,4 +1,4 @@
-// LINT_TAG 4B3B047F145DA9EB384DF9DA7733FE18A5678D187FE4302D75ECE79B342EE413
+// LINT_TAG 35C17FCA907A29280B9AD06DFDBBD29C076EED2ED2A36E512140ABEB9A8BA017
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import com.tiptech.tipqadatamodel.domain.TcmExcludedLocationCode;
+import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.dto.AvailableMaterialRecordDTO;
@@ -45,6 +46,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private TcmInventoryDAO tcmInventoryDAO;
 
     public List<ImSetup> getImSetupRevisionList(String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
@@ -774,4 +778,34 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
 
        return queryList;
    }
+
+    public Boolean saveOrUpdateInvMastAuditAndTransaction(List<? extends Object> objects, TcmInventory inventoryRecord) {
+        Session session = sessionFactory.openSession();
+        return saveOrUpdateInvMastAuditAndTransaction(objects, inventoryRecord, session);
+    }
+    public Boolean saveOrUpdateInvMastAuditAndTransaction(List<? extends Object> objects, TcmInventory tcmInventoryRecord, Session session) {
+        Transaction tx = null;
+        Boolean isSuccess = false;
+
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+            boolean isNew = tcmInventoryRecord.getTcmInventoryPk() == 0;
+            tcmInventoryDAO.saveOrUpdateInventory(session, tcmInventoryRecord, isNew);
+            for (Object object: objects) {
+                session.saveOrUpdate(object);
+            }
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
 }
