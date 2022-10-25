@@ -1,4 +1,4 @@
-// LINT_TAG 871D16695CFB2958CB40A4966C0914CD8D3032DFB374256454DA89E92B951333
+// LINT_TAG 82129269E2267E93FE37C415340DF4A1B83D420B8F8AB9687105D8308C2250D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3775,9 +3775,6 @@ public class ShopFloorService {
                 }
 
                 if (!isStepReversedEarlier) {
-                    logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
-                    this.updateSnTransToSpecificInstructionRelation(request, session);
-                    logger.debug("QARBON end updateSnTransToSpecificInstructionRelation");
 
                     SfeWorkOrderGroups workOrderGroupRecord = getGroupRecordFromOpCompletionRequest(session, minStepSn, request);
 
@@ -3794,6 +3791,9 @@ public class ShopFloorService {
                     }
                     logger.debug("QARBON end sntransCurrUpdate");
 
+                    logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
+                    this.updateSnTransToSpecificInstructionRelation(request, session);
+                    logger.debug("QARBON end updateSnTransToSpecificInstructionRelation");
                     //Completion from group management, update group status and revision
                     if (workOrderGroupRecord != null) {
                         updateGroupRecordOnOperationCompletion(session, workOrderGroupRecord, now);
@@ -4026,12 +4026,7 @@ public class ShopFloorService {
             try {
                 tx = session.beginTransaction();
                 //TCS-2026 moving both methods to before completion and batch close to prevent from batch to be completed and WO to stay open due to failure.
-                if (!isStepReversedEarlier) {
-                    logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
-                    this.updateSnTransToSpecificInstructionRelation(request, session);
-                    logger.debug("QARBON end updateSnTransToSpecificInstructionRelation");
-                }
-
+               
                 logger.debug("QARBON start updateMaterialAllocationOnOpcompletion");
                 updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, false, session, undefinedAssetCustomDataList);
                 logger.debug("QARBON end updateMaterialAllocationOnOpcompletion");
@@ -4129,6 +4124,13 @@ public class ShopFloorService {
                         }
                     }
                 }
+
+                if (!isStepReversedEarlier) {
+                    logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
+                    this.updateSnTransToSpecificInstructionRelation(request, session);
+                    logger.debug("QARBON end updateSnTransToSpecificInstructionRelation");
+                }
+
 
                 logger.debug("QARBON end batch update");
 
