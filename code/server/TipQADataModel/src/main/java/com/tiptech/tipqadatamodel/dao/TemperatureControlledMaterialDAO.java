@@ -1,4 +1,4 @@
-// LINT_TAG E21F208BDFD8DAB1980FD70D03CAEC26DA9214CC48DE3A11618FC8D85DF9386B
+// LINT_TAG 369A48398254759DD6015C4AF8F2AC9D7B50690F4BB5F246E36A3012FD71AC7C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -794,10 +794,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
 
         try {
-            if(tx==null) {
-                tx = session.beginTransaction();
-                tx.setTimeout(5000);
-            }
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+
             boolean isNew = tcmInventoryRecord.getTcmInventoryPk() == 0;
             tcmInventoryDAO.saveOrUpdateInventory(session, tcmInventoryRecord, isNew);
             for (Object object: objects) {
