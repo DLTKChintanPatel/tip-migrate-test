@@ -1,4 +1,4 @@
-// LINT_TAG 57D3092FFFECB7EDBB1B556C11C50268620718394606A04969B1AB9FE1383F56
+// LINT_TAG 8F6D521BD5B0F2402282A09A48EBCCF7344426E3737CF2560F473170CFB4C415
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -82,15 +82,15 @@ public class StgReceiverDAO extends BaseDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Stg Receiver: " + stgReceiver.getReceiverNum() ,logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + stgReceiver ,logs);
             }
             response = true;
         } catch (Exception e) {
             stgReceiver.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Stg Receiver: " + stgReceiver.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
             logger.error(e);
             if (tx != null) {
@@ -275,15 +275,15 @@ public class StgReceiverDAO extends BaseDAO {
                     session.update(stgReceiverDates);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved ReceiverDates: " + stgReceiverDates.getReceiverNum() ,logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + stgReceiverDates ,logs);
             }
             response = true;
         } catch (Exception e) {
             stgReceiverDates.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Receiver: " + stgReceiverDates.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
             logger.error(e);
             if (tx != null) {

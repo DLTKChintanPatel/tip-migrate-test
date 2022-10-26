@@ -1,4 +1,4 @@
-// LINT_TAG 85340B2BDB8A679A70559AC868199494E64C4D4FECD663804FBAC4050621FCB7
+// LINT_TAG F7F492FF4033F3DFD435DCD3ABCA023344CC028680A6808C0BED7CFF8B87EC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionResponseDTO;
@@ -94,7 +95,8 @@ public class SupplierPerformanceController {
         SupplierPerformanceResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = supplierPerformanceService.calculateSupplierRating(req, false);
+                AgentInfoDTO agentInfo = null;
+                response = supplierPerformanceService.calculateSupplierRating(req, false, agentInfo);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setMessage("Supplier Performance Results");
             }

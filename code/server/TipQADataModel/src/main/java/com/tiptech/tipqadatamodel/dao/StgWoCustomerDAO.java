@@ -1,4 +1,4 @@
-// LINT_TAG 18D1E62BB5049A95CBD6C8E083D9DE4257532445B8C534E133AA67D0000E0BEE
+// LINT_TAG 4B45A70B1B286AAB3DDFD2713A7ADA12D4E0B6F9108B7FFC05EA5462BE8654A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,13 +30,13 @@ import java.util.List;
 @Transactional
 public class StgWoCustomerDAO {
     final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
-    
+
     public List<StgWoCustomer> getWoCustomer(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgWoCustomer.class);
@@ -47,11 +47,11 @@ public class StgWoCustomerDAO {
         List<StgWoCustomer> response = (List<StgWoCustomer>) cr.list();
         return response;
     }
-    
+
     public Boolean saveWoCustomer(StgWoCustomer stgWoCustomer, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
-        
+
         Session session = sessionFactory.openSession();
         try {
             validateWoCustomer(stgWoCustomer, logId, agentInfo);
@@ -67,16 +67,16 @@ public class StgWoCustomerDAO {
                 }
 
                 tx.commit();
-                
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved work order customer id: " + stgWoCustomer.getCustomerId());
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: " + stgWoCustomer);
+
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved work order customer id: " + stgWoCustomer.getCustomerId());
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: " + stgWoCustomer);
 
             }
             response = true;
-        } 
+        }
         catch (Exception e) {
             stgWoCustomer.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved work order customer id: " + stgWoCustomer.getCustomerId()+ "; Exception: " + e.getMessage());
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved work order customer id: " + stgWoCustomer.getCustomerId()+ "; Exception: " + e.getMessage());
 
             if (tx != null) {
                 tx.rollback();
@@ -87,7 +87,7 @@ public class StgWoCustomerDAO {
         }
         return response;
     }
-    
+
     private void validateWoCustomer(StgWoCustomer stgWoCustomer, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
         stgWoCustomer.setWorkOrder(stgWoCustomer.validate("WORK_ORDER", stgWoCustomer.getWorkOrder(), 240, false, logId, agentInfo, agentLog));
         stgWoCustomer.setCustomerId(stgWoCustomer.validate("CUSTOMER_ID", stgWoCustomer.getCustomerId(), 30, false, logId, agentInfo, agentLog));

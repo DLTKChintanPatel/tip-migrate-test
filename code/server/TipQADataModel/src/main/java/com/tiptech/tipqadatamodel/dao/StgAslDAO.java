@@ -1,4 +1,4 @@
-// LINT_TAG 803E61073F2959B9CD43E451028730AF8313FF2BA2954AE391AE5F4B8BB77BF0
+// LINT_TAG C6E8314CE61CBD1E7594FBFA7A6379272B49541A2EDFF16AC383B2242F7065B3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -34,7 +34,7 @@ public class StgAslDAO  {
 
     @Autowired
     private AgentLog agentLog;
-    
+
     @Autowired
     private DateUtils dateUtils;
 
@@ -77,7 +77,7 @@ public class StgAslDAO  {
 
     public Boolean saveASL(StgAsl asl, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-        
+
         Session session = factory.openSession();
         Transaction tx = null;
         try {
@@ -91,10 +91,10 @@ public class StgAslDAO  {
                     session.update(asl);
                 }
                 tx.commit();
-                
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved asl: "+  asl.getId());
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: "+  asl);
-                    
+
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved asl: "+  asl.getId());
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: "+  asl);
+
                 response = true;
             }
         } catch (Exception e) {
@@ -103,14 +103,14 @@ public class StgAslDAO  {
             }
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, String.format("Error in ASL Agent: (%s, %s, %s, %s); %s",
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, String.format("Error in ASL Agent: (%s, %s, %s, %s); %s",
                                             asl.getSiteCode(),
                                             asl.getCommodityCode(),
                                             asl.getPartNumber(),
                                             asl.getSupplierNumber(),
                                             e.getMessage()
                                     ), stackTrace);
-            
+
         } finally {
             session.close();
         }

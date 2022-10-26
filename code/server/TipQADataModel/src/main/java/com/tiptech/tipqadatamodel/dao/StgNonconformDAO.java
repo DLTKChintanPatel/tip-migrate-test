@@ -1,4 +1,4 @@
-// LINT_TAG 323BBD0979ACA8D47850D49F525143316F2A66DF98B188F546C312EC2B6B3F2C
+// LINT_TAG D5BDD36EAA3BE0F62ED7525E54B961ED5E841169709950B0EF88837D752BDE4F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
@@ -37,7 +37,7 @@ public class StgNonconformDAO extends BaseDAO{
 
     @Autowired
     private AgentLog agentLog;
-    
+
     public List<StgNcHeader> getStgNcHeaderList(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -56,7 +56,7 @@ public class StgNonconformDAO extends BaseDAO{
         List<StgNcHeader> result = session.createQuery(criteria).getResultList();
         return result;
     }
-    
+
     public List<StgNcSerial> getStgSerialsForHeader(long headerId) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder();
@@ -64,13 +64,13 @@ public class StgNonconformDAO extends BaseDAO{
         sb.append("INNER JOIN STG_NC_DETAIL IND  \n");
         sb.append("ON IND.DETAIL_ID = INS.DETAIL_ID  \n");
         sb.append("AND IND.HEADER_ID = :headerId ");
-        
+
         NativeQuery<StgNcSerial> query = session.createNativeQuery(sb.toString(), StgNcSerial.class);
         query.setParameter("headerId", headerId);
         List<StgNcSerial> result = query.list();
         return result;
     }
-    
+
     public List<StgNcDetail> getStgDetails(long headerId) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -90,7 +90,7 @@ public class StgNonconformDAO extends BaseDAO{
             throws SQLException {
         setStatusAndSaveStgNc(stgNcHeader, status,logId,  logs, agentInfo, errorMsg, logExtraMessage, null, null);
     }
-    
+
     public void setStatusAndSaveStgNc(StgNcHeader stgNcHeader, String status, long logId,
                                       List<AgentLogDTO> logs, AgentInfoDTO agentInfo, String errorMsg, String logExtraMessage,
                                       List<StgNcDetail> ncDetails, List<StgNcSerial> ncSerials)
@@ -139,7 +139,7 @@ public class StgNonconformDAO extends BaseDAO{
         } catch (Exception ex) {
             tx.rollback();
             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     logExtraMessage + ex.getMessage(), logs, stackTrace);
             logger.error(ex);
             throw ex;

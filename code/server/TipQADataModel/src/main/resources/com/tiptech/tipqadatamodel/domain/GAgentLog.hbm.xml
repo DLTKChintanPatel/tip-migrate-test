@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated May 23, 2019 10:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GAgentLog" optimistic-lock="version" table="G_AGENT_LOG">
+        <id name="logId" type="long">
+            <column precision="10" scale="0" name="LOG_ID" not-null="true">
+                <comment>
+                    Primary key of G_AGENT_LOG table.
+                </comment>
+            </column>
+            <generator class="native">
+                <param name="sequence">G_AGENT_LOG_SEQ</param>
+            </generator>
+        </id>
+
+        <property name="logDate" type="timestamp">
+            <column name="LOG_DATE" not-null="true">
+                <comment>Logging date</comment>
+            </column>
+        </property>
+        <property name="logTrace" type="string">
+            <column length="255" name="LOG_TRACE" not-null="true">
+                <comment>Log content</comment>
+            </column>
+        </property>
+        <property name="logLevel" type="int">
+            <column precision="1" scale="0" name="LOG_LEVEL" not-null="true">
+                <comment>Info, detail, error, exception, or debug</comment>
+            </column>
+        </property>
+
+        <property name="logIdForEachRun" type="long">
+            <column precision="10" scale="0" name="LOG_ID_FOR_EACH_RUN" not-null="true">
+                <comment>Log header ID</comment>
+            </column>
+        </property>
+
+        <property name="serviceType" type="string">
+            <column length="20" name="SERVICE_TYPE" not-null="true">
+                <comment>Interface or Cron type (eg ORACLE or CRONS)</comment>
+            </column>
+        </property>
+        <property name="processType" type="string">
+            <column length="20" name="PROCESS_TYPE" not-null="true">
+                <comment>Interface Ibound/Outbound type or Cron Type (eg ORACLETOQA, QATOORACLE, or CRONS)</comment>
+            </column>
+        </property>
+        <property name="agentType" type="string">
+            <column length="20" name="AGENT_TYPE" not-null="true">
+                <comment>Interface Agent type (eg ItemMaster or SRMNTHRSLT)</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+            </column>
+        </property>
+
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "G_AGENT_LOG_ID_PK" ON "G_AGENT_LOG" ("LOG_ID")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "G_AGENT_LOG_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_AGENT_LOG001" ON "G_AGENT_LOG" ("SERVICE_TYPE", "PROCESS_TYPE", "AGENT_TYPE", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_AGENT_LOG002" ON "G_AGENT_LOG" ("LOG_ID_FOR_EACH_RUN", "LOG_DATE")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "G_AGENT_LOG_TRG"
+            BEFORE INSERT ON G_AGENT_LOG
+            FOR EACH ROW
+            WHEN ((NEW.LOG_ID IS NULL) OR (NEW.LOG_ID &lt; 1)) BEGIN
+            :NEW.LOG_ID := G_AGENT_LOG_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+</hibernate-mapping>

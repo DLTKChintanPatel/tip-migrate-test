@@ -1,4 +1,4 @@
-// LINT_TAG 8C53E2D315F138BC9913B2C06595AA16EDADB22207EC5AB3D3D156B20ACDE06E
+// LINT_TAG 5C1E74AB85009CCEC663DE32179CBD35CFEBC0A94D12F98A3AD3CB37E99BDA78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,21 +87,27 @@ public class StgBase extends DomainBase {
         try {
             if (StringHelper.isNullorEmpty(value) && required) {
                 setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-                list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR.getValue(),
-                        "NULL value not allowed for property: " + propName, currentTime));
+                AgentLogDTO agentLogDto = new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR.getValue(),
+                        "NULL value not allowed for property: " + propName, currentTime);
+                agentLogDto.setAgentInfo(agentInfo);
+                list.add(agentLogDto);
             } else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
                 setAgentStat(EnumTypes.AGENT_STAT.WARNING);
                 value = value.trim();
                 int subStringLength = Math.min(length, value.length());
                 response = value.substring(0, subStringLength);
                 logger.trace(String.format("Trimming value for property '%s' from '%s' to => '%s'", propName, value, response));
-                list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(),
+                AgentLogDTO agentLogDto = new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(),
                         String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response),
-                        currentTime));
+                        currentTime);
+                agentLogDto.setAgentInfo(agentInfo);
+                list.add(agentLogDto);
             }
         } catch (Exception ex) {
-            list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "StgBase.validate Exception: " + ex.getMessage(), currentTime));
+            AgentLogDTO agentLogDto = new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "StgBase.validate Exception: " + ex.getMessage(), currentTime);
+            agentLogDto.setAgentInfo(agentInfo);
+            list.add(agentLogDto);
             logger.error("StgBase.Validation Exception ", ex);
         }
 
@@ -136,8 +142,10 @@ public class StgBase extends DomainBase {
             }
         } catch (Exception ex) {
             setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            classValidationDTO.getLogs().add(new AgentLogDTO(classValidationDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "StgBase.validateAllStringColumns Exception: " + ex.getMessage(), classValidationDTO.getCurrentTime()));
+            AgentLogDTO agentLogDto = new AgentLogDTO(classValidationDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "StgBase.validateAllStringColumns Exception: " + ex.getMessage(), classValidationDTO.getCurrentTime());
+            agentLogDto.setAgentInfo(classValidationDTO.getAgentInfo());
+            classValidationDTO.getLogs().add(agentLogDto);
             logger.error("StgBase.validateAllStringColumns Exception ", ex);
         }
     }
@@ -250,17 +258,17 @@ public class StgBase extends DomainBase {
         try {
             if (StringHelper.isNullorEmpty(value) && required) {
                 setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "NULL value not allowed for property: " + propName);
             } else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
                 setAgentStat(EnumTypes.AGENT_STAT.WARNING);
                 response = value.substring(0, length - 1);
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                         String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response));
             }
         } catch (Exception e) {
             String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "StgBase.validate Exception: " + e.getMessage(), stackTrace);
         }
 
