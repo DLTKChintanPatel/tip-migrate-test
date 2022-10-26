@@ -1,4 +1,4 @@
-// LINT_TAG B5B66031A556851C77CD9757640F2C407869FAA0AB3287920D59A0C325E5861D
+// LINT_TAG FA6E77600725A46AD22394B7600ED7FEEFBBCF3E55A8D84CDF6BDD834147B8EC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -191,6 +191,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.sfeClockWarningShownOnStateChange = false;
         this.ignoreActionItemValidationWhenCompleting = false;
         this.domain.completionMemoTextCache = null;
+        this.inventoryCheckCalledInternally = false;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -11672,11 +11673,11 @@ class ShopFloorExecutionController extends ComponentController {
         let self = this;
         let currentStepPk = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord ? this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk : 0 : groupManagementInfo.gworkOrderOperStepsPk;
 
-        if(this.objectIsEmpty(groupManagementInfo) && (this.domain.timeLapsePrevCheck == null || this.domain.timeLapsePrevCheck == undefined)) {
+        if (this.objectIsEmpty(groupManagementInfo) && (this.domain.timeLapsePrevCheck == null || this.domain.timeLapsePrevCheck == undefined || this.domain.timeLapsePrevCheck != this.domain.selectedWorkOrderData.workOrder)) {
             //clear out work order if data segments exist below -- attempting to improve performance by not calling timelapse warning
             //if call was already made and no time lapse data segments on work order
             this.domain.timeLapsePrevCheck = this.domain.selectedWorkOrderData.workOrder;
-        } else if(this.objectIsEmpty(groupManagementInfo) && this.domain.timeLapsePrevCheck == this.domain.selectedWorkOrderData.workOrder) {
+        } else if (this.objectIsEmpty(groupManagementInfo) && this.domain.timeLapsePrevCheck == this.domain.selectedWorkOrderData.workOrder) {
             deferred.resolve();
             return deferred.promise;
         }
@@ -13638,6 +13639,14 @@ class ShopFloorExecutionController extends ComponentController {
                 this.suppressingMatAllocForInventory = (result.itemMaster && result.itemMaster.suppressMatAllocToHost == 'T') ? true : false ;
                 this.processInventoryItem(inventoryList[0]);
             });
+    }
+
+    checkAndPrepInventoryItemDataOnBlur() {
+        if (this.inventoryCheckCalledInternally) {
+            this.inventoryCheckCalledInternally = false;
+            return;
+        }
+        this.prepareTempInventoryItemDataOnBlur();
     }
 
     prepareTempInventoryItemDataOnBlur(llPartNumber) {
@@ -18363,6 +18372,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
             keyEvent.preventDefault();
+            this.inventoryCheckCalledInternally = true;
             this.prepareTempInventoryItemDataOnBlur();
         }
     }

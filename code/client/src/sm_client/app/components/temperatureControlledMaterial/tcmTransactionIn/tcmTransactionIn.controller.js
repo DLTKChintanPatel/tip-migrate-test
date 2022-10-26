@@ -1,4 +1,4 @@
-// LINT_TAG 5111752C4F5F1F16F601DEA15D8B0A3A7A1DFBCE2E9C51C3A189F960CB8E61A0
+// LINT_TAG 2DA1AA9C573B8D64FB3718C6061080F77E040491042AF27E6D0926B3BEFAC53A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -243,7 +243,9 @@ class TcmTransactionInController extends ComponentController {
             "workOrder":           '',
             //"allocationStatus":    '',
             "storageType":         '',
-            "partNumber":          ''
+            "partNumber":          '',
+            "stockRoomLocation":   '',
+            "locationCode":        '',
         };
         this.setFocusToMainField();
         this.currentSelectedRecord = {};
