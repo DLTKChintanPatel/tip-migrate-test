@@ -851,11 +851,11 @@ public class EmailService {
         }
 
         try {
-            InterfaceReportsMailDAO.sendMail(serverLogFiles,
-                    req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(),
-                    agentInfo.getBusinessUnit(), req.getEmailSubject(), req.getEmailFrom());
-            emailRecord.setrStatus("D");
-            emailRecord.setBothMessageText("Successfully Sent");
+//            InterfaceReportsMailDAO.sendMail(serverLogFiles,
+//                    req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(),
+//                    agentInfo.getBusinessUnit(), req.getEmailSubject(), req.getEmailFrom());
+//            emailRecord.setrStatus("D");
+//            emailRecord.setBothMessageText("Successfully Sent");
         } catch (Exception ex) {
             ex.printStackTrace();
             emailRecord.setBothMessageText("Error processing Report email.\n" + ex.getMessage());
