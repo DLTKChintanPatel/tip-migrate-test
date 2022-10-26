@@ -1,4 +1,4 @@
-// LINT_TAG 7E5627FEF143FAE85D66151185DA1CCF6EF71CCC31414E67FAF06E7C5F6E5BCA
+// LINT_TAG 35A3386ED713C6994D8600F3B71C0BD6B0C828CEF1CA026033B292CBDE1F2DF9
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -684,14 +684,17 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         if (record.dateSkillObtained) {
             if (record.testingReq == 'T' && (record.testResult == 'F' || !record.dateTested)) {
                 this.warningMessage = this.vari[0].SKILL_LEVEL_REQS_THAT_A_TEST_RESULT_OTHER_THAN_FAIL;
+                this.warningMessage = this.warningMessage.replace("%1%", record.skillLevel);
                 angular.element("#tmSkillRelationWarningModal").modal("show");
                 return false;
             } else if (this.domain.tmPwadmin.alwSkillValidationOverride == "F" && record.gradeReq == 'T' && !record.testScore) {
                 this.warningMessage = this.vari[0].SKILL_LEVEL_REQUIRES_TETS_SCORE;
+                this.warningMessage = this.warningMessage.replace("%1%", record.skillLevel);
                 angular.element("#tmSkillRelationWarningModal").modal("show");
                 return false;
             } else if (this.domain.tmPwadmin.alwSkillValidationOverride == "F" && record.certificateReq == 'T' && !record.documentAchieved) {
                 this.warningMessage = this.vari[0].SKILL_LEVEL_REQUIRES_CERTIFICATE;
+                this.warningMessage = this.warningMessage.replace("%1%", record.skillLevel);
                 angular.element("#tmSkillRelationWarningModal").modal("show");
                 return false;
             }
