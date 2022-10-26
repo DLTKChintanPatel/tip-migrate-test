@@ -42,7 +42,7 @@ BEGIN
             EXCEPTION
                 WHEN NO_DATA_FOUND THEN
                 BEGIN 
-                SELECT MAX(LOG_ID) INTO max_id FROM G_AGENT_LOG;
+                SELECT MAX(LOG_ID_FOR_EACH_RUN) INTO max_id FROM G_AGENT_LOG;
                 INSERT INTO Z_NEXT_ID (BUSINESS_UNIT , FIELD_NAME , TABLE_NAME , NEXT_ID )
                     VALUES(BusinessUnit, 'LOG_ID_FOR_EACH_RUN', 'G_AGENT_LOG', max_id);
                     zNextId := 1; 

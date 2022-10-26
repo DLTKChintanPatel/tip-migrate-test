@@ -42,7 +42,7 @@ Begin
                 select @cnt = count(1) FROM Z_NEXT_ID WHERE BUSINESS_UNIT = @businessUnit AND TABLE_NAME = 'G_AGENT_LOG' AND FIELD_NAME = 'LOG_ID_FOR_EACH_RUN';
                 if @cnt < 1 
                 BEGIN
-                    select @maxId = max(LOG_ID) FROM G_AGENT_LOG;
+                    select @maxId = max(LOG_ID_FOR_EACH_RUN) FROM G_AGENT_LOG;
                     INSERT INTO Z_NEXT_ID
                     (TABLE_NAME, FIELD_NAME, NEXT_ID, BUSINESS_UNIT)
                     VALUES('G_AGENT_LOG', 'LOG_ID_FOR_EACH_RUN', @maxId, @businessUnit);
