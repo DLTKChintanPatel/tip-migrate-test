@@ -1,4 +1,4 @@
-// LINT_TAG C4B57CD17FB3AEBFD70A7A48BD2E90E144A35B9AC38A1BEE95B81DE6F2308509
+// LINT_TAG 4986B1B991858EDFB81D3FC91BB4FACE984DAC473D65F13C438D2D6087E38D7C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
@@ -76,8 +76,8 @@ public class StgInventoryTransactionsDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Inventory Transaction Record  : " + logMessage, logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: " + stgInventoryTransaction, logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Inventory Transaction Record  : " + logMessage, logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: " + stgInventoryTransaction, logs);
             }
             response = true;
         } catch (Exception e) {
@@ -85,7 +85,7 @@ public class StgInventoryTransactionsDAO {
                 tx.rollback();
             }
             stgInventoryTransaction.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved Inventory Transaction Record"+ logMessage +"; Exception: " + e.getMessage(), logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved Inventory Transaction Record"+ logMessage +"; Exception: " + e.getMessage(), logs);
             throw e;
         } finally {
             session.close();

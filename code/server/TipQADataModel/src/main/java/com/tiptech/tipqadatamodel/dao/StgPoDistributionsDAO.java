@@ -1,4 +1,4 @@
-// LINT_TAG 6F7B815D3B23455350B802400CC1730EEA8B56D1BC37D91908258943FD2371F2
+// LINT_TAG 47D90377162DEF228DAC986B89CDE416D1BAEE5A02AE3A387CD4656B108B709C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
@@ -50,14 +50,14 @@ public class StgPoDistributionsDAO {
                     session.update(poDistributions);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Po Distribution : " + poDistributions.getPoNumber() + "; Id: " + poDistributions.getPoDistributionId(), logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail : " + poDistributions, logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Po Distribution : " + poDistributions.getPoNumber() + "; Id: " + poDistributions.getPoDistributionId(), logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail : " + poDistributions, logs);
             }
             response = true;
         } catch (Exception e) {
             poDistributions.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,"Saved Po Distribution : " + poDistributions.getPoNumber() + "; Id: " + poDistributions.getPoDistributionId() + "; Exception: " + e.getMessage(), logs );
-            
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,"Saved Po Distribution : " + poDistributions.getPoNumber() + "; Id: " + poDistributions.getPoDistributionId() + "; Exception: " + e.getMessage(), logs );
+
             if (tx != null) {
                 tx.rollback();
             }

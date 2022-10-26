@@ -1,4 +1,4 @@
-// LINT_TAG 8C53E2D315F138BC9913B2C06595AA16EDADB22207EC5AB3D3D156B20ACDE06E
+// LINT_TAG 95F2F228F430EAA13D98011800E72A413CF9F362596254F8B33AE675307E25C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -250,17 +250,17 @@ public class StgBase extends DomainBase {
         try {
             if (StringHelper.isNullorEmpty(value) && required) {
                 setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "NULL value not allowed for property: " + propName);
             } else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
                 setAgentStat(EnumTypes.AGENT_STAT.WARNING);
                 response = value.substring(0, length - 1);
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                         String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response));
             }
         } catch (Exception e) {
             String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "StgBase.validate Exception: " + e.getMessage(), stackTrace);
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CD8E1E5962EE10D41BE4D523817C643B516C59E07224E95DF52570A6C16E3CE0
+// LINT_TAG 8C3DF763EE3DB361B6CBFFFA6747032F8902C96D23ABA8A932EC67E82850E1A1
 package com.tiptech.tipqaservices.service;
 
 
@@ -118,7 +118,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         long logId = interfaceAgentLogDTO.getLogId();
         String uniqueIdentifier = "";
         try {
-            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverOut Agent");
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverOut Agent");
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
@@ -142,7 +142,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     updateReceiverOutQuantityInJSON((ObjectNode) receiverOutJson, gHostTrans, gHostTransDisp.getDisposition());
                     logger.debug("Receiver Out Record :");
                     logger.debug(gHostTransJSONObject.toString());
-                    agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
+                    agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
 
                     Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, receiverOutJson, logDTO);
                     gHostTransDisp.setTranstat(responseStatus.getLeft());
@@ -250,7 +250,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         try {
-            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started OperationOut Agent");
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started OperationOut Agent");
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
@@ -264,7 +264,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 JsonNode gHostTransJSONObject = prepareJSONForOperationOut(gHostTrans, interfaceTimeZoneInfo);
                 logger.debug("Operation Out Record :");
                 logger.debug(gHostTransJSONObject.toString());
-                agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Operation Out Record \n" + gHostTransJSONObject.toString(), logDTO.getLogs());
                 Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, gHostTransJSONObject, logDTO);
                 gHostTrans.setTranstat(responseStatus.getLeft());
@@ -329,7 +329,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         String uniqueIdentifier = "";
 
         try {
-            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Material Transaction Agent");
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Material Transaction Agent");
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
@@ -349,7 +349,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp(gHostTrans.getGHostTransPk(), agentInfo);
                 if(gHostTransDisp == null){
                     String errorMsg = "TCM Material Allocation Record Failed: No G Host Trans Disp record is associated with G HOST TRANS record.";
-                    agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMsg + uniqueIdentifier);
+                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMsg + uniqueIdentifier);
                     interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     continue;
                 }
@@ -357,7 +357,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 JsonNode materialTransactionJSON = prepareGHostTransDispJSONForMaterialTransction((ObjectNode) gHostTransJSONObject, gHostTransDisp);
                 logger.debug("Material Transaction Record :");
                 logger.debug(gHostTransJSONObject.toString());
-                agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Material TransactionRecord \n" + materialTransactionJSON.toString() , logDTO.getLogs());
 
                 Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, materialTransactionJSON, logDTO);
@@ -404,7 +404,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : ", logDTO);
         }
         if(!isNullorEmpty(errorMessage)) {
-            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Agent Error :" + errorMessage);
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Agent Error :" + errorMessage);
         }
         return new Pair<>(responseStatus, errorMessage);
     }
