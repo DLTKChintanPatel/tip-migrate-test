@@ -1,4 +1,4 @@
-// LINT_TAG F89160F6AC67932FB3B820CE22AEC87B54DB6CEC3D5AE5F294CE12A50B9343E1
+// LINT_TAG 958718D308A39F730E0F1DCD86A4B2BBD68911FA5B3AD28BE8389A950AA499D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.SupplierPODelivery;
 import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTransactionsByPenaltyType;
@@ -249,7 +250,7 @@ public class SupplierPerformanceService {
 //        return t -> map.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
 //    }
 
-    public SupplierPerformanceResponseDTO calculateSupplierRating(SupplierPerformanceRequestDTO request, boolean isFromInterface) throws Exception {
+    public SupplierPerformanceResponseDTO calculateSupplierRating(SupplierPerformanceRequestDTO request, boolean isFromInterface, AgentInfoDTO agentInfo) throws Exception {
 
         SupplierPerformanceResponseDTO spResponse = new SupplierPerformanceResponseDTO();
         /* Note: We can send the rating result for only one vendor to the UI */
@@ -298,7 +299,7 @@ public class SupplierPerformanceService {
                     }
                     logger.debug(String.format("Supplier: %s; SR Category: %s", spSupplierSearch.getSupplier(), gVendor != null ? gVendor.getSrCategory() : "ERROR : G VENDOR IS NULL"));
                     if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
-                        agentLog.addNextAgentLogForced(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("Processing %s; SR Category: %s", spSupplierSearch.formatString(), gVendor.getSrCategory()), logs);
+                        agentLog.addNextAgentLogForced(agentInfo, request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("Processing %s; SR Category: %s", spSupplierSearch.formatString(), gVendor.getSrCategory()), logs);
                     }
                     /* Filter to fetch the desired srSetup */
                     SrSetup srSetup = srSetupList.stream().filter(setup ->
@@ -312,7 +313,7 @@ public class SupplierPerformanceService {
                         logger.debug(String.format("SR Category: %s not found in SR_SETUP for Supplier: %s",
                                 gVendor.getSrCategory(), spSupplierSearch.getSupplier()));
                         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
-                            agentLog.addNextAgentLogForced(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("SR Category: %s not found in SR_SETUP for Supplier: %s",
+                            agentLog.addNextAgentLogForced(agentInfo, request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("SR Category: %s not found in SR_SETUP for Supplier: %s",
                                 gVendor.getSrCategory(), spSupplierSearch.getSupplier()), logs);
                         }
                         continue;
@@ -464,7 +465,7 @@ public class SupplierPerformanceService {
                     logger.error("Exception occured: "+e, e);
                     e.printStackTrace();
                     if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
-                        agentLog.addNextAgentLogForced(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Error processing: " + e.getMessage(), logs);
+                        agentLog.addNextAgentLogForced(agentInfo, request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Error processing: " + e.getMessage(), logs);
                     }
                 }
             }

@@ -1,4 +1,4 @@
-// LINT_TAG B190BF0105333238685193738FC8850755B6E50BF5BFE5F7BBA8BD3D4CCDA393
+// LINT_TAG 2856EC3BE27795F43B3D61C109175CA6F984C3B93FA8E874CF0C8D6C361CC970
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8911,7 +8911,7 @@ public class InterfaceToTipQaDataService {
         String uniqueIdentifier = "";
 
         try {
-            agentLog.addNextAgentLogForced(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Specific Criteria1",
+            agentLog.addNextAgentLogForced(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Specific Criteria1",
                     logs);
             List<StgSpecificCriteria> stgSpecificCriteriaList = stgSpecificCriteriaDAO.getStgSpecificCriteriaList(
                     businessUnit, "A");

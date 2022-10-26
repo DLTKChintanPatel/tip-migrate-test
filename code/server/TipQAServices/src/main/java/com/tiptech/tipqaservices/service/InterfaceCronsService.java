@@ -2169,7 +2169,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     }
                     req.setRatingMonth(dates.getRatingMonth());
                     req.setRatingYear(dates.getRatingYear());
-                    supplierPerformanceService.calculateSupplierRating(req, true);
+                    supplierPerformanceService.calculateSupplierRating(req, true, agentInfo);
                     temp = dates;
                     response = true;
                 }
