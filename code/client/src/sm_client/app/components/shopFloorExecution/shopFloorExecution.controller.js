@@ -1,4 +1,4 @@
-// LINT_TAG B5B66031A556851C77CD9757640F2C407869FAA0AB3287920D59A0C325E5861D
+// LINT_TAG FA6E77600725A46AD22394B7600ED7FEEFBBCF3E55A8D84CDF6BDD834147B8EC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -191,6 +191,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.sfeClockWarningShownOnStateChange = false;
         this.ignoreActionItemValidationWhenCompleting = false;
         this.domain.completionMemoTextCache = null;
+        this.inventoryCheckCalledInternally = false;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -13640,6 +13641,14 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
+    checkAndPrepInventoryItemDataOnBlur() {
+        if (this.inventoryCheckCalledInternally) {
+            this.inventoryCheckCalledInternally = false;
+            return;
+        }
+        this.prepareTempInventoryItemDataOnBlur();
+    }
+
     prepareTempInventoryItemDataOnBlur(llPartNumber) {
         llPartNumber =  llPartNumber ? llPartNumber : this.currentLowerRecord.llPartNumber;
         this.clearInventoryItemNumberdata();
@@ -18363,6 +18372,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
             keyEvent.preventDefault();
+            this.inventoryCheckCalledInternally = true;
             this.prepareTempInventoryItemDataOnBlur();
         }
     }
