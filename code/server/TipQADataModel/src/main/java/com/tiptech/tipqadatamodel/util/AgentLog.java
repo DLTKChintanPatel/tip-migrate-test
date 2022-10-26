@@ -1,4 +1,4 @@
-// LINT_TAG 61E99533B637D89E2FB9E3EE45E2C6DBC161FE8EEF77938A578002551745548C
+// LINT_TAG 4A27094CCC59B90196FA9D7E03A13338E5231485F83DE0F8AC5372E56F037FE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -253,7 +253,7 @@ public class AgentLog {
             AgentLogDTO agentLogDTO = new AgentLogDTO(logId, logLevel.getValue(), logTrace);
             agentLogDTO.setAgentInfo(agentInfo);
             if (!Objects.isNull(agentLogDTO)) {
-                agentLogDTO.setLogId(logId);
+                agentLogDTO.setLogIdForEachRun(logId);
                 response = pushAgentLog(agentLogDTO, true);
             }
         }
@@ -271,7 +271,7 @@ public class AgentLog {
             AgentLogDTO agentLogDTO = new AgentLogDTO(logId, logLevel.getValue(), logTrace, logTraceDetailed);
             agentLogDTO.setAgentInfo(agentInfo);
             if (!Objects.isNull(agentLogDTO)) {
-                agentLogDTO.setLogId(logId);
+                agentLogDTO.setLogIdForEachRun(logId);
                 response = pushAgentLog(agentLogDTO, true);
             }
         }
@@ -291,7 +291,7 @@ public class AgentLog {
             AgentLogDTO agentLogDTO = new AgentLogDTO(logId, logLevel.getValue(), logTrace);
             agentLogDTO.setAgentInfo(agentInfo);
             if (!Objects.isNull(agentLogDTO)) {
-                agentLogDTO.setLogId(logId);
+                agentLogDTO.setLogIdForEachRun(logId);
                 response = pushAgentLog(agentLogDTO, true);
             }
         }
