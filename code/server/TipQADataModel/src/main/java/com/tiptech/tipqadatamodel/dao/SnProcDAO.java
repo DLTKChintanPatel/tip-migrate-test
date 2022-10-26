@@ -1,4 +1,4 @@
-// LINT_TAG 8966DC1CC3E1CB24DA622EC60BBEA2F32942D7CE457C85E5CAFB54CAC6D02172
+// LINT_TAG FCBECE98CFD7719BC400B013CE98614A61AC7B8F13AD73DBF7BFFC08CB38DBAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1913,7 +1913,7 @@ public class SnProcDAO extends BaseDAO {
             snTransCurrAudit.setSupervisor((String) item[i++]);
             snTransCurrAudit.setCommentsMtsn((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
             i++;
-            snTransCurrAudit.setAttachmentGrp((item[i] != null ? ((BigDecimal)item[i++]).longValue() : null));
+            snTransCurrAudit.setAttachmentGrp((item[i] != null ? ((BigDecimal)item[i]).longValue() : null));
             i++;
             snTransCurrAudit.setWorkOrderStatus((String) item[i]);
 
