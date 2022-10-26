@@ -1,4 +1,4 @@
-// LINT_TAG 824B741D15F282A8A26646ADEED624F3C58CDC3F4FA3E02C78D1CF457D2155EC
+// LINT_TAG 34EB9F33C9D46CD3A64E344EC6ED07DBB5D57A65BF7600AE34CF250964D8462A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -544,7 +544,7 @@ class MaterialAllocationController extends ComponentController {
             } else {
                 if (this.pnList.length == 0 ) {
                     this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_ACTIVE_INVENTORY_ITEM_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () =>{
-                        this.currentRecord.inventoryItemNumber = "";
+                        this.submitData.invItemNumber = "";
                     });
                 } else if (!this.submitData.partNumber) {
                     this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_PART_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(res =>{

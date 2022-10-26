@@ -1,4 +1,4 @@
-// LINT_TAG B5B66031A556851C77CD9757640F2C407869FAA0AB3287920D59A0C325E5861D
+// LINT_TAG FA6E77600725A46AD22394B7600ED7FEEFBBCF3E55A8D84CDF6BDD834147B8EC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -191,6 +191,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.sfeClockWarningShownOnStateChange = false;
         this.ignoreActionItemValidationWhenCompleting = false;
         this.domain.completionMemoTextCache = null;
+        this.inventoryCheckCalledInternally = false;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -216,6 +217,10 @@ class ShopFloorExecutionController extends ComponentController {
 
         $scope.$on('UPDATE_STEP_NC_STATUS', function () {
             self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+        });
+
+        $scope.$on('REFRESH_CURRENT_DATA', function () {
+            self.refreshCurrentData();
         });
 
         $scope.$on('UPDATE_OP_STATUS', function () {
@@ -1576,19 +1581,19 @@ class ShopFloorExecutionController extends ComponentController {
             }
         } else if (currPath.includes('sfenonconformance')) {
             if (opMethod != 'N') {
-                newPath = 'app.shopfloorexecution.sfeoperations';
+                newPath = 'app.shopfloorexecution.sfeinstructions';
             } else if (!currPath.includes('sfenclist')) {
                 newPath = 'app.shopfloorexecution.sfenonconformance.sfenclist';
             }
         } else if (currPath.includes('sfeipinspect')) {
             if (opMethod != 'I') {
-                newPath = 'app.shopfloorexecution.sfeoperations';
+                newPath = 'app.shopfloorexecution.sfeinstructions';
             } else if (!currPath.includes('sfeipinspectlist')) {
                 newPath = 'app.shopfloorexecution.sfeipinspect.sfeipinspectlist';
             }
         } else if (currPath.includes('sfetestinspect')) {
             if (opMethod != 'S') {
-                newPath = 'app.shopfloorexecution.sfeoperations';
+                newPath = 'app.shopfloorexecution.sfeinstructions';
             } else if (!currPath.includes('sfetestinspectlist')) {
                 newPath = 'app.shopfloorexecution.sfetestinspect.sfetestinspectlist';
             }
@@ -13640,6 +13645,14 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
+    checkAndPrepInventoryItemDataOnBlur() {
+        if (this.inventoryCheckCalledInternally) {
+            this.inventoryCheckCalledInternally = false;
+            return;
+        }
+        this.prepareTempInventoryItemDataOnBlur();
+    }
+
     prepareTempInventoryItemDataOnBlur(llPartNumber) {
         llPartNumber =  llPartNumber ? llPartNumber : this.currentLowerRecord.llPartNumber;
         this.clearInventoryItemNumberdata();
@@ -18363,6 +18376,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
             keyEvent.preventDefault();
+            this.inventoryCheckCalledInternally = true;
             this.prepareTempInventoryItemDataOnBlur();
         }
     }
