@@ -1,4 +1,4 @@
-// LINT_TAG 3B169C51B917B48390BA935632FED77426C11EB4FDE9E3B23297DE152525FFC
+// LINT_TAG 2A3DA9D3B81FACD758A2D782BA77DC779445A1A100FBF35857B21A6F3E2340B7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -87,9 +87,9 @@ public class StgDepartmentDAO {
                     session.update(stgDepartment);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Department record: " + stgDepartment.getDeptCode(), logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved record Detail: " + stgDepartment, logs);
             }
             response = true;
@@ -99,7 +99,7 @@ public class StgDepartmentDAO {
             }
             stgDepartment.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Department record: " + stgDepartment.getDeptCode() + "; Exception: " + e.getMessage(), logs, stackTrace);
             logger.error("StgDepartmentDAO.saveStgDepartment Exception ", e);
         } finally {

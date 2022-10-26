@@ -1,4 +1,4 @@
-// LINT_TAG 87C601A3CD864A5C5FD45DB6D1191B18684E34231DEFCEF841D29FD31C5C6980
+// LINT_TAG 97B83571A0CA2B8D8961C669EB08DA5144CF9615DD4C49355E68C8C2F88244B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,10 +44,10 @@ import static java.util.Objects.isNull;
 public class GApprGroupsToLoginRelDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(GApprGroupsToLoginRelDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
 
@@ -55,7 +55,7 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
-        
+
         Criteria cr = session.createCriteria( GApprGroupsToLoginRel.class );
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         cr.add( Restrictions.eq( "approvalGroup", approvalGroup ) );
@@ -69,7 +69,7 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         }
         return recordList;
     }
-    
+
     public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelRecords(String approvalGroup, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -121,7 +121,7 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         }
         return recordList;
     }
-    
+
     public GApprGroupsToLoginRel getGApprGroupsToLoginRel(String approvalGroup, String businessUnit, String appliesToModule, String loginid) throws Exception {
         Session session = sessionFactory.getCurrentSession();
 
@@ -157,11 +157,11 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
                 });
                 tx.commit();
             }
-            
+
             response = true;
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "deleteGApprGroupsToLoginRelByLoginId: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             if (tx != null) {
@@ -196,7 +196,7 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         }
         return true;
     }
-    
+
     public int clearUseForEscalation(String approvalGroup, String businessUnit, String appliesToModule, String loginId) {
         StringBuilder sql = new StringBuilder(256);
         sql.append("UPDATE G_APPR_GROUPS_TO_LOGIN_REL \n");
@@ -215,7 +215,7 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
 
         return updateCnt;
     }
-    
+
     public int clearUseAsPrimary(String approvalGroup, String businessUnit, String appliesToModule, String loginId) {
         StringBuilder sql = new StringBuilder(256);
         sql.append("UPDATE G_APPR_GROUPS_TO_LOGIN_REL \n");
@@ -234,7 +234,7 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
 
         return updateCnt;
     }
-    
+
     public List<ApprGroupsOverviewDTO> getApprGroupsOverview(String approvalGroup, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.LOGINID, \n");
@@ -317,7 +317,7 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
 
         return result;
     }
-    
+
     public List<ApprGroupsOverviewDTO> getApprGroupsIds(String approvalGroup, String appliesToModule, String businessUnit, boolean isApproval) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.LOGINID, \n");

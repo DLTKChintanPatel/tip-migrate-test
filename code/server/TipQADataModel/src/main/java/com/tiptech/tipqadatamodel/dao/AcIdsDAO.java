@@ -1,4 +1,4 @@
-// LINT_TAG A962A7E4B016B6E7A24EBF22520D6D88A6D60C12CCD37E6705848AEC37E86797
+// LINT_TAG 7D3EA36CB1C293FD23D502ED31DF9811272AA69106395802B6BC023F87A88A96
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -36,7 +36,7 @@ public class AcIdsDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
 
@@ -50,14 +50,14 @@ public class AcIdsDAO extends BaseDAO {
             acIds = (AcIds) cr.uniqueResult();
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "getAcIdsByPersonnelId record: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             acIds = null;
-        } 
+        }
         return acIds;
     }
-    
+
     public AcIds getAcIds(AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs, String loginid, String loginAlias) throws Exception {
         AcIds acIds = new AcIds();
         Session session = null;
@@ -111,7 +111,7 @@ public class AcIdsDAO extends BaseDAO {
             }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "getAcIdsByPersonnelId record: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             acIds = null;
@@ -140,7 +140,7 @@ public class AcIdsDAO extends BaseDAO {
             response = true;
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "saveOrUpdateAcIds record: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             if(tx != null) {

@@ -1,4 +1,4 @@
-// LINT_TAG 142EF3597BFED9A13DBAE1471FA7B56D33D803366D8351C6491607358FA9D204
+// LINT_TAG 4FA82081486478000231193BE4B52E5D8E4AF1A1FA5A9344ACFA82ADEDC653E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,7 +39,7 @@ import java.util.Objects;
 @Transactional
 public class StgWorkOrderOperationStepsDAO {
     final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -51,11 +51,11 @@ public class StgWorkOrderOperationStepsDAO {
 
     @Autowired
     private GWorkOrderOperationStepsDAO workOrderOperationStepsDAO;
-    
+
     public Boolean saveWorkOrderOperationSteps(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
-        
+
         Session session = sessionFactory.openSession();
         try {
            validateWoOperationStep(stgWorkOrderOperationSteps, logId, agentInfo, logs);
@@ -71,16 +71,16 @@ public class StgWorkOrderOperationStepsDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order Operation Steps: " + stgWorkOrderOperationSteps.getStepOrder() + "/" + stgWorkOrderOperationSteps.getOperationCode(), logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + stgWorkOrderOperationSteps, logs);
             }
             response = true;
-        } 
+        }
         catch (Exception e) {
             stgWorkOrderOperationSteps.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved work order: " + stgWorkOrderOperationSteps.getStepOrder()+ "/" + stgWorkOrderOperationSteps.getOperationCode() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -92,12 +92,12 @@ public class StgWorkOrderOperationStepsDAO {
         }
         return response;
     }
-    
+
     public GWorkOrderOperationSteps getGWoOperationSteps(String workOrder, Long stepOrder, Long stepOrderSub,
                                                          Long routeRev, String hostOrganization, Long hostItemid,
                                                          String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        
+
         StringBuilder sql = new StringBuilder(1024);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append(" SELECT * \n");
@@ -125,7 +125,7 @@ public class StgWorkOrderOperationStepsDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append(" AND ROWNUM = 1");
         }
-        
+
         NativeQuery query = session.createNativeQuery(sql.toString(), GWorkOrderOperationSteps.class);
         query.setParameter("workOrder", workOrder);
         query.setParameter("stepOrder", stepOrder);
@@ -135,7 +135,7 @@ public class StgWorkOrderOperationStepsDAO {
         if(routeRev != null) {
             query.setParameter("routeRev", routeRev);
         }
-        
+
         GWorkOrderOperationSteps response = (GWorkOrderOperationSteps) query.uniqueResult();
         if (Objects.isNull(response)) {
             response = new GWorkOrderOperationSteps();
@@ -151,17 +151,17 @@ public class StgWorkOrderOperationStepsDAO {
 
         return response;
     }
-    
+
     public List<StgWorkOrderOperationSteps> getStgWoOperationSteps(long routeHeaderId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        
+
         Criteria cr = session.createCriteria(StgWorkOrderOperationSteps.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         cr.add(Restrictions.eq("workOrderRouteHeaderId", routeHeaderId));
-        
+
         List<StgWorkOrderOperationSteps> response = (List<StgWorkOrderOperationSteps>) cr.list();
         return response;
     }
@@ -189,7 +189,7 @@ public class StgWorkOrderOperationStepsDAO {
                 tx.rollback();
             }
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Failed to save work order operation steps: " + gWorkOrderOperationSteps.getWorkOrder() + "; Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             session.close();

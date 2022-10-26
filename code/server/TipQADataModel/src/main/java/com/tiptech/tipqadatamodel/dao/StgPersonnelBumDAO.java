@@ -1,4 +1,4 @@
-// LINT_TAG 985260DDA407B91E7CD6256A4DA0767F5D421DCE33FA8AADD4613FE4E39BAC87
+// LINT_TAG B1ECE1A692C79A35D6FA5DAC8F88EE4A2B2C91EEB366BB9499900AFCD2E9A761
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -57,16 +57,16 @@ public class StgPersonnelBumDAO {
             if(tx != null){
                 tx.rollback();
             }
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Failed Saving PersonnelBum record Dept Num: " + personnelBum.getDeptNum() + "; Exception: " + e.getMessage(), logs, stackTrace);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Saved Record Detail: " + personnelBum, logs, stackTrace);
         } finally {
             session.close();
         }
         return response;
     }
-    
+
     public Boolean saveOrUpdatePersonnelBum(StgPersonnelBum personnelBum) throws Exception {
         Boolean response = false;
 
