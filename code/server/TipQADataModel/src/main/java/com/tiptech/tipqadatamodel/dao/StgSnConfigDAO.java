@@ -1,4 +1,4 @@
-// LINT_TAG 17E78D8170FCBA1C06306F05EF63D70755067ADB54DBE316BEB3D863B1401E12
+// LINT_TAG 210BFF7F976F0A99DD2FF59D83BC18492C5913BA816098B688E6DDF3CCD8935E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgSnConfig;
@@ -26,13 +26,13 @@ import java.util.List;
 @Transactional
 public class StgSnConfigDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(StgSnConfigDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
 
     @Autowired
     private AgentLog agentLog;
-    
+
     public List<StgSnConfig> getStgSnConfigList(String businessUnit, String rStatus) {
         List<String> transType = new ArrayList();
         transType.add("A");
@@ -46,7 +46,7 @@ public class StgSnConfigDAO extends BaseDAO {
         List<StgSnConfig> recordList = queryList(StgSnConfig.class, queryConditions);
         return recordList;
     }
-    
+
     public Boolean saveStgSnConfig(StgSnConfig snConfig, Boolean isNewRecord, Long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Transaction tx = null;
@@ -62,7 +62,7 @@ public class StgSnConfigDAO extends BaseDAO {
                     session.update(snConfig);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved SN Config Record  : " + snConfig.getStgSnConfigId(), logs);
             }
             response = true;
@@ -71,7 +71,7 @@ public class StgSnConfigDAO extends BaseDAO {
                 tx.rollback();
             }
             snConfig.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved SN Config Record : " + snConfig.getStgSnConfigId() + "; Exception: " + e.getMessage(), logs);
             throw e;
         } finally {

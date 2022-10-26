@@ -1,4 +1,4 @@
-// LINT_TAG CACAAB76DA72AD0A9F1B6A08C835894263C6B5F25A3CCA00B641B93B8A6A081
+// LINT_TAG CF203EEC3F46D43C20EB10DE59D6D713F0E93A5A940D276C8911FB1F43B87363
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,10 +54,10 @@ import java.util.Objects;
 @Transactional
 public class StgWorkOrderDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
 
@@ -69,12 +69,12 @@ public class StgWorkOrderDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GWorkOrders.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GWorkOrders workOrderResult = (GWorkOrders) cr.uniqueResult();   
+        GWorkOrders workOrderResult = (GWorkOrders) cr.uniqueResult();
         if (Objects.isNull(workOrderResult)) {
             workOrderResult = new GWorkOrders();
             workOrderResult.setWorkOrder(workOrder);
             workOrderResult.setBusinessUnit(businessUnit);
-            
+
             //defaults for new record
             workOrderResult.setRStatus("A");
         }
@@ -107,7 +107,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         }
         return null;
     }
-    
+
     public List<StgWorkOrder> getWorkOrders(String businessUnit){
 
         Session session = sessionFactory.getCurrentSession();
@@ -119,7 +119,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         List<StgWorkOrder> response = (List<StgWorkOrder>) cr.list();
         return response;
     }
-    
+
     public List<GWorkOrderType> getWorkOrderType(String type, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GWorkOrderType.class);
@@ -129,7 +129,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         List<GWorkOrderType> response = (List<GWorkOrderType>) cr.list();
         return response;
     }
-    
+
     public List<StgSerialAssign> getStgSnTransForWorkOrder(String workOrder, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgSerialAssign.class);
@@ -139,7 +139,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         List<StgSerialAssign> response = (List<StgSerialAssign>) cr.list();
         return response;
     }
-    
+
     public List<StgSerialAssign> getOrderedStgSnTransForWorkOrder(String workOrder, String businessUnit, String rStatus){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgSerialAssign.class);
@@ -152,10 +152,10 @@ public class StgWorkOrderDAO extends BaseDAO{
         List<StgSerialAssign> response = (List<StgSerialAssign>) cr.list();
         return response;
     }
-    
+
     public Map<String, Object> getWoInfoForWoProcessSn(String businessUnit, String workOrder, String serialNumber, String partNumber, String partRev) {
         Session session = sessionFactory.getCurrentSession();
-        
+
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select JOBDATE, CONFIG_EFF_DATE, ORDER_QTY, \n");
         sql.append(" (select count(*) from SN_UPPER_LEVEL ");
@@ -167,7 +167,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         }
         sql.append("            and UL_PART_NUMBER = :partNumber and WORK_ORDER = :workOrder \n");
         sql.append("            and UL_PART_REV = :partRev and (R_STATUS = 'A' or R_STATUS = 'D')) as DOES_CONFIG_EXIST, \n");
-        sql.append(" (select count(ULSN) from SN_BOM_UPPER "); 
+        sql.append(" (select count(ULSN) from SN_BOM_UPPER ");
         sql.append("        where BUSINESS_UNIT = :businessUnit and UL_PART_NUMBER = :partNumber \n");
         sql.append("            and R_STATUS = 'A' and WORK_ORDER = :workOrder and UL_PART_REV = :partRev) as DOES_BOM_UPPER_EXIST, \n");
         sql.append(" (select count(distinct LL_ULSN) from SN_BOM_LOWER \n");
@@ -177,16 +177,16 @@ public class StgWorkOrderDAO extends BaseDAO{
         sql.append("	    where SN_BOM_LOWER.BUSINESS_UNIT = :businessUnit) as DOES_BOM_LOWER_EXIST \n ");
         sql.append("from G_WORK_ORDERS \n");
         sql.append("	where WORK_ORDER = :workOrder and BUSINESS_UNIT = :businessUnit ");
-        
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         if(serialNumber != null){
            query.setParameter("serialNumber", serialNumber);
-        }        
+        }
         query.setParameter("partNumber", partNumber);
         query.setParameter("partRev", partRev);
-        
+
         query.setResultTransformer(AliasToEntityMapResultTransformer.INSTANCE);
 
         try {
@@ -196,7 +196,7 @@ public class StgWorkOrderDAO extends BaseDAO{
             return null;
         }
     }
-    
+
     public Boolean saveWorkOrder(StgWorkOrder workOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
@@ -222,17 +222,17 @@ public class StgWorkOrderDAO extends BaseDAO{
                     logger.info("After update" + workOrder.toString());
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order: " + workOrder.getWorkOrder(), logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + workOrder, logs);
             }
             response = true;
-        } 
+        }
         catch (Exception e) {
             response = false;
             workOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved work order: " + workOrder.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
             logger.error(e);
             if (tx != null) {
@@ -242,7 +242,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         } finally {
             session.close();
         }
-        
+
         return response;
     }
 
@@ -269,19 +269,19 @@ public class StgWorkOrderDAO extends BaseDAO{
 
         return gItemMaster;
     }
-    
+
     public Long getTemplateRouteRev(String routeCodeSn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRev = DetachedCriteria.forClass(GRouteCode.class);
         maxRev.setProjection(Projections.max("routeRev"));
-        
+
         Criteria cr = session.createCriteria(GRouteCode.class);
         cr.add(Restrictions.eq("routeCode", routeCodeSn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Property.forName("routeRev").eq(maxRev));
-        
+
         GRouteCode routeCode = (GRouteCode) cr.uniqueResult();
-        
+
         if (Objects.isNull(routeCode)) {
             return null;
         } else {
@@ -308,23 +308,23 @@ public class StgWorkOrderDAO extends BaseDAO{
 
     public Boolean checkIfExistsWarehouse(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        
+
         Criteria cr = session.createCriteria(GWarehouse.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("reqBaanAutomation", "F"));
         cr.add(Restrictions.eq("autoCompleteReceiver", "F"));
         cr.add(Restrictions.eq("costpointLeftpadRisn", "F"));
         cr.add(Restrictions.eq("RStatus", "A"));
-        
+
         List<GWarehouse> warehouse = (List<GWarehouse>) cr.list();
-        
+
         if (!warehouse.isEmpty()) {
             return true;
         } else {
             return false;
         }
     }
-    
+
     public SnSetup getSnSetup(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxSetupSn = DetachedCriteria.forClass(SnSetup.class);
@@ -334,18 +334,18 @@ public class StgWorkOrderDAO extends BaseDAO{
         Criteria cr = session.createCriteria(SnSetup.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Property.forName("snsetupSn").eq(maxSetupSn));
-        
+
         SnSetup snSetup = (SnSetup) cr.uniqueResult();
-        
+
         return snSetup;
     }
-    
+
     private void validateWorkOrder (StgWorkOrder stgWorkOrder, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgWorkOrder, logId, agentInfo, currentTime, logs);
         stgWorkOrder.validateAllStringColumns(validationDto);
     }
-    
+
     public String getContractFromGontract(String project, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProject.class);

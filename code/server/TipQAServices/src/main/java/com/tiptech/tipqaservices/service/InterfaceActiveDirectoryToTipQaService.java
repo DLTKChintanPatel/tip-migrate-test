@@ -1,4 +1,4 @@
-// LINT_TAG 1DA9EDD0353C483AA7E22B51E800EAC1E1AAD3D747E3DC1E96D1556F3498DBF9
+// LINT_TAG 5130167751431BBB0C1195ACE06379BE8705435E9F622838881F714FC48DD599
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
@@ -68,38 +68,38 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
         try {
             HostToQAOptions hostToQAOptions = agentInfo.getInterfaceOptions().hostToQAOptions;
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Integrating Active Directory into Personnel Agent");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Integrating Active Directory into Personnel Agent");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PERSONNEL_ACTIVE_DIRECTORY");
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             if(hostToQAOptions.activeDirectoryConfigurationObj == null) {
-                agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Unable to create LDAP Connection. Please provide connection information.");
                 return;
             }
             String emptyConfigurationFieldsString = getActiveDirEmptyConfigFieldList(hostToQAOptions.activeDirectoryConfigurationObj);
             if (!isNullorEmpty(emptyConfigurationFieldsString)) {
-                agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Unable to create LDAP Connection. Please provide correct connection input for " + emptyConfigurationFieldsString + " fields");
                 return;
             }
             LdapTemplate activeDirectoryContext = createActiveDirectoryContext(hostToQAOptions.activeDirectoryConfigurationObj, logDTO);
             if (isNull(activeDirectoryContext)) {
-                agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Error! Unable to create LDAP Connection.");
                 return;
             }
             BaseDTO connectToAddStatus = interfaceService.connectToActiveDirectory(hostToQAOptions.activeDirectoryConfigurationObj, null);
             if (!"Connection Success!".equals(connectToAddStatus.getMessage())) {
-                agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Error! Unable to Active Directory. Please provide proper Connection.");
                 return;
             }
             Map<String, String> activeDirToStgTableMap = getActiveDirToStgTableMap(hostToQAOptions.activeDirDatabaseFieldMapForPersonnel);
             String unMappedColumns = listOfFieldsNeedsToBeMapped(activeDirToStgTableMap);
             if (!isNullorEmpty(unMappedColumns)) {
-                agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Unable to continue Integration Active Directory. Please add proper Active Directory mapping for " + unMappedColumns + ".");
                 return;
             }
@@ -164,7 +164,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         try {
             activeDirectoryContext = interfaceService.createActiveDirectoryContext(configuration);
         } catch (Throwable th) {
-            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     th.toString());
         }
         return activeDirectoryContext;
@@ -347,7 +347,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
     }
 
     private void saveStgPersonnel(StgPersonnel stgPersonnel, InterfaceAgentLogDTO logDTO, StgPersonnelBum stgPersonnelBum) throws  Exception {
-        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Personnel : " + stgPersonnel.getPersonnelId()
+        agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Personnel : " + stgPersonnel.getPersonnelId()
                 + " Login Id : " + stgPersonnel.getLoginidAlias());
         stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
         if(!isNull(stgPersonnelBum)) {
