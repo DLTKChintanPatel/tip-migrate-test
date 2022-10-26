@@ -1,4 +1,4 @@
-// LINT_TAG 42F5B7CA3B20349C271A9B570F1F3D190FD02626A35E7887469742767035C0DC
+// LINT_TAG 6DB5DA1D5C9AC909B11442E031B4D3DE8211A84358F1FD48AE515B7F1BF1B2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,6 +109,13 @@ public class AgentLogDTO extends BaseDTO {
         String lTrace = (String)queryResult[7];
         this.logTrace = (!StringHelper.isNullorEmpty(lTrace) && (lTrace.length() > 255)) ? lTrace.substring(0, 254) : lTrace;
         this.logIdForEachRun = (queryResult[8] == null ? 0: ((BigDecimal)queryResult[8]).longValue());
+    }
+
+    public void setAgentInfo(AgentInfoDTO agentInfo) {
+        this.serviceType = agentInfo.getMrpType();
+        this.processType = agentInfo.getInterfaceType();
+        this.agentType = agentInfo.getAgentType();
+        this.businessUnit = agentInfo.getBusinessUnit();
     }
 
     public long getLogId() {

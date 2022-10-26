@@ -1,4 +1,4 @@
-// LINT_TAG BC4B8AE07BD20FDCD01BCFEB06F46AEF8517D6D8B1608FA7EB5E3FA5D62A1023
+// LINT_TAG 16F97B4DE1955678731B1703D386C30EA9E2C4D7CCFAFAC1A76A88302A506994
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -251,10 +251,7 @@ public class AgentLog {
         BACKGROUND_AGENT_LOG_OPTION logOption = getLogOption(agentInfo);
         if (logId > 0L && logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
             AgentLogDTO agentLogDTO = new AgentLogDTO(logId, logLevel.getValue(), logTrace);
-            agentLogDTO.setBusinessUnit(agentInfo.getBusinessUnit());
-            agentLogDTO.setServiceType(agentInfo.getMrpType());
-            agentLogDTO.setProcessType(agentInfo.getInterfaceType());
-            agentLogDTO.setAgentType(agentInfo.getAgentType());
+            agentLogDTO.setAgentInfo(agentInfo);
             if (!Objects.isNull(agentLogDTO)) {
                 agentLogDTO.setLogId(logId);
                 response = pushAgentLog(agentLogDTO, true);
@@ -272,10 +269,7 @@ public class AgentLog {
         BACKGROUND_AGENT_LOG_OPTION logOption = getLogOption(agentInfo);
         if (logId > 0L && logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
             AgentLogDTO agentLogDTO = new AgentLogDTO(logId, logLevel.getValue(), logTrace, logTraceDetailed);
-            agentLogDTO.setBusinessUnit(agentInfo.getBusinessUnit());
-            agentLogDTO.setServiceType(agentInfo.getMrpType());
-            agentLogDTO.setProcessType(agentInfo.getInterfaceType());
-            agentLogDTO.setAgentType(agentInfo.getAgentType());
+            agentLogDTO.setAgentInfo(agentInfo);
             if (!Objects.isNull(agentLogDTO)) {
                 agentLogDTO.setLogId(logId);
                 response = pushAgentLog(agentLogDTO, true);
@@ -295,10 +289,7 @@ public class AgentLog {
         }
         else if (logId > 0L && forceLog ) {
             AgentLogDTO agentLogDTO = new AgentLogDTO(logId, logLevel.getValue(), logTrace);
-            agentLogDTO.setBusinessUnit(agentInfo.getBusinessUnit());
-            agentLogDTO.setServiceType(agentInfo.getMrpType());
-            agentLogDTO.setProcessType(agentInfo.getInterfaceType());
-            agentLogDTO.setAgentType(agentInfo.getAgentType());
+            agentLogDTO.setAgentInfo(agentInfo);
             if (!Objects.isNull(agentLogDTO)) {
                 agentLogDTO.setLogId(logId);
                 response = pushAgentLog(agentLogDTO, true);
@@ -309,7 +300,7 @@ public class AgentLog {
     }
 
 
-    public Boolean addNextAgentLog(long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
+    public Boolean addNextAgentLogForced(long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
         Boolean response = true;
         try {
             logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate()));
@@ -335,7 +326,9 @@ public class AgentLog {
             if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
                 Date currentDBDate =  dateUtils.getCurrentUTCDate();
                 for(String subLogTrace: logTraceList) {
-                    logs.add(new AgentLogDTO(logId, logLevel.getValue(), subLogTrace, currentDBDate));
+                    AgentLogDTO agentLog = new AgentLogDTO(logId, logLevel.getValue(), subLogTrace, currentDBDate);
+                    agentLog.setAgentInfo(agentInfo);
+                    logs.add(agentLog);
                 }
             }
             if(logs.size()>100){
@@ -359,7 +352,9 @@ public class AgentLog {
 
         try {
             if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
-                logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate()));
+                AgentLogDTO agentLog = new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate());
+                agentLog.setAgentInfo(agentInfo);
+                logs.add(agentLog);
             }
             if(logs.size()>100){
                pushAgentLog(logs, true);
@@ -379,9 +374,13 @@ public class AgentLog {
         try {
             if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
                 if("".equals(logTraceDetailed)){
-                    logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate(),logTrace));
+                    AgentLogDTO agentLog = new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate(), logTrace);
+                    agentLog.setAgentInfo(agentInfo);
+                    logs.add(agentLog);
                 } else{
-                    logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate(),logTraceDetailed));
+                    AgentLogDTO agentLog = new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate(), logTraceDetailed);
+                    agentLog.setAgentInfo(agentInfo);
+                    logs.add(agentLog);
                 }
             }
             if(logs.size()>100){

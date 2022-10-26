@@ -1,4 +1,4 @@
-// LINT_TAG 2181B38A580AA84F1BBF7D9AC4F97B20F7C4F46CD41E43632E347D83634D6527
+// LINT_TAG F89160F6AC67932FB3B820CE22AEC87B54DB6CEC3D5AE5F294CE12A50B9343E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -298,7 +298,7 @@ public class SupplierPerformanceService {
                     }
                     logger.debug(String.format("Supplier: %s; SR Category: %s", spSupplierSearch.getSupplier(), gVendor != null ? gVendor.getSrCategory() : "ERROR : G VENDOR IS NULL"));
                     if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
-                        agentLog.addNextAgentLog(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("Processing %s; SR Category: %s", spSupplierSearch.formatString(), gVendor.getSrCategory()), logs);
+                        agentLog.addNextAgentLogForced(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("Processing %s; SR Category: %s", spSupplierSearch.formatString(), gVendor.getSrCategory()), logs);
                     }
                     /* Filter to fetch the desired srSetup */
                     SrSetup srSetup = srSetupList.stream().filter(setup ->
@@ -312,7 +312,7 @@ public class SupplierPerformanceService {
                         logger.debug(String.format("SR Category: %s not found in SR_SETUP for Supplier: %s",
                                 gVendor.getSrCategory(), spSupplierSearch.getSupplier()));
                         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
-                            agentLog.addNextAgentLog(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("SR Category: %s not found in SR_SETUP for Supplier: %s",
+                            agentLog.addNextAgentLogForced(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("SR Category: %s not found in SR_SETUP for Supplier: %s",
                                 gVendor.getSrCategory(), spSupplierSearch.getSupplier()), logs);
                         }
                         continue;
@@ -464,7 +464,7 @@ public class SupplierPerformanceService {
                     logger.error("Exception occured: "+e, e);
                     e.printStackTrace();
                     if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
-                        agentLog.addNextAgentLog(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Error processing: " + e.getMessage(), logs);
+                        agentLog.addNextAgentLogForced(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Error processing: " + e.getMessage(), logs);
                     }
                 }
             }

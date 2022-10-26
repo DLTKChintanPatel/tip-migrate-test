@@ -1,4 +1,4 @@
-// LINT_TAG 99FC622B96CCE8BC428C5477468D0479E54A9841786E3DEC2341BEFFB994026F
+// LINT_TAG 9AED69B392581AC89E1F824A39C7F4725E6AB12D671989D230788E3C9719DB24
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -119,7 +119,7 @@ public class AutoSamplingDAO extends BaseDAO {
             List<AgentLogDTO> logs,
             boolean saveLog) {
         if (saveLog) {
-            agentLog.addNextAgentLog(logId, logLevel, logTrace, logs);
+            agentLog.addNextAgentLogForced(logId, logLevel, logTrace, logs);
         } else {
             if (logLevel.getValue() > 2) {
                 logger.debug(logTrace);
