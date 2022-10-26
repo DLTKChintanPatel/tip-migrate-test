@@ -1,4 +1,4 @@
-// LINT_TAG 644ED339E87872D0943617D4AA3247544C9D439F9126EB1009943BABB97E27A
+// LINT_TAG 9E5CD057F337EE2EAF45978C2AE36485E6DE155BA6D13D12254CD707A2644D36
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -73,6 +73,10 @@ public class SnTransCurrAudit  extends DomainBase {
      private String supervisor;
      private Long commentsMtsn;
      private Long attachmentGrp;
+
+
+     //non db field
+    private  String workOrderStatus;
 
     public SnTransCurrAudit() {
     }
@@ -532,5 +536,12 @@ public class SnTransCurrAudit  extends DomainBase {
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
-    
+
+    public String getWorkOrderStatus() {
+        return workOrderStatus;
+    }
+
+    public void setWorkOrderStatus(String workOrderStatus) {
+        this.workOrderStatus = workOrderStatus;
+    }
 }
