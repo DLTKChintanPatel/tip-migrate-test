@@ -3549,6 +3549,21 @@ public class InspectionService {
                     response.setInspStatus(origIpRecord.getInspStatus());
                     return response;
 
+                } else {
+                    //check current operation status
+                    if (!isNullorEmpty(ipRecord.getWorkOrder())
+                            && !isNullorEmpty(ipRecord.getBusinessUnit())
+                            && !isNullorEmpty(ipRecord.getOperationCode())
+                            && ipRecord.getStepOrder() != null && ipRecord.getStepOrder() != 0
+                            && ipRecord.getStepOrderSub() != null && ipRecord.getStepOrderSub() != 0) {
+                        GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(ipRecord.getWorkOrder(),
+                                ipRecord.getOperationCode(), ipRecord.getStepOrder().toString(), ipRecord.getStepOrderSub().toString(),
+                                ipRecord.getBusinessUnit(), req.getMasterBusinessUnit());
+                        if(gWorkOrderOperationSteps != null && !isNullorEmpty(gWorkOrderOperationSteps.getOperationStatus()) && "C".equals(gWorkOrderOperationSteps.getOperationStatus())) {
+                            response.setOperationStepComplete(true);
+                        }
+                    }
+
                 }
             }
 
