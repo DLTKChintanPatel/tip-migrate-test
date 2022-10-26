@@ -1,4 +1,4 @@
-// LINT_TAG E5468497E0FC6623FF594A17553B1F4D6B0633D507D2195C3AC09980469B0B68
+// LINT_TAG 932CE2BBF8463C410183C41D17FE0274E873020BBCD03B1EEC60B4298809863
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,19 +40,19 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 @WebService(endpointInterface = "com.tiptech.tipqaservices.interfaces.TipQaCommodity")
 public class TipQaCommodityAgent implements TipQaCommodity {
-    
+
     final static Logger logger = LogManager.getLogger(TipQaCommodityAgent.class);
-    
-    
+
+
     @Autowired
     ServletContext context;
-    
+
     @Autowired
-    InterfaceSAPToTipQaDAO interfaceSAPToTipQaDAO;    
-    
+    InterfaceSAPToTipQaDAO interfaceSAPToTipQaDAO;
+
     @Autowired
     InterfaceDAO interfaceDAO;
-    
+
     @Autowired
     private AgentLog agentLog;
 
@@ -64,16 +64,16 @@ public class TipQaCommodityAgent implements TipQaCommodity {
 //        if (isNull(epSAPAgent)) {
 //            try {
 //                String wsName = InetAddress.getLocalHost().getHostName();
-//                
+//
 //                /** @TODO: This is not working for some reason, getting the property name back in return!
 //                String wsPort = PropertyUtil.getSystemPropertiesValue("SAP_WEB_SERVICE_PORT"); */
-//                
+//
 //                int wsPort = SocketUtils.findAvailableTcpPort();
 //
 //                logger.info("wsNameSAP: " + wsName + "; wsPort: " + wsPort);
 //
 //                epSAPAgent = Endpoint.create(this);
-//                
+//
 //                epSAPAgent.publish("http://" + wsName + ":" + wsPort + "/TipQaCommodity", this);
 //            } catch (Exception ex) {
 //                logger.error("Exception in publishSAPAgent: " + ex.getMessage());
@@ -93,24 +93,24 @@ public class TipQaCommodityAgent implements TipQaCommodity {
     @Override
     public Boolean processCommodity(StgCommCode commodity) throws Exception {
         logger.info(commodity.toString());
-        
+
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo("M15", "SAP", "Certifications", "QATOSAP");
 
         Boolean response = false;
         long logId = 0L;
         try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface to staging",true);
+            logId = agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface to staging",true);
           //  response = interfaceSAPToTipQaDAO.processAgentCommodity(agentInfo, commodity, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface to staging",true);
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface to staging",true);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceSAPToTipQaService.processAgentCommodity Exception: " + e.getMessage(), stackTrace);
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceSAPToTipQaService.processAgentCommodity Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
 
         return response;
     }
-    
+
     //for debugging only!
     public Boolean processCommodity(SAPAgentProcessRequestDTO request)  throws Exception {
         Boolean response = false;
@@ -118,8 +118,8 @@ public class TipQaCommodityAgent implements TipQaCommodity {
         commodity.setCommRefNum(request.getCommRefNum());
         commodity.setCommDesc(request.getCommRefDesc());
         response = processCommodity(commodity);
-        
+
         return response;
     }
-    
+
 }

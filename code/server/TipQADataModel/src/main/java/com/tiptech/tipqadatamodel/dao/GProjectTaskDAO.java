@@ -1,4 +1,4 @@
-// LINT_TAG 2E29CA87BC00241F5A9394F7207044947DEC5E9472C296B4EEE2FEBE08377E81
+// LINT_TAG 6A915E7B8620C64DC58A0C7BAC0161CE2623467C6BA283BEF52BEA2DB57828D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,15 +41,15 @@ import static java.util.Objects.isNull;
 @Repository(value = "GProjectTaskDAO")
 @Transactional
 public class GProjectTaskDAO extends BaseDAO {
-    
+
     final static Logger logger = LogManager.getLogger(GProjectTaskDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
-    
+
     public GProject getProject(String businessUnit, String projectName, String rStatus){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
@@ -60,7 +60,7 @@ public class GProjectTaskDAO extends BaseDAO {
 
         return querySingle(GProject.class, conditions);
     }
-    
+
     public List<GProjectTask> getProjects(String businessUnit){
 
         Session session = sessionFactory.getCurrentSession();
@@ -72,9 +72,9 @@ public class GProjectTaskDAO extends BaseDAO {
         return response;
     }
 
-    
-    private void validateProject(GProjectTask project, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {                
-       
+
+    private void validateProject(GProjectTask project, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
+
         project.setrStatus(project.validate("BUSINESS_UNIT", project.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
         project.setrStatus(project.validate("PROJECT", project.getProject(), 50, true, logId, agentInfo, agentLog));
         project.setrStatus(project.validate("R_STATUS", project.getrStatus(), 1, false, logId, agentInfo, agentLog));
@@ -86,7 +86,7 @@ public class GProjectTaskDAO extends BaseDAO {
     public Boolean saveProject(GProjectTask project, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
         Boolean response = false;
         Transaction tx = null;
-        
+
         Session session = sessionFactory.openSession();
         try {
             validateProject(project, logId, agentInfo);
@@ -103,15 +103,15 @@ public class GProjectTaskDAO extends BaseDAO {
 
                 tx.commit();
                 session.close();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved project: ");
             }
             response = true;
-        } 
+        }
         catch (Exception e) {
             project.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved project: " + "; Exception: " + e.getMessage(), stackTrace);
             if (tx != null) {
                 tx.rollback();
@@ -119,7 +119,7 @@ public class GProjectTaskDAO extends BaseDAO {
             session.close();
             throw e;
         }
-        
+
         return response;
     }
 
@@ -174,5 +174,5 @@ public class GProjectTaskDAO extends BaseDAO {
 
         return taskList;
     }
-    
+
 }

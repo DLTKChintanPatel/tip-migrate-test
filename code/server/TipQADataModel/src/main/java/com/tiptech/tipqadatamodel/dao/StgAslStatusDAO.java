@@ -1,4 +1,4 @@
-// LINT_TAG E794AD8675665A27E0EF8446CBBC930BB4C9FF8F0C6B502BD4B3323B74421C7B
+// LINT_TAG A6106162D5DCAF65A60521944EABD3F3FFE62764405C9F7FF401B891FCA3F7F2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -33,7 +33,7 @@ public class StgAslStatusDAO {
 
     @Autowired
     private AgentLog agentLog;
-    
+
     @Autowired
     private DateUtils dateUtils;
 
@@ -88,8 +88,8 @@ public class StgAslStatusDAO {
                     session.update(asl);
                 }
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved asl status: "+ asl.getSupplierStatus());
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: "+ asl);
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved asl status: "+ asl.getSupplierStatus());
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: "+ asl);
             }
             response = true;
         } catch (Exception e) {
@@ -99,7 +99,7 @@ public class StgAslStatusDAO {
 
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,String.format("Save stg asl status: (%s, %s); Exception: %s",
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,String.format("Save stg asl status: (%s, %s); Exception: %s",
                             asl.getStatusCode(),
                             asl.getSupplierStatus(),
                             e.getMessage()), stackTrace);
@@ -114,7 +114,7 @@ public class StgAslStatusDAO {
         ClassValidationDTO validationDto = new ClassValidationDTO(stgAslStatus, logId, agentInfo, currentTime, logs);
         stgAslStatus.validateAllStringColumns(validationDto);
     }
-    
+
     public SrValidStatus getSrValidStatus(String statusCode, String supplierStatus, String businessUnit) {
         Session session = factory.getCurrentSession();
         Criteria cr = session.createCriteria(SrValidStatus.class);

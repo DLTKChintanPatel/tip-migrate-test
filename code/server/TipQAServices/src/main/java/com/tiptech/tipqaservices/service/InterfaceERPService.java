@@ -1,4 +1,4 @@
-// LINT_TAG AD3A981EECA0C2A81EB8566C7D53B306376D33C3348EE5E07F6B96F341972250
+// LINT_TAG 8AD3E0B957F765BFFDE224FDFC45BBF327B03110DDD64A921F30A289C75D3A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,10 +64,10 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     @Autowired
     AgentStatusDAO agentStatusDAO;
-    
+
     @Autowired
     private LicenseService licenseService;
-    
+
     @Autowired
     private ServletContext context;
 
@@ -108,7 +108,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
 
         } else {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     agentInfo.getAgentType() + " is already in RunOnce state. Previous one should be stopped before running again.");
         }
 
@@ -136,7 +136,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             if (agentInfo != null) {
                 String stackTraceMessage = "";
                 stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
-                agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
             }
 
@@ -175,7 +175,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         }
 
         if (!canOpen) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Can not Connect to host. Tried 3 times");
         }
 
@@ -218,7 +218,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 //        }
         BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
         if(!"Connection Success!".equals(response.getMessage())) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Can not connect to host :" + response.getMessage()+"\n Trying To Reconnect ");
             return false;
         }
@@ -237,7 +237,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         }
         BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
         if(!"Connection Success!".equals(response.getMessage())) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Can not connect to host :" + response.getMessage()+"\n Trying To Reconnect ");
             return false;
         }
@@ -253,7 +253,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         if (canOpen) {
             return true;
         }
-        agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+        agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                 "Can not Connect to host database. Trying To Reconnect");
         return canOpen;
     }
@@ -292,14 +292,14 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         return response;
     }
-    
+
     private Boolean licenseVerification (AgentInfoDTO agentInfo) throws Exception {
-        
+
         Boolean response = false;
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
         licenseRequestDTO.setBusinessUnit(agentInfo.getBusinessUnit());
         String mrpType = "";
-        
+
         switch (agentInfo.getMrpType()) {
             case "ORACLE" :
                 mrpType = "IOracle";
@@ -322,42 +322,42 @@ public class InterfaceERPService extends BaseBackgroundService {
             default :
                 break;
         }
-        
+
         licenseRequestDTO.setModuleId(mrpType);
         String absoluteContextPath = context.getRealPath("");
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath, null);
         response = isValidLicense(agentInfo, licenseResponseDTO);
-        
+
         return response;
     }
     private Boolean isValidLicense(AgentInfoDTO agentInfo,LicenseResponseDTO licenseResponseDTO ) throws Exception {
-        
+
         if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())  && (!licenseResponseDTO.isiOracle() || licenseResponseDTO.getMessage()!=null)) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "This TIPQA Instance is not licensed for the ORACLE Interface. Please contact Tip Technologies Customer Support");
             return false;
         } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && (!licenseResponseDTO.isiDeltek() || licenseResponseDTO.getMessage()!=null)) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "This TIPQA Instance is not licensed for the DELTEK Interface. Please contact Tip Technologies Customer Support");
             return false;
         } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && (!licenseResponseDTO.isiSAP() || licenseResponseDTO.getMessage()!=null)) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "This TIPQA Instance is not licensed for the SAP Interface. Please contact Tip Technologies Customer Support");
             return false;
         } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) && (!licenseResponseDTO.isiGeneric() || licenseResponseDTO.getMessage()!=null)) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "This TIPQA Instance is not licensed for the GENERIC Interface. Please contact Tip Technologies Customer Support");
             return false;
         } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.MANUGISTICS.getValue()) && (!licenseResponseDTO.isiManu() || licenseResponseDTO.getMessage()!=null)) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "This TIPQA Instance is not licensed for the MANUGISTICS Interface. Please contact Tip Technologies Customer Support");
             return false;
         } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.INFOR.getValue()) && (!licenseResponseDTO.isiInfor() || licenseResponseDTO.getMessage()!=null)) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "This TIPQA Instance is not licensed for the INFOR Interface. Please contact Tip Technologies Customer Support");
             return false;
         }
-        
+
         return true;
     }
 
@@ -379,7 +379,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                     EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
 
                 String message = AgentUtil.getAgentStatusMessage(status,agentInfo);
-                agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     message);
                 logger.log(Level.DEBUG, "THE AGENT STATUS IS RUNNING OR STOPPED.");
                 return false;
@@ -420,8 +420,8 @@ public class InterfaceERPService extends BaseBackgroundService {
         } catch (Exception e) {
             logger.error("InterfaceERPService.processAgent Exception ", e);
             String stackTraceMessage = "";
-            stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(e);           
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(e);
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
         } finally {
             interfaceService.updateAgentsStatus(agentInfo,false);
@@ -447,7 +447,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 HostConnectionUtils.generateConnectionFactories(updatedProfile, true);
             } catch (Exception ex) {
                 logger.error("InterfaceERPService.updateConnectionIfNecessary Exception ", ex);
-                agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Failed to Create connection using latest connection configuration");
                 throw ex;
             }
@@ -480,10 +480,10 @@ public class InterfaceERPService extends BaseBackgroundService {
         String agentType = agentInfo.getAgentType();
 
         try {
-            
-            String startingLog = AgentUtil.getStartingLog(agentInfo); 
-           
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, startingLog,true);
+
+            String startingLog = AgentUtil.getStartingLog(agentInfo);
+
+            logId = agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, startingLog,true);
             InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
 
             switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
@@ -587,15 +587,15 @@ public class InterfaceERPService extends BaseBackgroundService {
                     break;
             }
 
-            
+
             String completionLog = AgentUtil.getCompletionLog (agentInfo);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, completionLog,true);
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, completionLog,true);
 
         } catch (Exception e) {
             String exceptionMessage = AgentUtil.getErrorLog(agentInfo) ;
             String stackTraceMessage = "";
             stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, exceptionMessage + "Exception: " + e.getMessage(), stackTraceMessage);
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, exceptionMessage + "Exception: " + e.getMessage(), stackTraceMessage);
             logger.error(e);
         }
 
@@ -605,11 +605,11 @@ public class InterfaceERPService extends BaseBackgroundService {
     private void purgeInterfaceRecords(AgentInfoDTO agentInfo) throws Exception {
         long logId = 0L;
         try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Purging Record");
+            logId = agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Purging Record");
             interfacePurgeRecordService.purgeRecordsForAgent(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  "Completed Purging Record");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  "Completed Purging Record");
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceERPService.purgeInterfaceRecords Exception: " + e.getMessage());
             logger.error("InterfaceERPService.purgeInterfaceRecords Exception ", e);
         }
@@ -618,11 +618,11 @@ public class InterfaceERPService extends BaseBackgroundService {
     public void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception {
         String stackTrace =  com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
         String errorMessage = functionName + " Exception: " + ex.getMessage();
-        agentLog.addAgentLogDetails(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        agentLog.addNextAgentLog(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
         interfaceAgentNotificationService.handleAgentNotifications(errorMessage, null, logDTO.getAgentNotifications());
         logger.error(functionName + " Exception: ", ex);
     }
-    
+
     public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         return interfaceProfile.getTimeZoneId();
@@ -630,7 +630,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     public void completeAgentLogForAgent(String AgentName, InterfaceAgentLogDTO logDTO) throws Exception {
         agentLog.pushAgentLog(logDTO.getLogs(), true);
-        agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + AgentName);
+        agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + AgentName);
     }
 
 
@@ -705,7 +705,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     Boolean processAgentReceiverOut(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
-    
+
     Boolean processAgentEscalation(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
@@ -721,7 +721,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     Boolean processAgentSrLetterDistribution(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
-    
+
     Boolean processAgentDpmResults(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
@@ -733,10 +733,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     Boolean processAgentInventory(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
-    
+
     Boolean processAgentMaterialTransactions(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
-    } 
+    }
 
     Boolean processAgentAutoSamp(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
@@ -750,7 +750,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
 
     }
-    
+
     Boolean processAgentManufacturing(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }

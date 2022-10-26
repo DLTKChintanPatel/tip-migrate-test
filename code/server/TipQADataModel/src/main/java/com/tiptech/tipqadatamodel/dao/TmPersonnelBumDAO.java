@@ -1,4 +1,4 @@
-// LINT_TAG 157250A0ABA38F96C4444EB3A7AA0D95866BF00DBD39F4DD8E43D38E69ED7D77
+// LINT_TAG DE90E8A576CAB4ED61D02E6D5337A1058E7F9EAF9C90BD7EB13C5FC844891E03
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -53,7 +53,7 @@ public class TmPersonnelBumDAO extends BaseDAO {
              tx.commit();
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved TmPersonnelBum record Dept num : " + tmPersonnelBum.getDeptNum() + " Exception " + e.getMessage(), logs);
             logger.error(e);
             if(tx != null) {
@@ -65,7 +65,7 @@ public class TmPersonnelBumDAO extends BaseDAO {
         }
         return response;
     }
-    
+
     @Transactional
     public TmPersonnelBum getTmPersonnelBumByPersonnelId(AgentInfoDTO agentInfo,Long Pisn, String businessUnit, long logId, List<AgentLogDTO> logs) throws Exception {
         TmPersonnelBum tmPersonnelBum = null;
@@ -74,21 +74,21 @@ public class TmPersonnelBumDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "pisn", Pisn));
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
             tmPersonnelBum = querySingle(TmPersonnelBum.class, conditions);
-            
+
             if (tmPersonnelBum == null) {
                 tmPersonnelBum = new TmPersonnelBum();
                 tmPersonnelBum.setBusinessUnit(businessUnit);
                 tmPersonnelBum.setRevision(1);
             }
-            
+
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs);
             logger.error(e);
             throw e;
-        } 
+        }
         return tmPersonnelBum;
     }
-    
+
     @Transactional
     public List<StgPersonnelBum> getStgPersonnelBumByPersonnelId(AgentInfoDTO agentInfo, String personnelId,long logId, List<AgentLogDTO> logs) {
         List<StgPersonnelBum> stgPersonnelBums = null;
@@ -100,7 +100,7 @@ public class TmPersonnelBumDAO extends BaseDAO {
 
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs, stackTrace);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs, stackTrace);
         }
         return stgPersonnelBums;
     }
@@ -127,7 +127,7 @@ public class TmPersonnelBumDAO extends BaseDAO {
 
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs, stackTrace);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs, stackTrace);
         }
         return stgPersonnelBums;
     }
@@ -166,15 +166,15 @@ public class TmPersonnelBumDAO extends BaseDAO {
                 tx.setTimeout(1000);
                 session.saveOrUpdate(stgPersonnelBumJob);
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         "Saved TmPersonnelBum record Personnel ID: "+ stgPersonnelBumJob.getPersonnelId() +
                                 "  Job Code : " + stgPersonnelBumJob.getJobCode() , logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         "Saved Record Detail: "+ stgPersonnelBumJob , logs);
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved TmPersonnelBum record Personnel ID: "+ stgPersonnelBumJob.getPersonnelId() +
                             "  Job Code : " + stgPersonnelBumJob.getJobCode() + " Exception " + e.getMessage(), logs);
             logger.error(e);

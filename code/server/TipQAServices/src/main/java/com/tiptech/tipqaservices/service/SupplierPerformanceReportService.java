@@ -1,4 +1,4 @@
-// LINT_TAG 4B5621A69F299E4A1B18893F45C1BF3056D1BF3F2F1728CB9D1B7842B079E3D
+// LINT_TAG E7BB9C83B0FB5CE1E428848E1E5725A64DA1D359DD1611C57399E6ACA9FFD7DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,24 +76,24 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 @Service(value = "SupplierPerformanceReportService")
 @Scope("singleton")
 public class SupplierPerformanceReportService {
-    
+
     @Autowired
     private ServletContext context;
-    
+
     final static Logger logger = LogManager.getLogger(SupplierPerformanceReportService.class);
-    
+
     @Autowired
     SupplierPerformanceReportDAO supplierPerformanceReportDAO;
-    
+
     @Autowired
     SupplierCommunicationDAO supplierCommunicationDAO;
-    
+
     @Autowired
     BusinessUnitService businessUnitService;
-    
+
     @Autowired
     SupplierPerformanceBlendDAO supplierPerformanceBlendDAO;
-    
+
     @Autowired
     SupplierPerformancePoDAO supplierPerformancePoDAO;
 
@@ -102,16 +102,16 @@ public class SupplierPerformanceReportService {
 
     @Autowired
     NonconformanceRatingDAO nonconformanceRatingDAO;
-    
+
     @Autowired
     SupplierRatingService supplierRatingService;
-    
+
     @Autowired
     UserInfo userInfo;
-    
+
     @Autowired
     MemoService memoService;
-    
+
     @Autowired
     EmailService emailService;
 
@@ -129,7 +129,7 @@ public class SupplierPerformanceReportService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
     public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto, boolean bySiteCode, List<String> businessUnits) throws IOException{
 
         //Prepare data for getting rating data from db
@@ -278,7 +278,7 @@ public class SupplierPerformanceReportService {
 
         List<SupplierRatingDTO> subReport1DataYearMonthRange =  getLetterDistributionData(req, supplierInfo, startYear, startMonth, endYearYearMonthRange, endMonthYearMonthRange, bySiteCode);
         JRBeanCollectionDataSource dataSource5 = new JRBeanCollectionDataSource(subReport1DataYearMonthRange);
-        
+
         Calendar cal = Calendar.getInstance();
         cal.clear();
         cal.set(startYear, startMonth, 1); //Year, month and day of month
@@ -388,9 +388,9 @@ public class SupplierPerformanceReportService {
         }
         return jasperPrint;
     }
-    
+
     public BaseDTO prepareLetterToSend(SupplierLetterDistributionRequestDTO request) throws JRException, IOException, Exception{
-        ReportResponseDTO reportResponse = getLetterDistribution(request, true); 
+        ReportResponseDTO reportResponse = getLetterDistribution(request, true);
         BaseDTO response = new BaseDTO();
         response.setMessage(reportResponse.getMessage());
         response.setMessageType(reportResponse.getMessageType());
@@ -420,7 +420,7 @@ public class SupplierPerformanceReportService {
         }
 
         boolean bySiteCode = "supplier".equals(request.getReportOption())? false : true;
-        
+
         //Build list of vendor and sites from query data.
         List<SupplierSearchDTO> vendorList = supplierPerformanceReportDAO.getSupplierSiteList(request);
         List<SupplierPerformanceReportDTO> reportDtoList = new ArrayList<>();
@@ -431,7 +431,7 @@ public class SupplierPerformanceReportService {
             String key = reportDto.getSupplier() + reportDto.getSiteCode();
             reportDtoMap.put(key, reportDto);
         }
-        
+
         List<JasperPrint> reportList = new ArrayList();
         List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
         boolean emailSent = false;
@@ -451,7 +451,7 @@ public class SupplierPerformanceReportService {
                 }
                 //When running from agent interface, vendors that have opted for receiving report by printer should not be sent email
                 if(request.isFromInterface() && "F".equals(vendorOrSite.getDestByEmail())) {
-                    agentLog.addAgentLogDetails(request.getAgentInfo(), request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(request.getAgentInfo(), request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Supplier " + vendorOrSite.getSupplier() + " (" + vendorOrSite.getSupplierName() + ") " +"is not setup for Email Destination" , request.getLogs());
                     continue;
                 }
@@ -494,20 +494,20 @@ public class SupplierPerformanceReportService {
 
         return response;
     }
-    
+
     public List<SupplierRatingDTO> getLetterDistributionData(SupplierLetterDistributionRequestDTO request, SupplierSearchDTO supplierInfo, int startYear, int startMonth, int endYear, int endMonth, boolean bySiteCode){
 
         RatingFilterDTO filterDto = this.createFilterDTO(request);
         List<SupplierRating> blendRateList = supplierPerformanceBlendDAO.getSupplierRatesForBlendRating(
-            EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, 
-            request.getBusinessUnit(), 
-            supplierInfo.getSupplier(), 
+            EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER,
+            request.getBusinessUnit(),
+            supplierInfo.getSupplier(),
             supplierInfo.getSiteCode(),
-            startYear, 
+            startYear,
             startMonth + 1, //Query doesn't return result if startMonth = rating month, so add 1.
-            endYear, 
-            endMonth, 
-            null, //part number not needed  
+            endYear,
+            endMonth,
+            null, //part number not needed
             null, //commodity not needed
             bySiteCode,
             filterDto);
@@ -520,10 +520,10 @@ public class SupplierPerformanceReportService {
                 ratingList.add(ratingDTO);
             }
         }
-        
+
         return ratingList;
     }
-    
+
     private void fillCommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierLetterDistributionRequestDTO request){
         String businessUnit = request.getBusinessUnit();
         byte[] companyLogo = request.isFromInterface() ? request.getReportHeaderImage(): userInfo.getReportHeaderImage();
@@ -547,7 +547,7 @@ public class SupplierPerformanceReportService {
             trendsText = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getTrendsMtsn()), businessUnit).getText();
             trendsText = StringHelper.filterMemoTextForPdf(trendsText);
         }
-        
+
 //        for(SupplierSearchDTO vendor : vendorList) {
         for (int i = 0; i < vendorList.size(); i++) {
             SupplierPerformanceReportDTO reportDto = new SupplierPerformanceReportDTO();
@@ -578,7 +578,7 @@ public class SupplierPerformanceReportService {
             reportDtoList.add(reportDto);
         }
     }
-    
+
     private void fillUncommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SupplierLetterDistributionRequestDTO request){
         String businessUnit = request.getBusinessUnit();
         String siteCode = "supplier".equals(request.getReportOption()) ? null : request.getSiteCode();
@@ -634,7 +634,7 @@ public class SupplierPerformanceReportService {
             reportDtoList.get(i).setPoDueDateLabel(poDueDateLabel);
         }
     }
-    
+
     private RatingFilterDTO createFilterDTO(SupplierLetterDistributionRequestDTO request){
         RatingFilterDTO filterDto = new RatingFilterDTO();
         if(validateRatingFilter(request.getQualOneMonth())){
@@ -672,10 +672,10 @@ public class SupplierPerformanceReportService {
         }
         if(validateRatingFilter(request.getOverallTwelveMonth())){
             filterDto.setOverallTwelveMonth(request.getOverallTwelveMonth());
-        }        
+        }
         return filterDto;
     }
-    
+
     private boolean validateRatingFilter(String filterCriteria){
         boolean isValid = false;
         if(isNullorEmpty(filterCriteria)){

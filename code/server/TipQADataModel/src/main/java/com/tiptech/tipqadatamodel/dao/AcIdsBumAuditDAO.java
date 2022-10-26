@@ -1,4 +1,4 @@
-// LINT_TAG 459F74B991BFF93F26FB9B8202E9E0632D75DD3FEEF6C3F232B560865C3282B
+// LINT_TAG 16998436DD4F257FA69E7AB356A85E65448FF708083E06ABBA0B5557020213AC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
@@ -22,7 +22,7 @@ public class AcIdsBumAuditDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
 
@@ -42,7 +42,7 @@ public class AcIdsBumAuditDAO {
             response = true;
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "saveOrUpdateAcIdsBum: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             if(tx != null) {
