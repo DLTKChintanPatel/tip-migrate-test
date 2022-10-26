@@ -1298,6 +1298,8 @@ class IpInspectResultController extends IpInspectController {
                             } else {
                                 this.checkOpenNc();
                             }
+                        } else {
+                            this.checkOpenNc();
                         }
                     } else {
                         this.checkOpenNc();
