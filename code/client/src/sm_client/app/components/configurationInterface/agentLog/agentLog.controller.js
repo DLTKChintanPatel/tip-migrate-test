@@ -1,4 +1,4 @@
-// LINT_TAG 50DA8555FA8DC48AA7005DAB93A67F442410FB324C2CB2E9FC6B244F45E71812
+// LINT_TAG C10F9018AE2118A1EF35646E056011CC85936036316044F9114F6BCE55D818F0
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -26,7 +26,7 @@ class agentLogController extends configurationInterface {
             //console.log(JSON.stringify(this.stateList));
         }
         this.customStore = new DevExpress.data.CustomStore({
-            "key":  "agentLogDetailId",
+            "key":  "logId",
             "load": (loadOptions) => {
                 let params = {};
                 if (loadOptions.skip) {

@@ -1,4 +1,4 @@
-// LINT_TAG B59F738C1086392E8472BAA8CCF69559469D426BC2D54AC862D9D9C71372B1D8
+// LINT_TAG AE086E23D59E6BDBD9A61593158982976F66FF1F5ABF4A074D8C48B6C08B1D31
 'use strict';
 import $log from 'hlog';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
@@ -26,7 +26,7 @@ class agentLogController extends businessUnitLaborDataSync {
         this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
         this.customStore = new DevExpress.data.CustomStore({
-            "key":  "agentLogDetailId",
+            "key":  "logId",
             "load": (loadOptions) => {
                 let params = {};
                 if (loadOptions.skip) {
