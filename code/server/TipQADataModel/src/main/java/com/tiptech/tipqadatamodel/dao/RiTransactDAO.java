@@ -1,4 +1,4 @@
-// LINT_TAG D2F119BA45BF199B0ADF339053A5512D55C68AA7D78C220200D6EE0406ED9731
+// LINT_TAG 2A9BF1E92E42F2E3195A6AF14DAC3F82130EC4D726A08245DCB02C8A6117BF2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -333,7 +333,6 @@ public class RiTransactDAO extends BaseDAO {
         }
         return response;
     }
-    
     @Transactional
     public List<RiTransact> getRiTransactList(String businessUnit, String serialNumber, String partNumber) {
         Session session = sessionFactory.getCurrentSession();
@@ -587,6 +586,49 @@ public class RiTransactDAO extends BaseDAO {
             throw e;
         }
 	return;
+    }
+    
+    @Transactional
+    public List<RiTransact> countCompletedRiRecordForSerialNumber(Session session, List<String> buList, String partNumber, String serialNum, String siteCode, String supplierSn, boolean allPartFilter) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("SELECT rt.* \n");
+        sb.append("FROM RI_TRANSACT rt \n");
+        sb.append("JOIN RI_RECORD rr \n");
+        sb.append("ON (rt.RECEIVER_NUM = rr.RECEIVER_NUM AND rt.BUSINESS_UNIT = rr.BUSINESS_UNIT) \n");
+        if(allPartFilter) {
+            sb.append(getPartNumberInnerJoinSQL("rt.PART_NUMBER"));
+        }
+        sb.append("WHERE rt.BEGINNING_SN = :serialNum \n");
+        if(!allPartFilter) {
+            sb.append("AND rt.PART_NUMBER = :partNumber \n");
+        }
+        sb.append("AND rt.BUSINESS_UNIT IN ( :buList ) \n");
+        sb.append("AND rt.ACTION = 'A' \n");
+        if(!isNullorEmpty(siteCode)) {
+            sb.append("AND rt.SITE_CODE = :siteCode \n");
+        }
+        if(!isNullorEmpty(supplierSn)) {
+            sb.append("AND rt.SUPPLIER_SN = :supplierSn \n");
+        }
+        sb.append("AND rr.INSP_STATUS = 'C' ");
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("serialNum", serialNum);
+        if(!allPartFilter) {
+            query.setParameter( "partNumber", partNumber );
+        }
+        query.setParameterList("buList", buList);
+        if(!isNullorEmpty(siteCode)){
+            query.setParameter("siteCode", siteCode);
+        }
+        if(!isNullorEmpty(supplierSn)) {
+            query.setParameter("supplierSn", supplierSn);
+        }
+
+        List<RiTransact> resultList = query.list();
+
+        return resultList;
     }
     
   
