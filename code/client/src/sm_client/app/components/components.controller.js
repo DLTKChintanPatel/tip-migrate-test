@@ -1,4 +1,4 @@
-// LINT_TAG C6B5B024211A5C911E624C1BDEA196F70F52FFF3414D440E88A457E3F4F1622A
+// LINT_TAG B54CA8C46D189C2BDCCB3D4590CC33B35C5FFC7396069E39F8C17F8C12F0AE41
 /**
  * Base controller class
  */
@@ -3384,6 +3384,19 @@ class ComponentController {
             argValue = finalData;
         }
         return argValue;
+    }
+
+    convertToProperDecimalValue( value, precision) {
+        /**
+             Sometimes Decimal Sum produces invalid result in JavaScript.
+             For Example : .1 + .2 = .300000000000004.
+             To Avoid this type of problem this function will shape the Decimal value.
+         */
+        if (this.isNullOrEmptyZeroAsNotNull(value)) {
+            return;
+        }
+        value = Number(value);
+        return Number(value.toFixed(precision));
     }
 }
 
