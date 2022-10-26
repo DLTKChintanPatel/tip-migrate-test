@@ -1,4 +1,4 @@
-// LINT_TAG 16F97B4DE1955678731B1703D386C30EA9E2C4D7CCFAFAC1A76A88302A506994
+// LINT_TAG 61E99533B637D89E2FB9E3EE45E2C6DBC161FE8EEF77938A578002551745548C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -300,10 +300,12 @@ public class AgentLog {
     }
 
 
-    public Boolean addNextAgentLogForced(long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
+    public Boolean addNextAgentLogForced(AgentInfoDTO agentInfo, long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
         Boolean response = true;
         try {
-            logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate()));
+            AgentLogDTO agentLog = new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate());
+            agentLog.setAgentInfo(agentInfo);
+            logs.add(agentLog);
             if(logs.size()>100){
                pushAgentLog(logs, true);
                logs.clear();
