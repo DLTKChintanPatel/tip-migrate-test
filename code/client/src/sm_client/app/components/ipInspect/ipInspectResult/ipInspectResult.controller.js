@@ -2240,7 +2240,8 @@ class IpInspectResultController extends IpInspectController {
         if (this.domain.inspectDetails &&
             this.domain.inspectDetails.ipTypeObj &&
             this.domain.inspectDetails.ipTypeObj.warnIpCantComplete === 'T') {
-            if (!this.completionValidations()) {
+            // Do not remove flag from this.completionValidations call
+            if (!this.completionValidations(true)) {
                 this.messageDialogBoxService.show(this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         return;
