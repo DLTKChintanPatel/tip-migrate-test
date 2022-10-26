@@ -1,4 +1,4 @@
-// LINT_TAG 9020A93DE9C809A2B2B22BDD97E7575A5A13106D94D0FE568A381771485ACAC8
+// LINT_TAG 8D122AD926B5413D3C153FC825C7A9D29DBEBFC92727F938E63B37778C3D8D73
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1865,7 +1865,7 @@ class IpInspectInspectController extends IpInspectController {
                 this.domain.setFlagChange( false );
                 this.unlockIP( false );
                 this.resetSaveChecks();
-                super.ipDataWasSaved();
+                //super.ipDataWasSaved();
             }
         } );
     }
@@ -2003,7 +2003,7 @@ class IpInspectInspectController extends IpInspectController {
                             this.domain.setFlagChange(false);
                             this.unlockIP( false );
                             this.resetSaveChecks();
-                            super.ipDataWasSaved();
+                            //super.ipDataWasSaved();
                             this.isInAutoAcceptMode = false;
                         }
                     }

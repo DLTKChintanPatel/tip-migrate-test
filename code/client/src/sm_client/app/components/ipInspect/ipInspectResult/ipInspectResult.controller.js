@@ -1,4 +1,4 @@
-// LINT_TAG 837694A3F640FEF1CFBE7FF3D699186E70444CFF390353F5B74468C96CE0AD57
+// LINT_TAG 508CCD51DA04C2AB4DF10AE5E47158E365A6997FC76FE655512B9B8B48AEC20B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1737,11 +1737,17 @@ class IpInspectResultController extends IpInspectController {
                                 }
                             });
                         }
-                        this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                        if (data.operationStepComplete != true) {
+                            this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                        } else {
+                            this.$scope.$emit('REFRESH_CURRENT_DATA');
+                        }
                     }
                 });
-
-                this.getData();
+                //need to add in flag for operation not being complete
+                if (this.domain.locus != "SFE" || data.operationStepComplete != true) {
+                    this.getData();
+                }
             }
         } );
     }
@@ -2232,15 +2238,15 @@ class IpInspectResultController extends IpInspectController {
         if (this.domain.inspectDetails &&
             this.domain.inspectDetails.ipTypeObj &&
             this.domain.inspectDetails.ipTypeObj.warnIpCantComplete === 'T') {
-                if(!this.completionValidations()) {
-                    this.messageDialogBoxService.show(this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            return;
-                        });
+            if (!this.completionValidations()) {
+                this.messageDialogBoxService.show(this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        return;
                     });
-                } else {
-                    this.continueNcCreate();
-                }
+                });
+            } else {
+                this.continueNcCreate();
+            }
         } else {
             this.continueNcCreate();
         }
