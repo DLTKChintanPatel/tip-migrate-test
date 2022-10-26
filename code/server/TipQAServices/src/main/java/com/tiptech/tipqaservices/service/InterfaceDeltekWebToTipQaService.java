@@ -187,7 +187,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         try {
-            agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
             DeltekToQAOptions deltekToQAOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             Date lastRan = null;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -201,7 +201,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
             try {
                 for (JsonNode commodityRecord : hostRecords) {
                     StgCommCode stgCommCode = populateCommCodeFromJSON(commodityRecord, agentInfo);
-                    agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Commodity record: " + stgCommCode.getCommRefNum());
                     stgCommCode.setHostOrganization(deltekToQAOptions.companyID);
                     hostRecordDate = stgCommCode.getHostLastModifiedDate();
@@ -256,7 +256,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         try {
-            agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
             Date lastRan = null;
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -270,7 +270,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
             try {
                 for(JsonNode hostWorkOrder : hostRecords) {
                     StgWorkOrder stgWorkOrder = populateWorkOrderFromJSON(hostWorkOrder, agentInfo);
-                    agentLog.addAgentLogDetails(agentInfo, logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(agentInfo, logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "WorkOrder record: " + stgWorkOrder.getWorkOrder(), logDTO.getLogs());
                     hostRecordDate = stgWorkOrder.getHostLastModifiedDate();
                     GProject gContract = stgProjectDAO.getProject(agentInfo.getBusinessUnit() ,stgWorkOrder.getProject());
@@ -309,7 +309,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
         long logId = interfaceAgentLogDTO.getLogId();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         try {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
 
             Date lastRan = null;
             Date hostRecordDate = null;
@@ -324,7 +324,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
             try {
                 for(JsonNode hostPickList : hostRecords) {
                     StgWoPickList stgWoPickList = populateWoPickListFromJson(hostPickList, agentInfo);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Work Order Picklist record: " + stgWoPickList.getWorkOrder(), logs);
                     hostRecordDate = stgWoPickList.getHostLastModifiedDate();
                     stgWoPickList.setHostOrganization(agentOptions.companyID);
@@ -337,7 +337,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceDeltekWebToTipQaService.processSubagentWoPickList", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
         }
         return response;
     }
@@ -348,7 +348,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         try {
-            agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
 
             Date lastRan = null;
@@ -363,7 +363,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
             try {
                 for (JsonNode projectRecord : hostRecords) {
                     StgProject stgProject = populateProjectFromJSON(projectRecord, agentInfo);
-                    agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Project record: " + stgProject.getProject());
                     stgProject.setHostOrganization(agentOptions.companyID);
                     hostRecordDate = stgProject.getHostLastModifiedDate();
@@ -387,7 +387,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         try {
-            agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
 
             Date lastRan = null;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -401,7 +401,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
             try {
                 for (JsonNode customerRecord : hostRecords) {
                     StgCustomer stgCustomer = populateCustomerFromJSON(customerRecord, agentInfo);
-                    agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Customer record: " + stgCustomer.getCustomerId());
                     hostRecordDate = stgCustomer.getHostLastModifiedDate();
                     response = stgCustomerDAO.saveCustomer(stgCustomer, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());

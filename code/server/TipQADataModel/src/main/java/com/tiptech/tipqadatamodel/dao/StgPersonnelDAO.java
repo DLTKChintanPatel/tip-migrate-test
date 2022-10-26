@@ -1,4 +1,4 @@
-// LINT_TAG 6B39A1ED4F110F66E4A2E5361D88AB9EC0D0659FBF8E37F88424E0D64F843F30
+// LINT_TAG 838C5C76DBE3CCFEC67BF116BA3D3F3E62E7521C58A6BDF8A3BFE999501C5B02
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
@@ -67,9 +67,9 @@ public class StgPersonnelDAO extends BaseDAO{
             tx.commit();
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Personnel record: " + personnel.getFirstname() + "; Exception: " + e.getMessage(), logs);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Saved Record Detail: " + personnel, logs);
             logger.error(e);
             if(tx!= null) {
@@ -102,7 +102,7 @@ public class StgPersonnelDAO extends BaseDAO{
         cr.add(Restrictions.in("rStatus", rStatusArr));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
-        List<StgPersonnel> stgPersonnelList = (List<StgPersonnel>) cr.list();       
+        List<StgPersonnel> stgPersonnelList = (List<StgPersonnel>) cr.list();
         return  stgPersonnelList;
     }
 

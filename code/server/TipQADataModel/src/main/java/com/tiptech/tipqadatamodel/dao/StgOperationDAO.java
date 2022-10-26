@@ -1,4 +1,4 @@
-// LINT_TAG 7A3653EEDA777C24D81CA39BA2C84031A5A25C00626F8E91F7873576CB0E4FCA
+// LINT_TAG D3F8051AA36F96593BF2B22E3619CBF09DBAE70320ED3B6E393358A314B8C8F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,7 +45,7 @@ public class StgOperationDAO {
 
     @Autowired
     private AgentLog agentLog;
-    
+
     public List<StgOperation> getOperationList(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgOperation.class);
@@ -60,7 +60,7 @@ public class StgOperationDAO {
         Session session = sessionFactory.getCurrentSession();
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GOperation.class)
 //                .setProjection(Projections.max("routeRev"));
-        
+
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
@@ -69,8 +69,8 @@ public class StgOperationDAO {
         cr.add(Restrictions.eq("planNumber", 0L));
         cr.add(Restrictions.eq("planRevision", 0L));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
-//        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
-//        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
+//        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
+//        cr.add(Restrictions.eq("routeNumber", routeNumber));
 
         List<GOperation> operationList = cr.list();
         GOperation operation = null;
@@ -117,7 +117,7 @@ public class StgOperationDAO {
         Session session = sessionFactory.getCurrentSession();
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GOperation.class)
 //                .setProjection(Projections.max("routeRev"));
-        
+
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
@@ -126,7 +126,7 @@ public class StgOperationDAO {
         cr.add(Restrictions.eq("planNumber", 0L));
         cr.add(Restrictions.eq("planRevision", 0L));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
-//        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+//        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
 //        cr.add(Restrictions.eq("routeNumber", routeNumber));
         //
         List<GOperation> operationList = cr.list();
@@ -170,16 +170,16 @@ public class StgOperationDAO {
                 }
 
                 tx.commit();
-               
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Operation: " + stgOperation.getOperationId());
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: " + stgOperation);
+
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Operation: " + stgOperation.getOperationId());
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: " + stgOperation);
 
             }
             response = true;
         }
         catch (Exception e) {
             stgOperation.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Operation: " + stgOperation.getOperationId() + "; Exception: " + e.getMessage());
             if (tx != null) {
                 tx.rollback();
@@ -209,7 +209,7 @@ public class StgOperationDAO {
         Long operationCount = session.createQuery(criteria).uniqueResult();
         return operationCount > 0;
     }
-    
+
     public void validateOperation(StgOperation stgOperation, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
         stgOperation.setBusinessUnit(stgOperation.validate("BUSINESS_UNIT", stgOperation.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
         stgOperation.setrStatus(stgOperation.validate("R_STATUS", stgOperation.getrStatus(), 1, true, logId, agentInfo, agentLog));

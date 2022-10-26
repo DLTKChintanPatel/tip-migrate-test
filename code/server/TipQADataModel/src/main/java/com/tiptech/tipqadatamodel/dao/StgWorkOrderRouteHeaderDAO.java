@@ -1,4 +1,4 @@
-// LINT_TAG 4C71718CD24845BE7697F83EF59515F891D591C8E2E177C74817D2991A5D9B1D
+// LINT_TAG 4196BFF1F8D5F26BEF34CEA81AF0A085757BCCAE100901FAC77113986E055096
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,16 +36,16 @@ import java.util.List;
 @Transactional
 public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
 
     @Autowired
     private DateUtils dateUtils;
-    
+
     public List<StgWorkOrderRouteHeader> getWorkOrderRouteHeader(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgWorkOrderRouteHeader.class);
@@ -61,11 +61,11 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
         }
         return response;
     }
-    
+
     public Boolean saveWorkOrderRouteHeader(StgWorkOrderRouteHeader stgWorkOrderRouteHeader, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
-        
+
         Session session = sessionFactory.openSession();
         try {
             validateWoRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
@@ -81,21 +81,21 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order Route Header: " + stgWorkOrderRouteHeader.getWorkOrder(), logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + stgWorkOrderRouteHeader, logs);
             }
             response = true;
         }
         catch (TooManyRowsAffectedException e) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Work order: " + stgWorkOrderRouteHeader.getWorkOrder()+ "; Exception: " + " Too many rows containing same constraints", logs);
             logger.error("StgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader", e);
         }
         catch (Exception e) {
             stgWorkOrderRouteHeader.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Work order: " + stgWorkOrderRouteHeader.getWorkOrder()+ "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -107,7 +107,7 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
         }
         return response;
     }
-    
+
     public StgWorkOrderRouteHeader getStgRouteHeader(String hostOrganization, String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgWorkOrderRouteHeader.class);
@@ -129,7 +129,7 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
         ClassValidationDTO validationDto = new ClassValidationDTO(stgWorkOrderRouteHeader, logId, agentInfo, currentTime, logs);
         stgWorkOrderRouteHeader.validateAllStringColumns(validationDto);
     }
-    
+
     public List<StgWorkOrderRouteHeader> getWorkOrderRouteHeaderList(String workOrder, String rStatus, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
