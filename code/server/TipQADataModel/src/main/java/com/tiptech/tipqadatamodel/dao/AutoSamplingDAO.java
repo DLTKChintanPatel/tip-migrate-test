@@ -1,4 +1,4 @@
-// LINT_TAG 7CFE36349839840D45BDA3399ED269AA66E1BB95363B268D1D3E8C54164F2C49
+// LINT_TAG 84FC64E1C9337E7456EDAE66232AD694190980BEAC9F3D9BFE40F2668F67351
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -2439,7 +2439,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                     setupParameters.autoLevelList,
                                     setupParameters.logId,
                                     setupParameters.logs,
-                                    setupParameters.saveLog);
+                                    setupParameters.saveLog,
+                                    agentInfo);
                             break;
                         }
                     } else {
@@ -2459,7 +2460,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                     setupParameters.autoLevelList,
                                     setupParameters.logId,
                                     setupParameters.logs,
-                                    setupParameters.saveLog);
+                                    setupParameters.saveLog,
+                                    agentInfo);
                             break;
                         }
                     }
@@ -3412,7 +3414,8 @@ public class AutoSamplingDAO extends BaseDAO {
             List<String> autoLevelList,
             Long logId,
             List<AgentLogDTO> logs,
-            boolean saveLog) {
+            boolean saveLog,
+            AgentInfoDTO agentInfo) {
         String message;
         if (changeDir == TDirection.diRelax) {
             message = "Reducing";
@@ -3424,7 +3427,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 + ", Site Code:" + siteCode
                 + ", Manuf.:" + manufacturer
                 + ", Part Family:" + partFamily;
-        addAgentLogDetails(logId,
+        addAgentLogDetails(agentInfo, logId,
                 EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, message, logs, saveLog);
 
         Session session = sessionFactory.getCurrentSession();
@@ -3449,7 +3452,7 @@ public class AutoSamplingDAO extends BaseDAO {
 
 
         if (riSampLevelList.isEmpty()) {
-            addAgentLogDetails(logId,
+            addAgentLogDetails(agentInfo, logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Fail, UpdateRI(): Selecting Current Level RI_SAMP_LEVEL at -- "
                             + recDetailStrBuild.toString(),
@@ -3470,7 +3473,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 riSampLevel.setCurrLvlRev(riSampLevel.getCurrLvlRev() + 1);
 
                 if(riSampLevel.getCurrLevel() == null || riSampLevel.getCurrLevel().isEmpty()) {
-                    addAgentLogDetails(logId,
+                    addAgentLogDetails(agentInfo, logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Error : CURRENT LEVEL in RI_SAMP_LEVEL Is Null for -- "
                                     + recDetailStrBuild.toString(),
@@ -3479,7 +3482,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 }
                 int index = autoLevelList.indexOf(riSampLevel.getCurrLevel());
                 if(index == -1) {
-                    addAgentLogDetails(logId,
+                    addAgentLogDetails(agentInfo, logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Error : CURRENT LEVEL Information not found in Table G_AUTO_LEVEL -- "
                                     + recDetailStrBuild.toString(),
@@ -3513,7 +3516,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 saveOrUpdate(hist);
 
             } catch (Exception ex) {
-                addAgentLogDetails(logId,
+                addAgentLogDetails(agentInfo, logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "AutoSamplingDAO.UpdateRI : " + ex.getMessage(),
                     logs, saveLog);
