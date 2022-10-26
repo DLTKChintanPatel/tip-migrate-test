@@ -14,11 +14,12 @@
                 <button class="btn btn-default" ng-disabled="vm.allowNavNextLine()" ng-click="vm.clickLast()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
+                <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit 
+                    || vm.readOnlyForSupplierRestrictedUser || !vm.domain.userHasEditAccess" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
                     ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="!vm.canDeleteLetter() || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
+                <button class="btn btn-default" ng-disabled="!vm.domain.userHasEditAccess || !vm.canDeleteLetter() || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
                     ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
@@ -35,16 +36,16 @@
                             ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                             <button class="btn btn-sm btn-primary" ng-hide="vm.isFromNcUIConfig" ng-disabled="vm.disableTraceHist()" type="button" name="button" ng-click="vm.traceableHistoryClick()">{{vm.vari[0].TRACEABLE_HISTORY}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()"
-                            id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                            id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit || !vm.domain.userHasEditAccess">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()"
-                            ng-disabled="!vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
+                            ng-disabled="!vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit || !vm.domain.userHasEditAccess">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()"
                             ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F' || (vm.ncRecord.ncStatus == 'WPD' && vm.ncType.activateDis == 'T') || (vm.ncRecord.ncStatus == 'SPR' && vm.ncType.activateDis == 'T')"
-                            ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable || vm.isFromNcUIConfig || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].TASK_PLANNING}}</button>
+                            ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable || vm.isFromNcUIConfig || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit || !vm.domain.userHasEditAccess">{{vm.vari[0].TASK_PLANNING}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openPopup75()"
                             ng-hide="vm.ncType.typePrePopup != 75"
-                            ng-disabled="vm.isFromNcUIConfig || vm.isPopup75ModalReadOnly || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].POP_UP_DETAILS}}</button>
-                            <button class="btn btn-primary btn-md" ng-disabled = "!vm.domain.relatedNcTypeAllowsEdit" type="button" name="button" ng-click="vm.openWcaComments()" ng-if="!vm.isStatusViewOnly && vm.ncPwAdmin.allowEarlyEditWclComments == 'T' &&(vm.ncRecord.ncStatus =='NEW' || vm.ncRecord.ncStatus =='SPR' ) ">{{vm.vari[0].PRE_FILL_WCA_COMMENTS}}</button>
+                            ng-disabled="vm.isFromNcUIConfig || vm.isPopup75ModalReadOnly || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit || !vm.domain.userHasEditAccess">{{vm.vari[0].POP_UP_DETAILS}}</button>
+                            <button class="btn btn-primary btn-md" ng-disabled = "!vm.domain.userHasEditAccess || !vm.domain.relatedNcTypeAllowsEdit" type="button" name="button" ng-click="vm.openWcaComments()" ng-if="!vm.isStatusViewOnly && vm.ncPwAdmin.allowEarlyEditWclComments == 'T' &&(vm.ncRecord.ncStatus =='NEW' || vm.ncRecord.ncStatus =='SPR' ) ">{{vm.vari[0].PRE_FILL_WCA_COMMENTS}}</button>
                     </div>
                 </div>
             </div>
@@ -93,12 +94,22 @@
             </div>
             <div style="clear: both;"></div>
         </div>
+
+        <div ng-show="vm.ncType.activateDis == 'F'  ||  vm.isFromUIConfiguration" >
+            <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionsChildView" ng-model="vm.childView">
+                <div ng-class="{'form-group col-xs-6 col-sm-6 col-md-6': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.childView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </fieldset>
+        </div>
+
         <div class="tipitem margin-betn-divs" ng-if ="vm.popupView.length > 0" ui-sortable="vm.sortableOptionsPopupView" ng-model="vm.popupView">
             <div ng-class="{'form-group col-xs-6 col-sm-3 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.popupView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
-        </div> 
+        </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin"></div>
     </div>
 </div>

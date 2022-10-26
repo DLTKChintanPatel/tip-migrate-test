@@ -1,4 +1,4 @@
-// LINT_TAG 6754C838C2FCD3C68099CDFBF626D43A69E92A5308FA08F7A592F963F4163667
+// LINT_TAG DC85D8814966D02AA9ABD7A925C57C3249F72AD51689112C694E89C1C95DD279
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -122,6 +122,7 @@ class AppController extends ComponentController {
 
         this.tipQaVersion = "";
         this.tipQaBuildDate = "";
+        this.tipQAServerName = "";
         this.userService = userService;
         this.loginId;
         this.password;
@@ -597,7 +598,10 @@ class AppController extends ComponentController {
         this.newBUSubmit = (toBusinessUnit, navigateToState, navigateWithStateParams) => {
             this.newBU = toBusinessUnit ? toBusinessUnit : this.newBU;
             if (this.newBU !== this.userData.businessUnit) {
-                let buObj = { "businessUnit": this.newBU };
+                let buObj = {
+                    "businessUnit": this.newBU,
+                    "samlUser":     this.userData.samlUser
+                };
                 this.dataService.deleteLoggedInUsers(this.userData.loginId, this.userData.businessUnit);
                 this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
                     console.log("NEW User Data", result.data);
@@ -611,6 +615,7 @@ class AppController extends ComponentController {
                         this.userData = this.dataService.getUser().getUserData();
                         super.updateUserData(this.newBU);
                         angular.element("#selectBU").modal("hide");
+                        this.$scope.$parent.$broadcast("USER_DATA_CHANGED_DUE_TO_BU_CHANGE");
                         // document.getElementById("defaultBUBtn").disabled = true;
                         document.getElementById("submitBU").disabled = true;
                         this.openItemsArray = [];
@@ -665,12 +670,32 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('siteCode');
                             window.localStorage.removeItem('supplierNumber');
                             window.localStorage.removeItem('securityGroups');
+                            window.localStorage.removeItem('modLinkFrom');
+                            window.localStorage.removeItem('modLinkPk');
+                            window.localStorage.removeItem('supervisorLoginId');
+                            window.localStorage.removeItem('validateSuperviseOverride');
+                            window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                            window.localStorage.removeItem('overConsumptionWarningDetail');
+                            window.localStorage.removeItem('inventoryItemNumbersTransactionIn');
+                            window.localStorage.removeItem('whoApproved');
+                            window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
+                            window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
+                            window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
+                            window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
+                            window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                         if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
                             this.$state.go(navigateToState, navigateWithStateParams);
-                        } else this.$state.go("app.dashboard", {}, { "reload": 'app.dashboard' });
+                        } else {
+                            let workFlowTab = this.userData.moduleId;
+                            let sfeLoadUrl = null;
+                            if ( workFlowTab == this.enums.MODULE_NAME.SFE ) {
+                                sfeLoadUrl = this.getSFELoadURL();
+                            }
+                            this.navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl);
+                        }
                     }
                 });
                 $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
@@ -1299,6 +1324,9 @@ class AppController extends ComponentController {
                 if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
                     this.tipQaVersion = ''.concat(this.tipQaVersion, '[', data.data.ciBuildNumber, ']');
                 }
+                if (data.data.canonicalHostName) {
+                    this.tipQAServerName = data.data.canonicalHostName;
+                }
                 this.tipQaBuildDate = data.data.buildDate;
                 angular.element("#aboutTipQA").modal("show");
             });
@@ -1323,6 +1351,7 @@ class AppController extends ComponentController {
 
     launchNewTab() {
         window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow);
+        window.localStorage.setItem('isSamlUser', this.userData.samlUser);
         var url = this.$state.href('app.transfer');
         window.open(url, '_blank');
     }
@@ -1359,7 +1388,8 @@ class AppController extends ComponentController {
         let self = this;
         let buObj = {
             "businessUnit": this.userData.businessUnit,
-            "moduleId":     newModuleId
+            "moduleId":     newModuleId,
+            "samlUser":     this.userData.samlUser
         };
         this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
             // console.log("NEW User Data", result.data);
@@ -1412,6 +1442,19 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('siteCode');
                     window.localStorage.removeItem('supplierNumber');
                     window.localStorage.removeItem('securityGroups');
+                    window.localStorage.removeItem('modLinkFrom');
+                    window.localStorage.removeItem('modLinkPk');
+                    window.localStorage.removeItem('supervisorLoginId');
+                    window.localStorage.removeItem('validateSuperviseOverride');
+                    window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                    window.localStorage.removeItem('overConsumptionWarningDetail');
+                    window.localStorage.removeItem('inventoryItemNumbersTransactionIn');
+                    window.localStorage.removeItem('whoApproved');
+                    window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
+                    window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
+                    window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
+                    window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
+                    window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                 }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
@@ -2907,7 +2950,8 @@ class AppController extends ComponentController {
                                         "url":        "app.tcmtransactionout",
                                         "parentName": "app.tcmtransactionout",
                                         "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998')
-                                    }
+                                    },
+
                                 ]
                             } ]
                         }
@@ -2971,6 +3015,13 @@ class AppController extends ComponentController {
                                         "url":        "app.tcmworkorderrelation.tcmworkorderrelationlist",
                                         "parentName": "app.tcmworkorderrelation",
                                         "accessType": this.getUserAccessTypeValue('TCMfrmWorkOrderRelation998')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmHostInventory998'),
+                                        "name":       lang.HOST_INVENTORY,
+                                        "url":        "app.tcmhostinventory.tcmhostinventorylist",
+                                        "parentName": "app.tcmhostinventory",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmHostInventory998')
                                     },
 
                                 ]
@@ -6761,13 +6812,17 @@ class AppController extends ComponentController {
     openClockOnOffModal() {
         this.setInfoForExternalDataSend();
         this.getPwadmin().then(() => {
-            runMultiClock(this, true);
+            this.domain.sfePwAdmin = this.sfePwadmin;
+            runMultiClock(this, true, true);
         });
     }
 
     setInfoForExternalDataSend() {
         this.domain.selectedWorkOrderData = this.dataService.getSelectedWorkOrderData();
         this.domain.currentOperationInfo = this.dataService.getCurrentOperationInfo();
+        //The clock controller expects the following varaibles to be available as domain varaible instead of a property of work order data
+        this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.selectedWoHasLessSerialThanOrderQty : null;
+        this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder : null;
     }
 
     getPwadmin() {
@@ -6783,6 +6838,16 @@ class AppController extends ComponentController {
                 this.sfePwadmin = data.data.sfePwAdmin;
             }
         });
+    }
+
+    getSFELoadURL() {
+        let sfeLoadUrl = null;
+        let menuList = getSFEMenuList(this);
+        let menuItem = lodash.get(menuList, 'megaMenu.menuItem');
+        if (!this.isNullOrUndefined(menuItem)) {
+            sfeLoadUrl = this.getSFEUrlFromSFEMenuItem(menuItem);
+        }
+        return sfeLoadUrl;
     }
 }
 

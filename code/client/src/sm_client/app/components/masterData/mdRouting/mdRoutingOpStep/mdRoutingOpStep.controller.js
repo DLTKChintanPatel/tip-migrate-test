@@ -1,4 +1,4 @@
-// LINT_TAG 3B067E9D7FE806C64FD98302E4350A5850DB2357A8EE294A44B356450227FFFE
+// LINT_TAG 7107D80B3466CB12321C31DAD2625209F31220ADCB7B78ED3EC0479A67B4A4E6
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -566,6 +566,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.deptCode,
+                                "maxLength": 20,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
@@ -601,6 +602,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.workCenter,
+                                "maxLength": 30,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
@@ -649,11 +651,48 @@ class mdRoutingOpStepController extends mdRoutingController {
                         container.append(options.data.stepOrderDesc);
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.stepOrderDesc,
+                                "maxLength":      60,
+                                "readOnly":       !self.canEditOpStep(self, options.data),
+                                "onValueChanged": (e) => {
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value : '');
+                                    options.data.stepOrderDesc = e.value ? e.value : '';
+                                    self.opRecordedEdited = true;
+                                }
+                            });
+                    };
                 }
                 if (col.dataField === 'reworkType') {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.reworkType);
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.reworkType,
+                                "maxLength": 1,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "readOnly":       !self.canEditOpStep(self, options.data),
+                                "onValueChanged": (e) => {
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.reworkType = e.value ? e.value.toUpperCase() : '';
+                                    self.opRecordedEdited = true;
+                                }
+                            });
                     };
                 }
                 if (col.dataField === 'operationHours') {
@@ -666,6 +705,26 @@ class mdRoutingOpStepController extends mdRoutingController {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.priorityOverrideType);
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.priorityOverrideType,
+                                "maxLength": 1,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "readOnly":       !self.canEditOpStep(self, options.data),
+                                "onValueChanged": (e) => {
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.priorityOverrideType = e.value ? e.value.toUpperCase() : '';
+                                    self.opRecordedEdited = true;
+                                }
+                            });
                     };
                 }
                 if (col.dataField === 'routingSequenceId') {
@@ -699,6 +758,21 @@ class mdRoutingOpStepController extends mdRoutingController {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
                         e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
+                } else if ( e.dataField === 'operationHours' ) {
+                    e.editorOptions.readOnly = !canEditStep;
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value ? args.value : '');
+                        e.row.data.operationHours = e.value;
+                        self.opRecordedEdited = true;
+                    };
+                    e.editorOptions.onKeyUp = function ( args ) {
+                        let validValue = self.makeValidFloatingPointData(args.event.target.value, 6, 4);
+                        args.event.target.value = validValue;
                         self.opRecordedEdited = true;
                     };
                 } else if ( e.dataField == 'workCenter' ) {
@@ -1063,11 +1137,15 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment":    'center',
-                "dataField":    'alternateGrp',
-                "caption":      lang.ALTERNATE_GROUP,
-                "allowEditing": !this.domain.isRouteReadOnly,
-                "dataType":     'number'
+                "alignment":     'center',
+                "dataField":     'alternateGrp',
+                "caption":       lang.ALTERNATE_GROUP,
+                "allowEditing":  !this.domain.isRouteReadOnly,
+                "dataType":      'number',
+                "editorOptions": {
+                    "max": 9999999999,
+                    "min": -9999999999
+                }
             },
             {
                 "alignment":    'center',
@@ -1083,6 +1161,18 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "allowEditing": false,
                 "dataType":     'number'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "allowEditing": false,
+                "caption":      lang.BUSINESS_UNIT
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "allowEditing": false,
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT
+            }
         ];
         return columns;
     }
@@ -1135,16 +1225,17 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
             this.gridKey.opControlOsp = rows[0].opControlOsp;
             this.gridKey.operationDesc = rows[0].operationDesc;
-            this.gridKey.businessUnit = rows[0].businessUnit;
+            this.gridKey.businessUnit = this.userData.businessUnit;
             this.gridKey.opcodeRevision = rows[0].revision;
             this.gridKey.goperationHistPk = rows[0].goperationHistPk;
             this.opRecordedEdited = true;
+            this.gridKey.origBusinessUnit = rows[0].businessUnit;
         }
     }
 
     fillRowOpCodeDesc (row, onlyDescription) {
         for (let j = 0; j < this.operationCodes.length ; j++) {
-            if (row.operationCode == this.operationCodes[j].operationCode) {
+            if (row.operationCode == this.operationCodes[j].operationCode && row.origBusinessUnit == this.operationCodes[j].businessUnit) {
                 row.operationDesc = this.operationCodes[j].operationDesc;
                 if (!onlyDescription) {
                     row.launchExternalType = this.operationCodes[j].launchExternalType;

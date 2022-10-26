@@ -1,0 +1,28 @@
+<div class="modal" id="transactionInAndOutWarningId" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px; width: 830px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].INVENTORY_ITEM_EXPIRATION_VALIDATION_WARNINGS}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid
+                            gridcontainer="vm.transactionInAndOutWarningListGridContainer"
+                            gridconfig="vm.transactionInAndOutWarningListGridConfig" 
+                            results="vm.transactionInAndOutWarningListGridData">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{ vm.vari[0].OK }}" ng-click="vm.okClicked()">
+                    <div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{ vm.vari[0].CANCEL }}">
+                    <div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

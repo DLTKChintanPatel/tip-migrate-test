@@ -1,4 +1,4 @@
-// LINT_TAG 90E28060480EBD7FABF4EF291C2DAFC20A0B17F30556016A96F858567FA6AAC
+// LINT_TAG 9792837AE1BA69BAB8AF861CF920F28854AD7E35827BED498BB1C691437125EF
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -111,27 +111,28 @@ class PopupCodeSetupController extends CodeMaintenanceController {
             }
         };
         treeListConfig.onEditorPreparing = (e) => {
+            let self = this;
             $log.info('onEditorPreparing', e);
 
             if (e.dataField == "codeId") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.codeId = args.value ? args.value : "";
-                    this.popupCodeSetupDataEdited = true;
+                    self.popupCodeSetupDataEdited = true;
                 };
                 e.editorOptions.maxLength = this.currentSelectedPopupCode.codeLength;
             } else if (e.dataField == "codeDesc") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.codeDesc = args.value ? args.value : "";
-                    this.popupCodeSetupDataEdited = true;
+                    self.popupCodeSetupDataEdited = true;
                 };
                 e.editorOptions.maxLength = this.currentSelectedPopupCode.descLength;
             } else if (e.dataField == "loginId") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.loginid = args.value ? args.value : "";
-                    this.popupCodeSetupDataEdited = true;
+                    self.popupCodeSetupDataEdited = true;
                 };
                 e.editorOptions.maxLength = 8;
             }
@@ -326,6 +327,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
                 let treeList = getTreeListInstance(this.popupCodeSetupGridContainer);
                 treeList.selectRows(this.selectedPopupCode, false);
                 treeList.option("focusedRowKey", this.selectedPopupCode.gdllCodesPk);
+                treeList.refresh();
             }
         } else {
             this.selectedPopupCode = this.selectedPopupCodeCopy;

@@ -1,4 +1,4 @@
-// LINT_TAG B0DDADECB7D9A8C013B53F4B6BAD6EEA9972AFFE1F59C35B0021B6A02014B134
+// LINT_TAG 3929B8ECF675A1F4A9A807FB08189E4CF1772454005FD91B6005658B648E2B18
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -45,7 +45,7 @@ class CaTypeRelCauseCodeController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsCauseCodeRelations182 && this.userData.menuAccessMap.CAtsCauseCodeRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord) {
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
@@ -185,6 +185,7 @@ class CaTypeRelCauseCodeController extends CaTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridCauseCodeFindForm(${options.rowIndex})">`;

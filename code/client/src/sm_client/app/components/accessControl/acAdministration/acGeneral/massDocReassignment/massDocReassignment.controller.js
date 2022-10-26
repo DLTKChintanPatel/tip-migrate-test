@@ -1,4 +1,4 @@
-// LINT_TAG 8E3FFA7CFDC750F43262FDFDDFBFD6C589B6107E33A860B845F0B2F00AAF7C7F
+// LINT_TAG 3C5CC9E542B79ACACB9F9BA27A3C1CB7728E0B84FE81F4EE06CF52434D831446
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -64,9 +64,9 @@ class MassDocReassignmentController extends ComponentController {
         return this.domain.saveDataDisable;
     }
 
-    setRecord ( record, scope ) {
-        this.domain.selectedListRow = record;
-        this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+    setRecord ( record) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
         this.domain.recordCreationInProcess = false;
         this.domain.dataChanged = false;
         this.domain.deleteDisable =  false;
@@ -79,9 +79,9 @@ class MassDocReassignmentController extends ComponentController {
     prevRecord () {
         $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentMassDocReassignmentRecordIndex > 0 ) {
-                this.domain.currentMassDocReassignmentRecordIndex--;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentMassDocReassignmentRecordIndex], this.Scope );
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0 ) {
+                this.domain.currentRecordIndex--;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentRecordIndex]);
             }
         }
     }
@@ -89,9 +89,9 @@ class MassDocReassignmentController extends ComponentController {
     nextRecord () {
         $log.info( 'nextRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentMassDocReassignmentRecordIndex < this.domain.currentGridResults.length - 1 ) {
-                this.domain.currentMassDocReassignmentRecordIndex++;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentMassDocReassignmentRecordIndex], this.Scope );
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1 ) {
+                this.domain.currentRecordIndex++;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentRecordIndex] );
             }
         }
     }
@@ -100,8 +100,8 @@ class MassDocReassignmentController extends ComponentController {
         $log.info( 'firstRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-                this.domain.currentMassDocReassignmentRecordIndex = 0;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentMassDocReassignmentRecordIndex], this.Scope );
+                this.domain.currentRecordIndex = 0;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentRecordIndex] );
             }
         }
     }
@@ -110,23 +110,23 @@ class MassDocReassignmentController extends ComponentController {
         $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-                this.domain.currentMassDocReassignmentRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentMassDocReassignmentRecordIndex], this.Scope );
+                this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+                this.setRecord( this.domain.currentGridResults[this.domain.currentRecordIndex] );
             }
         }
     }
 
     allowPrev () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentMassDocReassignmentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentMassDocReassignmentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     isMassDocViewOnly() {
         let isViewOnly = false;
-        if (this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectionValidationFail || this.$state.current.name.includes("massdocreassignmentquery")) {
+        if (this.domain.accessType != 'E' || !this.domain.currentSelectedRecord || this.domain.selectionValidationFail || this.$state.current.name.includes("massdocreassignmentquery")) {
             isViewOnly = true;
         }
         return isViewOnly;

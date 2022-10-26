@@ -1,4 +1,4 @@
-// LINT_TAG 132E14BE8979CCA9EC017ECDD7F927E8ECD662A285E19BE75CEE3AE1F7324378
+// LINT_TAG C331084312928A59E28C17639EA5FA92264830D4938193347BF54136B276D231
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -30,6 +30,8 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        /* Initial reportType for download form selector (*.xls or *.pdf) */
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         this.activate();
     }
 
@@ -58,12 +60,15 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');
         } else {
-            this.downloadReport();
+            this.domain.downloadReportScope = this;
+            angular.element('#downloadCommentsModel').modal('show');
         }
     }
 
     downloadReport () {
+        angular.element('#downloadCommentsModel').modal('hide');
         downloadFileFromServer('POST', 'gt/gtCalibrationSchedule', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     prepParamsForReport () {
@@ -94,6 +99,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
             "reportOption":    this.record.reportOption,
             "orderBy":         this.record.orderBy,
             "businessUnit":    this.userData.businessUnit,
+            "isReportTypePDF": this.domain.reportType.value == "PDF"
         };
 
         return params;

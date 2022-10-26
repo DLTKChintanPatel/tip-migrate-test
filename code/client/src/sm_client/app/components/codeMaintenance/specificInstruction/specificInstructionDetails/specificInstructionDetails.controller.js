@@ -399,9 +399,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.domain.isCopyHeaderDisable = this.domain.accessType != 'E' || !this.specificInstructionRecord.operationCode || this.screenIsViewOnly;
         }
         if (this.isInMfgPlanSpecificInstruction()) {
-            let planApprovalStatus = this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus;
+            let planApprovalStatus;
+            let specificInstructionsPlanNumber;
+            if (!this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)) {
+                planApprovalStatus = this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus;
+                specificInstructionsPlanNumber = this.domain.currentSelectedSpecificInstructionRecord.planNumber;
+            }
             let manufacturingPlansPlanNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
-            let specificInstructionsPlanNumber = this.domain.currentSelectedSpecificInstructionRecord.planNumber;
             let condition = planApprovalStatus != 'NEW'
             || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';

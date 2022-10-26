@@ -1,4 +1,4 @@
-// LINT_TAG 6DFA1C8084AC845089E1BBEA5312F3F045853451926EB54A85E74D2C9FD07F55
+// LINT_TAG 6B8968685EAD54E75713343DCE4F4EDED2F2E2E63060C27DDDED81EC2112B82
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -8,8 +8,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridSelectAll, gridSelectRows, gridGetSelectedRowKeys, getToolBarConfig, getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
 class SourceNcCriteriaSelectController extends SfeTestInspectController {
-    constructor(sfeTestInspectNcCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, ncListService, messageDialogBoxService) {
-        super('sfeTestinspectnccreate', dataService, shopfloorexecutiondomain, sfeTestInspectNcCreateService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(sfeTestInspectNcCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, ncListService, messageDialogBoxService, $compile) {
+        super('sfeTestinspectnccreate', dataService, shopfloorexecutiondomain, sfeTestInspectNcCreateService, $state, $stateParams, $q, $scope, $timeout, $compile);
         this.dataService = dataService;
         this.domain = shopfloorexecutiondomain;
         this.entryStateParams = $stateParams.data;
@@ -318,6 +318,18 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         }
         this.ncRecordParams.userAcceptedAllWarnings = accepted;
 
+        if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
+            this.ncRecordParams.nonconformance.ncStatus = "NEW";
+            setTimeout(() => {
+                this.$state.go("app.nonconformance.ncidentification", {
+                    "ncType":               this.domain.getNcType(),
+                    "stateToReturn":        "app.testinspect.testinspectcreate",
+                    "fromModule":           "SN",
+                    "ncDataInfo":           { "ncRecordParams": this.ncRecordParams, "screenName": "TEST_INSPECTION" },
+                    "isCreateFromOtherMod": true });
+            }, 0);
+            return;
+        }
         // if(cleanup){
         //     if(!ncRecordParams.isNcCreating){
         //         super.saveAndCleanup(ncRecordParams, cleanup);
@@ -347,12 +359,8 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                             } else {
                                 this.dataService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
-                                    this.$state.go('app.nonconformance.ncdiscrepancy');
-                                } else {
-                                    this.scope.$emit("UPDATE_STEP_NC_STATUS");
-                                    this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
-                                }
+                                this.scope.$emit("UPDATE_STEP_NC_STATUS");
+                                this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
                             }
                         });
                 }

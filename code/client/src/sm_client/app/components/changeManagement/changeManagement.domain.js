@@ -25,6 +25,7 @@ class ChangeManagementDomain {
         this.changeDispositionList = [];
         this.changeClassificationList = [];
         this.changePriorityList = [];
+        this.defaultContacts = [];
         this.currentTab = "";
         this.gridSettings = {};
         this.CHANAGE_MANAGEMENT_ENUMS = {

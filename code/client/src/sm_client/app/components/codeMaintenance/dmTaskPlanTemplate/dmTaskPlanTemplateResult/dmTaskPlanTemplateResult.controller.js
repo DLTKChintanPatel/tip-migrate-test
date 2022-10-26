@@ -1,4 +1,4 @@
-// LINT_TAG F65374BE959EDA802A01E0C455D7150228C3C8F2498D8B89AD6515746F4261C8
+// LINT_TAG 2BD8EF56965B6000B7499AFA6547E146026B1447C1D2F988F27AC077109356B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -146,9 +146,16 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 "appliesToCM":  this.record.appliesToCM ? 'T' : 'F',
                 "rstatus":      this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            "isNew":        this.domain.newRecord,
-            "businessUnit": this.userData.businessUnit,
+            "isNew":          this.domain.newRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
+
+        if (this.isNullOrEmptyString(params.taskTemplate.templateName)) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_TASK_PLAN_TEMP;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
 
         this.dmTaskPlanTemplateService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
@@ -457,9 +464,10 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                         self.findDmTaskCodes(options.data.taskCode);
                                     }
                                 });
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:20px; padding-right:6px" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         } else {
@@ -588,7 +596,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     openPersonApprovalGroupModal(rowIndex) {
-        if (this.domain.recordEdited || (this.domain.fromModule != "CM"
+        if (this.domain.recordEdited || (this.domain.fromModule == "APQ"
             && this.domain.currentRelationGridResults[rowIndex].header == 'T')) {
             return;
         }
@@ -613,13 +621,14 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     dmTaskCodeFindFormGridClickOK(data) {
         angular.element("#dmTaskCodeQuery").modal('hide');
-        if (this.insertMultiple) {
+        if (this.insertMultiple && this.isValidForMultipleInsert(data)) {
             this.insertMultiple = false;
             this.prepareMultiSelectDataForSaving(data);
         } else {
             this.domain.currentSelectedRelation.taskCode = data[0].taskCode;
             this.domain.currentSelectedRelation.taskDesc = data[0].taskDesc;
             this.domain.currentSelectedRelation.header = data[0].header;
+            this.domain.currentSelectedRelation.origBusinessUnit = data[0].businessUnit;
             if (data[0].attachGrpTaskPlan) {
                 var copyAttachmentsDTO = {
                     "copyFromAttachmentDTO": {},
@@ -841,6 +850,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.changeSelectedRow();
         this.domain.relationRecordEdited = true;
         this.domain.newRecord = true;
+        this.refreshDataGrid();
     }
 
     getSelectedRow() {
@@ -1110,6 +1120,21 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 this.dmTaskCodeFindFormGridClickOK(data.data.dmTaskCodeList);
             }
         });
+    }
+
+    isValidForMultipleInsert(relationList) {
+        if (relationList.length == 0) {
+            return false;
+        }
+
+        let exist = relationList.some(item => this.gridListData.some(item2 => item2.taskCode == item.taskCode));
+        if (exist) {
+            let warningMessage = this.vari[0].A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
     }
 }
 

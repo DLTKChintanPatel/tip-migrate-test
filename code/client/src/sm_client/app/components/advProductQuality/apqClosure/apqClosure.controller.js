@@ -1,4 +1,4 @@
-// LINT_TAG 432FBEADD6854549F3725EFA27E32B1CCB18075E590B942C4290F3052143043F
+// LINT_TAG 73791E975DD0CF83CDF59E118B0749714B7BE6692A0EB5A387DBEEE894298AE2
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -449,7 +449,7 @@ class ApqClosureController extends AdvProductQualityController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
-        if (this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.generalView);
         }

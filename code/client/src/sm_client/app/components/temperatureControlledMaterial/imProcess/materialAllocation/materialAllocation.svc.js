@@ -1,4 +1,4 @@
-// LINT_TAG A2AC6864DFCBAD7097B5A5CB5BA92DD9CE760BA55971D9DF32CB76060C2A2C
+// LINT_TAG 40F795ADF229FC9A3616F09D5A4913FCB5DAD703B1D553FFFFD9D26D5D70A187
 'use strict';
 
 class MaterialAllocationService {
@@ -106,7 +106,7 @@ class MaterialAllocationService {
             {
                 "alignment": 'center',
                 "dataField": 'roomTemperatureExpirationDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.ROOM_TEMP_EXPIRATION
             },
             {
@@ -128,7 +128,7 @@ class MaterialAllocationService {
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeWipExpirationDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
             {
@@ -145,6 +145,11 @@ class MaterialAllocationService {
                     let cellvalue = ( data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true ) ? true : false;
                     return cellvalue;
                 },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remRoomMinAtCure',
+                "caption":   lang.REMAINING_ROOM_MINUTES_AT_CURE
             }
         ];
         return columns;
@@ -180,6 +185,10 @@ class MaterialAllocationService {
 
     validateMatAllocForSingleUseItemNumber(params) {
         return this.dataService.validateMatAllocForSingleUseItemNumber(params).then(result => result.data);
+    }
+
+    getItemMaster(params) {
+        return this.dataService.getItemMaster(params).then(result => result.data);
     }
 
     getDuplicateInventoryWarningGridConfigColumns(lang) {

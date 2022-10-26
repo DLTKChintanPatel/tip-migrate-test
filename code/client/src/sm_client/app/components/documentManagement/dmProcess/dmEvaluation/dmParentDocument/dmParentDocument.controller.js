@@ -1,4 +1,4 @@
-// LINT_TAG 75144B2B0D58CA41A6EDF5C08E3325B0A7F5BC1D89D1412D117B5202A684E430
+// LINT_TAG AAA37B45B594195EF0D647871D2FBE9C70DC219FD701F2B9C21A128F804D5299
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -309,9 +309,37 @@ class DmParentDocumentController extends dmEvaluationController {
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
         this.domain.dmData.dmRecord.project = selectedRow[0].project;
-        this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
-        this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
-        this.recordEdited();
+        this.populateProjectRelatedFields(selectedRow[0]);
+    }
+
+    projectChanged() {
+        let project = lodash.get(this, "domain.dmData.dmRecord.project", null);
+        if (!this.isNullOrEmpty(project)) {
+            let params = {
+                "project":      project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data =>{
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.projectList && data.data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.data.projectList[0]);
+                } else {
+                    this.populateProjectRelatedFields({});
+                }
+            });
+        } else {
+            this.populateProjectRelatedFields({});
+        }
+    }
+
+    populateProjectRelatedFields(projectRecord) {
+        if (this.domain.dmData.dmRecord) {
+            this.domain.dmData.dmRecord.contract = projectRecord.contract;
+            this.domain.dmData.dmRecord.priorityRating = projectRecord.priorityRating;
+            this.domain.dmData.dmRecord.projectDesc = projectRecord.projectDesc;
+            this.recordEdited();
+        }
     }
 
     openContractFindForm() {
@@ -407,12 +435,19 @@ class DmParentDocumentController extends dmEvaluationController {
 
     openOwnerFind() {
         this.domain.findFormLoaded.tipreassigneefindform = true;
+        let supplier = null;
+        let siteCode = null;
+        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
+            supplier =  this.domain.dmData.suppliers[0].supplier;
+            siteCode =  this.domain.dmData.suppliers[0].siteCode;
+        }
+        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, supplier, siteCode, true, true, true);
         this.timeout(() => {
             //this.idSwitch = 'owner';
             //openLoginIdFindForm(this);
             //angular.element('#loginIdQuery').modal('show');
             angular.element('#findAssigneeModel').modal('show');
-            openReassignModal(null, this, "DM_OWNER");
+            openReassignModal(null, this, "DM_OWNER", false, supplierRestObj);
         }, 0);
     }
 
@@ -670,7 +705,7 @@ class DmParentDocumentController extends dmEvaluationController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openKeyword(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
@@ -787,75 +822,6 @@ class DmParentDocumentController extends dmEvaluationController {
         });
     }
 
-    handleValidationErrors(message) {
-        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
-            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
-                    this.focusId = "programCode";
-                    this.warningClickOk();
-                }
-            });
-        } else {
-            let savedDataWarningMsgs = [];
-            this.userAcceptedAllWarnings = false;
-
-            let errors = JSON.parse(message);
-            let validData = true;
-            let str = "";
-            let errorMsg = "";
-            for (let i = 0; i < errors.length; i++) {
-                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
-                    validData = false;
-                    let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
-
-                    // element.drawRedBorder = true;
-                    str = this.vari[0].ENTER_VALID_VARIABLE;
-                    errorMsg += str.replace("%1%", this.vari[0][element.displayLabelID]) + '\n';
-                    this.focusId = errors[i].fieldName;
-                    // if (this.focusId == "") {
-                    //     this.focusId = errors[i].fieldName;
-                    // }
-                } else {
-                    savedDataWarningMsgs.push( errors[i].fieldName );
-                }
-            }
-
-            if (!validData) {
-                // If there are Errors, user cannot continue.
-                savedDataWarningMsgs = [];
-
-                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.warningClickOk();
-                });
-            } else {
-                // If there are Warnings, user must accept them to continue
-                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
-                    this.showNextWarningMessage(savedDataWarningMsgs);
-                }
-            }
-        }
-    }
-
-    showNextWarningMessage(savedDataWarningMsgs) {
-        if (savedDataWarningMsgs.length) {
-            let fieldName = savedDataWarningMsgs.pop();
-            let errorMsg = this.vari[0].YES_NO_VARIABLE;
-            errorMsg = errorMsg.replace("%1%", this.vari[0][this.getElementByBindValueForValidationOnly(fieldName).displayLabelID]);
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.showNextWarningMessage(savedDataWarningMsgs);
-                    } else {
-                        this.focusId = fieldName;
-                        this.doFocus();
-                    }
-                });
-        } else {
-            this.userAcceptedAllWarnings = true;
-            this.saveData();
-        }
-    }
-
     initAttachmentBars() {
         this.commentAttachmentSetting = {
             "isViewOnly":          this.screenIsViewOnly,
@@ -959,6 +925,9 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     clickDownload(includeReportHeader) {
+        if (this.isFromUIConfiguration) {
+            return;
+        }
         if (!includeReportHeader || !this.domain.dmData.dmType.rptHeader || this.domain.getPwadmin().alwProcessRptPrint == "F") {
             this.downloadFile(this.domain.dmData.dmRecord);
             return;
@@ -2522,28 +2491,6 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-    getElementByBindValueForValidationOnly(bindValue) {
-        if (bindValue == "factoryCode") {
-            return this.lookUpUIElementById["factoryCode"];
-        }
-        if (bindValue == "project") {
-            return this.lookUpUIElementById["project"];
-        }
-        if (bindValue == "contract") {
-            return this.lookUpUIElementById["contract"];
-        }
-        if (bindValue == "priorityRating") {
-            return this.lookUpUIElementById["priorityRating"];
-        }
-        if (bindValue == "dmCategory") {
-            return this.lookUpUIElementById["dmCategory"];
-        }
-        if (bindValue == "programCode") {
-            return this.lookUpUIElementById["programCode"];
-        }
-        return {};
-    }
-
     drawAsterisks() {
         if (this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration) {
             if (this.domain.dmData.dmRecord.dmStatus === "WE") {
@@ -2789,7 +2736,26 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [];
+        this.adminDrawerView = [
+            {
+                "id":                      "projectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "bindValue":               "projectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
+        ];
 
         this.criticalView = [
             {
@@ -3059,6 +3025,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "bindValue":               "project",
                 "ngChangeEventName":       "dataUpdated",
                 "ngClickEventName":        "openProjectFindForm",
+                "ngBlurEventName":         "projectChanged",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -3548,7 +3515,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.domain.dmData.dmRecord.poNumber = row.poNumber ? row.poNumber : null;
         this.domain.dmData.dmRecord.docLinkSn = row.risn;
         this.domain.dmData.dmRecord.poLine = row.lineNumber ? row.lineNumber : null;
-        this.domain.dmData.dmRecord.releaseNum = row.releaseNum ? row.releaseNum : null;
+        this.domain.dmData.dmRecord.releaseNum = row.releaseNum ? row.releaseNum : 0;
         this.dataUpdated();
         this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
     }

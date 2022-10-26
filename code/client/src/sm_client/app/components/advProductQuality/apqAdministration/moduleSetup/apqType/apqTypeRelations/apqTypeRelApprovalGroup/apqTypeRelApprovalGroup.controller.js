@@ -1,4 +1,4 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
+// LINT_TAG 4650C8426FB9B64634045FB1955F4E51E7F90AAC85ED1AD93E68BA59339251B3
 'use strict';
 
 import $log from 'hlog';
@@ -34,7 +34,7 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
     setEditingAccess() {
         if (this.userData.menuAccessMap.APQfrmApqType1080 && this.userData.menuAccessMap.APQfrmApqType1080.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
-                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
             } else {
                 this.relationIsScreenReadOnly = true;
             }
@@ -184,6 +184,7 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
                                 "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridApprovalGroupFindForm(${options.rowIndex})">`;

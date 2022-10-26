@@ -1,4 +1,4 @@
-// LINT_TAG 8087DF6AB7512F9B790D11CD2E1F8B3F36D0B29DA90ACCA23277EDCEC3AA07A0
+// LINT_TAG B2C0A3DEDB334EB36AA8C782A7F4D965589C835AD087B3EA09C984B0A06E8A0D
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -178,6 +178,7 @@ class ChTypeRelApprovalGroupController extends ChTypeController {
                                 "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;

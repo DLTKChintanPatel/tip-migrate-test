@@ -1,4 +1,4 @@
-// LINT_TAG BB65CF03A053C78DA8B6762A71CE786EAF3A20A82BD9D47878E826149BEED410
+// LINT_TAG 7AB66E20E8A8F565B585D5EAED92E7FD8EA1C74D108945F294EA46E98A23FE0C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -27,6 +27,9 @@ class SupplierFindFormController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('.modal2').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.supplierListGridConfig = this.getSupplierListGridConfig();
         this.supplierListGridData = [];
@@ -69,7 +72,8 @@ class SupplierFindFormController extends ComponentController {
             "parentSupplierId":     this.findForm.parentSupplierId,
             "businessUnit":         this.userData.businessUnit,
             "subtierType":          null,
-            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap,
+            "useReqBuOnly":         this.findForm.useReqBuOnly
         };
 
         if (parentScope.name == "smAssociatedSubtiers") {
@@ -253,13 +257,16 @@ export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
     currentScope.findForm.mfgOnly = undefined;
     currentScope.mfgReadOnly = false;
     currentScope.readOnlySupplierAndSite = false;
-    if (params && params.mfgOnly) {
-        currentScope.findForm.mfgOnly = true;
-        currentScope.mfgReadOnly = true;
-    }
-    if (params && params.supplierId) {
-        currentScope.findForm.supplier = params.supplierId;
-        currentScope.findSuppliers();
+    if (params) {
+        if (params.mfgOnly) {
+            currentScope.findForm.mfgOnly = true;
+            currentScope.mfgReadOnly = true;
+        }
+        if (params.supplierId) {
+            currentScope.findForm.supplier = params.supplierId;
+            currentScope.findSuppliers();
+        }
+        currentScope.findForm.useReqBuOnly = params.useReqBuOnly;
     }
     if (pageScope.userData.restrictSupplier) {
         let supplierDetails = currentScope.getSupplierInfo();

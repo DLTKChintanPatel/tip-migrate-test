@@ -1,4 +1,4 @@
-// LINT_TAG B6537F00B91047E4222784D6A06AA7306F793FFB4895D6200E90863F3F6841BD
+// LINT_TAG 20119DB0A499052E0D0DDDDE6BF490AED643A72FA88A0602D85A8FEE07CA0ED1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,7 +82,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
         this.isTraceByNoneDisabled = false;
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.scope = $scope;
         this.partInfo = {};
         this.currentWorkflow = {};
@@ -643,6 +643,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                         this.domain.isChUpdating = false;
                         this.isChUpdating = false;
                         this.domain.isChCreating = false;
+                        this.domain.setChType({});
                         this.paDateCheckedStatus = null;
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
@@ -686,9 +687,9 @@ class ChIdentificationController extends ComplaintHandlingController {
                     angular.element('#warningMessChIdent').modal('show');
                 } else {
                     if (data.data.contactList.length > 0) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if (data.data.contactList[1]) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
@@ -2193,7 +2194,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             //this.chRecord.businessUnit = this.userData.businessUnit;
             this.getDefaultContacts();
         }
-        if (this.domain.isChCreating) {
+        if (this.domain.isChCreating && !this.isFromChUIConfig) {
             this.chRecord.chAuthor = this.userData.loginId;
             this.chRecord.chWhoResp = this.userData.loginId;
             this.chRecord.chDateCreat = this.getCurrentDate();

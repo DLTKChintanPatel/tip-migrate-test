@@ -43,7 +43,7 @@
                     <i class="fa fa-history"></i></button>
                 <button class="btn btn-primary" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-if="vm.domain.currentSelectedIM.rStatus === 'I'"
-                        ng-click="vm.deleteOrReactivateSelectedRecord('A')">{{ vm.vari[0].REACTIVATE }}</i></button>
+                        ng-click="vm.deleteOrReactivateSelectedRecord()">{{ vm.vari[0].REACTIVATE }}</i></button>
             </div>
         </h4>
     </div>
@@ -170,13 +170,13 @@
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
                             <span class="required">*</span>
-                            <input id="newShelfLifeWip" type="date" max="9999-12-31" class="form-control" ng-disabled="!vm.canEdit()"
+                            <input id="newShelfLifeWip" type="datetime-local" max="9999-12-31" class="form-control" ng-disabled="!vm.canEdit()"
                                     ng-model="vm.domain.newShelfLifeWipExpirationDate"
                                     style="width:80%">
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].CURRENT_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                            <input type="date" max="9999-12-31" ng-disabled="!(vm.domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
+                            <input type="datetime-local" max="9999-12-31" ng-disabled="!(vm.domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
                                    ng-model="vm.domain.currentSelectedIM.shelfLifeWipExpirationDate" class="form-control"
                                    style="width:80%">
                         </div>
@@ -353,7 +353,7 @@
 </div>
 
 <!-- Copy Record Modal -->
-<div class="modal2" id="copyRecordModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal" id="copyRecordModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -362,19 +362,155 @@
             </div>
             <div class="modal-footer">
                 <div>
-                    <div class="col-md-5" style="margin-left:-30px">
-                        <label> {{vm.vari[0].NUMBER_OF_RECORDS_TO_CREATE }} </label>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <label> {{vm.vari[0].NUMBER_OF_RECORDS_TO_CREATE }} </label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" class="form-control" ng-model="vm.domain.numberOfCopies">
+                        </div>
                     </div>
-                    <div class="col-md-2">
-                        <input type="number" class="form-control" ng-model="vm.domain.numberOfCopies">
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <label> {{vm.vari[0].CURRENTLY_SELECTED_LOT_CODE }} </label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" readonly class="form-control uppercase" ng-model="vm.domain.currentSelectedIM.lotCode">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <label> {{vm.vari[0].CURRENTLY_SELECTED_CONTAINER }} </label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" readonly class="form-control uppercase" ng-model="vm.domain.currentSelectedIM.container">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <label> {{vm.vari[0].CURRENTLY_SELECTED_PART_NUMBER }} </label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" readonly class="form-control uppercase" ng-model="vm.domain.currentSelectedIM.partNumber">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <label> {{vm.vari[0].CURRENTLY_SELECTED_INITIAL_QUANTITY }} </label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" readonly class="form-control uppercase" ng-model="vm.domain.currentSelectedIM.initialContainerQty">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="pull-left"> {{vm.vari[0].PURCHASE }} </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="pull-left"> {{vm.vari[0].ITEM_MASTER }} </label>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <label> {{vm.vari[0].UNIT_OF_MEASURE }} </label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" uppercase readonly class="form-control" ng-model="vm.domain.currentSelectedIM.purchasingUom">
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" readonly class="form-control" ng-model="vm.domain.currentSelectedIM.itemMasterUom">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="pull-left">
+                                    <input type="radio" ng-model="vm.domain.containerCreateMethod" value="I">
+                                    <label>{{vm.vari[0].INCREMENT_NUMERIC_CONTAINER_DURING_CREATE}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="pull-left">
+                                    <input type="radio" ng-model="vm.domain.containerCreateMethod" value="M">
+                                    <label>{{vm.vari[0].MANUALLY_EDIT_CONTAINER_DURING_CREATE}}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <button type="button" class="btn btn-primary" style="margin-top: -20px;" ng-disabled="vm.domain.disableCopyModalGenerateBtn" 
+                                    ng-click="vm.generateContainerForCopyInventories()" ng-attr-title="{{vm.vari[0].GENERATE }}">
+                                    <div>{{ vm.vari[0].GENERATE }}</div>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div>
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].YES }}" ng-click="vm.startCopyRecord()">
-                        <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].YES }}</div>
+                    <div class='col-md-12'>
+                        <tipgrid    
+                            gridcontainer="vm.copyRecordGeneratorGridContainer"
+                            gridconfig="vm.copyRecordGeneratorGridConfig"
+                            results="vm.domain.copyRecordGenerateList"
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <label> {{vm.vari[0].ASSOCIATED_RECORD_QUANTITY }} </label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" readonly class="form-control" ng-model="vm.domain.associatedRecordQty">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" readonly class="form-control" ng-model="vm.associatedRecordValue">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <label> {{vm.vari[0].GRID_LIST_TOTAL }} </label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" readonly class="form-control" ng-model="vm.domain.gridListTotal">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <label> {{vm.vari[0].CONTAINER_ALREADY_ASSOCIATED }} </label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" readonly class="form-control" ng-model="vm.domain.associatedContainerQty">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <label> {{vm.vari[0].CURRENTLY_SELECTED_INITIAL_CONTAINER_QUANTITY }} </label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" readonly class="form-control" ng-model="vm.domain.currentSelectedIM.initialContainerQty">
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <label> {{vm.vari[0].GRAND_TOTAL }} </label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" readonly class="form-control" ng-class="{'required-field': vm.domain.grandTotal >  vm.domain.associatedRecordQty}" ng-model="vm.domain.grandTotal">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-primary" ng-disabled="!vm.domain.copyRecordGenerateList || vm.domain.copyRecordGenerateList.length == 0" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.startCopyRecord()">
+                        <div>{{ vm.vari[0].OK }}</div>
                     </button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}" ng-click="vm.closeCopyModal()">
-                        <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.closeCopyModal()">
+                        <div>{{ vm.vari[0].CANCEL }}</div>
                     </button>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 82ADE73C31D6E28F232A30B8B4EBB9B1608498FAFF5DFACC91DA182A11EFDF3C
+// LINT_TAG 5FF203B81922260B7BCD644DDC665D8DED93BF8EEBAFF527906AE6DAE9696DA3
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -45,7 +45,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsDefectLocationRelations182 && this.userData.menuAccessMap.CAtsDefectLocationRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord) {
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
@@ -185,6 +185,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridDefectLocationFindForm(${options.rowIndex})">`;

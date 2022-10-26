@@ -1,4 +1,4 @@
-// LINT_TAG 23FEF99BC51A27208C2D4B38852AAE09BCA2A2E2C7A2D9A12C9ACE0BD4FF23EB
+// LINT_TAG AFB4B6B3655274307E0312886C626293E022A07F38180A1565CD368CFFFCA416
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1085,23 +1085,19 @@ class CorrectiveActionController extends ComponentController {
     reassignCaPrompt () {
         this.caRecord = this.domain.getCaRecord();
         this.caType = this.domain.getCaType();
-        if ( !this.isNullOrEmpty( this.domain.selectedListRow.casn ) ) {
-            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
-                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element( '#warningMessCa' ).modal( 'show' );
-            } else {
-                this.lockCa(this.domain.selectedListRow.casn).then(data => {
-                    if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
-                        this.findFormLoaded.reassign = true;
-                        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                            angular.element( '#reassignModel' ).modal( 'show' );
-                            openReassignModal( this.caType, this, "CA", this.domain.getCaPwadmin().allowReassignEmailCc == 'T');
-                        }, 0);
-                    } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                        this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                });
-            }
+        if (!this.isNullOrEmpty(this.domain.selectedListRow.casn)) {
+            this.lockCa(this.domain.selectedListRow.casn).then(data => {
+                if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
+                    this.findFormLoaded.reassign = true;
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, this.caRecord.siteCode, true, true, true);
+                    setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(this.caType, this, "CA", this.domain.getCaPwadmin().allowReassignEmailCc == 'T', supplierRestObj);
+                    }, 0);
+                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                    this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         } else {
             this.warningMessage = this.vari[0].SAVE_CA_FIRST;
             angular.element( '#warningMessCa' ).modal( 'show' );
@@ -1110,7 +1106,11 @@ class CorrectiveActionController extends ComponentController {
 
     reassignCa ( newWhoResp, reassignComntText, ccLoginId) {
         let caRecord = this.domain.getCaRecord();
-        if ( !this.isNullOrEmpty( caRecord.casn ) && caRecord.casn != 0 ) {
+        if (!this.isNullOrEmpty(caRecord.caWhoResp) && caRecord.caWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessCa').modal('show');
+            this.unlockCa(this.domain.selectedListRow.casn);
+        } else if ( !this.isNullOrEmpty( caRecord.casn ) && caRecord.casn != 0 ) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
                 "supplierNumber":    caRecord.caSupplier,

@@ -1,4 +1,4 @@
-// LINT_TAG 4DEB347E83A3064B6328E77718010CA03F6543B89565B9E858155807867FFDF6
+// LINT_TAG 9780EA0626BD186A13A65F2F261513D3725E02CD63A6C85907D9B77DE353BC4A
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -428,6 +428,7 @@ class LoginIdDetailsController extends LoginIdController {
                 e.editorOptions.onValueChanged =  (args) => {
                     $log.info('onValueChanged', args);
                     args.value = args.value.toUpperCase();
+                    e.row.data[e.dataField] = args.value;
                     self.associationDataChanged();
                     valueChangedSuper(args);
                 };

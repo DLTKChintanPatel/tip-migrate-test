@@ -18,22 +18,35 @@
                     </div> -->
                      <!-- List of saved queries -->
                      <div class="row" style="height: 100px; overflow: auto;">
-                        <div class="form-group" ng-class="{'col-xs-12 col-sm-12 col-md-8': element.width == null}" ng-repeat="query in vm.interfaceProfiles">
+                        <div class="form-group" ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" ng-repeat="query in vm.interfaceProfiles">
                             <div class="row" style="padding-top: 5; padding-bottom: 5;">
-                                <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">{{query.profileName}}</div>
+                                <div class="col-xs-12 col-sm-6 col-md-2" style="padding-top: 0; padding-bottom: 0;">{{query.profileName}}</div>
                                 <div class="col-xs-12 col-sm-6 col-md-1" style="padding-top: 0; padding-bottom: 0;">
                                     <label ng-focus="vm.helpModalListener(query.businessUnit, 'Business_Unit', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:0')" >{{query.businessUnit}}</label>
                                 </div>
-                                <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
+                                <div class="col-xs-12 col-sm-6 col-md-2" style="padding-top: 0; padding-bottom: 0;">
                                     <button style="width:30px" ng-disabled="vm.acPwadmin.alwAddEditInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(query)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button>
-                                    <button style="width:30px;color: black" class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].CONFIGURE_SCHEMA}}"><i class="fa fa-database"></i></button>
+                                    <button style="width:30px;color: black" class="btn btn-md btn-sm btn-default" ng-disabled="vm.screenIsViewOnly || vm.acPwadmin.interfaceAgentAdministrator == 'F'" ng-click="vm.openAgentAdministrationModal(query)" ng-attr-title="{{vm.vari[0].AGENT_ADMINISTRATION}}"><i class="fa fa-database"></i></button>
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.redirectTo('CONFIGURE', query)" ng-attr-title="{{vm.vari[0].CONFIGURE_AGENTS}}"><i class="fa fa-gears"></i></button>
                                     <button style="width:30px" ng-disabled="vm.screenIsViewOnly || vm.acPwadmin.alwDeleteInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" ng-click="vm.removeQuery(query)" ng-attr-title="{{vm.vari[0].DELETE_CONFIGURATION}}"><i class="fa fa-remove"></i></button>
                                 </div>
-                                <div class="col-xs-12 col-sm-6 col-md-4" style="padding-top: 0; padding-bottom: 0;">
-                                    <input type="text" class="form-control" ng-model="query.notifiTemplt" ng-change="" ng-disabled="vm.screenIsViewOnly" ng-blur="" />
-                                    <span ng-click="vm.openNotificationTemplateFindForm(query.profileName)" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <div class="row margin-btn-rows col-md-5">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input type="text" class="form-control" ng-model="query.notifiTemplt" ng-change="" ng-disabled="vm.screenIsViewOnly" ng-blur="" />
+                                        <span ng-click="vm.openNotificationTemplateFindForm(query.profileName)" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
                                 </div>
+                                <!-- <div class="col-xs-12 col-sm-12 col-md-6" style="padding-top: 0; padding-bottom: 0;">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+
+                                    </div>
+                                </div> -->
                             </div>
                         </div>
                     </div>
@@ -257,7 +270,7 @@
 <div class="modal" id="interfaceProfileModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" style="width: 700;" role="document" style="margin-top: 160px;">
-        <div class="modal-content" style="width: 850px;">
+        <div class="modal-content" style="width: 900px;">
             <div class="modal-header">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].ADD_INTERFACE_PROFILE}}">
                     <div class="fixed-length" style="width: 270px;">{{vm.vari[0].ADD_INTERFACE_PROFILE}}</div>
@@ -300,8 +313,13 @@
                             <option ng-repeat="select in vm.mrpVersions" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
+                    <div class="col-md-3" style="margin-top:5px; margin-left:10px" ng-if= "vm.queryData.mrpType == 'DELTEK'">
+                        <label style="float:left" ng-attr-title="{{vm.vari[0].VIEW_VERSION_COMPATIBILITY}}">{{vm.vari[0].COSTPOINT_VIEWS_VERSION}}:</label>
+                        <!-- TWJ-8619 - Hardcoded view verison for now. -->
+                        <label style="margin-left: 10px" ng-attr-title="{{vm.vari[0].VIEW_VERSION_COMPATIBILITY}}">1.1</label>
+                    </div>
                 </div>
-                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
+                <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TIMEZONE}}">{{vm.vari[0].INTERFACE_TIMEZONE}}</label>
                     </div>
@@ -716,6 +734,55 @@
                     <div style="width: 35px;">{{vm.vari[0].EXPORT}}</div>
                 </button>
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    <div style="width: 35px;">{{vm.vari[0].CANCEL}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Agent Administration Modal -->
+<div class="modal" id="agentAdministrationModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ vm.vari[0].AGENT_ADMINISTRATION }}</h5>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <label>{{vm.vari[0].AGENT_ADMINISTRATION_DESC}}</label>
+                </div>
+                <div class="row equal-margin">
+                    <div class="row" ng-repeat="agentAdminInfo in vm.agentAdministrationInfoList | filter: { interfaceType: 'TOQA' }">
+                            <div class="col-md-12">
+                                <div class="col-md-4">
+                                    <label>{{agentAdminInfo.agentType == 'Contract'? 'Project' : agentAdminInfo.agentType}}:</label>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>{{vm.vari[0].ENABLE}}:</label>
+                                    <input type="checkbox" ng-model="agentAdminInfo.enableAgent" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateAgentAdministration()">
+                                </div>
+                            </div>
+                    </div> 
+                    <div class="row" ng-repeat="agentAdminInfo in vm.agentAdministrationInfoList | filter: { interfaceType: 'QATO' }">
+                        <div class="col-md-12">
+                            <div class="col-md-4">
+                                <label>{{agentAdminInfo.agentType== 'MaterialTransactions'? 'Material Transactions' : agentAdminInfo.agentType}}:</label>
+                            </div>
+                            <div class="col-md-6">
+                                <label>{{vm.vari[0].ENABLE}}:</label>
+                                <input type="checkbox" ng-model="agentAdminInfo.enableAgent" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateAgentAdministration()">
+                            </div>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SAVE}}"
+                     ng-disabled="vm.viewOnlyUser || !vm.agentAdministrationUpdated" ng-click="vm.saveAgentAdministration()">
+                    <div style="width: 35px;">{{vm.vari[0].SAVE}}</div>
+                </button>
+                <button type="button" class="btn btn-default" ng-click="vm.cancelAgentAdministration()" ng-attr-title="{{vm.vari[0].CANCEL}}">
                     <div style="width: 35px;">{{vm.vari[0].CANCEL}}</div>
                 </button>
             </div>

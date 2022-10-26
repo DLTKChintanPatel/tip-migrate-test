@@ -12,7 +12,7 @@
                     <div class="col-md-5" style="text-align:right">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPLODE_REF_DESIGNATOR}}">
                             {{vm.vari[0].EXPLODE_REF_DESIGNATOR}}
-                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ExplodeBOM">
+                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ExplodeBOM">
                         </label>
                     </div>
                 </div>
@@ -23,7 +23,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CATEGORY_SET}}">{{vm.vari[0].COMMODITY_CATEGORY_SET}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.CommCode" name="none" autocomplete="off">
+                        <input type="text" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.CommCode" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -43,7 +43,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_TYPES}}">{{vm.vari[0].REPAIR_TYPES}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.RepairTypes" name="none" autocomplete="off">
+                        <input type="text" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.RepairTypes" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -51,7 +51,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_ORDER_START_DATE}}">{{vm.vari[0].REPAIR_ORDER_START_DATE}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.interfaceAgentOptionsData.RepairOrderStartDate" name="none" autocomplete="off">
+                        <input type="text" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-model="vm.interfaceAgentOptionsData.RepairOrderStartDate" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -62,7 +62,7 @@
                             ng-attr-title="{{vm.vari[0].RECEIPT_START_DATE}}">{{vm.vari[0].RECEIPT_START_DATE}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="date" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.StartDateForOra" name="none" autocomplete="off">
+                        <input type="date" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-model="vm.StartDateForOra" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -70,14 +70,14 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUBSTITUTE_VALUE_FOR_ITEM_NUMBER}}">{{vm.vari[0].SUBSTITUTE_VALUE_FOR_ITEM_NUMBER}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.SubstitutePartNumber" name="none" autocomplete="off">
+                        <input type="text" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.SubstitutePartNumber" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4" style="text-align:right">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREFIX_RECEIVER_NUM_WITH_ORG_CODE}}">
                             {{vm.vari[0].PREFIX_RECEIVER_NUM_WITH_ORG_CODE}}
-                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.PrefixReceiver">
+                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.PrefixReceiver">
                         </label>
                     </div>
                 </div>
@@ -85,7 +85,7 @@
                     <div class="col-md-4" style="text-align:right">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMBINE_RECEIVERS}}">
                             {{vm.vari[0].COMBINE_RECEIVERS}}
-                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.CombineReceivers">
+                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.CombineReceivers">
                         </label>
                     </div>
                 </div>
@@ -96,19 +96,19 @@
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_DISTRIBUTIONS}}">
                                     {{vm.vari[0].PO_DISTRIBUTIONS}}
-                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateReceiverDistributions">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateReceiverDistributions">
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_RI_TRACEABILITY}}">
                                     {{vm.vari[0].PROCESS_RI_TRACEABILITY}}
-                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateRISerials">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateRISerials">
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SALES_ORDER}}">
                                     {{vm.vari[0].INTERNAL_SALES_ORDER}}
-                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateReceiverInternal">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateReceiverInternal">
                                 </label>
                             </div>
                         </fieldset>
@@ -120,7 +120,7 @@
                     <div class="col-md-5" style="text-align:right">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPLODE_REF_DESIGNATOR}}">
                             {{vm.vari[0].EXPLODE_REF_DESIGNATOR}}
-                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ExplodeBOM">
+                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ExplodeBOM">
                         </label>
                     </div>
                 </div>
@@ -131,25 +131,25 @@
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_PICK_LIST}}">
                                     {{vm.vari[0].WO_PICK_LIST}}
-                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderPickList">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderPickList">
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_BOM}}">
                                     {{vm.vari[0].WO_BOM}}
-                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOBOM">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWOBOM">
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_ROUTING}}">
                                     {{vm.vari[0].WO_ROUTING}}
-                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWORouting">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWORouting">
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_CUSTOMER}}">
                                     {{vm.vari[0].WO_CUSTOMER}}
-                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOCustomer">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWOCustomer">
                                 </label>
                             </div>
                         </fieldset>
@@ -162,7 +162,7 @@
                             <div class="row">
                                 <div class="col-md-5">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WIP_OPERATIONS}}">
-                                        <input type="radio" ng-change="vm.valueChanged()" ng-attr-title="{{vm.vari[0].DISCRETE_JOBS}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="0" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        <input type="radio" ng-change="vm.valueChanged()" ng-attr-title="{{vm.vari[0].DISCRETE_JOBS}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="0" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.dataModified()">
                                         {{vm.vari[0].DISCRETE_JOBS}}
                                     </label>
                                 </div>
@@ -170,7 +170,7 @@
                             <div class="row">
                                 <div class="col-md-5">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WIP_OPERATIONS}}">
-                                        <input type="radio" ng-change="vm.valueChanged()" ng-attr-title="{{vm.vari[0].WIP_OPERATIONS}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="1" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        <input type="radio" ng-change="vm.valueChanged()" ng-attr-title="{{vm.vari[0].WIP_OPERATIONS}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="1" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.dataModified()">
                                         {{vm.vari[0].WIP_OPERATIONS}}
                                     </label>
                                 </div>
@@ -178,7 +178,7 @@
                             <div class="row">
                                 <div class="col-md-5">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NONE}}">
-                                        <input type="radio" ng-change="vm.valueChanged()" ng-attr-title="{{vm.vari[0].NONE}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="2" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        <input type="radio" ng-change="vm.valueChanged()" ng-attr-title="{{vm.vari[0].NONE}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="2" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.dataModified()">
                                         {{vm.vari[0].NONE}}
                                     </label>
                                 </div>
@@ -193,7 +193,7 @@
                                     <label style="float:right">{{vm.vari[0].ENABLED_EMAIL_NOTIFICATION_FOR_MANUFACTURING_PLAN_WHEN_ROUTING_IS_SUPPRESSED}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1 col-xs-1">
-                                    <input style="margin-left: -10px;" type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWoRouteEmail"/>
+                                    <input style="margin-left: -10px;" type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWoRouteEmail"/>
                                 </div>
                             </div>
                             <div class="row" >
@@ -201,7 +201,7 @@
                                     <label style="float:right">{{vm.vari[0].EMAIL_TEMPLATE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="text" class="form-control"  ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.EmailTemplateWoRoute" ng-disabled="vm.screenIsViewOnly"/>
+                                    <input type="text" class="form-control"  ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.EmailTemplateWoRoute" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"/>
                                     <span ng-click="vm.openNotificationTemplateFind()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -234,7 +234,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_PHONE_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_PHONE_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSitePhoneType" name="none" autocomplete="off">
+                                    <input type="text" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSitePhoneType" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -242,7 +242,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_FAX_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_FAX_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteFaxType" name="none" autocomplete="off">
+                                    <input type="text" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteFaxType" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -250,7 +250,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_CONTACT_PHONE_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_CONTACT_PHONE_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactPhoneType" name="none" autocomplete="off">
+                                    <input type="text" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactPhoneType" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -258,7 +258,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_CONTACT_FAX_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_CONTACT_FAX_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactFaxType" name="none" autocomplete="off">
+                                    <input type="text" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactFaxType" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </fieldset>
@@ -276,7 +276,7 @@
                                     <label>
                                         {{vm.vari[0].ACTIVATE_QUALITY_CLAUSE_ATTACHMENTS}}
                                         <input type="checkbox" ng-change="vm.valueChanged()"
-                                         ng-model="vm.interfaceAgentOptionsData.ActivateAttachments" ng-disabled="vm.screenIsViewOnly"/>
+                                         ng-model="vm.interfaceAgentOptionsData.ActivateAttachments" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"/>
                                     </label>
                                 </div>
                             </div>
@@ -284,25 +284,25 @@
                                 <div class="col-md-6">
                                     <label ng-attr-title="{{vm.vari[0].CATEGORIES}}">{{vm.vari[0].CATEGORIES}}</label>
                                     <input type="text" ng-change="vm.valueChanged()" class="form-control"
-                                        ng-model="vm.interfaceAgentOptionsData.AttachmentCategories" ng-disabled="vm.screenIsViewOnly" name="none" autocomplete="off">
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentCategories" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" name="none" autocomplete="off">
                                 </div>
                                 <div class="col-md-6">
                                     <label ng-attr-title="{{vm.vari[0].USAGE_TYPE_SEPARATE_WITH_SEMICOLON_STO}}">{{vm.vari[0].USAGE_TYPE_SEPARATE_WITH_SEMICOLON_STO}}</label>
                                     <input type="text" ng-change="vm.valueChanged()" class="form-control"
-                                        ng-model="vm.interfaceAgentOptionsData.AttachmentUsageType" ng-disabled="vm.screenIsViewOnly" name="none" autocomplete="off">
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentUsageType" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label ng-attr-title="{{vm.vari[0].TITLE_FILTER}}">{{vm.vari[0].TITLE_FILTER}}</label>
                                     <input type="text" ng-change="vm.valueChanged()" class="form-control"
-                                        ng-model="vm.interfaceAgentOptionsData.AttachmentTitleFilter" ng-disabled="vm.screenIsViewOnly" name="none" autocomplete="off">
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentTitleFilter" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" name="none" autocomplete="off">
                                     <span class="help-block">{{vm.vari[0].EG_QUALITY}}</span>
                                 </div>
                                 <div class="col-md-6">
                                     <label ng-attr-title="{{vm.vari[0].ATTACHMENT_ORGANIZATION_SEPARATE_WITH_SEMICOLON_V5V7}}">{{vm.vari[0].ATTACHMENT_ORGANIZATION_SEPARATE_WITH_SEMICOLON_V5V7}}</label>
                                     <input type="text" ng-change="vm.valueChanged()" class="form-control"
-                                        ng-model="vm.interfaceAgentOptionsData.AttachmentOrganization" ng-disabled="vm.screenIsViewOnly" name="none" autocomplete="off">
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentOrganization" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </fieldset>
@@ -317,7 +317,7 @@
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.currentBuRecord.oraVendorSupplierOnly"
                                 ng-change="vm.valueChanged()"
-                                ng-disabled="vm.screenIsViewOnly" />
+                                ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" />
                         </label>
                     </div>
                 </div>
@@ -328,7 +328,7 @@
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.currentBuRecord.oraPurchaseSupplierOnly"
                                 ng-change="vm.valueChanged()"
-                                ng-disabled="vm.screenIsViewOnly" />
+                                ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" />
                         </label>
                     </div>
                 </div>
@@ -339,7 +339,7 @@
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.currentBuRecord.oraDeleteSupplier"
                                 ng-change="vm.valueChanged()"
-                                ng-disabled="vm.screenIsViewOnly" />
+                                ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" />
                         </label>
                     </div>
                 </div> -->
@@ -356,7 +356,7 @@
                                         <input type="radio" ng-change="vm.valueChanged()"
                                             ng-attr-title="{{vm.vari[0].NONE}}"
                                             ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="0"
-                                            ng-disabled="vm.screenIsViewOnly">
+                                            ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent">
                                         {{vm.vari[0].NONE}}
                                     </label>
                                 </div>
@@ -367,7 +367,7 @@
                                         <input type="radio" ng-change="vm.valueChanged()"
                                             ng-attr-title="{{vm.vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}"
                                             ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="1"
-                                            ng-disabled="vm.screenIsViewOnly">
+                                            ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent">
                                         {{vm.vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}
                                     </label>
                                 </div>
@@ -378,7 +378,7 @@
                                         <input type="radio" ng-change="vm.valueChanged()"
                                             ng-attr-title="{{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}"
                                             ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="2"
-                                            ng-disabled="vm.screenIsViewOnly"
+                                            ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                             ng-click = "vm.showReceiverOutDeliverWarning()">
                                         {{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}
                                     </label>
@@ -394,7 +394,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AVAILABLE_SUBINVENTORIES}}">{{vm.vari[0].AVAILABLE_SUBINVENTORIES}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.SubInventories" name="none" autocomplete="off">
+                        <input type="text" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.SubInventories" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -402,7 +402,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMON_STOCK_PLANNING_GROUP}}">{{vm.vari[0].COMMON_STOCK_PLANNING_GROUP}}</label>
                     </div>
                     <div class="col-md-6">
-                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.CommonStockPlanningGrp" name="none" autocomplete="off">
+                        <input type="text" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.CommonStockPlanningGrp" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -419,7 +419,7 @@
                             type="text"
                             ng-attr-title="{{vm.vari[0].DELTEK_SUPPLIER_SITE_CODE_FOR_TIPQA_REPORTING}}"
                             ng-model="vm.interfaceAgentOptionsData.SiteCodeUFR"
-                            ng-disabled="vm.screenIsViewOnly"
+                            ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                             ng-change="vm.valueChanged()"
                         />
                     </div>
@@ -435,7 +435,7 @@
                                 type="checkbox"
                                 ng-attr-title="{{vm.vari[0].DELTEK_REVISION_CONTROL_IN_USE}}"
                                 ng-model="vm.interfaceAgentOptionsData.RevisionControl"
-                                ng-disabled="vm.screenIsViewOnly"
+                                ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                 ng-change="vm.valueChanged()"
                             />
                         </label>
@@ -454,7 +454,7 @@
                             type="text"
                             ng-attr-title="{{vm.vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}"
                             ng-model="vm.interfaceAgentOptionsData.POLineTypes"
-                            ng-disabled="vm.screenIsViewOnly"
+                            ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                             ng-change="vm.valueChanged()"
                         />
                     </div>
@@ -472,7 +472,7 @@
                                     type="checkbox"
                                     ng-attr-title="{{vm.vari[0].ACTIVATE_WORK_ORDER_PICK_LIST}}"
                                     ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderPickList"
-                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                     ng-change="vm.valueChanged()"
                                 />
                             </label>
@@ -485,7 +485,7 @@
                                     type="checkbox"
                                     ng-attr-title="{{vm.vari[0].WO_BOM}}"
                                     ng-model="vm.interfaceAgentOptionsData.ActivateWOBOM"
-                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                     ng-change="vm.valueChanged()"
                                 />
                             </label>
@@ -498,7 +498,7 @@
                                     type="checkbox"
                                     ng-attr-title="{{vm.vari[0].WO_ROUTING}}"
                                     ng-model="vm.interfaceAgentOptionsData.ActivateWORouting"
-                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                     ng-change="vm.valueChanged()"
                                 />
                             </label>
@@ -511,7 +511,7 @@
                                     type="checkbox"
                                     ng-attr-title="{{vm.vari[0].WO_CUSTOMER}}"
                                     ng-model="vm.interfaceAgentOptionsData.ActivateWOCustomer"
-                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                     ng-change="vm.valueChanged()"
                                 />
                             </label>
@@ -524,7 +524,7 @@
                                     type="checkbox"
                                     ng-attr-title="{{vm.vari[0].WORK_ORDER_SN_ASSIGN}}"
                                     ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderSNAssign"
-                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                     ng-change="vm.valueChanged()"
                                 />
                             </label>
@@ -545,7 +545,7 @@
                                     type="checkbox"
                                     ng-attr-title="{{vm.vari[0].ALLOW_ORGANIOZATION_FILTERING}}"
                                     ng-model="vm.interfaceAgentOptionsData.AllowOrgIdFilteringWorkCenter"
-                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                     ng-change="vm.valueChanged()"
                                 />
                             </label>
@@ -567,7 +567,7 @@
                                 type="text"
                                 ng-attr-title="{{vm.vari[0].SUBSTITUTE_VALUE_WHEN_ITEM_NUMBER_IS_NOT_PROVIDED_ON_A_RECEIVER}}"
                                 ng-model="vm.interfaceAgentOptionsData.SubstitutePartNumber"
-                                ng-disabled="vm.screenIsViewOnly"
+                                ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                 ng-change="vm.valueChanged()"
                             />
                         </div>
@@ -586,7 +586,7 @@
                                 type="date"
                                 ng-attr-title="{{vm.vari[0].DELTEK_RECEIPT_START_DATE}}"
                                 ng-model="vm.StartDateForDeltek"
-                                ng-disabled="vm.screenIsViewOnly"
+                                ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                 ng-change="vm.valueChanged()"
                             />
                         </div>
@@ -600,7 +600,7 @@
                                     type="checkbox"
                                     ng-attr-title="{{vm.vari[0].USE_UNIT_OF_MEASURE_CONVERSION_IN_RECEIVERS}}"
                                     ng-model="vm.interfaceAgentOptionsData.UnitOfMeasureControl"
-                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                     ng-change="vm.valueChanged()"
                                 />
                             </label>
@@ -620,7 +620,7 @@
                                 type="text"
                                 ng-attr-title="{{vm.vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}"
                                 ng-model="vm.interfaceAgentOptionsData.POLineTypes"
-                                ng-disabled="vm.screenIsViewOnly"
+                                ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                 ng-change="vm.valueChanged()"
                             />
                         </div>
@@ -636,7 +636,7 @@
                                 {{vm.vari[0].MANUFACTURING_OPERATION_COMPLETION}}
                                 <input type="checkbox" ng-attr-title="{{vm.vari[0].MANUFACTURING_OPERATION_COMPLETION}}"
                                     ng-model="vm.outboundAgentOptionsData.MfgOperationCompletion"
-                                    ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" />
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" />
                             </label>
                         </div>
                     </div>
@@ -646,7 +646,7 @@
                                 {{vm.vari[0].QC_OPERATION_COMPLETION}}
                                 <input type="checkbox" ng-attr-title="{{vm.vari[0].QC_OPERATION_COMPLETION}}"
                                     ng-model="vm.outboundAgentOptionsData.QCOperationCompletion"
-                                    ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" />
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" />
                             </label>
                         </div>
                     </div>
@@ -656,7 +656,7 @@
                                 {{vm.vari[0].WORK_ORDER_SERIAL_NUMBER_ASSIGNMENTS}}
                                 <input type="checkbox" ng-attr-title="{{vm.vari[0].WORK_ORDER_SERIAL_NUMBER_ASSIGNMENTS}}"
                                     ng-model="vm.outboundAgentOptionsData.WorkOrderSNAssign"
-                                    ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" />
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" />
                             </label>
                         </div>
                     </div>
@@ -674,7 +674,7 @@
                                     type="checkbox"
                                     ng-attr-title="{{vm.vari[0].ALLOW_ORGANIOZATION_FILTERING}}"
                                     ng-model="vm.interfaceAgentOptionsData.AllowOrgIdFilteringProject"
-                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
                                     ng-change="vm.valueChanged()"
                                 />
                             </label>
@@ -694,25 +694,25 @@
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_PICK_LIST}}">
                                     {{vm.vari[0].WORK_ORDER_PICK_LIST}}
-                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOPickList">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWOPickList">
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_BOM}}">
                                     {{vm.vari[0].WORK_ORDER_BOM}}
-                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOBOM">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWOBOM">
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_ROUTING}}">
                                     {{vm.vari[0].WORK_ORDER_ROUTING}}
-                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWORouting">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWORouting">
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER_SN_ASSIGN}}">
                                     {{vm.vari[0].WORK_ORDER_SN_ASSIGN}}
-                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderSNAssign">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderSNAssign">
                                 </label>
                             </div>
                         </fieldset>
@@ -727,7 +727,7 @@
                                     <label style="float:right">{{vm.vari[0].ENABLED_EMAIL_NOTIFICATION_FOR_MANUFACTURING_PLAN_WHEN_ROUTING_IS_SUPPRESSED}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1 col-xs-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWoRouteEmail"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWoRouteEmail"/>
                                 </div>
                             </div>
                             <div class="row" >
@@ -735,7 +735,7 @@
                                     <label style="float:right">{{vm.vari[0].EMAIL_TEMPLATE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="text" class="form-control"  ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.EmailTemplateWoRoute" ng-disabled="vm.screenIsViewOnly"/>
+                                    <input type="text" class="form-control"  ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.EmailTemplateWoRoute" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"/>
                                     <span ng-click="vm.openNotificationTemplateFind()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -753,7 +753,7 @@
                         <label style="float:left">{{vm.vari[0].INTEGRATE_WITH_ACTIVE_DIRECTORY}}</label>
                     </div>
                     <div class="col">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.IntWithActiveDirectory"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.IntWithActiveDirectory"/>
                     </div>
                 </div>
                 <div class = "row">
@@ -765,7 +765,7 @@
                                 <label style="float:right" ng-attr-title="{{vm.vari[0].HOST_URL}}">{{vm.vari[0].HOST_URL}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6">
-                                <input type="input" class="form-control" maxlength="100" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryHostUrl"/>
+                                <input type="input" class="form-control" maxlength="100" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryHostUrl"/>
                             </div>
                         </div>
         
@@ -774,7 +774,7 @@
                                 <label style="float:right" ng-attr-title="{{vm.vari[0].USER_CONTEXT}}">{{vm.vari[0].USER_CONTEXT}}</label>
                             </div>
                             <div class="col-md-8 col-sm-6">
-                                <input type="input" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserContext"/>
+                                <input type="input" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserContext"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -782,18 +782,18 @@
                                 <label style="float:right" ng-attr-title="{{vm.vari[0].USER_DN}}">{{vm.vari[0].USER_DN}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6">
-                                <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserDn" name="none" autocomplete="off"/>
+                                <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserDn" name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-3 col-sm-5 col-xs-3">
-                                <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
+                                <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6">
-                                <input type="password" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" class="form-control" id="schPassword" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserPassword">
+                                <input type="password" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" id="schPassword" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserPassword">
                             </div>
                             <div class="col-md-3" style="padding-left: 0">
-                                <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly" ng-click="vm.testActiveDirectoryConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                                <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-click="vm.testActiveDirectoryConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
                                     {{vm.vari[0].TEST_CONNECTION}}
                                 </button>
                             </div>
@@ -803,7 +803,7 @@
                                 <label style="float:right" ng-attr-title="{{vm.vari[0].USER_SCHEMA_DN}}">{{vm.vari[0].USER_SCHEMA_DN}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6">
-                                <input type="input" class="form-control" ng-change="vm.valueChanged()" maxlength="100" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserSchemaDn"/>
+                                <input type="input" class="form-control" ng-change="vm.valueChanged()" maxlength="100" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserSchemaDn"/>
                             </div>
                         </div>
                     </div>
@@ -835,7 +835,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AVAILABLE_SUBINVENTORIES}}">{{vm.vari[0].AVAILABLE_SUBINVENTORIES}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.SubInventories" name="none" autocomplete="off">
+                        <input type="text" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.SubInventories" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -851,7 +851,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.vendor" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.vendor" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -859,7 +859,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}">{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.vendorAllowableCompanyCodes" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.vendorAllowableCompanyCodes" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -868,7 +868,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PURCHASING_ORGANIZATION}}">{{vm.vari[0].SAP_ALLOWABLE_PURCHASING_ORGANIZATION}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.vendorPurchasingOrganization" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.vendorPurchasingOrganization" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -886,7 +886,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.customer" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.customer" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -894,7 +894,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}">{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.customerAllowableCompanyCodes" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.customerAllowableCompanyCodes" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -912,7 +912,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.itemMaster" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.itemMaster" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -920,7 +920,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LANGUAGE}}">{{vm.vari[0].LANGUAGE}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.itemMasterLanguage" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.itemMasterLanguage" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -928,7 +928,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.itemMasterAllowablePlants" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.itemMasterAllowablePlants" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -946,7 +946,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.POLine" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.POLine" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -954,7 +954,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.poLineAllowablePlants" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.poLineAllowablePlants" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -963,7 +963,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PURCHASE_TYPE}}">{{vm.vari[0].PURCHASE_TYPE}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.purchaseType" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.purchaseType" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -972,7 +972,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}">{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.poLineAllowableCompanyCodes" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.poLineAllowableCompanyCodes" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -988,7 +988,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6" style="text-align:left;">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.bom" name="none" autocomplete="off">
+                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.bom" name="none" autocomplete="off">
                             </div>
                         </div>
                     </div>
@@ -996,7 +996,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6" style="text-align:left;">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.bomAllowablePlants" name="none" autocomplete="off">
+                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.bomAllowablePlants" name="none" autocomplete="off">
                             </div>
                         </div>
                         <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1005,7 +1005,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6" style="text-align:left;">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALLOWABLE_BOM_CATEGORY_TYPES}}">{{vm.vari[0].ALLOWABLE_BOM_CATEGORY_TYPES}}</label>
-                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.bomCategoryTypes" name="none" autocomplete="off">
+                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.bomCategoryTypes" name="none" autocomplete="off">
                             </div>
                         </div>
                         <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1022,7 +1022,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.workCenter" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.workCenter" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1030,7 +1030,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.workCenterAllowablePlants" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.workCenterAllowablePlants" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1048,7 +1048,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.project" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.project" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1056,7 +1056,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.projectAllowablePlants" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.projectAllowablePlants" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1074,7 +1074,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.receiver" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.receiver" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1082,7 +1082,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.receiverAllowablePlants" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.receiverAllowablePlants" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1091,7 +1091,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_MOVEMENT_TYPE}}">{{vm.vari[0].SAP_MOVEMENT_TYPE}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.receiverAllowableMovementTypes" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.receiverAllowableMovementTypes" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SAP_MOVEMENT_TYPE_HINT}}</span>
@@ -1109,7 +1109,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.inventory" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.inventory" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1117,7 +1117,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.inventoryAllowablePlants" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.inventoryAllowablePlants" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1135,7 +1135,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.routing" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.routing" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1143,7 +1143,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.routingAllowablePlants" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.routingAllowablePlants" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1161,7 +1161,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.workOrder" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.workOrder" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1169,7 +1169,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.workOrderAllowablePlants" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.workOrderAllowablePlants" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1178,7 +1178,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_ORDER_TYPES}}">{{vm.vari[0].SAP_ALLOWABLE_ORDER_TYPES}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.workOrderOrderTypes" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.workOrderOrderTypes" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1193,25 +1193,25 @@
                         <div class="col-md-3" style="text-align:right">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_PICK_LIST}}">
                                 {{vm.vari[0].WO_PICK_LIST}}
-                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderPickList">
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderPickList">
                             </label>
                         </div>
                         <div class="col-md-3" style="text-align:right">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_BOM}}">
                                 {{vm.vari[0].WO_BOM}}
-                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOBOM">
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWOBOM">
                             </label>
                         </div>
                         <div class="col-md-3" style="text-align:right">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_ROUTING}}">
                                 {{vm.vari[0].WO_ROUTING}}
-                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWORouting">
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWORouting">
                             </label>
                         </div>
                         <div class="col-md-3" style="text-align:right">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_CUSTOMER}}">
                                 {{vm.vari[0].WO_CUSTOMER}}
-                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOCustomer">
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ActivateWOCustomer">
                             </label>
                         </div>
                     </fieldset>
@@ -1227,7 +1227,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.commodity" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.commodity" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1235,7 +1235,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LANGUAGE}}">{{vm.vari[0].LANGUAGE}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.commodityLanguage" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.commodityLanguage" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1243,7 +1243,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_MATERIAL}}">{{vm.vari[0].SAP_ALLOWABLE_MATERIAL}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.commodityAllowableMaterials" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.commodityAllowableMaterials" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1261,7 +1261,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.personnel" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.personnel" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1269,7 +1269,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PERSONNEL_TYPE}}">{{vm.vari[0].SAP_ALLOWABLE_PERSONNEL_TYPE}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.allowablePersonnelType" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.allowablePersonnelType" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1277,7 +1277,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PERSONNEL_NUMBER}}">{{vm.vari[0].SAP_ALLOWABLE_PERSONNEL_NUMBER}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.allowAblePersonnelNumber" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.allowAblePersonnelNumber" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1295,7 +1295,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.repairOrder" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.repairOrder" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1303,7 +1303,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.repairOrderAllowablePlants" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.repairOrderAllowablePlants" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1312,7 +1312,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_ORDER_TYPES}}">{{vm.vari[0].SAP_ALLOWABLE_ORDER_TYPES}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.repairOrderOrderTypes" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.repairOrderOrderTypes" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
@@ -1330,7 +1330,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.receiverOut" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.receiverOut" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1347,7 +1347,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.materialTransaction" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.materialTransaction" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1364,7 +1364,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
-                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.operationOut" name="none" autocomplete="off">
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.operationOut" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>

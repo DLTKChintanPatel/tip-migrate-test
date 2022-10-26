@@ -1,4 +1,4 @@
-// LINT_TAG 97E865EC2372E41822B6C0C09E58FB4B462BCA53FC59C27FE30F49737EC2599F
+// LINT_TAG 5B29DBF3D2BE8CCCF1BDF5DC718C82AD90DE442F237E9C629446C89DBB69B37C
 'use strict';
 import $log from 'hlog';
 
@@ -32,6 +32,7 @@ class TraceableBOMDomain {
         this.modKeyMemo = '';
         this.lowerLevelGridSettings = {};
         this.lowerRelSaveDeleteEnabled = true;
+        this.memoText = null;
     }
 
     clearFlags() {

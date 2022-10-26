@@ -1,4 +1,4 @@
-// LINT_TAG 1547F1CE6B5E05C3AD8F5FE3C79653DB2147342D12434C1B9E3020148BE3D5
+// LINT_TAG 1B7776E227DB8F442A7E3F39D373E46C00F14000CD5C94D24DEF3B84C4348A54
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -60,6 +60,9 @@ class AdvProductQualityController extends ComponentController {
     }
 
     drilldownRevisedBy() {
+        if ( this.isFromUIConfig ) {
+            return;
+        }
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getApqRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -1664,15 +1667,39 @@ class AdvProductQualityController extends ComponentController {
         );
     }
 
+    getDefaultContacts( apqRecord) {
+        if ( apqRecord && apqRecord.apqSupplier ) {
+            let params = {
+                "supplier":     apqRecord.apqSupplier,
+                "siteCode":     this.isNullOrEmpty( apqRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : apqRecord.siteCode,
+                "businessUnit": apqRecord.businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessApq').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+
     reassignApqPrompt() {
         let apqRecord = this.domain.getApqRecord();
         let apqType = angular.copy(this.domain.apqData.apqType);
         if (!this.isNullOrEmpty(apqRecord.apqsn)) {
             this.lockApq(apqRecord.apqsn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, apqRecord.siteCode, true, true, true);
                     setTimeout(() => {
                         angular.element('#reassignModel').modal('show');
-                        openReassignModal(apqType, this, "APQ", this.domain.apqPwadmin.allowReassignEmailCc == 'T');
+                        openReassignModal(apqType, this, "APQ", this.domain.apqPwadmin.allowReassignEmailCc == 'T', supplierRestObj);
                     }, 0);
                 }
             });
@@ -1681,7 +1708,11 @@ class AdvProductQualityController extends ComponentController {
 
     reassignApq(newWhoResp, reassignComntText, ccLoginId) {
         let apqRecord = this.domain.getApqRecord();
-        if (!this.isNullOrEmpty(apqRecord.apqsn)) {
+        if (!this.isNullOrEmpty(apqRecord.apqWhoResp) && apqRecord.apqWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessApq').modal('show');
+            this.cancelReassignModal();
+        } else if (!this.isNullOrEmpty(apqRecord.apqsn)) {
             let params = {
                 "apqsn":               apqRecord.apqsn,
                 "businessUnit":        apqRecord.businessUnit,

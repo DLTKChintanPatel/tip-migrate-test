@@ -38,6 +38,14 @@
                         <label>{{vm.vari[0].NC_NUMBER}}</label>
                         <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled" name="none" autocomplete="off"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
                     </div>
+                    <div class="col-sm-5 has-feedback pull-right" ng-hide="!vm.fromAppHeader">
+                        <label>{{vm.vari[0].SFE_CURRENT_WORK_ORDER_TOGGLE}}</label>
+                        <label class="switch" style="vertical-align: middle;">
+                            <input id="currentWorkOrderSlider" type="checkbox" ng-click="vm.toggleCurrentWorkOrder()" ng-checked="vm.currentWorkOrderChargesOnly"
+                                ng-disabled="vm.currentWorkOrderChargesOnlyViewOnly"/>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
@@ -51,7 +59,7 @@
 <tipnonconformancefindform lang='vm.vari[0]' ng-if="vm.formLoaded.nonconformance" pagescope='vm'></tipnonconformancefindform>
 <tiptwopaneform lang='vm.vari[0]' pagescope='vm'></tiptwopaneform>
 
-<div class="modal" id="sfeClockMultiModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="sfeClockMultiModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index:1049">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:80%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -123,6 +131,14 @@
                     <div class="col-sm-5 has-feedback">
                         <label>{{vm.vari[0].NC_NUMBER}}</label>
                         <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isLoginDisabled || vm.laborTypeDisable || vm.isNcNumberDisabled || vm.sfeMultiClockScreenViewOnly" name="none" autocomplete="off"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
+                    </div>
+                    <div class="col-sm-5 has-feedback pull-right" ng-hide="!vm.fromAppHeader">
+                        <label>{{vm.vari[0].SFE_CURRENT_WORK_ORDER_TOGGLE}}</label>
+                        <label class="switch" style="vertical-align: middle;">
+                            <input id="currentWorkOrderSlider" type="checkbox" ng-click="vm.toggleCurrentWorkOrder()" ng-checked="vm.currentWorkOrderChargesOnly"
+                                ng-disabled="vm.currentWorkOrderChargesOnlyViewOnly"/>
+                            <span class="slider round"></span>
+                        </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

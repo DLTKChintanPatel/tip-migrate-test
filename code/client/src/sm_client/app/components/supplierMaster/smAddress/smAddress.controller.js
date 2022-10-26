@@ -1,4 +1,4 @@
-// LINT_TAG 8556DB5FFD6E1FF94401A8C2C608DE7AA0F9BCDD012E48BC01E73B3CA197328F
+// LINT_TAG 667386D8F485E05CA8D2FFB889FC248BCED5052E17C8402A429764DA662CBA6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -768,6 +768,7 @@ class SmAddressController extends SupplierMasterController {
             params.srCategory = this.domain.currentSupplier.srCategory;
             params.isReportsUpdating = "F";
             params.isSmUpdating = "T";
+            params.vnumber = this.domain.currentSupplier.supplier;
             this.smAddressService.saveSmAddress(params).then(data => {
                 $log.info('deleteAddress received: ', data);
                 if (data.message) {
@@ -790,10 +791,11 @@ class SmAddressController extends SupplierMasterController {
 
     saveData() {
         $log.info("saveData");
-        if (this.validateSiteCode() && this.validateRequiredField()) {
+        if (this.validateSiteCode() && this.validateRequiredField() && this.validateContactsOnSave()) {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
+            smRecordParams.vnumber = this.domain.currentSupplier.supplier;
             if (this.addressList.length && (this.addressIdx > -1) && this.smRecord.useForReports != this.addressList[this.addressIdx].useForReports) {
                 smRecordParams.isReportsUpdating = "T";
             } else {
@@ -1361,6 +1363,17 @@ class SmAddressController extends SupplierMasterController {
         }
     }
 
+    validateContactsOnSave() {
+        if (this.smRecord.defaultInternalContact2 != null && this.smRecord.defaultInternalContact1 == null) {
+            let warningMessage = this.getVariMessage("ENTER_PRIMARY_CONTACT");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#internalContact').focus();
+            });
+            return false;
+        }
+        return true;
+    }
+
     hasPrevious() {
         if (this.addressList && this.addressList.length && this.addressIdx > 0) {
             return true;
@@ -1419,6 +1432,7 @@ class SmAddressController extends SupplierMasterController {
         angular.element("#loginIdQuery").modal("hide");
         if (selectedRowsData && selectedRowsData.length > 0) {
             this.smRecord[this.loginIdFindFromData] = selectedRowsData[0].loginId;
+            this.dataModified();
         }
     }
 

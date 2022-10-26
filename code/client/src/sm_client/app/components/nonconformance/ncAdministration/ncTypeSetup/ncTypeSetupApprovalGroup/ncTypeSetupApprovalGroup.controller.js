@@ -1,4 +1,4 @@
-// LINT_TAG 3DFC23CDE07C14A6795863A7DFBAEFEBFE65B62DA28BCF364248998BC424DB8F
+// LINT_TAG 3F25EE4D6127E614B9710C150122E93B79135BB3C7368D276913D2FF29C5D002
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -116,7 +116,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "virtual",
         };
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
@@ -405,13 +405,6 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "allowEditing": false,
-                "caption":      lang.WHO_MODIFIED,
-                "cssClass":     'readonly'
-            },
-            {
                 "alignment":        'center',
                 "dataField":        'locateCode',
                 "allowEditing":     isLocationVisible,
@@ -419,7 +412,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "editCellTemplate": function(cellElement, cellInfo) {
                     $("<div class='cell-findform-editbox'>")
                         .dxTextBox({
-                            "value":     cellInfo.data.title,
+                            "value":     cellInfo.data.locateCode,
                             "inputAttr": {
                                 'style': "text-transform: uppercase"
                             },
@@ -433,6 +426,27 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                         .appendTo(cellElement);
                     cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
                 }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "allowEditing": false,
+                "caption":      lang.WHO_MODIFIED,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;
@@ -680,6 +694,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
 
     enableDisableLocation() {
+        this.domain.isGridDataModified = true;
         getGridInstance(this.approvalGroupNcTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation == "T" );
         getGridInstance(this.approvalGroupNcTypeListGridContainer).refresh();
     }
@@ -696,11 +711,13 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     activateApprovalRelationCheckedModalClickCancel() {
         this.domain.ncType.enableApprovalRelation = 'F';
         this.enableDisableLocation();
+        this.domain.isGridDataModified = false;
     }
 
     activateApprovalRelationUncheckedModalClickCancel() {
         this.domain.ncType.enableApprovalRelation = 'T';
         this.enableDisableLocation();
+        this.domain.isGridDataModified = false;
     }
 
     activateApprovalRelationModalClickYes() {
@@ -714,7 +731,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.isGridDataModified) {
+                if ( this.isGridDataModified || this.domain.isGridDataModified) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#apprWarningMess' ).modal( 'show' );

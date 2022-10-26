@@ -1,4 +1,4 @@
-// LINT_TAG 89524A1EFA0174C6A91DCDFDB9AA2D19CAD6AF68E6E219D757509BF5AF5E56F0
+// LINT_TAG 6C655BE8E2B106F87B87457B8B8215E9ECDEA8C0DBB259735DAA7898ABD0239A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -106,6 +106,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             "opControlOsp":           'F',
             "fromHost":               'F',
             "reworkStep":             'F',
+            "businessUnit":           this.userData.businessUnit,
             "addedAt":                new Date().getTime() // this is a unique id for the step without pk
 
         };
@@ -293,6 +294,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
     applyStepRelation() {
         var allowSave = true;
+        if (!this.validateOperationStepsList(this.opStepListGridData)) {
+            return;
+        }
         for (var i = 0; i < this.opStepListGridData.length;i++) {
             if (!this.RowValidation(this.opStepListGridData[i], true)) {
                 allowSave = false;
@@ -994,7 +998,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
                 this.gridKey.opControlOsp = rows[0].opControlOsp;
                 this.gridKey.opcodeRevision = rows[0].revision;
-                this.gridKey.businessUnit = rows[0].businessUnit;
+                //this.gridKey.businessUnit = rows[0].businessUnit;
 
                 // this.gridKey.fromHost = rows[0].opControlFromHost;
                 // this.gridKey.hostOrganization = rows[0].hostOrganization;

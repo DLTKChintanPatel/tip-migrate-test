@@ -1,4 +1,4 @@
-// LINT_TAG CEF6130BF0FF356EA7CCA679EDED7DF079488BDA4DF3E35ACBA377249BC9A348
+// LINT_TAG 2F9ED46521F6CB67E7A60991272C73827E5B673F265F3186C8FCF06C8A178014
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../../grid/grid.controller';
@@ -26,7 +26,7 @@ class agentLogController extends EmailIntegrationEscalationController {
         this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
         var self = this;
         this.customStore = new DevExpress.data.CustomStore({
-            "key":  "agentLogDetailId",
+            "key":  "logId",
             "load": (loadOptions) => {
                 let params = {};
                 if (loadOptions.skip) {

@@ -1,4 +1,4 @@
-// LINT_TAG A98F5B039C162238E8557721F1E270D533D83400B171FD445D585BD2E585551B
+// LINT_TAG FA2D8B24D1DEE1D585B514F67515D37CE23D2C38051016A1C3C45C9E15B1BB17
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -96,6 +96,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         this.selectedRelation = params;
         let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRows(this.selectedRelation, false);
+        dataGrid.refresh();
     }
 
     deleteDefectCodeRelation() {
@@ -130,7 +131,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
     saveDefectDataRelation() {
         let data = [];
         let param = {
-            "gdefectLocRelPk": 0,
+            "gdefectLocRelPk": this.selectedRelation.gdefectLocRelPk,
             "defectCode":      this.selectedRelation.defectCode ? this.selectedRelation.defectCode.toUpperCase() : null,
             "businessUnit":    this.selectedRelation.origBusinessUnit
         };
@@ -279,6 +280,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridDefectCodeFindForm(${options.rowIndex})">`;
@@ -354,9 +356,6 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
     //Find Form End
 
     saveDefectLocationToDefectRel(data) {
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
-
         let params = {
             "gDefectLocationDefectRel": [],
             "defectLocation":           null
@@ -379,7 +378,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                 }
                 if (!exists) {
                     var defectLocationProgramRel = {
-                        "gdefectLocRelPk":  0,
+                        "gdefectLocRelPk":  data[i].gdefectLocRelPk ? data[i].gdefectLocRelPk : 0,
                         "defectLocation":   this.domain.selectedDefectLocation.defectLocation,
                         "defectCode":       data[i].defectCode,
                         "whoModified":      this.userData.loginId,
@@ -392,18 +391,14 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_DEFECT_LOCATION_TO_PROGRAM_REL_EXIST;
                     angular.element('#defectLocationToDefectRelWarningModal').modal('show');
-                    if (data[i].gdefectLocRelPk == 0) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectDefectCodeFindForm = false;
-                    }
+                    this.multiSelectDefectCodeFindForm = false;
+                    break;
                 }
                 params.defectLocation = this.domain.selectedDefectLocation.defectLocation;
             } else {
                 exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
                 angular.element('#defectLocationToDefectRelWarningModal').modal('show');
-                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -416,20 +411,14 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                         angular.element('#defectLocationToDefectRelWarningModal').modal('show');
                         if (this.oldRecord.gdefectLocRelPk != 0) {
                             this.loadDefectLocationToDefectData();
+                            this.clearFlags();
                         }
                     } else {
                         this.warningMessage = this.getVariMessage(result.data.message);
                         angular.element('#defectLocationToDefectRelWarningModal').modal('show');
                     }
-                    if (!this.multiSelectProgramFindForm) {
-                        this.setParamOnError();
-                    }
                 } else {
-                    if (this.multiSelectDefectCodeFindForm) {
-                        this.relationDataEdited = false;
-                        this.relationNewRecord = false;
-                        this.multiSelectDefectCodeFindForm = false;
-                    }
+                    this.clearFlags();
                     this.defectLocationToDefectRelationGridData = data_.data.defectLocationDefectData;
                     this.selectedRelation = this.defectLocationToDefectRelationGridData[0] ? this.defectLocationToDefectRelationGridData[0] : {};
                     getGridInstance(this.gridListContainer).refresh();
@@ -438,9 +427,10 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         }
     }
 
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+    clearFlags() {
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.multiSelectDefectCodeFindForm = false;
     }
 
     getCurrentDate() {

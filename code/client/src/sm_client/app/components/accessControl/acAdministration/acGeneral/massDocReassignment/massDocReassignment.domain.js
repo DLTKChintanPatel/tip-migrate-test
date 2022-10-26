@@ -1,4 +1,4 @@
-// LINT_TAG B8F69815D9CF19368BC1CC088568BF66A5E84457AC2373425CCE81A45636D1D8
+// LINT_TAG 7E754347DCF537F7F1845246C3D8DB8CC770E601CE758B9CB159AE3542F7FE3A
 'use strict';
 import $log from 'hlog';
 
@@ -18,34 +18,33 @@ class MassDocReassignmentDomain {
         this.queryObject = {};
         this.mapSource = [];
         this.massDocReassignmentGridData = [];
-        this.selectedListRow = null;
+        this.currentSelectedRecord = null;
         this.originalRecord = null;
-        this.currentMassDocReassignmentRecordIndex = 0;
-        this.currentRecordIndex = 0;
+        this.currentRecordIndex = -1;
         this.currentGridResults = [];
         this.usingChildren = false;
         this.selectionValidationFail = false;
+        this.gridSettings = {};
     }
 
     clear () {
         this.mapSource = [];
         this.massDocReassignmentGridData = [];
-        this.selectedListRow = null;
+        this.currentSelectedRecord = null;
         this.originalRecord = null;
-        this.currentMassDocReassignmentRecordIndex = 0;
-        this.currentRecordIndex = 0;
+        this.currentRecordIndex = -1;
         this.currentGridResults = [];
         this.usingChildren = false;
         this.selectionValidationFail = false;
     }
 
     getSelectedListRow() {
-        return this.selectedListRow;
+        return this.currentSelectedRecord;
     }
 
-    setSelectedListRow(selectedListRow) {
-        this.originalRecord = angular.copy(selectedListRow);
-        this.selectedListRow = selectedListRow;
+    setSelectedListRow(currentSelectedRecord) {
+        this.originalRecord = angular.copy(currentSelectedRecord);
+        this.currentSelectedRecord = currentSelectedRecord;
     }
 
     getCurrentGridResults() {

@@ -1,4 +1,4 @@
-// LINT_TAG 35120FAEA35892D0D231F6A79A1721D1A5765B4E12F4D0F5E2CCAE90D8DFC69E
+// LINT_TAG FF135545BF0F59783E864B245AB5B7E4E6BC8414874AE8602EAA68FF7A6B7757
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -429,7 +429,7 @@ class tcDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'traceByShelfLife',
-                "allowEditing":       false,
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "visible":            !massDataEntryActivation,
                 "caption":            lang.TRACE_BY_SHELF_LIFE,
                 "dataType":           'boolean',
@@ -812,7 +812,7 @@ class tcDetailService {
             },
             {
                 "alignment":    'center',
-                "dataType":     'date',
+                "dataType":     'datetime',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION
@@ -932,7 +932,7 @@ class tcDetailService {
         return tccTopView;
     }
 
-    getTccMiddle () {
+    getTccMiddle (fromIp) {
         let tccMiddleView = [
             {
                 "id":             "tccQuantity",
@@ -992,8 +992,8 @@ class tcDetailService {
             {
                 "id":             "tccReceiverNum",
                 "elementType":    "input",
-                "displayLabelID": "TRACE_CODE",
-                "isVisible":      true,
+                "displayLabelID": "RECEIVER_NUMBER",
+                "isVisible":      fromIp ? false : true,
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
@@ -1699,6 +1699,8 @@ class tcDetailService {
                 element.totalRequiredQuantity = associatedWorkOrder.orderQty * element.llQuantity;
             } else if (associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
                 element.totalRequiredQuantity = associatedWorkOrder.orderQty;
+            } else if (associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'A') {
+                element.totalRequiredQuantity = associatedWorkOrder.orderQty * element.llQuantity;
             } else {
                 element.totalRequiredQuantity = element.llQuantity;
             }
@@ -2328,7 +2330,7 @@ class tcDetailService {
         qryParms.validateWorkOrder = e.newData.validateWorkOrder;
         qryParms.validateReceiverNumber = e.newData.validateReceiverNumber;
         qryParms.shelfLifeExpiration = e.newData.shelfLifeExpiration != undefined ? this.dateToFrmtDate(e.newData.shelfLifeExpiration) : this.dateToFrmtDate(e.oldData.shelfLifeExpiration);
-        qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration != undefined ? this.dateToFrmtDate(e.newData.shelfLifeWipExpiration) : this.dateToFrmtDate(e.oldData.shelfLifeWipExpiration);
+        qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration != undefined ? this.dateToFrmtDateDetailedWithoutAmPm(e.newData.shelfLifeWipExpiration) : this.dateToFrmtDateDetailedWithoutAmPm(e.oldData.shelfLifeWipExpiration);
         // qryParms.software
         $log.warn( 'validateLowerLevelRowInputs:qryParms', qryParms );
         let rtn = this.checkLowerLevelRowInputs( qryParms )
@@ -2570,8 +2572,8 @@ class tcDetailService {
                             row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
                             row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
                             row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
-                            row.shelfLifeExpiration = typeof row.shelfLifeExpiration != 'string' ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
-                            row.shelfLifeWipExpiration = typeof row.shelfLifeWipExpiration != 'string' ? thisScope.dateToFrmtDate(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
+                            row.shelfLifeExpiration = row.shelfLifeExpiration != undefined ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
+                            row.shelfLifeWipExpiration = row.shelfLifeWipExpiration != undefined ? thisScope.dateToFrmtDateDetailed(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
                             row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
                             rows.push(row);
                         }
@@ -2589,6 +2591,7 @@ class tcDetailService {
                             let inValidSnPnCombination = JSON.parse( result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination );
                             let rowIndex = dataGrid.getRowIndexByKey( result.lowerLevelRowValidationResponseDTO.id );
                             let failedRow = thisScope.tcLowerLevelList[rowIndex];
+                            thisScope.failedRow = thisScope.tcLowerLevelList[rowIndex];
                             this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
                             thisScope.isApplyClicked = false;
                         } else {
@@ -2812,6 +2815,37 @@ class tcDetailService {
             str = "" + date.getFullYear();
             let year = pad.substring(0, pad.length - str.length) + str;
             let frmtDate = (month + '/' + day + '/' + year);
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
+        } else {
+            return null;
+        }
+    }
+
+    //Convert date object into detailed date string (mm/dd/yyy HH:mm:ss)
+    dateToFrmtDateDetailedWithoutAmPm(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds );
             if (frmtDate.includes("NaN")) {
                 return null;
             } else {

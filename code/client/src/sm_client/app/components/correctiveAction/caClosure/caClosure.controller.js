@@ -1,4 +1,4 @@
-// LINT_TAG 4B294CC3A2D831A7928EA1031A9611B49F7BBA8A12EC8CD946F520136AB63071
+// LINT_TAG B5F8ED3CD02BD008C432E90CCF5B66FC17ED685D01E57F59F3614475BB0F942E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -27,7 +27,7 @@ class CaClosureController extends CorrectiveActionController {
 
         this.domain.sName = $state.current.name;
 
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
 
         if (this.$state.current.name.includes('catypeuiconfig')) {
             this.isFromCaUIConfig = true;
@@ -1145,8 +1145,15 @@ class CaClosureController extends CorrectiveActionController {
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
                 } else if (this.caRecord) {
-                    if (((this.caRecord.caStatus && this.caRecord.caStatus != 'WCL') || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) || this.caData.recordAlreadyLocked) {
+                    if ((this.caRecord.caStatus && this.caRecord.caStatus != 'WCL') || this.caData.recordAlreadyLocked) {
                         this.setScreenViewOnly();
+                    } else if (this.userData.restrictSupplier) {
+                        this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
+                            this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
+                            if (!data) {
+                                this.setScreenViewOnly();
+                            }
+                        });
                     }
 
                     if (!this.canEditThisRecord(this.caRecord)) {
@@ -1335,9 +1342,9 @@ class CaClosureController extends CorrectiveActionController {
                     angular.element( '#warningMessCaClo' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }

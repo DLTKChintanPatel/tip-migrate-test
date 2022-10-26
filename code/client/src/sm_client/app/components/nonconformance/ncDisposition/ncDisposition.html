@@ -14,10 +14,12 @@
                 <button class="btn btn-default" ng-disabled="vm.allowNavNextLine()" ng-click="vm.clickLast()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus || !vm.domain.relatedNcTypeAllowsEdit"  ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
+                <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus || !vm.domain.relatedNcTypeAllowsEdit 
+                    || vm.readOnlyForSupplierRestrictedUser"  ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.cannotDelete || !vm.canEditThisStatus || !vm.domain.relatedNcTypeAllowsEdit"  ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
+                <button class="btn btn-default" ng-disabled="vm.cannotDelete || !vm.canEditThisStatus || !vm.domain.relatedNcTypeAllowsEdit
+                    || vm.readOnlyForSupplierRestrictedUser"  ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency || vm.cancleDisable()"  ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
@@ -30,8 +32,8 @@
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig || !vm.userData.isWebAdmin" ng-disabled = "vm.nctypesetupdomain.screenIsViewOnly" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" ng-hide="vm.isFromNcUIConfig" ng-disabled="vm.disableTraceHist()" type="button" name="button" ng-click="vm.traceableHistoryClick()">{{vm.vari[0].TRACEABLE_HISTORY}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || vm.isMultiWorkWithZeroSplit || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="!vm.domain.userHasEditAccess || vm.isNcNonTraceable || !vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || vm.isMultiWorkWithZeroSplit || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.domain.userHasEditAccess || !vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="!vm.taskPlanEnable || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].TASK_PLANNING}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openPopup67()"
                             ng-class="{'required-button': vm.ncType.frcCmpltDisPop == 'T'}"

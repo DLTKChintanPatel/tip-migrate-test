@@ -1,4 +1,4 @@
-// LINT_TAG D0604FEE937DBE9E89E0FDBCE751EEDE82D3BE25753B934F72506367A73450DB
+// LINT_TAG 57CD770D48FC62C288885A4DB840FD3E08C055F7FF7FBB7CCCB74E4722F43DF5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -34,6 +34,9 @@ class StandardTextFindFormController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#standardTextQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 

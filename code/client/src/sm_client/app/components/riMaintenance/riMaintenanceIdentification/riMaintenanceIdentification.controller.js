@@ -1,6 +1,7 @@
-// LINT_TAG 276325F0EFFD50EFC4EBA284B0A036AEE477320E35CFDF5E983F532AF181DE84
+// LINT_TAG C388D3F0174C0EA7C0E774C79905FDCB33811CD30CCB0ADD802641A229ED213D
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import RiMaintenanceController from '../riMaintenance.controller';
 import GridController from '../../grid/grid.controller';
 import {
@@ -652,7 +653,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "PART_CRITICALITY_CODE",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              this.domain.riSetup.partCritCodeValidate == 'V',
+                "isRequired":              this.isRequiredFieldBasedOnValidationTypeAndAppliesToSI('partCritCodeValidate', 'appliesToSiPartCritCode'),
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partCriticalityCode'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               15,
@@ -1135,6 +1136,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "maxlength":               50,
                 "bindValue":               "wdsProject",
                 "ngChangeEventName":       "valueChanged",
+                "ngBlurEventName":          "getProjectData",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -1142,6 +1144,24 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isValidationIconVisible": true,
                 "ngClickEventName":        "openProjectFindForm",
                 "helpdoc_key":             "PROJECT_NUMBER"
+            },
+            {
+                "id":                      "wdsProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "bindValue":               "wdsProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
             },
             {
                 "id":                      "autoReceiver",
@@ -1473,7 +1493,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "PART_GROUP",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              this.domain.riSetup.partGroupValidate == 'V',
+                "isRequired":              this.isRequiredFieldBasedOnValidationTypeAndAppliesToSI('partGroupValidate', 'appliesToSiPartGroup'),
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partGroup'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               20,
@@ -2104,6 +2124,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         if (supplierRowData && supplierRowData.supplierNumber) {
             this.domain.modifiedRiIdentRec.riRecord.supplier = supplierRowData.supplierNumber;
             this.domain.modifiedRiIdentRec.vname = supplierRowData.vName;
+            this.domain.modifiedRiIdentRec.riRecord.siteCode = supplierRowData.siteCode;
             this.valueChanged();
         }
     }
@@ -2231,11 +2252,39 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     projectFindFormGridClickOK(rowData) {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].project) {
             this.domain.modifiedRiIdentRec.riRecord.wdsProject = rowData[0].project;
+            this.domain.modifiedRiIdentRec.riRecord.wdsProjectDesc = rowData[0].projectDesc;
             this.domain.modifiedRiIdentRec.riRecord.contract = rowData[0].contract;
-            this.domain.modifiedRiIdentRec.priorityRating = rowData[0].priorityRating;
+            this.domain.modifiedRiIdentRec.riRecord.priorityRating = rowData[0].priorityRating;
             this.valueChanged();
         }
         angular.element('#projectQuery').modal('hide');
+    }
+
+    getProjectData() {
+        if (!this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.wdsProject)) {
+            let params = {
+                "project":      this.domain.modifiedRiIdentRec.riRecord.wdsProject,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        if (projectList[0].contract) {
+                            this.domain.modifiedRiIdentRec.riRecord.contract = projectList[0].contract;
+                        }
+                        this.domain.modifiedRiIdentRec.riRecord.priority = projectList[0].priorityRating;
+                        this.domain.modifiedRiIdentRec.riRecord.wdsProjectDesc = projectList[0].projectDesc;
+                    } else {
+                        this.domain.modifiedRiIdentRec.riRecord.priority = '';
+                        this.domain.modifiedRiIdentRec.riRecord.wdsProjectDesc = '';
+                        this.domain.modifiedRiIdentRec.riRecord.contract = '';
+                    }
+                }
+            });
+        }
     }
 
     openContractFindForm() {
@@ -2269,9 +2318,18 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     openProgramFindForm() {
         this.findFormLoaded.program = true;
+        let params = {};
+        let riRecord = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord');
+
+        if (!this.isNullOrEmpty(riRecord)) {
+            params = {
+                "useProjectToProgram": riRecord.wdsProject ? "T" : "F",
+                "project":             riRecord.wdsProject ? riRecord.wdsProject : null
+            };
+        }
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#programQuery').modal('show');
-            openProgramFindForm(this);
+            openProgramFindForm(this, params);
         }, 0);
     }
     programFindFormGridClickOK(rowData) {
@@ -2574,6 +2632,12 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             };
             openRiAuditTrailModal(params);
         }
+    }
+
+    isRequiredFieldBasedOnValidationTypeAndAppliesToSI(validationTypeName, appliesToSiName) {
+        let inspOrigin = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord.inspOrigin');
+        return this.domain.riSetup[validationTypeName] == 'V'
+            && (inspOrigin == 'R' || (inspOrigin == 'S' && this.domain.riSetup[appliesToSiName] == 'T'));
     }
 }
 

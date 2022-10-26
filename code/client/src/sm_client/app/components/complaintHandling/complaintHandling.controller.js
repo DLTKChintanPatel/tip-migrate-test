@@ -1,4 +1,4 @@
-// LINT_TAG 434A4882B48024986B250593C9DED039857966028EDABD7B5C350508111DD89B
+// LINT_TAG 947094DF52029B6A99286F9F3E849C29EF83A64DE7D9D4F79B4A54A03AEC91CA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,6 +75,7 @@ class ComplaintHandlingController extends ComponentController {
             this.initLanguage($timeout);
         }
 
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         this.processParams = {};
 
         super.activate();
@@ -1292,22 +1293,25 @@ class ComplaintHandlingController extends ComponentController {
         this.chRecord = (this.domain.chData && this.domain.chData.chRecord) ? this.domain.chData.chRecord : this.chRecord;
         this.chType = (this.domain.chData && this.domain.chData.chTypeObject) ? this.domain.chData.chTypeObject : this.chType;
         if (!this.isNullOrEmpty(this.chRecord.chsn)) {
-            if (this.userData.restrictSupplier && this.defaultContacts.length == 0) {
-                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element('#warningMessCh').modal('show');
-            } else {
-                this.lockCh(this.chRecord.chsn).then (data =>{
-                    if (this.chRecord.chsn == this.domain.lockedChsn && !this.domain.lockedByOther) {
-                        this.domain.findFormLoaded.tipreassigneefindform = true;
-                        setTimeout(() => {
-                            angular.element('#reassignModel').modal('show');
-                            openReassignModal(this.chType, this, "CH",  this.domain.getPwadmin().allowReassignEmailCc == 'T');
-                        }, 0);
-                    } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                        this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.lockCh(this.chRecord.chsn).then(data => {
+                if (this.chRecord.chsn == this.domain.lockedChsn && !this.domain.lockedByOther) {
+                    let supplierRestObj = null;
+                    this.domain.findFormLoaded.tipreassigneefindform = true;
+                    if (this.userData.restrictSupplier) {
+                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.chRecord.chSupplier, this.chRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        } else {
+                            supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.chRecord.chSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        }
                     }
-                });
-            }
+                    setTimeout(() => {
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(this.chType, this, "CH", this.domain.getPwadmin().allowReassignEmailCc == 'T');
+                    }, 0);
+                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                    this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         }
     }
 
@@ -1316,7 +1320,11 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     reassignCh(newWhoResp, reassignComntText, ccLoginId) {
-        if (!this.isNullOrEmpty(this.chRecord.chsn)) {
+        if (!this.isNullOrEmpty(this.chRecord.chWhoResp) && this.chRecord.chWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessCh').modal('show');
+            this.unlockCh(this.chRecord.chsn, false);
+        } else if (!this.isNullOrEmpty(this.chRecord.chsn)) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
                 "supplierNumber":    this.chRecord.ChSupplier,
@@ -1395,14 +1403,17 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     checkClockOn() {
-        this.doExtendChecks = true;
-        runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
-            $log.info("checkClockOn: ", result.clockedOn);
-            if (result.clockedOn) {
-                this.getClockState();
-            }
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                $log.info("checkClockOn: ", result.clockedOn);
+                if (result.clockedOn) {
+                    this.getClockState();
+                }
+                this.chTypeSelectCreate();
+            });
+        } else {
             this.chTypeSelectCreate();
-        });
+        }
     }
 
     getClockState() {
@@ -2220,6 +2231,9 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     drilldownRevisedBy() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         this.domain.findFormLoaded.tipinfodrilldownform = true;
         this.timeout(() => {
             this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);

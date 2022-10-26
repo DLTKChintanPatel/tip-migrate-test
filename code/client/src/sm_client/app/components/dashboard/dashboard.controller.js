@@ -1,4 +1,4 @@
-// LINT_TAG 44A8A93D4F38C9F6B7FB4F6BA8DD38931C00B95EB9B20B4AD3DFD0C40108192
+// LINT_TAG 8C1490E42D1EE588F4ECFEA59056E89A4396CABBA904DAE1A4B42018542C9899
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -252,7 +252,7 @@ class DashboardController extends ComponentController {
             } else {
                 let moduleName = this.mappingValue.get(fieldName).module;
                 let isEnabledInClient = this.isEnabledInClientList(moduleName);
-                moduleName = lodash.lowerCase(moduleName);
+                moduleName = lodash.toLower(moduleName);
                 let keyValue = this.mappingValue.get(fieldName).key;
                 let accessType = menuAccessTypeList.hasOwnProperty(keyValue);
                 let isRegisteredModule = registeredModuleList[moduleName];
@@ -1625,10 +1625,8 @@ class DashboardController extends ComponentController {
         return gridConfig;
     }
 
-    drillDownClicked(index) {
+    drillDownClicked(gridKey) {
         let self = this;
-        let datagrid = getGridInstance(this.trendGridContainter);
-        let gridKey = datagrid.getKeyByRowIndex(index);
         this.trendDrillDownHeader = this.vari[0].DRILLDOWN + ": " + gridKey.description;
         let uniqueColumnNavigateInfo = self.dashboardService.getUniqueColumnInfoToNavigate(gridKey.drillDownTable);
         let params = {

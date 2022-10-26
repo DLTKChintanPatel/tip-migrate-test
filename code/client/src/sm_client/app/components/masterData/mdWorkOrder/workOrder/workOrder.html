@@ -12,7 +12,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="workOrderStatus">{{vm.vari[0].WO_STATUS}}</label>
                 <select ng-model="vm.workOrderData.workOrderStatus" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" class="form-control input-sm"
-                ng-options="x.id as x.name for x in vm.workOrderStatusList"
+                ng-options="x.id as x.name disable when x.disabled for x in vm.workOrderStatusList"
                 ng-focus="vm.helpModalListener(vm.vari[0].WO_STATUS, 'Work_Order_Status', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:1')" ></select>
 
             </div>
@@ -268,7 +268,7 @@
                     <button class="btn btn-primary btn-md"  ng-disabled="vm.disableRoutingTemplateAndWoRoutingBtn()" ng-click="vm.useWorkOrderRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_WORK_ORDER_ROUTING}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.workOrderData.workOrderStatus == 'CLS'" ng-click="vm.orderCloseValidation()" type="button" name="button">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
+                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.workOrderData.workOrderStatus == 'CMP'" ng-click="vm.orderCloseValidation()" type="button" name="button">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
                 </div>
             </div>
             <div class="row">
@@ -287,7 +287,7 @@
 <!--                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteRevUsed" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.workOrderData.workOrderStatus == 'CLS'" ng-click="vm.completeWO()" type="button" name="button">{{vm.vari[0].COMPLETE}}</button>
+                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.workOrderData.workOrderStatus == 'CMP'" ng-click="vm.completeWO()" type="button" name="button">{{vm.vari[0].COMPLETE}}</button>
                 </div>
             </div>
 

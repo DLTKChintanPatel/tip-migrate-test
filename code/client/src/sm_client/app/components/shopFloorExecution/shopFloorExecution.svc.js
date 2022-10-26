@@ -1,6 +1,7 @@
-// LINT_TAG F91EA0EDB4141F961B315E2F5656DFD62D1FE1D6ACDB833F848C21B7E8601C49
+// LINT_TAG 13239B979F069C6490A8D5781E83A01B58CF239D0B8DC075A6422A6A3C3409EF
 'use strict';
 import $log from 'hlog';
+import moment from 'moment';
 
 class ShopFloorExecutionService {
     constructor(dataService) {
@@ -55,10 +56,6 @@ class ShopFloorExecutionService {
         return this.dataService.getOpWitnessTransListWithLoginIdDetails(params).then(result => result.data);
     }
 
-    getOperationNotes(request) {
-        return this.dataService.getOperationNotes(request).then(result => result.data);
-    }
-
     updateOperationNotes(request) {
         return this.dataService.updateOperationNotes(request).then(result => result.data);
     }
@@ -87,8 +84,8 @@ class ShopFloorExecutionService {
         return this.dataService.startWorkOrderOperation(request).then(result => result.data);
     }
 
-    reverseOperationStatusFromStarted(params) {
-        return this.dataService.reverseOperationStatusFromStarted(params).then(result => result.data);
+    reverseOperationStatus(params) {
+        return this.dataService.reverseOperationStatus(params).then(result => result.data);
     }
 
     getLoginIdQueryResult(params) {
@@ -681,7 +678,13 @@ class ShopFloorExecutionService {
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION,
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.shelfLifeWipExpiration;
+                    let formattedDateTime = '';
+                    if (options.data.shelfLifeWipExpiration) {
+                        let dateObj = new Date(options.data.shelfLifeWipExpiration);
+                        formattedDateTime = moment(dateObj).format("MM/DD/YYYY, hh:mm A");
+                    }
+
+                    container[0].innerText = formattedDateTime;
                     if (self.isTraceabilityReadOnly(options.data)) {
                         container.addClass('readonly');
                     }
@@ -1264,6 +1267,16 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment": "center",
+                "dataField": 'locatorId',
+                "caption":   lang.LOCATION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'locationDescription',
+                "caption":   lang.LOCATION_DESC
+            },
+            {
+                "alignment": "center",
                 "dataField": 'row',
                 "caption":   lang.ROW
             },
@@ -1292,6 +1305,7 @@ class ShopFloorExecutionService {
                 "dataField": 'lotNumber',
                 "caption":   lang.LOT_CODE
             },
+
             {
                 "alignment": "center",
                 "dataField": 'expirationDate',
@@ -1332,8 +1346,7 @@ class ShopFloorExecutionService {
                     let cellvalue = (data.commonStockFl === 'Y' || data.commonStockFl === true) ? true : false;
                     return cellvalue;
                 },
-            }
-
+            },
         ];
     }
 

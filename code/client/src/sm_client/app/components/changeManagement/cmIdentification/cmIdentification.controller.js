@@ -1,4 +1,4 @@
-// LINT_TAG DCB0653F7F059C553D08569C2E6FC954F1D263DBDED8D9EA8B3744C8447A9B07
+// LINT_TAG 43C55C40A389F2503D6FDCE4B860DAD93944D5398AEE73D739B7F1C7FB25BC37
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -102,6 +102,16 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CMIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "cmTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -112,7 +122,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.assignUILayoutDataSources(this.partView);
             this.assignUILayoutDataSources(this.standardView);
             this.assignUILayoutDataSources(this.referenceDocView);
-            if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+            if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
                 this.disableValidationIcons(this.adminDrawerView);
                 this.disableValidationIcons(this.criticalView);
                 this.disableValidationIcons(this.partView);
@@ -129,6 +139,9 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             }
             if (this.isIdentificationViewOnly()) {
                 this.setScreenViewOnly();
+            }
+            if (this.userData.restrictSupplier && !this.isFromUIConfig) {
+                this.getDefaultContacts(this.cmRecord);
             }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.cmSupplier.isReadOnly", false));
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
@@ -711,15 +724,39 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
 
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
+        this.cmRecord.cmProject = projectRowData[0].project;
+        this.populateProjectRelatedFields(projectRowData[0]);
+    }
+
+    lookUpProject() {
+        let project = lodash.get(this, "cmRecord.cmProject", null);
+        if (!this.isNullOrEmpty(project)) {
+            let params = {
+                "project":      project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data =>{
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.projectList && data.data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.data.projectList[0]);
+                } else {
+                    this.populateProjectRelatedFields({});
+                }
+            });
+        } else {
+            this.populateProjectRelatedFields({});
+        }
+    }
+
+    populateProjectRelatedFields(projectRowData) {
         if (this.cmRecord) {
-            this.cmRecord.cmProject = projectRowData[0].project;
-            this.cmRecord.cmPriority = projectRowData[0].priorityRating;
-            if (projectRowData[0].contract) {
-                this.cmRecord.cmContract = projectRowData[0].contract;
+            this.cmRecord.cmPriority = projectRowData.priorityRating;
+            this.cmRecord.cmProjectDesc =  projectRowData.projectDesc;
+            if (projectRowData.contract) {
+                this.cmRecord.cmContract = projectRowData.contract;
             }
             this.dataModified();
-            this.focusId = "cmProject";
-            this.doFocus();
         }
     }
 
@@ -913,7 +950,26 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [];
+        this.adminDrawerView = [
+            {
+                "id":                      "cmProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "cmRecord",
+                "bindValue":               "cmProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
+        ];
         this.criticalView = [
             {
                 "id":                      "cmSummary",
@@ -1312,6 +1368,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "dataSourceName":          "cmRecord",
                 "bindValue":               "cmProject",
                 "ngClickEventName":        "projectFindForm",
+                "ngBlurEventName":         "lookUpProject",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               50,
                 "isLockIconVisible":       true,
@@ -1655,12 +1712,26 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "floatLen":                0
             },
         ];
-        if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
             this.disableValidationIcons(this.referenceDocView);
+        }
+        if (this.isFromUIConfig && this.cmTypeDomain) {
+            [ ...this.adminDrawerView,
+                ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+                ...this.referenceDocView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "cmTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 63C046CE6B911E9D1AA1E6735CB19B2A88A7165F3DA3686DB9A88FE6E46264CA
+// LINT_TAG 9BE6B727B30C02410DC7565A886F4FCB17DB2E56C85A24E8F73BEBE40B156636
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,8 +14,8 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 class SfeTestInspectCreateController extends SfeTestInspectController {
-    constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, restService, messageDialogBoxService) {
-        super('sfeTestinspectcreate', dataService, shopfloorexecutiondomain, sfeTestInspectCreateService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, restService, messageDialogBoxService, $compile) {
+        super('sfeTestinspectcreate', dataService, shopfloorexecutiondomain, sfeTestInspectCreateService, $state, $stateParams, $q, $scope, $timeout, $compile);
         // this.$compile = $compile;
         this.$scope = $scope;
         this.$state = $state;
@@ -245,7 +245,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.userData = this.dataService.getUser().getUserData();
         this.sfeTestAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
 
-        if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus !== 'C' && !this.domain.readonlyOpSteps) {
+        if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus !== 'C' && !this.domain.readonlyOpSteps  && !this.domain.readonlyGroupOpStep) {
             if (this.sfeTestAccess) {
                 if (this.sfeTestAccess.accessType == 'V') {
                     this.inspectionViewOnly = true;
@@ -261,7 +261,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.inspectionViewOnly = true;
         }
 
-        if ((this.domain.selectedWorkOrderData.orderQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly) {
+        if ((this.domain.selectedWorkOrderData.orderQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
             this.inspectionViewOnly = true;
         }
 
@@ -964,43 +964,45 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
 
         // SFE Action Item validation
-        if (!this.ignoreActionItemValidationWhenCompleting) {
-            let actionItem = lodash.find(this.domain.workOrderActionItemList, (record) => {
-                return record.status !== 'CLS' &&
-                    record.stepOrder === this.domain.currentOperationInfo.woOperationStepRecord.stepOrder &&
-                    record.stepOrderSub === this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
-                    record.operationCode === this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
-            });
-            if (actionItem) {
-                if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'P') {
-                    this.messageDialogBoxService.show(this.getVariMessage("PLEASE_CLOSE_ACTION_ITEMS"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return;
-                } else if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'M') {
-                    this.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.ignoreActionItemValidationWhenCompleting = true;
-                            this.okButtonClick();
-                        }
-                    });
-                    return;
+        this.checkSerialsForNcHoldStatusWorkflow().then(() => {
+            if (!this.ignoreActionItemValidationWhenCompleting) {
+                let actionItem = lodash.find(this.domain.workOrderActionItemList, (record) => {
+                    return record.status !== 'CLS' &&
+                        record.stepOrder === this.domain.currentOperationInfo.woOperationStepRecord.stepOrder &&
+                        record.stepOrderSub === this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
+                        record.operationCode === this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+                });
+                if (actionItem) {
+                    if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'P') {
+                        this.messageDialogBoxService.show(this.getVariMessage("PLEASE_CLOSE_ACTION_ITEMS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return;
+                    } else if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'M') {
+                        this.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.ignoreActionItemValidationWhenCompleting = true;
+                                this.okButtonClick();
+                            }
+                        });
+                        return;
+                    }
                 }
+            } else {
+                this.ignoreActionItemValidationWhenCompleting = false;
             }
-        } else {
-            this.ignoreActionItemValidationWhenCompleting = false;
-        }
 
-        if (this.isMissingCompSNPNForFailChain()) {
-            this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
-            angular.element('#warningMess').modal('show');
-        } else if (this.warnAboutMultipleSerialsForFailChain()) {
-            this.warningMessage = 'The defect code selected requires that a fail chain be generated, however, a fail chain transaction cannot be generated on more than one serial number. If a failure chain is needed, then perform this operation on a single serial number.';
-            angular.element('#warningMess').modal('show');
-        } else if (!this.dataObject.inspQty) {
-            this.warningMessage = this.vari[0].INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO;
-            angular.element('#warningMess').modal('show');
-        } else {
-            this.preDoTestInspectComplete();
-        }
+            if (this.isMissingCompSNPNForFailChain()) {
+                this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
+                angular.element('#warningMess').modal('show');
+            } else if (this.warnAboutMultipleSerialsForFailChain()) {
+                this.warningMessage = 'The defect code selected requires that a fail chain be generated, however, a fail chain transaction cannot be generated on more than one serial number. If a failure chain is needed, then perform this operation on a single serial number.';
+                angular.element('#warningMess').modal('show');
+            } else if (!this.dataObject.inspQty) {
+                this.warningMessage = this.vari[0].INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.preDoTestInspectComplete();
+            }
+        });
     }
 
     preDoTestInspectComplete() {
@@ -1397,13 +1399,17 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     checkClockOff() {
-        runClockOff( this.userData.loginId, this.domain, this).then( result => {
-            if ( result.clockedOff ) {
-                this.getFinalClockState();
-            } else {
-                this.navBack();
-            }
-        });
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
+            runClockOff( this.userData.loginId, this.domain, this).then( result => {
+                if ( result.clockedOff ) {
+                    this.getFinalClockState();
+                } else {
+                    this.navBack();
+                }
+            });
+        } else {
+            this.navBack();
+        }
     }
 
     getFinalClockState() {
@@ -2131,7 +2137,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = validation.message.replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
+                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
                     this.modalYesEvent = this.saveToolNumEntered;
                     angular.element('#warningMessYesNo').modal('show');
@@ -2447,7 +2453,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     checkSerialsForNcHoldStatusWorkflow() {
         let deferred = this.$q.defer();
         if (!this.assignedSerialNumbers || this.assignedSerialNumbers.length == 0) {
-            return deferred.resolve();
+            deferred.resolve();
+            return deferred.promise;
         }
         let params = {
             "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,

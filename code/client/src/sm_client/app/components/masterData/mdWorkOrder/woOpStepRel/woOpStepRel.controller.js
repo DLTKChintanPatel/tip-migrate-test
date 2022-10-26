@@ -1,4 +1,4 @@
-// LINT_TAG 17D745A748496F837F935079DDA745D5FB02244C01E0641BDEA9C6D1C49533EF
+// LINT_TAG 5FA5A9687BA6A6E77BADCD3C5ED105580167BB197245319F073DEBD53DE13D3
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -29,8 +29,9 @@ class WOOpStepRelController extends MasterDataController {
         this.viewOnly = false;
         this.findFormLoaded = {};
 
-        if (this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS'
-                && this.domain.selectedListRow.manufacturingPlanRequired != 'T') {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CMP'
+                && this.domain.selectedListRow.manufacturingPlanRequired != 'T'
+                && !this.checkWorkOrderCancelled(this.domain.selectedListRow)) {
             this.isScreenReadOnly = false;
         }
 
@@ -1050,7 +1051,7 @@ class WOOpStepRelController extends MasterDataController {
             this.gridKey.reworkStep = rows[0].reworkStep;
             // this.gridKey.hostOrganization = rows[0].hostOrganization;
             // this.gridKey.hostMrpType = rows[0].hostMrpType;
-            this.gridKey.businessUnit = rows[0].businessUnit;
+            //this.gridKey.businessUnit = rows[0].businessUnit;
             this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
@@ -1245,7 +1246,7 @@ class WOOpStepRelController extends MasterDataController {
     }
 
     canEditSteps() {
-        return this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS';
+        return this.domain.selectedListRow && !this.checkWorkOrderNotOpen(this.domain.selectedListRow);
     }
 }
 

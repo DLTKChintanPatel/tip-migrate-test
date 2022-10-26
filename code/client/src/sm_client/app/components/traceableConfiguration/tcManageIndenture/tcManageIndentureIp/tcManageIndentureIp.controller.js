@@ -1,4 +1,4 @@
-// LINT_TAG 1EB5AF0CA5CA618EEC9357ADF276BD784B403EF53D4A9CE3137E8437EBB5C929
+// LINT_TAG 8C436BE3BE03E3847AAC966C04B84C8FD4824D8D60A7861EA272942DAF7B79F1
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
 
 class TcManageIndentureIpController extends TcManageIndentureController {
-    constructor (tcManageIndentureIpService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super(tcManageIndentureIpService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout );
+    constructor (tcManageIndentureIpService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super(tcManageIndentureIpService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
 
         this.tcManageIndentureIpService = tcManageIndentureIpService;
 

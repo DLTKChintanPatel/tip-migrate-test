@@ -1,8 +1,8 @@
-// LINT_TAG 6A37990CEDA08340DF1E38F81203CDFC94A12FABE3EB2433CA45F169F6266AA1
+// LINT_TAG 860C4913D53181FEFDCB583BA510CFC8E48D133A659E14D939974A80D62DC48F
 'use strict';
 import $log from 'hlog';
 import MassDocReassignmentController from '../massDocReassignment.controller';
-import GridController from '../../../../../grid/grid.controller';
+import GridController, { getAllSortOptions } from '../../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../../grid/grid.controller';
 
 class MassDocReassignmentListController extends MassDocReassignmentController {
@@ -21,15 +21,14 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
 
         this.massDocReassignmentListGridContainer = this.enums.MASS_DOC_REASSIGNMENT_LIST_GRID_CONTAINER;
         this.massDocReassignmentListGenericName = this.enums.MASS_DOC_REASSIGNMENT_LIST_GENERIC_NAME;
-        this.massDocReassignmentList = [];
+        this.domain.currentGridResults = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
-        this.firstLoad = true;
         this.multipleSelection = false;
+        this.massDocReassignmentListGridConfig = this.listGetGridConfig( this );
 
         var self = this;
-
         $scope.$on( 'tip:logout', () => {
             $log.info("massDocReassignmentList tip:logout");
             self.removeOrAddListeners(false);
@@ -43,18 +42,13 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
                 self.springlogout();
             }
         });
-
-        if ( this.vari ) {
-            this.massDocReassignmentListGridConfig = this.listGetGridConfig( this );
-        } else {
-            $scope.$on( 'LANGUAGE_READY', function () {
-                self.vari = self.dataService.returnLanguage();
-                self.massDocReassignmentListGridConfig = self.listGetGridConfig( self );
-            } );
-        }
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+            self.massDocReassignmentListGridConfig = self.listGetGridConfig( self );
+        } );
 
         $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
-            self.changeSelectedRow();
+            self.updateGridRow();
         });
 
         $scope.$on('UPDATE_CALL', function(event, arg) {
@@ -65,18 +59,28 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
     }
 
     loadListData() {
-        this.massDocReassignmentList = this.domain.massDocReassignmentGridData ? this.domain.massDocReassignmentGridData : [];
-        let self_ = this;
-        this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.massDocReassignmentList,
-            "paginate": false
-        } );
-        if (this.domain.newQueryExecuted) {
-            this.firstLoad = true;
-            this.repaintGrid = true;
-            this.domain.newQueryExecuted = false;
-            this.domain.currentRecordIndex = 0;
+        this.firstLoad = true;
+        if (!this.domain.massDocReassignmentGridData) {
+            this.domain.massDocReassignmentGridData = [];
         }
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.massDocReassignmentGridData.slice(),
+            "paginate": false
+        });
+        this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
+    }
+
+    updateGridRow() {
+        let dataGrid = getGridInstance( this.massDocReassignmentListGridContainer );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        });
     }
 
     listGetGridConfig ( self ) {
@@ -105,64 +109,46 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady(e);
 
-            if ( this.domain.massDocReassignmentGridData && this.domain.massDocReassignmentGridData.length > 0 && this.firstLoad ) {
-                this.firstLoad = false;
-                var dataGrid = getGridInstance( self.massDocReassignmentListGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    let massDocReassignRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.setSelectedListRow( massDocReassignRowData );
-                    this.domain.currentMassDocReassignmentRecordIndex = this.domain.currentGridResults.indexOf( massDocReassignRowData );
-                    // self.updateHeaderInfo(self.critRowData);
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
+            if ( self.domain.massDocReassignmentGridData && this.domain.massDocReassignmentGridData.length > 0  ) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.currentSelectedRecord == null) {
+                        self.domain.currentSelectedRecord = self.domain.currentGridResults[0];
+                    }
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    if (self.domain.currentRecordIndex >= 0) {
+                        self.updateGridRow();
+                    }
                 }
-
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
-
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
-
-                let self_ = this;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true;
-                            // } else {
-                            //     self_.firstLoad = false;
-                            }
-                        } );
-                // } else {
-                //     self_.firstLoad = false;
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentGridResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
                 }
-
-                // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
-                //     self.loadSelectedListRow( self.domain.selectedListRow );
-                // }
-
-                if ( self.repaintGrid ) { // grid isn't always loading showing all data
-                    self.repaintGrid = false;
-                    dataGrid.repaint();
-                }
+                self.domain.gridSettings = e.component.state();
+                e.component.endUpdate();
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData && e.selectedRowsData.length > 0) {
+                self.domain.currentSelectedRecord = e.selectedRowsData[0];
+                self.domain.currentRecordIndex = self.domain.currentGridResults.findIndex(item => item === e.selectedRowsData[0] );
                 let buList = e.selectedRowsData.filter(data => data.businessUnit != this.userData.businessUnit);
                 if (buList && buList.length > 0) {
                     this.domain.selectionValidationFail = true;
@@ -172,18 +158,13 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
             } else {
                 this.domain.selectionValidationFail = false;
             }
-            // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
-                    this.navigateToDetailPage();
-                } else {
-                    this.domain.currentMassDocReassignmentRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentMassDocReassignmentRecordIndex];
-                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                    this.changeSelectedRow();
-                }
+                this.domain.currentRecordIndex = this.domain.currentGridResults.findIndex( item => item === e.data );
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+                this.updateGridRow();
             }
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -199,21 +180,26 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
         return gridConfig;
     }
 
-    changeSelectedRow () {
-        let dataGrid = getGridInstance( this.massDocReassignmentListGridContainer );
-        dataGrid.selectRows( this.domain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentMassDocReassignmentRecordIndex );
-        // this.updateHeaderInfo(this.domain.selectedListRow);
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.currentGridResults.findIndex(item => item === this.domain.currentSelectedRecord);
+        if (this.domain.currentRecordIndex === -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = this.domain.currentGridResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
     }
 
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
-            }
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.massDocReassignmentListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
         }
     }
 
@@ -250,7 +236,7 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
             } else {
                 if (data.docList) {
                     for (let i = 0;i < selectedRowDataList.length;i++) {
-                        self.massDocReassignmentList[self.massDocReassignmentList.indexOf(selectedRowDataList[i])] = data.docList[i];
+                        self.domain.currentGridResults[self.domain.currentGridResults.indexOf(selectedRowDataList[i])] = data.docList[i];
                     }
                 }
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 6573901C8C33E97E3C152D02B5CBE82438888AC8DD33C11E40B6C94150444C8E
+// LINT_TAG C9FB2EDF2D24BAE85B9337EC665BFDABEF66CDB5132B64B1A755DDD79CEF8FF
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -12,6 +12,7 @@ import {
 
 import { setupConditionFormat, openConditionFormat, formatGridRows } from './../../../common/conditionFormat/conditionFormat.controller';
 import moment from 'moment';
+import lodash from 'lodash';
 class InventoryMasterListController extends InventoryMasterController {
     constructor(inventoryMasterListService, dataService, $state, inventoryMasterDomain, inventoryMasterService, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
         super('inventoryMasterList', dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService);
@@ -26,7 +27,7 @@ class InventoryMasterListController extends InventoryMasterController {
         this.inventoryMasterListService = inventoryMasterListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.inventoryMasterListGenericName = this.enums.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME;
         this.inventoryMasterMassListGridContainer = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER;
         this.inventoryMasterMassListGenericName = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
@@ -213,6 +214,8 @@ class InventoryMasterListController extends InventoryMasterController {
                         this.domain.currentSelectedIM = inventoryMasterRowData;
                     }
                     this.domain.currentIMIndex = 0;
+                } else if (lodash.size(self.domain.curretnlySelectedInventoryMasterRows) > 0) {
+                    e.component.selectRows(self.domain.curretnlySelectedInventoryMasterRows, false);
                 }
                 // else if (lastSelectedRow) {
                 //     this.changeSelectedRow();
@@ -228,36 +231,17 @@ class InventoryMasterListController extends InventoryMasterController {
                         .done(function (items) {
                             self.domain.currentInventoryMasterListGridResults = items;
                             self.domain.currentIMIndex = self.domain.currentInventoryMasterListGridResults.indexOf(self.domain.currentSelectedIM);
+                            if (self.domain.currentIMIndex == -1) {
+                                self.domain.currentIMIndex = 0;
+                                self.domain.currentSelectedIM = self.domain.currentInventoryMasterListGridResults[0];
+                                self.changeSelectedRow();
+                            }
                         });
                 }
-                var selectAll = e.element.find(".dx-header-row").find(".dx-select-checkbox");
-                selectAll.dxCheckBox("instance").option("onValueChanged", null);
-                selectAll.click(function(x) {
-                    x.preventDefault();
-                    x.stopPropagation();
-
-                    if (this.doDeselection)    {
-                        e.component.deselectAll();
-                        this.doDeselection = false;
-                    } else {
-                        var filtered = self.domain.inventoryMasterListGridData.filter(function(s) {
-                            return !s.inventoryStatus || self.domain.statusListForChangeStatus.indexOf(s.inventoryStatus) > -1;
-                        });
-
-                        e.component.selectRows(filtered);
-                        this.doDeselection = true;
-                    }
-                });
-            }
-        };
-        gridConfig.onCellPrepared = (e) => {
-            if (e.rowType === "data" && e.column.command === 'select' && e.data.inventoryStatus && this.domain.statusListForChangeStatus.indexOf(e.data.inventoryStatus) == -1) {
-                var instance = e.cellElement.find('.dx-select-checkbox').dxCheckBox("instance");
-                instance.option("disabled", true);
-                e.cellElement.off();
             }
         };
         gridConfig.onSelectionChanged = (e) => {
+            self.domain.curretnlySelectedInventoryMasterRows = e.selectedRowsData;
             // let disabledKeys = e.currentSelectedRowKeys.filter(i => i.inventoryStatus && this.domain.statusListForChangeStatus.indexOf(i.inventoryStatus) == -1);
             // if (disabledKeys.length > 0)
             //     e.component.deselectRows(disabledKeys);return;
@@ -425,15 +409,22 @@ class InventoryMasterListController extends InventoryMasterController {
         this.resetMassUpdateData();
         this.selectedRowsDataForMassUpdate = angular.copy(gridGetSelectedRowsDataAll(this.inventoryMasterListGridContainer));
         var self_ = this;
-        let invalidRecsSelected = this.selectedRowsDataForMassUpdate.filter(row => row.inventoryStatus && self_.domain.statusListForChangeStatus.indexOf(row.inventoryStatus) == -1 );
-        if (invalidRecsSelected.length == 0) {
-            if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 1) {
+        if (this.validateAllStatusTypeEqual(this.selectedRowsDataForMassUpdate)) {
+            let outStatus = this.selectedRowsDataForMassUpdate.filter(row => row.statusType == "OUT");
+            if (outStatus.length > 0) {
+                this.domain.inventoryStatusListForChangeStatus = this.domain.outStatusListForChangeStatus;
+            } else {
+                this.domain.inventoryStatusListForChangeStatus = this.domain.statusListForChangeStatus;
+            }
+            if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 0) {
                 this.processSelectedListForRequalification();
                 this.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
                 angular.element("#inventoryMassUpdateModal").modal("show");
             } else {
                 this.messageDialogBoxService.show(this.vari[0].MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage("MIXED_STATUS_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -449,25 +440,8 @@ class InventoryMasterListController extends InventoryMasterController {
         return warningMessage;
     }
 
-    validateMassUpdateRequalificationInputData() {
-        if (this.massUpdateType == "update") {
-            return "";
-        }
-        if (!this.newShelfLifeExpirationDate) {
-            return  this.vari[0].INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
-        } else if (this.newRemainingRoomMinutes == null && this.remainingRoomMinutesUpdate == null) {
-            return this.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES_OR_UPDATE;
-        }
-        return "";
-    }
-
     massUpdateClickOk() {
-        let warningMessage = this.validateMassUpdateRequalificationInputData();
-        if (warningMessage != "") {
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
-        warningMessage = this.prepareWarningMessageForMassUpdateOrReq();
+        let warningMessage = this.prepareWarningMessageForMassUpdateOrReq();
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
@@ -478,7 +452,7 @@ class InventoryMasterListController extends InventoryMasterController {
                     "businessUnit":                  this.userData.businessUnit,
                     "attachmentGroup":               this.massAttachmentGrp,
                     "newShelfLifeExpirationDate":    this.dateToFrmtDate(this.newShelfLifeExpirationDate),
-                    "newShelfLifeWipExpirationDate": this.dateToFrmtDate(this.newShelfLifeWipExpirationDate),
+                    "newShelfLifeWipExpirationDate": this.dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeWipExpirationDate),
                     "newRemainingRoomMinutes":       this.newRemainingRoomMinutes,
                     "remainingRoomMinutesUpdate":    this.remainingRoomMinutesUpdate ?
                         (this.increaseRemRoomMins ? this.remainingRoomMinutesUpdate : (-1 * this.remainingRoomMinutesUpdate))
@@ -562,6 +536,14 @@ class InventoryMasterListController extends InventoryMasterController {
         getterMap[conditionalFormatMap.shelfLifeExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
 
         formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
+    }
+    validateAllStatusTypeEqual(selectedRowsDataForMassUpdate) {
+        for (let element = 0;element < selectedRowsDataForMassUpdate.length; element++) {
+            if (!(selectedRowsDataForMassUpdate[element].statusType === selectedRowsDataForMassUpdate[0].statusType)) {
+                return false;
+            }
+        }
+        return true;
     }
 }
 

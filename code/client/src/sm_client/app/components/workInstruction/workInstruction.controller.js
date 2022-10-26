@@ -1,4 +1,4 @@
-// LINT_TAG 800CB7AC59D7C593AA6D6BC2D14EEED748C01E156388D85E1D5557D5DD552E66
+// LINT_TAG C26A6298D518A65B1F765E9D1C6FB9F62D7F7BEDB907030A1828CE2396BB33C7
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -130,16 +130,8 @@ class WorkInstructionController extends ComponentController {
                 break;
             case "workOrder":
                 if ( this.domain.workInstructions.selectedWo ) {
-                    this.domain.workInstructions.header.workOrder = angular.copy(this.domain.workInstructions.selectedWo.workOrder);
-                    this.domain.workInstructions.header.partNumber = angular.copy(this.domain.workInstructions.selectedWo.partNumber);
-                    this.domain.workInstructions.header.partRevision = angular.copy(this.domain.workInstructions.selectedWo.partRevision);
-                    this.domain.workInstructions.header.planNumber = angular.copy(this.domain.workInstructions.selectedWo.planNumber);
-                    this.domain.workInstructions.header.planRevision = angular.copy(this.domain.workInstructions.selectedWo.planRevision);
-                    this.domain.workInstructions.header.approvalStatus = angular.copy(this.domain.workInstructions.selectedWo.planApprovalStatus);
-                    this.domain.workInstructions.header.changeEventNum = angular.copy(this.domain.workInstructions.selectedWo.changeEventNum);
+                    this.populateHeaderForWorkOrderType();
                     this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? angular.copy(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : angular.copy(this.domain.workInstructions.selectedWo.planningApprovalType);
-                    this.domain.workInstructions.header.holdStepOrder = angular.copy(this.domain.workInstructions.selectedWo.holdStepOrder);
-                    this.domain.workInstructions.header.holdStepOrderSub = angular.copy(this.domain.workInstructions.selectedWo.holdStepOrderSub);
                 }
                 break;
             default:
@@ -398,13 +390,15 @@ class WorkInstructionController extends ComponentController {
         this.domain.workInstructions.header = header;
 
         if ( type == "workOrder" ) {
+            this.populateHeaderForWorkOrderType();
             this.domain.workInstructions.header.manufacturingPlanRequired = this.domain.workInstructions.selectedWo.manufacturingPlanRequired;
             this.domain.workInstructions.header.planApprovalStatus = this.domain.workInstructions.selectedWo.planApprovalStatus;
-            this.domain.workInstructions.header.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
-            this.domain.workInstructions.selectedWo = this.domain.workInstructions.header;
+            // this.domain.workInstructions.selectedWo = this.domain.workInstructions.header;
         } else {
-            this.domain.workInstructions.selectedRouting = this.domain.workInstructions.header;
-            this.domain.workInstructions.selectedRouting.routingSequenceId = this.domain.workInstructions.header.routingSequenceId;
+            // this.domain.workInstructions.selectedRouting = this.domain.workInstructions.header;
+            if (this.domain.workInstructions.selectedRouting) {
+                this.domain.workInstructions.selectedRouting.routingSequenceId = this.domain.workInstructions.header.routingSequenceId;
+            }
         }
         header.businessUnit = this.userData.businessUnit;
         if (type == "routing") {
@@ -1074,6 +1068,18 @@ class WorkInstructionController extends ComponentController {
                 this.domain.workInstructions.header.partRevision = data.gItemMasterList[0].partRevision;
             }
         });
+    }
+
+    populateHeaderForWorkOrderType() {
+        this.domain.workInstructions.header.workOrder = angular.copy(this.domain.workInstructions.selectedWo.workOrder);
+        this.domain.workInstructions.header.partNumber = angular.copy(this.domain.workInstructions.selectedWo.partNumber);
+        this.domain.workInstructions.header.partRevision = angular.copy(this.domain.workInstructions.selectedWo.partRevision);
+        this.domain.workInstructions.header.planNumber = angular.copy(this.domain.workInstructions.selectedWo.planNumber);
+        this.domain.workInstructions.header.planRevision = angular.copy(this.domain.workInstructions.selectedWo.planRevision);
+        this.domain.workInstructions.header.approvalStatus = angular.copy(this.domain.workInstructions.selectedWo.planApprovalStatus);
+        this.domain.workInstructions.header.changeEventNum = angular.copy(this.domain.workInstructions.selectedWo.changeEventNum);
+        this.domain.workInstructions.header.holdStepOrder = angular.copy(this.domain.workInstructions.selectedWo.holdStepOrder);
+        this.domain.workInstructions.header.holdStepOrderSub = angular.copy(this.domain.workInstructions.selectedWo.holdStepOrderSub);
     }
 }
 

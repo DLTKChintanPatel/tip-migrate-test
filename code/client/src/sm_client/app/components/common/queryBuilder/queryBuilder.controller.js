@@ -1,4 +1,4 @@
-// LINT_TAG B660DF26DF45AB1320D79E74CBD2EC5D0A1E00C745C40D4D6FD247A41D7C297D
+// LINT_TAG 5092202B19B622206082ADF0E8579E6272FDA3604F0F2C05932BC526DC2432FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -773,6 +773,8 @@ class QueryBuilderController extends ComponentController {
                 params.rStatus = qbc.isStatusActive;
             } else if ( qbc.qbContext.addCol && qbc.qbContext.addCol.active && qbc.qbContext.addCol.active.display ) {
                 params.rStatus = qbc.qbContext.addCol.active.val ? 'A' : 'I';
+            } else if (params.queryType == "CH") {
+                params.radioChoice = qbc.qbContext.addCol.radio.model;
             }
             params.previewQuery = true;
             params.conditions = JSON.stringify(crit);

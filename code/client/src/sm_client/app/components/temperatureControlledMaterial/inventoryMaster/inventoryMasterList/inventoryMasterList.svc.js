@@ -1,4 +1,4 @@
-// LINT_TAG 672118612FB88D98FA1D5CD6FA4843C10C2B94602CD0FAA234DB87B38A52ADE5
+// LINT_TAG 62BC6C199FC6D7E92DA0DBE489B731AE05E8CEA1E17F52222B0E5D2342B8167F
 'use strict';
 
 class inventoryMasterListService {
@@ -196,7 +196,7 @@ class inventoryMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeWipExpirationDate',
-                "dataType":  'datetime',
+                "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
             {
@@ -209,7 +209,60 @@ class inventoryMasterListService {
                 "dataField": 'dateRevised',
                 "dataType":  'datetime',
                 "caption":   lang.DATE_OF_TRANSACTION
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'statusType',
+                "dataType":  'string',
+                "caption":   lang.STATUS_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'coolerLifeMinutes',
+                "caption":   lang.COOLER_LIFE_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'coolerLifeWarningMinutes',
+                "caption":   lang.COOLER_LIFE_WARNING_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "dataType":  'string',
+                "caption":   lang.LOCATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stockRoomLocation',
+                "dataType":  'string',
+                "caption":   lang.STOCK_ROOM_LOCATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'initialContainerQty',
+                "caption":   lang.INITIAL_CONTAINER_QTY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'purchasingUom',
+                "caption":   lang.PURCHASE_UOM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemMasterUom',
+                "caption":   lang.ITEM_MASTER_UOM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'receiverQuantity',
+                "caption":   lang.RECEIVER_QUANTITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'parentInventoryItemNumber',
+                "caption":   lang.PARENT_INVENTORY_ITEM_NUMBER
+            },
         ];
     }
 

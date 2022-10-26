@@ -1,4 +1,4 @@
-// LINT_TAG 333E494D4BE206F7D93337362C14E91DAA55F10CED1D398866B539A2C4BBFD53
+// LINT_TAG 7F4129FB2E3E6FDF38385FC9ACBCECECE8DC7A12DDEF1492683E8E2FF4AD422D
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -83,6 +83,9 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     drilldownRevisedBy() {
+        if (this.isFromUIConfig) {
+            return;
+        }
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getFmeRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -1708,15 +1711,39 @@ class FailureModeEffectsController extends ComponentController {
         );
     }
 
+    getDefaultContacts( fmeRecord) {
+        if ( fmeRecord && fmeRecord.fmeSupplier ) {
+            let params = {
+                "supplier":     fmeRecord.fmeSupplier,
+                "siteCode":     this.isNullOrEmpty( fmeRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : fmeRecord.siteCode,
+                "businessUnit": fmeRecord.businessUnit
+            };
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
+    }
+
     reassignFmePrompt() {
         let fmeRecord = this.domain.getFmeRecord();
         let fmeType = angular.copy(this.domain.fmeData.fmeType);
         if (!this.isNullOrEmpty(fmeRecord.fmesn)) {
             this.lockFme(fmeRecord.fmesn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == fmeRecord.fmesn) {
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, fmeRecord.fmeSupplier, fmeRecord.siteCode, true, true, true);
                     setTimeout(() => {
                         angular.element('#reassignModel').modal('show');
-                        openReassignModal(fmeType, this, "FME", this.domain.fmePwadmin.allowReassignEmailCc == 'T');
+                        openReassignModal(fmeType, this, "FME", this.domain.fmePwadmin.allowReassignEmailCc == 'T', supplierRestObj);
                     }, 0);
                 }
             });
@@ -1725,7 +1752,11 @@ class FailureModeEffectsController extends ComponentController {
 
     reassignFme(newWhoResp, reassignComntText, ccLoginId) {
         let fmeRecord = this.domain.getFmeRecord();
-        if (!this.isNullOrEmpty(fmeRecord.fmesn)) {
+        if (!this.isNullOrEmpty(fmeRecord.fmeWhoResp) && fmeRecord.fmeWhoResp == newWhoResp) {
+            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            angular.element('#warningMessFme').modal('show');
+            this.cancelReassignModal();
+        } else if (!this.isNullOrEmpty(fmeRecord.fmesn)) {
             let params = {
                 "fmesn":               fmeRecord.fmesn,
                 "businessUnit":        fmeRecord.businessUnit,

@@ -1,4 +1,4 @@
-// LINT_TAG 780260D4639B32C7FB074002A6EDFBE7511E08436A636076B7461373F60A2B6D
+// LINT_TAG 5EBF68245E981F27E2C1A5A6E0F3B61447C1A01D42F9D4C66E4118FA10930AA4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -83,7 +83,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.oldCaValues = new Map();
         this.userClickedOkayForChDescWarning = [];
         this.userClickedOkayForEventProblemWarning = [];
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
         this.internalUser = this.userData.restrictSupplier ? false : true;
@@ -398,6 +398,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     limitByCHQty() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         let limit = this.chRecord.chQtyCh;
         if ( this.chProductComplaint.product.lineQty > limit) {
             this.chProductComplaint.product.lineQty = limit;
@@ -459,6 +462,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     dataModified () {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         if ( this.chRecord.chsn && !this.dataLoading ) {
             this.domain.isChUpdating = true;
             //Lock the record
@@ -469,6 +475,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     drilldownRevisedBy () {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         this.domain.findFormLoaded.tipinfodrilldownform = true;
         this.timeout(() => {
             this.viewInfoDrilldown( this.chProductComplaint.product.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
@@ -484,7 +493,24 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     defaultUiFields () {
         this.CHDrawerView = [
-
+            {
+                "id":                      "projectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "chProductComplaint.product",
+                "bindValue":               "projectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
         ];
         this.generalView = [
             {
@@ -1573,9 +1599,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
@@ -2203,6 +2229,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             // this.checkModifyChProductComplaint();    ////TODO - Need to implement
             this.updateHeaderComplaintDate(this.chProductComplaint);
+            this.getAllocatedBasedOnLetterForProduct();
             this.updateViews();
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
@@ -3527,7 +3554,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
         this.chProductComplaint.product.project = selectedRow[0].project;
-        this.updateProjectOrContractAssociatedFields('project');
+        this.projectOrContractChanged('project');
     }
 
     openContractFindForm() {
@@ -3595,6 +3622,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     workOrderModified() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         if (!this.dataLoading) {
             this.dataModified();
             if (this.chProductComplaint.product.workOrder) {
@@ -3631,6 +3661,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     loadPartNumberDetails() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         let params1 = {
             "partNumber":                  this.chProductComplaint.product.partNumber,
             "businessUnit":                this.userData.businessUnit,
@@ -3775,10 +3808,16 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     projectChanged() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         this.projectOrContractChanged('project');
     }
 
     contractChanged() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         this.projectOrContractChanged('contract');
     }
 
@@ -3821,6 +3860,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     this.chProductComplaint.product.contract = this.projectList[index].contract;
                 }
                 this.chProductComplaint.product.priorityRating = this.projectList[index].priorityRating;
+                this.chProductComplaint.product.projectDesc = this.projectList[index].projectDesc;
             } else {
                 this.chProductComplaint.product.priorityRating = null;
             }

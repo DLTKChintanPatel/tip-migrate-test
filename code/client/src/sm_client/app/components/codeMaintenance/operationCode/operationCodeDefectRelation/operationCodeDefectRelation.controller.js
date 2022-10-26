@@ -1,4 +1,4 @@
-// LINT_TAG D7662B07CD18C011066CAD2751A70FCA564986BAACB2B46BCF66F0F09481151D
+// LINT_TAG B9FA56CB5187560FACE36FBDAA4AE5849EC026812001B79DC8A247253BD9B54A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -177,8 +177,9 @@ class OperationCodeDefectController extends OperationCodeController {
                     let opCodeToDefectRel = {
                         "defectCode":             selectedRows[i].defectCode,
                         "operationCode":          this.domain.currentSelectedOperationRecord.operationCode,
-                        "businessUnit":           selectedRows[i].businessUnit,
-                        "GOperationToSnDefectPk": 0
+                        "businessUnit":           this.userData.businessUnit,
+                        "GOperationToSnDefectPk": 0,
+                        "origBusinessUnit":       selectedRows[i].businessUnit
                     };
                     let desc = selectedRows[i].defLongDesc;
                     let element = {

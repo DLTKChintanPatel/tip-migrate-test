@@ -1,4 +1,4 @@
-// LINT_TAG EB9B89BAC56A54C04122243A42D032A4EE9BEE82CF6D442133D343A1482E7604
+// LINT_TAG 97904524127C0A29E4594D259E07A267EDFE1EDA0E5E2577313967ACD4AD7481
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -141,7 +141,7 @@ class ApqProcessReportTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.showMessageBox("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.showMessageBox("DELETE_TYPE_WITH_RELATIONS_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();

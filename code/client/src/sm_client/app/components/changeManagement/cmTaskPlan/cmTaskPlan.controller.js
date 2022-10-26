@@ -1,4 +1,4 @@
-// LINT_TAG 26D2713FB59D7F94D5BEF5641D880095EF64669AE480928C07AA9281B117114A
+// LINT_TAG EBB6F8EDAE93B209FB58C796452B89F8548B900720656E2211123E236DFAC494
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -975,8 +975,9 @@ class CmTaskPlanController extends ChangeManagementController {
     openPersonApprovalGroupModal(index) {
         this.loginIdFindFormClickIndex = index;
         this.findFormLoaded.loginId = true;
+        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getCmRecord().cmSupplier, this.domain.getCmRecord().siteCode, true, true, true);
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false, supplierRestObj);
         }, 0);
     }
 

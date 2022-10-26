@@ -1,4 +1,4 @@
-// LINT_TAG D755743BE2C33FC39BCB48E503C94F741E07152B649B124A25244822A1759BAD
+// LINT_TAG 44D18F11DC3AA0821FA368A472ED99D481600130E75F949EC3695D5070E9C0A8
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -104,7 +104,7 @@ class CmTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_TYPE_WITH_RELATIONS_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.checkIfTypeIsAssociatedWithActiveCmRecord();
             }
@@ -193,6 +193,16 @@ class CmTypeController extends ComponentController {
         }
     }
 
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        }
+    }
+
     saveChanges() {
         let params = {
             "cmType":            angular.copy(this.domain.currentSelectedRecord),
@@ -244,6 +254,7 @@ class CmTypeController extends ComponentController {
     cancelChanges() {
         this.useHistory = null;
         this.domain.clearFlags();
+        this.domain.localizationService.cancelChanges();
         this.setRecord(this.domain.currentSelectedRecordOriginalData);
     }
 
@@ -442,6 +453,14 @@ class CmTypeController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

@@ -82,7 +82,7 @@
                                         <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
                                     </div>
                                     <div>
-                                        <select class="form-control"ng-model="vm.operationRecord.reqSfeWitness" ng-disabled="vm.disableSfeOpWitnessRequired()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:11')">
+                                        <select class="form-control"ng-model="vm.operationRecord.reqSfeWitness" ng-disabled="vm.disableSfeOpWitnessRequired() || vm.isFieldReadOnlyOnViewOnlyScreen()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:11')">
                                             <option ng-repeat="witnessReqSelect in vm.reqSfeWitnessList"value="{{witnessReqSelect}}">{{witnessReqSelect}}</option>
                                         </select>
                                     </div>
@@ -92,7 +92,7 @@
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].APPROVAL_GROUP }}</label>
                                     <input type="text" id="approvalGroupField" maxlength="8" ng-model="vm.operationRecord.approvalGroup" class="form-control" name="approvalGroupField"
-                                    ng-disabled="vm.disableSfeOpWitnessRequired() || vm.operationRecord.reqSfeWitness === 'N'" capitalize="true" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Approval_Group', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:12')" />
+                                    ng-disabled="vm.disableSfeOpWitnessRequired() || vm.operationRecord.reqSfeWitness === 'N' || vm.isFieldReadOnlyOnViewOnlyScreen(true)" capitalize="true" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Approval_Group', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:12')" />
                                     <span ng-click="vm.openApprovalGroupFindForm('approvalGroup')" class="form-control-feedback"
                                         style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" >
                                         <i class="fa fa-ellipsis-v"></i>
@@ -103,7 +103,7 @@
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].WITNESS_EMAIL_TEMPLATE }}</label>
                                     <input type="text" id="witnessEmailTemplt" maxlength="100" ng-model="vm.operationRecord.witnessEmailTemplt" 
-                                    ng-disabled="vm.disableSfeOpWitnessRequired() || vm.operationRecord.reqSfeWitness === 'N'"
+                                    ng-disabled="vm.disableSfeOpWitnessRequired() || vm.operationRecord.reqSfeWitness === 'N' || vm.isFieldReadOnlyOnViewOnlyScreen()"
                                     class="form-control" name="witnessEmailTemplt" ng-change="vm.dataModified()" 
                                      />
                                     <span class="form-control-feedback" 
@@ -124,7 +124,7 @@
                                         <label>{{vm.vari[0].ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM}}</label>
                                     </div>
                                     <div>
-                                        <select class="form-control"ng-model="vm.operationRecord.alwProcOpenActionItem" ng-disabled="vm.disableInspectAssignmentGrpBox()" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions">
+                                        <select class="form-control"ng-model="vm.operationRecord.alwProcOpenActionItem" ng-disabled="vm.disableInspectAssignmentGrpBox() || vm.isFieldReadOnlyOnViewOnlyScreen()" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions">
                                         </select>
                                     </div>
                                 </div>
@@ -134,7 +134,7 @@
                                     <label>{{vm.vari[0].APPROVAL_GROUP }}</label>
                                     <input type="text" id="inspectApprovalGrp" maxlength="8" 
                                     ng-model="vm.operationRecord.inspectApprovalGrp" class="form-control" name="inspectApprovalGrp"
-                                    ng-disabled="vm.disableInspectAssignmentGrpBox()" capitalize="true" ng-change="vm.dataModified()" />
+                                    ng-disabled="vm.disableInspectAssignmentGrpBox() || vm.isFieldReadOnlyOnViewOnlyScreen(true)" capitalize="true" ng-change="vm.dataModified()" />
                                     <span class="form-control-feedback" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px"
                                         ng-click="vm.openApprovalGroupFindForm('inspectApprovalGrp')" >
                                         <i class="fa fa-ellipsis-v"></i>
@@ -145,7 +145,7 @@
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].ACTION_ITEM_EMAIL_TEMPLATE }}</label>
                                     <input type="text" id="actionItemEmailTemplt" maxlength="100" class="form-control"
-                                        ng-disabled="vm.disableInspectAssignmentGrpBox()" 
+                                        ng-disabled="vm.disableInspectAssignmentGrpBox() || vm.isFieldReadOnlyOnViewOnlyScreen()" 
                                         ng-model="vm.operationRecord.actionItemEmailTemplt" 
                                         name="actionItemEmailTemplt" ng-change="vm.dataModified()" />
                                     <span class="form-control-feedback" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px"
@@ -190,11 +190,6 @@
                     ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION, 'ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:18')" />
                     <label>{{vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION}}</label>
                 </div>
-                <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.allowGroupOpCompletion" ng-disabled="vm.disableGroupOpCompletion()" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-change="vm.dataModified(); vm.allowGroupOpCompToggled()"ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION, 'Completion', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:19')" />
-                    <label>{{vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION}}</label>
-                </div>
             </div>
             <!-- <div>
                 <div class="equal-margin">
@@ -235,9 +230,16 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div >
-                                <input type="checkbox" ng-model="vm.operationRecord.commonOperation" ng-disabled="vm.disableCommonOperation()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
+                                <input type="checkbox" ng-model="vm.operationRecord.commonOperation" ng-disabled="vm.disableCommonOperation()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.commonOpCheckboxupdate(vm.operationRecord.commonOperation)"
                                 ng-focus="vm.helpModalListener(vm.vari[0].COMMON_OPERATION, 'COMMON_OPERATION', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:24')" />
                                 <label ng-attr-title="{{vm.vari[0].COMMON_OPERATION}}" >{{vm.vari[0].COMMON_OPERATION}}</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div>
+                                <input type="checkbox" ng-model="vm.operationRecord.allowGroupOpCompletion" ng-disabled="vm.disableGroupOpCompletion()" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-change="vm.dataModified(); vm.allowGroupOpCompToggled()"ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION, 'Completion', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:19')" />
+                                <label>{{vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION}}</label>
                             </div>
                         </div>
                         <div class="col-md-12">
@@ -287,7 +289,7 @@
                     <label>{{vm.vari[0].TRACEABLE_CONFIGURATION}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.limitConfigAccess" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.appliesToTc != 'T'" ng-true-value="'T'" ng-false-value="'F'"
+                    <input type="checkbox" style="margin-left: 35px;" ng-model="vm.operationRecord.limitConfigAccess" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.appliesToTc != 'T'" ng-true-value="'T'" ng-false-value="'F'"
                     ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS, 'Limit_Access_to_Config_recs', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:16')" />
                     <label>{{vm.vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS}}</label>
                 </div>

@@ -23,6 +23,7 @@ class RiskManagementDomain {
         this.rskData = {};
         this.categoryList = [];
         this.riskAssessmentLevelList = [];
+        this.defaultContacts = [];
         this.currentTab = "";
         this.clear ();
     }

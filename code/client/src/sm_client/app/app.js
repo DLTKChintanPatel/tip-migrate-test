@@ -1,4 +1,4 @@
-// LINT_TAG D414A40506395C9D80AC713656C222A5A88019E3D50D30756D78303EDFCC555D
+// LINT_TAG E896B93197FAF2052FCBD0748AAAEFB02EBC923EE89C8F83E3ADE34643929847
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -118,6 +118,19 @@ let appModule = angular.module( 'app', [
                                 window.localStorage.removeItem('siteCode');
                                 window.localStorage.removeItem('supplierNumber');
                                 window.localStorage.removeItem('securityGroups');
+                                window.localStorage.removeItem('modLinkFrom');
+                                window.localStorage.removeItem('modLinkPk');
+                                window.localStorage.removeItem('supervisorLoginId');
+                                window.localStorage.removeItem('validateSuperviseOverride');
+                                window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                                window.localStorage.removeItem('overConsumptionWarningDetail');
+                                window.localStorage.removeItem('inventoryItemNumbersTransactionIn');
+                                window.localStorage.removeItem('whoApproved');
+                                window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
+                                window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
+                                window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
+                                window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
+                                window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                             }
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );
@@ -135,7 +148,7 @@ let appModule = angular.module( 'app', [
     } )
     .config( ( restServiceProvider ) => {
         //njp 8/2/2018 : Do not format following block. Build script specificaly search for this text and it will remove the base URL and leave it blank. Build script is not able to find formated text with whitespace.
-        /* eslint-disable */ 
+        /* eslint-disable */
         restServiceProvider.setBaseUrl('http://localhost:8080');
         restServiceProvider.setApiPath('/TipQAWeb/');
         /* eslint-enable */

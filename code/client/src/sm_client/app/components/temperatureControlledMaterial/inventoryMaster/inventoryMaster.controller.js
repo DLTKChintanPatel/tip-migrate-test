@@ -1,4 +1,4 @@
-// LINT_TAG 4742985161CC18DCB6827C28A11F8A36BEC3C7367DA3EEB604FDE465AA006AE
+// LINT_TAG A6AD06E4C180774CA24F09D5702E1F5F8364A60B07D7D0689F794BF9FF20663A
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -6,6 +6,11 @@ import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.c
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import moment from 'moment';
 import QRCode from 'qrcode';
+import lodash, { min, max } from 'lodash';
+import GridController from '../../grid/grid.controller';
+import {
+    getGridInstance
+} from '../../grid/grid.controller';
 
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
@@ -27,6 +32,9 @@ class InventoryMasterController extends ComponentController {
         this.domain.allAttachmentBarSettings = [];
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         this.domain.supplierRestricted = this.domain.supplierRestrictionObj.supplierRestricted;
+        this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
+        this.copyRecordGeneratorGridContainer = this.enums.COPY_RECORD_GENERATOR_GRID_CONTAINER;
+        this.copyRecordGeneratorGridConfig = this.getCopyRecordGeneratorGridConfig();
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }
@@ -56,6 +64,7 @@ class InventoryMasterController extends ComponentController {
         this.setAccess();
         this.getActiveStatuses();
         this.getPwAdmin();
+        this.prepareWarningMessageList();
 
         this.qrOpts = {
             "margin": 1,
@@ -65,13 +74,31 @@ class InventoryMasterController extends ComponentController {
         this.qrImage.src = "";
     }
 
+    prepareWarningMessageList() {
+        this.yesNoModalMessageList = [
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_RECEIVER_IS_COMPLETE_NEEDS_MANUAL_REMOVE_CONTINUE",
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WILL_BE_REMOVED_CONTINUE",
+        ];
+
+        this.receiveNumberWarnMessages = [
+            ...this.yesNoModalMessageList,
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_LINKED_NC_CANNOT_BE_DELETED",
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED",
+        ];
+    }
+
     disableChangeStatus() {
         return !this.domain.currentSelectedIM.inventoryItemNumber || this.domain.currentSelectedIM.statusType == 'OUT' || this.domain.isScreenReadOnly;
     }
 
     downloadReport(reportType) {
         if (this.validateRequestData()) {
-            downloadFileFromServer('POST', 'tcm/get' + reportType, this.prepParamsForReport());
+            let selectedInventoryList = this.prepParamsForReport();
+            let params =  {
+                "inventoryList": selectedInventoryList,
+                "businessUnit":  this.userData.businessUnit
+            };
+            downloadFileFromServer('PUT', 'tcm/get' + reportType, params);
         }
     }
 
@@ -114,19 +141,36 @@ class InventoryMasterController extends ComponentController {
     // }
 
     prepParamsForReport() {
-        let params = {};
-        params.inventoryItemNumber = this.domain.currentSelectedIM.inventoryItemNumber;
-        params.description = this.domain.currentSelectedIM.partDesc ? this.domain.currentSelectedIM.partDesc : '';
-        params.supplier = this.domain.currentSelectedIM.supplier ? this.domain.currentSelectedIM.supplier : '';
-        params.siteCode = this.domain.currentSelectedIM.siteCode ? this.domain.currentSelectedIM.siteCode : '';
-        params.partNumber = this.domain.currentSelectedIM.partNumber ? this.domain.currentSelectedIM.partNumber : '';
-        params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory ? moment(this.domain.currentSelectedIM.dateOfInventory).format("MM/DD/YYYY").toString() : '';
-        params.supplierLotCode = this.domain.currentSelectedIM.lotCode ? this.domain.currentSelectedIM.lotCode : '';
-        params.container = this.domain.currentSelectedIM.container ? this.domain.currentSelectedIM.container : '';
-        params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate ? moment(this.domain.currentSelectedIM.shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '';
-        params.businessUnit = this.userData.businessUnit;
-        params.remainingRoomMinutes = this.domain.currentSelectedIM.remainingRoomMinutes === null ? '' : this.domain.currentSelectedIM.remainingRoomMinutes;
-        return params;
+        this.selectedInventoryData = [];
+        if (!this.$state.current.name.includes('inventorymasterlist')) {
+            let currentInventoryMasterRecord = lodash.cloneDeep(this.domain.currentSelectedIM);
+            this.selectedInventoryData.push(currentInventoryMasterRecord);
+        } else {
+            this.selectedInventoryData = lodash.cloneDeep(this.domain.curretnlySelectedInventoryMasterRows);
+        }
+        let selectedInventorySize = lodash.size(this.selectedInventoryData);
+        let inventoryList = [];
+        for (let inventoryItem = 0; inventoryItem < selectedInventorySize; inventoryItem++) {
+            let params = {};
+            params.inventoryItemNumber = this.selectedInventoryData[inventoryItem].inventoryItemNumber;
+            params.description = this.selectedInventoryData[inventoryItem].partDesc ? this.selectedInventoryData[inventoryItem].partDesc : '';
+            params.supplier = this.selectedInventoryData[inventoryItem].supplier ? this.selectedInventoryData[inventoryItem].supplier : '';
+            params.siteCode = this.selectedInventoryData[inventoryItem].siteCode ? this.selectedInventoryData[inventoryItem].siteCode : '';
+            params.partNumber = this.selectedInventoryData[inventoryItem].partNumber ? this.selectedInventoryData[inventoryItem].partNumber : '';
+            params.dateOfInventory = this.selectedInventoryData[inventoryItem].dateOfInventory ? moment(this.selectedInventoryData[inventoryItem].dateOfInventory).format("MM/DD/YYYY HH:mm").toString() : '';
+            params.supplierLotCode = this.selectedInventoryData[inventoryItem].lotCode ? this.selectedInventoryData[inventoryItem].lotCode : '';
+            params.container = this.selectedInventoryData[inventoryItem].container ? this.selectedInventoryData[inventoryItem].container : '';
+            params.materialExpirationDate = this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate ? moment(this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '';
+            params.businessUnit = this.userData.businessUnit;
+            params.remainingRoomMinutes = this.selectedInventoryData[inventoryItem].remainingRoomMinutes === null ? '' : this.selectedInventoryData[inventoryItem].remainingRoomMinutes;
+            params.workOrder = this.selectedInventoryData[inventoryItem].workOrder ? this.selectedInventoryData[inventoryItem].workOrder : '';
+            params.poLineNumber = this.selectedInventoryData[inventoryItem].poLine;
+            params.poNumber = this.selectedInventoryData[inventoryItem].poNumber;
+            params.receiverNumber = this.selectedInventoryData[inventoryItem].receiverNumber ? this.selectedInventoryData[inventoryItem].receiverNumber : '';
+            params.dateOfReceiptCompletion = this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : '';
+            inventoryList.push(params);
+        }
+        return inventoryList;
     }
 
     getActiveStatuses() {
@@ -152,6 +196,13 @@ class InventoryMasterController extends ComponentController {
                         .sort();
                     self.domain.statusListForChangeStatus = this.domain.allInventoryStatusList
                         .filter(row => row.status != this.enums.INVENTORY_STATUS_TYPES.OUT)
+                        .map(row => row.title)
+                        .sort();
+                    self.domain.allInventoryStatusListForChangeStatus = this.domain.allInventoryStatusList
+                        .map(row => row.title)
+                        .sort();
+                    self.domain.outStatusListForChangeStatus = this.domain.allInventoryStatusList
+                        .filter(row => row.status == this.enums.INVENTORY_STATUS_TYPES.OUT)
                         .map(row => row.title)
                         .sort();
                 }
@@ -334,7 +385,7 @@ class InventoryMasterController extends ComponentController {
 
         if (self.domain.newRecord) {
             if (!params.inventory.dateOfInventory) {
-                params.inventory.dateOfInventory = self.dateToFrmtDate(new Date());
+                params.inventory.dateOfInventory = self.dateToFrmtDateDetailedWithoutAmPm(new Date());
             }
             if (!params.inventory.shelfLifeExpirationDate && self.record.shelfLife) {
                 params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(new Date(moment().add(self.record.shelfLife, 'd')));
@@ -342,7 +393,7 @@ class InventoryMasterController extends ComponentController {
         }
 
         if (typeof params.inventory.dateOfInventory === 'object') {
-            params.inventory.dateOfInventory = self.dateToFrmtDate(params.inventory.dateOfInventory);
+            params.inventory.dateOfInventory = self.dateToFrmtDateDetailedWithoutAmPm(params.inventory.dateOfInventory);
         }
 
         if (typeof params.inventory.dateRevised === 'object') {
@@ -364,7 +415,7 @@ class InventoryMasterController extends ComponentController {
         }
 
         if (typeof params.inventory.shelfLifeWipExpirationDate === 'object') {
-            params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDateDetailed(params.inventory.shelfLifeWipExpirationDate);
+            params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDateDetailedWithoutAmPm(params.inventory.shelfLifeWipExpirationDate);
         }
 
         if (typeof params.inventory.dateContainerOpened === 'object') {
@@ -586,7 +637,7 @@ class InventoryMasterController extends ComponentController {
                     "attachmentGrp":                  self.domain.requalificationAttachmentGrp
                 },
                 // "currentShelfLifeWipExpirationDate": self.domain.currentSelectedIM.shelfLifeWipExpirationDate,
-                "newShelfLifeWipExpirationDate": self.dateToFrmtDate(self.domain.newShelfLifeWipExpirationDate),
+                "newShelfLifeWipExpirationDate": self.dateToFrmtDateDetailedWithoutAmPm(self.domain.newShelfLifeWipExpirationDate),
                 "commentText":                   self.requalificationCommentText,
                 "commentUpdated":                true,
                 "businessUnit":                  self.userData.businessUnit,
@@ -661,11 +712,11 @@ class InventoryMasterController extends ComponentController {
         }
 
         if (typeof record.currentShelfLifeWipExpirationDate === 'object') {
-            record.currentShelfLifeWipExpirationDate = self.dateToFrmtDate(record.currentShelfLifeWipExpirationDate);
+            record.currentShelfLifeWipExpirationDate = self.dateToFrmtDateDetailedWithoutAmPm(record.currentShelfLifeWipExpirationDate);
         }
 
         if (typeof record.newShelfLifeWipExpirationDate === 'object') {
-            record.newShelfLifeWipExpirationDate = self.dateToFrmtDate(record.newShelfLifeWipExpirationDate);
+            record.newShelfLifeWipExpirationDate = self.dateToFrmtDateDetailedWithoutAmPm(record.newShelfLifeWipExpirationDate);
         }
 
         if (typeof record.newLifeLimitExpDate === 'object') {
@@ -775,7 +826,7 @@ class InventoryMasterController extends ComponentController {
     }
 
     deleteWarning() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -784,21 +835,43 @@ class InventoryMasterController extends ComponentController {
             });
     }
 
-    deleteOrReactivateSelectedRecord() {
-        const self = this;
+    deleteOrReactivateSelectedRecord(skipReceiverValidation) {
         let params = {
-            "tcmInventoryPk": this.domain.currentSelectedIM.tcmInventoryPk,
-            "businessUnit":   this.userData.businessUnit,
+            "tcmInventoryPk":         this.domain.currentSelectedIM.tcmInventoryPk,
+            "businessUnit":           this.userData.businessUnit,
+            "risn":                   this.domain.currentSelectedIM.risn,
+            "inventoryItemNumber":    this.domain.currentSelectedIM.inventoryItemNumber,
+            "skipReceiverValidation": skipReceiverValidation,
+            "rStatus":                this.domain.currentSelectedIM.rStatus,
         };
 
-        this.dataService.deleteOrReactivateInventory(params).then(data => {
-            if (data.data.message) {
-                let warningMessage = self.vari[0][data.data.message];
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.dataService.deleteOrReactivateInventory(params).then(response => {
+            let data = response.data;
+            if (data.message) {
+                let warningMessage = "";
+                if (this.yesNoModalMessageList.includes(data.message)) {
+                    warningMessage = this.populateWarningMessageReplaceableValues(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
+                        if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.deleteOrReactivateSelectedRecord(true);
+                        }
+                    });
+                } else {
+                    warningMessage = this.populateWarningMessageReplaceableValues(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             } else {
-                self.removeFromGrid();
+                this.removeFromGrid();
             }
         });
+    }
+
+    populateWarningMessageReplaceableValues(message) {
+        let warningMessage = this.getVariMessage(message);
+        if (this.receiveNumberWarnMessages.includes(message)) {
+            warningMessage = warningMessage.replace("%1%", this.domain.currentSelectedIM.receiverNumber);
+        }
+        return warningMessage;
     }
 
     removeFromGrid() {
@@ -819,7 +892,99 @@ class InventoryMasterController extends ComponentController {
 
     // Copy Record Code
     copyRecordBtnClicked() {
-        angular.element('#copyRecordModal').modal('show');
+        this.domain.clearCopyModalData();
+        this.domain.copyPRNtoNewRecord = true;
+        this.associatedRecordValue = this.domain.currentSelectedIM.receiverNumber
+            ? this.domain.currentSelectedIM.receiverNumber
+            : this.domain.currentSelectedIM.workOrder;
+
+        this.getAssociatedrecordNumbers().then(result => {
+            this.domain.associatedContainerQty = result.associatedContainerQty;
+            this.domain.associatedRecordQty = result.associatedRecordQty;
+            this.updateCopyModalCalculation(0, 0); // updates grandTotal value in copy modal
+            angular.element('#copyRecordModal').modal('show');
+        });
+    }
+
+    getAssociatedrecordNumbers() {
+        let result = {
+            "associatedContainerQty": 0,
+            "associatedRecordQty":    0
+        };
+        if (this.domain.currentSelectedIM.receiverNumber) {
+            if (this.domain.currentSelectedIM.risn) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "risn":         this.domain.currentSelectedIM.risn
+                };
+                return this.dataService.getRIIdent(params).then(response => {
+                    let data = response.data;
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let transactionList = data.transactList;
+                        result.associatedRecordQty = data.riRecord.lotQty;
+                        transactionList.forEach(item => {
+                            if (!this.isNullOrEmpty(item.inventoryItemNumber)) {
+                                result.associatedContainerQty += item.qtySn;
+                            }
+                        });
+                    }
+                    return result;
+                });
+            }
+        } else if (this.domain.currentSelectedIM.workOrder) {
+            let params = this.getWorkOrderBasedInventoryRecordListQueryParams();
+            return this.dataService.getTcmInventoryList(params)
+                .then(response => {
+                    let data = response.data;
+                    if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
+                        this.warningMessage = data.message;
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let inventoryMasterRecords = data.inventoryRecords;
+                        result.associatedContainerQty = max([ result.associatedContainerQty, inventoryMasterRecords.length - 1 ]);
+                        if (inventoryMasterRecords.length > 0) {
+                            result.associatedRecordQty = data.inventoryRecords[0].workOrderQty;
+                        }
+                    }
+                    return result;
+                });
+        }
+        return new Promise((resolve, reject) => {
+            resolve(result);
+        });
+    }
+
+    getWorkOrderBasedInventoryRecordListQueryParams() {
+        let params = {
+            "queryType":           "TCM",
+            "businessUnit":        this.userData.businessUnit,
+            "rStatus":             "A",
+            "containerOpened":     this.domain.containerOpened,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+        };
+
+        // Prepare conditions for query builder
+        let crit = [];
+        // Condition for matching Work Order
+        crit.push(this.prepareConditionForQueryBuilderParams("817", "31", this.domain.currentSelectedIM.workOrder));
+
+        let q = {
+            "conditions": crit
+        };
+
+        params.conditions = JSON.stringify(q);
+
+        return params;
+    }
+
+    prepareConditionForQueryBuilderParams(columnVal, operationVal, criteriaVal) {
+        let tempCondition = {};
+        tempCondition.columnValue = columnVal;
+        tempCondition.operationValue = operationVal;
+        tempCondition.criteriaValue = [ criteriaVal ];
+        return tempCondition;
     }
 
     startCopyRecord() {
@@ -827,11 +992,22 @@ class InventoryMasterController extends ComponentController {
         if (numberOfCopiesValidation.validation) {
             angular.element('#copyRecordModal').modal('hide');
             this.domain.copyRecordWIP = true;
-            this.createIm();
+            let dataGrid = getGridInstance(this.copyRecordGeneratorGridContainer);
+            dataGrid.saveEditData().then((e) => {
+                this.createIm();
+            });
         } else {
             angular.element('#copyRecordModal').modal('hide');
-            this.messageDialogBoxService.show(numberOfCopiesValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+            this.messageDialogBoxService.show(numberOfCopiesValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 angular.element('#copyRecordModal').modal('show');
+                let rowIndex = numberOfCopiesValidation.duplicateIndex;
+                if (rowIndex >= 0) {
+                    let dataGrid = getGridInstance(this.copyRecordGeneratorGridContainer);
+                    let cellElement = dataGrid.getCellElement(rowIndex, 'container');
+                    dataGrid.focus(cellElement);
+                    dataGrid.editCell(rowIndex, field);
+                    dataGrid.selectRowsByIndexes([ rowIndex ]);
+                }
             });
         }
     }
@@ -840,23 +1016,52 @@ class InventoryMasterController extends ComponentController {
         let minNumber = 1, maxNumber = 999;
         let validateResult = {
             "validation":     true,
-            "warningMessage": ""
+            "warningMessage": "",
+            "duplicateIndex": -1
         };
 
         if (Number.isInteger(this.domain.numberOfCopies)) {
             if (!(minNumber <= this.domain.numberOfCopies && this.domain.numberOfCopies <= maxNumber)) {
                 validateResult.validation = false;
-                validateResult.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', minNumber.toString()).replace('%2%', maxNumber.toString());
+                validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_RANGE_MIN_MAX").replace('%1%', minNumber.toString())
+                    .replace('%2%', maxNumber.toString());
+            } else {
+                if (!this.isNullOrEmpty(this.associatedRecordValue)
+                    && this.domain.grandTotal >  this.domain.associatedRecordQty) {
+                    validateResult.validation = false;
+                    validateResult.warningMessage = this.getVariMessage("TOTAL_CONTAINER_QTY_GREATER_THAN_ASSOCIATED_QTY")
+                        .replace('%1%', this.domain.grandTotal.toString()).replace('%2%', this.domain.associatedRecordQty.toString());
+                } else {
+                    let containerList = this.domain.copyRecordGenerateList.map(item => item.container);
+                    let duplicateIndex = -1;
+                    let containerListSize = containerList.length;
+
+                    for (let index1 = 0; index1 < containerListSize; index1++) {
+                        if (containerList[index1] == this.domain.currentSelectedIM.container) {
+                            duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : min([ duplicateIndex, index1 ]);
+                        }
+                        for (let index2 = index1 + 1; index2 < containerListSize; index2++) {
+                            if (containerList[index1] == containerList[index2]) {
+                                duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : min([ duplicateIndex, index1 ]);
+                            }
+                        }
+                    }
+                    if (duplicateIndex >= 0) {
+                        validateResult.duplicateIndex = duplicateIndex;
+                        validateResult.validation = false;
+                        validateResult.warningMessage = this.getVariMessage("ONE_OR_MORE_CONTAINER_NUMBERS_DUPLICATE");
+                    }
+                }
             }
         } else {
             validateResult.validation = false;
-            validateResult.warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+            validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_FORMAT");
         }
         return validateResult;
     }
 
     closeCopyModal() {
-        this.domain.numberOfCopies = 1;
+        this.domain.clearCopyModalData();
     }
 
     updateQRImage(record) {
@@ -923,6 +1128,141 @@ class InventoryMasterController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    generateContainerForCopyInventories() {
+        this.checkAndGetNextContainerValue().then(container => {
+            let nextAutoIncrementContainer = container;
+            let createMethod = this.domain.containerCreateMethod;
+            for (let noOfRecord = 1; noOfRecord <= this.domain.numberOfCopies; noOfRecord++) {
+                let container = createMethod == "I" ? nextAutoIncrementContainer : this.domain.currentSelectedIM.container;
+                let nextRecord = {
+                    "recordNumber":        noOfRecord,
+                    "initialContainerQty": this.domain.currentSelectedIM.initialContainerQty,
+                    "container":           container
+                };
+                this.domain.copyRecordGenerateList.push(nextRecord);
+                this.updateCopyModalCalculation(0, nextRecord.initialContainerQty);
+                if (createMethod == "I") {
+                    nextAutoIncrementContainer = this.calculateNextContainerVal(nextAutoIncrementContainer);
+                }
+            }
+            let dataGrid = getGridInstance(this.copyRecordGeneratorGridContainer);
+            dataGrid.repaint();
+        });
+        this.domain.disableCopyModalGenerateBtn = true;
+    }
+
+    checkAndGetNextContainerValue() {
+        if (this.domain.containerCreateMethod == "I") {
+            return this.getNextContainerVal(this.domain.currentSelectedIM.lotCode, this.domain.currentSelectedIM.partNumber);
+        } else {
+            return new Promise((resolve, reject) => {
+                resolve(()=>{
+                    return "";
+                });
+            });
+        }
+    }
+
+    getNextContainerVal(lotCode, partNumber) {
+        let params = {
+            "lotCode":    lotCode,
+            "partNumber": partNumber
+        };
+        return this.dataService.getMaxContainerVal(params)
+            .then(data => {
+                let container = this.calculateNextContainerVal(data.data.maxContainerValue);
+                return container;
+            })
+            .catch(() => {
+                let container = '1';
+                return container;
+            });
+    }
+
+    calculateNextContainerVal(val) {
+        let nextContainer = lodash.cloneDeep(val);
+        nextContainer =  '' + (parseInt(nextContainer) + 1);
+        return nextContainer;
+    }
+
+    getCopyRecordGeneratorGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.inventoryMasterService.getCopyGeneratorGridListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled":                 false,
+            "allowExportSelectedData": false
+        };
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false
+        },
+        gridConfig.allowColumnReordering = false;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.selection = {
+            "mode": 'single'
+        },
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": 'true',
+        };
+
+        gridConfig.onEditorPreparing = (e) => {
+            if (e.parentType == 'dataRow') {
+                if (e.dataField == 'initialContainerQty') {
+                    e.editorOptions.onValueChanged = (args) => {
+                        let value = args.value ? this.getToFixedOrIntegerValue(args.value, 3) : null;
+                        this.updateCopyModalCalculation(args.previousValue, value);
+                        e.row.data.initialContainerQty = value;
+                    };
+                }
+            }
+        };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function(index, col) {
+                if (col.dataField === 'container') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.container,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value.toUpperCase());
+                                }
+                            });
+                    };
+                }
+            });
+        };
+
+        gridConfig.onCellClick = (e) => {
+            e.component.selectRowsByIndexes([ e.rowIndex ]);
+        };
+
+        return gridConfig;
+    }
+
+    updateCopyModalCalculation(previousValue, newValue) {
+        this.domain.gridListTotal -= previousValue;
+        this.domain.gridListTotal += newValue;
+        this.domain.grandTotal = this.domain.gridListTotal
+            + this.domain.associatedContainerQty
+            + this.domain.currentSelectedIM.initialContainerQty;
     }
 }
 

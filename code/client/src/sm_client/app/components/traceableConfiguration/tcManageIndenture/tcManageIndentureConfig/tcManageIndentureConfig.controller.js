@@ -1,4 +1,4 @@
-// LINT_TAG B839527D6B4D85DC455FB67DCE9AD8DDE5919BE10B8A50E70E3B9F677A246DD5
+// LINT_TAG 8397664CD72D113390E3A7A522939F7ACB23BCDDE793A48F8818D5A1AD7484E0
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../.
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class TcManageIndentureConfigController extends TcManageIndentureController {
-    constructor (tcManageIndentureConfigService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super(tcManageIndentureConfigService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout );
+    constructor (tcManageIndentureConfigService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super(tcManageIndentureConfigService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
 
         this.tcManageIndentureConfigService = tcManageIndentureConfigService;
         this.dataService = dataService;
@@ -16,6 +16,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
         this.manageIndenturedConfig = [];
         this.manageIndenturedSelectedRow = [];
         this.memoText = [];
+        this.domain.isConfigUpdating = false;
 
         if ( !this.userData.menuAccessMap.SNfrmSnConfiguration5 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
@@ -49,7 +50,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
             this.manageIndenturedSelectedRow = angular.copy(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
             this.manageIndenturedConfig = angular.copy(this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation);
             this.serialAssignAttachSettings.attachmentGrp = 0;
-            this.memoText = this.traceableconfigurationdomain.manageIndenturedMemoText;
+            this.memoText = angular.copy(this.traceableconfigurationdomain.manageIndenturedMemoText);
             if (this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation) {
                 this.serialAssignAttachSettings.attachmentGrp = angular.copy(this.manageIndenturedConfig.custSnAttachmentGrp);
             } else {
@@ -88,10 +89,11 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
                         angular.element('#warningMessageTcDetail').modal('show');
                     } else {
                         this.manageIndenturedConfig  = data.data.serialAssign;
-                        this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = this.manageIndenturedConfig;
-                        this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = data.data.serialAssign;
-                        this.traceableconfigurationdomain.manageIndenturedMemoText = this.memoText;
+                        this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = angular.copy(this.manageIndenturedConfig);
+                        this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = angular.copy(data.data.serialAssign);
+                        this.traceableconfigurationdomain.manageIndenturedMemoText = angular.copy(this.memoText);
                         this.memoTextEdited = false;
+                        this.domain.isConfigUpdating = false;
                         this.loadUi();
                     }
                 });
@@ -100,7 +102,9 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
 
     cancelSerialNumRel() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.manageIndenturedConfig = this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation;
+            this.manageIndenturedConfig = angular.copy(this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation);
+            this.memoText = angular.copy(this.traceableconfigurationdomain.manageIndenturedMemoText);
+            this.domain.isConfigUpdating = false;
             this.loadUi();
         });
     }
@@ -129,6 +133,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
 
     serialAssignAttachments(attachmentGrp) {
         this.manageIndenturedConfig.custSnAttachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     defaultUiFields() {
@@ -174,13 +179,14 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
 
             },
             {
-                "id":             5,
-                "elementType":    "input",
-                "displayLabelID": "CUSTOMER_SERIAL_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     this.isScreenViewOnly,
-                "dataSourceName": "manageIndenturedConfig",
-                "bindValue":      "customerNumber",
+                "id":                5,
+                "elementType":       "input",
+                "displayLabelID":    "CUSTOMER_SERIAL_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        this.isScreenViewOnly,
+                "dataSourceName":    "manageIndenturedConfig",
+                "bindValue":         "customerNumber",
+                "ngChangeEventName": "dataModified",
 
             },
             {
@@ -194,33 +200,36 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
 
             },
             {
-                "id":             7,
-                "elementType":    "input",
-                "displayLabelID": "SALES_ORDER_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     this.isScreenViewOnly,
-                "dataSourceName": "manageIndenturedConfig",
-                "bindValue":      "salesOrderNum",
+                "id":                7,
+                "elementType":       "input",
+                "displayLabelID":    "SALES_ORDER_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        this.isScreenViewOnly,
+                "dataSourceName":    "manageIndenturedConfig",
+                "bindValue":         "salesOrderNum",
+                "ngChangeEventName": "dataModified",
 
             },
             {
-                "id":             8,
-                "elementType":    "input",
-                "displayLabelID": "SALES_ORDER_LINE_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     this.isScreenViewOnly,
-                "dataSourceName": "manageIndenturedConfig",
-                "bindValue":      "",
+                "id":                8,
+                "elementType":       "input",
+                "displayLabelID":    "SALES_ORDER_LINE_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        this.isScreenViewOnly,
+                "dataSourceName":    "manageIndenturedConfig",
+                "bindValue":         "",
+                "ngChangeEventName": "dataModified",
 
             },
             {
-                "id":             9,
-                "elementType":    "input",
-                "displayLabelID": "ASSET_IDENTIFIER",
-                "isVisible":      true,
-                "isReadOnly":     this.isScreenViewOnly,
-                "dataSourceName": "manageIndenturedConfig",
-                "bindValue":      "assetId",
+                "id":                9,
+                "elementType":       "input",
+                "displayLabelID":    "ASSET_IDENTIFIER",
+                "isVisible":         true,
+                "isReadOnly":        this.isScreenViewOnly,
+                "dataSourceName":    "manageIndenturedConfig",
+                "bindValue":         "assetId",
+                "ngChangeEventName": "dataModified",
 
             },
             {
@@ -236,53 +245,58 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
         ];
         this.securityControlled = [
             {
-                "id":             11,
-                "elementType":    "input",
-                "displayLabelID": "CUSTOMER",
-                "isVisible":      true,
-                "isReadOnly":     this.isScreenViewOnly,
-                "dataSourceName": "manageIndenturedConfig",
-                "bindValue":      "customerNumber",
+                "id":                11,
+                "elementType":       "input",
+                "displayLabelID":    "CUSTOMER",
+                "isVisible":         true,
+                "isReadOnly":        this.isScreenViewOnly,
+                "dataSourceName":    "manageIndenturedConfig",
+                "bindValue":         "customerNumber",
+                "ngChangeEventName": "dataModified",
 
             },
             {
-                "id":             12,
-                "elementType":    "input",
-                "displayLabelID": "PROJECT",
-                "isVisible":      true,
-                "isReadOnly":     this.isScreenViewOnly,
-                "dataSourceName": "manageIndenturedConfig",
-                "bindValue":      "project",
+                "id":                12,
+                "elementType":       "input",
+                "displayLabelID":    "PROJECT",
+                "isVisible":         true,
+                "isReadOnly":        this.isScreenViewOnly,
+                "dataSourceName":    "manageIndenturedConfig",
+                "bindValue":         "project",
+                "ngChangeEventName": "dataModified",
 
             },
             {
-                "id":             13,
-                "elementType":    "input",
-                "displayLabelID": "CONTRACT",
-                "isVisible":      true,
-                "isReadOnly":     this.isScreenViewOnly,
-                "dataSourceName": "manageIndenturedConfig",
-                "bindValue":      "contract",
+                "id":                13,
+                "elementType":       "input",
+                "displayLabelID":    "CONTRACT",
+                "isVisible":         true,
+                "isReadOnly":        this.isScreenViewOnly,
+                "dataSourceName":    "manageIndenturedConfig",
+                "bindValue":         "contract",
+                "ngChangeEventName": "dataModified",
 
             },
             {
-                "id":             14,
-                "elementType":    "input",
-                "displayLabelID": "CONTRACT_LINE",
-                "isVisible":      true,
-                "isReadOnly":     this.isScreenViewOnly,
-                "dataSourceName": "manageIndenturedConfig",
-                "bindValue":      "contractLine",
+                "id":                14,
+                "elementType":       "input",
+                "displayLabelID":    "CONTRACT_LINE",
+                "isVisible":         true,
+                "isReadOnly":        this.isScreenViewOnly,
+                "dataSourceName":    "manageIndenturedConfig",
+                "bindValue":         "contractLine",
+                "ngChangeEventName": "dataModified",
 
             },
             {
-                "id":             15,
-                "elementType":    "input",
-                "displayLabelID": "LOCATION_CODE",
-                "isVisible":      true,
-                "isReadOnly":     this.isScreenViewOnly,
-                "dataSourceName": "manageIndenturedConfig",
-                "bindValue":      "locateCode",
+                "id":                15,
+                "elementType":       "input",
+                "displayLabelID":    "LOCATION_CODE",
+                "isVisible":         true,
+                "isReadOnly":        this.isScreenViewOnly,
+                "dataSourceName":    "manageIndenturedConfig",
+                "bindValue":         "locateCode",
+                "ngChangeEventName": "dataModified",
 
             },
             {
@@ -577,6 +591,10 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
 
             },
         ];
+    }
+
+    dataModified() {
+        this.domain.isConfigUpdating = true;
     }
 }
 

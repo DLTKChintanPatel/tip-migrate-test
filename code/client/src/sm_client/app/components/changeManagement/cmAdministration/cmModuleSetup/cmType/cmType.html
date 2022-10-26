@@ -51,14 +51,14 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.disablePrevRecord()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.disablePrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.disableNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.disableNextRecord()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.userData.menuAccessMap.CMfrmCmType1135.accessType != 'E'  || vm.domain.showHistory" ng-click="vm.createNewCmType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory || !vm.domain.currentSelectedRecord" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.disablePrevRecord() || vm.isLanguageEdited()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.disablePrevRecord() || vm.isLanguageEdited()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.disableNextRecord() || vm.isLanguageEdited()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.disableNextRecord() || vm.isLanguageEdited()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.userData.menuAccessMap.CMfrmCmType1135.accessType != 'E'  || vm.domain.showHistory || vm.isLanguageEdited()" ng-click="vm.createNewCmType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory || !vm.domain.currentSelectedRecord || vm.isLanguageEdited()" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="(vm.domain.saveDataDisable && !vm.isLanguageEdited()) || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="(vm.domain.saveDataDisable && !vm.isLanguageEdited()) || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>

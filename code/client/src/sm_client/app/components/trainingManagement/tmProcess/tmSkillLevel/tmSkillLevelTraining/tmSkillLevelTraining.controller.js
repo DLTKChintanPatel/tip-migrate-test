@@ -1,4 +1,4 @@
-// LINT_TAG 45CB298507F419F110ACF1B89E8E75781C61E3199CA82DA52EA8F9EFF50515BA
+// LINT_TAG C4C2C693702B591A60D5AEBCC21AFA91FB3EEDE9FD2A4D205F15AF80CBF456F3
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -8,6 +8,7 @@ import { openSkillLevelFindForm }  from '../../../../common/skillLevelFindForm/s
 import { openTrainingTypeFindForm }  from '../../../../common/trainingTypeFindForm/trainingTypeFindForm.controller';
 import { openSkillClassificationFindForm }  from '../../../../common/skillClassificationFindForm/skillClassificationFindForm.controller';
 import { openCourseTemplateFindForm }  from '../../../../common/courseTemplateFindForm/courseTemplateFindForm.controller';
+import lodash from 'lodash';
 
 class TmSkillLevelTrainingController extends TmSkillLevelController {
     constructor(tmSkillLevelTrainingService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService) {
@@ -62,7 +63,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
     initAttachmentBars () {
         this.commentAttachmentSetting = {
             "isViewOnly":          this.isTmSkillLevelViewOnly(),
-            "moduleType":          "G",
+            "moduleType":          "TM",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -80,10 +81,10 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
     loadCommentData () {
         this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow ? this.domain.selectedListRow.attachmentGrp2 : 0;
         this.commentAttachmentSetting.businessUnit = this.domain.selectedListRow ? this.domain.selectedListRow.businessUnit : this.userData.businessUnit;
-        if (this.domain.selectedListRow.isTrainingTextRevised != "T" && this.domain.saveDataDisable) {
+        if (!this.isNullOrEmpty(this.domain.selectedListRow) && this.domain.selectedListRow.isTrainingTextRevised != "T" && this.domain.saveDataDisable) {
             if (this.domain.selectedListRow && this.domain.selectedListRow.skillTrainMtsn > 0) {
                 let memoRequestDto = {
-                    "moduleType":   "G",
+                    "moduleType":   "TM",
                     "rStatus":      "A",
                     "mtsn":         this.domain.selectedListRow.skillTrainMtsn,
                     "businessUnit": this.domain.selectedListRow.businessUnit
@@ -100,7 +101,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
                 this.trainingText = "";
             }
         } else {
-            this.trainingText = this.domain.selectedListRow.trainingText;
+            this.trainingText = lodash.get(this.domain.selectedListRow, "trainingText", "");
         }
     }
 
@@ -463,6 +464,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
                                 }
                             });
                         if (self.domain.selectedListRow.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})">`;
@@ -659,6 +661,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
                                 }
                             });
                         if (self.domain.selectedListRow.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCourseTemplateFindFormModal(${options.rowIndex})">`;

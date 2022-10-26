@@ -1,4 +1,4 @@
-// LINT_TAG 413C8FE88D77C6A66661E8B983F5AB9E7B7B9CF0AA315F1DCDD1AA6AA1E2FE1B
+// LINT_TAG A911E581E30FB36DC44597730EF9BBFEC3A5E732917856A41FED9800B4852769
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,6 +47,8 @@ class DataService {
         this.editedFiles = [];
         this.checkedInFiles = [];
         this.deleteOnUnload = true;
+
+        this.serverIpAddress = 'http://localhost:8080';
     }
 
     deleteFilesFromDirectory () {
@@ -1224,6 +1226,14 @@ class DataService {
             "businessUnit": businessUnit
         };
         return this.doPut('loginSuccess', params);
+    }
+
+    setServerIpAddress(ipAddress) {
+        this.serverIpAddress = ipAddress;
+    }
+
+    getServerIpAddress() {
+        return this.serverIpAddress;
     }
     // Start NonconformanceClosureController
 
@@ -3409,6 +3419,10 @@ class DataService {
         return this.doPut('nc/confirmChildNcSave', params);
     }
 
+    getConfirmationChildNcSavingForDiscrepancy(params) {
+        return this.doPut('nc/confirmChildNcSaveforDiscrepancy', params);
+    }
+
     saveNcDisposition(params) {
         return this.doPut('nc/saveDisposition', params);
     }
@@ -3508,6 +3522,10 @@ class DataService {
 
     getAssociatedWorkOrders(params) {
         return this.doPut('nc/getAssociatedWorkOrders', params);
+    }
+
+    getNcSerialList(params) {
+        return this.doPut('nc/getNcSerialList', params);
     }
 
     getGSerialAssignRecordsForWos(params) {
@@ -4034,6 +4052,14 @@ class DataService {
         return this.doPut('sm/getDmDocument', params);
     }
 
+    sortDmApprovals(params) {
+        return this.doPut('dm/sortDmApprovals', params);
+    }
+
+    getDmApprovals(params) {
+        return this.doPut('dm/ApprovalsList', params);
+    }
+
     addDmDocument(params) {
         return this.doPut('sm/addDmDocument', params);
     }
@@ -4469,8 +4495,16 @@ class DataService {
         return this.doPut('saveSkillOverride', params);
     }
 
+    checkSkillOverride(params) {
+        return this.doPut('skillValidation/checkSkillOverride', params);
+    }
+
     supervisorAuthenticate(params) {
         return this.doPut('sf/supervisorValidate', params);
+    }
+
+    supervisorAuthenticateForSamlUsers(params) {
+        return this.doPut('sf/supervisorValidateForSamlUsers', params);
     }
 
     loginAuthenticate(params) {
@@ -5055,6 +5089,10 @@ class DataService {
 
     getNonconformList(params) {
         return this.doPut('nc/getNonconformList', params);
+    }
+
+    getNonconformListByWorkorder(params) {
+        return this.doPut('nc/getNonconformListByWorkorder', params);
     }
 
     clearCustomElementIdCache() {
@@ -8613,6 +8651,10 @@ class DataService {
         return this.doPut('im/getViewAllocationQueryList', params);
     }
 
+    massUpdateViewAllocationList(params) {
+        return this.doPut('im/massUpdateViewAllocationList', params);
+    }
+
     saveOrUpdateInventory(params) {
         return this.doPut('tcm/saveOrUpdateInventory', params);
     }
@@ -8735,19 +8777,10 @@ class DataService {
         return this.doPut("ri/updateAssociatedInventories", params);
     }
 
-    // Yellow Sheet
-    getWOYellowSheetMaterialInfo(params) {
-        return this.doPut('label/getWOMaterialInfo', params);
-    }
-
     // view transactions list //
 
     getMaterialInfo(params) {
         return this.doPut("label/getMaterialInfo", params);
-    }
-
-    getTcmBondingMaterialInfo(params) {
-        return this.doPut("label/getTcmBondingMaterialInfo", params);
     }
 
     getProductGroupList(params) {
@@ -9469,8 +9502,8 @@ class DataService {
         return this.doPut('getAllGtPwadminList', params);
     }
 
-    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P') {
-        return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs });
+    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs = 'P', businessUnit) {
+        return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs, businessUnit });
     }
 
     updateAttachmentWithMultipart(file, additionalAttributes, hideLoadPanel) {
@@ -10329,7 +10362,7 @@ class DataService {
     }
 
     verifyOpAndGetStepsListForGroupCreation(params) {
-        return this.doPut('sf/verifyOpAndGetStepsListForGroupCreation', params);
+        return this.doPut('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
     }
 
     getCaAssociatedPartNumbersList(params) {
@@ -10360,7 +10393,7 @@ class DataService {
         return this.doPut('SupplierPerformance/getSupplierAddressForReport', params);
     }
 
-    reverseOperationStatusFromStarted(params) {
+    reverseOperationStatus(params) {
         return this.doPut('sf/reverseWorkOrderOperation', params);
     }
 
@@ -11087,14 +11120,6 @@ class DataService {
 
     getMenuItemAccessMap(params) {
         return this.doPut('getMenuItemAccessMap', params);
-    }
-
-    getServerLogs(params) {
-        return this.doPut('getServerLogs', params);
-    }
-
-    getServerLogsForEmail(params) {
-        return this.doPut('getServerLogsForEmail',  params);
     }
 
     static factory($q, $http, restService) {

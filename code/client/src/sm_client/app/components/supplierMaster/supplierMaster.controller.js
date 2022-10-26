@@ -1,4 +1,4 @@
-// LINT_TAG 2CCBC05B98BC59E3F147CF9CF56CD738DACE5232105A8B122C37D28860E14B69
+// LINT_TAG 90479231B6AD628FE1196096E004978D7D53BB78C31B070654276310C566E3B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -283,7 +283,35 @@ class SupplierMasterController extends ComponentController {
     }
 
     createSupplier() {
+        this.openSrCategoryModal();
+    }
+
+    openSrCategoryModal() {
+        this.domain.selectedSrCategoryForNewSmRecord = null;
+        this.populateSrCategoryListForCreatingSmRecord().then(() => {
+            angular.element("#srCategorySelectionModal").modal('show');
+        });
+    }
+
+    async okClickedFromSrCatergoryModal() {
         this.domain.isCreating = true;
+        await this.setSrSetupAndPreserveOrigSrSetupRecord();
+        this.actuallyCreateSupplier();
+        angular.element("#srCategorySelectionModal").modal('hide');
+    }
+
+    async setSrSetupAndPreserveOrigSrSetupRecord() {
+        this.domain.setOriginalSrSetup(this.domain.srSetup);
+        let categoryInfo = {
+            "srCategory":   this.domain.selectedSrCategoryForNewSmRecord,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.getSrSetupRecord(categoryInfo).then(data => {
+            this.domain.setSrSetup(data);
+        });
+    }
+
+    actuallyCreateSupplier() {
         if (this.$state.current.name.includes('smgeneral')) {
             this.scope.$broadcast('SR_RECORD_CREATE');
         } else {
@@ -305,6 +333,7 @@ class SupplierMasterController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.dataEdited = false;
             this.domain.isCreating = false;
+            this.domain.setSrSetup(this.domain.getOriginalSrSetup());
             if (this.domain.supplierSelected) {
                 this.scope.$broadcast('SR_RECORD_CANCEL');
             } else {
@@ -803,6 +832,114 @@ class SupplierMasterController extends ComponentController {
             this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
             this.domain.getCurrentSupplier().srCategory,
             this.name);
+    }
+
+    handleValidationErrors(message) {
+        let notFoundFields = [];
+        let invalidFields = [];
+        let errors = JSON.parse(message);
+
+        Object.keys(errors).forEach(key => {
+            if (errors[key] == 'V' || errors[key] == 'N') {
+                invalidFields.push(key);
+            } else {
+                notFoundFields.push(key);
+            }
+        });
+        return this.getPreventOrWarningMessages(invalidFields, notFoundFields);
+    }
+
+    getPreventOrWarningMessages(invalidFields, notFoundFields) {
+        let errorAndWarningMessageObj = {};
+        if (invalidFields && invalidFields.length > 0) {
+            errorAndWarningMessageObj["errorMessage"] = this.prepareErrorMessage(invalidFields);
+        } else if (notFoundFields && notFoundFields.length > 0) {
+            errorAndWarningMessageObj["warningMessage"] = this.prepareWarningMessage(notFoundFields);
+        }
+        return errorAndWarningMessageObj;
+    }
+
+    prepareErrorMessage(invalidFields) {
+        let errorMessage = '';
+        this.focusId = invalidFields[0];
+        invalidFields.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALID_VARIABLE");
+            errorMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+        });
+        return errorMessage;
+    }
+
+    prepareWarningMessage(notFoundFields) {
+        let warningMessage = '';
+        this.focusId = notFoundFields[0];
+        notFoundFields.forEach(key => {
+            let str = this.getVariMessage("YES_NO_VARIABLE");
+            warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+        });
+        return warningMessage;
+    }
+
+    getDisplayLabel(key) {
+        let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
+        return displayLabelOfAllValidationRequiredField[key];
+    }
+
+    getAllValidationRequiredFieldWithDisplayLabel() {
+        return {
+            'supplierType':     'SM_SUPPLIER_TYPE',
+            'parentSupplierID': 'SM_PARENT_SUPPLIER_ID'
+        };
+    }
+
+    isUserAcceptedWarning(errorMessage, warningMessage) {
+        if (!this.isNullOrEmpty(errorMessage)) {
+            this.showErrorMessageForInvalidFields(errorMessage);
+            return Promise.resolve(false);
+        } else if (!this.isNullOrEmpty(warningMessage)) {
+            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    setTimeout(() => {
+                        this.doFocus();
+                    }, 0);
+                }
+                return res == this.enums.MESSAGE_DIALOG_BOX.YES;
+            });
+        }
+    }
+
+    showErrorMessageForInvalidFields(errorMessage) {
+        this.showMessageBox(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(() => this.doFocus());
+    }
+
+    showMessageBox(message, option) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    }
+
+    doFocus() {
+        if (this.focusId) {
+            angular.element('#' + this.focusId).trigger('focus');
+            this.focusId = "";
+        }
+    }
+
+    getSRCategoryList() {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "businessUnit": userData.businessUnit,
+            "loginId":      this.userData.loginId
+        };
+        return this.dataService.getSupplierList(request).then(result => result.data);
+    }
+
+    populateSrCategoryListForCreatingSmRecord() {
+        return this.getSRCategoryList().then(data => {
+            this.srCategoryList = data.srCategoryList;
+            this.srCategoryList.forEach(item => {
+                item.displayName = item.srCategory + (item.srCategoryDesc ? ' - ' + item.srCategoryDesc : '');
+            });
+            this.srCategoryList.sort((a, b) => a.srCategory - b.srCategory);
+        });
     }
 }
 export default SupplierMasterController;

@@ -1,4 +1,4 @@
-// LINT_TAG D173150DD6CD9571CA86ADE9FC422F7B73E874494F6F3ECCEB98E042EC7D7342
+// LINT_TAG B3232EAE0245578910B3CD0F82E994349D8AAA2259AE80F7CE0CF106257F0B55
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -47,7 +47,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
 
             this.setLanguageFromUiConfiguration();
         }
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.hasDependency = true;
         this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
         this.setIsStatusViewOnly( false );
@@ -245,6 +245,9 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     }
 
     drilldownRevisedBy() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         this.domain.findFormLoaded.tipinfodrilldownform = true;
         this.timeout(() => {
             this.viewInfoDrilldown(this.chLineItem.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -1178,9 +1181,9 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                     angular.element( '#warningMessChCause' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        self.defaultContacts[0] = data.data.contactList[0];
+                        self.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            self.defaultContacts[1] = data.data.contactList[1];
+                            self.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }

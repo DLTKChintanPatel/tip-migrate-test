@@ -1,4 +1,4 @@
-// LINT_TAG 9EA7EF2482D93626CAA4C0C666EDF53C15438B3CD9E5C39B8D1B13B670A90995
+// LINT_TAG E467DD04E35F585E40FB4CE7C88F0973042B3C947B98E11EE4A4484B46007900
 
 'use strict';
 import $log from 'hlog';
@@ -24,6 +24,9 @@ class ManufacturerFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#manufacturerQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.manufacturerListGridData = [];
         this.findForm = {};

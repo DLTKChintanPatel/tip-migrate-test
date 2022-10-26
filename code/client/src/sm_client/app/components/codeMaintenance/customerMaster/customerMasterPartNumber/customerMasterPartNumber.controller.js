@@ -1,4 +1,4 @@
-// LINT_TAG BA906539319972676E596BB70E271AE60C422B01C0E9AFE64C00E5D1D1F29223
+// LINT_TAG 2F0D0631C8AE243410425AA783A06662F6D40B757CD165DB4753AFBADACF8211
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -176,6 +176,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
                     this.dispData.pEndingSerialNumber = this.curPart.endingSerialNumber;
                     this.dispData.pPartFamily = this.curPart.partFamily;
                     this.dispData.pPatternNumber = this.curPart.patternNumber;
+                    this.dispData.origBusinessUnit = this.curPart.businessUnit;
                 }
             });
         }
@@ -520,6 +521,10 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.dispCustPartInfo(e.data);
+                } else {
+                    self.selectedPartNumber = e.data;
+                    self.selectedPartNumberIndex = e.dataIndex;
+                    this.changeSelectedRow();
                 }
             }
         };
@@ -550,6 +555,13 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -697,6 +709,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         this.dispData.pEndingSerialNumber = this.curPart.endingSerialNumber;
         this.dispData.pPartFamily = this.curPart.partFamily;
         this.dispData.pPatternNumber = this.curPart.patternNumber;
+        this.dispData.origBusinessUnit = this.curPart.businessUnit;
     }
 
     findPartFamily() {

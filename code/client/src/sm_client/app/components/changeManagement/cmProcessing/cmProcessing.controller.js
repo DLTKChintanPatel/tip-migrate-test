@@ -1,4 +1,4 @@
-// LINT_TAG 684DF90130960DD1FA717D4AF6194CAF0B7E68B63C29F23EC45ECCE2A750AAE7
+// LINT_TAG 1F31B7671AC64EF36CF752896E0B9A8AD0FF0874189791479B9013CE137631E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -95,6 +95,17 @@ class CmProcessingController extends ChangeManagementController {
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CMProcessingParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "cmTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -105,7 +116,7 @@ class CmProcessingController extends ChangeManagementController {
                 this.assignUILayoutDataSources(this.adminDrawerView);
                 this.assignUILayoutDataSources(this.engineeringSectionView);
                 this.assignUILayoutDataSources(this.standardView);
-                if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+                if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
                     this.disableValidationIcons(this.adminDrawerView);
                     this.disableValidationIcons(this.engineeringSectionView);
                     this.disableValidationIcons(this.standardView);
@@ -976,10 +987,22 @@ class CmProcessingController extends ChangeManagementController {
             }
         ];
 
-        if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.engineeringSectionView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.cmTypeDomain) {
+            [ ...this.adminDrawerView,
+                ...this.engineeringSectionView,
+                ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "cmTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

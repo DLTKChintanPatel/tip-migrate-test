@@ -1,4 +1,4 @@
-// LINT_TAG F1E55E1055717ABB60FE34DED4CEF5198E38A52A4280060E998C8F6C584FBF5A
+// LINT_TAG E053FE0F63C09A8FEC7D0647701C180D11B7469D27BAA60813460A40CD2D5F3
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -370,7 +370,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 this.enableDisableFields();
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
-                    if (!this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                    if (!this.isWebAdminAndFromUiConfig() || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
                         this.disableValidationIcons(this.criticalView);
                         this.disableValidationIcons(this.GTDrawerView);
                     }
@@ -739,7 +739,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CALIBRATION_COST"
+                "helpdoc_key":             "CALIBRATION_COST",
+                "numMaxValue":             99999999999.9999,
+                "numMinValue":             0
             },
             {
                 "id":                      "toolFamily",

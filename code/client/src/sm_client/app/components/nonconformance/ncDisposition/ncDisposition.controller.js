@@ -1,4 +1,4 @@
-// LINT_TAG 885516DFDFAF06404D62B3AEACA811E569F1AE23E792DCD1BDC56E816ACCD485
+// LINT_TAG D50EAEB9D41EEBB381ECC6F8B6873C5A0908CD6CE67CF2020ED92CB497BB1844
 
 'use strict';
 import $log from 'hlog';
@@ -15,8 +15,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ncDispositionController extends NonconformanceController {
-    constructor ( ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
-        super( 'ncDisposition', dataService, nonconformancedomain, ncDispositionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
+    constructor ( ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
+        super( 'ncDisposition', dataService, nonconformancedomain, ncDispositionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain );
         this.stateName = $state.current.name;
         this.siState = this.domain.getSiStateData();
         this.processClick = false;
@@ -46,6 +46,7 @@ class ncDispositionController extends NonconformanceController {
         this.taskPlanEnable = false;
         this.isFromNcUIConfig = false;
         this.isStandardTextUsed = false;
+        this.detailTaskPlanReqChanged = false;
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
@@ -54,7 +55,7 @@ class ncDispositionController extends NonconformanceController {
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
             this.setLanguageFromUiConfiguration();
         }
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
         this.userClickedOkayForNcInvestWarning = [];
@@ -202,6 +203,8 @@ class ncDispositionController extends NonconformanceController {
         this.saveParentDispositionData();
         this.forceNavigate = false;
         this.finishedLoadingDefDispDesc = true;
+        this.domain.findFormLoaded.serialAssign = false;
+        this.domain.findFormLoaded.partNumber = false;
     }
 
     setLanguageFromUiConfiguration() {
@@ -215,7 +218,7 @@ class ncDispositionController extends NonconformanceController {
 
     updateProcessEnabled () {
         this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess
-                && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T' && this.domain.relatedNcTypeAllowsEdit);
+                && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T' && this.domain.relatedNcTypeAllowsEdit && !this.readOnlyForSupplierRestrictedUser);
     }
 
     saveParentDispositionData() {
@@ -724,19 +727,6 @@ class ncDispositionController extends NonconformanceController {
     enableDisableTaskPlanButton () {
         if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
-            let isNCDescriptionTaskPlanTextReq = this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates);
-            if (this.isNullOrEmpty(this.ncLineItem.dispDescription)) {
-                if (!this.isStandardTextUsed || isNCDescriptionTaskPlanTextReq) {
-                    this.ncLineItem.dispDescription = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
-                }
-                this.ncLineItem.isTextRevised = 'T';
-            } else if (isNCDescriptionTaskPlanTextReq) {
-                this.ncLineItem.dispDescription = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
-                this.ncLineItem.isTextRevised = 'T';
-            } else if (this.ncLineItem.dispDescription === this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
-                this.ncLineItem.dispDescription = "";
-                this.ncLineItem.isTextRevised = 'T';
-            }
             this.ncLineItem.deleteTaskPlans = false;
             this.dataModified();
         } else {
@@ -772,12 +762,30 @@ class ncDispositionController extends NonconformanceController {
         }, 200);
     }
 
-    dispCodeModified() {
-        this.dataModified();
+    changeDisposition() {
         if (this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '') {
             this.getDispCodeDesc();
         }
         this.checkForTaskPlan = true;
+        this.dataModified();
+        if (this.ncLineItem.detailTaskPlanReq == 'F' || this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates) ) {
+            if (this.checkDispositionCodeTaskPlanRelExists(this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates) == 'T') {
+                this.ncLineItem.detailTaskPlanReq = 'T';
+                this.enableDisableTaskPlanButton();
+                this.ncLineItem.dispDescription = this.getNcDescText();
+                this.ncLineItem.isTextRevised = 'T';
+                this.detailTaskPlanReqChanged = true;
+            }
+        } else if (this.detailTaskPlanReqChanged) {
+            this.ncLineItem.detailTaskPlanReq = 'F';
+            this.enableDisableTaskPlanButton();
+            if (this.ncLineItem.dispDescription && (this.ncLineItem.dispDescription.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN))) {
+                this.ncLineItem.dispDescription = this.ncLineItem.dispDescription.replace(this.vari[0].NC_DESCRIPTION_TASK_PLAN, '');
+                this.ncLineItem.dispDescription = this.ncLineItem.dispDescription.replace('<br>', '');
+                this.ncLineItem.isTextRevised = 'T';
+            }
+            this.detailTaskPlanReqChanged = false;
+        }
     }
 
     drilldownRevisedBy() {
@@ -905,7 +913,7 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":               "disposition",
                 "codePropertyName":        "disCode",
                 "descriptionPropertyName": "disLongDesc",
-                "ngChangeEventName":       "dispCodeModified",
+                "ngChangeEventName":       "changeDisposition",
                 "drawRedBorder":           false,
                 "helpdoc_key":             "DISPOSITION_CODE"
             },
@@ -1171,11 +1179,25 @@ class ncDispositionController extends NonconformanceController {
                 }
                 this.ncLineItem.subtierSupplierList.sort();
             }
+
+            //inactive code will not be in the list
+            if (this.ncLineItem.causeCode) {
+                let clauseCodeList = this.ncLineItem.ncCauseCodes.filter(row => row.causeCode === this.ncLineItem.causeCode);
+                if (clauseCodeList.length == 0) {
+                    this.ncLineItem.ncCauseCodes.push({ "causeCode": this.ncLineItem.causeCode });
+                }
+            }
+            if (this.ncLineItem.disposition) {
+                let dispositionList = this.ncLineItem.dispositions.filter(row => row.disCode === this.ncLineItem.disposition);
+                if (dispositionList.length == 0) {
+                    this.ncLineItem.dispositions.push({ "disCode": this.ncLineItem.disposition });
+                }
+            }
         }
     }
 
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
-        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
+        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
@@ -1683,9 +1705,9 @@ class ncDispositionController extends NonconformanceController {
                     self.displayErrorMessage(self.warningMessage);
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        self.defaultContacts[0] = data.data.contactList[0];
+                        self.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            self.defaultContacts[1] = data.data.contactList[1];
+                            self.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
@@ -1770,6 +1792,7 @@ class ncDispositionController extends NonconformanceController {
                         if (currentLineD && !this.isNullOrEmpty(currentLineD.disposition) && this.checkForTaskPlan) {
                             this.checkAddTaskTemplate();
                         }
+                        this.detailTaskPlanReqChanged = false;
                         resolve();
                     });
                 }
@@ -2661,7 +2684,7 @@ class ncDispositionController extends NonconformanceController {
             "loginId":                    this.userData.loginId,
             "ncType":                     this.ncType.typeCode,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
+            "locateCode":                 this.ncRecord.ncLocation ? this.ncRecord.ncLocation : "",
             // "isCreateApprovalGroup":      false,
             "isInternalUser":             this.internalUser,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
@@ -3090,6 +3113,10 @@ class ncDispositionController extends NonconformanceController {
                 this.handleNcLineLoad(isAutoDisplayPopup67);
                 this.finishedLoadingDefDispDesc = true;
             }
+            if (this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)) {
+                this.ncLineItem.dispDescription = this.getNcDescText();
+                this.ncLineItem.isTextRevised = 'T';
+            }
         });
     }
 
@@ -3106,7 +3133,7 @@ class ncDispositionController extends NonconformanceController {
 
         this.sortLines();
         this.customElementData = {};
-        if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' && !this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)) {
+        if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '') {
             this.getDispCodeDesc();
         }
         // this.ncData.nclinesD.push(this.ncLineItem);
@@ -3195,6 +3222,7 @@ class ncDispositionController extends NonconformanceController {
         this.getChildNc();
         this.updateViews();
         this.populateCodes();
+        this.detailTaskPlanReqChanged = false;
     }
 
     checkModifyNclineD() {
@@ -3370,9 +3398,6 @@ class ncDispositionController extends NonconformanceController {
 
             if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 let memoText = this.domain.getMemoText(memoTextReqDto.mtsn);
-                if (this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)) {
-                    memoText = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
-                }
                 if (memoText != null) {
                     this.ncData.nclinesD[lineIndex].dispDescription = memoText;
                     deferred.resolve([]);
@@ -3511,7 +3536,8 @@ class ncDispositionController extends NonconformanceController {
     loadUILayout () {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements(!this.ncData.nclinesD || this.ncData.nclinesD.length == 0);
-        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+        let supplierRestrictionReadOnlyPromise = this.setReadOnlyFlagForSupplierRestrictedUser();
+        Promise.all( [ loadCustomElementPromise, supplierRestrictionReadOnlyPromise ] ).then( () => {
             console.log(`LOADED CUSTOM ELEMENTS`);
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
@@ -3643,7 +3669,7 @@ class ncDispositionController extends NonconformanceController {
                 }
             }
             let canEditThisStatus = (this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse);
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold()) ) {
+            if (!userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) || this.readOnlyForSupplierRestrictedUser ) {
                 this.setScreenViewOnly(canEditThisStatus);
             } else {
                 this.setIsStatusViewOnly(false);
@@ -5151,6 +5177,7 @@ class ncDispositionController extends NonconformanceController {
                     this.displayErrorMessage(message);
                 } else {
                     this.ncLineItem.childNc = data.ncRecord;
+                    this.loadUILayout();
                 }
             });
         }
@@ -5511,7 +5538,8 @@ class ncDispositionController extends NonconformanceController {
     }
 
     cancleDisable() {
-        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V';
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V'
+            || this.readOnlyForSupplierRestrictedUser;
         return isDisable;
     }
 
@@ -6281,6 +6309,17 @@ class ncDispositionController extends NonconformanceController {
             return false;
         }
         return true;
+    }
+    getNcDescText() {
+        let desc = '';
+
+        if (this.ncLineItem.dispDescription && this.ncLineItem.dispDescription.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
+            return this.ncLineItem.dispDescription;
+        }
+        desc = (this.ncLineItem.dispDescription) ? (this.ncLineItem.dispDescription +  '<br>') : '';
+        desc += this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+
+        return desc;
     }
 }
 

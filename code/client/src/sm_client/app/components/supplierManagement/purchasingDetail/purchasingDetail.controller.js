@@ -1,4 +1,4 @@
-// LINT_TAG 57985E6EA790068BD802EAF1254A1ECD184F56A2FBAD802B698FE84A2486FE19
+// LINT_TAG 4C270EB29A29DF39148E47B85A55B1E155435C313147D7E7166177613CDB47AC
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -629,7 +629,7 @@ class PurchasingDetailController extends SupplierManagementController {
                 .then(data => {
                     if (data.message) {
                         this.pdService.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#warningMess').modal('show');
+                        angular.element('#purchasingDetailWarningMess').modal('show');
                     } else if (data.purchasingDetailList && data.purchasingDetailList.length) {
                         this.pdService.currentPOLine.transactionStatus = 'R';
                         this.pdService.origPoLine.transactionStatus = 'R';
@@ -685,19 +685,15 @@ class PurchasingDetailController extends SupplierManagementController {
     }
 
     getMenuItemAccessMap(rowData) {
-        if (this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit]) {
-            return Promise.resolve();
-        } else {
-            let params = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": rowData.businessUnit
-            };
-            return this.pdService.getMenuItemAccessMap(params).then(data => {
-                this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap;
-                this.setUserCanEditWithCBUMenuAccess(rowData);
-                this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
-            });
-        }
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": rowData.businessUnit
+        };
+        return this.pdService.getMenuItemAccessMap(params).then(data => {
+            this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap;
+            this.setUserCanEditWithCBUMenuAccess(rowData);
+            this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
+        });
     }
 
     setUserCanEditWithCBUMenuAccess(rowData) {

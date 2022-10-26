@@ -1,4 +1,4 @@
-// LINT_TAG D60BC0DDCD09CDF6FBE25469114D357F0A55319384C0F0BE785DC9697EDDED53
+// LINT_TAG 8A50818263E9D96ED5E07061EDAB257287563C412FD38A37726F53D2834CDB03
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -43,9 +43,9 @@ class IpInspectListController extends IpInspectController {
 
         if ( this.domain.isShopFloorIP ) {
             this.domain.externalDomain = shopfloorexecutiondomain;
-            if ( this.domain.externalDomain ) {
+            if (this.domain.externalDomain) {
                 this.domain.externalDomain.tab = 'IP';
-                if (this.domain.externalDomain.sfeViewOnly) {
+                if (this.isDisabledFromSFE()) {
                     this.domain.IPAccess = 'V';
                 }
             }
@@ -164,12 +164,15 @@ class IpInspectListController extends IpInspectController {
                 this.goingToStateWithoutSaving = super.getGoingToState();
                 this.goingToStateParam = super.getGoingToStateParams();
                 if (event && this.domain.locus == 'SFE' &&
-                !this.domain.alreadyWarnedForClockOn &&
-                (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfeipinspect"))) {
-                    this.doExtendChecks = true;
+                        !this.domain.alreadyWarnedForClockOn &&
+                        (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfeipinspect")) &&
+                        this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
                         this.domain.alreadyWarnedForClockOn = true;
                         $log.info("ipOpenSfeClockOnCheck", result.clockedOn);
+                        if (result.lessSerialValidationFailed) {
+                            return;
+                        }
                         if ( result.clockedOn ) {
                             this.getClockState();
                         }

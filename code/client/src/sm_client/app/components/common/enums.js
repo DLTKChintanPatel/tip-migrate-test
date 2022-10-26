@@ -1,4 +1,4 @@
-// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
+// LINT_TAG C0BA7BC27179C59A9B5C79F36D7A4EED64DFE9523D0684A7E57A8F08515033F1
 'use strict';
 
 class Enums {
@@ -134,6 +134,7 @@ class Enums {
         this.SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER = "sfeRequiredToolListingGridContainer";
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
         this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
+        this.SFE_LIST_GENERIC_NAME_WO_ROUTE = "shopfloorexecutionlistworoute";
 
         this.SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist";
 
@@ -157,6 +158,7 @@ class Enums {
         this.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER = 'sfetimelapsecompeltiongridcontainer';
         this.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer';
         this.SFE_TRANSACTION_MATERIAL_GRID_CONTAINER = 'sfeTransactMaterialGridContainer';
+        this.SFE_TRANSACTION_MATERIAL_GRID_GENERIC_NAME = 'sfeTransactMaterialGridGenericName';
         this.MFG_PLAN_REPORT_OP_STEP_GRID_CONTAINER = 'mfgPlanReportOpStepGridContainer';
         this.MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME = 'mfgPlanReportOpStepGridGenericName';
 
@@ -621,6 +623,8 @@ class Enums {
         // NC Pivot Grid
         this.NC_LIST_PIVOT_CONTAINER = 'ncListPivotContainer';
         this.NC_LIST_PIVOT_GENERIC_NAME = 'ncListPivotGenericName';
+        this.NC_SERIAL_LIST_GRID_CONTAINER = 'ncSerialListGridContainer';
+        this.NC_SERIAL_LIST_GRID_GENERIC_NAME = "ncSerialList";
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";
@@ -1207,6 +1211,7 @@ class Enums {
         this.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME = 'inventoryMasterListGenericName';
         this.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER = "inventoryMasterMassListGridContainer";
         this.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME = "inventoryMasterMassListGenericName";
+        this.COPY_RECORD_GENERATOR_GRID_CONTAINER = "copyRecordGeneratorGridContainer";
 
         //TCM Transaction OUT
         this.TCM_TRANSACTION_OUT_GRID_CONTAINER = 'tcmTransactionOutGridContainer';
@@ -1236,6 +1241,8 @@ class Enums {
         //View Allocations
         this.VIEW_ALLOCATIONS_GRID_LIST_CONTAINER = "viewAllocationssGridListContainer";
         this.VIEW_ALLOCATIONS_GRID_LIST_GENERIC_NAME = "viewAllocationsGridListGenericName";
+        this.VIEW_ALLOCATIONS_MASS_GRID_LIST_CONTAINER = "viewAllocationssMassGridListContainer";
+        this.VIEW_ALLOCATIONS_MASS_GRID_LIST_GENERIC_NAME = "viewAllocationsrMassListGenericName";
 
         //RI InventoryList
         this.RI_INVENTORY_LIST_GRID_CONTAINER = "riInventoryListGridContainer";
@@ -1967,6 +1974,16 @@ class Enums {
         this.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE = "CONDITIONAL_FORMAT";
         this.CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE = "Shop Floor Notification";
 
+        // Asset Usage Entry modal grids.
+        this.INSPECTION_CRITERIA_LIST_GRID_CONTAINER = "inspectionCriteriaListGridContainer";
+        this.INSPECTION_CRITERIA_LIST_GENERIC_NAME = "inspectionCriteriaListGenericName";
+        this.ASSETS_LISTING_LIST_GRID_CONTAINER = "assetsListingListGridContainer";
+        this.ASSETS_LISTING_LIST_GENERIC_NAME = "assetsListingListGenericName";
+        this.ASSETS_RECORDED_LIST_GRID_CONTAINER = "assetsRecordedListGridContainer";
+        this.ASSETS_RECORDED_LIST_GENERIC_NAME = "assetsRecordedListGenericName";
+        this.ASSETS_RECORDED_HISTORY_LIST_GRID_CONTAINER = "assetsRecordedHistoryListGridContainer";
+        this.ASSETS_RECORDED_HISTORY_LIST_GENERIC_NAME = "assetsRecordedHistoryListGenericName";
+
         this.CONDITIONAL_FORMAT_OPERATION_GROUPS = {
             "text":            'text',
             "tcmDate":         'tcmDate',
@@ -2201,6 +2218,16 @@ class Enums {
         // AC Ttile Occupation List
         this.TITLE_OCCUPATION_GRID_CONTAINER = "titleOccupationGridContainer";
         this.TITLE_OCCUPATION_GRID_GENERIC_NAME = "titleOccupationGridGenericName";
+
+        //Approval Group Supplier Access
+        this.APPROVAL_GROUP_SUPPLIER_ACCESS_GRID_CONTAINER = "approvalGroupSupplierAccessGridContainer";
+        this.APPROVAL_GROUP_SUPPLIER_ACCESS_GENERIC_NAME = "approvalGroupSupplierAccessGenericName";
+        this.APPROVAL_GROUP_SUPPLIER_HISTORY_GRID_CONTAINER = "approvalGroupSupplierHistoryGridContainer";
+        this.APPROVAL_GROUP_SUPPLIER_HISTORY_GENERIC_NAME = "approvalGroupSupplierHistoryGenericName";
+
+        //Tcm Host Inventory
+        this.TCM_HOST_INVENTORY_LIST_GRID_CONTAINER = "tcmHostInventoryGridContainer";
+        this.TCM_HOST_INVENTORY_LIST_GRID_GENERIC_NAME = "tcmHostInventoryGridGenericName";
     }
 }
 

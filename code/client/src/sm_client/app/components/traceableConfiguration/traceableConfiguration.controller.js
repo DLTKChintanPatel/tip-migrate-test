@@ -1,10 +1,11 @@
-// LINT_TAG 92D9F626BBDFCAC973E6304F977CE7847C45369F620DE5D1E76FFF447D4AFE26
+// LINT_TAG CC5132817FCE528963A943FB176992C8CF396AB85E20334BBD5972C1EDBFFBE9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { showFirstPane } from '../splitter/splitter';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import lodash from 'lodash';
 
 class TraceableConfigurationController extends ComponentController {
     constructor ( name, dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -12,7 +13,7 @@ class TraceableConfigurationController extends ComponentController {
         this.domain = traceableconfigurationdomain;
         this.Scope = $scope.vm;
         this.scope = $scope;
-        this.timeout = $timeout;
+        this.$timeout = $timeout;
 
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
@@ -187,7 +188,7 @@ class TraceableConfigurationController extends ComponentController {
                         //     let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_UID;
                         //     traceByList.push(traceby);
                         // }
-                        if ( element.traceByShelfLife == "T" && self.isNullOrEmptyString(element.lifeCycleDuration) ) {
+                        if ( element.traceByShelfLife == "T" && self.isNullOrEmptyString(element.shelfLifeExpiration) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SHELF_LIFE;
                             traceByList.push( traceby );
                         }
@@ -217,6 +218,7 @@ class TraceableConfigurationController extends ComponentController {
                             } );
                         } else {
                             angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                            self.$timeout(() => {}, 0);
                             // reject( self.warningMessage );
                         }
                     } else {
@@ -786,6 +788,10 @@ class TraceableConfigurationController extends ComponentController {
         } else {
             this.gtLocationList = [];
         }
+    }
+
+    isDisabledFromSFE() {
+        return (this.domain.isShopFloorTc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
 }
 

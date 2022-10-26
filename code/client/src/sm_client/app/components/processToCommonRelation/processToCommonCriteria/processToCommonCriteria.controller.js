@@ -1,4 +1,4 @@
-// LINT_TAG 7D3ACB73351BE200D6A8F04D4CEDA8142B0D490E25257C039F68FED10533B208
+// LINT_TAG DE08682BAF42E2B02152BA0DA3707528893097050C869F974BBBF464F297DE9B
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -504,6 +504,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCriteriaFindFormSingle(${options.rowIndex})">`;
@@ -542,6 +543,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.relationIsScreenReadOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
@@ -676,6 +678,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         let index = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRowsByIndexes(index);
+        dataGrid.refresh();
         //this.openCommonCriteriaFindFormSingle(index);
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CAE0F92B9EFE32E360D59D98570E2D6546E21B9824A516BBEBABB7A638DE4C3D
+// LINT_TAG 427C850E9402AFFCC459A13B2B1127E7768E2A098F2167A5C04D8446C90EA10E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -11,10 +11,11 @@ import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindFor
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
 import moment from 'moment';
+import lodash from 'lodash';
 
 class NcListController extends NonconformanceController {
-    constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService) {
-        super('ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService);
+    constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService, notificationService) {
+        super('ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain);
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -54,19 +55,6 @@ class NcListController extends NonconformanceController {
             this.domain.query = '';
             this.domain.sfeWorkOrder = {};
             this.domain.sfeOperation = {};
-        }
-
-        // as we add in more external links, we'll want to conditional assign of externalDomain
-        if (this.domain.isShopFloorNc) {
-            this.domain.externalDomain = shopfloorexecutiondomain;
-            if (this.domain.externalDomain) {
-                this.domain.externalDomain.tab = 'NC';
-                if (this.domain.externalDomain.sfeViewOnly) {
-                    this.domain.userHasEditAccess = false;
-                }
-            }
-        } else {
-            this.domain.externalDomain = null;
         }
 
         if (this.domain.isShopFloorNc && this.domain.externalDomain && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
@@ -161,6 +149,7 @@ class NcListController extends NonconformanceController {
         }
         this.hidePhysicalAccountability = true;
         this.disablePhysicalAccountability = true;
+        this.domain.stateToReturn = lodash.get($stateParams, 'data.params.isEnabledDoneButton') ? lodash.get($stateParams, 'data.params.stateToReturn') : null;
 
         //this.loadNcListGrid();
 
@@ -617,6 +606,9 @@ class NcListController extends NonconformanceController {
                             self.clearSelectedLetterAndLine();
                             if (data.data.ncRecord) {
                                 self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData, hideLoadPanel);
+                                if (self.userData.restrictSupplier && self.domain.defaultContacts.length == 0) {
+                                    self.getDefaultContacts(data.data.ncRecord);
+                                }
                             }
                         }
                     });
@@ -688,6 +680,30 @@ class NcListController extends NonconformanceController {
                 }
             }
         });
+    }
+
+    getDefaultContacts(ncRecord) {
+        if (ncRecord && ncRecord.ncSupplier) {
+            let params = {
+                "supplier":     ncRecord.ncSupplier,
+                "siteCode":     this.isNullOrEmpty(ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : ncRecord.siteCode,
+                "businessUnit": ncRecord.businessUnit
+            };
+
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    angular.element('#warningMessNc').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                        }
+                    }
+                }
+            });
+        }
     }
 
     setPhysAcctButtons(e) {
@@ -880,18 +896,30 @@ class NcListController extends NonconformanceController {
         if (this.domain.sfeWorkOrder != workOrder) {
             this.domain.sfeWorkOrder = workOrder;
             let params = {};
-            let tempCondition = {};
+            let tempCondition = {
+                "relation":   "AND",
+                "conditions": [
+                    {
+                        "columnValue":    121,
+                        "operationValue": "1",
+                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
+                    },
+                    {
+                        "columnValue":    132,
+                        "operationValue": "20",
+                        "criteriaValue":  [ "VD" ]
+                    }
+                ]
+            };
             let crit = [ tempCondition ];
 
             params.queryType = "NC";
-            tempCondition.columnValue = 121;
-            tempCondition.operationValue = "1";
-            tempCondition.criteriaValue = [ this.domain.sfeWorkOrder.workOrder ];
             let q = {
                 "conditions": crit
             };
             params.conditions = JSON.stringify(q);
             params.ignoreSupplierRestriction = true;
+            params.includeFailChain = true;
 
             this.domain.setNcList({});
             this.domain.currentGridResults = [];
@@ -912,17 +940,21 @@ class NcListController extends NonconformanceController {
                 if (event && this.domain.isShopFloorNc &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
-                    this.doExtendChecks = true;
-                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        this.alreadyWarnedForClockOn = true;
-                        if ( result.clockedOn ) {
-                            this.getClockState();
-                        }
-                        this.timeout(() => {
-                            this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
-                        }, 100);
-                    });
-                    event.preventDefault();
+                    if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
+                        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                            if (result.lessSerialValidationFailed) {
+                                return;
+                            }
+                            this.alreadyWarnedForClockOn = true;
+                            if ( result.clockedOn ) {
+                                this.getClockState();
+                            }
+                            this.timeout(() => {
+                                this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                            }, 100);
+                        });
+                        event.preventDefault();
+                    }
                     break;
                 } else {
                     super.cleanup();

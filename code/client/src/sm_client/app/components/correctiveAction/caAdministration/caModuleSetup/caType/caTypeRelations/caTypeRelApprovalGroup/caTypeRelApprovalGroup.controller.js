@@ -1,4 +1,4 @@
-// LINT_TAG D59FB251F13AD581E9AD11833D3B71378D3DC81C465605AF82FE200BE0E398EB
+// LINT_TAG BFB6226DC0E78E6C8DF8886C68EA71B988FFE25BFDE7C2BA5727CE8F91DFA4E4
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -46,7 +46,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord) {
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
@@ -199,6 +199,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                                 "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridApprovalGroupFindForm(${options.rowIndex})">`;
@@ -237,6 +238,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})">`;

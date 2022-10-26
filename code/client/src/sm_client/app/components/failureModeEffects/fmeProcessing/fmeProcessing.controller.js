@@ -1,4 +1,4 @@
-// LINT_TAG 5EB71E8ABC4572B79075DEEAE36BD64914DE1F11C011300C99C72C73EAD2AB1
+// LINT_TAG D1ECBCBBD62F7148E490DBBFA8AE0571008626A5BB4556BE88581183300E6305
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -99,6 +99,7 @@ class FmeProcessingController extends FailureModeEffectsController {
 
     initializeUILayout() {
         this.loadUILayout().then(()=> {
+            this.disableAllValidationIcons();
             this.initAttachmentBars();
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.adminDrawerView);
@@ -772,10 +773,6 @@ class FmeProcessingController extends FailureModeEffectsController {
             }
         ];
 
-        if (this.isViewOnlyUIConfig()) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.standardView);
-        }
         if (this.isFromUIConfig && this.fmeTypeDomain) {
             [ ...this.standardView,
             ]
@@ -810,6 +807,12 @@ class FmeProcessingController extends FailureModeEffectsController {
 
     openTaskPlanning() {
         this.$state.go('app.failuremodeeffects.fmetaskplan');
+    }
+    disableAllValidationIcons() {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.standardView);
+        }
     }
 }
 

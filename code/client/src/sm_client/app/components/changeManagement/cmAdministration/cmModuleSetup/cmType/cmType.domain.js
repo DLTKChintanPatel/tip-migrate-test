@@ -1,4 +1,4 @@
-// LINT_TAG ECCA828C9FB9E8B9DCEE8EF8913D53BDFD9A844E44472F44F2A3D15E5A6F5511
+// LINT_TAG 60E62B050DD917882DA05BB63CDFD8D124C7A1DBF495D54BDBA7C120246B533F
 'use strict';
 
 class CmTypeDomain {
@@ -9,6 +9,7 @@ class CmTypeDomain {
         this.detailedDateFields = [
             "dateModified",
         ];
+        this.localizationService = {};
     }
 
     getBooleanFields() {

@@ -1,4 +1,4 @@
-// LINT_TAG DD692E837E3930647E687542A0BB2658B043ACCE5F8675B61DB2DBE3BCE263AF
+// LINT_TAG C1D05A045AAD425550D3F5CCEF2CC8A3188A3976EAA18B0866588DED684E33B1
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -268,9 +268,13 @@ class WorkInstructionListController extends WorkInstructionController {
     }
 
     changeSelectedRow(container) {
-        let dataGrid = getGridInstance( this.woListGridContainer );
+        let dataGrid = this.getDataGrid();
         if (this.domain.workInstructions.queryType == 'routing') {
-            dataGrid.selectRows(this.domain.workInstructions.selectedRouting, false);
+            dataGrid.selectRows(this.domain.workInstructions.selectedRouting, false).then(() => {
+                setTimeout(()=> {
+                    this.scrollToSelectedListRow(dataGrid, this.domain.workInstructions.selectedRoutingIndex);
+                }, 300);
+            });
         } else {
             dataGrid.selectRows(this.domain.workInstructions.selectedWo, false ).then(() => {
                 setTimeout(()=> {
@@ -281,6 +285,16 @@ class WorkInstructionListController extends WorkInstructionController {
         this.setHeader();
         // dataGrid.refresh();
         // this.scrollToSelectedListRow( dataGrid, this.domain.currentCommodityRecordIndex );
+    }
+
+    getDataGrid () {
+        let dataGrid;
+        if (this.domain.workInstructions.queryType == 'routing') {
+            dataGrid = getGridInstance( this.routeListGridContainer );
+        } else {
+            dataGrid = getGridInstance( this.woListGridContainer );
+        }
+        return dataGrid;
     }
 
     // clickOk(){
@@ -412,9 +426,24 @@ class WorkInstructionListController extends WorkInstructionController {
                 "caption":   lang.ORDER_QTY
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrderStatus',
-                "caption":   lang.WO_STATUS
+                "alignment":          'center',
+                "dataField":          'workOrderStatus',
+                "caption":            lang.WO_STATUS,
+                //This function will be reformed to a util in migration time
+                "calculateCellValue": function (data) {
+                    switch (data.workOrderStatus) {
+                        case "REL":
+                            return lang.RELEASED;
+                        case "WIP":
+                            return lang.STARTED;
+                        case "CMP":
+                            return lang.COMPLETE;
+                        case "CLS":
+                            return lang.CANCELLED;
+                        default:
+                            return "";
+                    }
+                },
             },
             {
                 "alignment": 'center',

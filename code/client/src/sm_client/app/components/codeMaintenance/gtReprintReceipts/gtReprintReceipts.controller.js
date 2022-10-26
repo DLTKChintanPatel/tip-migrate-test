@@ -1,4 +1,4 @@
-// LINT_TAG 32ED043931485F67967E8A3B34F678E599C369418B2B3F88FF6A9BE956C96B98
+// LINT_TAG 4E4CEC037971B8D71A16D8DF9C0A08E739CD141E7B4716D1D697103C8A98C734
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -16,6 +16,8 @@ class gtReprintReceiptsController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        /* Initial reportType for download form selector (*.xls or *.pdf) */
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         this.activate();
     }
 
@@ -58,19 +60,27 @@ class gtReprintReceiptsController extends CodeMaintenanceController {
         }
     }
 
+    triggerReport() {
+        this.domain.downloadReportScope = this;
+        angular.element('#downloadCommentsModel').modal('show');
+    }
+
     downloadReport() {
+        angular.element('#downloadCommentsModel').modal('hide');
         downloadFileFromServer('POST', 'gt/gtReprintReceipts', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     prepParamsForReport() {
         let params = {
-            "toolNum":      this.record.toolNum || "",
-            "loginId":      this.record.loginId.toLowerCase() || "",
-            "gtype":        this.record.gtype,
-            "transaction":  this.record.transaction,
-            "reportOption": this.record.reportOption,
-            "showSqlQuery": this.record.showSqlQuery,
-            "businessUnit": this.userData.businessUnit
+            "toolNum":         this.record.toolNum || "",
+            "loginId":         this.record.loginId.toLowerCase() || "",
+            "gtype":           this.record.gtype,
+            "transaction":     this.record.transaction,
+            "reportOption":    this.record.reportOption,
+            "showSqlQuery":    this.record.showSqlQuery,
+            "businessUnit":    this.userData.businessUnit,
+            "isReportTypePDF": this.domain.reportType.value == "PDF"
         };
         return params;
     }

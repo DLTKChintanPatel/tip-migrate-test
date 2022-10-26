@@ -1,4 +1,4 @@
-// LINT_TAG 7F6A5CDB9247B2345383093426AD7467DA884C7B0C0B457713FC344A9682D320
+// LINT_TAG 645C64FC20FCE404BB148173952DA7EF96196B43F07280F7A86FF31ABBF24E5E
 'use strict';
 import $log from 'hlog';
 
@@ -249,9 +249,24 @@ class workInstructionService {
                 "caption":   lang.WORK_ORDER_DATE_COMPLETION_SCHEDULED
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrderStatus',
-                "caption":   lang.WORK_ORDER_STATUS
+                "alignment":          'center',
+                "dataField":          'workOrderStatus',
+                "caption":            lang.WORK_ORDER_STATUS,
+                //This function will be reformed to a util in migration time
+                "calculateCellValue": function (data) {
+                    switch (data.workOrderStatus) {
+                        case "REL":
+                            return lang.RELEASED;
+                        case "WIP":
+                            return lang.STARTED;
+                        case "CMP":
+                            return lang.COMPLETE;
+                        case "CLS":
+                            return lang.CANCELLED;
+                        default:
+                            return "";
+                    }
+                },
             },
             {
                 "alignment": 'center',

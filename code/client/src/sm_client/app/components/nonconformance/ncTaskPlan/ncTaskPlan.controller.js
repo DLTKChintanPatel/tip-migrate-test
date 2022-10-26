@@ -1,4 +1,4 @@
-// LINT_TAG 686BDA9F1FB1C530D0084DA8F3252269E9BE6270E38F4AD9BCB65A9EBECBA081
+// LINT_TAG 536874EF9C991D0076CFAB6B7C7D175F9E4A6BFAA1189DFE223B3DFD57F1B22
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -12,8 +12,8 @@ import {
 } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class NcTaskPlanController extends NonconformanceController {
-    constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout, messageDialogBoxService, notificationService ) {
-        super( 'ncTaskPlan', dataService, nonconformancedomain, ncTaskPlanService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
+    constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain ) {
+        super( 'ncTaskPlan', dataService, nonconformancedomain, ncTaskPlanService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService, shopfloorexecutiondomain );
 
         this.fromState = $stateParams.fromState;
         this.ncTaskPlanService = ncTaskPlanService;
@@ -35,6 +35,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.isRowUpdated = false;
         this.currentRowIsReadOnly = false;
         this.selectTask = false;
+        this.edited = false;
         this.addDeleteDisable = false;
         this.reSeqDisable = false;
         this.instructionReadOnly = true;
@@ -341,7 +342,7 @@ class NcTaskPlanController extends NonconformanceController {
                     this.oldRow = selectedRow;
                     promise = saveAttachmentBars(this.taskPlanAttachmentBarSettings).then(() => {
                         this.oldRow = null;
-                        if (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated) {
+                        if (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated || this.edited) {
                             return this.saveTaskPlans( true );
                         } else {
                             return this.$q.resolve([]);
@@ -386,6 +387,7 @@ class NcTaskPlanController extends NonconformanceController {
             // this.isRowUpdated = true;
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
                 super.lockNc(this.ncRecord.ncsn);
+                this.edited = true;
             }
         };
         gridConfig.onRowUpdating = ( e ) =>{
@@ -1503,7 +1505,9 @@ class NcTaskPlanController extends NonconformanceController {
                 }
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
-                    this.saveTaskPlans( true, false, true, true );
+                    if ( this.edited ) {
+                        this.saveTaskPlans( true, false, true, true );
+                    }
                 }
                 this.domain.lockedByOther = false;
                 if (this.ncRecord) {
@@ -1529,7 +1533,9 @@ class NcTaskPlanController extends NonconformanceController {
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
-                    this.saveTaskPlans( true, true );
+                    if ( this.edited ) {
+                        this.saveTaskPlans( true, true );
+                    }
                 }
                 doLogout = false;
                 break;
@@ -1617,6 +1623,7 @@ class NcTaskPlanController extends NonconformanceController {
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
+                    this.edited = true;
                     self.updateTaskPlanText();
                 }
             });
@@ -1639,6 +1646,7 @@ class NcTaskPlanController extends NonconformanceController {
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
+                    this.edited = true;
                     self.updateResultText();
                 }
             });
@@ -1680,11 +1688,12 @@ class NcTaskPlanController extends NonconformanceController {
     openPersonApprovalGroupModal(rowIndex) {
         if (this.ncRecord.ncStatus != 'WCL' || this.ncPwadmin.allowEditKeyTaskData != 'T') {
             this.domain.findFormLoaded.loginId = true;
+            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getNcData().ncSupplier, this.domain.getNcData().siteCode, true, true, true);
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
                 let tpsn = datagrid.getKeyByRowIndex(rowIndex);
                 this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == tpsn));
-                openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+                openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false, supplierRestObj);
             }, 0);
         }
     }

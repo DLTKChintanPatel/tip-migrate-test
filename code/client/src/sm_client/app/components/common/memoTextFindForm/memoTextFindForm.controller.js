@@ -1,4 +1,4 @@
-// LINT_TAG 4EFC7510B0CFB8A53659A63A3A9D5BB168C1A91E257A54BE0990EF190962B985
+// LINT_TAG 27B6F6002327B288F185C298338AE7019CE38D4FCCE77E04029CC2DA5AE91F92
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -60,6 +60,9 @@ class MemoTextFindFormController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $(id).on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }
         this.memoTextListGridConfig = this.getMemoTextListGridConfig();

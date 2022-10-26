@@ -1,4 +1,4 @@
-// LINT_TAG 21589B964CC440473234BA37A28E713E38381FB60835C877B64865647BE3A5FF
+// LINT_TAG CF58F43FF073C88191E456278C37961B144211B50B783FA9C981299478CC4A0C
 'use strict';
 import $log from 'hlog';
 import Enums from './../enums';
@@ -392,6 +392,18 @@ class OperationUpdateFormController {
                     let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                     return cellvalue;
                 },
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'planNumber',
+                "caption":      lang.PLAN_NUMBER,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'planRevision',
+                "caption":      lang.PLAN_REVISION,
                 "allowEditing": false
             },
 

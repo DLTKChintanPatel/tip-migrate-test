@@ -1,4 +1,4 @@
-// LINT_TAG 3BCA4203D2D77C5F86CADCC623F565CDE1C72E4C3372D124F5D0BE58476A6743
+// LINT_TAG 8A33C98EE5A5865D88C84BE61DBA382408406889FB1D64FD3C97F760CECF6B69
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1179,8 +1179,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
     openPersonApprovalGroupModal(index) {
         this.loginIdFindFormClickIndex = index;
         this.findFormLoaded.loginId = true;
+        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, true, true, true);
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false, supplierRestObj);
         }, 0);
     }
 
