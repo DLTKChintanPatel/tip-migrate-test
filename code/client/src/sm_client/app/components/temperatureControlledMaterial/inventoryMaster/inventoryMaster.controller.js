@@ -1,4 +1,4 @@
-// LINT_TAG A6AD06E4C180774CA24F09D5702E1F5F8364A60B07D7D0689F794BF9FF20663A
+// LINT_TAG D0890F983DE9C5AEA8227D655990303D09F1262A70713D57DE8121C00322B4BC
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -35,6 +35,7 @@ class InventoryMasterController extends ComponentController {
         this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
         this.copyRecordGeneratorGridContainer = this.enums.COPY_RECORD_GENERATOR_GRID_CONTAINER;
         this.copyRecordGeneratorGridConfig = this.getCopyRecordGeneratorGridConfig();
+        this.precisionForContainerCal = 8;
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }
@@ -1258,11 +1259,12 @@ class InventoryMasterController extends ComponentController {
     }
 
     updateCopyModalCalculation(previousValue, newValue) {
-        this.domain.gridListTotal -= previousValue;
-        this.domain.gridListTotal += newValue;
-        this.domain.grandTotal = this.domain.gridListTotal
-            + this.domain.associatedContainerQty
-            + this.domain.currentSelectedIM.initialContainerQty;
+        this.domain.gridListTotal = this.convertToProperDecimalValue(this.domain.gridListTotal, this.precisionForContainerCal) - this.convertToProperDecimalValue(previousValue, this.precisionForContainerCal);
+        this.domain.gridListTotal = this.convertToProperDecimalValue(this.convertToProperDecimalValue(this.domain.gridListTotal, this.precisionForContainerCal)
+            + this.convertToProperDecimalValue( newValue, this.precisionForContainerCal ), this.precisionForContainerCal);
+        this.domain.grandTotal = this.convertToProperDecimalValue(this.domain.gridListTotal, this.precisionForContainerCal)
+            + this.convertToProperDecimalValue(this.domain.associatedContainerQty, this.precisionForContainerCal)
+            + this.convertToProperDecimalValue(this.domain.currentSelectedIM.initialContainerQty, this.precisionForContainerCal);
     }
 }
 
