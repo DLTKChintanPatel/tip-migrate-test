@@ -7,7 +7,7 @@
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.hidePhysicalAccountability || vm.ncPwAdmin.allowPhysicalAccountProcess != 'T'" ng-disabled="vm.checkInDisabled() || !vm.domain.userHasEditAccess" ng-click="vm.releaseSelected()">{{vm.vari[0].RELEASE}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.hidePhysicalAccountability || vm.ncPwAdmin.allowPhysicalAccountProcess != 'T'" ng-disabled="vm.unReleaseDisabled() || !vm.domain.userHasEditAccess" ng-click="vm.unReleaseSelected()">{{vm.vari[0].UNRELEASE}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.createNcRecCopyAllowed()" ng-click="vm.createNcRecCopy()" ng-disabled="!vm.domain.userHasEditAccess|| !vm.domain.relatedNcTypeAllowsEdit" >{{vm.vari[0].COPY_NC}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.massCommentsReassignEnable() || !vm.domain.userHasEditAccess" ng-click="vm.openMassCommentReass()" >{{vm.vari[0].MASS_COMMENTS_REASSIGN}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.massCommentsReassignEnable()" ng-disabled="!vm.domain.userHasEditAccess" ng-click="vm.openMassCommentReass()" >{{vm.vari[0].MASS_COMMENTS_REASSIGN}}</button>
             </div>
         </div>
 
