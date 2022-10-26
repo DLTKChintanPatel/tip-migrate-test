@@ -1,4 +1,4 @@
-// LINT_TAG C05EB842ADCFF24259F4A34E15ADCCF4D1DEA7C44F9D229F20BDDDC44B155288
+// LINT_TAG B0D523160CFCDEA313D50A5DBC35A2F630FFE9E23E8FC8FE695B8B5DF13EC2DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -243,7 +243,7 @@ public class AgentLogDAO extends BaseDAO {
     public synchronized void deleteAgentLogFromDate(String businessUnit, String serviceType, String processType, String agentType, Date deleteFromDate) {
         StringBuilder logHeaderDeletionSql = new StringBuilder(1024);
         logHeaderDeletionSql.append(" DELETE FROM G_AGENT_LOG ");
-        logHeaderDeletionSql.append(" WHERE LOG_DATE <= :deleteFrom ) ");
+        logHeaderDeletionSql.append(" WHERE LOG_DATE <= :deleteFrom ");
         logHeaderDeletionSql.append("  and BUSINESS_UNIT = :businessUnit ");
         logHeaderDeletionSql.append("  and SERVICE_TYPE = :serviceType ");
         logHeaderDeletionSql.append("  and PROCESS_TYPE = :processType ");
