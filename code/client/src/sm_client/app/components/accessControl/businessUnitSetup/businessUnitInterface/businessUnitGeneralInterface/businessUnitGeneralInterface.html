@@ -270,7 +270,7 @@
 <div class="modal" id="interfaceProfileModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" style="width: 700;" role="document" style="margin-top: 160px;">
-        <div class="modal-content" style="width: 850px;">
+        <div class="modal-content" style="width: 900px;">
             <div class="modal-header">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].ADD_INTERFACE_PROFILE}}">
                     <div class="fixed-length" style="width: 270px;">{{vm.vari[0].ADD_INTERFACE_PROFILE}}</div>
@@ -312,6 +312,11 @@
                         ng-focus="vm.helpModalListener(vm.vari[0].INTERFACE_VERSION, 'INTERFACE_VERSION', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:17')">
                             <option ng-repeat="select in vm.mrpVersions" value="{{select}}">{{select}}</option>
                         </select>
+                    </div>
+                    <div class="col-md-3" style="margin-top:5px; margin-left:10px" ng-if= "vm.queryData.mrpType == 'DELTEK'">
+                        <label style="float:left" ng-attr-title="{{vm.vari[0].VIEW_VERSION_COMPATIBILITY}}">{{vm.vari[0].COSTPOINT_VIEWS_VERSION}}</label>
+                        <!-- TWJ-8619 - Hardcoded view verison for now. -->
+                        <label style="margin-left: 10px" ng-attr-title="{{vm.vari[0].VIEW_VERSION_COMPATIBILITY}}">1.1</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
