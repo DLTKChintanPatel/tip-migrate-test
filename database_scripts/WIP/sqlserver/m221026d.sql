@@ -5,7 +5,7 @@
        date: 10/26/2022
    versions: WEB
       issue: TWJ-8643
-       desc: Insert Z_NEXT_ID for G_AGENT_LOG table for Child Business Unit and Stand alone business Unit.
+       desc: Insert Z_NEXT_ID for G_AGENT_LOG table for all Business Units
 */
 
 DECLARE @filename varchar(10)
