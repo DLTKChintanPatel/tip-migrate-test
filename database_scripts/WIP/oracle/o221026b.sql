@@ -39,8 +39,7 @@ BEGIN
                      SERVICE_TYPE,
                      PROCESS_TYPE,
                      AGENT_TYPE,
-                     BUSINESS_UNIT
-                     )
+                     BUSINESS_UNIT )
       SELECT G_AGENT_LOG_DETAIL.LOG_DATE , 
       G_AGENT_LOG_DETAIL.LOG_LEVEL,
       G_AGENT_LOG_DETAIL.LOG_TRACE, 
