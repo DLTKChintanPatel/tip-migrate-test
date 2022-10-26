@@ -15,7 +15,7 @@ DECLARE @maxId int;
 DECLARE @buCursor CURSOR;
 DECLARE @businessUnit NVARCHAR(12);
 
-select @filename = 'm221025z'
+select @filename = 'm221026z'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
