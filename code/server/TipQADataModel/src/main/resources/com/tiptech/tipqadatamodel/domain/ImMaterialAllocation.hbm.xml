@@ -71,6 +71,27 @@
                 <comment>Remaining Handling Life Minutes at Cure</comment>
             </column>
         </property>
+        <property name="transactionSn" type="java.lang.Long">
+            <column name="TRANSACTION_SN" precision="10" scale="0">
+                <comment>Points to the record transacted (either in or out) against this material allocation record</comment>
+            </column>
+        </property>
+        <property name="remRoomMinAtCure" type="java.lang.Long">
+            <column name="REM_ROOM_MIN_AT_CURE" precision="10" scale="0">
+                <comment>Remaining Room Minutes at Cure</comment>
+            </column>
+        </property>
+        <property name="shelfLifeExpirationDate" type="timestamp">
+            <column name="SHELF_LIFE_EXPIRATION_DATE" length="8">
+                <comment>Expiration date for shelf life</comment>
+            </column>
+        </property>
+        <property name="shelfLifeWipExpirationDate" type="timestamp">
+        <column name="SHELF_LIFE_WIP_EXPIRATION_DATE" length="8">
+            <comment>Expiration date for shelf wip life</comment>
+        </column>
+        </property>
+
     </class>
 
   <database-object>

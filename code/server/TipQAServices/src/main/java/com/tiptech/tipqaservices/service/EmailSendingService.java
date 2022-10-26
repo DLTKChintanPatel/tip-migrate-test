@@ -1,0 +1,331 @@
+// LINT_TAG 90AE0362709DCD0A122F517A6127EE125A83C61ED40C6C50A7F4A71034205F63
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
+import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
+import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.exception.ExceptionUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import javax.activation.DataHandler;
+import javax.mail.Message;
+import javax.mail.Multipart;
+import javax.mail.SendFailedException;
+import javax.mail.Transport;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeBodyPart;
+import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeMultipart;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.util.Date;
+import java.util.concurrent.Callable;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+@Service(value = "EmailSendingService")
+public class EmailSendingService implements Callable<Boolean> {
+    
+    @Autowired
+    NotificationService notificationService;
+
+    @Autowired
+    NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    EmailMsgWebDAO emailMsgWebDAO;
+
+    final static Logger logger = LogManager.getLogger(EmailSendingService.class);
+
+    
+    private SendEmailInfoDTO emailInfoDto;
+    private Session hibernateSession;
+    private javax.mail.Session emailSession;
+    
+    public EmailSendingService() {
+        
+    }
+
+    //only hibernate session
+    public EmailSendingService(SendEmailInfoDTO emailInfoDto, Session hibernateSession,
+                               NotificationService notificationService, NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO ) {
+        this.emailInfoDto = emailInfoDto;
+        this.hibernateSession = hibernateSession;
+        getEmailSession(this.emailInfoDto.getEmailOptions());
+        initializeEmailSendingServiceOrDao(notificationService, notificationTemplateService, emailMsgWebDAO);
+    }
+    
+    //No hibernate session, no email session
+    public EmailSendingService(SendEmailInfoDTO emailInfoDto, NotificationService notificationService,
+                               NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO) {
+        this.emailInfoDto = emailInfoDto;
+        this.hibernateSession = null;
+        getEmailSession(this.emailInfoDto.getEmailOptions());
+        initializeEmailSendingServiceOrDao(notificationService, notificationTemplateService, emailMsgWebDAO);
+    }
+    
+    //Pass already created email session
+    public EmailSendingService(SendEmailInfoDTO emailInfoDto, javax.mail.Session emailSession,
+                               NotificationService notificationService, NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO) {
+        this.emailInfoDto = emailInfoDto;
+        this.hibernateSession = null;
+        this.emailSession = emailSession;
+        initializeEmailSendingServiceOrDao(notificationService, notificationTemplateService, emailMsgWebDAO);
+    }
+
+    private void initializeEmailSendingServiceOrDao( NotificationService notificationService, NotificationTemplateService notificationTemplateService,
+                                                    EmailMsgWebDAO emailMsgWebDAO ){
+        this.notificationService = notificationService;
+        this.notificationTemplateService = notificationTemplateService;
+        this.emailMsgWebDAO = emailMsgWebDAO;
+    }
+    
+    private void getEmailSession(TEmailOptions emailOptions) {
+        if(emailOptions != null) {
+            this.emailSession = NotificationService.createEmailSession(
+                    emailOptions.smtpServer,
+                    emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(), 
+                    emailOptions.smtpUserName,
+                    emailOptions.decryptPassword(emailOptions.smtpPwd), 
+                    Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                    Boolean.parseBoolean(emailOptions.smtpUseTLS)
+            );
+        } else {
+            this.emailSession = null;
+        }
+    }
+
+    
+    @Override
+    public Boolean call() throws Exception {
+        
+        if(this.emailSession == null || this.emailInfoDto == null) {
+            return false;
+        }
+
+        this.printMachineNameInLog();
+        
+        if(this.emailInfoDto.isInterfaceReportEmail()) {
+            return sendIntefaceReportMail(
+                    this.emailSession, this.emailInfoDto.getBytearray(), 
+                    this.emailInfoDto.getTitle(), this.emailInfoDto.getToEmail(),
+                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getToday(), this.emailInfoDto.getEmailOptions(),
+                    this.emailInfoDto.getBody(), this.emailInfoDto.getSubject(), this.emailInfoDto.getFromEmail()
+            );
+        }
+        
+        if(this.emailInfoDto.isSendEmailWithoutEmailLog()) {
+            this.sendEmail(
+                    this.emailSession, this.emailInfoDto.getFromEmail(), this.emailInfoDto.getUserName(), this.emailInfoDto.getToEmail(),
+                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getSubject(), this.emailInfoDto.getBody(), this.emailInfoDto.getToday(), 
+                    this.emailInfoDto.isHtmlCotent()
+            );
+            return true;
+        }
+        
+        return sendEmailAndInsertLogEmail(
+                this.emailSession, this.hibernateSession, this.emailInfoDto.getEmailMsgWeb(), this.emailInfoDto.getToday(), 
+                this.emailInfoDto.getErrorMsgHeader(), this.emailInfoDto.getSuccessMessage(), 
+                this.emailInfoDto.getEmailOptions(), this.emailInfoDto.isHtmlCotent(), this.emailInfoDto.isUpdateEmailMsg()
+        );
+    }
+
+    public void printMachineNameInLog() {
+        try {
+            logger.error("Initiating email from: " + InetAddress.getLocalHost().getHostName());
+        } catch (UnknownHostException ex) {
+            logger.error("Could not resolve Host name.");
+        }
+    }
+
+    public Boolean sendEmailAndInsertLogEmail(javax.mail.Session emailSession, Session session, GEmailMsgWeb emailMsg, Date today,
+                                              String errorMsgHeader, String successMessage,
+                                              TEmailOptions emailOptions, boolean isHtmlContent, boolean updateEmailMsg) {
+        Boolean response = false;
+        errorMsgHeader = isNullorEmpty(errorMsgHeader) ? "" : errorMsgHeader;
+       
+        String toList = getFormattedToListForEmailSending(emailMsg);
+        String ccList = getFormattedCCListForEmailSending(emailMsg);
+        
+        try {
+            sendEmail(emailSession, emailMsg.getFromEmail(), emailOptions.smtpUserName,
+                    toList, ccList, emailMsg.getSubject(), emailMsg.getContent(), today, isHtmlContent);
+            emailMsg.setSentDate(today);
+            emailMsg.setBothMessageText(successMessage);
+            response = true;
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            emailMsg.setrStatus("E");
+            emailMsg.setSentDate(today);
+            String errorMessage = generateErrorMessageFromExceptionForGeneralEmailSending(ex.getMessage(), emailMsg);
+            emailMsg.setBothMessageText(errorMsgHeader + errorMessage);
+            response = false;
+        } finally {
+            insertEmailLog(session, emailMsg, updateEmailMsg);
+        }
+       
+        return response;
+    }
+    
+    private String getFormattedToListForEmailSending(GEmailMsgWeb emailMsg) {
+        String toList = emailMsg.getRecipntEmailAddr();
+        if (toList == null) {
+            toList = "";
+        } else {
+            toList = toList.trim();
+        }
+        if (StringUtils.isNotEmpty(emailMsg.getRecipntEmailAddr2())) {
+            toList = toList + (toList.endsWith(";") ? "" : ";") + emailMsg.getRecipntEmailAddr2().trim();
+        }
+        toList = toList.replaceAll(";", ",");
+        return toList;
+    }
+    
+    private String getFormattedCCListForEmailSending(GEmailMsgWeb emailMsg) {
+        String ccList = emailMsg.getCcEmailAddr();
+        if (ccList == null) {
+            ccList = "";
+        } else {
+            ccList = ccList.trim();
+        }
+        if (StringUtils.isNotEmpty(emailMsg.getCcEmailAddr2())) {
+            ccList = ccList + (ccList.endsWith(";") ? "" : ";") + emailMsg.getCcEmailAddr2().trim();
+        }
+        ccList = ccList.replaceAll(";", ",");
+        return ccList;
+    }
+    
+    private String generateErrorMessageFromExceptionForGeneralEmailSending(String exceptionMessage, GEmailMsgWeb emailMsg) {
+        String errorMessage = "";
+        if ("INVALID_EMAIL_ADDRESS".equals(exceptionMessage)) {
+            errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>",
+                    notificationTemplateService.sanitizeString(emailMsg.getRecipientCode()));
+        } else if ("Illegal address".equals(exceptionMessage)) {
+            errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>",
+                    notificationTemplateService.sanitizeString(emailMsg.getRecipientCode()));
+        } else {
+            errorMessage = exceptionMessage;
+        }
+        return errorMessage;
+    }
+    
+    public void insertEmailLog(Session hibernateSession, GEmailMsgWeb emailMsg, boolean updateEmailMsg) {
+        try {
+            if(hibernateSession != null) {
+                if(updateEmailMsg && emailMsg.getMsgId() != 0) {
+                    emailMsgWebDAO.updateEmailMsgWebRecord(hibernateSession, emailMsg);
+                } else {
+                    emailMsgWebDAO.insertEmailMsgWebRecord(hibernateSession, emailMsg);
+                }
+            } else {
+                if(updateEmailMsg && emailMsg.getMsgId() != 0) {
+                    emailMsgWebDAO.updateEmailMsgWebRecord(emailMsg);
+                } else {
+                    emailMsgWebDAO.insertEmailMsgWebRecord(emailMsg);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }
+    
+    public void sendEmail(javax.mail.Session emailSession, String fromEmail, String userName, String toEmail, String ccEmail, String subject, String body,
+                          Date sentDate, boolean isHtmlContent) throws Exception {
+        try {
+
+            MimeMessage msg = createBasicMimeMessageWithoutContentAndRecipient(emailSession, fromEmail, userName, sentDate, subject);
+            
+            if(isHtmlContent) {
+                msg.setContent(
+                        body,
+                        "text/html");
+            } else {
+                msg.setText(body);
+            }
+            
+            if(toEmail != null && toEmail.trim().length() > 0) {
+                msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
+                if (StringUtils.isNotBlank(ccEmail)) {
+                    msg.setRecipients(Message.RecipientType.CC, InternetAddress.parse(ccEmail, false));
+                }
+                Transport.send(msg);
+            }
+        } catch (SendFailedException ex) {
+            ex.printStackTrace();
+            logger.error(ex);
+            if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
+                throw new Exception("INVALID_EMAIL_ADDRESS : "+ ExceptionUtils.getRootCauseMessage(ex));
+            }
+            throw ex;
+        }
+    }
+
+    public boolean sendIntefaceReportMail(javax.mail.Session emailSession, byte[] bytearray, String title, String emailRecipients, String ccRecipients,
+                                          Date currentDate, TEmailOptions emailOptions, String bodyText,
+                                          String subject, String fromEmail) throws Exception {
+
+        boolean emailSentSuccessfully = false;
+        try {
+            Multipart multipart = getMultipartBodyContent(bytearray, title, bodyText);
+            fromEmail = !isNullorEmpty(fromEmail) ? fromEmail : emailOptions.smtpUserName;
+            MimeMessage msg = createBasicMimeMessageWithoutContentAndRecipient(
+                    emailSession,
+                    fromEmail, 
+                    fromEmail,
+                    currentDate, subject
+            );
+            
+            msg.setContent(multipart);
+            
+            for (String to : emailRecipients.split("[\\s,;]+")) {
+                msg.addRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
+            }
+            if (!isNullorEmpty(ccRecipients)) {
+                for (String cc : ccRecipients.split("[\\s,;]+")) {
+                    msg.addRecipients(Message.RecipientType.CC, InternetAddress.parse(cc));
+                }
+            }
+            //msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(emailRecipients, false));
+            //msg.setRecipients((Message.RecipientType.CC, emailRecipients);
+            Transport.send(msg);
+            emailSentSuccessfully = true;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            emailSentSuccessfully = false;
+        }
+        return emailSentSuccessfully;
+    }
+    
+    private Multipart getMultipartBodyContent(byte[] byteArray, String title, String bodyText) throws Exception {
+        Multipart multipart = new MimeMultipart();
+        //Attach File for mail
+        MimeBodyPart msgBodyPart = new MimeBodyPart();
+        BufferedDataSource bds = new BufferedDataSource(byteArray, title);
+        msgBodyPart.setDataHandler(new DataHandler(bds));
+        msgBodyPart.setFileName(bds.getName());
+        multipart.addBodyPart(msgBodyPart);
+        if(bodyText != null) {
+            MimeBodyPart msgBodyText = new MimeBodyPart();
+            msgBodyText.setText(bodyText);
+            multipart.addBodyPart(msgBodyText);
+        }
+        return multipart;
+    }
+    
+    public MimeMessage createBasicMimeMessageWithoutContentAndRecipient(javax.mail.Session emailSession, String fromEmail, String username, Date today, String subject) throws Exception {
+        MimeMessage msg = new MimeMessage(emailSession);
+        msg.addHeader("format", "flowed");
+        fromEmail = notificationService.getUpdatedFromEmail(fromEmail);
+        msg.setFrom(isNullorEmpty(username) ? new InternetAddress(fromEmail) : new InternetAddress(fromEmail, username));
+        msg.setSubject(subject, "UTF-8");
+        msg.setSentDate(today);
+        return msg;
+    }
+}

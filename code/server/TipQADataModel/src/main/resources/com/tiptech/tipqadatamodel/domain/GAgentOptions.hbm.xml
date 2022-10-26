@@ -18,6 +18,11 @@
     <property name="dateRevised" type="timestamp">
       <column length="7" name="DATE_REVISED"/>
     </property>
+    <property name="enableAgent" type="string">
+      <column length="1"  name="ENABLE_AGENT" not-null="true" default="'T'">
+        <comment>Allow User to enable or disable agent.</comment>
+      </column>
+    </property>
     <set fetch="select" inverse="true" lazy="true" name="GAgentStatusesForInterfaceOptionsPk" table="G_AGENT_STATUS">
       <key>
         <column name="INTERFACE_OPTIONS_PK" precision="10" scale="0"/>

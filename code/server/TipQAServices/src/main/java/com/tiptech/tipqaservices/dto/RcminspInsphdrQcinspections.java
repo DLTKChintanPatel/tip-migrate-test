@@ -96,4 +96,5 @@ public class RcminspInsphdrQcinspections {
     public void setRcminspInsplnInspdetails(RcminspInsplnInspdetails rcminspInsplnInspdetails) {
         this.rcminspInsplnInspdetails = rcminspInsplnInspdetails;
     }
+
 }

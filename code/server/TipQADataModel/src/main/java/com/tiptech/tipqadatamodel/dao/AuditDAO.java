@@ -1,4 +1,4 @@
-// LINT_TAG C8808DB89BEBDBEFC302636515F162F82D7F05E8C0B4E899401E6C5E8E837531
+// LINT_TAG 74C95492DEB6A49B8A46EAC79D2D0A16C3ABCBEBA473480C12BF07603FD32D96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,9 +13,12 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToPgrp;
 import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
 import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
+import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmCriteria;
 import com.tiptech.tipqadatamodel.domain.AmObjComments;
 import com.tiptech.tipqadatamodel.domain.AmPfCodes;
+import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
@@ -94,11 +97,14 @@ public class AuditDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(AuditDAO.class);
 
-    public Object[] getAuditIdentification(long amSn, String businessUnit) {
-        return  getAuditIdentification(amSn, businessUnit, false, null, null, null, null);
+    public Object[] getAuditIdentification(long amSn, String businessUnit, List<String> businessUnitList) {
+        return  getAuditIdentification(amSn, businessUnit, false, null, null, 
+                null, null, businessUnitList);
     }
 
-    public Object[] getAuditIdentification(long amSn, String businessUnit, boolean checkForValidation, List<String> suppliers, QueryOptionsDTO qOptions, String customer, List<String> auditTypes) {
+    public Object[] getAuditIdentification(long amSn, String businessUnit, boolean checkForValidation, List<String> suppliers, 
+                                           QueryOptionsDTO qOptions, String customer, List<String> auditTypes, List<String> businessUnitList) 
+    {
 
         String addOp = "+";  //TODO refactor these to consts or enum. 
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
@@ -185,7 +191,8 @@ public class AuditDAO extends BaseDAO{
         sql.append(addOp);
         sql.append(" ' ' ");
         sql.append(addOp);
-        sql.append(" LASTNAME FROM AC_IDS WHERE LOGINID = AM_RECORD.AUDIT_PERFORMED_BY) AS AUDIT_PERFORMED_BY_NAME \n");
+        sql.append(" LASTNAME FROM AC_IDS WHERE LOGINID = AM_RECORD.AUDIT_PERFORMED_BY) AS AUDIT_PERFORMED_BY_NAME, \n");
+        sql.append(" G_PROJECT.PROJECT_DESC \n");
         sql.append(" FROM AM_RECORD\n");
         sql.append(" LEFT JOIN G_VENDOR ON\n");
         sql.append("  (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n");
@@ -202,7 +209,7 @@ public class AuditDAO extends BaseDAO{
         sql.append("   AND (AM_RECORD.SITE_CODE = G_VENDOR_SITES.SITE_CODE)\n");
         sql.append("  LEFT JOIN G_PROJECT ON\n");
         sql.append("   (AM_RECORD.PROJECT = G_PROJECT.PROJECT)\n");
-        sql.append("   AND (AM_RECORD.BUSINESS_UNIT = G_PROJECT.BUSINESS_UNIT)\n");
+        sql.append("   AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("WHERE\n");
         sql.append("   (AM_RECORD.AMSN = :amSn)\n");
         sql.append("   AND (AM_RECORD.BUSINESS_UNIT = :businessUnit)");
@@ -227,6 +234,7 @@ public class AuditDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("amSn", amSn);
         query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("buList", businessUnitList);
         if(checkForValidation) {
             if ((suppliers != null) && !suppliers.isEmpty()){
                 query.setParameterList("supplier", suppliers);
@@ -730,7 +738,7 @@ public class AuditDAO extends BaseDAO{
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes,
                                                  QueryOptionsDTO qOptions, String rStatus, String customer, int limit,
-                                                 Map<String, Set<String>> supplierSiteCodeMap) {
+                                                 Map<String, Set<String>> supplierSiteCodeMap, List<String> businessUnitList, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
         
         List<AuditListResultDTO> response = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
@@ -757,7 +765,8 @@ public class AuditDAO extends BaseDAO{
         sql.append("    AM_RECORD.PCNT_PASSED, AM_RECORD.TOTAL_PASSED, \n"); //40,41
         sql.append("    AM_RECORD.TOTAL_FAILED, AM_RECORD.PCNT_MAX_WEIGHTED, \n"); //42,43
         sql.append("    AM_RECORD.TOTAL_SCORE, AM_RECORD.TOTAL_POSSIBLE, \n"); //44,45
-        sql.append("    AM_RECORD.TOTAL_WEIGHTED, TOTAL_POS_WEIGHTED \n"); //46,47
+        sql.append("    AM_RECORD.TOTAL_WEIGHTED, TOTAL_POS_WEIGHTED, \n"); //46,47
+        sql.append("    G_PROJECT.PROJECT_DESC\n"); //48
         sql.append("    ");
 
         
@@ -776,7 +785,7 @@ public class AuditDAO extends BaseDAO{
         sql.append("LEFT JOIN G_CUSTOMER ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER)\n");
         sql.append("                AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
         sql.append("LEFT JOIN G_PROJECT ON (AM_RECORD.PROJECT = G_PROJECT.PROJECT)\n");
-        sql.append("                AND (G_PROJECT.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
+        sql.append("                AND (G_PROJECT.BUSINESS_UNIT IN (:buList))\n");
         sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID)\n");
         sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID)\n");
         sql.append("LEFT JOIN AC_IDS AC_IDS3 ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID)\n");
@@ -801,7 +810,11 @@ public class AuditDAO extends BaseDAO{
             sql.append("AND AM_RECORD.R_STATUS = 'A'\n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+        if(isSupplierRestricted) {
+            sql.append(" AND ( \n");
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("AM_RECORD", "ASSIGNED_TO",  siteCodeActivated, loginid, businessUnit));
+            sql.append(" )\n");
+        }
 
         for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);
@@ -825,6 +838,7 @@ public class AuditDAO extends BaseDAO{
             query.setParameter("customer", customer);
         }
         query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("buList", businessUnitList);
         if(auditTypes.isEmpty()){
             auditTypes.add("");
         }
@@ -892,11 +906,12 @@ public class AuditDAO extends BaseDAO{
             audit.setTotalPossible((BigDecimal) item[45]);
             audit.setTotalWeighted((BigDecimal) item[46]);
             audit.setTotalPosWeighted((BigDecimal) item[47]);
+            audit.setProjectDesc((String) item[48]);
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 37;
+                int i = 48;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -3853,6 +3868,14 @@ public class AuditDAO extends BaseDAO{
         List<AmTypeCaTypeRel> rel = cr.list();
         return rel; 
     }
+
+    public AmTypeCaTypeRel getAmTypeCaType(String amType, String caType, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "amType", amType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(AmTypeCaTypeRel.class, conditions);
+    }
     
     public List<AuditFindFormDTO> getAuditListForFindForm(AuditFindFormRequestDTO request, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
@@ -4184,4 +4207,40 @@ public class AuditDAO extends BaseDAO{
         query.setParameterList("businessUnitList", businessUnitList);
         query.executeUpdate();
     }
+    public List<AmProcessToCrit> getProcessCodeList(List<String> critCodeList, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmProcessToCrit.class);
+        cr.add(Restrictions.in("critCode", critCodeList));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<AmProcessToCrit> processCodeList = cr.list();
+        return processCodeList;
+
+    }
+    public  List<AmCommToCrit> getCommodityCodeList(List<String> critCodeList, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommToCrit.class);
+        cr.add(Restrictions.in("critCode", critCodeList));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<AmCommToCrit> commodityCodeList = cr.list();
+        return commodityCodeList;
+    }
+
+    public List<AmPgrpToCrit> getPartGroupList(List<String> critCodeList, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmPgrpToCrit.class);
+        cr.add(Restrictions.in("critCode", critCodeList));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<AmPgrpToCrit> partGroupList = cr.list();
+       return partGroupList;
+    }
+
+    public List<AmAuditToCrit> getAuditTypeList(List<String> critCodeList, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmAuditToCrit.class);
+        cr.add(Restrictions.in("critCode", critCodeList));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<AmAuditToCrit> auditTypeList = cr.list();
+        return auditTypeList;
+    }
+
 }

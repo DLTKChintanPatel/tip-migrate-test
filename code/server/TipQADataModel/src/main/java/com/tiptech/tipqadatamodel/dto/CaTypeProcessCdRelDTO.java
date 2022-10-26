@@ -1,5 +1,8 @@
-// LINT_TAG 34BC22793E7ABF62BE0AF40AB8768672ADFB660C6004DBAE4C386F4A3F5C64FD
+// LINT_TAG A2BC2FFF4CE8E68E481400C5FBEA51F2AC846CA11E650DEA5ACD23174B467BC5
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
+import org.springframework.beans.BeanUtils;
 
 public class CaTypeProcessCdRelDTO {
 
@@ -9,6 +12,13 @@ public class CaTypeProcessCdRelDTO {
     private String processDesc;
     private String businessUnit;
     private String origBusinessUnit;
+
+    public CaTypeProcessCdRelDTO() {}
+
+    public CaTypeProcessCdRelDTO(CaTypeProcessCdRel caTypeProcessCdRel, String processDesc) {
+        BeanUtils.copyProperties(caTypeProcessCdRel, this);
+        this.processDesc = processDesc;
+    }
 
     public long getCaTypeProcessCdRelPk() {
         return this.caTypeProcessCdRelPk;

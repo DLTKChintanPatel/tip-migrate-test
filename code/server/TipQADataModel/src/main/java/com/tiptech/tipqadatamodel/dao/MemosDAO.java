@@ -1,4 +1,4 @@
-// LINT_TAG DE9578621776A9BF9CDDB2BAA1E83CB886EE2B5CF6D27796E928A6A33CE81223
+// LINT_TAG 66B366533F0A97B8E1EA82CDB4421A49AECB9946C4E0C9BD62BF6DE3085617E1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -408,5 +408,32 @@ public class MemosDAO extends BaseDAO {
             session.close();
         }
         return memoSN;
+    }
+
+    @Transactional
+    public void handleCancelledMemo(String moduleType, String businessUnit, long mtsnToActivate, long mtsnToDelete) {
+        Session session = sessionFactory.getCurrentSession();
+
+        deleteMemo(session, moduleType, businessUnit, mtsnToDelete);
+        activateMemo(session, moduleType, businessUnit, mtsnToActivate);
+    }
+
+    public void activateMemo(Session session, String moduleType, String businessUnit, long mtsn) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("UPDATE ").append(moduleType).append("_MEMO_TEXT SET R_STATUS = 'A' ");
+        sb.append("	WHERE (BUSINESS_UNIT = :business_unit)  ");
+        sb.append("	AND (MTSN = :mtsn)");
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("business_unit", businessUnit);
+        query.setParameter("mtsn", mtsn);
+
+        query.executeUpdate();
+    }
+
+    @Transactional
+    public void activateMemo(String moduleType, String businessUnit, long mtsn) {
+        Session session = sessionFactory.getCurrentSession();
+        activateMemo(session, moduleType, businessUnit, mtsn);
     }
 }

@@ -1,11 +1,14 @@
-// LINT_TAG F3D51A71A6979AA5E174A5033DE44B7EC192C1721A9CB3CD2BF788AA7C3B60FA
+// LINT_TAG ED777F128133164AB2805260FEB7E7C9653564B3A62C610DD07CDCE38DA19429
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
+import java.util.List;
+
 public class TcmBondingMaterialLabelInformationRequestDTO extends BaseRequestDTO{
     private String transactionSn;
     private String businessUnit;
+    private List<String> transactionSnList;
 
     public String getTransactionSn() {
         return transactionSn;
@@ -21,5 +24,13 @@ public class TcmBondingMaterialLabelInformationRequestDTO extends BaseRequestDTO
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public List<String> getTransactionSnList() {
+        return transactionSnList;
+    }
+
+    public void setTransactionSnList(List<String> transactionSnList) {
+        this.transactionSnList = transactionSnList;
     }
 }

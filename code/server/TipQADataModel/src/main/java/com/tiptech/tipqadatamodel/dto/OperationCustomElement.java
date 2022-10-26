@@ -1,4 +1,4 @@
-// LINT_TAG 6CF295D4ABD3E0BEC9DA96A75C45A10155734CEAE3C73CC275E08285DDFAEEBD
+// LINT_TAG ECFCB4D0EEF97D1E435707DFDF170300E13FF6D90CA93192AC5E3E67CE74011
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,5 +55,15 @@ public class OperationCustomElement {
     public void setDisplayName(String displayName) {
         this.displayName = displayName;
     }
-    
+
+    @Override
+    public String toString() {
+        return "OperationCustomElement{" +
+                "elementId='" + elementId + '\'' +
+                ", elementValue='" + elementValue + '\'' +
+                ", elementType='" + elementType + '\'' +
+                ", displayName='" + displayName + '\'' +
+                ", timeControlElementId=" + timeControlElementId +
+                '}';
+    }
 }

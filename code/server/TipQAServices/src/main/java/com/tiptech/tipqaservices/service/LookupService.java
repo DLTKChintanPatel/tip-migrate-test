@@ -1,4 +1,4 @@
-// LINT_TAG 3B0245CF5861E26715A252778A8C708E1D86C97D5B12227CB1C1027EE21C96AC
+// LINT_TAG 550623881D8E48775578C51916ABF8A46EE800B598C24D8D0443C40F9AE7EDD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -459,9 +459,6 @@ public class LookupService {
     private WorkOrderDAO workOrderDAO;
 
     @Autowired
-    private WorkOrderService workOrderService;
-
-    @Autowired
     private ChangeManagementDAO changeManagementDAO;
 
     @Autowired
@@ -564,7 +561,9 @@ public class LookupService {
         }
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
-        buList.add(gBusinessUnit.getParentBu());
+        if (!request.getUseReqBuOnly()) {
+            buList.add(gBusinessUnit.getParentBu());
+        }
 
         List<Object[]> supplierDataList = null;
         if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
@@ -600,23 +599,11 @@ public class LookupService {
     public FindAssigneeResponseDTO findAssignee(FindAssigneeRequestDTO req) {
         FindAssigneeResponseDTO response = new FindAssigneeResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        boolean isActiveSupplierBySiteCode = userInfo.isActivateSupplierBySiteCode();
         List<AssigneeRecordDataDTO> assigneeList = new ArrayList<>();
         if (req.isIsSearchByPerson()) {
-
-            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req);
-            for (Object[] personRecord : personList) {
-                AssigneeRecordDataDTO assigneeData = new AssigneeRecordDataDTO();
-                assigneeData.setDepartmentNumber((String) personRecord[0]);
-                assigneeData.setDepartmentCode((String) personRecord[1]);
-                assigneeData.setDepartmentName((String) personRecord[2]);
-                assigneeData.setLoginId((String) personRecord[3]);
-                assigneeData.setFirstName((String) personRecord[4]);
-                assigneeData.setLastName((String) personRecord[5]);
-                assigneeData.setTelephone((String) personRecord[6]);
-                assigneeData.setEmail((String) personRecord[7]);
-                assigneeData.setBusinessUnit((String) personRecord[8]);
-                assigneeList.add(assigneeData);
-            }
+            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req, isActiveSupplierBySiteCode);
+            setValues(assigneeList, personList);
         } else if (req.isIsSearchByApprGrp()) {
             getApprovalgroupList(businessUnitList, assigneeList, req);
         } else if (req.isIsSearchByEndUsePartModelNumber()) {
@@ -634,7 +621,7 @@ public class LookupService {
                 assigneeData.setBusinessUnit(req.getBusinessUnit());
                 assigneeList.add(assigneeData);
             }
-        } else {
+        } else if (req.isIsSearchByCommCode()){
             List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByCommodityCode(req);
             for (Object[] personRecord : personList) {
                 AssigneeRecordDataDTO assigneeData = new AssigneeRecordDataDTO();
@@ -647,11 +634,31 @@ public class LookupService {
                 assigneeData.setBusinessUnit((String) personRecord[6]);
                 assigneeList.add(assigneeData);
             }
+        } else if (req.isSearchBySupplier()) {
+            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeBySupplier(req);
+            setValues(assigneeList, personList);
+        } else if (req.isSearchByCustomerContact()) {
+            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByCustomerContact(req);
+            setValues(assigneeList, personList);
         }
-
         response.setAssigneeRecordList(assigneeList);
         return response;
+    }
 
+    public void setValues(List<AssigneeRecordDataDTO> assigneeList, List<Object[]> personList) {
+        for (Object[] personRecord : personList) {
+            AssigneeRecordDataDTO assigneeData = new AssigneeRecordDataDTO();
+            assigneeData.setDepartmentNumber((String) personRecord[0]);
+            assigneeData.setDepartmentCode((String) personRecord[1]);
+            assigneeData.setDepartmentName((String) personRecord[2]);
+            assigneeData.setLoginId((String) personRecord[3]);
+            assigneeData.setFirstName((String) personRecord[4]);
+            assigneeData.setLastName((String) personRecord[5]);
+            assigneeData.setTelephone((String) personRecord[6]);
+            assigneeData.setEmail((String) personRecord[7]);
+            assigneeData.setBusinessUnit((String) personRecord[8]);
+            assigneeList.add(assigneeData);
+        }
     }
 
     private void getApprovalgroupList(List<String> businessUnitList, List<AssigneeRecordDataDTO> assigneeList, FindAssigneeRequestDTO req) {
@@ -1039,7 +1046,8 @@ public class LookupService {
     public FindFormSkillPersonnelResponseDTO getSkillPersonnelList(FindFormSkillPersonnelRequestDTO request) throws Exception {
         FindFormSkillPersonnelResponseDTO response = new FindFormSkillPersonnelResponseDTO();
 //        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setSkillPersonnelList(tmCodeMaintDAO.getSkillPersonnelList(request, userInfo.getConsolidatedSecurityGroup().getSecurityGroup()));
+//        response.setSkillPersonnelList(tmCodeMaintDAO.getSkillPersonnelList(request, userInfo.getConsolidatedSecurityGroup().getSecurityGroup()));
+        response.setSkillPersonnelList(tmCodeMaintDAO.getSkillPersonnelList(request));
         return response;
     }
 
@@ -1440,21 +1448,21 @@ public class LookupService {
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnitList);
             changeEventNum = workOrder.getChangeEventNum();
             if(!EnumTypes.PLAN_APPROVAL_STATUS.APPROVED.getValue().equals(workOrder.getPlanApprovalStatus())) {
-                changeEventNum = changeEventNum - 1;
                 response.setWorkOrderHoldStepOrder(workOrder.getHoldStepOrder());
                 response.setWorkOrderHoldStepOrderSub(workOrder.getHoldStepOrderSub());
             }
         }
         List<FindFormGWorkOrderOperationStepsDTO> operationStepList = gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(),
-                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn(), changeEventNum);
-        if(request.isFromWorkOrderHoldStep()) {
-            int latestWaitingStepIndex = workOrderService.indexOfLatestWaitingStep(operationStepList.stream().map(r -> {
-                GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
-                PropertyHelper.copyProperties(r, step);
-                return step;
-            }).collect(Collectors.toList()));
-            operationStepList = operationStepList.subList(latestWaitingStepIndex, operationStepList.size());
-        }
+                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn(), changeEventNum, request.isFromWorkOrderHoldStep());
+        //TCS-1980 removing latest waiting step validation - allowing user to select any step. leaving code in incase we want to revert this.
+//        if(request.isFromWorkOrderHoldStep()) {
+//            int latestWaitingStepIndex = workOrderService.indexOfLatestWaitingStep(operationStepList.stream().map(r -> {
+//                GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
+//                PropertyHelper.copyProperties(r, step);
+//                return step;
+//            }).collect(Collectors.toList()));
+//            operationStepList = operationStepList.subList(latestWaitingStepIndex, operationStepList.size());
+//        }
         response.setOperationCodeList(operationStepList);
 
         return response;

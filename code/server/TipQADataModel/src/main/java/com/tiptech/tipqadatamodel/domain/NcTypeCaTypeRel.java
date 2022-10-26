@@ -1,4 +1,4 @@
-// LINT_TAG 5268A5E59DC5BA093CE31895A059B706E175164358D3698FA0A61AB8204AA5C
+// LINT_TAG 572C190AAD73379F5DFF31C2FE6FA073314F60071970266F727BF8A305957115
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -14,15 +14,17 @@ public class NcTypeCaTypeRel  extends DomainBase {
      private String ncType;
      private String caType;
      private String businessUnit;
+     private String origBusinessUnit;
 
     public NcTypeCaTypeRel() {
     }
 
-    public NcTypeCaTypeRel(long ncTypeCaTypeRelPk, String ncType, String caType, String businessUnit) {
+    public NcTypeCaTypeRel(long ncTypeCaTypeRelPk, String ncType, String caType, String businessUnit, String origBusinessUnit) {
        this.ncTypeCaTypeRelPk = ncTypeCaTypeRelPk;
        this.ncType = ncType;
        this.caType = caType;
        this.businessUnit = businessUnit;
+       this.origBusinessUnit = origBusinessUnit;
     }
    
     public long getNcTypeCaTypeRelPk() {
@@ -54,9 +56,13 @@ public class NcTypeCaTypeRel  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
 
-
-
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 }
 
 

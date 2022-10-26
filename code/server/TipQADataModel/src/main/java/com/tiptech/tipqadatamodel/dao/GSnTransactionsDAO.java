@@ -63,6 +63,11 @@ public class GSnTransactionsDAO {
         } else {
             cr.add(Restrictions.isNull("serialnum"));
         }
+        if(stgInventoryTransaction.getInvAbbr() != null) {
+            cr.add(Restrictions.eq("invAbbr", stgInventoryTransaction.getInvAbbr()));
+        } else {
+            cr.add(Restrictions.isNull("invAbbr"));
+        }
         if(stgInventoryTransaction.getLocatorId() != null) {
             cr.add(Restrictions.eq("locatorId", stgInventoryTransaction.getLocatorId()));
         } else {

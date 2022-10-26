@@ -1,4 +1,4 @@
-// LINT_TAG 6CE73C172A56A224D56DB02AA226DE3C613209E4D7A86FAED67F6FAF80C0A489
+// LINT_TAG 7E3F3C10CFD0A92C1DF1631DBC268ED3BDF4B44AB0EBBDF744A7A6DA638F1502
 package com.tiptech.tipqadatamodel.dto;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -20,6 +20,7 @@ public class SFEDashboardWorkAssignmentsDataDTO  extends BaseDTO implements Seri
     private Long stepOrderSub;
     private Long prioritySequence;
     private String operationType;
+    private String businessUnit;
 
     public SFEDashboardWorkAssignmentsDataDTO() {
     }
@@ -159,5 +160,13 @@ public class SFEDashboardWorkAssignmentsDataDTO  extends BaseDTO implements Seri
 
     public void setOperationType(String operationType) {
         this.operationType = operationType;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 }

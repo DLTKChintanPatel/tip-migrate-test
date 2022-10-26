@@ -1,4 +1,4 @@
-// LINT_TAG C634F18BC2E373B3BB6D684997044FB056AA03C64B3E31FE8692AEC578786E4F
+// LINT_TAG 1DA7785E6DE3CAE014ADF68A17CBD1D65BC213D70013255D2AECE00C41D7621C
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -86,6 +86,8 @@ public class StgPoLineDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Po Line: "
                 + poLine.getPoLine() + " Po Number" + poLine.getPoNumber(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail: "
+                        + poLine, logs);
 
             }
             response = true;
@@ -159,6 +161,8 @@ public class StgPoLineDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved StgClauseCode" + stgClauseCode.getClauseCode(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail" + stgClauseCode, logs);
             }
             response = true;
         }
@@ -196,6 +200,8 @@ public class StgPoLineDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Stg Po Line Item Clause Code: " + stgPoLineItemClause.getPoLineItemClauseId(),logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgPoLineItemClause,logs);
             }
             response = true;
         }
@@ -292,7 +298,7 @@ public class StgPoLineDAO {
         return;
     }
    
-    public RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, long poLine, String clauseCode, long releaseNum ) {
+    public RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, long poLine, String clauseCode, long releaseNum, long shipmentNum ) {
         Session session = null;
         try {
             session = sessionFactory.getCurrentSession();
@@ -302,8 +308,13 @@ public class StgPoLineDAO {
             cr.add(Restrictions.eq("poNumber", poNumber));
             cr.add(Restrictions.eq("poLine", poLine));
             cr.add(Restrictions.eq("releaseNum", releaseNum));
+            cr.add(Restrictions.eq("shipmentNum", shipmentNum));
 
-            RiPoLineItemClause riPoLineItemClause = (RiPoLineItemClause) cr.uniqueResult();
+            List<RiPoLineItemClause> riPoLineItemClauseList = (List<RiPoLineItemClause>) cr.list();
+            RiPoLineItemClause riPoLineItemClause = null;
+            if (riPoLineItemClauseList.size() > 0) {
+                riPoLineItemClause = riPoLineItemClauseList.get(0);
+            }
             if(Objects.isNull(riPoLineItemClause)) {
                 riPoLineItemClause = new RiPoLineItemClause();
                 // riPoLineItemClause.setR("A");

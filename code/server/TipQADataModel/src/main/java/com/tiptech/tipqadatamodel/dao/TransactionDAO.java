@@ -1,4 +1,4 @@
-// LINT_TAG EFD681D67D12B55DDA131CC7F17FB4B94FB4A7AC283DFA305732A94B9E0D674E
+// LINT_TAG 5041B6A9465A5B458B082848B7FA58C6BD64CC22F283670AA5D7782B36458349
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -258,7 +258,7 @@ public class TransactionDAO extends BaseDAO {
         }
     }
     
-    public List<Object[]> getTransectionList(String businessUnit, long ipsn) {
+    public List<Object[]> getTransectionList(String businessUnit, long ipsn, String workOrder) {
         StringBuilder sb = new StringBuilder(1000);
         sb.append("SELECT IP_TRANSACT.DATE_TRANSACT,\n" +
                     "  IP_TRANSACT.IP_TRANSACT_SN,\n" +
@@ -288,8 +288,14 @@ public class TransactionDAO extends BaseDAO {
                     "      ELSE 'T'\n" +
                     "    END\n" +
                     "  FROM SN_UPPER_LEVEL\n" +
-                    "  WHERE (UL_PART_NUMBER = IP_TRANSACT.PART_NUMBER)\n" +
-                    "  AND (UL_SERIAL_NUMBER = IP_TRANSACT.SERIAL_NUM)\n" +
+                    "  WHERE (UL_PART_NUMBER = IP_TRANSACT.PART_NUMBER)\n");
+                    if (!isNullorEmpty(workOrder)) {
+                        sb.append("  AND (WORK_ORDER = :workOrder)\n");
+                    }
+                    sb.append("  AND ((IP_TRANSACT.SERIAL_NUM is null AND (UL_SERIAL_NUMBER is null or UL_SERIAL_NUMBER = '')) OR UL_SERIAL_NUMBER = IP_TRANSACT.SERIAL_NUM)\n" +
+                    "  AND ((IP_TRANSACT.DATE_CODE is null AND (UL_DATE_CODE is null or UL_DATE_CODE = '')) OR UL_DATE_CODE = IP_TRANSACT.DATE_CODE)\n" +
+                    "  AND ((IP_TRANSACT.LOT_CODE is null AND (UL_LOT_CODE is null or UL_LOT_CODE = '')) OR UL_LOT_CODE = IP_TRANSACT.LOT_CODE)\n" +
+                    "  AND ((IP_TRANSACT.HEAT_CODE is null AND (UL_HEAT_CODE is null or UL_HEAT_CODE = '')) OR UL_HEAT_CODE = IP_TRANSACT.HEAT_CODE)\n" +
                     "  AND (BUSINESS_UNIT    = IP_TRANSACT.BUSINESS_UNIT)\n" +
                     "  AND (R_STATUS         = 'A')\n" +
                     "  ) AS CONFIG_CREATED\n" +
@@ -300,6 +306,9 @@ public class TransactionDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
+        if (!isNullorEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
+        }
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("IPSN", ipsn);
         List<Object[]> result = query.list();

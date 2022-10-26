@@ -1,4 +1,4 @@
-// LINT_TAG 4BFC5597FCC830C21198C251394CE008741429B40C3344175F436CE50505A661
+// LINT_TAG 64687D8EE8488BD13C91EB3193CAF6E372C289DC25F72555BC165B29899EE7A0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -20,13 +20,17 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 
@@ -282,4 +286,151 @@ public class UtilDAO extends BaseDAO {
         return joinQuery;
     }
 
+    public boolean canRunSchedulerServices(String serverName, List<String> buList) {
+        StringBuffer queryStr = new StringBuffer(11000);
+        Session session = sessionFactory.getCurrentSession();
+        queryStr.append("SELECT \n");
+        if(!ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            queryStr.append(" TOP 1 ");
+        }
+        queryStr.append(" AGENT_SERVER ");
+        queryStr.append(" FROM G_BUSINESS_UNIT BU\n");
+        queryStr.append(" JOIN G_BUSINESS_UNIT_EXT BU_EXT ON BU.BUSINESS_UNIT = BU_EXT.BUSINESS_UNIT AND BU.BUSINESS_UNIT_REV = BU_EXT.BUSINESS_UNIT_REV\n");
+        queryStr.append(" WHERE BU.BUSINESS_UNIT_REV = (\n");
+        queryStr.append("    SELECT MAX(BUSINESS_UNIT_REV) FROM G_BUSINESS_UNIT BU_INNER WHERE BU_INNER.BUSINESS_UNIT = BU.BUSINESS_UNIT GROUP BY BUSINESS_UNIT\n");
+        queryStr.append(" )\n");
+        queryStr.append(" AND BU.BUSINESS_UNIT IN (:buList) and BU_EXT.AGENT_SERVER IS NOT NULL");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            queryStr.append(" AND ROWNUM < 2 ");
+        }
+        queryStr.append(" ORDER BY BU.BUSINESS_UNIT\n");
+        NativeQuery query = session.createNativeQuery(queryStr.toString());
+        query.setParameterList("buList", buList);
+
+        String serverOfTopBusinessUnit = (String)query.uniqueResult();
+        if(isNullorEmpty(serverOfTopBusinessUnit)) {
+            logger.debug("CRON Default Agent Server not set in BU List: " + buList.toString());
+        }
+        return (serverName.equals(serverOfTopBusinessUnit));
+    }
+    
+    //Returns the sql condition to check whether specified field is null or empty
+    //the sql can be used as first condition after where clause ,
+    //otherwise the calling method needs to prepend "AND" clause to add the condition with other conditions
+    public String getFieldNameNullOrEmptyCheckSql(String fieldName) {
+        String nullOrEmptyCheckSql = "  " + fieldName + " IS NOT NULL \n";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            nullOrEmptyCheckSql += "    AND " + fieldName + " <> '' \n";
+        }
+        return nullOrEmptyCheckSql;
+    }
+    
+    String getAssignToSuppApprLoginRelSqlForModule(String tableName, String assignToColumnName, boolean siteCodeActivated, String loginid, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" ( ");
+        sql.append(tableName + "." + assignToColumnName + " IN ");
+        getLoginidToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append("OR ");
+        sql.append(tableName + "." + assignToColumnName + " IN ");
+        getApprovalGrpToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append(" ) ");
+        return sql.toString();
+    }
+
+    String getAssignToSuppApprLoginRelSqlForTask(String tableName, String taskPlanTable, String snField, String assignToColTaskPlan,
+                                                 String taskCompleteColumn, String acceptedValueForTaskCom, boolean siteCodeActivated, String loginid, String businessUnit) {
+        return  getAssignToSuppApprLoginRelSqlForTask(tableName, taskPlanTable, snField, assignToColTaskPlan, taskCompleteColumn, acceptedValueForTaskCom, siteCodeActivated, loginid, businessUnit, snField);
+    }
+    String getAssignToSuppApprLoginRelSqlForTask(String tableName, String taskPlanTable, String snField, String assignToColTaskPlan,
+                                                 String taskCompleteColumn, String acceptedValueForTaskCom, boolean siteCodeActivated, String loginid, String businessUnit, String baseTableSnField) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("OR ( \n");
+        sql.append(tableName + "." + baseTableSnField + " IN\n");
+        sql.append("(SELECT\n");
+        sql.append("PROCESS_TAB." + baseTableSnField + "\n");
+        sql.append("FROM " + tableName +" \n");
+        sql.append("PROCESS_TAB\n");
+        sql.append("JOIN " + taskPlanTable + "\n");
+        sql.append("TASK_TAB\n");
+        sql.append("ON PROCESS_TAB." + baseTableSnField + " = TASK_TAB." + snField + " AND PROCESS_TAB.BUSINESS_UNIT = TASK_TAB.BUSINESS_UNIT\n");
+        sql.append("WHERE \n");
+        if("CORRECT".equals(tableName) || "DM_DOCUMENT".equals(tableName)) {
+            sql.append("TASK_TAB." + taskCompleteColumn + " is null\n");
+            if("DM_DOCUMENT".equals(tableName)) {
+                sql.append(" AND " + "TASK_TAB" + ".MODULE_TYPE" + " = 'DM' \n");
+            }
+        } else {
+            sql.append("TASK_TAB." + taskCompleteColumn + "<>'" + acceptedValueForTaskCom + "'\n");
+        }
+        sql.append("AND (TASK_TAB." + assignToColTaskPlan + " \n");
+        sql.append("IN ");
+        getLoginidToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append("OR\n");
+        sql.append("TASK_TAB." + assignToColTaskPlan + " \n");
+        sql.append("IN ");
+        getApprovalGrpToSuppRelSql(loginid, sql, siteCodeActivated, businessUnit);
+        sql.append(") )\n");
+        sql.append(")\n");
+        return sql.toString();
+    }
+
+    void getLoginidToSuppRelSql(String loginid, StringBuilder sql, boolean siteCodeActivated, String businessUnit) {
+        sql.append("(SELECT DISTINCT A.LOGINID FROM AC_ID_SUPPLIER_REL A inner join AC_ID_SUPPLIER_REL B\n");
+        sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER \n");
+        if(siteCodeActivated) {
+            sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
+        }
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT AND B.LOGINID = '" + loginid + "' and B.BUSINESS_UNIT = '" + businessUnit + "' ) \n");
+    }
+
+    void getApprovalGrpToSuppRelSql(String loginid, StringBuilder sql, boolean siteCodeActivated, String businessUnit) {
+        sql.append("(SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GRP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
+        sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER\n");
+        if(siteCodeActivated) {
+            sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
+        }
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT AND B.LOGINID = '" + loginid + "' and B.BUSINESS_UNIT = '" + businessUnit + "' ) \n");
+    }
+
+    public <T> List<T> getRelationData(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
+    }
+
+    public <T> T getRecordByPk(long pkValue, String pkFieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, pkFieldName, pkValue));
+        return querySingle(className, conditions);
+    }
+
+    public Comparator<String> naturalOrderingForAlphanumericStrings() {
+        Pattern compile = Pattern.compile("(\\d+)|(\\D+)");
+        return (s1, s2) -> {
+            Matcher matcher1 = compile.matcher(s1);
+            Matcher matcher2 = compile.matcher(s2);
+            while (true) {
+                boolean found1 = matcher1.find();
+                boolean found2 = matcher2.find();
+                if (!found1 || !found2) {
+                    return Boolean.compare(found1, found2);
+                } else if (!matcher1.group().equals(matcher2.group())) {
+                    if (matcher1.group(1) == null || matcher2.group(1) == null) {
+                        return matcher1.group().compareTo(matcher2.group());
+                    } else {
+                        return Integer.valueOf(matcher1.group(1)).compareTo(Integer.valueOf(matcher2.group(1)));
+                    }
+                }
+            }
+        };
+    }
+    
+    void getOpenWorkOrderStatusSQL(StringBuilder sql, String tableAlias, String columnName) {
+        sql.append(" AND ");
+        sql.append(tableAlias);
+        sql.append(".");
+        sql.append(columnName); 
+        sql.append(" NOT IN( 'CLS', 'CMP') ");
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 35B4C0EED226E509D89BC072DCA290925B3933BA50B88CA5C78DE1FACDD4FD23
+// LINT_TAG 3EC13A960D9C7170A82CBE48047B72B6B6B6161FDB4F3A849353BAC670E7704C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -28,6 +28,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     private String traceBySerialNumber;
     private String modelNumber;
     private String projectDesc;
+    private String traceByInventoryItemNumber;
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date calculatedShelfLifeExpirationDate;
@@ -181,6 +182,14 @@ public class RIIdentificationRecordDTO extends BaseDTO {
 
     public void setValidationNotRequired(boolean validationNotRequired) {
         this.validationNotRequired = validationNotRequired;
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
     }
 
     @Override

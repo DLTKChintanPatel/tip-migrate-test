@@ -1,4 +1,4 @@
-// LINT_TAG 6A6F6F144523BF2454A72AD9D62215BFD20C4702735BFD45BD435404B3698D30
+// LINT_TAG CCD4FB2D0C68EF43953A0409D66CD610FAE9DA861836328501E2560DBA320CBC
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -514,7 +514,7 @@ public class NonconformanceListDAO extends BaseDAO {
     
 
     public List<NcSQMListDTO> getListNc(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit, 
-                                        List<String> buListWithParent) {
+                                        List<String> buListWithParent, boolean isSupplierRestricted, boolean siteCodeActivated, String loginid) {
 
         logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
 
@@ -594,7 +594,9 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.OWNER, \n");
             sql.append("NONCONFORM.NC_QTY_INSP, \n");
             sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB, \n");
-            sql.append("G_PROJECT.PROJECT_DESC \n");
+            sql.append("G_PROJECT.PROJECT_DESC, \n");
+            sql.append("NC_END_ITEM_SN, \n" );
+            sql.append("NC_MODEL_NUMBER \n" );
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -626,15 +628,20 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
             sql.append("WHERE NONCONFORM.BUSINESS_UNIT =  :businessUnit  \n");
             sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
             if (!isNull(customer) && !customer.isEmpty()) {
                 sql.append("AND (NONCONFORM.CUSTOMER_NUMBER = :customer) \n");
+            }
+            if(isSupplierRestricted) {
+                sql.append(" AND ( \n");
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("NONCONFORM", "NC_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("NONCONFORM", "NC_TASK_PLAN", "NCSN",
+                        "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
+                sql.append(" )\n");
             }
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);
                 sql.append("\n");
             }
-            ////
             sql.append("ORDER BY NONCONFORM.NCSN");
             
             logger.debug( "getListNc: " + sql.toString() );
@@ -763,10 +770,12 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setNcQtyInsp((BigDecimal) item[80]);
                 ncRecord.setSrCauseCodeUsedFromTab((String) item[81]);
                 ncRecord.setNcProjectDesc((String) item[82]);
+                ncRecord.setNcEndItemSn((String) item[83]);
+                ncRecord.setNcModelNumber((String) item[84]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 82;
+                    int i = 84;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
@@ -929,7 +938,7 @@ public class NonconformanceListDAO extends BaseDAO {
         return causeCodeLineObjLists;
     }
 
-    private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeFromLineTables(String lineTable,
+private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeFromLineTables(String lineTable,
                                                                   String tabCode,
                                                                   List<Long> ncsnList,
                                                                   String businessUnit) {
@@ -950,9 +959,8 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("    WHERE \n");
         sql.append(getInClause("NCSN", ncsnList));
         sql.append("    AND LINES.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("    AND " + fieldName + " IS NOT NULL \n");
-        sql.append("    AND " + fieldName + " <> '' \n");
-
+        String nullOrEmptyCheckSql = utilDAO.getFieldNameNullOrEmptyCheckSql(fieldName);
+        sql.append(" AND " + nullOrEmptyCheckSql);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);

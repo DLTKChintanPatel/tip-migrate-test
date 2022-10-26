@@ -1,4 +1,4 @@
-// LINT_TAG 3EFE872CE08DFD7060DD58DAD396D1D1F732023D42AC8F6EDD49C58643731DB7
+// LINT_TAG B75263A70ED7AEC3BBEF4CEB005EEF0C16C4C88B249DA7F8BECAE43622AB705B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,12 +12,16 @@ import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GSecToRskType;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
+import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
+import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
+import com.tiptech.tipqadatamodel.domain.RskTypeProcessReportRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -233,6 +237,7 @@ public class RskTypeService {
             response.setMessage("RSK_TYPE_NOT_FOUND");
         } else {
             rskTypeDAO.deleteObject(rskType);
+            deleteRskTypeRelations(rskType.getType(), rskType.getBusinessUnit());
         }
         return response;
     }
@@ -313,6 +318,8 @@ public class RskTypeService {
         Date now = dateUtils.getCurrentUTCDate();
         updateRecord.setDateRevised(now);
         updateRecord.setRevisedBy(userInfo.getLoginId());
+        CaType caType = caTypeDAO.getCaType(businessUnitList, updateRecord.getCaType());
+        updateRecord.setOrigBusinessUnit(caType.getBusinessUnit());
         rskTypeDAO.saveOrUpdate(updateRecord);
         response.setRskTypeCaTypeRelRecord(rskTypeDAO.getRskCaType(
                 request.getRskTypeCaTypeRelRecord().getRskType(),
@@ -371,6 +378,8 @@ public class RskTypeService {
         Date now = dateUtils.getCurrentUTCDate();
         record.setDateRevised(now);
         record.setRevisedBy(userInfo.getLoginId());
+        RskProcessReport rskProcessReport = rskTypeDAO.getRskProcessReport(record.getReportSetupType(), businessUnitList);
+        record.setOrigBusinessUnit(rskProcessReport.getBusinessUnit());
         rskTypeDAO.saveOrUpdate(request.getRskTypeRptTypeRel());
         response.setRskTypeProcessReportRelRecord(rskTypeDAO.getRskReportType(record.getRskType(), record.getReportSetupType(), businessUnitList));
         return response;
@@ -483,6 +492,8 @@ public class RskTypeService {
             response.setMessage("RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_NAME_NOT_FOUND");
             return response;
         }
+        RskPotAreaOfImpact rskPotAreaOfImpact = rskTypeDAO.getPotentialAreasOfImpact(newRecord.getPotentialAreasOfImpactName(), businessUnitList);
+        newRecord.setOrigBusinessUnit(rskPotAreaOfImpact.getBusinessUnit());
         rskTypeDAO.saveOrUpdate(newRecord);
         response.setRskTypePotAreaOfImpactRelRecord(newRecord);
         return response;
@@ -519,5 +530,14 @@ public class RskTypeService {
         });
         response.setCaTypeList(caTypes);
         return response;
+    }
+
+    public void deleteRskTypeRelations(String rskType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        rskTypeDAO.deleteRskTypeRelations(businessUnitList, rskType, "rskType", RskApprovals.class);
+        rskTypeDAO.deleteRskTypeRelations(businessUnitList, rskType, "rskType", RskTypePotAreaOfImpact.class);
+        rskTypeDAO.deleteRskTypeRelations(businessUnitList, rskType, "rskType", RskTypeCaTypeRel.class);
+        rskTypeDAO.deleteRskTypeRelations(businessUnitList, rskType, "rskType", RskTypeProcessReportRel.class);
+        rskTypeDAO.deleteRskTypeRelations(businessUnitList, rskType, "rskType", GSecToRskType.class);
     }
 }

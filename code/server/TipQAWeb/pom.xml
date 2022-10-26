@@ -36,7 +36,7 @@
         </plugins>
     </build>
     <properties>
-        <buildNumber>10.0.0-TIPWEB.16.02Dev</buildNumber>
+        <buildNumber>10.0.0-TIPWEB.16.02</buildNumber>
         <TipqaDBCompatibleVersion>7.10.14</TipqaDBCompatibleVersion>    
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <hibernate-validator-version>7.0.1.Final</hibernate-validator-version>
@@ -47,7 +47,7 @@
             <dependency>
                 <groupId>com.google.cloud</groupId>
                 <artifactId>libraries-bom</artifactId>
-                <version>24.0.0</version>
+                <version>25.3.0</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -157,12 +157,6 @@
             <version>2.6.4</version>
         </dependency>
 
-        <dependency>
-            <groupId>com.itextpdf</groupId>
-            <artifactId>itextpdf</artifactId>
-            <version>5.5.13</version>
-        </dependency>
-
                 <!-- https://mvnrepository.com/artifact/javax.xml.bind/jaxb-api -->
         <dependency>
             <groupId>javax.xml.bind</groupId>
@@ -217,5 +211,12 @@
             <artifactId>jasperreports-fonts</artifactId>
             <version>6.19.1</version>
         </dependency>
+        <!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-reload4j -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-nop</artifactId>
+            <version>1.7.36</version>
+        </dependency>
+
     </dependencies>
 </project>

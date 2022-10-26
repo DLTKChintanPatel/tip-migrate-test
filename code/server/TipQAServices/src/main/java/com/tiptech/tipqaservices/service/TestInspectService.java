@@ -1,4 +1,4 @@
-// LINT_TAG 76F1C48BDEC842A5DB45AA17C8554B318D5A8DEAA9AB1C77AB972D4FE43E3865
+// LINT_TAG 9CA64BC1EE646FDAF704270BE91052C4D374AADB07F89DD2B6D086B46005D067
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -119,6 +119,7 @@ import java.io.IOException;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
@@ -961,8 +962,10 @@ public class TestInspectService {
                     response.setMessage("PLEASE_SERIALNUM");
                     return response;
                 }
-                List<GSerialAssign> gSnAssignList = gSerialAssignDAO.getGSerialAssignRecordBySn(requestData.getSerialnum(), requestData.getBusinessUnit());
-                if(gSnAssignList != null && gSnAssignList.size() > 0) {
+                SnSetupDTO snSetup = snSetupDAO.getSnSetup(request.getBusinessUnit());
+                List <String> duplicateSerials = gSerialAssignDAO.checkForDuplicateSerials(Collections.singletonList(requestData.getSerialnum()),
+                        snSetup.getSnUniqueOrSnPn(), requestData.getPartNumber(), requestData.getBusinessUnit());
+                if(duplicateSerials != null && duplicateSerials.size() > 0) {
                     response.setMessage("DUPLICATE_SN_EXIST");
                     return response;
                 }
@@ -1172,7 +1175,7 @@ public class TestInspectService {
             memoReq.setrStatus("A");
             memoReq.setModuleType("SN");
             memoReq.setMtsn(record.getSpecInstMtsn());
-            MemoResponseDTO memResp = memoService.getMemoText(memoReq, memoReq.getBusinessUnit());
+            MemoResponseDTO memResp = memoService.getMemoText(memoReq, record.getBusinessUnit());
             if(!isNullorEmpty(memResp.getMemoHtml())) {
                 snSpecTextHtml = snSpecTextHtml.concat(memResp.getMemoHtml());
             }
@@ -1217,8 +1220,10 @@ public class TestInspectService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GSerialAssign requestData = request.getgSerialAssignRec();
         if(!isNullorEmpty(request.getNewSn()) && !request.getNewSn().equals(requestData.getSerialnum())) {
-            List<GSerialAssign> gSnAssignList = gSerialAssignDAO.getGSerialAssignRecordBySn(request.getNewSn(), requestData.getBusinessUnit());
-            if(gSnAssignList != null && gSnAssignList.size() > 0) {
+            SnSetupDTO snSetup = snSetupDAO.getSnSetup(request.getBusinessUnit());
+            List <String> duplicateSerials = gSerialAssignDAO.checkForDuplicateSerials(Collections.singletonList(request.getNewSn()),
+                    snSetup.getSnUniqueOrSnPn(), request.getNewPn(), request.getBusinessUnit());
+            if(duplicateSerials != null && duplicateSerials.size() > 0) {
                 response.setMessage("DUPLICATE_SN_EXIST");
                 return response;
             }

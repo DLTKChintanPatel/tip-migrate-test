@@ -1,4 +1,4 @@
-// LINT_TAG 1146049E528228BF6E8A099FE486534DD1D64426BD3B5B3865734F630A485391
+// LINT_TAG E29007D35FC12ABDF43EF9C220E7DC856644053F2F1E42B67690AEBFFB82455D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1410,6 +1410,27 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return response;
     }
 
+    public BaseDTO deleteGWorkOrdersPlanApprs(String workOrder, String businessUnit, String revision, Session session) throws Exception {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+
+        BaseDTO response = new BaseDTO();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "planItem", "WORK ORDER"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "itemValue", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+        List<GPlanAppr> gPlanApprList = queryList(GPlanAppr.class, conditions, session);
+
+        for (GPlanAppr gPlanAppr : gPlanApprList) {
+            session.delete(gPlanAppr);
+        }
+
+        return response;
+    }
+
     public GOperation UpdateGOperation(Long planNumber, Long planRivision, String itemValue, String businessUnit, String loginId, Session session) throws Exception {
             if(session == null) {
                 session = sessionFactory.getCurrentSession();
@@ -2082,5 +2103,31 @@ public class ManufacturingPlanDAO extends BaseDAO{
             }
             return returnVal;
         });
+    }
+
+    public List<String> getMatchingApprovalGrpListByLoginIdThroughSupplierRelation(String loginId, String businessUnit, Boolean siteCodeActivated) {
+        List<String> result = new ArrayList<>();
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GRP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
+        sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER\n");
+        if(siteCodeActivated) {
+            sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
+        }
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
+        sql.append("WHERE B.LOGINID = :loginid and B.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("loginid", loginId);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object> queryResponse = query.list();
+        for (Object item : queryResponse) {
+            result.add((String)item);
+        };
+
+        return result;
     }
 }

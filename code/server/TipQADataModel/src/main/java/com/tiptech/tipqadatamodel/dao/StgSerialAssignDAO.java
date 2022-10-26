@@ -1,4 +1,4 @@
-// LINT_TAG FE4EE5FA84895F53406884A9B27F5956E5ED56E12B14E837130FD2074185B835
+// LINT_TAG 7CCFFF1700D52F4178FAC8CD134AD3BF3841D29D604134148251D3C4993C3E25
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
@@ -58,6 +58,8 @@ public class StgSerialAssignDAO extends BaseDAO {
                 validateStgSerialAssign(stgSerialAssign, logId, agentInfo, logs);
                 if (stgSerialAssign.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                     session.saveOrUpdate(stgSerialAssign);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "Saved Record Detail: " + stgSerialAssign, logs);
                 }
             }
             tx.commit();
@@ -79,6 +81,7 @@ public class StgSerialAssignDAO extends BaseDAO {
         try {
             saveOrUpdateStgSerialAssign(stgSerialAssign, logId, agentInfo, logs);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Work Order as LotCode subagent : " + stgSerialAssign.getWorkOrder());
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail : " + stgSerialAssign);
             isSuccess = true;
         }
         catch (Exception e) {

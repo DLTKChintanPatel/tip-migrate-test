@@ -1,4 +1,4 @@
-// LINT_TAG 775BCAC199E39D837E4B9C35A561B96E062230286E2A09ABC4F1F442C169EAA7
+// LINT_TAG 642C237B72A23755C4DC02BF06C9D990776A99C2F0059B184F5F6E26F2ECBFA0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -22,6 +22,7 @@ public class GAgentOptions  extends DomainBase {
      private long agentOptionsPk;
      private Clob agentOptions;
      private String revisedBy;
+     private String enableAgent;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateRevised;
@@ -87,9 +88,22 @@ public class GAgentOptions  extends DomainBase {
         this.GAgentStatusesForAgentOptionsPk = GAgentStatusesForAgentOptionsPk;
     }
 
+    public String getEnableAgent() {
+        return enableAgent;
+    }
 
+    public void setEnableAgent(String enableAgent) {
+        this.enableAgent = enableAgent;
+    }
 
-
+    @Override
+    public String toString() {
+        return "GAgentOptions{" +
+                "agentOptionsPk=" + agentOptionsPk +
+                ", revisedBy=" + (revisedBy == null ? "" : revisedBy) +
+                ", dateRevised=" + (dateRevised == null ? "" : dateRevised) +
+                '}';
+    }
 }
 
 

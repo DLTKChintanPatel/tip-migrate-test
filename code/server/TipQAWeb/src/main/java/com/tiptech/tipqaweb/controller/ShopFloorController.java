@@ -1,4 +1,4 @@
-// LINT_TAG 2D8D537AA4060C4BEB94A7BC45444B487DAFEE1992056F4FDDCE2756C967BD39
+// LINT_TAG 8DBFDED48B575481997C86AE4E21DFEE4A8ED572867264C486602AD3F859A1B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataRes
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReverseOpStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
@@ -60,6 +61,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BatchInformationForWorkOrdersRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
@@ -70,6 +72,7 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
+import com.tiptech.tipqaservices.dto.GetOperationRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsByPksResponseDTO;
@@ -214,6 +217,20 @@ public class ShopFloorController {
         SupervisorAuthenticateResponseDTO response = null;
         try {
             response = shopFloorService.validateSupervisor(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new SupervisorAuthenticateResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/supervisorValidateForSamlUsers", method = RequestMethod.PUT)
+    public SupervisorAuthenticateResponseDTO supervisorValidationForSamlUsers(@RequestBody SupervisorAuthenticateRequestDTO req) {
+        SupervisorAuthenticateResponseDTO response = null;
+        try {
+            response = shopFloorService.validateSupervisorForSamlUsers(req);
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -466,7 +483,7 @@ public class ShopFloorController {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
         try {
             if (req != null && req.validate()) {
-                response = shopFloorService.getInstructionData(req);
+                response = shopFloorService.getInstructionData(req, null);
                 response.setInstructionsList(new ArrayList<>());
             }
         } catch (Exception e) {
@@ -635,6 +652,7 @@ public class ShopFloorController {
             response = shopFloorService.updateWoOperationStepBasedOnCompletionQty(req);
         } catch (Exception e) {
             System.out.println(req.toString());
+            logger.error("Request Object Causing Error: " + req.toString());
             logger.error(e.getMessage(), e);
             response = new WoOperationStepCompletionQtyUpdateResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
@@ -1256,10 +1274,9 @@ public class ShopFloorController {
     @RequestMapping(value = "sfe/getClockedInForWOStep", method = RequestMethod.PUT)
     public SFEClockResponseDTO getClockedInForWOStep(@RequestBody SFEClockedInForWOStepRequestDTO req, HttpServletRequest request) {
         SFEClockResponseDTO response = null;
-        String machineName = request.getRemoteHost();
         try {
             if (req != null && req.validate()) {
-                response = shopFloorService.getClockedInForWOStep(machineName, req);
+                response = shopFloorService.getClockedInForWOStep(req);
             }
         } catch(NullPointerException f) {
             logger.error(f.getMessage(), f);
@@ -1614,7 +1631,7 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/getExternalClockedInData", method = RequestMethod.PUT)
-    public ExternalClockDataResponseDTO getExternalClockedInData(@RequestBody BaseRequestDTO request) {
+    public ExternalClockDataResponseDTO getExternalClockedInData(@RequestBody ExternalClockedInDataRequestDTO request) {
         ExternalClockDataResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -1685,5 +1702,36 @@ public class ShopFloorController {
             response.setMessage(e.getMessage());
         }
         return response;
+    }
+
+    @RequestMapping(value = "sf/getOpAndWoSpecificStepsListForGroupCreation", method = RequestMethod.PUT)
+    public GetOpStepsInfoListForGroupCreationResponseDTO getOpAndWoSpecificStepsListForGroupCreation(@RequestBody GetOpStepsInfoListForGroupCreationRequestDTO request) {
+        GetOpStepsInfoListForGroupCreationResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.verifyOpAndGetStepsListForGroupCreation(request);
+            }
+        } catch(Exception e) {
+            response = new GetOpStepsInfoListForGroupCreationResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/validateOperationCodeForGroupCreation", method = RequestMethod.PUT)
+    public GetOperationRecordResponseDTO validateOperationCodeForGroupCreation(@RequestBody OperationCodeRequestDTO request){
+        GetOperationRecordResponseDTO operationCodeResponseDTO = null;
+        try {
+            if (request != null && request.validate()) {
+                operationCodeResponseDTO = shopFloorService.validateOperationCodeForGroupCreation(request.getOperation(), request.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            operationCodeResponseDTO = new GetOperationRecordResponseDTO();
+            operationCodeResponseDTO.setMessage(e.getMessage());
+            operationCodeResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return operationCodeResponseDTO;
     }
 }

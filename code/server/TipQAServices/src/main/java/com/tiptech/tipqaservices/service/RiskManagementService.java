@@ -1,4 +1,4 @@
-// LINT_TAG E2AC109D4288D5831B7FC6C48F674F99FFE46228332D015EC2287D6A20A80C5
+// LINT_TAG 738761F0021E7D48649127EF1F09C79DA56D38FB7E5718E02F58BB4F097A79DB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.RskEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO;
@@ -20,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -230,6 +232,9 @@ public class RiskManagementService extends BaseDAO {
 
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private ProjectDAO projectDAO;
 
     public RskListResponseDTO queryRskList(QueryRequestDTO request) throws Throwable {
         RskListResponseDTO response = new RskListResponseDTO();
@@ -253,7 +258,7 @@ public class RiskManagementService extends BaseDAO {
 
         List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(null, userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
                 userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus,0, null,
-                request.getSupplierSiteCodeMap());
+                request.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!rskRecords.isEmpty() && max > 0 && rskRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -686,6 +691,14 @@ public class RiskManagementService extends BaseDAO {
                 additionalInfoDTO.setPartDescription(gItem.getPartDesc());
             }
         }
+
+        if (!isNullorEmpty(rskRecord.getRskProject())) {
+            GProject gProject = projectDAO.getProject(rskRecord.getRskProject(), businessUnitList);
+            if(gProject != null) {
+                additionalInfoDTO.setRskProjectDesc(gProject.getProjectDesc());
+            }
+        }
+        
         return additionalInfoDTO;
     }
 
@@ -1416,7 +1429,7 @@ public class RiskManagementService extends BaseDAO {
                 isAssignToUpdated = !isNullorEmpty(taskPlanFromReq.getAssignTo());
 
                 updateTaskPlan(taskPlanFromReq, taskPlanToSave, rskType, req.getLoginId(), priorTaskPlan);
-//                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+                updateTaskPlanMemoText(taskPlanFromReq);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
             } else {
@@ -1424,16 +1437,15 @@ public class RiskManagementService extends BaseDAO {
                 BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
 
                 updateTaskPlan(taskPlanFromReq, taskPlanOrig, rskType, req.getLoginId(), priorTaskPlan);
-//                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+                updateTaskPlanMemoText(taskPlanFromReq);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
 
-                String[] excludedProperties = {"rskTaskPlanPk", "nextEscDate", "dateModified", "revision"};
+                String[] excludedProperties = {"rskTaskPlanPk", "nextEscDate", "dateModified", "isTaskPlanTextRevised", "revision"};
                 boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);
 
-                canSave = recordModified;
                 isAssignToUpdated = !isNullorEmpty(taskPlanToSave.getAssignTo()) && !taskPlanToSave.getAssignTo().equals(taskPlanOrig.getAssignTo());
-//                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
+                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
             }
 
             taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
@@ -1517,23 +1529,16 @@ public class RiskManagementService extends BaseDAO {
         }
     }
 
-//    private void updateTaskPlanMemoText(RskTaskPlanDTO taskPlan, boolean isNew) {
-//        if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
-//            String memoText = taskPlan.getTaskPlanText();
-//            if (isNew) {
-//                MemoRequestDTO memoReq = new MemoRequestDTO();
-//                memoReq.setModuleType("G");
-//                memoReq.setMtsn(taskPlan.getTaskPlanMtsn());
-//                memoReq.setrStatus("A");
-//                memoText = memoService.getMemoText(memoReq, taskPlan.getBusinessUnit()).getMemoHtml();
-//                taskPlan.setTaskPlanMtsn(0L);
-//            }
-//            taskPlan.setTaskPlanMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), memoText, taskPlan.getTaskPlanMtsn()));
-//        }
+    private void updateTaskPlanMemoText(RskTaskPlanDTO taskPlan) {
+        if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
+            taskPlan.setTaskPlanMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), taskPlan.getTaskPlanMtsn()));
+        } else if(!isNull(taskPlan.getTaskPlanMtsnToDelete())) {
+            memosDAO.handleCancelledMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanMtsn(), taskPlan.getTaskPlanMtsnToDelete());
+        }
 //        if ("T".equals(taskPlan.getIsResultTextRevised())) {
 //            taskPlan.setResultMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
 //        }
-//    }
+    }
 
     public RskActionHistoryListResponseDTO getRskActionHistoryList(RskActionHistoryListRequestDTO request) {
         RskActionHistoryListResponseDTO response = new RskActionHistoryListResponseDTO();

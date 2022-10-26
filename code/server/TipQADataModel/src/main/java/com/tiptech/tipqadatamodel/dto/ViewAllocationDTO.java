@@ -1,4 +1,4 @@
-// LINT_TAG 4432EFCE1EB9F90611AB3460BA609AEC6FC307EF9B2C05779A3C84599D99BBA6
+// LINT_TAG 1D6FCDC975FA0984F328BE9332AEA1AFBEE9FE9CB5D42573176E3DE5B3AB5F8D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -29,6 +29,7 @@ public class ViewAllocationDTO {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date matHandlingExpLifeDate;
     private Long remHandlingLifeMinCure;
+    private Long remRoomMinAtCure;
     //TCM_INVENTORYTcm
     private String lotCode;
     private String container;
@@ -37,6 +38,8 @@ public class ViewAllocationDTO {
     private String poNumber;
     private long poReleaseNum;
     private long poLine;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -50,17 +53,18 @@ public class ViewAllocationDTO {
     private String receiverDisposition;
     private String certificateNumber;
     private String preReleaseNumber;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private String inventoryItemNumber;
     private Long remainingCoolerMinutes;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date coolerExpirationDate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
+    private String parentInventoryItemNumber;
 
     //RI_PO_LINE_ITEM
     private String supplier;
@@ -92,6 +96,10 @@ public class ViewAllocationDTO {
     
     //Additional fields
     private boolean requalificationsAllowed;
+    private Long transactionSn;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date dateRevised;
     
     public ViewAllocationDTO() {
         
@@ -161,5 +169,13 @@ public class ViewAllocationDTO {
         this.roomTemperatureExpirationDate = (Date)element[i++];
         this.matHandlingExpLifeDate = (Date)element[i++];
         this.remHandlingLifeMinCure = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i ++;
+        this.transactionSn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i ++;
+        this.dateRevised = (Date)element[i++];
+        this.remRoomMinAtCure =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.inventoryItemNumber = (String)element[i++];
+        this.parentInventoryItemNumber = (String)element[i++];
     }
 }

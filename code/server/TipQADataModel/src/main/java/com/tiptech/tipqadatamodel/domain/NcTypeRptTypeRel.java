@@ -1,4 +1,4 @@
-// LINT_TAG 790D319FB1F9DBC1E80DD720253607D0F3BCBCACF042E1D15DE7A50D00D4247B
+// LINT_TAG E589F661F212CE2412ACC5589FD382294BF1F2AFD2653FBBFC1304DAFDAAEF07
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -26,6 +26,7 @@ public class NcTypeRptTypeRel  extends DomainBase {
      @JsonSerialize(using= UTCDateSerializer.class)
      @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
+     private String origBusinessUnit;
      private String isNew;
      private String isDelete;
      private String isEdited;
@@ -126,9 +127,13 @@ public class NcTypeRptTypeRel  extends DomainBase {
         this.whoModified = whoModified;
     }
 
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
 
-
-
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 }
 
 

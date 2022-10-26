@@ -1,4 +1,4 @@
-// LINT_TAG 4449AB8A2AA33FCA4D56D17010C1C0F76D506B9BA765CD4FEB45715B2027BAD3
+// LINT_TAG E05F8429214FA6680587A96261A107E1398A4D8FC4F295E9537E761324CC82CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,9 @@ import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapReqDTO;
 import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapRespDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.AgentsAdministrationRequestDTO;
+import com.tiptech.tipqaservices.dto.AgentsAdministrationResponseDTO;
+import com.tiptech.tipqaservices.dto.AgentsAdministrationSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
@@ -148,7 +151,7 @@ public class InterfaceController {
         InterfaceProfileListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = interfaceService.getInterfaceProfiles(request.getBusinessUnit());
+                response = interfaceService.getInterfaceProfiles(null, request.getBusinessUnit());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -775,6 +778,65 @@ public class InterfaceController {
             logger.error(ex.getMessage(), ex);
             response = new ActiveDirectoryStgTableMapRespDTO();
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/refreshAgentServers", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentServersResponseDTO refreshAgentServers() {
+        AgentServersResponseDTO response;
+        try {
+            response = interfaceService.refreshAgentServers();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentServersResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/removeAgentServers", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentServersResponseDTO removeAgentServers(@RequestBody AgentServersResponseDTO request) {
+        AgentServersResponseDTO response;
+        try {
+            response = interfaceService.removeAgentServers(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentServersResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getAgentsAdministrationInfo", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentsAdministrationResponseDTO getAgentsAdministrationInfo(@RequestBody AgentsAdministrationRequestDTO request) {
+        AgentsAdministrationResponseDTO response = new AgentsAdministrationResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.getAgentsAdministrationInfo(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/saveAgentsAdministrationInfo", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO saveAgentsAdministrationInfo(@RequestBody AgentsAdministrationSaveRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if (request != null && request.validate()) {
+                interfaceService.saveAgentsAdministrationInfo(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

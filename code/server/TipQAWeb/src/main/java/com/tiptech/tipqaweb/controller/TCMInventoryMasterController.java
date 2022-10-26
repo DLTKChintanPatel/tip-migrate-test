@@ -1,4 +1,4 @@
-// LINT_TAG 14F6F1DFB1F74810C0110D683E3E42D9AD848DCA27A1D66AC2DED41E1CCC4B4D
+// LINT_TAG 68954A4404EDEAAC7FA0F71E3A8543C30790A066CDC95928020AEC6215FD07E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,6 @@ import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryValidatePoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcmInventoryListMassCompeletionRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmReQualificationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
@@ -45,6 +44,8 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TCMInventoryReportRequestDTO;
+import com.tiptech.tipqaservices.dto.TCMViewAllocationMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
@@ -60,7 +61,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -145,7 +145,7 @@ public class TCMInventoryMasterController {
     public TCMInventoryGetMaxContainerDTO getMaxContainerVal(@RequestBody TCMInventoryFindFormQueryRequestDTO request) {
         TCMInventoryGetMaxContainerDTO response = new TCMInventoryGetMaxContainerDTO();
         try {
-            response.setMaxContainerValue(tcmInventoryMasterService.getMaxContainerVal(request.getLotCode()));
+            response.setMaxContainerValue(tcmInventoryMasterService.getMaxContainerVal(request.getLotCode(), request.getPartNumber()));
         } catch (Throwable e) {
             response = new TCMInventoryGetMaxContainerDTO();
             logger.error(e.getMessage(), e);
@@ -285,7 +285,7 @@ public class TCMInventoryMasterController {
         BaseDTO response = new BaseDTO();
         try {
             if(request != null && request.validate()) {
-                tcmInventoryMasterService.saveMaterialAllocations(request);
+                response = tcmInventoryMasterService.saveMaterialAllocations(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -404,8 +404,24 @@ public class TCMInventoryMasterController {
         return response;
     }
 
-    @RequestMapping(value = "/tcm/getLabel", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadLabel(@ModelAttribute TcmLabelDTO req) {
+    @RequestMapping(value = "im/massUpdateViewAllocationList", method = RequestMethod.PUT)
+    public ViewAllocationQueryResponseDTO massUpdateInventoryList(@RequestBody TCMViewAllocationMassUpdateRequestDTO req) {
+        ViewAllocationQueryResponseDTO response = new ViewAllocationQueryResponseDTO();
+        try {
+            if(req != null && req.validate()) {
+                response = tcmInventoryMasterService.massUpdateViewAllocationList(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tcm/getLabel", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadLabel(@RequestBody TCMInventoryReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {

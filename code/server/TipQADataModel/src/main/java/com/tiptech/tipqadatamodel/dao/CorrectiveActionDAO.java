@@ -1,4 +1,4 @@
-// LINT_TAG CAC2E7A5696D6D073FCDA727DC53B22C298A06E4BD11409BBC72FBC4B877B698
+// LINT_TAG B4A891EE6D82819D13A7A320E97652A412BA9713D3BAE7BAF9E2340D130E9DBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -609,7 +609,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     
     public List<CAListResultDTO> getCAList(List<String> suppliers, String customer, String businessUnit, List<String> buList,
                                            List<String> caTypes, QueryOptionsDTO qOptions, int limit, Map<String,
-                                            Set<String>> supplierSiteCodeMap) {
+                                            Set<String>> supplierSiteCodeMap, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
 
         List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
         List<SelectDTO> selects = qOptions.getSelects();
@@ -783,9 +783,6 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN G_PROJECT G_PROJECT ON CORRECT.CA_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
             sql.append("WHERE (CORRECT.CA_TYPE IN (:caTypes)) \n");
             sql.append("AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
-            if (suppliers != null && !suppliers.isEmpty()){
-                sql.append("AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n");
-            }
             if (!isNull(customer) && !customer.isEmpty()) {
                 sql.append("AND (CORRECT.CUSTOMER_NUMBER = :customer) \n");
             }
@@ -810,7 +807,13 @@ public class CorrectiveActionDAO extends BaseDAO {
                 }
             }
 
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
+            if(isSupplierRestricted) {
+                sql.append(" AND ( \n");
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("CORRECT", "CA_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("CORRECT", "CA_TASK_PLAN", "CASN",
+                        "ASSIGN_TO", "VERIFIED_BY", "", siteCodeActivated, loginid, businessUnit));
+                sql.append(" )\n");
+            }
             sql.append("ORDER BY CORRECT.CASN \n");
             logger.debug("getCAList: " + sql.toString());
 
@@ -820,9 +823,6 @@ public class CorrectiveActionDAO extends BaseDAO {
                 query.setMaxResults(limit);
             }
 
-            if (suppliers != null && !suppliers.isEmpty() ) {
-                query.setParameterList("caSupplier", suppliers);
-            }
             if(!isNull(customer) && !customer.isEmpty()) {
                 query.setParameter("customer", customer);
             }
@@ -4560,5 +4560,22 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.NE, "caStatus", "CLS"));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(Correct.class, conditions, session).stream().map(item -> item.getCanumber()).collect(Collectors.toList());
+    }
+
+    public Correct getCaRecordsNative(String businessUnit, Long casn, String projectAccessCondition) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(
+                " SELECT * FROM CORRECT  " +
+                        " WHERE CASN = :casn  AND BUSINESS_UNIT = :businessUnit "
+        );
+        sql.append(projectAccessCondition);
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(Correct.class);
+        query.setParameter("casn", casn);
+        query.setParameter("businessUnit", businessUnit);
+        Correct caRecord = (Correct)query.uniqueResult();
+        return caRecord;
     }
 }

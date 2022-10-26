@@ -1,3 +1,4 @@
+// LINT_TAG 4FB783AC9A7726BCE6161BD5446358436D50059936AC41E67FD709985B3E4A75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +19,9 @@ public class GtCommToCritResponseDTO extends BaseDTO {
      private Long critCodeOrder;
      private String businessUnit;
      private String critCodeDesc;
+
+    private long gtCommToCritPk;
+    private String origBusinessUnit;
 
     public void setCommRefNum(String commRefNum) {
         this.commRefNum = commRefNum;
@@ -58,7 +62,20 @@ public class GtCommToCritResponseDTO extends BaseDTO {
     public void setCritCodeDesc(String critCodeDesc) {
         this.critCodeDesc = critCodeDesc;
     }
-    
-    
 
+    public long getGtCommToCritPk() {
+        return gtCommToCritPk;
+    }
+
+    public void setGtCommToCritPk(long gtCommToCritPk) {
+        this.gtCommToCritPk = gtCommToCritPk;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 }

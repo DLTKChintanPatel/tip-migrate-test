@@ -1,11 +1,8 @@
-// LINT_TAG FEB4ECB65767E0B263D67478A56DFC7B401A7965C83A8D1B91EB192782A3964B
+// LINT_TAG 8EDCDF58769A60F789B62A1CEC6683E5CC3D3D890A9C863F88BE456310394B3D
 package com.tiptech.tipqadatamodel.dto;
-import java.io.IOException;
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.Date;
-import java.sql.SQLException;
 
 
 public class SFEDashboardSkillsDataDTO  extends BaseDTO implements Serializable {
@@ -13,6 +10,7 @@ public class SFEDashboardSkillsDataDTO  extends BaseDTO implements Serializable 
     private Timestamp dateSkillObtained;
     private Timestamp dateSkillExpires;
     private Timestamp classScheduledDate;
+    private Date dateExtended;
 
     public SFEDashboardSkillsDataDTO() {
     }
@@ -22,6 +20,7 @@ public class SFEDashboardSkillsDataDTO  extends BaseDTO implements Serializable 
         this.dateSkillObtained = (Timestamp) element[1];
         this.dateSkillExpires = (Timestamp) element[2];
         this.classScheduledDate = (Timestamp) element[3];
+        this.dateExtended = element[4] != null ? (Date) element[4] : null;
     }
 
     public String getSkill() {
@@ -54,5 +53,13 @@ public class SFEDashboardSkillsDataDTO  extends BaseDTO implements Serializable 
 
     public void setClassScheduledDate(Timestamp classScheduledDate) {
         this.classScheduledDate = classScheduledDate;
+    }
+
+    public Date getDateExtended() {
+        return dateExtended;
+    }
+
+    public void setDateExtended(Date dateExtended) {
+        this.dateExtended = dateExtended;
     }
 }

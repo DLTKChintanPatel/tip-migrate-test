@@ -1,4 +1,4 @@
-// LINT_TAG A31336C585027BE714AA6E97C6519EE338AD005DA0E9526915D165460DC208D6
+// LINT_TAG 4D30EAA1BC4890A9CD9F621BCAAB7B655755A9C3D8AACD27F35AAD27C0420585
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,8 @@ import com.tiptech.tipqadatamodel.dto.NcReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryResponseDTO;
@@ -48,6 +50,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
@@ -282,7 +286,24 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "/nc/getNcSerialList", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcSerialListResponseDTO getNcSerialList(@RequestBody NcSerialListRequestDTO req) {
+        NcSerialListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcSerialList(req);
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new NcSerialListResponseDTO();
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/nc/updateKeyData", method = RequestMethod.PUT)
     public @ResponseBody
     BaseDTO updateNcKeyData(@RequestBody NcKeyDataUpdateListRequestDTO req) {
@@ -1173,6 +1194,20 @@ public class NonconformanceController {
         }
         return res;
     }
+
+    @RequestMapping(value = "/nc/confirmChildNcSaveforDiscrepancy", method = RequestMethod.PUT)
+    public @ResponseBody
+    NclineListDTO confirmChildNcSaveforDiscrepancy(@RequestBody NclineListDTO req) {
+        NclineListDTO res = null;
+        try{
+            res = nonconformanceService.creationOfChildNcNeededForDiscrepancy(req);
+        } catch(Exception ex) {
+            res = new NclineListDTO();
+            logger.error(ex.getMessage(), ex);
+            res.setMessage(ex.getMessage());
+        }
+        return res;
+    }
     
     @RequestMapping(value = "/nc/saveDisposition", method = RequestMethod.PUT)
     public @ResponseBody
@@ -1841,7 +1876,22 @@ public class NonconformanceController {
         }
         return response;        
     }
-    
+    @RequestMapping(value="/nc/getNonconformListByWorkorder", method = RequestMethod.PUT)
+    public @ResponseBody NonconformListByWorkorderResponseDTO getNonconformListByWorkorder(@RequestBody NonconformListByWorkorderRequestDTO req) {
+        NonconformListByWorkorderResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNonconformListByWorkorder(req);
+            }
+        } catch (Exception e) {
+            response = new NonconformListByWorkorderResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/nc/getNonconformList", method = RequestMethod.PUT)
     public @ResponseBody NonconformListResponseDTO getNonconformList(@RequestBody NonconformListRequestDTO req) {
         NonconformListResponseDTO response = null;

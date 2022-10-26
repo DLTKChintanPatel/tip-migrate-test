@@ -1,4 +1,4 @@
-// LINT_TAG D97BA160C061CCD18014604934A3EC47CE0BE738E952DABD5D7FE5EC12E697DF
+// LINT_TAG 7CFC384F082884894D1C3603307F5C62A4298D14533C6757F055D958D6743B11
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -19,6 +19,8 @@ public class TcGetLowerRequestDTO {
     private String dateCode;
     private String traceCode;
     private String receiverNumber;
+    private String rStatus;
+    private Long ipsn;
 
     public TcGetLowerRequestDTO() {
 
@@ -26,6 +28,11 @@ public class TcGetLowerRequestDTO {
 
     public TcGetLowerRequestDTO(long ulsn) {
         this.ulsn = ulsn;
+    }
+
+    public TcGetLowerRequestDTO(long ulsn, String rStatus) {
+        this.ulsn = ulsn;
+        this.rStatus = rStatus;
     }
 
     public long getUlsn() {
@@ -130,6 +137,22 @@ public class TcGetLowerRequestDTO {
 
     public void setReceiverNumber(String receiverNumber) {
         this.receiverNumber = receiverNumber;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public Long getIpsn() {
+        return ipsn;
+    }
+
+    public void setIpsn(Long ipsn) {
+        this.ipsn = ipsn;
     }
 
     public boolean validate() throws Exception {

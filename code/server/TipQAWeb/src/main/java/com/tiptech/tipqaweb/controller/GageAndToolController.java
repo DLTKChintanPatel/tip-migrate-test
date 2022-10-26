@@ -1,4 +1,4 @@
-// LINT_TAG D28D93753E4080DB3FF714C871161942DB9A979A124D7FE8A1DE27501EF8ACCE
+// LINT_TAG FFCA85C1F6BE6C11512FF452AD0F259360A592C7EE3E007F897CAF67058C68BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,10 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
+import com.tiptech.tipqadatamodel.dto.GtAssetUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetUsageListSaveDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageHistResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageHistRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ConsumableTransactionRequestDTO;
 import com.tiptech.tipqaservices.dto.ConsumableTransactionResponseDTO;
@@ -236,6 +240,20 @@ public class GageAndToolController {
     
     @RequestMapping(value = "/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
     public GtMasterResponseDTO saveOrupdateGtmaster(@RequestBody GtMasterRequestDTO request) {
+        GtMasterResponseDTO response = null;
+        try {
+            response = gageAndToolService.saveOrUpdateGtMaster(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtMasterResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/api/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
+    public GtMasterResponseDTO saveOrupdateGtmasterAPI(@RequestBody GtMasterRequestDTO request) {
         GtMasterResponseDTO response = null;
         try {
             response = gageAndToolService.saveOrUpdateGtMaster(request);
@@ -744,7 +762,55 @@ public class GageAndToolController {
         }
         return resp;
     }
-    
+
+    @RequestMapping(value = "/GTInspection/saveToolList", method = RequestMethod.PUT)
+    public GtAssetUsageListResponseDTO gtSaveToolList(@RequestBody GtAssetUsageListSaveDeleteRequestDTO req) {
+        GtAssetUsageListResponseDTO resp = null;
+        try {
+            if (req != null) {
+                    resp = gageAndToolService.saveAssetList(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new GtAssetUsageListResponseDTO();
+            resp.setMessage(th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+
+    @RequestMapping(value = "/GTInspection/deleteToolList", method = RequestMethod.PUT)
+    public BaseDTO gtDeleteToolList(@RequestBody GtAssetUsageListSaveDeleteRequestDTO req) {
+        BaseDTO resp = null;
+        try {
+            if (req != null) {
+                gageAndToolService.deleteToolList(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new BaseDTO();
+            resp.setMessage(th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+
+    @RequestMapping(value = "gt/assetsRecordedHistList", method = RequestMethod.PUT)
+    public GtResultToolUsageHistResponseDTO getGtAssteRecordedHistList(@RequestBody GtResultToolUsageHistRequestDTO req) {
+        GtResultToolUsageHistResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = gageAndToolService.getGtAssteRecordedHistList(req);
+            }
+        } catch (Throwable e) {
+            response = new GtResultToolUsageHistResponseDTO();
+            logger.error(e.getMessage(), e);
+            String message = org.apache.commons.lang.StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
     @RequestMapping(value = "gt/getGtPreviewCrit", method = RequestMethod.PUT)
     public GtPreviewCritResponseDTO getGtPreviewCrit(@RequestBody GtPreviewCritRequestDTO request){

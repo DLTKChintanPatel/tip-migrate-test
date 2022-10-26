@@ -48,7 +48,7 @@
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="11" y="24" width="398" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc">
+				<reportElement x="11" y="24" width="372" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="5">

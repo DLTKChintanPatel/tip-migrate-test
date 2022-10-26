@@ -1,4 +1,4 @@
-// LINT_TAG 79552E9CB407649DCD373C4315D079E9DDEA9FD3F35EE5946299BC6CCB2FBE25
+// LINT_TAG 8A63E2BD4E6B51BDE4196E1671671999AF61663E636403A4564D69713C188A95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CAtoNCRelationDTO;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
@@ -141,6 +143,8 @@ public class CorrectiveActionReportService {
 
     @Autowired
     private CustomElementDAO customElementDAO;
+    @Autowired
+    private AccessControlDAO accessControlDAO;
 
     @Autowired
     private ServletContext context;
@@ -465,7 +469,15 @@ public class CorrectiveActionReportService {
 
         //CA Report Header Data
         ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
-        fillHeaderContents(headerContents, caRecord);
+        AcIds author = null;
+        AcIds inspector = null;
+        if(!StringHelper.isNullorEmpty((caRecord.getCaWhoResp()))) {
+            author = accessControlDAO.getLoginId(caRecord.getCaWhoResp());
+        }
+        if(!StringHelper.isNullorEmpty((caRecord.getCaInspector()))) {
+            inspector = accessControlDAO.getLoginId(caRecord.getCaInspector());
+        }
+        fillHeaderContents(headerContents, caRecord, author, inspector);
         JRBeanCollectionDataSource headerDataSource = new JRBeanCollectionDataSource(headerContents);
 
         DeepCopyViaJackson deepCopy = new DeepCopyViaJackson();
@@ -628,8 +640,8 @@ public class CorrectiveActionReportService {
                 parameters.put("supplierName", supplier.getVName());
             }
             if (!StringHelper.isNullorEmpty(caRecord.getSiteCode())) {
-                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, caRecord.getBusinessUnit(),
-                        caRecord.getCaSupplier(), caRecord.getSiteCode());
+                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, businessUnitList,
+                        caRecord.getCaSupplier(), caRecord.getSiteCode(), true);
                 String address = "";
                 if (site != null) {
                     if (!StringHelper.isNullorEmpty(site.getAdd1())) {
@@ -738,7 +750,7 @@ public class CorrectiveActionReportService {
         return jasperPrint;
     }
 
-    private static void fillHeaderContents(List<LabelValuePairDTO> headerContents, Correct correct) {
+    private static void fillHeaderContents(List<LabelValuePairDTO> headerContents, Correct correct, AcIds author, AcIds inspector) {
         headerContents.add(new LabelValuePairDTO("CA Number", correct.getCanumber()));
         headerContents.add(new LabelValuePairDTO("Revision", correct.getCaRev()));
         headerContents.add(new LabelValuePairDTO("CA Quantity",
@@ -746,7 +758,18 @@ public class CorrectiveActionReportService {
         headerContents.add(new LabelValuePairDTO("Status", correct.getCaStatus()));
         headerContents.add(new LabelValuePairDTO("barcode", correct.getCanumber()));
         headerContents.add(new LabelValuePairDTO("Assigned To", correct.getCaWhoResp()));
+        if(author != null) {
+            headerContents.add(new LabelValuePairDTO("Assigned Name", author.getFirstname() + " " + author.getLastname()));
+        } else {
+            headerContents.add(new LabelValuePairDTO("Assigned Name", ""));
+        }
         headerContents.add(new LabelValuePairDTO("Initiated By", correct.getCaInspector()));
+        if(inspector != null) {
+            headerContents.add(new LabelValuePairDTO("Init. Name", inspector.getFirstname() + " " + inspector.getLastname()));
+        } else {
+            headerContents.add(new LabelValuePairDTO("Init. Name", ""));
+        }
+        headerContents.add(new LabelValuePairDTO("Business Unit", correct.getBusinessUnit()));
     }
 
     private void fillIdentificationData(Session session, List<ProcessReportDTO> response, Correct caRecord,
@@ -1432,6 +1455,7 @@ public class CorrectiveActionReportService {
         CaProcessReportFullDTO caProcessReportRecord = correctiveActionDAO.getCaProcessReport(request.getCaRptType(),
                 businessUnits);
         if (!isNull(caProcessReportRecord)) {
+            deleteCaTypeReportTypeRelRecords(request.getCaRptType(), request.getBusinessUnit());
             correctiveActionDAO.deleteCaProcessReportRecord(caProcessReportRecord.getCaRptType(),
                     caProcessReportRecord.getBusinessUnit());
         } else {
@@ -2364,5 +2388,10 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
             dateRangeString = fromDateString + " To " + toDateString;
         }
         return dateRangeString;
+    }
+
+    public void deleteCaTypeReportTypeRelRecords(String caRptType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        caTypeDAO.deleteCaTypeRelations(businessUnitList, caRptType, "caRptType", CaTypeRptTypeRel.class);
     }
 }

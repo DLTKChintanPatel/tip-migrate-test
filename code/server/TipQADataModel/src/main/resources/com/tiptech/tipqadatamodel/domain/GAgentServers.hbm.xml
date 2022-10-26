@@ -12,12 +12,6 @@
     <property name="agentServer" type="string">
       <column length="64" name="AGENT_SERVER" not-null="true"/>
     </property>
-    <set fetch="select" inverse="true" lazy="true" name="GAgentStatuses" table="G_AGENT_STATUS">
-      <key>
-        <column name="AGENT_SERVERS_PK" not-null="true" precision="10" scale="0"/>
-      </key>
-      <one-to-many class="com.tiptech.tipqadatamodel.domain.GAgentStatus"/>
-    </set>
   </class>
 
   <database-object>

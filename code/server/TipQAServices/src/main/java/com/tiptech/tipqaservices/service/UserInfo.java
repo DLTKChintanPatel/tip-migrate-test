@@ -1,4 +1,4 @@
-// LINT_TAG 21B355D80A8E19B78E4B6FBB544E5FC75AB96E8CB3EC01DD7E197BC62A2FFB1E
+// LINT_TAG FB8A936BD8190BBF43156487EC115A70AF57B1CBAFF11AB5255CE41A5326F489
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,6 +54,8 @@ public class UserInfo implements Serializable {
     private Map<String, Set<String>> siteCodesBySupplierNum;
     private byte[] reportHeaderImage;
     private APPLICATION_ID applicationId;
+
+    private boolean samlUser;
 
     final static Logger logger = LogManager.getLogger(UserInfo.class);
 
@@ -227,6 +229,14 @@ public class UserInfo implements Serializable {
 
     public void setTimeZoneInfo(UserTimeZoneInfo timeZoneInfo) {
         this.timeZoneInfo = timeZoneInfo;
+    }
+
+    public boolean isSamlUser() {
+        return samlUser;
+    }
+
+    public void setSamlUser(boolean samlUser) {
+        this.samlUser = samlUser;
     }
 
     @Override

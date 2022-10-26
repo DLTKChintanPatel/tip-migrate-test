@@ -1,3 +1,4 @@
+// LINT_TAG 188183CF7F25487BEAA55C645C4E33FDDA006DFF83ACB8D897FD3EE6F8940167
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.entities.TimeZoneSelectModal;
@@ -389,7 +390,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
     private void createDatabaseTablesFromHibernateFiles(ConnectionSettings connectionSettings) {
         try {
             Log.appendLog("Creating database tables from hibernate file...\n");
-            SessionFactory sessionFactory = DatabaseConnection.getSessionFactoryForConfiguration(connectionSettings);
+            SessionFactory sessionFactory = DatabaseConnection.getSessionFactoryConfigurationForDBCreate(connectionSettings);
             sessionFactory.close();
             Log.appendLog("The tables from hibernate files have been created successfully.\n");
         } catch (Exception e) {
@@ -434,7 +435,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
             DatabaseMetaData metadata = connection.getMetaData();
             String[] types = {"TABLE"};
-            
+
             String dbType = connectionSettings.getDatabaseType();
             String schemaName = null;
             String catalogName = null;
@@ -442,7 +443,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 schemaName = connection.getSchema();
                 catalogName = connection.getCatalog();
             }
-            
+
             ResultSet tableResults = metadata.getTables(catalogName, schemaName, null, types);
 
             while (tableResults.next()) {

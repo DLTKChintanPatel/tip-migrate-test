@@ -1,4 +1,4 @@
-// LINT_TAG A15473F222CFCB5BB418C61A077550F1B627286C84AC042051B4BD27A3CBD032
+// LINT_TAG 59B717663EAFBDF2BAA5E403580D410FE23A4C13C6DAF26132F81899E2F745B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -220,21 +220,35 @@ public class TmCodeMaintDAO extends BaseDAO{
         return list;
     }
 
-    public List<SkillPersonnelDataDTO> getSkillPersonnelList(FindFormSkillPersonnelRequestDTO request, String securityGroup) {
+    public List<SkillPersonnelDataDTO> getSkillPersonnelList(FindFormSkillPersonnelRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
         List<SkillPersonnelDataDTO> skillPersonnelList = null;
+        int skillLevelListSize = request.getSkillLevelList() != null ? request.getSkillLevelList().size() : 0;
         StringBuilder sql = new StringBuilder(2048);
-        if(deepSearchLoginId(request)) {
-            return getLoginIdListBasedOnSecGrp(request, securityGroup, session);
-        }
+//        if(deepSearchLoginId(request)) {
+//            return getLoginIdListBasedOnSecGrp(request, securityGroup, session);
+//        }
 
         sql.append("SELECT DISTINCT LOGINID,SKILL_LEVEL,BUSINESS_UNIT, \n");
-        sql.append("R_STATUS,DATE_SKILL_OBTAINED,DATE_SKILL_EXPIRES \n");
-        sql.append("FROM G_SKILLS_TO_EMP WHERE SKILL_LEVEL=:skillLevel AND BUSINESS_UNIT=:businessUnit AND LOGINID IS NOT NULL\n");
+        sql.append("R_STATUS,DATE_SKILL_OBTAINED,DATE_SKILL_EXPIRES, DATE_EXTENDED \n");
+        sql.append("FROM G_SKILLS_TO_EMP WHERE BUSINESS_UNIT = :businessUnit AND LOGINID IS NOT NULL \n");
+        if (skillLevelListSize > 0) {
+            sql.append("AND LOGINID IN ( \n");
+            sql.append(" 	SELECT STE.LOGINID FROM G_SKILLS_TO_EMP STE \n");
+            sql.append(" 	WHERE STE.BUSINESS_UNIT = :businessUnit \n");
+            sql.append(" 	AND STE.SKILL_LEVEL IN ( :skillLevels ) \n");
+            sql.append(" 	GROUP BY STE.LOGINID \n");
+            sql.append(" 	HAVING COUNT(DISTINCT STE.SKILL_LEVEL) = :skillLevelListSize \n");
+            sql.append(") \n");
+            sql.append("and SKILL_LEVEL in ( :skillLevels ) \n");
+        }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("skillLevel", request.getSkillLevel());
         query.setParameter("businessUnit", request.getBusinessUnit());
+        if (skillLevelListSize > 0) {
+            query.setParameterList("skillLevels", request.getSkillLevelList());
+            query.setParameter("skillLevelListSize", skillLevelListSize);
+        }
 
         //Execute query and get response:
         List<Object[]> queryResult = query.list();
@@ -246,60 +260,61 @@ public class TmCodeMaintDAO extends BaseDAO{
             record.setSkillLevel((String) element[1]);
             record.setBusinessUnit((String) element[2]);
             record.setRstatus((String) element[3]);
-            record.setDate_skill_obtained((Date) element[4]);
-            record.setDate_skill_expired((Date) element[5]);
+            record.setDateSkillObtained((Date) element[4]);
+            record.setDateSkillExpires((Date) element[5]);
+            record.setDateExtended((Date) element[6]);
             skillPersonnelList.add(record);
         }
         return skillPersonnelList;
     }
 
-    private boolean deepSearchLoginId(FindFormSkillPersonnelRequestDTO request) {
-        return isNullorEmpty(request.getSkillLevel()) && !isNullorEmpty(request.getOperationType()) &&
-                ("I".equals(request.getOperationType()) || "S".equals(request.getOperationType()) || "N".equals(request.getOperationType()));
-    }
-
-    private List<SkillPersonnelDataDTO> getLoginIdListBasedOnSecGrp(FindFormSkillPersonnelRequestDTO request, String securityGroup, Session session) {
-        List<SkillPersonnelDataDTO> skillPersonnelList = new ArrayList<>();
-        String sql = getSQLForLogInSearchBasedOnSfeSettingAndSecGrp(request);
-        NativeQuery query = session.createNativeQuery(sql);
-        query.setParameter("securityGroup", securityGroup);
-        query.setParameter("businessUnit", request.getBusinessUnit());
-
-        List<Object[]> queryResult = query.list();
-
-        for (Object[] element : queryResult) {
-            SkillPersonnelDataDTO record = new SkillPersonnelDataDTO();
-            record.setLoginId((String) element[0]);
-            record.setSkillLevel((String) element[1]);
-            record.setBusinessUnit((String) element[2]);
-            record.setRstatus((String) element[3]);
-            record.setDate_skill_obtained((Date) element[4]);
-            record.setDate_skill_expired((Date) element[5]);
-            skillPersonnelList.add(record);
-        }
-        return skillPersonnelList;
-    }
-
-    private String getSQLForLogInSearchBasedOnSfeSettingAndSecGrp(FindFormSkillPersonnelRequestDTO requestDTO) {
-        StringBuilder sql = new StringBuilder();
-        sql.append(" SELECT DISTINCT AID.LOGINID,SKILL.SKILL_LEVEL,AID.BUSINESS_UNIT, ");
-        sql.append(" SKILL.R_STATUS,SKILL.DATE_SKILL_OBTAINED,SKILL.DATE_SKILL_EXPIRES ");
-        sql.append(" FROM AC_ID_SECGRP_REL AID INNER JOIN SFE_PWADMIN PWAD ");
-        sql.append(" ON AID.SECURITY_GROUP = PWAD.SECURITY_GROUP AND AID.BUSINESS_UNIT = PWAD.BUSINESS_UNIT ");
-        sql.append(" LEFT JOIN G_SKILLS_TO_EMP SKILL ");
-        sql.append(" ON AID.LOGINID = SKILL.LOGINID AND AID.BUSINESS_UNIT = SKILL.BUSINESS_UNIT ");
-        sql.append(" WHERE ");
-        if("N".equals(requestDTO.getOperationType())) {
-            sql.append(" PWAD.SHOP_FLOOR_MANUFACTURING = 'T' ");
-        } else if("S".equals(requestDTO.getOperationType()) || "I".equals(requestDTO.getOperationType())) {
-            sql.append(" PWAD.SHOP_FLOOR_INSPECTION = 'T' ");
-        } else {
-            sql.append(" 1=0 ");
-        }
-        sql.append(" AND PWAD.SECURITY_GROUP = :securityGroup AND PWAD.BUSINESS_UNIT = :businessUnit ");
-
-        return sql.toString();
-    }
+//    private boolean deepSearchLoginId(FindFormSkillPersonnelRequestDTO request) {
+//        return isNullorEmpty(request.getSkillLevel()) && !isNullorEmpty(request.getOperationType()) &&
+//                ("I".equals(request.getOperationType()) || "S".equals(request.getOperationType()) || "N".equals(request.getOperationType()));
+//    }
+//
+//    private List<SkillPersonnelDataDTO> getLoginIdListBasedOnSecGrp(FindFormSkillPersonnelRequestDTO request, String securityGroup, Session session) {
+//        List<SkillPersonnelDataDTO> skillPersonnelList = new ArrayList<>();
+//        String sql = getSQLForLogInSearchBasedOnSfeSettingAndSecGrp(request);
+//        NativeQuery query = session.createNativeQuery(sql);
+//        query.setParameter("securityGroup", securityGroup);
+//        query.setParameter("businessUnit", request.getBusinessUnit());
+//
+//        List<Object[]> queryResult = query.list();
+//
+//        for (Object[] element : queryResult) {
+//            SkillPersonnelDataDTO record = new SkillPersonnelDataDTO();
+//            record.setLoginId((String) element[0]);
+//            record.setSkillLevel((String) element[1]);
+//            record.setBusinessUnit((String) element[2]);
+//            record.setRstatus((String) element[3]);
+//            record.setDateSkillObtained((Date) element[4]);
+//            record.setDateSkillExpires((Date) element[5]);
+//            skillPersonnelList.add(record);
+//        }
+//        return skillPersonnelList;
+//    }
+//
+//    private String getSQLForLogInSearchBasedOnSfeSettingAndSecGrp(FindFormSkillPersonnelRequestDTO requestDTO) {
+//        StringBuilder sql = new StringBuilder();
+//        sql.append(" SELECT DISTINCT AID.LOGINID,SKILL.SKILL_LEVEL,AID.BUSINESS_UNIT, ");
+//        sql.append(" SKILL.R_STATUS,SKILL.DATE_SKILL_OBTAINED,SKILL.DATE_SKILL_EXPIRES ");
+//        sql.append(" FROM AC_ID_SECGRP_REL AID INNER JOIN SFE_PWADMIN PWAD ");
+//        sql.append(" ON AID.SECURITY_GROUP = PWAD.SECURITY_GROUP AND AID.BUSINESS_UNIT = PWAD.BUSINESS_UNIT ");
+//        sql.append(" LEFT JOIN G_SKILLS_TO_EMP SKILL ");
+//        sql.append(" ON AID.LOGINID = SKILL.LOGINID AND AID.BUSINESS_UNIT = SKILL.BUSINESS_UNIT ");
+//        sql.append(" WHERE ");
+//        if("N".equals(requestDTO.getOperationType())) {
+//            sql.append(" PWAD.SHOP_FLOOR_MANUFACTURING = 'T' ");
+//        } else if("S".equals(requestDTO.getOperationType()) || "I".equals(requestDTO.getOperationType())) {
+//            sql.append(" PWAD.SHOP_FLOOR_INSPECTION = 'T' ");
+//        } else {
+//            sql.append(" 1=0 ");
+//        }
+//        sql.append(" AND PWAD.SECURITY_GROUP = :securityGroup AND PWAD.BUSINESS_UNIT = :businessUnit ");
+//
+//        return sql.toString();
+//    }
 
 
     public TmSurveyFreq getSurveyFollowUp (String value, List<String> businessUnitList){

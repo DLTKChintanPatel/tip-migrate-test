@@ -1,4 +1,4 @@
-// LINT_TAG 6A4B32FFD9B6D7E998734C22A0465D6CD718A43ECDB77F599306D62C2A1D3729
+// LINT_TAG BBEDE59158A62E214A5C3A16B29F5A4632EBDA76707DC4B58EB46B68EED1C49D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -390,7 +390,7 @@ public final class StringHelper {
     }
 
     public static String replaceUnsupportedHtmlTagsInJasper(String html) {
-        return html
+        return isNullorEmpty(html) ? "" : html
                 .replace("<s ","<font style=\"text-decoration: line-through\"><font ")
                 .replace("<s>","<font style=\"text-decoration: line-through\"><font>")
                 .replace("</s>","</font></font>")
@@ -399,7 +399,11 @@ public final class StringHelper {
                 .replace("<em>","<i>")
                 .replace("</em>","</i>")
                 .replace("<div>","<br>")
-                .replace("</div>","");
+                .replace("</div>","")
+                .replace("<p>","<br>")
+                .replace("</p>","")
+                //Adding to combat nested div tags on japser report
+                .replace("<br><br>","<br>");
     }
     
     public static String filterMemoTextForPdf(String memoHtml) {

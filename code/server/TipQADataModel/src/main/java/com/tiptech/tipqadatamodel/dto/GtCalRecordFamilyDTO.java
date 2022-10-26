@@ -1,4 +1,4 @@
-// LINT_TAG EC1DD19AF77FF9F9B7D1A915BE289BBA661FF2A239D2FE847F03DB1F491AF9B7
+// LINT_TAG 974BF93D30EC2088096231D2E752076F51BEE724D01CD0C409DF07EB7E83B4F9
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -48,6 +48,9 @@ public class GtCalRecordFamilyDTO extends BaseDTO{
     }
 
     public Long getFrequency() {
+        if(frequency == null) {
+            frequency = 0L;
+        }
         return frequency;
     }
 
@@ -104,6 +107,9 @@ public class GtCalRecordFamilyDTO extends BaseDTO{
     }
 
     public Long getMinFreq() {
+        if(minFreq == null){
+            minFreq = 0L;
+        }
         return minFreq;
     }
 
@@ -112,6 +118,9 @@ public class GtCalRecordFamilyDTO extends BaseDTO{
     }
 
     public Long getMaxFreq() {
+        if(maxFreq == null){
+            maxFreq = 0L;
+        }
         return maxFreq;
     }
 

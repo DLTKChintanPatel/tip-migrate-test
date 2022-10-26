@@ -1,10 +1,12 @@
-// LINT_TAG 1D855634259B5447DAE0CE5EE7667E01168F289165A36B07CDC9705CEA05A6E8
+// LINT_TAG 269125270CF0EEF0F6EC8E76D8B9E99D5F9FDFC05D58EA55D009A81DBFC569F7
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -35,8 +37,17 @@ public class ImMaterialAllocation {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date matHandlingExpLifeDate;
     private Long remHandlingLifeMinCure;
+    private Long transactionSn;
+    private String partNumber;
+    private Long remRoomMinAtCure;
 
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date shelfLifeWipExpirationDate;
 
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
+    private Date shelfLifeExpirationDate;
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
     }
@@ -193,5 +204,72 @@ public class ImMaterialAllocation {
 
     public void setRemHandlingLifeMinCure(Long remHandlingLifeMinCure) {
         this.remHandlingLifeMinCure = remHandlingLifeMinCure;
+    }
+    
+    public Long getTransactionSn() {
+        return transactionSn;
+    }
+
+    public void setTransactionSn(Long transactionSn) {
+        this.transactionSn = transactionSn;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public Long getRemRoomMinAtCure() {
+        return remRoomMinAtCure;
+    }
+
+    public void setRemRoomMinAtCure(Long remRoomMinAtCure) {
+        this.remRoomMinAtCure = remRoomMinAtCure;
+    }
+
+    public Date getShelfLifeWipExpirationDate() {
+        return shelfLifeWipExpirationDate;
+    }
+
+    public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
+        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
+    }
+
+    public Date getShelfLifeExpirationDate() {
+        return shelfLifeExpirationDate;
+    }
+
+    public void setShelfLifeExpirationDate(Date shelfLifeExpirationDate) {
+        this.shelfLifeExpirationDate = shelfLifeExpirationDate;
+    }
+
+    @Override
+    public String toString() {
+        return "ImMaterialAllocation{" +
+                "imMaterialAllocationPk=" + imMaterialAllocationPk +
+                ", workOrder='" + workOrder + '\'' +
+                ", inventoryItemNumber='" + inventoryItemNumber + '\'' +
+                ", allocationStatus='" + allocationStatus + '\'' +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", elementId=" + elementId +
+                ", isCured='" + isCured + '\'' +
+                ", cureLoginId='" + cureLoginId + '\'' +
+                ", dateCured=" + dateCured +
+                ", ovenAutoclave='" + ovenAutoclave + '\'' +
+                ", coolerExpirationDate=" + coolerExpirationDate +
+                ", remainingCoolerMinutes=" + remainingCoolerMinutes +
+                ", suppressMatAllocToHost='" + suppressMatAllocToHost + '\'' +
+                ", lifeLimitExpDate=" + lifeLimitExpDate +
+                ", snLowerLevelPk=" + snLowerLevelPk +
+                ", matHandlingExpLifeDate=" + matHandlingExpLifeDate +
+                ", remHandlingLifeMinCure=" + remHandlingLifeMinCure +
+                ", transactionSn=" + transactionSn +
+                ", remRoomMinAtCure=" + remRoomMinAtCure +
+                '}';
     }
 }

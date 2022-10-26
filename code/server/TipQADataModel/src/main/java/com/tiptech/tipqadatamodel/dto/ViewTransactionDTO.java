@@ -1,4 +1,4 @@
-// LINT_TAG 5AC68369A65186FEBEA8851BD0FD66178B1B4EF7ACD006A2A684D4583507C9AE
+// LINT_TAG FD015362AFC30049A3D09EEBE9EB6D0C883AA74FD8965AA4687FDBD5997EAE5B
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -25,6 +25,8 @@ public class ViewTransactionDTO {
     private String poNumber;
     private Long poReleaseNum;
     private Long poLine;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -38,8 +40,8 @@ public class ViewTransactionDTO {
     private String receiverDisposition;
     private String certificateNumber;
     private String preReleaseNumber;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private String revisedBy;
     @JsonSerialize(using=UTCDateSerializer.class)
@@ -53,8 +55,10 @@ public class ViewTransactionDTO {
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date coolerExpirationDate;
-    
-    
+    private String workOrder;
+    private String locationCode;
+    private String parentInventoryItemNumber;
+
     //RI_PO_LINE_ITEM
     private String supplier;
     private String siteCode;
@@ -82,7 +86,8 @@ public class ViewTransactionDTO {
     private boolean requalificationsAllowed;
     private Long transactionSn;
     private String statusType;
-    
+
+    private String stockRoomLocation;
     public ViewTransactionDTO() {
         
     }
@@ -134,7 +139,10 @@ public class ViewTransactionDTO {
         this.dateRevised = (Date) element[i++];
         this.revisedBy = (String) element[i++];
         this.roomTemperatureExpirationDate = (Date) element[i++];
-        this.coolerExpirationDate = (Date)element[i++];
+        this.workOrder = (String)element[i++];
+        this.locationCode = (String)element[i++];
+        this.stockRoomLocation = (String)element[i++];
+        this.parentInventoryItemNumber = (String)element[i++];
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }

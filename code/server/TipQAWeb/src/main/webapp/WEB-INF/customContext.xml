@@ -417,6 +417,7 @@
         <security:intercept-url pattern="/downloadDMDocument" access="permitAll"/>
         <security:intercept-url pattern="/getBuildVersionDetails" access="permitAll"/>
         <security:intercept-url pattern="/dm/dmTypeList" access="permitAll"/>
+        <security:intercept-url pattern="/dm/printReportHeader" access="permitAll"/>
         <!-- dmviewer url ends -->
 
         <!--        <security:intercept-url pattern="/nc/cleanup" access="permitAll"/>

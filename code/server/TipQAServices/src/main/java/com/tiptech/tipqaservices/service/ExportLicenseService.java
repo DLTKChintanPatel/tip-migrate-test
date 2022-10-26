@@ -1,4 +1,4 @@
-// LINT_TAG 55AA0F6341B68E063832C394DDA30F2BC8D7409CCB2EE26FF92BEF613284AB66
+// LINT_TAG 7D35DEE0335AAA787E731755925C4BC1D6C67D20FD26B7965FADF2335A9105E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,14 +16,11 @@ import com.tiptech.tipqadatamodel.domain.AcExportClassification;
 import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseAudit;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
-import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ExportLicenseAuditTrailListResponseDTO;
@@ -33,15 +30,6 @@ import com.tiptech.tipqaservices.dto.ExportLicenseListDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseUpdateResponseDTO;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import java.util.WeakHashMap;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
@@ -51,6 +39,19 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -680,11 +681,16 @@ public class ExportLicenseService {
     private boolean validateExportLicenseRelations(List<String> businessUnitList, List<AcExportLicenseDetailDTO> relationRecords, ExportLicenseUpdateResponseDTO response) {
         //Validate Data
         for( int i =0 ; relationRecords != null && i< relationRecords.size(); i++) {
+            if(relationRecords.get(i).getDetailElsn() != 0) {
+                continue;
+            }
             String recordType = relationRecords.get(i).getRecordType();
             switch(recordType){
                 case "L":     //Login relation
-                    AcIds acId = userDAO.getAcIds(relationRecords.get(i).getLoginid());
-                    if(acId == null) {
+                    List<String> loginIdList = userDAO.getLoginIdList(null, 
+                            Collections.singletonList(relationRecords.get(i).getLoginid()),
+                            relationRecords.get(i).getBusinessUnit());
+                    if(loginIdList.isEmpty()) {
                         response.setMessage("EL_LOGIN_IDS_IS_INVALID");
                         response.setInvalidData(relationRecords.get(i).getLoginid());
                         return false;
@@ -692,7 +698,7 @@ public class ExportLicenseService {
                     break;
                 case "U":    //Part Relation
                 case "P":
-                    GItemMaster aRecord = itemDao.getItemMasterAll(relationRecords.get(i).getPartNumber(), null, businessUnitList);
+                    GItemMaster aRecord = itemDao.getItemMasterAll(relationRecords.get(i).getPartNumber(), "A", businessUnitList);
                     if(aRecord == null) {
                         response.setMessage("EL_PART_NUMBERS_IS_INVALID");
                         response.setInvalidData(relationRecords.get(i).getPartNumber());

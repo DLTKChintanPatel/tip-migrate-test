@@ -1,4 +1,4 @@
-// LINT_TAG 819A125B6525AAB3372AFB41EE2F6CA2DAA91CEAD8FEC70EC0042CA1844E7378
+// LINT_TAG 4BCE58FA9E75650D977F7861CF3741C0641B5838853FE783E7B340AE9068DEE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -514,7 +514,7 @@ public class ReceivingDAO extends BaseDAO {
         riRecord.setDateModified(utilDAO.getCurrentUTCDate());
 
         if (!isNullorEmpty(riRecord.getSupplier()) && riRecord.getDateRec() != null) {
-            GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
+            GVendor supplier = gVendorDAO.getActiveGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
             if (supplier != null) {
                 if (supplier.getVLastRec() == null) {
                     supplier.setVLastRec(riRecord.getDateRec());
@@ -779,7 +779,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
         sql.append("    G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
         sql.append("    G_ITEM_MASTER.MODEL_NUMBER, \n");
-        sql.append("    G_PROJECT.PROJECT_DESC \n");
+        sql.append("    G_PROJECT.PROJECT_DESC, \n");
+        sql.append("    G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER \n");
         sql.append("FROM RI_RECORD \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = RI_RECORD.PART_CRITICALITY_CODE AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n");
@@ -789,6 +790,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND RI_PO_LINE_ITEM.RELEASE_NUM = RI_RECORD.RELEASE_NUM \n");
         sql.append("    AND RI_PO_LINE_ITEM.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RI_RECORD.WDS_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("WHERE RI_RECORD.RISN = :risn \n");
         sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
 
@@ -818,6 +820,7 @@ public class ReceivingDAO extends BaseDAO {
             response.setTraceBySerialNumber((String)item[9]);
             response.setModelNumber((String)item[10]);
             response.setProjectDesc((String)item[11]);
+            response.setTraceByInventoryItemNumber((String) item[12]);
         }
 
         return response;
@@ -1088,12 +1091,14 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.F_CRITERION,  \n"); //105
         sql.append("  RES.K_QUALITY_INDEX,  \n"); //106
         sql.append("  RES.F_VALUE,  \n"); //107
-        sql.append("  RES.CRIT_IS_100_PCT_REQUIRED  \n"); //108
+        sql.append("  RES.CRIT_IS_100_PCT_REQUIRED,  \n"); //108
+        sql.append("  RI_CRITERIA.ACCOUNTABILITY AS ACCOUNTABILITY, \n"); //109
+        sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2 \n"); // 110
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 109
+                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 111
             } else {
-                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); // 109
+                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); // 111
             }
         }
 
@@ -1105,7 +1110,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RES.CHILD_NCSN AND NONCONFORM.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
         sql.append("WHERE RES.BUSINESS_UNIT = :busUnit \n");
         sql.append(String.format("AND RES.%s = :risn \n", snField));
-        sql.append("ORDER BY CRIT_CODE_ORDER ASC ");
+        sql.append("ORDER BY CRIT_CODE_ORDER, RI_NUM_RESULT.NUM_RESULT_SN ASC ");
 
         logger.debug("getRiCriteriaRecords: " + sql.toString());
 
@@ -1212,7 +1217,9 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setAttachmentGrpViewable(((BigDecimal)item[24]).longValue());
                 dto.setComponentPartNumber((String)item[25]);
                 dto.setComponentPartDesc((String)item[26]);
-                dto.setInstMtsn(!isNull(item[28]) ? ((BigDecimal)item[28]).longValue() : 0);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setInstMtsn(!isNull(item[28]) ? ((BigDecimal)item[28]).longValue() : 0);
+                }
                 dto.setMeasurementReq((String)item[29]);
 
                 if(item[41] != null) {
@@ -1228,7 +1235,9 @@ public class ReceivingDAO extends BaseDAO {
                 if(item[49] != null) {
                     dto.setMinDecimalPrecision(((BigDecimal)item[49]).longValue());
                 }
-                dto.setCritDesc((String)item[59]);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setCritDesc((String)item[59]);
+                }
                 dto.setPreloadQtyType((String)item[64]);
                 if(item[66] != null) {
                     dto.setNumberRowsPerPiece(((BigDecimal)item[66]).longValue());
@@ -1258,12 +1267,17 @@ public class ReceivingDAO extends BaseDAO {
                 if (!"S".equals(inspOrigin) && !isNull(item[104])) {
                     dto.setCharDimensionProperties((String) item[96]);
                 }
+                if (!isNull(item[109])) {
+                    dto.setAccountability((String) item[109]);
+                }
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
                 dto.setAttachmentGrpTemplate(((BigDecimal)item[32]).longValue());
                 dto.setAttachmentGrpViewable(((BigDecimal)item[33]).longValue());
-                dto.setInstMtsn(!isNull(item[35]) ? ((BigDecimal)item[35]).longValue() : 0);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setInstMtsn(!isNull(item[35]) ? ((BigDecimal)item[35]).longValue() : 0);
+                }
                 dto.setMeasurementReq((String)item[36]);
 
                 if(item[42] != null) {
@@ -1279,7 +1293,9 @@ public class ReceivingDAO extends BaseDAO {
                 if(item[50] != null) {
                     dto.setMinDecimalPrecision(((BigDecimal)item[50]).longValue());
                 }
-                dto.setCritDesc((String)item[60]);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setCritDesc((String)item[60]);
+                }
                 dto.setPreloadQtyType((String)item[65]);
                 if(item[67] != null) {
                     dto.setNumberRowsPerPiece(((BigDecimal)item[67]).longValue());
@@ -1307,6 +1323,9 @@ public class ReceivingDAO extends BaseDAO {
                 if(item[103] != null) {
                     dto.setPositiveTolerance((BigDecimal)item[103]);
                 }
+                if (!isNull(item[110])) {
+                    dto.setAccountability((String) item[110]);
+                }
             }
             if(item[104] != null) {
                 dto.setkCriterion((BigDecimal)item[104]);
@@ -1321,8 +1340,8 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setfValue((BigDecimal)item[107]);
             }
             dto.setCritIs100PctRequired((String) item[108]);
-            if ((!"S".equals(inspOrigin)) && (!isNull(item[109]))) {
-                dto.setCharDimensionProperties((String) item[109]);
+            if ((!"S".equals(inspOrigin)) && (!isNull(item[111]))) {
+                dto.setCharDimensionProperties((String) item[111]);
             }
 
             response.add(dto);
@@ -1373,7 +1392,8 @@ public class ReceivingDAO extends BaseDAO {
             sql.append(" RIC.MACHINE_CAPABLE, \n");
             sql.append(" RIC.MACHINE_DATA_RETRIEVAL_METHOD, \n");
             sql.append(" RIC.MACHINE_DATA_DEVICE_ID, \n");
-            sql.append(" RIC.MACHINE_DATA_TEST_NAME \n");
+            sql.append(" RIC.MACHINE_DATA_TEST_NAME, \n");
+            sql.append(" RIC.ACCOUNTABILITY \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
             sql.append("WHERE (RIC.BUSINESS_UNIT = :parentBU) \n");
@@ -1581,7 +1601,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_ITEM_MASTER.MODEL_NUMBER, \n");
         sql.append("  RI_RECORD.DATE_APPROVED, \n");
         sql.append("  RI_RECORD.APPROVED_BY, \n");
-        sql.append("  RI_RECORD.R_STATUS \n");
+        sql.append("  RI_RECORD.R_STATUS, \n");
+        sql.append("  G_PROJECT.PROJECT_DESC \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1616,7 +1637,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.R_STATUS = 'A') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.SKIP_FREQUENCY > 0) \n");
-        
+        sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RI_RECORD.WDS_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
+
         for(String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
@@ -1863,7 +1885,7 @@ public class ReceivingDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 97;
+                int i = 99;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1883,6 +1905,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setDateApproved((Date)item[96]);
             dto.setApprovedBy((String)item[97]);
             dto.setrStatus((String)item[98]);
+            dto.setWdsProjectDesc((String)item[99]);
             results.add(dto);
         }
 
@@ -2053,7 +2076,11 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    END\n");
         sql.append("  FROM SN_UPPER_LEVEL\n");
         sql.append("  WHERE (UL_PART_NUMBER = RI_TRANSACT.PART_NUMBER)\n");
-        sql.append("  AND (UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.BEGINNING_SN is null AND (UL_SERIAL_NUMBER is null or UL_SERIAL_NUMBER = '')) OR UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.DATE_CODE is null AND (UL_DATE_CODE is null or UL_DATE_CODE = '')) OR UL_DATE_CODE = RI_TRANSACT.DATE_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.LOT_CODE is null AND (UL_LOT_CODE is null or UL_LOT_CODE = '')) OR UL_LOT_CODE = RI_TRANSACT.LOT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.HEAT_CODE is null AND (UL_HEAT_CODE is null or UL_HEAT_CODE = '')) OR UL_HEAT_CODE = RI_TRANSACT.HEAT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.TRACE_CODE is null AND (UL_TRACE_CODE is null or UL_TRACE_CODE = '')) OR UL_TRACE_CODE = RI_TRANSACT.TRACE_CODE)\n");
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
@@ -2208,7 +2235,11 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    END\n");
         sql.append("  FROM SN_UPPER_LEVEL\n");
         sql.append("  WHERE (UL_PART_NUMBER = RI_TRANSACT.PART_NUMBER)\n");
-        sql.append("  AND (UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.BEGINNING_SN is null AND (UL_SERIAL_NUMBER is null or UL_SERIAL_NUMBER = '')) OR UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.DATE_CODE is null AND (UL_DATE_CODE is null or UL_DATE_CODE = '')) OR UL_DATE_CODE = RI_TRANSACT.DATE_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.LOT_CODE is null AND (UL_LOT_CODE is null or UL_LOT_CODE = '')) OR UL_LOT_CODE = RI_TRANSACT.LOT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.HEAT_CODE is null AND (UL_HEAT_CODE is null or UL_HEAT_CODE = '')) OR UL_HEAT_CODE = RI_TRANSACT.HEAT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.TRACE_CODE is null AND (UL_TRACE_CODE is null or UL_TRACE_CODE = '')) OR UL_TRACE_CODE = RI_TRANSACT.TRACE_CODE)\n");
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
@@ -2641,7 +2672,7 @@ public class ReceivingDAO extends BaseDAO {
             // TWJ-6383 - To handle more than 2100 serials in List
             List<String> serialNumsWithQuote = new ArrayList<>();
             for (String serial : serialNums) {
-                serialNumsWithQuote.add("'" + serial +"'");
+                serialNumsWithQuote.add(StringHelper.stringToSQLString(serial));
             }
             sb.append("      AND ");
             sb.append(getInClause("rt.BEGINNING_SN", serialNumsWithQuote));
@@ -3290,22 +3321,22 @@ public class ReceivingDAO extends BaseDAO {
         return max;
     }
 
-    @Transactional
-    public long getMaxCritCodeOrder(long risn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        return getMaxCritCodeOrder(session, risn, businessUnit);
-    }
-
-    public long getMaxCritCodeOrder(Session session, long risn, String businessUnit) {
+    public long getMaxCritCodeOrder(Session session, long risn, String businessUnit, Boolean isSourceInspection) {
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT MAX(CRIT_CODE_ORDER) AS MAXORD FROM RI_RESULT \n");
+        sql.append("SELECT MAX(CRIT_CODE_ORDER) AS MAXORD \n");
+        if (isSourceInspection) {
+            sql.append("FROM RI_SRC_RESULT \n");
+            sql.append("WHERE BUSINESS_UNIT = :bu and SRCSN = :sn ");
+        } else {
+            sql.append("FROM RI_RESULT \n");
         sql.append("WHERE BUSINESS_UNIT = :bu and RISN = :sn ");
+        }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addScalar("MAXORD", StandardBasicTypes.LONG);
         query.setParameter("bu", businessUnit);
         query.setParameter("sn", risn);
-        long max = (Long)query.uniqueResult();
+        long max = query.uniqueResult() != null ? (Long)query.uniqueResult() : 0L;
         return max;
     }
 
@@ -3589,7 +3620,11 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    END\n");
         sql.append("  FROM SN_UPPER_LEVEL\n");
         sql.append("  WHERE (UL_PART_NUMBER = RI_TRANSACT.PART_NUMBER)\n");
-        sql.append("  AND (UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.BEGINNING_SN is null AND (UL_SERIAL_NUMBER is null or UL_SERIAL_NUMBER = '')) OR UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND ((RI_TRANSACT.DATE_CODE is null AND (UL_DATE_CODE is null or UL_DATE_CODE = '')) OR UL_DATE_CODE = RI_TRANSACT.DATE_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.LOT_CODE is null AND (UL_LOT_CODE is null or UL_LOT_CODE = '')) OR UL_LOT_CODE = RI_TRANSACT.LOT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.HEAT_CODE is null AND (UL_HEAT_CODE is null or UL_HEAT_CODE = '')) OR UL_HEAT_CODE = RI_TRANSACT.HEAT_CODE)\n");
+        sql.append("  AND ((RI_TRANSACT.TRACE_CODE is null AND (UL_TRACE_CODE is null or UL_TRACE_CODE = '')) OR UL_TRACE_CODE = RI_TRANSACT.TRACE_CODE)\n");
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
@@ -4267,6 +4302,14 @@ public class ReceivingDAO extends BaseDAO {
                 session.close();
             }
         }
+    }
+
+    @Transactional
+    public RiRecord getRiRecordByReceiverNumber(String receiverNumber, List<String> businessunitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessunitList));
+        return querySingle(RiRecord.class, conditions);
     }
 
 }

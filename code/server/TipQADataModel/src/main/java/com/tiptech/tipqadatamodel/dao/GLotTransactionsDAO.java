@@ -1,4 +1,4 @@
-// LINT_TAG B8CFDB2704B0F5930BD84FF669547D504B47FD62ECF8FCD1B25C790840241DE6
+// LINT_TAG C3DC7A8C7BB6B4B9CCEF09E1F97A2C9FC211FC2E890D51DABE06A4713530A01F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -87,6 +87,13 @@ public class GLotTransactionsDAO {
         } else {
             cr.add(Restrictions.isNull("planningGroup"));
         }
+
+        if(stgInventoryTransaction.getInvAbbr() != null) {
+            cr.add(Restrictions.eq("invAbbr", stgInventoryTransaction.getInvAbbr()));
+        } else {
+            cr.add(Restrictions.isNull("invAbbr"));
+        }
+
         if (stgInventoryTransaction.getProjectId() != null && stgInventoryTransaction.getTaskId() != null) {
             cr.add(Restrictions.or(Restrictions.eq("projectId", stgInventoryTransaction.getProjectId()),
                     Restrictions.eq("taskId", stgInventoryTransaction.getTaskId())));
@@ -242,7 +249,7 @@ public class GLotTransactionsDAO {
         return response;
     }
 
-    public Boolean decrementTransactQuantity(String lotNumber, BigDecimal transactionQuantity, String tableName) {
+    public Boolean decrementTransactQuantity(String lotNumber, BigDecimal transactionQuantity, String tableName, String partNumber, String invAbrev) {
         Boolean response = false;
         try {
             Session session = sessionFactory.getCurrentSession();
@@ -254,6 +261,12 @@ public class GLotTransactionsDAO {
             sql.append(" WHERE TRANSACTION_QUANTITY IS NOT NULL AND LOT_NUMBER ");
             if (StringHelper.isNullorEmpty(lotNumber)) {
                 sql.append(" IS NULL ");
+                if(!StringHelper.isNullorEmpty(partNumber)) {
+                    sql.append(" AND PART_NUMBER = '" + partNumber + "' ");
+                }
+                if(!StringHelper.isNullorEmpty(invAbrev)) {
+                    sql.append(" AND INV_ABREV = '" + invAbrev + "' ");
+                }
             } else {
                 sql.append(" = '" + lotNumber + "' ");
             }
@@ -376,3 +389,5 @@ public class GLotTransactionsDAO {
 
 
 }
+
+

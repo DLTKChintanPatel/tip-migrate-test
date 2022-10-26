@@ -1,4 +1,4 @@
-// LINT_TAG A0CD7E585448AF396207637CAD5C83EC92CB90FC0A66FA2477A88F9C524DD4F3
+// LINT_TAG AD901C667879689C9E2A3BF7BF230BCA43E813EDD9AA0EBBA5377AF6240C7402
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.Correct;
@@ -27,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -213,6 +215,9 @@ public class FailureModeEffectsService extends BaseDAO {
 
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private ProjectDAO projectDAO;
 
     public FmeListResponseDTO queryFmeList(QueryRequestDTO request) throws Throwable {
         FmeListResponseDTO response = new FmeListResponseDTO();
@@ -236,7 +241,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
         List<FmeListResultDTO> fmeRecords = failureModeEffectsDAO.getFmeList(null, userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
                 userInfo.getBusinessUnit(), businessUnitList, fmeTypesToView, qOptions, maxplus, 0, null,
-                request.getSupplierSiteCodeMap());
+                request.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!fmeRecords.isEmpty() && max > 0 && fmeRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -678,6 +683,14 @@ public class FailureModeEffectsService extends BaseDAO {
                 additionalInfoDTO.setPartDescription(gItem.getPartDesc());
             }
         }
+
+        if (!isNullorEmpty(fmeRecord.getFmeProject())) {
+            GProject gProject = projectDAO.getProject(fmeRecord.getFmeProject(), businessUnitList);
+            if(gProject != null) {
+                additionalInfoDTO.setFmeProjectDesc(gProject.getProjectDesc());
+            }
+        }
+        
         return additionalInfoDTO;
     }
 

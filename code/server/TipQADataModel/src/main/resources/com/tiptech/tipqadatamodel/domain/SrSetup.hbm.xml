@@ -719,6 +719,16 @@
     <property name="includeDpmoCalc" type="string">
       <column length="1" name="INCLUDE_DPMO_CALC"/>
     </property>
+    <property name="lockParentVNumberFld" type="string">
+      <column length="1" name="LOCK_PARENT_V_NUMBER_FLD" default="'F'">
+          <comment>Lock Parent Supplier ID Field: When checked (true), this parameter prevents changes to the Parent Supplier ID field.</comment>
+      </column>
+    </property>
+    <property name="parentVNumberValidate" type="string">
+      <column length="1" name="PARENT_V_NUMBER_VALIDATE" default="'O'">
+          <comment>To validate Parent Supplier ID with values.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

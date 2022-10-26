@@ -1,10 +1,11 @@
-// LINT_TAG 698F136C6F12FA85F9CA3F5F77649A3FEEF35DEDA3FF136FF849209491261A5D
+// LINT_TAG 925E1B6AC3BCE80D61835E5175AEA9B44BE7D89143D7114584253A5ABED3D2C7
 package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
@@ -28,7 +29,9 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.CriteriaUpdate;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.security.SecureRandom;
 import java.sql.SQLException;
@@ -80,7 +83,8 @@ public class UserDAO extends BaseDAO {
 
         sql.append("SELECT * \n");
         sql.append("FROM G_SKILLS_TO_EMP \n");
-        sql.append("WHERE (LOGINID = :loginId) \n");
+        sql.append("WHERE ((LOGINID = :loginId) \n");
+        sql.append(" OR (PISN = (SELECT TM_PERSONNEL.PISN FROM TM_PERSONNEL WHERE TM_PERSONNEL.LOGINID = :loginId))) \n");
         sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" AND (DATE_SKILL_OBTAINED IS NOT NULL) \n");
@@ -371,12 +375,8 @@ public class UserDAO extends BaseDAO {
 
         return getSecurityGrps;
     }
-    
-    public List<UserSkillLevelAccessInfo> getRequiredSkillLevelList(String operationCode, String businessUnit, String loginId) throws SQLException {
-        return getRequiredSkillLevelList(operationCode, businessUnit, loginId, null, null);
-    }
-    
-    public List<UserSkillLevelAccessInfo> getRequiredSkillLevelList(String operationCode, String businessUnit, String loginId, Long planNumber, Long planRevision) throws SQLException {
+
+    public List<UserSkillLevelAccessInfo> getRequiredSkillLevelList(String operationCode, List<String> businessUnits, String loginId, Long planNumber, Long planRevision) throws SQLException {
         if (planNumber == null) {
             planNumber = 0L;
         }
@@ -394,11 +394,13 @@ public class UserDAO extends BaseDAO {
             "ON G_OPERATION_TO_SKILL.SKILL_LEVEL    = G_SKILLS_TO_EMP.SKILL_LEVEL\n" +
             "AND G_OPERATION_TO_SKILL.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT\n" +
             "AND G_SKILLS_TO_EMP.R_STATUS  = 'A' "+
-            "AND G_SKILLS_TO_EMP.LOGINID            = :loginId \n" +
+            "AND (G_SKILLS_TO_EMP.LOGINID            = :loginId \n" +
+                //TCS-2095 - When a personnel is made and relations are made we save via pisn only. after a login id is added to a personnel the previous rows are not updated
+            " OR (PISN = (SELECT TM_PERSONNEL.PISN FROM TM_PERSONNEL WHERE TM_PERSONNEL.LOGINID = :loginId))) \n" +
             "LEFT JOIN G_INSP_SKILL_LEVEL\n" +
             "ON G_OPERATION_TO_SKILL.SKILL_LEVEL      = G_INSP_SKILL_LEVEL.SKILL_LEVEL\n" +
             "AND G_OPERATION_TO_SKILL.BUSINESS_UNIT   = G_INSP_SKILL_LEVEL.BUSINESS_UNIT\n" +
-            "WHERE G_OPERATION_TO_SKILL.BUSINESS_UNIT = :businessUnit \n" +
+            "WHERE G_OPERATION_TO_SKILL.BUSINESS_UNIT IN (:businessUnits) \n" +
             "AND G_OPERATION_TO_SKILL.OPERATION_CODE  = :operationCode ");
         
         sql.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = :planNumber ");
@@ -406,12 +408,12 @@ public class UserDAO extends BaseDAO {
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnits", businessUnits);
         query.setParameter("operationCode", operationCode);
         query.setParameter("loginId", loginId);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
-        
+
         List<Object[]> queryResult = query.list(); 
         Date today =  dateUtils.getCurrentUTCDate();
         List<UserSkillLevelAccessInfo> response = new ArrayList<>();
@@ -645,6 +647,25 @@ public class UserDAO extends BaseDAO {
         criteria.set(root.get("dateModified"), dateUtils.getCurrentUTCDate());
         session.createQuery(criteria).executeUpdate();
 
+    }
+
+    public List<String> getLoginIdList(Session session, List<String> loginIds, String businessUnit) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<String> criteria = builder.createQuery(String.class);
+        Root<AcIds> acIdsRoot = criteria.from(AcIds.class);
+        Root<AcIdsBum> acIdsBumRoot = criteria.from(AcIdsBum.class);
+        
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(acIdsRoot.get("loginid")).value(loginIds));
+        predicates.add(builder.equal(acIdsRoot.get("loginid"), acIdsBumRoot.get("loginid")));
+        predicates.add(builder.equal(acIdsBumRoot.get("businessUnit"), businessUnit));
+        
+        criteria.select(acIdsRoot.get("loginid")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).getResultList();
     }
     
 }

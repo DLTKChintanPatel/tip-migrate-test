@@ -1,4 +1,4 @@
-// LINT_TAG D81BA4BAC2390505D9A42281C31907CE36446234285C4B7D16EC07D05ADC9559
+// LINT_TAG 22388500A51D0BD0C4B4313E526BAD756CC1711AE00F55C91BDC731C2FF54D45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
     private BigDecimal qtyAccepted;
     private String altOperation;
     private String fromHost;
+    private String isStepReversedFromComplete;
     
     public String getWorkOrder() {
         return workOrder;
@@ -229,5 +230,40 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
 
     public void setFromHost(String fromHost) {
         this.fromHost = fromHost;
+    }
+
+    public String getIsStepReversedFromComplete() { return isStepReversedFromComplete; }
+
+    public void setIsStepReversedFromComplete(String stepReversedFromComplete) { isStepReversedFromComplete = stepReversedFromComplete; }
+
+    @Override
+    public String toString() {
+        return "UpdateWorkOrderOperationStepsRequestDTO{" +
+                "workOrder='" + workOrder + '\'' +
+                ", operationStatus='" + operationStatus + '\'' +
+                ", operationCode='" + operationCode + '\'' +
+                ", whoModifiedStep='" + whoModifiedStep + '\'' +
+                ", stepOrder=" + stepOrder +
+                ", stepOrderSub=" + stepOrderSub +
+                ", routeRev=" + routeRev +
+                ", mfgQty=" + mfgQty +
+                ", partNumber='" + partNumber + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", dateCodeQuantity=" + dateCodeQuantity +
+                ", hostOrganization='" + hostOrganization + '\'' +
+                ", overrideBy='" + overrideBy + '\'' +
+                ", overrideComment='" + overrideComment + '\'' +
+                ", overrideAttachmentGrp=" + overrideAttachmentGrp +
+                ", storedUID='" + storedUID + '\'' +
+                ", concatenatedUID='" + concatenatedUID + '\'' +
+                ", heatCode='" + heatCode + '\'' +
+                ", dateCode='" + dateCode + '\'' +
+                ", lotCode='" + lotCode + '\'' +
+                ", traceCode='" + traceCode + '\'' +
+                ", qtyAccepted=" + qtyAccepted +
+                ", altOperation='" + altOperation + '\'' +
+                ", fromHost='" + fromHost + '\'' +
+                ", isStepReversedFromComplete='" + isStepReversedFromComplete + '\'' +
+                '}';
     }
 }

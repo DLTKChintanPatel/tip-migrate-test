@@ -1,4 +1,4 @@
-// LINT_TAG CFA64BC3A82D4722420D6ACA043D28E52455F6B8666462C339E03D233CAA4A80
+// LINT_TAG 56DED0DC7AAD3A92BD27F1E01EB96605C38DD757F9AEE334DB2A34096045A58E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
@@ -21,6 +22,13 @@ import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCategory;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
@@ -53,7 +61,6 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -403,111 +410,52 @@ public class CaTypeDAO extends BaseDAO {
     }
 
     public List<CaTypeApprGroupRelDTO> getCaTypeApprGroupRelList(String caType, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_APPROVALS.CA_TYPE, ");
-        sql.append(" CA_APPROVALS.GROUP_ID, ");
-        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
-        sql.append(" CA_APPROVALS.ASMNT_ORDER, ");
-        sql.append(" CA_APPROVALS.BUSINESS_UNIT, ");
-        sql.append(" CA_APPROVALS.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_APPROVALS.LOCATE_CODE, ");
-        sql.append(" CA_APPROVALS.DATE_MODIFIED, ");
-        sql.append(" CA_APPROVALS.WHO_MODIFIED, ");
-        sql.append(" CA_APPROVALS.CA_APPROVALS_PK ");
-        sql.append(" FROM CA_APPROVALS CA_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
-        sql.append(" WHERE CA_APPROVALS.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_APPROVALS.CA_TYPE = :caType ");
-        sql.append(" ORDER BY CA_APPROVALS.ASMNT_ORDER \n");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeApprGroupRelDTO> criteria = builder.createQuery(CaTypeApprGroupRelDTO.class);
+        Root<CaApprovals> caApprovalsRoot = criteria.from(CaApprovals.class);
+        Root<GApprGroups> gApprGroupsRoot = criteria.from(GApprGroups.class);
 
-        List<Object[]> queryResponse = query.list();
-        List<CaTypeApprGroupRelDTO> response = new ArrayList<>();
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] entry : queryResponse) {
-                CaTypeApprGroupRelDTO dto = new CaTypeApprGroupRelDTO();
-                dto.setCaType((String)entry[0]);
-                dto.setGroupId((String)entry[1]);
-                dto.setGroupDesc((String)entry[2]);
-                if(!isNull(entry[3])) {
-                    dto.setAsmntOrder(Long.parseLong(((Number)entry[3]).toString()));
-                }
-                dto.setBusinessUnit((String)entry[4]);
-                dto.setOrigBusinessUnit((String)entry[5]);
-                dto.setLocateCode((String)entry[6]);
-                dto.setDateModified((Date)entry[7]);
-                dto.setWhoModified((String)entry[8]);
-                dto.setCaApprovalsPk(Long.parseLong(((Number)entry[9]).toString()));
-                response.add(dto);
-            }
-        }
-        return response;
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caApprovalsRoot.get("caType"), caType));
+        predicates.add(builder.in(caApprovalsRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(caApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
+
+        criteria.multiselect(caApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(caApprovalsRoot.get("asmntOrder")));
+
+        return session.createQuery(criteria).getResultList();
     }
     
     public CaTypeApprGroupRelDTO getCaTypeApprGroupRel(String caType, String groupId, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_APPROVALS.CA_TYPE, ");
-        sql.append(" CA_APPROVALS.GROUP_ID, ");
-        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
-        sql.append(" CA_APPROVALS.ASMNT_ORDER, ");
-        sql.append(" CA_APPROVALS.BUSINESS_UNIT, ");
-        sql.append(" CA_APPROVALS.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_APPROVALS.LOCATE_CODE, ");
-        sql.append(" CA_APPROVALS.DATE_MODIFIED, ");
-        sql.append(" CA_APPROVALS.WHO_MODIFIED, ");
-        sql.append(" CA_APPROVALS.CA_APPROVALS_PK ");
-        sql.append(" FROM CA_APPROVALS CA_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
-        sql.append(" WHERE CA_APPROVALS.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_APPROVALS.CA_TYPE = :caType ");
-        sql.append(" AND CA_APPROVALS.GROUP_ID = :groupId ");
-        sql.append(" ORDER BY CA_APPROVALS.ASMNT_ORDER \n");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeApprGroupRelDTO> criteria = builder.createQuery(CaTypeApprGroupRelDTO.class);
+        Root<CaApprovals> caApprovalsRoot = criteria.from(CaApprovals.class);
+        Root<GApprGroups> gApprGroupsRoot = criteria.from(GApprGroups.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
-        query.setParameter("groupId", groupId);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caApprovalsRoot.get("caType"), caType));
+        predicates.add(builder.in(caApprovalsRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caApprovalsRoot.get("groupId"), groupId));
+        predicates.add(builder.equal(caApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(caApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
 
-        List<Object[]> queryList = (List<Object[]>)query.list();
-        Object[] queryResponse = null;
-        if(queryList.size() > 1) {
-            for(Object[] object : queryList) {
-                if(object[4].equals(businessUnits.get(0))) {
-                    queryResponse = object;
-                    break;
-                }
+        criteria.multiselect(caApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(caApprovalsRoot.get("asmntOrder")));
+        
+        List<CaTypeApprGroupRelDTO> queryList  = session.createQuery(criteria).getResultList();
+        CaTypeApprGroupRelDTO response = null;
+
+        if(!queryList.isEmpty()) {
+            response = queryList.stream().filter(x -> x.getBusinessUnit().equals(businessUnits.get(0))).findFirst().orElse(null);
+            if(isNull(response)) {
+                response = queryList.get(0);
             }
-            if(isNull(queryResponse)) {
-                queryResponse = queryList.get(0);
-            }
-        } else if(!queryList.isEmpty()) {
-            queryResponse = queryList.get(0);
         }
-                
-        if(queryResponse != null) {
-            CaTypeApprGroupRelDTO dto = new CaTypeApprGroupRelDTO();
-            dto.setCaType((String)queryResponse[0]);
-            dto.setGroupId((String)queryResponse[1]);
-            dto.setGroupDesc((String)queryResponse[2]);
-            if(!isNull(queryResponse[3])) {
-                dto.setAsmntOrder(Long.parseLong(((Number)queryResponse[3]).toString()));
-            }
-            dto.setBusinessUnit((String)queryResponse[4]);
-            dto.setOrigBusinessUnit((String)queryResponse[5]);
-            dto.setLocateCode((String)queryResponse[6]);
-            dto.setDateModified((Date)queryResponse[7]);
-            dto.setWhoModified((String)queryResponse[8]);
-            dto.setCaApprovalsPk(Long.parseLong(((Number)queryResponse[9]).toString()));
-            return dto;
-        }
-        return null;
+
+        return response;
     }
     
     public boolean verifyCaTypeApprGroupRelRecord(CaApprovals caTypeApprGroupRel) {
@@ -547,74 +495,40 @@ public class CaTypeDAO extends BaseDAO {
     }
     
     public List<CaTypeCategoryCdRelDTO> getCaTypeCategoryCdRelList(String caType, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_CATEGORY_CD_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY, ");
-        sql.append(" G_CATEGORY.CATEGORY_DESC, ");
-        sql.append(" CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CATEGORY_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN G_CATEGORY G_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = G_CATEGORY.CATEGORY ");
-        sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
-
-        List<Object[]> queryResponse = query.list();
-        List<CaTypeCategoryCdRelDTO> response = new ArrayList<>();
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] entry : queryResponse) {
-                CaTypeCategoryCdRelDTO dto = new CaTypeCategoryCdRelDTO();
-                dto.setCaType((String)entry[0]);
-                dto.setCaCategory((String)entry[1]);
-                dto.setCategoryDesc((String)entry[2]);
-                dto.setBusinessUnit((String)entry[3]);
-                dto.setOrigBusinessUnit((String)entry[4]);
-                dto.setCaTypeCategoryCdRelPk(Long.parseLong(((Number)entry[5]).toString()));
-                response.add(dto);
-            }
-        }
-        return response;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeCategoryCdRelDTO> criteria = builder.createQuery(CaTypeCategoryCdRelDTO.class);
+        Root<CaTypeCategoryCdRel> caTypeCategoryCdRelRoot = criteria.from(CaTypeCategoryCdRel.class);
+        Root<GCategory> gCategoryRoot = criteria.from(GCategory.class);
+        
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeCategoryCdRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeCategoryCdRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeCategoryCdRelRoot.get("caCategory"), gCategoryRoot.get("category")));
+        predicates.add(builder.equal(caTypeCategoryCdRelRoot.get("origBusinessUnit"), gCategoryRoot.get("businessUnit")));
+        
+        criteria.multiselect(caTypeCategoryCdRelRoot, gCategoryRoot.get("categoryDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        return session.createQuery(criteria).getResultList();
     }
     
     public CaTypeCategoryCdRelDTO getCaTypeCategoryCdRel(String caType, String caCategory, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_CATEGORY_CD_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY, ");
-        sql.append(" G_CATEGORY.CATEGORY_DESC, ");
-        sql.append(" CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CATEGORY_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN G_CATEGORY G_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = G_CATEGORY.CATEGORY ");
-        sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType ");
-        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = :caCategory ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
-        query.setParameter("caCategory", caCategory);
-
-        Object[] queryResponse = (Object[])query.uniqueResult();
-        if(queryResponse != null) {
-            CaTypeCategoryCdRelDTO dto = new CaTypeCategoryCdRelDTO();
-            dto.setCaType((String) queryResponse[0]);
-            dto.setCaCategory((String) queryResponse[1]);
-            dto.setCategoryDesc((String) queryResponse[2]);
-            dto.setBusinessUnit((String) queryResponse[3]);
-            dto.setOrigBusinessUnit((String) queryResponse[4]);
-            dto.setCaTypeCategoryCdRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
-            return dto;
-        }
-        return null;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeCategoryCdRelDTO> criteria = builder.createQuery(CaTypeCategoryCdRelDTO.class);
+        Root<CaTypeCategoryCdRel> caTypeCategoryCdRelRoot = criteria.from(CaTypeCategoryCdRel.class);
+        Root<GCategory> gCategoryRoot = criteria.from(GCategory.class);
+        
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeCategoryCdRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeCategoryCdRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeCategoryCdRelRoot.get("caCategory"), caCategory));
+        predicates.add(builder.equal(caTypeCategoryCdRelRoot.get("caCategory"), gCategoryRoot.get("category")));
+        predicates.add(builder.equal(caTypeCategoryCdRelRoot.get("origBusinessUnit"), gCategoryRoot.get("businessUnit")));
+        
+        criteria.multiselect(caTypeCategoryCdRelRoot, gCategoryRoot.get("categoryDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        return session.createQuery(criteria).uniqueResult();
     }
     
     public boolean verifyCaTypeCategoryCdRelRecord(CaTypeCategoryCdRel caTypeCategoryCdRel) {
@@ -654,74 +568,40 @@ public class CaTypeDAO extends BaseDAO {
     }
     
     public List<CaTypeCauseCdRelDTO> getCaTypeCauseCdRelList(String caType, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_CC_CD_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_CC_CD_REL.CAUSE_CODE, ");
-        sql.append(" G_CAUSE_CODES.CAUSE_LONG_DESC, ");
-        sql.append(" CA_TYPE_CC_CD_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CC_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL LEFT JOIN G_CAUSE_CODES G_CAUSE_CODES ON CA_TYPE_CC_CD_REL.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE ");
-        sql.append(" WHERE CA_TYPE_CC_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_CAUSE_CODES.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_CC_CD_REL.CA_TYPE = (:caType) ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeCauseCdRelDTO> criteria = builder.createQuery(CaTypeCauseCdRelDTO.class);
+        Root<CaTypeCcCdRel> caTypeCcCdRelRoot = criteria.from(CaTypeCcCdRel.class);
+        Root<GCauseCodes> gCauseCodesRoot = criteria.from(GCauseCodes.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeCcCdRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeCcCdRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeCcCdRelRoot.get("causeCode"), gCauseCodesRoot.get("causeCode")));
+        predicates.add(builder.equal(caTypeCcCdRelRoot.get("origBusinessUnit"), gCauseCodesRoot.get("businessUnit")));
 
-        List<Object[]> queryResponse = query.list();
-        List<CaTypeCauseCdRelDTO> response = new ArrayList<>();
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] entry : queryResponse) {
-                CaTypeCauseCdRelDTO dto = new CaTypeCauseCdRelDTO();
-                dto.setCaType((String)entry[0]);
-                dto.setCauseCode((String)entry[1]);
-                dto.setCauseLongDesc((String)entry[2]);
-                dto.setBusinessUnit((String)entry[3]);
-                dto.setOrigBusinessUnit((String)entry[4]);
-                dto.setCaTypeCcCdRelPk(Long.parseLong(((Number)entry[5]).toString()));
-                response.add(dto);
-            }
-        }
-        return response;
+        criteria.multiselect(caTypeCcCdRelRoot, gCauseCodesRoot.get("causeLongDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
     }
     
     public CaTypeCauseCdRelDTO getCaTypeCauseCdRel(String caType, String causeCode, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_CC_CD_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_CC_CD_REL.CAUSE_CODE, ");
-        sql.append(" G_CAUSE_CODES.CAUSE_LONG_DESC, ");
-        sql.append(" CA_TYPE_CC_CD_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CC_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL LEFT JOIN G_CAUSE_CODES G_CAUSE_CODES ON CA_TYPE_CC_CD_REL.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE ");
-        sql.append(" WHERE CA_TYPE_CC_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_CAUSE_CODES.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_CC_CD_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = (:causeCode) ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeCauseCdRelDTO> criteria = builder.createQuery(CaTypeCauseCdRelDTO.class);
+        Root<CaTypeCcCdRel> caTypeCcCdRelRoot = criteria.from(CaTypeCcCdRel.class);
+        Root<GCauseCodes> gCauseCodesRoot = criteria.from(GCauseCodes.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
-        query.setParameter("causeCode", causeCode);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeCcCdRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeCcCdRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeCcCdRelRoot.get("causeCode"), causeCode));
+        predicates.add(builder.equal(caTypeCcCdRelRoot.get("causeCode"), gCauseCodesRoot.get("causeCode")));
+        predicates.add(builder.equal(caTypeCcCdRelRoot.get("origBusinessUnit"), gCauseCodesRoot.get("businessUnit")));
 
-        Object[] queryResponse = (Object[])query.uniqueResult();
-        if(queryResponse != null) {
-            CaTypeCauseCdRelDTO dto = new CaTypeCauseCdRelDTO();
-            dto.setCaType((String)queryResponse[0]);
-            dto.setCauseCode((String)queryResponse[1]);
-            dto.setCauseLongDesc((String)queryResponse[2]);
-            dto.setBusinessUnit((String)queryResponse[3]);
-            dto.setOrigBusinessUnit((String)queryResponse[4]);
-            dto.setCaTypeCcCdRelPk(Long.parseLong(((Number)queryResponse[5]).toString()));
-            return dto;
-        }
-        return null;
+        criteria.multiselect(caTypeCcCdRelRoot, gCauseCodesRoot.get("causeLongDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).uniqueResult();
     }
     
     public boolean verifyCaTypeCauseCdRelRecord(CaTypeCcCdRel caTypeCauseCdRel) {
@@ -761,74 +641,40 @@ public class CaTypeDAO extends BaseDAO {
     }
     
     public List<CaTypeCorrectCdRelDTO> getCaTypeCorrectCdRelList(String caType, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_CA_CD_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_CA_CD_REL.CORRECT_CODE, ");
-        sql.append(" G_CA_CODE.CORRECT_LONG_DESC, ");
-        sql.append(" CA_TYPE_CA_CD_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CA_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CA_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_CA_CD_REL CA_TYPE_CA_CD_REL LEFT JOIN G_CA_CODE G_CA_CODE ON CA_TYPE_CA_CD_REL.CORRECT_CODE = G_CA_CODE.CORRECT_CODE ");
-        sql.append(" WHERE CA_TYPE_CA_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_CA_CODE.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_CA_CD_REL.CA_TYPE = (:caType) ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeCorrectCdRelDTO> criteria = builder.createQuery(CaTypeCorrectCdRelDTO.class);
+        Root<CaTypeCaCdRel> caTypeCaCdRelRoot = criteria.from(CaTypeCaCdRel.class);
+        Root<GCaCode> gCaCodeRoot = criteria.from(GCaCode.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeCaCdRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeCaCdRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeCaCdRelRoot.get("correctCode"), gCaCodeRoot.get("correctCode")));
+        predicates.add(builder.equal(caTypeCaCdRelRoot.get("origBusinessUnit"), gCaCodeRoot.get("businessUnit")));
 
-        List<Object[]> queryResponse = query.list();
-        List<CaTypeCorrectCdRelDTO> response = new ArrayList<>();
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] entry : queryResponse) {
-                CaTypeCorrectCdRelDTO dto = new CaTypeCorrectCdRelDTO();
-                dto.setCaType((String)entry[0]);
-                dto.setCorrectCode((String)entry[1]);
-                dto.setCorrectLongDesc((String)entry[2]);
-                dto.setBusinessUnit((String)entry[3]);
-                dto.setOrigBusinessUnit((String)entry[4]);
-                dto.setCaTypeCaCdRelPk(Long.parseLong(((Number)entry[5]).toString()));
-                response.add(dto);
-            }
-        }
-        return response;
+        criteria.multiselect(caTypeCaCdRelRoot, gCaCodeRoot.get("correctLongDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
     }
     
     public CaTypeCorrectCdRelDTO getCaTypeCorrectCdRel(String caType, String correctCode, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_CA_CD_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_CA_CD_REL.CORRECT_CODE, ");
-        sql.append(" G_CA_CODE.CORRECT_LONG_DESC, ");
-        sql.append(" CA_TYPE_CA_CD_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CA_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CA_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_CA_CD_REL CA_TYPE_CA_CD_REL LEFT JOIN G_CA_CODE G_CA_CODE ON CA_TYPE_CA_CD_REL.CORRECT_CODE = G_CA_CODE.CORRECT_CODE ");
-        sql.append(" WHERE CA_TYPE_CA_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_CA_CODE.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_CA_CD_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_CA_CD_REL.CORRECT_CODE = (:correctCode) ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeCorrectCdRelDTO> criteria = builder.createQuery(CaTypeCorrectCdRelDTO.class);
+        Root<CaTypeCaCdRel> caTypeCaCdRelRoot = criteria.from(CaTypeCaCdRel.class);
+        Root<GCaCode> gCaCodeRoot = criteria.from(GCaCode.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
-        query.setParameter("correctCode", correctCode);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeCaCdRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeCaCdRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeCaCdRelRoot.get("correctCode"), correctCode));
+        predicates.add(builder.equal(caTypeCaCdRelRoot.get("correctCode"), gCaCodeRoot.get("correctCode")));
+        predicates.add(builder.equal(caTypeCaCdRelRoot.get("origBusinessUnit"), gCaCodeRoot.get("businessUnit")));
 
-        Object[] queryResponse = (Object[])query.uniqueResult();
-        if(queryResponse != null) {
-            CaTypeCorrectCdRelDTO dto = new CaTypeCorrectCdRelDTO();
-            dto.setCaType((String) queryResponse[0]);
-            dto.setCorrectCode((String) queryResponse[1]);
-            dto.setCorrectLongDesc((String) queryResponse[2]);
-            dto.setBusinessUnit((String) queryResponse[3]);
-            dto.setOrigBusinessUnit((String) queryResponse[4]);
-            dto.setCaTypeCaCdRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
-            return dto;
-        }
-        return null;
+        criteria.multiselect(caTypeCaCdRelRoot, gCaCodeRoot.get("correctLongDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).uniqueResult();
     }
     
     public boolean verifyCaTypeCorrectCdRelRecord(CaTypeCaCdRel caTypeCorrectCdRel) {
@@ -868,74 +714,40 @@ public class CaTypeDAO extends BaseDAO {
     }
     
     public List<CaTypeDefectLocRelDTO> getCaTypeDefectLocRelList(String caType, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION, ");
-        sql.append(" G_DEFECT_LOCATION.DEFECT_LOC_DESC, ");
-        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
-        sql.append(" FROM CA_TYPE_DEFECT_LOCATION_REL CA_TYPE_DEFECT_LOCATION_REL LEFT JOIN G_DEFECT_LOCATION G_DEFECT_LOCATION ON CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION ");
-        sql.append(" WHERE CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_DEFECT_LOCATION.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE = (:caType) ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeDefectLocRelDTO> criteria = builder.createQuery(CaTypeDefectLocRelDTO.class);
+        Root<CaTypeDefectLocationRel> caTypeDefectLocationRelRoot = criteria.from(CaTypeDefectLocationRel.class);
+        Root<GDefectLocation> gDefectLocationRoot = criteria.from(GDefectLocation.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeDefectLocationRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeDefectLocationRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeDefectLocationRelRoot.get("defectLocation"), gDefectLocationRoot.get("defectLocation")));
+        predicates.add(builder.equal(caTypeDefectLocationRelRoot.get("origBusinessUnit"), gDefectLocationRoot.get("businessUnit")));
 
-        List<Object[]> queryResponse = query.list();
-        List<CaTypeDefectLocRelDTO> response = new ArrayList<>();
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] entry : queryResponse) {
-                CaTypeDefectLocRelDTO dto = new CaTypeDefectLocRelDTO();
-                dto.setCaType((String)entry[0]);
-                dto.setDefectLocation((String)entry[1]);
-                dto.setDefectLocDesc((String)entry[2]);
-                dto.setBusinessUnit((String)entry[3]);
-                dto.setOrigBusinessUnit((String)entry[4]);
-                dto.setCaTypeDefectLocRelPk(Long.parseLong(((Number)entry[5]).toString()));
-                response.add(dto);
-            }
-        }
-        return response;
+        criteria.multiselect(caTypeDefectLocationRelRoot, gDefectLocationRoot.get("defectLocDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
     }
     
     public CaTypeDefectLocRelDTO getCaTypeDefectLocRel(String caType, String defectLocation, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION, ");
-        sql.append(" G_DEFECT_LOCATION.DEFECT_LOC_DESC, ");
-        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
-        sql.append(" FROM CA_TYPE_DEFECT_LOCATION_REL CA_TYPE_DEFECT_LOCATION_REL LEFT JOIN G_DEFECT_LOCATION G_DEFECT_LOCATION ON CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION ");
-        sql.append(" WHERE CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_DEFECT_LOCATION.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = (:defectLocation) ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeDefectLocRelDTO> criteria = builder.createQuery(CaTypeDefectLocRelDTO.class);
+        Root<CaTypeDefectLocationRel> caTypeDefectLocationRelRoot = criteria.from(CaTypeDefectLocationRel.class);
+        Root<GDefectLocation> gDefectLocationRoot = criteria.from(GDefectLocation.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
-        query.setParameter("defectLocation", defectLocation);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeDefectLocationRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeDefectLocationRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeDefectLocationRelRoot.get("defectLocation"), defectLocation));
+        predicates.add(builder.equal(caTypeDefectLocationRelRoot.get("defectLocation"), gDefectLocationRoot.get("defectLocation")));
+        predicates.add(builder.equal(caTypeDefectLocationRelRoot.get("origBusinessUnit"), gDefectLocationRoot.get("businessUnit")));
 
-        Object[] queryResponse = (Object[]) query.uniqueResult();
-        if (queryResponse != null) {
-            CaTypeDefectLocRelDTO dto = new CaTypeDefectLocRelDTO();
-            dto.setCaType((String) queryResponse[0]);
-            dto.setDefectLocation((String) queryResponse[1]);
-            dto.setDefectLocDesc((String) queryResponse[2]);
-            dto.setBusinessUnit((String) queryResponse[3]);
-            dto.setOrigBusinessUnit((String) queryResponse[4]);
-            dto.setCaTypeDefectLocRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
-            return dto;
-        }
-        return null;
+        criteria.multiselect(caTypeDefectLocationRelRoot, gDefectLocationRoot.get("defectLocDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).uniqueResult();
     }
     
     public boolean verifyCaTypeDefectLocRelRecord(CaTypeDefectLocationRel caTypeDefectLocRel) {
@@ -975,74 +787,40 @@ public class CaTypeDAO extends BaseDAO {
     }
 
     public List<CaTypeFactoryCdRelDTO> getCaTypeFactoryCdRelList(String caType, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_FACTORY_CODE_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE, ");
-        sql.append(" G_FACTORY_CODE.FACTORY_DESC, ");
-        sql.append(" CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_FACTORY_CODE_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_FACTORY_CODE_REL.CA_TYPE_FACTORY_CODE_REL_PK ");
-        sql.append(" FROM CA_TYPE_FACTORY_CODE_REL CA_TYPE_FACTORY_CODE_REL LEFT JOIN G_FACTORY_CODE G_FACTORY_CODE ON CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = G_FACTORY_CODE.FACTORY_CODE ");
-        sql.append(" WHERE CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_FACTORY_CODE.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_FACTORY_CODE_REL.CA_TYPE = (:caType) ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeFactoryCdRelDTO> criteria = builder.createQuery(CaTypeFactoryCdRelDTO.class);
+        Root<CaTypeFactoryCodeRel> caTypeFactoryCodeRelRoot = criteria.from(CaTypeFactoryCodeRel.class);
+        Root<GFactoryCode> gFactoryCodeRoot = criteria.from(GFactoryCode.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeFactoryCodeRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeFactoryCodeRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeFactoryCodeRelRoot.get("factoryCode"), gFactoryCodeRoot.get("factoryCode")));
+        predicates.add(builder.equal(caTypeFactoryCodeRelRoot.get("origBusinessUnit"), gFactoryCodeRoot.get("businessUnit")));
 
-        List<Object[]> queryResponse = query.list();
-        List<CaTypeFactoryCdRelDTO> response = new ArrayList<>();
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] entry : queryResponse) {
-                CaTypeFactoryCdRelDTO dto = new CaTypeFactoryCdRelDTO();
-                dto.setCaType((String)entry[0]);
-                dto.setFactoryCode((String)entry[1]);
-                dto.setFactoryDesc((String)entry[2]);
-                dto.setBusinessUnit((String)entry[3]);
-                dto.setOrigBusinessUnit((String)entry[4]);
-                dto.setCaTypeFactoryCodeRelPk(Long.parseLong(((Number)entry[5]).toString()));
-                response.add(dto);
-            }
-        }
-        return response;
+        criteria.multiselect(caTypeFactoryCodeRelRoot, gFactoryCodeRoot.get("factoryDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
     }
     
     public CaTypeFactoryCdRelDTO getCaTypeFactoryCdRel(String caType, String factoryCode, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_FACTORY_CODE_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE, ");
-        sql.append(" G_FACTORY_CODE.FACTORY_DESC, ");
-        sql.append(" CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_FACTORY_CODE_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_FACTORY_CODE_REL.CA_TYPE_FACTORY_CODE_REL_PK ");
-        sql.append(" FROM CA_TYPE_FACTORY_CODE_REL CA_TYPE_FACTORY_CODE_REL LEFT JOIN G_FACTORY_CODE G_FACTORY_CODE ON CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = G_FACTORY_CODE.FACTORY_CODE ");
-        sql.append(" WHERE CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_FACTORY_CODE.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_FACTORY_CODE_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = (:factoryCode) ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeFactoryCdRelDTO> criteria = builder.createQuery(CaTypeFactoryCdRelDTO.class);
+        Root<CaTypeFactoryCodeRel> caTypeFactoryCodeRelRoot = criteria.from(CaTypeFactoryCodeRel.class);
+        Root<GFactoryCode> gFactoryCodeRoot = criteria.from(GFactoryCode.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
-        query.setParameter("factoryCode", factoryCode);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeFactoryCodeRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeFactoryCodeRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeFactoryCodeRelRoot.get("factoryCode"), factoryCode));
+        predicates.add(builder.equal(caTypeFactoryCodeRelRoot.get("factoryCode"), gFactoryCodeRoot.get("factoryCode")));
+        predicates.add(builder.equal(caTypeFactoryCodeRelRoot.get("origBusinessUnit"), gFactoryCodeRoot.get("businessUnit")));
 
-        Object[] queryResponse = (Object[])query.uniqueResult();
-        if(queryResponse != null) {
-            CaTypeFactoryCdRelDTO dto = new CaTypeFactoryCdRelDTO();
-            dto.setCaType((String) queryResponse[0]);
-            dto.setFactoryCode((String) queryResponse[1]);
-            dto.setFactoryDesc((String) queryResponse[2]);
-            dto.setBusinessUnit((String) queryResponse[3]);
-            dto.setOrigBusinessUnit((String) queryResponse[4]);
-            dto.setCaTypeFactoryCodeRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
-            return dto;
-        }
-        return null;
+        criteria.multiselect(caTypeFactoryCodeRelRoot, gFactoryCodeRoot.get("factoryDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).uniqueResult();
     }
     
     public boolean verifyCaTypeFactoryCdRelRecord(CaTypeFactoryCodeRel caTypeFactoryCdRel) {
@@ -1082,74 +860,40 @@ public class CaTypeDAO extends BaseDAO {
     }
     
     public List<CaTypeProcessCdRelDTO> getCaTypeProcessCdRelList(String caType, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_PROCESS_CD_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_PROCESS_CD_REL.PROCESS_CODE, ");
-        sql.append(" G_PROCESS_CODES.PROCESS_DESC, ");
-        sql.append(" CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_PROCESS_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_PROCESS_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE ");
-        sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_PROCESS_CODES.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
-        
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeProcessCdRelDTO> criteria = builder.createQuery(CaTypeProcessCdRelDTO.class);
+        Root<CaTypeProcessCdRel> caTypeProcessCdRelRoot = criteria.from(CaTypeProcessCdRel.class);
+        Root<GProcessCodes> gProcessCodesRoot = criteria.from(GProcessCodes.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeProcessCdRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeProcessCdRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeProcessCdRelRoot.get("processCode"), gProcessCodesRoot.get("processCode")));
+        predicates.add(builder.equal(caTypeProcessCdRelRoot.get("origBusinessUnit"), gProcessCodesRoot.get("businessUnit")));
 
-        List<Object[]> queryResponse = query.list();
-        List<CaTypeProcessCdRelDTO> response = new ArrayList<>();
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] entry : queryResponse) {
-                CaTypeProcessCdRelDTO dto = new CaTypeProcessCdRelDTO();
-                dto.setCaType((String)entry[0]);
-                dto.setProcessCode((String)entry[1]);
-                dto.setProcessDesc((String)entry[2]);
-                dto.setBusinessUnit((String)entry[3]);
-                dto.setOrigBusinessUnit((String)entry[4]);
-                dto.setCaTypeProcessCdRelPk(Long.parseLong(((Number)entry[5]).toString()));
-                response.add(dto);
-            }
-        }
-        return response;
+        criteria.multiselect(caTypeProcessCdRelRoot, gProcessCodesRoot.get("processDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
     }
     
     public CaTypeProcessCdRelDTO getCaTypeProcessCdRel(String caType, String processCode, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_PROCESS_CD_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_PROCESS_CD_REL.PROCESS_CODE, ");
-        sql.append(" G_PROCESS_CODES.PROCESS_DESC, ");
-        sql.append(" CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_PROCESS_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_PROCESS_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE ");
-        sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_PROCESS_CODES.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = (:processCode) ");
-        
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeProcessCdRelDTO> criteria = builder.createQuery(CaTypeProcessCdRelDTO.class);
+        Root<CaTypeProcessCdRel> caTypeProcessCdRelRoot = criteria.from(CaTypeProcessCdRel.class);
+        Root<GProcessCodes> gProcessCodesRoot = criteria.from(GProcessCodes.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
-        query.setParameter("processCode", processCode);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeProcessCdRelRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeProcessCdRelRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeProcessCdRelRoot.get("processCode"), processCode));
+        predicates.add(builder.equal(caTypeProcessCdRelRoot.get("processCode"), gProcessCodesRoot.get("processCode")));
+        predicates.add(builder.equal(caTypeProcessCdRelRoot.get("origBusinessUnit"), gProcessCodesRoot.get("businessUnit")));
 
-        Object[] queryResponse = (Object[])query.uniqueResult();
-        if(queryResponse != null) {
-            CaTypeProcessCdRelDTO dto = new CaTypeProcessCdRelDTO();
-            dto.setCaType((String) queryResponse[0]);
-            dto.setProcessCode((String) queryResponse[1]);
-            dto.setProcessDesc((String) queryResponse[2]);
-            dto.setBusinessUnit((String) queryResponse[3]);
-            dto.setOrigBusinessUnit((String) queryResponse[4]);
-            dto.setCaTypeProcessCdRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
-            return dto;
-        }
-        return null;
+        criteria.multiselect(caTypeProcessCdRelRoot, gProcessCodesRoot.get("processDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).uniqueResult();
     }
     
     public boolean verifyCaTypeProcessCdRelRecord(CaTypeProcessCdRel caTypeProcessCdRel) {
@@ -1304,70 +1048,40 @@ public class CaTypeDAO extends BaseDAO {
     }
     
     public List<CaTypeTaskPlanTempRelDTO> getCaTypeTaskPlanTempRelList(String caType, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE, ");
-        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME, ");
-        sql.append(" CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
-        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE_TASK_PLAN_TEMPLATE_PK ");
-        sql.append(" FROM CA_TYPE_TASK_PLAN_TEMPLATE CA_TYPE_TASK_PLAN_TEMPLATE LEFT JOIN CA_TASK_PLAN_TEMPLATE_UPPER CA_TASK_PLAN_TEMPLATE_UPPER ON CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME = CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
-        sql.append(" WHERE CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = (:caType) ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeTaskPlanTempRelDTO> criteria = builder.createQuery(CaTypeTaskPlanTempRelDTO.class);
+        Root<CaTypeTaskPlanTemplate> caTypeTaskPlanTemplateRoot = criteria.from(CaTypeTaskPlanTemplate.class);
+        Root<CaTaskPlanTemplateUpper> caTaskPlanTemplateUpperRoot = criteria.from(CaTaskPlanTemplateUpper.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeTaskPlanTemplateRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeTaskPlanTemplateRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeTaskPlanTemplateRoot.get("templateName"), caTaskPlanTemplateUpperRoot.get("templateName")));
+        predicates.add(builder.equal(caTypeTaskPlanTemplateRoot.get("origBusinessUnit"), caTaskPlanTemplateUpperRoot.get("businessUnit")));
 
-        List<Object[]> queryResponse = query.list();
-        List<CaTypeTaskPlanTempRelDTO> response = new ArrayList<>();
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] entry : queryResponse) {
-                CaTypeTaskPlanTempRelDTO dto = new CaTypeTaskPlanTempRelDTO();
-                dto.setCaType((String) entry[0]);
-                dto.setTemplateName((String) entry[1]);
-                dto.setTemplateDesc((String) entry[2]);
-                dto.setBusinessUnit((String) entry[3]);
-                dto.setCaTypeTaskPlanTemplatePk(Long.parseLong(((Number) entry[4]).toString()));
-                response.add(dto);
-            }
-        }
-        return response;
+        criteria.multiselect(caTypeTaskPlanTemplateRoot, caTaskPlanTemplateUpperRoot.get("templateDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
     }
     
     public CaTypeTaskPlanTempRelDTO getCaTypeTaskPlanTempRel(String caType, String templateName, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE, ");
-        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME, ");
-        sql.append(" CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
-        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE_TASK_PLAN_TEMPLATE_PK ");
-        sql.append(" FROM CA_TYPE_TASK_PLAN_TEMPLATE CA_TYPE_TASK_PLAN_TEMPLATE LEFT JOIN CA_TASK_PLAN_TEMPLATE_UPPER CA_TASK_PLAN_TEMPLATE_UPPER ON CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME = CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
-        sql.append(" WHERE CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME = (:templateName) ");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeTaskPlanTempRelDTO> criteria = builder.createQuery(CaTypeTaskPlanTempRelDTO.class);
+        Root<CaTypeTaskPlanTemplate> caTypeTaskPlanTemplateRoot = criteria.from(CaTypeTaskPlanTemplate.class);
+        Root<CaTaskPlanTemplateUpper> caTaskPlanTemplateUpperRoot = criteria.from(CaTaskPlanTemplateUpper.class);
 
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("caType", caType);
-        query.setParameter("templateName", templateName);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(caTypeTaskPlanTemplateRoot.get("caType"), caType));
+        predicates.add(builder.in(caTypeTaskPlanTemplateRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(caTypeTaskPlanTemplateRoot.get("templateName"), templateName));
+        predicates.add(builder.equal(caTypeTaskPlanTemplateRoot.get("templateName"), caTaskPlanTemplateUpperRoot.get("templateName")));
+        predicates.add(builder.equal(caTypeTaskPlanTemplateRoot.get("origBusinessUnit"), caTaskPlanTemplateUpperRoot.get("businessUnit")));
 
-        Object[] queryResponse = (Object[])query.uniqueResult();
-        if (queryResponse != null) {
-            CaTypeTaskPlanTempRelDTO dto = new CaTypeTaskPlanTempRelDTO();
-            dto.setCaType((String) queryResponse[0]);
-            dto.setTemplateName((String) queryResponse[1]);
-            dto.setTemplateDesc((String) queryResponse[2]);
-            dto.setBusinessUnit((String) queryResponse[3]);
-            dto.setCaTypeTaskPlanTemplatePk(Long.parseLong(((Number) queryResponse[4]).toString()));
-            return dto;
-        }
-        return null;
+        criteria.multiselect(caTypeTaskPlanTemplateRoot, caTaskPlanTemplateUpperRoot.get("templateDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).uniqueResult();
     }
     
     public boolean verifyCaTypeTaskPlanTempRelRecord(CaTypeTaskPlanTemplate caTypeTaskPlanTempRel) {
@@ -1480,12 +1194,10 @@ public class CaTypeDAO extends BaseDAO {
         return caTypeRptTypeRel;
     }
     
-    public List<CaProcessReport> getCaProcessReport(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaProcessReport.class);
-        ca.add(Restrictions.in("businessUnit", businessUnit));
-        List<CaProcessReport> caReportList =  ca.list();
-        return caReportList;
+    public List<CaProcessReport> getCaProcessReport(List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaProcessReport.class, conditions);
     }
 
     public CaType getCaTypeByBusinessUnit(Session session, String aTypeCode, String businessUnit) {
@@ -1566,13 +1278,13 @@ public class CaTypeDAO extends BaseDAO {
         return recordMap;
     }
 
-    public <T> void deleteCaTypeRelations(List<String> businessUnitList, String caType, String typeField, Class<T> className) {
+    public <T> void deleteCaTypeRelations(List<String> businessUnitList, String fieldValue, String fieldName, Class<T> className) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, typeField, caType));
+            conditions.add(new QueryCondition(ConditionType.EQ, fieldName, fieldValue));
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
             List<T> relations = queryList(className, conditions, session);
             if (relations != null && !relations.isEmpty()) {

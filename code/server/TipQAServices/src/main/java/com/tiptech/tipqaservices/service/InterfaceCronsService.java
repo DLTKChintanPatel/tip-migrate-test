@@ -1,4 +1,4 @@
-// LINT_TAG 822FD05AE16DC2F64AD17466A2A1BE5CEC9241FD037DA9E4D91724C3BDFDF7B2
+// LINT_TAG 5D88912E01B296BBF8FC1C8B341F4B9A6E8E5BB4AA258942CCB8D52F13646088
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,9 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -38,6 +41,7 @@ import com.tiptech.tipqadatamodel.dao.ProcessAgentEscalationChDTO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
+import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -59,10 +63,12 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -75,6 +81,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
+import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.SrLetterDistribution;
 import com.tiptech.tipqadatamodel.domain.TSRLetterDistributionOptions;
 import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
@@ -85,6 +92,7 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalApiConnectionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationDTO;
@@ -101,17 +109,34 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ExternalClockSendDataToApiFromCronRequestDTO;
 import com.tiptech.tipqaservices.dto.TmNotificationTemplateFieldsDTO;
+import com.tiptech.tipqaservices.dto.UserIdAndClockoutTimeDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
@@ -119,6 +144,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Scanner;
 import java.util.logging.Level;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -249,6 +275,18 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     @Autowired
     private RskTaskPlanDAO rskTaskPlanDAO;
+
+    @Autowired
+    private SfeClockDAO sfeClockDAO;
+
+    @Autowired
+    private ShopFloorService shopFloorService;
+
+    @Autowired
+    private UtilService utilService;
+
+    @Autowired
+    private AcIdsDAO acIdsDAO;
 
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -3222,5 +3260,269 @@ public class InterfaceCronsService extends InterfaceERPService {
     private void clearEscFieldsForRskTaskPlan(RskTaskPlanDTO rskTaskPlan) {
         rskTaskPlan.setNextEscDate(null);
         rskTaskPlan.setLastEscLoginid(null);
+    }
+
+    @Override
+    Boolean processAgentLaborDataSync(AgentInfoDTO agentInfo, long logId) throws Exception {
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        String agentName = "LaborDataSync";
+        GHostTableDates hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "LaborData", null);
+        try {
+            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+            
+            boolean isFoundProperResopnseFromAPI = false;
+            Document responseDocument  = null;
+            ExternalApiConnectionResponseDTO externalApiConResponse = getResponseCodeFromExternalAPI(agentInfo, businessUnitObj, hostDate);
+            HttpURLConnection connection = externalApiConResponse.getConnection();
+            if (externalApiConResponse.getResponseCode() == 200) {
+                try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(connection.getInputStream(), "utf-8"))) {
+                    String readLine = null;
+                    StringBuilder responseFromExternalAPI = new StringBuilder();
+                    while ((readLine = bufferedReader.readLine()) != null) {
+                        responseFromExternalAPI.append(readLine.trim());
+                    }
+                    String stringResponse = responseFromExternalAPI.toString();
+                    responseDocument = Jsoup.parse(stringResponse);
+                    
+                    Elements errorElement = responseDocument.getElementsByClass("ERROR");
+                    if(errorElement != null && !errorElement.isEmpty()) {
+                        String errorMessageFromApi = errorElement.get(0).ownText();
+                        String errorMessage = "Response errors from External API: " + errorMessageFromApi;
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                errorMessage, logs);
+                        
+                    } else {
+                        isFoundProperResopnseFromAPI = true;
+                    }
+                }
+            } else {
+                //If we are here that means our request did not reach the server.
+                String responseMessageFromAPI = "The response code received from Labor data API is:" + externalApiConResponse.getResponseCode();
+                logger.error(responseMessageFromAPI);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        responseMessageFromAPI, logs);
+                InputStream stream = connection.getErrorStream();
+                if (stream == null) {
+                    stream = connection.getInputStream();
+                }
+                String responseFromExternalAPI;
+                try (Scanner scanner = new Scanner(stream)) {
+                    scanner.useDelimiter("\\Z");
+                    responseFromExternalAPI = scanner.next();
+                }
+                String errorMessageFromAPI = "The Error message received from the Labor data API is:" + responseFromExternalAPI;
+                logger.error(errorMessageFromAPI);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        errorMessageFromAPI, logs);
+                JsonNode responseJson = JsonHelper.stringToJSON(responseFromExternalAPI);
+                ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+                if (errorDetail != null) {
+                    addErrorMessageInLog(errorDetail, "Couldn't connect to External API: ", agentInfo, logId, logs);
+                }
+            }
+            connection.disconnect();
+            if (isFoundProperResopnseFromAPI) {
+                List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI = getUserIdAndClockOutListingFromApiResponse(responseDocument, hostDate);
+                List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList = getUserIdAndClockoutTimeList(userIdAndClockoutListFromAPI, agentInfo.getBusinessUnit());
+
+                clockOutRecordsFromTipQA(userIdAndClockoutTimeDTOList, businessUnitObj, agentInfo, logId, logs);
+
+                //Send data to External API
+                ExternalClockSendDataToApiFromCronRequestDTO sendDataToApiRequestDTO = new ExternalClockSendDataToApiFromCronRequestDTO(true,
+                        agentInfo, logId);
+                shopFloorService.sendDataToExternalAPI(new ArrayList<>(), sendDataToApiRequestDTO, logs);
+            }
+
+        } catch (Exception e) {
+            interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+        }
+
+        return response;
+    }
+    
+    public List<UserIdAndClockoutTimeDTO> getUserIdAndClockOutListingFromApiResponse(Document responseDocument,  GHostTableDates hostDate) throws ParseException {
+        List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI = new ArrayList<>();
+        Elements dataElementsHead =  responseDocument.getElementsByClass("data").get(0).getElementsByTag("tbody");
+       List<Date>clockOutDate = new ArrayList<>();
+        if(!dataElementsHead.isEmpty()) {
+            Elements dataElements = dataElementsHead.get(0).getElementsByTag("tr");
+
+            for(int dataElementIndex = 0; dataElementIndex < dataElements.size(); dataElementIndex++) {
+                Element rowElement = dataElements.get(dataElementIndex);
+                Elements columnElements = rowElement.getElementsByTag("td");
+                if(columnElements != null && !columnElements.isEmpty()) {
+                    String userId = columnElements.get(0).ownText();
+                    Date clockOutTime = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.0").parse(columnElements.get(3).ownText());
+                    clockOutDate.add(clockOutTime);
+                    UserIdAndClockoutTimeDTO userIdAndClockOutTimeDto = new UserIdAndClockoutTimeDTO(userId, clockOutTime);
+                    userIdAndClockoutListFromAPI.add(userIdAndClockOutTimeDto);
+                }
+            }
+        }
+        Date maximumDate = dateUtils.getGreatestDate(clockOutDate);
+        if(maximumDate == null){
+            maximumDate = dateUtils.getDateForMissingGHostTableDate();
+        }
+        try {
+            interfaceDAO.setAgentHostTableDate(hostDate, maximumDate, hostDate.getDateModified(), null);
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+        return userIdAndClockoutListFromAPI;
+    }
+
+
+
+    public ExternalApiConnectionResponseDTO getResponseCodeFromExternalAPI(AgentInfoDTO agentInfo, GBusinessUnit buObject,  GHostTableDates hostDate) throws Exception {
+        ExternalApiConnectionResponseDTO connectionResponseDTO = new ExternalApiConnectionResponseDTO();
+        String cronApiUrlExtension = getLabourSyncCronApiUrlExtension(agentInfo,  hostDate);
+        HttpURLConnection con = getHttpConnectionForLabourSyncApiCall(buObject, cronApiUrlExtension);
+        connectionResponseDTO.setResponseCode(con.getResponseCode());
+        connectionResponseDTO.setConnection(con);
+        return connectionResponseDTO;
+    }
+    
+    private HttpURLConnection getHttpConnectionForLabourSyncApiCall(GBusinessUnit buObject, String urlExtension) throws IOException {
+        URL url = new URL( buObject.getgBusinessUnitExt().getSftApiBaseUrl() + urlExtension);
+        HttpURLConnection con = (HttpURLConnection)url.openConnection();
+        con.setRequestMethod("GET");
+        con.setDoOutput(true);
+        con.setDoInput(true);
+
+        con.setRequestProperty("Content-Type", "application/json");
+        con.setRequestProperty("Transfer-Encoding", "chunked");
+        con.setRequestProperty("Accept", "application/xml");
+        con.setRequestProperty("Authorization", utilService.getBasicAuthenticationHeader(buObject.getgBusinessUnitExt().getSftUsername(), buObject.getgBusinessUnitExt().getSftPassword()));
+        return con;
+    }
+    
+    private String getLabourSyncCronApiUrlExtension(AgentInfoDTO agentInfoDTO, GHostTableDates hostDate) {
+        SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd%20HH:mm:ss");
+        String date = df.format(hostDate.getDateModified());
+        String cronApiUrlExtenstion = PropertyUtil.getSystemPropertiesValue("LABOUR_SYNC_CRON_API_EXTENSION");
+        cronApiUrlExtenstion = cronApiUrlExtenstion.replace("*reportName*", PropertyUtil.getSystemPropertiesValue("LABOUR_SYNC_CRON_REPORT_NAME"));
+        cronApiUrlExtenstion = cronApiUrlExtenstion.replace("*adhocField1*", date);
+        return cronApiUrlExtenstion;
+    }
+    
+    private String getDateForLabourSyncApiParams(AgentInfoDTO agentInfo) {
+        SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd%20HH:mm:ss");
+        String date = df.format(dateUtils.getDateForMissingGHostTableDate()); //default 1970-01-01
+        if (agentInfo.getLastRunTime() != null) {
+            date = df.format(agentInfo.getLastRunTime());
+        }
+        return date;
+    }
+
+
+    private void addErrorMessageInLog(ArrayNode errorDetail, String prefixMessage, AgentInfoDTO agentInfo,
+                                      long logId, List<AgentLogDTO> logs) {
+        String errorMsg = "";
+        if (errorDetail != null) {
+            for (JsonNode error : errorDetail) {
+                errorMsg += error.get("message") + "\n";
+            }
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    prefixMessage + errorMsg, logs);
+        }
+    }
+
+    private List<UserIdAndClockoutTimeDTO> getUserIdAndClockoutTimeList(List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI, String businessUnit) {
+        List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList = new ArrayList<>();
+        for (UserIdAndClockoutTimeDTO userClockoutDTO : userIdAndClockoutListFromAPI) {
+            List<String> loginIdsOfPersonnelId = acIdsDAO.getLoginIdsAssociatedToPersonnelId(userClockoutDTO.getUserId(), businessUnit);
+            for (String loginId : loginIdsOfPersonnelId) {
+                UserIdAndClockoutTimeDTO userClock = new UserIdAndClockoutTimeDTO();
+                userClock.setUserId(loginId);
+                userClock.setClockOutTime(userClockoutDTO.getClockOutTime());
+                userIdAndClockoutTimeDTOList.add(userClock);
+            }
+        }
+        return userIdAndClockoutTimeDTOList;
+    }
+
+    private SfeClock prepareClockoutSfeClockDataToSave(SfeClock sfeClock, Date clockoutTime) {
+        SfeClock sfeClockToSave = new SfeClock();
+        String[] excluded = {"sfeClockPk"};
+        copyProperties(sfeClock, sfeClockToSave, excluded);
+        sfeClockToSave.setClockSn(0);
+        sfeClockToSave.setTransactType("O");
+        sfeClockToSave.setClockInOutTime(clockoutTime);
+        return sfeClockToSave;
+    }
+
+    public void clockOutRecordsFromTipQA(List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList,
+                                         GBusinessUnit businessUnitObj, AgentInfoDTO agentInfo,
+                                         long logId, List<AgentLogDTO> logs) throws Exception {
+        for (UserIdAndClockoutTimeDTO userClockoutDTO : userIdAndClockoutTimeDTOList) {
+            clockOutFromSfeClock(userClockoutDTO, agentInfo, logId, logs);
+            clockOutFromExternalClockData(userClockoutDTO, businessUnitObj, agentInfo, logId, logs);
+        }
+    }
+
+    public void clockOutFromSfeClock(UserIdAndClockoutTimeDTO userClockoutDTO, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        List<SfeClock> sfeClockList = sfeClockDAO.getClockedInRecordsForClockedOutUser(userClockoutDTO.getUserId(),
+                userClockoutDTO.getClockOutTime(), agentInfo.getBusinessUnit());
+
+        for (SfeClock sfeClock : sfeClockList) {
+            SfeClock sfeClockToSave = prepareClockoutSfeClockDataToSave(sfeClock, userClockoutDTO.getClockOutTime());
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Processing SFE Clock data" +
+                            " LoginId: " + sfeClockToSave.getLoginid() +
+                            " Work Order: " + sfeClockToSave.getWorkOrder() +
+                            " Operation Code: " + sfeClockToSave.getOperationCode() +
+                            " Step Order: " + sfeClockToSave.getStepOrder() +
+                            " Sub Step Order: " + sfeClockToSave.getStepOrderSub(), logs);
+            sfeClockDAO.saveSfeClockRecord(sfeClockToSave);
+        }
+    }
+
+    public void clockOutFromExternalClockData(UserIdAndClockoutTimeDTO userClockoutDTO, GBusinessUnit businessUnitObj,
+                                              AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        List<ExternalClockData> externalClockDataList = sfeClockDAO.getClockedInExternalClockDataForLaborDataCron(userClockoutDTO.getUserId(),
+                agentInfo.getBusinessUnit(), userClockoutDTO.getClockOutTime());
+
+        for (ExternalClockData externalClockData : externalClockDataList) {
+            ExternalClockData externalClockDataToSave = shopFloorService.prepareClockoutExternalClockDataToSave(externalClockData,
+                    businessUnitObj);
+            externalClockDataToSave.setClockInOutTime(userClockoutDTO.getClockOutTime());
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Processing External Clock Data" +
+                            " LoginId: " + externalClockData.getLoginid() +
+                            " Work Order: " + externalClockData.getWorkOrder() +
+                            " Operation Code: " + externalClockData.getOperationCode() +
+                            " Step Order: " + externalClockData.getStepOrder() +
+                            " Sub Step Order: " + externalClockData.getStepOrderSub(), logs);
+            sfeClockDAO.saveOrUpdate(externalClockDataToSave);
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        FileReader fileR = new FileReader("C:\\TipGit\\server\\TipQABase\\TipQAServices\\src\\main\\resources\\input.html");
+
+        try (BufferedReader bufferedReader = new BufferedReader(fileR)) {
+            String readLine = null;
+            StringBuilder responseFromExternalAPI = new StringBuilder();
+            while ((readLine = bufferedReader.readLine()) != null) {
+                responseFromExternalAPI.append(readLine.trim());
+            }
+            String stringResponse = responseFromExternalAPI.toString();
+            Document responseDocument = Jsoup.parse(stringResponse);
+
+
+
+            Elements errorElement = responseDocument.getElementsByClass("ERROR");
+            if(errorElement != null && !errorElement.isEmpty()) {
+                String errorMessageFromApi = errorElement.get(0).ownText();
+                String errorMessage = "Response errors from External API: " + errorMessageFromApi;
+                System.out.println("Error Message ius : " +errorMessage);
+
+            } else {
+                System.out.println("The Document is : "+responseDocument);
+            }
+        }
     }
 }

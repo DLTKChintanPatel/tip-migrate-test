@@ -1,3 +1,4 @@
+// LINT_TAG 304C594E3762FC5968CC6E47FA848C1147514D7020C57D8B0C5027576FF7A17
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -10,6 +11,8 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
     private String businessUnit;
     private String loginSessionID;
     private String remoteHost;
+
+    private boolean samlUser;
     
 
     public String getLoginId() {
@@ -60,19 +63,25 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
         this.moduleId = moduleId;
     }
 
+    public boolean isSamlUser() {
+        return samlUser;
+    }
+
+    public void setSamlUser(boolean samlUser) {
+        this.samlUser = samlUser;
+    }
+
     @Override
-    public String toString(){
-        StringBuilder strBu = new StringBuilder(100)
-                .append("Class : ")
-                .append(getClass().getCanonicalName())
-                .append("/n loginId : ")
-                .append(this.loginId)
-                .append("/n businessUnit : ")
-                .append(this.businessUnit)
-                .append("/n remoteHost : ")
-                .append(this.remoteHost);
-                
-            return strBu.toString(); 
+    public String toString() {
+        return "UserLoginRequestDTO{" +
+                "loginId='" + loginId + '\'' +
+                ", password='" + password + '\'' +
+                ", moduleId='" + moduleId + '\'' +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", loginSessionID='" + loginSessionID + '\'' +
+                ", remoteHost='" + remoteHost + '\'' +
+                ", samlUser=" + samlUser +
+                '}';
     }
     
     public boolean validate() throws Exception {

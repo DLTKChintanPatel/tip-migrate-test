@@ -1,4 +1,4 @@
-// LINT_TAG 1A46E82A3536F21D9C05B7CB703486E6F21612E7FEFCFED42D4AED7579D42566
+// LINT_TAG 9C362523F102581E185F3480C62E0BD48232DF738CF1F04B65080E553C9519BE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
@@ -42,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -259,6 +261,9 @@ public class ChangeManagementService {
     @Autowired
     private UtilService utilService;
     
+    @Autowired
+    private ProjectDAO projectDAO;
+    
     
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -282,7 +287,7 @@ public class ChangeManagementService {
 
         List<CmListResultDTO> cmRecords = changeManagementDAO.getCmList(request.getSupplierSiteCodeMap(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, cmTypesToView, qOptions,
-                maxplus, request.getShowDetail());
+                maxplus, request.getShowDetail(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!cmRecords.isEmpty() && max > 0 && cmRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -684,7 +689,7 @@ public class ChangeManagementService {
                 ? new QueryOptionsDTO()
                 : queryService.processQuery(moduleShortName, conditions);
         List<CmListResultDTO> cmResultList = changeManagementDAO.getCmList(session, null, null,
-                businessUnit, businessUnitList, null, qOptions, 1, cmRecord.getCmsn(), null, false);
+                businessUnit, businessUnitList, null, qOptions, 1, cmRecord.getCmsn(), null, false, "", false, false);
         CmListResultDTO cmListRow = new CmListResultDTO();
         if(cmResultList != null && !cmResultList.isEmpty()) {
             cmListRow = cmResultList.get(0);
@@ -763,6 +768,13 @@ public class ChangeManagementService {
                     : itemDAO.getItemMaster(cmRecord.getCmPn(), businessUnitList, session);
             if (gItem != null) {
                 additionalInfoDTO.setPartDescription(gItem.getPartDesc());
+            }
+        }
+
+        if (!isNullorEmpty(cmRecord.getCmProject())) {
+            GProject gProject = projectDAO.getProject(cmRecord.getCmProject(), businessUnitList);
+            if(gProject != null) {
+                additionalInfoDTO.setCmProjectDesc(gProject.getProjectDesc());
             }
         }
         return additionalInfoDTO;

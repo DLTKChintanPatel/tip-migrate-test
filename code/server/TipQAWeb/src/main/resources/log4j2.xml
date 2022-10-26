@@ -278,6 +278,27 @@
             </Policies>
             <DefaultRolloverStrategy fileIndex="min" max="15"/>
         </RollingFile>
+
+        <RollingFile name="TransactionManagerFile" fileName="${sys:catalina.home}/TipQA/logs/trans.log"
+                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-trans-%d{MM-dd-yyyy}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <Policies>
+                <TimeBasedTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="5 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="15"/>
+        </RollingFile>
+
+        <RollingFile name="EmailSendingRollingFile" fileName="${sys:catalina.home}/TipQA/logs/emailSending.log"
+                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-trans-%d{MM-dd-yyyy}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <Policies>
+                <TimeBasedTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="5 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="15"/>
+        </RollingFile>
+
     </Appenders>
     <Loggers>
         <Logger name="org.springframework.security.saml" level="DEBUG" additivity="false">
@@ -308,6 +329,20 @@
         <Logger name="com.tiptech.tipqaservices.service.ShopFloorService" level="DEBUG" additivity="false">
             <AppenderRef ref="Console" />
             <AppenderRef ref="RollingFile" />
+        </Logger>
+        
+        <Logger name="com.tiptech.tipqaservices.service.EmailSendingService" level="DEBUG" additivity="false">
+            <AppenderRef ref="Console" />
+            <AppenderRef ref="EmailSendingRollingFile" />
+        </Logger>
+
+        <Logger name="com.tiptech.tipqaservices.service.NotificationService" level="DEBUG" additivity="false">
+            <AppenderRef ref="Console" />
+            <AppenderRef ref="EmailSendingRollingFile" />
+        </Logger>
+        
+        <Logger name="com.tiptech.tipqadatamodel.util.TIPTransactionManager" level="ERROR" additivity="false">
+            <AppenderRef ref="TransactionManagerFile" />
         </Logger>
 
         <!-- Log SQL statements -->

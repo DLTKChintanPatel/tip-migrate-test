@@ -1,4 +1,4 @@
-// LINT_TAG CC0E482C405B305EB708C8E0C5486C997F33829071853878984B56B9146EDD0F
+// LINT_TAG 32D24912CD704F245D83DC65E3D8FFB3A2CAB41E01105F7D0BD9318A7C102847
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -82,9 +82,16 @@ public class GAgents  extends DomainBase {
         this.GAgentStatuses = GAgentStatuses;
     }
 
-
-
-
+    @Override
+    public String toString() {
+        return "GAgents{" +
+                "agentPk=" + agentPk +
+                ", businessUnit=" + businessUnit +
+                ", serviceType=" + serviceType +
+                ", interfaceType=" + interfaceType +
+                ", agentType=" + agentType +
+                "}";
+    }
 }
 
 

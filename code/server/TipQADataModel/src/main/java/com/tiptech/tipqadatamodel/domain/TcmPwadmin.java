@@ -1,4 +1,4 @@
-// LINT_TAG 197F6D78812300FFB40F8125DBBA0171F0E4B22810174ADB9B80D57D065D6500
+// LINT_TAG AD41889FA12294FA576EC7BC3D77FC5B7EB3FC5554162276566D8EA263772A1E
 package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
@@ -16,11 +16,12 @@ public class TcmPwadmin extends DomainBase implements Pwadmin {
     private String allowTransAllocLabWork;
     private String allowEntryShelflifeExpdate;
     private String allowEntryRemRoomMins;
+    private String allowAllocatedMaterialMassUpdate;
 
     public TcmPwadmin() {
     }
 
-    public void update(String securityGroup, String businessUnit, long conditionalFormattingAllowance, long tcmPwadminPk, String limitChangeInventoryStatusOnly, String allowInventoryRequalification, String allowPreReleaseCheckOut, String allowInventoryItemSplit, String allowTransAllocLabWork, String allowEntryShelflifeExpdate, String allowEntryRemRoomMins) {
+    public void update(String securityGroup, String businessUnit, long conditionalFormattingAllowance, long tcmPwadminPk, String limitChangeInventoryStatusOnly, String allowInventoryRequalification, String allowPreReleaseCheckOut, String allowInventoryItemSplit, String allowTransAllocLabWork, String allowEntryShelflifeExpdate, String allowEntryRemRoomMins, String allowAllocatedMaterialMassUpdate) {
         this.securityGroup = securityGroup;
         this.businessUnit = businessUnit;
         this.conditionalFormattingAllowance = conditionalFormattingAllowance;
@@ -32,6 +33,7 @@ public class TcmPwadmin extends DomainBase implements Pwadmin {
         this.allowTransAllocLabWork = allowTransAllocLabWork;
         this.allowEntryShelflifeExpdate = allowEntryShelflifeExpdate;
         this.allowEntryRemRoomMins = allowEntryRemRoomMins;
+        this.allowAllocatedMaterialMassUpdate = allowAllocatedMaterialMassUpdate;
     }
 
     
@@ -125,8 +127,11 @@ public class TcmPwadmin extends DomainBase implements Pwadmin {
         this.allowEntryRemRoomMins = allowEntryRemRoomMins;
     }
 
-  
-    
-    
+    public String getAllowAllocatedMaterialMassUpdate() {
+        return allowAllocatedMaterialMassUpdate;
+    }
 
+    public void setAllowAllocatedMaterialMassUpdate(String allowAllocatedMaterialMassUpdate) {
+        this.allowAllocatedMaterialMassUpdate = allowAllocatedMaterialMassUpdate;
+    }
 }

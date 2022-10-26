@@ -1,4 +1,4 @@
-// LINT_TAG 49AB2045A95F2FA3ED2D3C67D144FAAB2B5FD8182756A49D2D24F110B6A161F8
+// LINT_TAG 235AB8CEB3D0201C0D4940A424A39E2EC2A4961D41CD097A4538CA4C81941766
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -8,15 +8,19 @@ import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SFEDashboardDAO;
+import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsResponseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardRecentActivityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SessionFactory;
@@ -25,6 +29,13 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 //import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 
@@ -69,34 +80,46 @@ public class SFEDashboardService {
     @Autowired
     SFEDashboardDAO sfeDashboardDAO;
 
-
+    @Autowired
+    TmCodeMaintDAO tmCodeMaintDAO;
 
     public SFEDashboardOperatorResponseDTO getOperatorStatus(SFEDashboardOperatorRequestDTO request) {
         SFEDashboardOperatorResponseDTO response = new SFEDashboardOperatorResponseDTO();
-        response.setSfeOperatorDataList(sfeDashboardDAO.getSFEDashboardOperatorList(request.getLoginid(), request.getBusinessUnit(),request.getInterval()));
+        Set<String> alreadyIncludedLoginId = new HashSet<>();
+        List<SFEDashboardOperatorDataDTO> operatorList = new ArrayList<>();
+
+        sfeDashboardDAO.getSFEDashboardOperatorListForSfeClock(request.getLoginid(), request.getBusinessUnit(), alreadyIncludedLoginId, operatorList);
+        sfeDashboardDAO.getSFEDashboardOperatorListForNonSfeClock(request.getLoginid(), request.getBusinessUnit(), alreadyIncludedLoginId, operatorList);
+        sfeDashboardDAO.getSFEDashboardOperatorListForOnlyOperator(request.getLoginid(), alreadyIncludedLoginId, operatorList);
+
+        response.setSfeOperatorDataList(operatorList);
         return response;
     }
     public SFEDashboardRecentActivityResponseDTO getOperatorRecentActivity(SFEDashboardRecentActivityRequestDTO request) {
         SFEDashboardRecentActivityResponseDTO response = new SFEDashboardRecentActivityResponseDTO();
-        response.setSfeRecentActivityDataList(sfeDashboardDAO.getSFEDashboardRecentActivityList(request.getLoginid(),request.getBusinessUnit()));
+        response.setSfeRecentActivityDataList(sfeDashboardDAO.getSFEDashboardRecentActivityList(request.getLoginid(),
+                request.getBusinessUnit(), request.getInterval()));
         return response;
     }
 
     public SFEDashboardNcActivityResponseDTO getOperatorNcActivity(SFEDashboardRecentActivityRequestDTO request) {
         SFEDashboardNcActivityResponseDTO response = new SFEDashboardNcActivityResponseDTO();
-        response.setSfeNcActivityDataList(sfeDashboardDAO.getSFEDashboardNcActivityList(request.getLoginid(),request.getBusinessUnit()));
+        response.setSfeNcActivityDataList(sfeDashboardDAO.getSFEDashboardNcActivityList(request.getLoginid(),
+                request.getBusinessUnit(), request.getInterval()));
         return response;
     }
 
     public SFEDashboardSkillsResponseDTO getOperatorSkills(SFEDashboardRecentActivityRequestDTO request) {
         SFEDashboardSkillsResponseDTO response = new SFEDashboardSkillsResponseDTO();
-        response.setSfeSkillsDataList(sfeDashboardDAO.getSFEDashboardSkillsList(request.getLoginid(),request.getBusinessUnit()));
+        response.setSfeSkillsDataList(sfeDashboardDAO.getSFEDashboardSkillsList(request.getLoginid(), request.getBusinessUnit()));
         return response;
     }
 
     public SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(SFEDashboardOperatorRequestDTO request) {
         SFEDashboardWorkAssignmentsResponseDTO response = new SFEDashboardWorkAssignmentsResponseDTO();
-        response.setSfeWorkAssignmentsDataList(sfeDashboardDAO.getSFEDashboardWorkAssignmentsList(request.getLoginid(),request.getBusinessUnit(),request.getInterval()));
+        List<SFEDashboardWorkAssignmentsDataDTO> workAssignmentsList = sfeDashboardDAO.getSFEDashboardWorkAssignmentsList(request.getLoginid(),request.getBusinessUnit(),request.getInterval());
+        List<SFEDashboardWorkAssignmentsDataDTO> assignmentListContainsSingleRowForSameOpStep = getAssignmentListWithCommaSeparetedSkillLevelsForSameOpSteps(workAssignmentsList);
+        response.setSfeWorkAssignmentsDataList(assignmentListContainsSingleRowForSameOpStep);
         return response;
     }
 
@@ -106,4 +129,28 @@ public class SFEDashboardService {
         return response;
     }
 
+    public List<SFEDashboardWorkAssignmentsDataDTO> getAssignmentListWithCommaSeparetedSkillLevelsForSameOpSteps(List<SFEDashboardWorkAssignmentsDataDTO> workAssignmentsList) {
+        Map<String, SFEDashboardWorkAssignmentsDataDTO> assignmentRowForSameOpStepsWithDifferentSkills = new HashMap<>();
+        if (workAssignmentsList != null) {
+            for (SFEDashboardWorkAssignmentsDataDTO workAssignmentsData : workAssignmentsList) {
+                String key = workAssignmentsData.getWorkOrder() + "#" + workAssignmentsData.getOperationCode() + "#" +
+                        workAssignmentsData.getStepOrder() + "#" +  workAssignmentsData.getStepOrderSub() + "#" +
+                        workAssignmentsData.getBusinessUnit();
+
+                if (assignmentRowForSameOpStepsWithDifferentSkills.containsKey(key)) {
+                    String skillFromMap = assignmentRowForSameOpStepsWithDifferentSkills.get(key).getSkillsRequired();
+                    String skillFromData = workAssignmentsData.getSkillsRequired();
+                    if (!StringHelper.isNullorEmpty(skillFromMap) && !StringHelper.isNullorEmpty(skillFromData)) {
+                        workAssignmentsData.setSkillsRequired(skillFromMap + ", " + skillFromData);
+                    } else if (!StringHelper.isNullorEmpty(skillFromMap)) {
+                        workAssignmentsData.setSkillsRequired(skillFromMap);
+                    }
+                }
+                assignmentRowForSameOpStepsWithDifferentSkills.put(key, workAssignmentsData);
+            }
+            workAssignmentsList = assignmentRowForSameOpStepsWithDifferentSkills.values()
+                    .stream().collect(Collectors.toList());
+        }
+        return workAssignmentsList;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG E2BDB1B5B7DBD4A9AB06467314E7950C62C7ABDF25FA6B7CD78CAEFBE5E3F651
+// LINT_TAG 19D7D85E8AFC79F0CA8732EE3AD2CED77DFAFD987DE538CD4BDAF2AD950DD497
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -19,6 +19,11 @@ public class GBusinessUnitExt {
     private String hostMatConsumption;
     private String sfeActionItemEmailTemplate;
     private String activateAcByProgCode;
+    private String enableExternalLink;
+    private String agentServer;
+
+    private String sfeClockOnAutoPrompt;
+    private String prvntNonHostStepLaborChrg;
 
     @JsonIgnore
     private GBusinessUnit gBusinessUnit;
@@ -126,5 +131,35 @@ public class GBusinessUnitExt {
 
     public void setActivateAcByProgCode(String activateAcByProgCode) {
         this.activateAcByProgCode = activateAcByProgCode;
+    }
+    public String getEnableExternalLink() {
+        return enableExternalLink;
+    }
+
+    public void setEnableExternalLink(String enableExternalLink) {
+        this.enableExternalLink = enableExternalLink;
+    }
+
+    public String getAgentServer() {
+        return agentServer;
+    }
+
+    public void setAgentServer(String agentServer) {
+        this.agentServer = agentServer;
+    }
+    public String getSfeClockOnAutoPrompt() {
+        return sfeClockOnAutoPrompt;
+    }
+
+    public void setSfeClockOnAutoPrompt(String sfeClockOnAutoPrompt) {
+        this.sfeClockOnAutoPrompt = sfeClockOnAutoPrompt;
+    }
+
+    public String getPrvntNonHostStepLaborChrg() {
+        return prvntNonHostStepLaborChrg;
+    }
+
+    public void setPrvntNonHostStepLaborChrg(String prvntNonHostStepLaborChrg) {
+        this.prvntNonHostStepLaborChrg = prvntNonHostStepLaborChrg;
     }
 }

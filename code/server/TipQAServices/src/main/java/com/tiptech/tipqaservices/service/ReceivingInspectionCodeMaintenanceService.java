@@ -1,4 +1,4 @@
-// LINT_TAG 8CC4FF56F45A0484A0B520838C95299BCBBC01A486F932E394F60B85DC4CE93A
+// LINT_TAG 53C8CF3D2A56BDCC447AB0A7DCFC02A9FDE82B6896E4D85A7849E23BE680231D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +59,8 @@ import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CreateOrUpdateRICommonDTO;
 import com.tiptech.tipqadatamodel.dto.CreateOrUpdateRISpecificDTO;
+import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
@@ -315,6 +317,9 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+    
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -987,7 +992,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, riSetup, buList, false);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, riSetup, buList, req.isFilterWithFirstRcptKeyRel());
         response.setRiFaiList(riFaiList);
         return response;
     }
@@ -1810,9 +1815,9 @@ public class ReceivingInspectionCodeMaintenanceService {
                                 if(attachmentGroup.getAttachmentGrp() == 0) {
                                     continue;
                                 }
-                                List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(attachmentGroup.getAttachmentGrp(), request.getBusinessUnit(), attachmentGroup.getModuleType());
+                                List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(attachmentGroup.getAttachmentGrp(), request.getBusinessUnit(), "RI");
                                 for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-                                    if("T".equals(attachmentResponse.getStoreFile())) {
+                                    if("T".equals(attachmentResponse.getStoreFile()) && "Success: ".equals(attachmentResponse.getMessage())) {
                                         OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
                                                 +File.separator + attachmentResponse.getFilename());
                                         if(attachmentResponse.getAttachment() != null) {
@@ -2034,7 +2039,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         inspectorRemarks.setMemoText(getMemoHtmlForRI(riRecord.getLotResultMtsn(), riRecord.getBusinessUnit()));
         if (riRecord.getAttachmentGrp() != null && !riRecord.getAttachmentGrp().equals(BigDecimal.ZERO)) {
             inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp(), "RI"));
-            if(isTraceable && riRecord.getAttachmentGrp() != null) {
+            if(riRecord.getAttachmentGrp() != null) {
                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                 atReq.setAttachmentGrp(riRecord.getAttachmentGrp().longValue());
                 atReq.setModuleType("RI");
@@ -2162,17 +2167,31 @@ public class ReceivingInspectionCodeMaintenanceService {
 
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
-                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
-                    copyProperties(response, tempRequest);
-
-//                        tempRequest.setAtSn(response.getAtSn());
-//                        tempRequest.setAtRev(response.getAtRev());
-//                        tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-//                        tempRequest.setBusinessUnit(response.getBusinessUnit());
-
-                    tempRequest.setModuleType(aRequest.getModuleType());
-                    tempRequest.setrStatus(aRequest.getrStatus());
-                    responseList.add(attachmentsService.getAttachment(tempRequest));
+                    if (response.getDmsn() != 0 && !isNullorEmpty(response.getDmsnBusinessUnit())) {
+                        try {
+                            DMDocumentQueryRequestDTO dmDocumentQueryRequestDTO = new DMDocumentQueryRequestDTO();
+                            dmDocumentQueryRequestDTO.setDmsn(String.valueOf(response.getDmsn()));
+                            dmDocumentQueryRequestDTO.setBusinessUnit(response.getDmsnBusinessUnit());
+                            dmDocumentQueryRequestDTO.setIsForAttachmentBar("T");
+                            dmDocumentQueryRequestDTO.setAuthenticated(true);
+                            List<DmDocumentResultDTO> dmDocumentResultList = dmDocumentService.getDmDocumentList(dmDocumentQueryRequestDTO);
+                            if (dmDocumentResultList.size() > 0) {
+                                AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                                copyProperties(response, tempRequest);
+                                tempRequest.setModuleType(aRequest.getModuleType());
+                                tempRequest.setrStatus(aRequest.getrStatus());
+                                responseList.add(attachmentsService.getAttachment(tempRequest));
+                            }
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    } else {
+                        AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                        copyProperties(response, tempRequest);
+                        tempRequest.setModuleType(aRequest.getModuleType());
+                        tempRequest.setrStatus(aRequest.getrStatus());
+                        responseList.add(attachmentsService.getAttachment(tempRequest));
+                    }
                 }
 
             }

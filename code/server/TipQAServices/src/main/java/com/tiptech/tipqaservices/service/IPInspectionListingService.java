@@ -1,4 +1,4 @@
-// LINT_TAG 7BE32408295979C959D4FFBB3775A25771848D09E53DEC1CF636DE8063869CC0
+// LINT_TAG 839EDF8B6FB6E5BF0AB77633E9FCECD5648785D1C2198C45788C2C5AF13BD31
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -201,7 +201,7 @@ public class IPInspectionListingService {
         sql.append("AND G_PROGRAM_CODE.BUSINESS_UNIT IN (:buList) AND G_PROGRAM_CODE.APPLIES_TO_FRACAS = 'T'))) ");
     }
     
-    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+    public void specialHandlingJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
         for(QuerySpecificDTO entry : specs) {

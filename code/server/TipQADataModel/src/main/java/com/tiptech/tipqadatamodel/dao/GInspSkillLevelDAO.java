@@ -1,4 +1,4 @@
-// LINT_TAG 9AD8A253471B67E4D3CD086D92B477F708CB88F30BFB07F2E2D73DF3FD04A03E
+// LINT_TAG F644AFDE082CD21F9F328A886960CA1A3C461E0C23AB331DECED7F216DA2AEF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,7 +33,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -351,26 +356,22 @@ public class GInspSkillLevelDAO extends BaseDAO{
     }
     
     public List<TmSkillToPrereqSkill> getTmSkillToPrereqSkillList(String skillLevel, String businessUnit, List<String> businessUnitList){
-         StringBuilder sb = new StringBuilder( 1024 );
-         sb.append("SELECT p.SKILL_LEVEL, p.BUSINESS_UNIT, p.PREREQ_SKILL, p.ORIG_BUSINESS_UNIT, p.TM_SKILL_TO_PREREQ_SKILL_PK,\n" +
-                    "       s.SKILL_DESC\n" +
-                    "  FROM TM_SKILL_TO_PREREQ_SKILL  p\n" +
-                    "       LEFT JOIN G_INSP_SKILL_LEVEL s\n" +
-                    "           ON     (p.PREREQ_SKILL = s.SKILL_LEVEL)\n" +
-                    "              AND (s.BUSINESS_UNIT IN (:businessUnitList))\n" +
-                    " WHERE (p.SKILL_LEVEL = :skillLevel) AND (p.BUSINESS_UNIT = :businessUnit)");
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("skillLevel", skillLevel);
-        List<Object[]> resList = query.list();  
-        List<TmSkillToPrereqSkill> response = new ArrayList<>();
-        for(Object[] element: resList){
-            TmSkillToPrereqSkill receord = new TmSkillToPrereqSkill(element);
-            response.add(receord);
-        }
-        return response;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmSkillToPrereqSkill> criteria = builder.createQuery(TmSkillToPrereqSkill.class);
+        Root<TmSkillToPrereqSkill> tmSkillToPrereqSkillRoot = criteria.from(TmSkillToPrereqSkill.class);
+        Root<GInspSkillLevel> gInspSkillLevelRoot = criteria.from(GInspSkillLevel.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(tmSkillToPrereqSkillRoot.get("skillLevel"), skillLevel));
+        predicates.add(builder.equal(tmSkillToPrereqSkillRoot.get("prereqSkill"), gInspSkillLevelRoot.get("skillLevel")));
+        predicates.add(builder.equal(tmSkillToPrereqSkillRoot.get("origBusinessUnit"), gInspSkillLevelRoot.get("businessUnit")));
+        predicates.add(builder.equal(tmSkillToPrereqSkillRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.in(gInspSkillLevelRoot.get("businessUnit")).value(businessUnitList));
+
+        criteria.multiselect(tmSkillToPrereqSkillRoot, gInspSkillLevelRoot.get("skillDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
     }
     
     public boolean deletePrereqSkillRecord(TmSkillToPrereqSkill tmSkillToPrereqSkill){
@@ -536,76 +537,26 @@ public class GInspSkillLevelDAO extends BaseDAO{
     }
     
     public SkillRelationRecordsListResponseDTO getSkillRelationList(long pisn, String masterBusinessUnit, String businessUnit, String loginId){
-         StringBuilder sb = new StringBuilder( 1024 );
-         sb.append("SELECT G_SKILLS_TO_EMP.SKILL_LEVEL,\n" +
-                    "         G_SKILLS_TO_EMP.LOGINID,\n" +
-                    "         G_SKILLS_TO_EMP.BUSINESS_UNIT,\n" +
-                    "         G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED,\n" +
-                    "         G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES,\n" +
-                    "         G_SKILLS_TO_EMP.R_STATUS,\n" +
-                    "         G_SKILLS_TO_EMP.REVISION,\n" +
-                    "         G_SKILLS_TO_EMP.DATE_EXTENDED,\n" +
-                    "         G_SKILLS_TO_EMP.REASON_MODIFIED,\n" +
-                    "         G_SKILLS_TO_EMP.DATE_MODIFIED,\n" +
-                    "         G_SKILLS_TO_EMP.WHO_MODIFIED,\n" +
-                    "         G_SKILLS_TO_EMP.TEST_SCORE,\n" +
-                    "         G_SKILLS_TO_EMP.DATE_TESTED,\n" +
-                    "         G_SKILLS_TO_EMP.TEST_RESULT,\n" +
-                    "         G_SKILLS_TO_EMP.SKILL_REL_MTSN,\n" +
-                    "         G_SKILLS_TO_EMP.ATTACHMENT_GRP,\n" +
-                    "         G_SKILLS_TO_EMP.NEXT_ESC_DATE,\n" +
-                    "         G_SKILLS_TO_EMP.LAST_ESC_LOGINID,\n" +
-                    "         G_SKILLS_TO_EMP.PISN,\n" +
-                    "         G_SKILLS_TO_EMP.SKILL_REQ,\n" +
-                    "         G_SKILLS_TO_EMP.COURSE_OF_STUDY,\n" +
-                    "         G_SKILLS_TO_EMP.SCHOOL_NAME,\n" +
-                    "         G_SKILLS_TO_EMP.DATE_ATTENDED,\n" +
-                    "         G_SKILLS_TO_EMP.DOCUMENT_ACHIEVED,\n" +
-                    "         G_SKILLS_TO_EMP.DESIGNATION_ACHIEVED,\n" +
-                    "         G_SKILLS_TO_EMP.ESCSN,\n" +
-                    "         G_SKILLS_TO_EMP.ORIG_BUSINESS_UNIT,\n" +
-                    "         G_SKILLS_TO_EMP.G_SKILLS_TO_EMP_PK,\n" +
-                    "         G_INSP_SKILL_LEVEL.SKILL_DESC,\n" +
-                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_AM,\n" +
-                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_CA,\n" +
-                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_GT,\n" +
-                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_IP,\n" +
-                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_RI,\n" +
-                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_SN,\n" +
-                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_TM,\n" +
-                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_NC,\n" +
-                    "         G_INSP_SKILL_LEVEL.FREQUENCY_TYPE ,\n" +
-                    "         G_INSP_SKILL_LEVEL.TESTING_REQ, \n" +
-                    "         G_INSP_SKILL_LEVEL.CLASSES_REQ, \n" +
-                    "         G_INSP_SKILL_LEVEL.GRADE_REQ, \n" +
-                    "         G_INSP_SKILL_LEVEL.CERTIFICATE_REQ \n" +
-                    "    FROM G_SKILLS_TO_EMP G_SKILLS_TO_EMP\n" +
-                    "         LEFT JOIN G_INSP_SKILL_LEVEL G_INSP_SKILL_LEVEL\n" +
-                    "             ON     (G_SKILLS_TO_EMP.SKILL_LEVEL =\n" +
-                    "                         G_INSP_SKILL_LEVEL.SKILL_LEVEL)\n" +
-                    "                AND (G_INSP_SKILL_LEVEL.BUSINESS_UNIT IN\n" +
-                    "                         (G_SKILLS_TO_EMP.BUSINESS_UNIT, :masterBusinessUnit))\n" +
-                    "   WHERE     (G_SKILLS_TO_EMP.PISN = :pisn )\n");
-                if(!isNullorEmpty(loginId)){
-                    sb.append(" AND G_SKILLS_TO_EMP.LOGINID = :loginId \n");
-                }
-                sb.append("         AND G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit \n" +
-                    "         AND (G_SKILLS_TO_EMP.R_STATUS = 'A')\n");
-                   // "ORDER BY G_SKILLS_TO_EMP.SKILL_REQ DESC, G_SKILLS_TO_EMP.DATE_MODIFIED DESC");
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("pisn", pisn);
-        if(!isNullorEmpty(loginId)){
-            query.setParameter("loginId", loginId);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SkillRelationRecord> criteria = builder.createQuery(SkillRelationRecord.class);
+        Root<GSkillsToEmp> gSkillsToEmpRoot = criteria.from(GSkillsToEmp.class);
+        Root<GInspSkillLevel> gInspSkillLevelRoot = criteria.from(GInspSkillLevel.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(gSkillsToEmpRoot.get("pisn"), pisn));
+        predicates.add(builder.equal(gSkillsToEmpRoot.get("skillLevel"), gInspSkillLevelRoot.get("skillLevel")));
+        predicates.add(builder.equal(gSkillsToEmpRoot.get("RStatus"), "A"));
+        predicates.add(builder.equal(gSkillsToEmpRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.in(gInspSkillLevelRoot.get("businessUnit")).value(Arrays.asList(businessUnit, masterBusinessUnit)));
+        predicates.add(builder.equal(gSkillsToEmpRoot.get("origBusinessUnit"), gInspSkillLevelRoot.get("businessUnit")));
+        if(!isNullorEmpty(loginId)) {
+            predicates.add(builder.equal(gSkillsToEmpRoot.get("loginid"), loginId));
         }
-        List<Object[]> resList = query.list();  
-        List<SkillRelationRecord> recordList = new ArrayList<>();
-        for(Object[] element: resList){
-            SkillRelationRecord receord = new SkillRelationRecord(element);
-            recordList.add(receord);
-        }
+
+        criteria.multiselect(gSkillsToEmpRoot, gInspSkillLevelRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<SkillRelationRecord> recordList = session.createQuery(criteria).getResultList();
         SkillRelationRecordsListResponseDTO response = new SkillRelationRecordsListResponseDTO();
         response.setSkillRealtionList(recordList);
         return response;

@@ -13,6 +13,14 @@ public class TipUser extends User {
     private final String moduleId;
     private final String sessionId;
 
+    public TipUser(String businessUnit, String remoteHost, String username, String password, Boolean isRestrictSupplier, String moduleId, String sessionId, Collection<? extends GrantedAuthority> authorities) {
+        super(username, password, authorities);
+        this.businessUnit = businessUnit;
+        this.remoteHost = remoteHost;
+        this.isRestrictSupplier = ((isRestrictSupplier != null) ? isRestrictSupplier : false);
+        this.moduleId = moduleId;
+        this.sessionId = sessionId;
+    }
     public TipUser(String businessUnit, String remoteHost, String username, String password, boolean isRestrictSupplier, String moduleId, String sessionId, Collection<? extends GrantedAuthority> authorities) {
         super(username, password, authorities);
         this.businessUnit = businessUnit;

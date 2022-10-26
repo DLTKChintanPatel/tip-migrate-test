@@ -1,3 +1,4 @@
+// LINT_TAG 9A3BEE30AF9A6AF6BCA5FBA936027F1A9B281281ADBAA05E7627543128E618C8
 package com.tiptech.tipqadatamodel.dto;
 
 public class MaterialLabel {
@@ -12,11 +13,23 @@ public class MaterialLabel {
     private String dateOfInventory;
     private String qrCode;
     private String remainingRoomMinutes;
+    private String workOrder;
+    private String poNumber;
+    private String receiverNumber;
+    private String dateOfManufacture;
+    private String dateOfReceipt;
+    private String roomLifeMinutes;
+    private String materialHandlingMinutes;
+    private String accumulatedTime;
+    private String stockRoomLocation;
+    private String transactionSN;
+    private String comments;
+    private String dateReceiverCompleted;
 
     public MaterialLabel() {
     }
 
-    public MaterialLabel(String inventoryItemNumber, String date, String description, String container, String lotCode, String partNumber, String expirationDate, String manufacturer, String dateOfInventory, String qrCode, String remainingRoomMinutes) {
+    public MaterialLabel(String inventoryItemNumber, String date, String description, String container, String lotCode, String partNumber, String expirationDate, String manufacturer, String dateOfInventory, String qrCode, String remainingRoomMinutes, String workOrder) {
         this.inventoryItemNumber = inventoryItemNumber;
         this.date = date;
         this.description = description;
@@ -28,6 +41,7 @@ public class MaterialLabel {
         this.dateOfInventory = dateOfInventory;
         this.qrCode = qrCode;
         this.remainingRoomMinutes = remainingRoomMinutes;
+        this.workOrder = workOrder;
     }
 
     public String getInventoryItemNumber() {
@@ -117,7 +131,100 @@ public class MaterialLabel {
     public void setRemainingRoomMinutes(String remainingRoomMinutes) {
         this.remainingRoomMinutes = remainingRoomMinutes;
     }
-    
 
-    
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+
+    public String getDateOfManufacture() {
+        return dateOfManufacture;
+    }
+
+    public void setDateOfManufacture(String dateOfManufacture) {
+        this.dateOfManufacture = dateOfManufacture;
+    }
+
+    public String getDateOfReceipt() {
+        return dateOfReceipt;
+    }
+
+    public void setDateOfReceipt(String dateOfReceipt) {
+        this.dateOfReceipt = dateOfReceipt;
+    }
+
+    public String getRoomLifeMinutes() {
+        return roomLifeMinutes;
+    }
+
+    public void setRoomLifeMinutes(String roomLifeMinutes) {
+        this.roomLifeMinutes = roomLifeMinutes;
+    }
+
+    public String getMaterialHandlingMinutes() {
+        return materialHandlingMinutes;
+    }
+
+    public void setMaterialHandlingMinutes(String materialHandlingMinutes) {
+        this.materialHandlingMinutes = materialHandlingMinutes;
+    }
+
+    public String getAccumulatedTime() {
+        return accumulatedTime;
+    }
+
+    public void setAccumulatedTime(String accumulatedTime) {
+        this.accumulatedTime = accumulatedTime;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public String getTransactionSN() {
+        return transactionSN;
+    }
+
+    public void setTransactionSN(String transactionSN) {
+        this.transactionSN = transactionSN;
+    }
+
+    public String getComments() {
+        return comments;
+    }
+
+    public void setComments(String comments) {
+        this.comments = comments;
+    }
+
+    public String getDateReceiverCompleted() {
+        return dateReceiverCompleted;
+    }
+
+    public void setDateReceiverCompleted(String dateReceiverCompleted) {
+        this.dateReceiverCompleted = dateReceiverCompleted;
+    }
 }

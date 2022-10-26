@@ -1,4 +1,4 @@
-// LINT_TAG DB675FD41E422842CB784128A131250525689A889E173E6FC6FF9FB55694BCFC
+// LINT_TAG F77C0FADA5A31AE4AE38FA9CF1936EA8D009B5EDAAEEDA5A8FF9FEDCB4AC44EA
 package com.tiptech.tipqadatamodel.domain;
 
 public class ApqTypeRptTypeRel extends DomainBase {
@@ -6,6 +6,7 @@ public class ApqTypeRptTypeRel extends DomainBase {
     private String apqType;
     private String apqRptType;
     private String businessUnit;
+    private String origBusinessUnit;
 
     public long getApqTypeRptTypeRelPk() {
         return apqTypeRptTypeRelPk;
@@ -37,5 +38,13 @@ public class ApqTypeRptTypeRel extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

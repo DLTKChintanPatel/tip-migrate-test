@@ -1,4 +1,4 @@
-// LINT_TAG 141C1F28148F22CE1A29CDEE8E83D82001850F12C9D9EBFA8F725C08F6A26D65
+// LINT_TAG DBDFEB687A21F67020126BFA6D2C52E182702AB232122A8BDBC0051DA765F773
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.domain.GApprGrpSuppRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
@@ -28,7 +29,12 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.ApprGrSuppRelAddDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApprGrSuppRelRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelDTO;
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -485,7 +491,7 @@ public class ApprovalGroupService {
             rstat = "A";
         }
 
-        List<GApprGroups> result = gApprovalGroupsDAO.getApprovalGroups(buList, req.getApprovalGroup(), req.getGroupName(), req.getForceLoginidUse(), req.getSendReminderEmail(), rstat);
+        List<GApprGroups> result = gApprovalGroupsDAO.getApprovalGroups(buList, req.getApprovalGroup(), req.getGroupName(), req.getForceLoginidUse(), req.getSendReminderEmail(), rstat, req.getSupplierNumber(), req.getSiteCode());
 
         response.setGroupList(result);
 
@@ -558,8 +564,14 @@ public class ApprovalGroupService {
             group.setRStatus(req.getRStatus());
         }
         if(req.getForceLoginidUse().equalsIgnoreCase("T")) {
-            if (!hasLoginIdInApproval(req.getApprovalGroup(),req.getBusinessUnit())) {
-                response.setMessage("CANNOT_FORCE_LOGINID_TO_BE_USED");
+            boolean apprInSecurity = apprAssociatedToSecurity(req.getApprovalGroup(), req.getBusinessUnit());
+            if (!apprInSecurity) {
+                response.setMessage("CANNOT_FORCE_LOGIN_ID_TO_BE_USED_SECURITY");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            if (apprInSecurity && !hasLoginIdInApproval(req.getApprovalGroup(),req.getBusinessUnit())) {
+                response.setMessage("CANNOT_FORCE_LOGIN_ID_TO_BE_USED");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             } else {
                 boolean res = gApprovalGroupsDAO.saveGAppGroups(group, req.isIsCreating());
@@ -570,6 +582,15 @@ public class ApprovalGroupService {
             response.setSuccess(res);
         }
         return response;
+    }
+
+    public boolean apprAssociatedToSecurity(String approvalGroup, String businessUnit) {
+        boolean isAssociated = false;
+        List<GSecToApprGrp> gSecToApprList = securityDao.getSecGrpAssociatedToApprovalGrp(approvalGroup, businessUnit);
+        if(!isNull(gSecToApprList) && !gSecToApprList.isEmpty()) {
+            isAssociated = true;
+        }
+        return isAssociated;
     }
 
     public boolean hasLoginIdInApproval (String approvalGroup, String businessUnit ) {
@@ -895,5 +916,70 @@ public class ApprovalGroupService {
         }
         response.setIsValid(isValid);
         return  response;
+    }
+
+    public ApprovalGroupSuppRelResponseDTO addOrDeleteApprGroupSuppRel(ApprGrSuppRelAddDeleteRequestDTO request) throws Exception {
+        List<ApprGrSuppRelRecordDTO> apprGrSuppRelRecordList = request.getApprGrSuppRelRecordList();
+        List<GApprGrpSuppRel> apprGrSuppRelToDelete = new ArrayList<>();
+        List<GApprGrpSuppRel> apprGroupSuppRelToAdd = new ArrayList<>();
+        for (ApprGrSuppRelRecordDTO apprGrSuppRelRecord : apprGrSuppRelRecordList) {
+            GApprGrpSuppRel gApprGrpSuppRel = new GApprGrpSuppRel();
+            if (apprGrSuppRelRecord.getDeleted()) {
+                gApprGrpSuppRel = gApprovalGroupsDAO.getGApprGrpSuppRelByPk(apprGrSuppRelRecord.getgApprGrpSuppRelPk());
+                if (gApprGrpSuppRel != null) {
+                    apprGrSuppRelToDelete.add(gApprGrpSuppRel);
+                }
+            } else {
+                PropertyHelper.copyProperties(apprGrSuppRelRecord, gApprGrpSuppRel, new String[]{"gApprGrpSuppRelPk"});
+                gApprGrpSuppRel.setBusinessUnit(userInfo.getBusinessUnit());
+                gApprGrpSuppRel.setgApprGrpSuppRelPk(0L);
+                gApprGrpSuppRel.setWhoModified(userInfo.getLoginId());
+                gApprGrpSuppRel.setDateModified(dateUtils.getCurrentUTCDate());
+                apprGroupSuppRelToAdd.add(gApprGrpSuppRel);
+            }
+        }
+        gApprovalGroupsDAO.addOrDeleteApprGrSuppRel(apprGrSuppRelToDelete,true);
+        gApprovalGroupsDAO.addOrDeleteApprGrSuppRel(apprGroupSuppRelToAdd,false);
+        ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
+
+        response = getApprGroupSuppAccessGridData(request.getBusinessUnit(),request.getApprovalGroup());
+        if(response.getApprovalGroupSupplierAccessList().size() > 0){
+            GApprGroups group = null;
+            List<String> buList = Arrays.asList(request.getBusinessUnit());
+            group = gApprovalGroupsDAO.getGApprovalGroups(buList, request.getApprovalGroup(), null);
+            if("T".equals(group.getForceLoginidUse())){
+                group.setForceLoginidUse("F");
+                gApprovalGroupsDAO.saveGAppGroups(group, false);
+            }
+        }
+        return  response;
+    }
+
+    public  ApprovalGroupSuppRelResponseDTO getApprGroupSuppAccessList(ApprovalGroupSuppRelRequestDTO request) {
+        return getApprGroupSuppAccessGridData(request.getBusinessUnit(),request.getApprovalGroup());
+    }
+
+    public  ApprovalGroupSuppRelResponseDTO getApprGroupSuppAccessAuditList(ApprovalGroupSuppRelRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
+        List<ApprovalGroupSuppRelDTO> approvalGroupSuppRelDTOList = gApprovalGroupsDAO.getApprGroupSuppAccessAuditList(
+                request.getApprovalGroup(),request.getBusinessUnit(),businessUnitList
+        );
+
+        response.setApprovalGroupSupplierAccessList(approvalGroupSuppRelDTOList);
+        return response;
+    }
+
+    public ApprovalGroupSuppRelResponseDTO getApprGroupSuppAccessGridData(String businessUnit,String approvalGroup) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
+        List<ApprovalGroupSuppRelDTO> approvalGroupSuppRelDTOList = gApprovalGroupsDAO.getApprGroupSuppAccessList(
+                approvalGroup,businessUnit,businessUnitList
+        );
+
+        response.setApprovalGroupSupplierAccessList(approvalGroupSuppRelDTOList);
+        return response;
     }
 }

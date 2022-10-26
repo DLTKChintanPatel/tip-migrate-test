@@ -77,4 +77,8 @@ public interface IpCommCritIntfc extends CommCritIntfc {
     public String getMachineDataTestName();
 
     public void setMachineDataTestName(String machineDataTestName);
+
+    public String getAccountability();
+
+    public void setAccountability(String accountability);
 }

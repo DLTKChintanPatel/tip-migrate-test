@@ -1,12 +1,14 @@
-// LINT_TAG 5A14ECAFBED9FEC0835B732A419AEF329CCDE47D72FB7CBFE557D464911FC6AC
+// LINT_TAG 8AE5DD94DA2566CD4C184DE16115734D49BD977785EDE360A23E99621A0BE93F
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.math.BigDecimal;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.Date;
 
@@ -31,6 +33,22 @@ public class MaterialInfoResponseDTO {
     @JsonProperty(value = "expirationDate")
     private Date expiresAt;
     private BigDecimal remainingRoomMinutes;
+    @JsonProperty(value = "workOrder")
+    private String workOrder;
+
+    private String poNumber;
+    private String receiverNumber;
+    @JsonDeserialize(using = UnixDateDeserializer.class)
+    private Date dateOfManufacture;
+    private Date dateOfReceipt;
+    private BigDecimal poLineNumber;
+    private BigDecimal roomLifeMinutes;
+    private BigDecimal materialHandlingMinutes;
+    private String stockRoomLocation;
+    private BigDecimal transactionSN;
+    private BigDecimal commentMtsn;
+    private Date dateReceiverCompleted;
+    private String toolNum;
 
     public MaterialInfoResponseDTO(Object[] rawQResult) {
         setDescription((String)rawQResult[1]);
@@ -42,5 +60,18 @@ public class MaterialInfoResponseDTO {
         setContainerCode((String)rawQResult[7]);
         setExpiresAt(rawQResult[8] != null ? new Date(((Timestamp) rawQResult[8]).getTime()) : null);
         setRemainingRoomMinutes((BigDecimal) rawQResult[9]);
+        setWorkOrder((String)rawQResult[10]);
+        setPoNumber((String) rawQResult[11]);
+        this.setPoLineNumber((BigDecimal) rawQResult[12]);
+        this.setReceiverNumber((String) rawQResult[13]);
+        this.setDateOfManufacture((Date) rawQResult[14]);
+        this.setDateOfReceipt((Date) rawQResult[15]);
+        this.setRoomLifeMinutes((BigDecimal) rawQResult[16]);
+        this.setMaterialHandlingMinutes((BigDecimal) rawQResult[17]);
+        this.setStockRoomLocation((String) rawQResult[18]);
+        this.setTransactionSN((BigDecimal) rawQResult[19]);
+        this.setCommentMtsn((BigDecimal) rawQResult[20]);
+        this.setDateReceiverCompleted((Date) rawQResult[21]);
+        this.setToolNum((String) rawQResult[22]);
     }
 }

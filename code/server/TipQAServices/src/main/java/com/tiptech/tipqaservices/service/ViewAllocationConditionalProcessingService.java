@@ -1,4 +1,4 @@
-// LINT_TAG A78067BBA853CB9F47D7A25DBD7975160178342CBD53403AC092D9AF18A523B5
+// LINT_TAG B6CF9BAF1ECD53AE01ECE5BB9FFD09BF82C55A88F8CC964281335486DFEF48D3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -40,6 +40,9 @@ public class ViewAllocationConditionalProcessingService extends ConditionalForma
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private UtilService utilService;
 
     @Override
     public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter) throws Exception  {
@@ -86,7 +89,9 @@ public class ViewAllocationConditionalProcessingService extends ConditionalForma
     public void process() throws Exception {
         List<ConditionalFormat> conditionalFormatList = conditionalFormatDAO.getAllEnabled(EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_ALLOCATION.getValue());
         List<ViewAllocationDTO> allocationList = new ArrayList<>();
-
+        if(!utilService.checkWhetherAllowedToRunSchedulerForConFormat(conditionalFormatList)) {
+            return;
+        }
         for (ConditionalFormat conditionalFormat : conditionalFormatList) {
             List<String> businessUnitList = getBusinessUnitList(conditionalFormat.getOwnerId());
             

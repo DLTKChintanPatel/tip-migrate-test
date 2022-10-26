@@ -1,4 +1,4 @@
-// LINT_TAG 14D58C01B182F48F9CFC6FE4D5ED5ACF1695F915DBBA988FBEB128C875F030D8
+// LINT_TAG E51D921581D131947A26557507EC08FDCDDB7350FA8992B83F5092786AC61CE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class SaveOperationCodeResponseDTO extends BaseDTO{
     private List<OperationSkillRelationDTO> opSkillRelationList;
     private List<OperationDefectRelationDTO> opDefectRelationList;
     private List<OpCritRequiredTools> requiredToolsList;
+    String concatenatedRouteCode;
 
     public GOperation getOperationRecord() {
         return operationRecord;
@@ -53,6 +54,14 @@ public class SaveOperationCodeResponseDTO extends BaseDTO{
 
     public void setRequiredToolsList(List<OpCritRequiredTools> requiredToolsList) {
         this.requiredToolsList = requiredToolsList;
+    }
+
+    public String getConcatenatedRouteCode() {
+        return concatenatedRouteCode;
+    }
+
+    public void setConcatenatedRouteCode(String concatenatedRouteCode) {
+        this.concatenatedRouteCode = concatenatedRouteCode;
     }
 
     

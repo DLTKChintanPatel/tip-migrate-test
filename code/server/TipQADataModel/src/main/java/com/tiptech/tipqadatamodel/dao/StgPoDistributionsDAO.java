@@ -1,4 +1,4 @@
-// LINT_TAG E100783F23455FE8032B86EDCE4B2BF3CD0870DCE36F73FF76B41E546FC320AE
+// LINT_TAG 6F7B815D3B23455350B802400CC1730EEA8B56D1BC37D91908258943FD2371F2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
@@ -51,6 +51,7 @@ public class StgPoDistributionsDAO {
                 }
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Po Distribution : " + poDistributions.getPoNumber() + "; Id: " + poDistributions.getPoDistributionId(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Record Detail : " + poDistributions, logs);
             }
             response = true;
         } catch (Exception e) {

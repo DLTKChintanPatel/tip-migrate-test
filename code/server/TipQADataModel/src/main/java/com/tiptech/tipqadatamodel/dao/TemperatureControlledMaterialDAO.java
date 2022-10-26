@@ -1,31 +1,42 @@
-// LINT_TAG F5D3D5802C9CCEA9E803F68483C88A7B0A53C1BB7DB2027077A444536EC6AD41
+// LINT_TAG 369A48398254759DD6015C4AF8F2AC9D7B50690F4BB5F246E36A3012FD71AC7C
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
+import com.tiptech.tipqadatamodel.domain.TcmExcludedLocationCode;
+import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.dto.AvailableMaterialRecordDTO;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmFilteredWorkOrderBomDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Repository(value = "TemperatureControlledMaterialDAO")
 @Transactional
@@ -35,6 +46,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private TcmInventoryDAO tcmInventoryDAO;
 
     public List<ImSetup> getImSetupRevisionList(String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
@@ -328,17 +342,17 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder();
 
         sql.append(" SELECT TCM_INVENTORY.INVENTORY_ITEM_NUMBER,  ");
-        sql.append("                 TCM_INVENTORY.INVENTORY_STATUS,  ");
+        sql.append("                 TCM_TRANSACTION.INVENTORY_STATUS,  ");
         sql.append("                 TCM_INVENTORY.PART_NUMBER,  ");
         sql.append("                 G_ITEM_MASTER.PART_DESC,  ");
         sql.append("                 TCM_INVENTORY.LOT_CODE,  ");
         sql.append("                 TCM_INVENTORY.CONTAINER,  ");
-        sql.append("                 TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,  ");
-        sql.append("                 TCM_INVENTORY.REMAINING_ROOM_MINUTES,  ");
+        sql.append("                 IM_MATERIAL_ALLOCATION.SHELF_LIFE_EXPIRATION_DATE, ");
+        sql.append("                 TCM_TRANSACTION.REMAINING_ROOM_MINUTES,  ");
         sql.append("                 TCM_INVENTORY.PRE_RELEASE_NUMBER,  ");
         sql.append("                 TCM_INVENTORY.BUSINESS_UNIT,  ");
         sql.append("                 TCM_INVENTORY.SHELF_LIFE_WARNING_DAYS,  ");
-        sql.append("                 TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append("                 IM_MATERIAL_ALLOCATION.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
         sql.append("                 TCM_INVENTORY.COOLER_LIFE_WARNING_MINUTES, ");
         sql.append("                 TCM_INVENTORY.TOOL_NUM, ");
         sql.append("                 TCM_INVENTORY.PO_NUMBER, ");
@@ -359,7 +373,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 TCM_INVENTORY.PO_LINE, ");
         sql.append("                 TCM_INVENTORY.PO_RELEASE_NUM, ");
         sql.append("                 TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ");
-        sql.append("                 TCM_INVENTORY.TRANSACTION_SN, ");
+        sql.append("                 TCM_TRANSACTION.TRANSACTION_SN, ");
         sql.append("                 TCM_INVENTORY.CONTAINER_OPENED, ");
         sql.append("                 TCM_INVENTORY.DATE_CONTAINER_OPENED, ");
         sql.append("                 TCM_INVENTORY.PART_BUYER, ");
@@ -374,13 +388,20 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 TCM_INVENTORY.LIFE_LIMIT_EXP_DATE, ");
         sql.append("                 IM_MATERIAL_ALLOCATION.WORK_ORDER,  ");
         sql.append("                 IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS,  ");
-        sql.append("                 TCM_WO_RELATION.P_NAME  ");
+        sql.append("                 TCM_WO_RELATION.P_NAME,  ");
+        sql.append("                 IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES  ");
         sql.append(" FROM   IM_MATERIAL_ALLOCATION  ");
+        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("               ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
         sql.append("        JOIN TCM_INVENTORY  ");
         sql.append("          ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER  ");
         sql.append("             AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT  ");
-        sql.append("        JOIN TCM_INV_STAT  ");
-        sql.append("          ON TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS  ");
+        sql.append("             AND SN_LOWER_LEVEL.LL_PART_NUMBER = TCM_INVENTORY.PART_NUMBER  ");
+        sql.append("        LEFT JOIN TCM_TRANSACTION  ");
+        sql.append("          ON IM_MATERIAL_ALLOCATION.TRANSACTION_SN = TCM_TRANSACTION.TRANSACTION_SN  ");
+        sql.append("             AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT  ");
+        sql.append("        LEFT JOIN TCM_INV_STAT  ");
+        sql.append("          ON TCM_INV_STAT.INVENTORY_STATUS = TCM_TRANSACTION.INVENTORY_STATUS  ");
         sql.append("             AND TCM_INV_STAT.BUSINESS_UNIT IN (:withParentBuList)   ");
         sql.append("        LEFT JOIN RI_PO_LINE_ITEM  ");
         sql.append("               ON ( RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER  ");
@@ -399,6 +420,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
+        sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
+                "FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
 //        sql.append("        AND TCM_INV_STAT.PREVENT_CHECK_OUT = 'F'  ");
 //        if("F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
 //            sql.append("        AND TCM_INV_STAT.PRE_RELEASE = 'F'  ");
@@ -442,12 +465,56 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "statusType", "OUT"));
         return querySingle(TcmTransaction.class, conditions); // there will be only one active transaction out record for an inventory item number
     }
+
+    public TcmTransaction getHighestSnTcmTransactionRecord(String inventoryItemNumber, String workOrder, String partNumber, List<String> buList, String statusType, Long transactionSn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        if(!StringHelper.isNullorEmpty(workOrder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, "workOrder", null));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        if(!StringHelper.isNullorEmpty(statusType)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "statusType", statusType));
+        }
+        if(transactionSn != null && transactionSn != 0) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
+        }
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "transactionSn"));
+        List<TcmTransaction> responseList = queryList(TcmTransaction.class, conditions, orderConditions);
+        return responseList != null && !responseList.isEmpty() ? responseList.get(0) : null;
+    }
     
     public TcmTransaction getTcmTransactionRecordByTransactionSn(Long transactionSn, List<String> buList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
         return querySingle(TcmTransaction.class, conditions);
+    }
+
+    public void saveOrUpdateTcmTransactionRecord(TcmTransaction transactionRecord, boolean isRecordNew) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            if (isRecordNew) {
+                session.save(transactionRecord);
+            } else {
+                session.update(transactionRecord);
+            }
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
     }
     
     public List<TCMInventoryRecordDTO> getInventoryItemNumberRecords(String inventoryItemNumber, List<String> buList, List<String> withParentBuList) {
@@ -539,7 +606,18 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append(" 	TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
         sql.append(" 	TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
-        sql.append("    TCM_INVENTORY.REMAINING_ROOM_MINUTES");
+        sql.append("    TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append(" 	TCM_TRANSACTION.WORK_ORDER, ");
+        sql.append("    TCM_INVENTORY.PO_NUMBER, ");
+        sql.append("    TCM_INVENTORY.PO_LINE, ");
+        sql.append("    TCM_INVENTORY.RECEIVER_NUMBER, ");
+        sql.append("    TCM_INVENTORY.MANUFACTURE_DATE, ");
+        sql.append("    RI_RECORD.DATE_REC, ");
+        sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ");
+        sql.append("    G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_MINUTES, ");
+        sql.append("    TCM_TRANSACTION.LOCATION_CODE, ");
+        sql.append("    TCM_TRANSACTION.TRANSACTION_SN, ");
+        sql.append("    TCM_INVENTORY.COMMENT_MTSN ");
         sql.append(" FROM TCM_TRANSACTION  ");
         sql.append(" JOIN TCM_INVENTORY ON  ");
         sql.append(" 	TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
@@ -557,7 +635,12 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
         sql.append(" 	AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
+        sql.append(" LEFT JOIN RI_RECORD ON ( ");
+        sql.append(" 	TCM_INVENTORY.RECEIVER_NUMBER = RI_RECORD.RECEIVER_NUM ");
+        sql.append(" 	AND RI_RECORD.BUSINESS_UNIT IN ( :withParentBuList ) ");
+        sql.append(" ) ");
         sql.append(" WHERE TCM_TRANSACTION.TRANSACTION_SN = :transactionSn ");
+        sql.append(" AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
         sql.append(" AND TCM_INVENTORY.BUSINESS_UNIT IN ( :buList ) ");
         
         Session session = sessionFactory.getCurrentSession();
@@ -598,4 +681,138 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         
         return (records.size() > 0) ? records.get(0) : null;
    }
+
+   public List<String> getExcludedLocationCodeList(String businessUnit, long revision) {
+       Session session = sessionFactory.getCurrentSession();
+       Criteria ca = session.createCriteria(TcmExcludedLocationCode.class);
+       ca.add(Restrictions.eq("businessUnit", businessUnit));
+       ca.add(Restrictions.eq("revision", revision));
+       List<TcmExcludedLocationCode> resultList = (List<TcmExcludedLocationCode>)ca.list();
+       List<String> locateCodeList = resultList.stream().map(item -> item.getLocateCode()).collect(Collectors.toList());
+       return locateCodeList;
+   }
+
+   public List<GLotTransactions> getGLotTransactionsList(QueryOptionsDTO qOptions, String businessUnit) {
+           List<GLotTransactions> queryList  = new ArrayList<>();
+           Session session = sessionFactory.getCurrentSession();
+
+           StringBuilder sql = new StringBuilder(1024);
+
+           sql.append("SELECT G_LOT_TRANSACTIONS.G_LOT_TRANSACTIONS_PK, \n");
+           sql.append("G_LOT_TRANSACTIONS.HOST_ORGANIZATION, \n");
+           sql.append("G_LOT_TRANSACTIONS.BUSINESS_UNIT, \n");
+           sql.append("G_LOT_TRANSACTIONS.WAREHOUSE, \n");
+           sql.append("G_LOT_TRANSACTIONS.PART_NUMBER, \n");
+           sql.append("G_LOT_TRANSACTIONS.PART_DESC, \n");
+           sql.append("G_LOT_TRANSACTIONS.UNIT_OF_MEASURE, \n");
+           sql.append("G_LOT_TRANSACTIONS.PART_REVISION, \n");
+           sql.append("G_LOT_TRANSACTIONS.LOCATOR_ID, \n");
+           sql.append("G_LOT_TRANSACTIONS.LOCATION_DESCRIPTION, \n");
+           sql.append("G_LOT_TRANSACTIONS.\"ROW\", \n");
+           sql.append("G_LOT_TRANSACTIONS.RACK, \n");
+           sql.append("G_LOT_TRANSACTIONS.PROJECT_ID, \n");
+           sql.append("G_LOT_TRANSACTIONS.LOCATOR, \n");
+           sql.append("G_LOT_TRANSACTIONS.LOT_NUMBER, \n");
+           sql.append("G_LOT_TRANSACTIONS.EXPIRATION_DATE, \n");
+           sql.append("G_LOT_TRANSACTIONS.PLANNING_GROUP, \n");
+           sql.append("G_LOT_TRANSACTIONS.TRANSACTION_QUANTITY, \n");
+           sql.append("G_LOT_TRANSACTIONS.HOST_LAST_IMPORT_DATE, \n");
+           sql.append("G_LOT_TRANSACTIONS.INV_ABREV, \n");
+           sql.append("G_LOT_TRANSACTIONS.RAW_INV, \n");
+           sql.append("G_LOT_TRANSACTIONS.SUB_INV, \n");
+           sql.append("G_LOT_TRANSACTIONS.COM_STOCK_INV, \n");
+           sql.append("G_LOT_TRANSACTIONS.COMMON_STOCK_FL \n");
+           sql.append("FROM G_LOT_TRANSACTIONS \n");
+           sql.append("WHERE G_LOT_TRANSACTIONS.BUSINESS_UNIT = :busUnit  \n");
+
+           for ( String crit : qOptions.getCriteria() ) {
+               sql.append(crit);
+               sql.append("\n");
+           }
+
+          NativeQuery query = session.createNativeQuery(sql.toString());
+          query.setParameter("busUnit", businessUnit);
+
+          Map<String, List> vars = qOptions.getLists();
+
+          for ( String key : vars.keySet() ) {
+           query.setParameterList(key, vars.get(key));
+          }
+
+          Map<String, Date> dates = qOptions.getDates();
+          for ( String key : dates.keySet() ) {
+           query.setParameter(key, dates.get(key));
+          }
+
+          List<Object[]> gLotTransList = query.list();
+
+          for(Object item[] : gLotTransList) {
+            GLotTransactions gLotTransaction = new GLotTransactions();
+            gLotTransaction.setgLotTransactionsPk(((BigDecimal) item[0]).longValue());
+            gLotTransaction.setHostOrganization((String) item[1]);
+            gLotTransaction.setBusinessUnit((String) item[2]);
+            gLotTransaction.setWarehouse((String) item[3]);
+            gLotTransaction.setPartNumber((String) item[4]);
+            gLotTransaction.setPartDesc((String) item[5]);
+            gLotTransaction.setUnitOfMeasure((String) item[6]);
+            gLotTransaction.setPartRevision((String) item[7]);
+            gLotTransaction.setLocatorId((String) item[8]);
+            gLotTransaction.setLocationDescription((String) item[9]);
+            gLotTransaction.setRow((String) item[10]);
+            gLotTransaction.setRack((String) item[11]);
+            gLotTransaction.setProjectId((item[12] != null ? ((BigDecimal) item[12]).longValue() : null));
+            gLotTransaction.setLocator((String) item[13]);
+            gLotTransaction.setLotNumber((String) item[14]);
+            gLotTransaction.setExpirationDate((Date) item[15]);
+            gLotTransaction.setPlanningGroup((String) item[16]);
+            gLotTransaction.setTransactionQuantity((BigDecimal) item[17]);
+            gLotTransaction.setHostLastImportDate((Date) item[18]);
+            gLotTransaction.setInvAbbr((String) item[19]);
+            gLotTransaction.setRawInv((String) item[20]);
+            gLotTransaction.setSubInv((String) item[21]);
+            gLotTransaction.setComStockInv((String) item[22]);
+            gLotTransaction.setCommonStockFl((String) item[23]);
+
+            queryList.add(gLotTransaction);
+       }
+
+       return queryList;
+   }
+
+    public Boolean saveOrUpdateInvMastAuditAndTransaction(List<? extends Object> objects, TcmInventory inventoryRecord, Session session) {
+        boolean isNew = inventoryRecord.getTcmInventoryPk() == 0;
+        tcmInventoryDAO.saveOrUpdateInventory(session, inventoryRecord, isNew);
+        for (Object object: objects) {
+            session.saveOrUpdate(object);
+        }
+        return true;
+    }
+
+    public Boolean saveOrUpdateInvMastAuditAndTransaction(List<? extends Object> objects, TcmInventory tcmInventoryRecord) {
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+
+            boolean isNew = tcmInventoryRecord.getTcmInventoryPk() == 0;
+            tcmInventoryDAO.saveOrUpdateInventory(session, tcmInventoryRecord, isNew);
+            for (Object object: objects) {
+                session.saveOrUpdate(object);
+            }
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
 }

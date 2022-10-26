@@ -1,4 +1,4 @@
-// LINT_TAG B9C623C4C3BA26A1F100D5E902AE2CFA63651C4D9A867AB12ED644B923D97339
+// LINT_TAG 37BEC643457C4AAFC8C121B34EEA8B1E4518BBC5A7EEA880CCE683D78E454463
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,6 +87,8 @@ public class StgWoPickListDAO {
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order Pick List : " + stgWoPickList.getWorkOrder(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Record Detail: " + stgWoPickList, logs);
             }
             response = true;
         } 
@@ -373,10 +375,11 @@ public class StgWoPickListDAO {
         }
     }
 
-    public BigDecimal getTotalQty(String serialNum, String workOrder, String component, String rStatus, String businessUnit) {
+    public BigDecimal getTotalQty(String serialNum, String workOrder, String component, String rStatus, String businessUnit, boolean isDeltekInterface) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        if(serialNum == null || serialNum.isEmpty()) {
+        if(serialNum == null || serialNum.isEmpty() ||
+                (!serialNum.isEmpty() && isDeltekInterface)) {
             sql.append("SELECT SUM(QTY_ISSUED) ");
         } else {
             sql.append("SELECT QTY_ISSUED ");
@@ -465,6 +468,9 @@ public class StgWoPickListDAO {
                     "SN_LOWER_LEVEL.UL_REV");
         }
         sql.append(" ULSN, UL_SERIAL_NUMBER, UL_PART_NUMBER, SN_UPPER_LEVEL.UL_REV, UL_QUANTITY, SN_UPPER_LEVEL.UL_REV oldUlRev");
+        if(isLower) {
+            sql.append(", SN_LOWER_LEVEL.ISSUED_QUANTITY ");
+        }
         sql.append(" FROM SN_UPPER_LEVEL, G_ITEM_MASTER, G_OPERATION ");
         if(isLower) {
             sql.append(" , SN_LOWER_LEVEL ");
@@ -474,7 +480,7 @@ public class StgWoPickListDAO {
                 + " AND G_OPERATION.PLAN_NUMBER = 0 AND G_OPERATION.PLAN_REVISION = 0");
 
         if(isLower) {
-            sql.append(" AND SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.UL_REV = SN_UPPER_LEVEL.UL_REV ");
+            sql.append(" AND SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.UL_REV = SN_UPPER_LEVEL.UL_REV AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT ");
         }
         sql.append(" AND SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit AND  SN_UPPER_LEVEL.WORK_ORDER = :workOrder AND SN_UPPER_LEVEL.R_STATUS = 'A' AND IS_CONFIG_COMPLETE = 'F'");
         SQLQuery query = session.createSQLQuery(sql.toString());

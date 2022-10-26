@@ -1,4 +1,4 @@
-// LINT_TAG EB50CF38E851B03A8AD54B63BA6C008BD95F527538D937948D838BE22DBDA7A9
+// LINT_TAG C0B2ABA8E66018DE8A97DC5B1236E7145A3E5ED5F184316E746CBADD9B27BE23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,8 +30,10 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CaType;
@@ -79,6 +81,7 @@ import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -396,6 +399,11 @@ public class ComplaintHandlingService {
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
     
+    @Autowired
+    private ProjectDAO projectDAO;
+
+    @Autowired
+    private UtilDAO utilDAO;
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         ChIdentification request = req.getChRecord();
@@ -903,6 +911,13 @@ public class ComplaintHandlingService {
                 GItemMaster gItemMaster = itemDAO.getItemMaster(chProductDto.getPartNumber(), buList);
                 if(gItemMaster != null && !isNullorEmpty(gItemMaster.getPartDesc())){
                     chProductDto.setPartDescription(gItemMaster.getPartDesc());
+                }
+            }
+
+            if (!isNullorEmpty(chProductDto.getProject())) {
+                GProject gProject = projectDAO.getProject(chProductDto.getProject(), buList);
+                if(gProject != null) {
+                    chProductDto.setProjectDesc(gProject.getProjectDesc());
                 }
             }
 
@@ -1777,7 +1792,8 @@ public class ComplaintHandlingService {
             joins.add("LEFT JOIN CH_IDENTIFICATION_MED ON CH_IDENTIFICATION_MED.CHSN = CH_IDENTIFICATION.CHSN AND CH_IDENTIFICATION_MED.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT");
         }
         if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_PRODUCT_STD ")) {
-            joins.add("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
+            joins.add("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
+            joins.add("LEFT JOIN G_PROJECT ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT AND CH_PRODUCT_STD.PROJECT = G_PROJECT.PROJECT  AND CH_PRODUCT_STD.BUSINESS_UNIT = G_PROJECT.BUSINESS_UNIT");
         }
         if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_PRODUCT_MED ")) {
             joins.add("LEFT JOIN CH_PRODUCT_MED ON CH_PRODUCT_MED.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_MED.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_MED.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
@@ -1803,6 +1819,12 @@ public class ComplaintHandlingService {
         if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_CCA ")) {
             joins.add("LEFT JOIN CH_CCA ON CH_CCA.CHSN = CH_PRODUCT.CHSN AND CH_CCA.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_CCA.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
         }
+    }
+    
+    private void addProjectJoin(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+        joins.add("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
+        joins.add("LEFT JOIN G_PROJECT ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT AND CH_PRODUCT_STD.PROJECT = G_PROJECT.PROJECT AND CH_PRODUCT_STD.BUSINESS_UNIT = G_PROJECT.BUSINESS_UNIT");
     }
     
     private void addDetail(QueryOptionsDTO qOptions) {
@@ -1929,7 +1951,14 @@ public class ComplaintHandlingService {
         dto.setSelectAs("NEW_PROJECT");
         dto.setDisplayKey("SLD_NEW_PROJECT");
         selects.add(i, dto);
-        
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("G_PROJECT.PROJECT_DESC");
+        dto.setSelectAs("NEW_PROJECT_DESC");
+        dto.setDisplayKey("SLD_NEW_PROJECT_DESC");
+        selects.add(i, dto);
+
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_PRODUCT_STD.RETURN_AUTH_NUMBER");
@@ -2343,7 +2372,7 @@ public class ComplaintHandlingService {
         sql.append("OR (EXISTS (SELECT CH_PRODUCT_STD.CHSN FROM CH_PRODUCT_STD \n");
         sql.append("INNER JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_PRODUCT_STD.CHSN AND CH_PRODUCT.CH_LETTER = CH_PRODUCT_STD.CH_LETTER AND CH_PRODUCT.BUSINESS_UNIT = CH_PRODUCT_STD.BUSINESS_UNIT \n");
         sql.append("INNER JOIN G_PROJECT ON (G_PROJECT.CONTRACT = CH_PRODUCT_STD.CONTRACT OR G_PROJECT.PROJECT = CH_PRODUCT_STD.PROJECT) AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
-        sql.append("WHERE G_PROJECT.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("WHERE CH_PRODUCT_STD.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND G_PROJECT.APPLIES_TO_FRACAS = 'T')) \n");
         sql.append("OR (EXISTS (SELECT CUSTOMER_NUMBER FROM G_CUSTOMER \n");
         sql.append("WHERE G_CUSTOMER.CUSTOMER_NUMBER = CH_IDENTIFICATION.CUSTOMER_NUMBER AND G_CUSTOMER.BUSINESS_UNIT IN (:buList) AND G_CUSTOMER.APPLIES_TO_FRACAS = 'T')) \n");
         sql.append("OR (EXISTS (SELECT CH_PRODUCT.CHSN FROM CH_PRODUCT \n");
@@ -2363,7 +2392,7 @@ public class ComplaintHandlingService {
         sql.append("AND (NOT EXISTS (SELECT CH_PRODUCT_STD.CHSN FROM CH_PRODUCT_STD \n");
         sql.append("INNER JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_PRODUCT_STD.CHSN AND CH_PRODUCT.CH_LETTER = CH_PRODUCT_STD.CH_LETTER AND CH_PRODUCT.BUSINESS_UNIT = CH_PRODUCT_STD.BUSINESS_UNIT \n");
         sql.append("INNER JOIN G_PROJECT ON (G_PROJECT.CONTRACT = CH_PRODUCT_STD.CONTRACT OR G_PROJECT.PROJECT = CH_PRODUCT_STD.PROJECT) AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
-        sql.append("WHERE G_PROJECT.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("WHERE  CH_PRODUCT_STD.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND G_PROJECT.APPLIES_TO_FRACAS = 'T')) \n");
         sql.append("AND (NOT EXISTS (SELECT CUSTOMER_NUMBER FROM G_CUSTOMER \n");
         sql.append("WHERE G_CUSTOMER.CUSTOMER_NUMBER = CH_IDENTIFICATION.CUSTOMER_NUMBER AND G_CUSTOMER.BUSINESS_UNIT IN (:buList) AND G_CUSTOMER.APPLIES_TO_FRACAS = 'T')) \n");
         sql.append("AND (NOT EXISTS (SELECT CH_PRODUCT.CHSN FROM CH_PRODUCT \n");
@@ -2500,6 +2529,8 @@ public class ComplaintHandlingService {
         if("DET".equals(radioChoice)) {
             addDetailJoins(qOptions);
             addDetail(qOptions);
+        } else {
+            addProjectJoin(qOptions);
         }
 
         logger.debug("queryList special: " + Long.toString(System.currentTimeMillis()));
@@ -2784,6 +2815,7 @@ public class ComplaintHandlingService {
             response.setMessage("RECORD_NOT_FOUND");
         } else {
             if(request.isIsDeleting()) {
+                deleteChTypeReportTypeRelRecords(chProcessReport.getChRptType(), businessUnitList);
                 complaintHandlingDAO.deleteObject(chProcessReport);
             } else {
                 chProcessReport = new ChProcessReport();
@@ -4018,7 +4050,7 @@ public class ComplaintHandlingService {
         List<ChType> chTypeListToSave = new ArrayList<>();
         ChType chType = request.getChType();
         String businessUnit = request.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         if (request.isHistReactivate()) {
             ChType chTypeFromHistory = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "I");
@@ -4187,20 +4219,21 @@ public class ComplaintHandlingService {
         ChTypeToCaTypeSaveUpdateResponseDTO response = new ChTypeToCaTypeSaveUpdateResponseDTO();
         ChTypeCaTypeRel chTypeCaTypeRel = request.getChTypeCaTypeRel();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(chTypeCaTypeRel.getBusinessUnit());
+        CaType caType = caTypeDAO.getCaType(businessUnitList, chTypeCaTypeRel.getCaType());
 
-        if(caTypeDAO.getCaType(businessUnitList, chTypeCaTypeRel.getCaType()) != null) {
-            chTypeCaTypeRel.setBusinessUnit(request.getBusinessUnit());
-            complaintHandlingDAO.saveUpdateChTypeToCaType(chTypeCaTypeRel);
-            ChTypeCaTypeRel updatedChTypeCaTypeRel = complaintHandlingDAO.getChTypeCaTypeRel(
-                    chTypeCaTypeRel.getChType(), chTypeCaTypeRel.getCaType(), request.getBusinessUnit());
-            CaType caType = caTypeDAO.getCaType(businessUnitList, updatedChTypeCaTypeRel.getCaType());
-            ChTypeCaTypeDTO resp = new ChTypeCaTypeDTO(updatedChTypeCaTypeRel, caType.getTypeDesc());
-            response.setChTypeCaTypeRelWithDesc(resp);
-            response.setChTypeCaTypeRel(updatedChTypeCaTypeRel);    
-        } else {
+        if(isNull(caType)) {
             response.setMessage("PLEASE_ENTER_A_VALID_CA_TYPE_BEFORE_CONTINUING");
+            return response;
         }
 
+        chTypeCaTypeRel.setBusinessUnit(request.getBusinessUnit());
+        chTypeCaTypeRel.setOrigBusinessUnit(caType.getBusinessUnit());
+        complaintHandlingDAO.saveUpdateChTypeToCaType(chTypeCaTypeRel);
+        ChTypeCaTypeRel updatedChTypeCaTypeRel = complaintHandlingDAO.getChTypeCaTypeRel(
+                chTypeCaTypeRel.getChType(), chTypeCaTypeRel.getCaType(), request.getBusinessUnit());
+        ChTypeCaTypeDTO resp = new ChTypeCaTypeDTO(updatedChTypeCaTypeRel, caType.getTypeDesc());
+        response.setChTypeCaTypeRelWithDesc(resp);
+        response.setChTypeCaTypeRel(updatedChTypeCaTypeRel);
         return response;
     }
 
@@ -4231,7 +4264,7 @@ public class ComplaintHandlingService {
         ChTypeToCauseCodeListResponseDTO response = new ChTypeToCauseCodeListResponseDTO();
         List<ChTypeToCause> chTypeToCauseList = request.getChTypeToCauseList();
         String businessUnit = request.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
         List<String> causeCodeList = chTypeToCauseList
                 .stream()
@@ -4292,7 +4325,7 @@ public class ComplaintHandlingService {
         ChTypeToApprovalGroupListResponseDTO response = new ChTypeToApprovalGroupListResponseDTO();
         List<ChApprovals> chTypeToApprovalList = request.getChTypeToApprovalGroupList();
         String businessUnit = request.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
         List<String> approvalGroupList = chTypeToApprovalList
                 .stream()
@@ -4353,7 +4386,7 @@ public class ComplaintHandlingService {
         ChTypeToComplaintListResponseDTO response = new ChTypeToComplaintListResponseDTO();
         List<ChTypeToComplaint> chTypeToComplaintList = request.getChTypeToComplaintList();
         String businessUnit = request.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
         List<String> complaintCodeList = chTypeToComplaintList
                 .stream()
@@ -4410,7 +4443,7 @@ public class ComplaintHandlingService {
     public ChTypeToSourceListResponseDTO saveUpdateChTypeToSource(ChTypeToSourceSaveUpdateRequestDTO request) {
         ChTypeToSourceListResponseDTO response = new ChTypeToSourceListResponseDTO();
         String businessUnit = request.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         List<ChTypeToSource> chTypeToSourceList = request.getChTypeToSourceList();
 
         List<String> sourceCodeList = chTypeToSourceList
@@ -4527,7 +4560,7 @@ public class ComplaintHandlingService {
         ChTypeToProductGroupListResponseDTO response = new ChTypeToProductGroupListResponseDTO();
         List<ChTypeToProductGroup> chTypeToProductGroupList = request.getChTypeToProductGroupList();
         String businessUnit = request.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
         List<String> productGroupList = chTypeToProductGroupList
                 .stream()
@@ -4585,7 +4618,7 @@ public class ComplaintHandlingService {
         ChTypeToProductSubgroupListResponseDTO response = new ChTypeToProductSubgroupListResponseDTO();
         List<ChTypeToProductSubgroup> chTypeToProductSubgroupList = request.getChTypeToProductSubgroupList();
         String businessUnit = request.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
         List<String> productSubgroupList = chTypeToProductSubgroupList
                 .stream()
@@ -4643,16 +4676,19 @@ public class ComplaintHandlingService {
         ChTypeToProcessReportTypeSaveUpdateResponseDTO response = new ChTypeToProcessReportTypeSaveUpdateResponseDTO();
         String businessUnit = request.getBusinessUnit();
         ChTypeRptTypeRel chTypeRptTypeRel = request.getChTypeRptTypeRel();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        
-        if(complaintHandlingDAO.getChProcessReport(chTypeRptTypeRel.getChRptType(), businessUnitList) != null) {
-        chTypeRptTypeRel.setBusinessUnit(businessUnit);
-        complaintHandlingDAO.saveUpdateChTypeToProcessReportType(chTypeRptTypeRel);
-            ChTypeRptTypeRel updatedChTypeRptTypeRel = complaintHandlingDAO.getChTypeRptTypeRel(chTypeRptTypeRel.getChType(), chTypeRptTypeRel.getChRptType(), businessUnit);
-        response.setChTypeRptTypeRel(updatedChTypeRptTypeRel);
-        } else {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        ChProcessReport chProcessReport = complaintHandlingDAO.getChProcessReport(chTypeRptTypeRel.getChRptType(), businessUnitList);
+
+        if(isNull(chProcessReport)) {
             response.setMessage("PLEASE_ENTER_A_VALID_PROCESS_REPORT_TYPE_BEFORE_CONTINUING");
+            return response;
         }
+
+        chTypeRptTypeRel.setBusinessUnit(businessUnit);
+        chTypeRptTypeRel.setOrigBusinessUnit(chProcessReport.getBusinessUnit());
+        complaintHandlingDAO.saveUpdateChTypeToProcessReportType(chTypeRptTypeRel);
+        ChTypeRptTypeRel updatedChTypeRptTypeRel = complaintHandlingDAO.getChTypeRptTypeRel(chTypeRptTypeRel.getChType(), chTypeRptTypeRel.getChRptType(), businessUnit);
+        response.setChTypeRptTypeRel(updatedChTypeRptTypeRel);
 
         return response;
     }
@@ -4831,5 +4867,10 @@ public class ComplaintHandlingService {
             res.setMessage("Unassigned serial numbers found");
         }
         return res;
+    }
+
+    public void deleteChTypeReportTypeRelRecords(String chRptType, List<String> businessUnitList) {
+        List<ChTypeRptTypeRel> chTypeRptTypeRelList = utilDAO.getRelationData(businessUnitList, chRptType, "chRptType", ChTypeRptTypeRel.class);
+        complaintHandlingDAO.deleteObjects(chTypeRptTypeRelList);
     }
 }

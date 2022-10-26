@@ -1,4 +1,4 @@
-// LINT_TAG 46F3E258E06BBD2AB3AC361D6E545B3EADE97D907F52BF78059CEABC0F07A303
+// LINT_TAG 45A37F3BDBCA143A31275A89C5C6130D782201BA4D551CA8C384217F71544756
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -133,7 +134,15 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 str.append(" AND SUBSTR(ORG_ID, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
             }
         } else if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
-            str.append(" AND ORG_ID IN :orgIdFilter ");
+            boolean atleastOneActiveOrgExists = false;
+            for(OrganizationFilterItem list : agentOptions.organizations) {
+                if ("A".equals(list.RSTATUS)) {
+                    atleastOneActiveOrgExists = true;
+                }
+            }
+            if(atleastOneActiveOrgExists) {
+                str.append(" AND ORG_ID IN :orgIdFilter ");
+            }
         }
     }
 
@@ -157,21 +166,27 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     private void setOrganizationIdFilterParameter(DeltekToQAOptions agentOptions, NativeQuery query) {
         if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
             List<String> orgList = getOrganizationListForApplyingOrgFilter(agentOptions);
-            query.setParameterList("orgIdFilter", orgList);
+            if(!orgList.isEmpty()) {
+                query.setParameterList("orgIdFilter", orgList);
+            }
         }
     }
 
     private void setOrganizationIdFilterParameter(DeltekToQAOptions agentOptions, SQLQuery query) {
         if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
             List<String> orgList = getOrganizationListForApplyingOrgFilter(agentOptions);
-            query.setParameterList("orgIdFilter", orgList);
+            if(!orgList.isEmpty()) {
+                query.setParameterList("orgIdFilter", orgList);
+            }
         }
     }
 
     private List<String> getOrganizationListForApplyingOrgFilter(DeltekToQAOptions agentOptions) {
         List<String> orgList = new ArrayList<>();
         for(OrganizationFilterItem list : agentOptions.organizations) {
-            orgList.add(list.filterField);
+           if ("A".equals(list.RSTATUS)) {
+                orgList.add(list.filterField);
+            }
         }
         return orgList;
     }
@@ -537,7 +552,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT WORK_ORDER, " +
                 "PART_NUMBER, " +
-                "ORDER_QTY, " +
+                "ORDER_QTY, " + //BUILD_QTY
                 "PROJECT, " +
                 "JOB_DATE, " +
                 "SCH_COMPLETE_DATE, " +
@@ -679,6 +694,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         woRoutingSql.append(viewName);
         woRoutingSql.append(" R ");
         woRoutingSql.append(" WHERE 1=1 ");
+        woRoutingSql.append(" AND ROP.WORK_ORDER = R.WORK_ORDER ");
         woRoutingSql.append(" AND ROP.ROUTE_CODE = R.ROUTE_CODE ");
         woRoutingSql.append(" AND ROP.HOST_ORGANIZATION = R.HOST_ORGANIZATION ");
         if (!agentOptions.companyID.isEmpty()) {
@@ -686,6 +702,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
 
         woRoutingSql.append("AND (R.TIME_STAMP > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
+        woRoutingSql.append("AND (ROP.TIME_STAMP > :lastRan) ");
 
         if (!agentOptions.warehouses.isEmpty()) {
             woRoutingSql.append(" AND R.WHSE_ID IN :warehouseFilter ");
@@ -759,19 +776,19 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public List<Object[]> getHostWorkOrderBomLowers(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
-                                                     String viewName, String workOrder){
+                                                     String viewName, StgWorkOrder workOrder){
         StringBuilder woBomLowerSql = new StringBuilder(1024);
         woBomLowerSql.append("SELECT LL_ORDER, " +
                 "LL_PART_NUMBER, " +
                 "LL_PART_REV, " +
-                "LL_QUANTITY, " +
+                "LL_QUANTITY, " +  //MR.REQD_QTY
                 "LL_CUST_CODE ," +
                 "LL_REF_DESIGNATOR ," +
                 "TRACE_BY_SERIAL_NUMBER ," +
                 "TRACE_BY_LOT_CODE ," +
                 "TRACE_BY_DATE_CODE ," +
                 "TRACE_BY_RECEIVER_NUMBER ," +
-                "LL_QTY_TYPE ," +
+                "LL_QTY_TYPE ," + //MR.S_QTY_TYP_CD
                 "LL_COMPONENT_FIND_NUMBER, " +
                 "LL_COMPONENT_LN_NUMBER, " +
                 "LL_COMPONENT_TYPE, " +
@@ -816,7 +833,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             SQLQuery woBomLowerQuery = session.createSQLQuery(woBomLowerSql.toString());
             String[] orgIds = getOrganizationIDFilters(agentOptions);
             woBomLowerQuery.setParameterList("orgIds", orgIds);
-            woBomLowerQuery.setParameter("workOrder", workOrder);
+            woBomLowerQuery.setParameter("workOrder", workOrder.getWorkOrder());
             hostBomLowers = woBomLowerQuery.list();
         } finally {
             if(session != null) {
@@ -1694,6 +1711,35 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         return  hostSnAssign;
     }
 
+    public List<Object[]> getHostSnAssignExists(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                           String viewName, AgentInfoDTO agentInfo,
+                                           String workOrder, String partNumber) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT 1 FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        sql.append(" AND WORK_ORDER = :workOrder ");
+        sql.append(" AND PART_NUMBER = :partNumber ");
+        addHostOrganizationFilter(agentOptions, sql);
+        addOrganizationIdFilter(agentOptions, sql, agentInfo);
+        Session session = null;
+        List<Object[]> hostLotAssign;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("workOrder", workOrder);
+            query.setParameter("partNumber", partNumber);
+            addHostOrganizationQueryParamValue(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
+            hostLotAssign = query.list();;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostLotAssign;
+    }
+
     public List<Object[]> getHostOperationSteps(SessionFactory sessionFactory, String viewName,
                                                 String workOrder, String hostOrganization) {
         StringBuilder sql = new StringBuilder(1024);
@@ -1864,6 +1910,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         if (!agentOptions.warehouses.isEmpty()) {
             sql.append(" AND WAREHOUSE IN :warehouseFilter ");
         }
+        sql.append(" AND TRANSACTION_QUANTITY <> 0 ");
 
         try {
             session = sessionFactoryDeltek.openSession();

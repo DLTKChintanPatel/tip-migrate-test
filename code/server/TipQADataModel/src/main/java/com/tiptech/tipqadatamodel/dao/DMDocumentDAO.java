@@ -1,4 +1,4 @@
-// LINT_TAG 4FC2649887F6283AE5652DA715E7C8705E928033F26DA71AA6733711179E9842
+// LINT_TAG 962E280A7D0AC4572BE19429736882A2B0DBF747F01EECAAEF6EACE0C8D16393
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -427,10 +427,13 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
-        if(req.isAuthenticated()) {
-            sql.append("inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList )) \n");
+        sql.append("inner join (select * from dm_type_hist ddh where revision = \n" +
+                "\t (select max(revision) from dm_type_hist where dm_type_code = ddh.dm_type_code))t on \n" +
+                "\t t.dm_type_code = d.dm_type_code and ");
+        if (req.isAuthenticated()) {
+            sql.append("(t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList ))\n");
         } else {
-            sql.append("inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit ) \n");
+            sql.append("(t.business_unit = d.business_unit )\n");
         }
         if ( StringUtils.isNotEmpty(req.getKeyword())) {
             sql.append( "inner join dm_document_to_keyword k on k.dmsn = d.dmsn and k.business_unit = d.business_unit \n");
@@ -812,7 +815,8 @@ public class DMDocumentDAO extends BaseDAO {
     }
     
     public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions,
-                                                       int limit, Map<String, Set<String>> supplierSiteCodeMap) {
+                                                       int limit, Map<String, Set<String>> supplierSiteCodeMap, String loginid,
+                                                            boolean isSupplierRestricted, boolean siteCodeActivated, String businessUnit) {
 
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -904,7 +908,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("DM_RELEASED.DOCUMENT_STORED_AS, \n");   // 80
 
         sql.append("DM_DOCUMENT.CHECKEDOUT_DOC_PATH, "); // 81
-        sql.append("DM_DOCUMENT.CM_RECORD_PK"); //82
+        sql.append("DM_DOCUMENT.CM_RECORD_PK, "); //82
+        sql.append("G_PROJECT.PROJECT_DESC"); //79
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -925,6 +930,7 @@ public class DMDocumentDAO extends BaseDAO {
         if(supplierSiteCodeMap != null && !supplierSiteCodeMap.isEmpty()) {
             sql.append("LEFT JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL ON RESTRICT_VEND_REL.DMSN = DM_DOCUMENT.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
         }
+        sql.append("LEFT JOIN G_PROJECT ON DM_DOCUMENT.PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
         
         for ( String join : qOptions.getJoins() ) {
             sql.append(join);
@@ -939,7 +945,13 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append("\n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE"));
+        if(isSupplierRestricted) {
+            sql.append(" AND ( \n");
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("DM_DOCUMENT", "WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("DM_DOCUMENT", "G_TASK_PLAN", "SN",
+                    "ASSIGN_TO", "VERIFIED_BY", "T", siteCodeActivated, loginid, businessUnit, "DMSN"));
+            sql.append(" )\n");
+        }
         sql.append("ORDER BY DM_DOCUMENT.DMSN \n");
         
         logger.debug(sql.toString());
@@ -1136,12 +1148,14 @@ public class DMDocumentDAO extends BaseDAO {
             dto.setCheckedoutDocPath((String)item[i]);
             i++;
             dto.setCmRecordPk(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setProjectDesc((String) item[i]);
 
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int z = 79;
+                int z = 80;
                 for ( SelectDTO s : selects ) {
                     z++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -3063,5 +3077,32 @@ public class DMDocumentDAO extends BaseDAO {
             }
         }
         return true;
+    }
+
+    public List<DmAppr> getDmApprovals(long dmsn, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmApprovals(session, dmsn, busUnit);
+    }
+
+    public List<DmAppr> getDmApprovals(Session session, long dmsn, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmAppr> criteria = builder.createQuery(DmAppr.class);
+        Root<DmAppr> root = criteria.from(DmAppr.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("dmsn"), dmsn));
+
+        criteria.select(root).orderBy(
+                builder.desc(root.get("docRev")),
+                builder.asc(root.get("asmntOrder"))
+        );
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<DmAppr> response = session.createQuery(criteria).getResultList();
+
+        return response;
     }
 }

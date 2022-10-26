@@ -1,4 +1,4 @@
-// LINT_TAG ED0AC9C5EA9BA28C44AFCBD2A75749C2EFACEAB6A6D2D9BADE473DA199015B82
+// LINT_TAG 39FA14B8B332C0F4299D539A2266D86FAC20FFD9EE48D4DF4BF20F20000CB44B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -782,8 +782,8 @@ public class GRouteCodeDAO extends BaseDAO{
         } else {
             cr.add(Restrictions.isNull("mrpRouteRev"));
         }
-        
-        if (!StringHelper.isNullorEmpty(alternate)) {
+
+        if (alternate != null) {
             cr.add(Restrictions.eq("alternate", alternate));
         } else {
             cr.add(Restrictions.isNull("alternate"));
@@ -1154,7 +1154,7 @@ public class GRouteCodeDAO extends BaseDAO{
         return (GRouteCode) query.uniqueResult();
     }
     
-    public List<SnSpecInstructions> getSnSpecInstForOperationAndPlan(String operationCode, String partNumber, String partRevision, long planNumber, long planRevision, List<String> businessUnitList) {
+    public List<SnSpecInstructions> getSnSpecInstForOperationAndPlan(String operationCode, String partNumber, String partRevision, long planNumber, long planRevision, Long stepOrder, Long stepOrderSub, List<String> businessUnitList) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT SPEC_A.* FROM SN_SPEC_INSTRUCTIONS SPEC_A");
         sb.append("     LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT SPEC_EXT");
@@ -1180,6 +1180,12 @@ public class GRouteCodeDAO extends BaseDAO{
         } else {
             sb.append("     AND SPEC_A.PART_REVISION = :partRevision");
         }
+        if(stepOrder != null) {
+            sb.append("     AND SPEC_A.STEP_ORDER = :stepOrder");
+        }
+        if(stepOrderSub != null) {
+            sb.append("     AND SPEC_A.STEP_ORDER_SUB = :stepOrderSub");
+        }
         
         sb.append("     AND SPEC_EXT.PLAN_NUMBER = :planNumber");
         sb.append("     AND SPEC_EXT.PLAN_REVISION = :planRevision");
@@ -1196,6 +1202,12 @@ public class GRouteCodeDAO extends BaseDAO{
         }
         if(!StringHelper.isNullorEmpty(partRevision)) {
             query.setParameter("partRevision", partRevision);
+        }
+        if(stepOrder != null) {
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if(stepOrderSub != null) {
+            query.setParameter("stepOrderSub", stepOrderSub);
         }
         
         return query.list();

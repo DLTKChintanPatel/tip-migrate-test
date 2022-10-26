@@ -1,4 +1,4 @@
-// LINT_TAG DD27A8A5EE55FF72376F69D25AB4CBCA73F060592B0F66F81A4E0BDA3C96A2EA
+// LINT_TAG 87A42E1A1C7FCAF330B0E5067E7F5CF5AD706F12171618B976BFB22E345BA6D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,8 @@ public class ApprGroupsRequestDTO extends RequestDTO {
     private boolean isCreating;
     private boolean isReactivating;
     private Boolean queryLbu = false;
+    private String supplierNumber;
+    private String siteCode;
 
     public Boolean getQueryLbu() {
         return queryLbu;
@@ -114,6 +116,22 @@ public class ApprGroupsRequestDTO extends RequestDTO {
 
     public void setIsCreating(boolean isCreating) {
         this.isCreating = isCreating;
+    }
+
+    public String getSupplierNumber() {
+        return supplierNumber;
+    }
+
+    public void setSupplierNumber(String supplierNumber) {
+        this.supplierNumber = supplierNumber;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
 
     @Override

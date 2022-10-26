@@ -1,4 +1,4 @@
-// LINT_TAG 862BBD736A72550BF93B28E7CF89C1E299DCD00D90269481505483ECE578ED56
+// LINT_TAG 91AE91DB60758D1E6539919BC3D41CE5712027480AE2342C1F728EDD51D3691D
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -30,6 +30,7 @@ public class ImSetup extends DomainBase {
     private String stockRoom;
     private String stockRoomLocation;
     private String stockRoomLocationValidate;
+    private String defaultTotalQtyToAllocate;
 
     public ImSetup() {
     }
@@ -177,4 +178,8 @@ public class ImSetup extends DomainBase {
     public void setStockRoomLocationValidate(String stockRoomLocationValidate) {
         this.stockRoomLocationValidate = stockRoomLocationValidate;
     }
+
+    public String getDefaultTotalQtyToAllocate() { return defaultTotalQtyToAllocate; }
+
+    public void setDefaultTotalQtyToAllocate(String defaultTotalQtyToAllocate) { this.defaultTotalQtyToAllocate = defaultTotalQtyToAllocate; }
 }

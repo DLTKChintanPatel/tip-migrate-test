@@ -1,4 +1,4 @@
-// LINT_TAG F41A14AAA6096EDE24D2E16A821BEB22A8869A787D0676872F9E2CC6D9AA801E
+// LINT_TAG D7E91D555B75797C7DEFD1CF708D563B818C04ED1CD56CFF44071EA6141BD9EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,21 +6,23 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.List;
+
 /**
  *
  * @author selva
  */
 public class FindFormSkillPersonnelRequestDTO extends BaseRequestDTO{
-    private String skillLevel;
+    private List<String> skillLevelList;
     private String businessUnit;
     private String operationType;
 
-    public String getSkillLevel() {
-        return skillLevel;
+    public List<String> getSkillLevelList() {
+        return skillLevelList;
     }
 
-    public void setSkillLevel(String skillLevel) {
-        this.skillLevel = skillLevel;
+    public void setSkillLevelList(List<String> skillLevelList) {
+        this.skillLevelList = skillLevelList;
     }
 
     @Override

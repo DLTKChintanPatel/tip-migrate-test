@@ -76,6 +76,11 @@
                 <comment>Field for Part Family (a part family is a G_ITEM_MASTER record where the part number = the part family</comment>
             </column>
         </property>
+        <property name="origBusinessUnit" type="string">
+            <column name="ORIG_BUSINESS_UNIT" length="3">
+                <comment>The Business Unit Part Number originates from.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

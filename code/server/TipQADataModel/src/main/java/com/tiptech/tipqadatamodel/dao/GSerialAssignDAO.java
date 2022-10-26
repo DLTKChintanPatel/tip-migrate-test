@@ -1,4 +1,4 @@
-// LINT_TAG 161B50780B5997B721D558D4127E6F0066A080EFBBA79E0FF741287DF6EBF685
+// LINT_TAG D4F9CE7477C83D33D25389D24962A8698D8555249300136552880FC3CFFA1E23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -271,9 +272,16 @@ public class GSerialAssignDAO extends BaseDAO {
         
         return records;
     }
-    
-    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, String businessUnit, List<String> serialNums){
+
+    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, String businessUnit, List<String> serialNums) {
         Session session = sessionFactory.getCurrentSession();
+        return getGSerialAssignRecords(session, workOrder, businessUnit, serialNums);
+    }
+    
+    public List<GSerialAssign> getGSerialAssignRecords(Session session, String workOrder, String businessUnit, List<String> serialNums){
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(GSerialAssign.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workOrder", workOrder));
@@ -417,7 +425,7 @@ public class GSerialAssignDAO extends BaseDAO {
         boolean includePart = (!isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
         List<String> serialsWithQuote = new ArrayList<>();
         for (String serial : serialNums) {
-            serialsWithQuote.add("'" + serial +"'");
+            serialsWithQuote.add(StringHelper.stringToSQLString(serial));
         }
         sql.append("SELECT SERIALNUM \n");
         sql.append("FROM G_SERIAL_ASSIGN \n");
@@ -1000,7 +1008,7 @@ public class GSerialAssignDAO extends BaseDAO {
                     "       WOS.STEP_SN \n"+
                     "       FROM SN_TRANS_HIST SN_TRANS_HIST\n");
 
-        if(!isNullorEmpty(ncNumber)){
+        if(!isNullorEmpty(toolNumber)){
             sql.append("  LEFT JOIN SN_TRANS_HIST_TOOLS SN_TRANS_HIST_TOOLS\n" +
                         "             ON     (SN_TRANS_HIST.SNSN = SN_TRANS_HIST_TOOLS.SNSN)\n" +
                         "                AND (SN_TRANS_HIST.BUSINESS_UNIT =\n" +
@@ -1876,15 +1884,6 @@ public class GSerialAssignDAO extends BaseDAO {
         }
         response.setSerialNumberAssignmentList(serialNumberAssignmentList);
         return response;
-    }
-    
-    public List<GSerialAssign> getGSerialAssignRecordBySn(String serialnum, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GSerialAssign.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("serialnum", serialnum));
-        List<GSerialAssign> records =  ca.list();
-        return records;
     }
     
     public void updateGSerialAssignSnTransAndSnTransHist(GSerialAssign gSerialAssign, SnTransCurr snTransCurr, List<SnTransHist> snTransHistList, String sn, String pn, String wo, String operator) throws Exception  {

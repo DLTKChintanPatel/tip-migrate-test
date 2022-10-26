@@ -1,5 +1,9 @@
-// LINT_TAG 612895C04366A6AAFCD086870500BBA233FF75404600E85A21FC63ADFA5B633C
+// LINT_TAG 9705965158E52B2581A58ED07278967601CE84FA8DBCE8DA71389C649EF9B448
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
+import org.springframework.beans.BeanUtils;
 
 import java.util.Date;
 
@@ -19,6 +23,8 @@ public class GTaskPlanTemplateLowerDetailsDTO {
      private String header;
      private String riskAssessmentReq;
      private String isUpdating;
+     private String taskApprovalRequired;
+     private String origBusinessUnit;
 
     public GTaskPlanTemplateLowerDetailsDTO() {
     }
@@ -38,6 +44,16 @@ public class GTaskPlanTemplateLowerDetailsDTO {
         this.taskCompletion = (String) element[11];
         this.header = (element[12] == null) ? "F" : (String) element[12];
         this.riskAssessmentReq = (element[13] == null) ? "F" : (String) element[13];
+        this.taskApprovalRequired = ( element[14] == null) ? "F" : (String) element[14];
+        this.origBusinessUnit = (String) element[15];
+    }
+    
+    public GTaskPlanTemplateLowerDetailsDTO(GTaskPlanTemplateLower gTaskPlanTemplateLower, GTaskCode gTaskCode) {
+        BeanUtils.copyProperties(gTaskPlanTemplateLower, this);
+        this.taskCompletion = gTaskCode.getTaskPlanCompletion();
+        this.header = gTaskCode.getHeader();
+        this.riskAssessmentReq = gTaskCode.getRiskAssesmentRequired();
+        this.taskApprovalRequired = gTaskCode.getTaskApprovalRequired();
     }
 
     public String getRiskAssessmentReq() {
@@ -158,5 +174,21 @@ public class GTaskPlanTemplateLowerDetailsDTO {
 
     public void setIsUpdating(String isUpdating) {
         this.isUpdating = isUpdating;
+    }
+
+    public String getTaskApprovalRequired() {
+        return taskApprovalRequired;
+    }
+
+    public void setTaskApprovalRequired(String taskApprovalRequired) {
+        this.taskApprovalRequired = taskApprovalRequired;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

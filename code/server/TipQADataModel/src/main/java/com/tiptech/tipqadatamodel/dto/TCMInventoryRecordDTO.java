@@ -1,4 +1,4 @@
-// LINT_TAG 926BEF9D98AD3964D3F64948D19FFA662EC8DEFE648475D4BC111C4D9755A149
+// LINT_TAG 76D7048D2FC75FBA8CFC71248970D2C0AA0A9FB378CFD90242A14D0EAF01F91B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -96,7 +97,17 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private Date lifeLimitExpDate;
     private Long lifeLimitDays;
     private String stockRoomLocation;
-
+    private Long transactionSn;
+    private long coolerLifeMinutes;
+    private long coolerLifeWarningMinutes;
+    private String locationCode;
+    private Long initialContainerQty;
+    private String itemMasterUom;
+    private String purchasingUom;
+    private BigDecimal receiverQuantity;
+    private Long risn;
+    private BigDecimal workOrderQty;
+    private String parentInventoryItemNumber;
     public TCMInventoryRecordDTO() {
     }
 
@@ -608,5 +619,92 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setStockRoomLocation(String stockRoomLocation) {
         this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public Long getTransactionSn() {
+        return transactionSn;
+    }
+
+    public void setTransactionSn(Long transactionSn) {
+        this.transactionSn = transactionSn;
+    }
+
+    public long getCoolerLifeMinutes() {
+        return coolerLifeMinutes;
+    }
+
+    public void setCoolerLifeMinutes(long coolerLifeMinutes) {
+        this.coolerLifeMinutes = coolerLifeMinutes;
+    }
+
+    public long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
+    }
+    
+    public Long getInitialContainerQty() {
+        return initialContainerQty;
+    }
+
+    public void setInitialContainerQty(Long initialContainerQty) {
+        this.initialContainerQty = initialContainerQty;
+    }
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
+    }
+    public String getPurchasingUom() {
+        return purchasingUom;
+    }
+
+    public void setPurchasingUom(String purchasingUom) {
+        this.purchasingUom = purchasingUom;
+    }
+
+    public String getItemMasterUom() {
+        return itemMasterUom;
+    }
+
+    public void setItemMasterUom(String itemMasterUom) {
+        this.itemMasterUom = itemMasterUom;
+    }
+
+    public BigDecimal getReceiverQuantity() {
+        return receiverQuantity;
+    }
+
+    public void setReceiverQuantity(BigDecimal receiverQuantity) {
+        this.receiverQuantity = receiverQuantity;
+    }
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
+    }
+
+    public BigDecimal getWorkOrderQty() {
+        return workOrderQty;
+    }
+
+    public void setWorkOrderQty(BigDecimal workOrderQty) {
+        this.workOrderQty = workOrderQty;
+    }
+
+    public String getParentInventoryItemNumber() {
+        return parentInventoryItemNumber;
+    }
+
+    public void setParentInventoryItemNumber(String parentInventoryItemNumber) {
+        this.parentInventoryItemNumber = parentInventoryItemNumber;
     }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG B31A6269004D7B278D547B23C7202E4C5311877CC86652B67BC8F760AE3115D1
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -30,6 +31,7 @@ public class TaskPlanTemplateLowerDTO {
     private String preventPriorTaskEditSeq;
     private String taskPlanType;
     private String assignTo;
+    private String origBusinessUnit;
 
     //NC Memo Text
     private long ncMemoTextPk;
@@ -188,5 +190,12 @@ public class TaskPlanTemplateLowerDTO {
     public void setMemoText(String memoText) {
         this.memoText = memoText;
     }
-    
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 65BD147F3EA45BB88460B306A8537EC76F6E2F5D82C994FECE8899FACEC35EB6
+// LINT_TAG 480D95DBE00DC0B3EB927FFA568D2CEF8BC88A2D6C87C9F8244322BA43C5F1FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ public class DmChildDocsResponseDTO {
     private String fileName;
     private long dmrsn;
     private String reasonModified;
+    private String childErrMsg;
 
     public DmChildDocsResponseDTO(Object[] element) {
         this.dmChildDocsPk = ((BigDecimal) element[0]).longValue();
@@ -204,5 +205,12 @@ public class DmChildDocsResponseDTO {
         this.reasonModified = reasonModified;
     }
 
+    public String getChildErrMsg() {
+        return childErrMsg;
+    }
+
+    public void setChildErrMsg(String childErrMsg) {
+        this.childErrMsg = childErrMsg;
+    }
 }
 

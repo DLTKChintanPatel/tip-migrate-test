@@ -26,7 +26,7 @@
             </column>
         </property>
         <property name="llCustCode" type="string">
-            <column length="10" name="LL_CUST_CODE">
+            <column length="20" name="LL_CUST_CODE">
                 <comment>Customer Code: The identification of the customer for the parts being produced on the work order e.g. Upper Assembly, Allied Signal, etc.</comment>
             </column>
         </property>

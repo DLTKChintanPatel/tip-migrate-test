@@ -1,4 +1,4 @@
-// LINT_TAG 4576E67D4CEC8A4F34DC822FCD0BDDC9BCC5DBB0ABB287AC1CE3EF9BEE3C3427
+// LINT_TAG 4E53F8E8D811087FE11BD75736F4BADA161B492BC256918A55886F445D184CFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ public class TcCreateRequestDTO {
     private String receiverNum;
     private boolean isLotCode;
     private String inventoryItemNumber;
+    private Long ipsn;
 
     public boolean isIsLotCode() {
         return isLotCode;
@@ -228,6 +229,14 @@ public class TcCreateRequestDTO {
 
     public void setInventoryItemNumber(String inventoryItemNumber) {
         this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public Long getIpsn() {
+        return ipsn;
+    }
+
+    public void setIpsn(Long ipsn) {
+        this.ipsn = ipsn;
     }
 
     public boolean validate() throws Exception {

@@ -1,4 +1,4 @@
-// LINT_TAG E9A8909D2D7206B022FEA0A2DB2622CFA74A8AAE75A5BD45FDDB68C59BDC0533
+// LINT_TAG 6B39A1ED4F110F66E4A2E5361D88AB9EC0D0659FBF8E37F88424E0D64F843F30
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
@@ -69,6 +69,8 @@ public class StgPersonnelDAO extends BaseDAO{
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Personnel record: " + personnel.getFirstname() + "; Exception: " + e.getMessage(), logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Saved Record Detail: " + personnel, logs);
             logger.error(e);
             if(tx!= null) {
                 tx.rollback();

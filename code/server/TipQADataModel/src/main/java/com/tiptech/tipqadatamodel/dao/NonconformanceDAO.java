@@ -1,4 +1,4 @@
-// LINT_TAG 8D707987CE50151000CB9E5A90202289E123C13FFE2BBD047D48E8967EC4C3A3
+// LINT_TAG B0026CA7003FFB67F221824FBDFF9B8E478E17DC4D1EC2F57353237BE98EE8A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
+import com.tiptech.tipqadatamodel.domain.NcSerialList;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
@@ -165,6 +166,9 @@ public class NonconformanceDAO extends BaseDAO {
 
     @Autowired
     private RiSerialsDAO riSerialsDAO;
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
 
 
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
@@ -349,7 +353,31 @@ public class NonconformanceDAO extends BaseDAO {
         Nonconform ncRecord = (Nonconform)cr.uniqueResult();
         return ncRecord;
     }
-    
+    public Nonconform getNonconformanceNative(long ncsn, String businessUnit, String loginId) {
+        Session session = sessionFactory.getCurrentSession();
+        Nonconform ncRecord = this.getNonconformanceNative(session, ncsn, businessUnit, loginId);
+        return ncRecord;
+    }
+
+    public Nonconform getNonconformanceNative(Session session, long ncsn, String businessUnit, String loginId) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(
+                " SELECT * FROM NONCONFORM  " +
+                        " WHERE NCSN = :ncsn  AND BUSINESS_UNIT = :businessUnit "
+        );
+        String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", loginId, businessUnit, true);
+        sql.append(cond);
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(Nonconform.class);
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("businessUnit", businessUnit);
+        Nonconform ncRecord = (Nonconform)query.uniqueResult();
+        return ncRecord;
+    }
+
     public long saveNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
         long ncsn = writeNonconformance(aNonconformance, true);
         return ncsn;
@@ -358,7 +386,7 @@ public class NonconformanceDAO extends BaseDAO {
     public void updateNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
         writeNonconformance(aNonconformance, false);
     }
-    
+
     private long writeNonconformance(Nonconform aNonconformance, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         ZNextId zNextIdNonconform = null;
 
@@ -1868,13 +1896,15 @@ public class NonconformanceDAO extends BaseDAO {
         return pwadmins;
     }
 
-    
     public void mrbUpload(Nonconform aNonconformance, String holdStatus, String masterBusinessUnit) throws Exception {
+        mrbUpload(aNonconformance,holdStatus,masterBusinessUnit,null);
+    }
+    public void mrbUpload(Nonconform aNonconformance, String holdStatus, String masterBusinessUnit, String outboundType) throws Exception {
         if(isNull(aNonconformance.getWorkOrder()) || aNonconformance.getWorkOrder().isEmpty()) {
             return;
         }
 
-        long transId = updateGHostTrans(aNonconformance, holdStatus);
+        long transId = updateGHostTrans(aNonconformance, holdStatus,outboundType);
         updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit);
     }
 
@@ -1961,8 +1991,7 @@ public class NonconformanceDAO extends BaseDAO {
         return new NcApprovalResultListDTO();
     }
 
-    
-    private long updateGHostTrans(Nonconform aNonconformance, String holdStatus) throws SQLException {
+    private long updateGHostTrans(Nonconform aNonconformance, String holdStatus, String outboundType) throws SQLException {
         String QtySubSelect = "(SELECT COALESCE(SUM(LINE_QTY), 0) as %s FROM NCLINE_D WHERE NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT "
                 + " and exists (select 1 from G_DISP_CODES where NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE and G_DISP_CODES.MRP_DIS_CODE = '%s')), ";
 
@@ -1974,6 +2003,7 @@ public class NonconformanceDAO extends BaseDAO {
         String opControlInspection = "F";
         String opControlManufacturing = "F";
         String opControlOsp = "F";
+        String mrpTypeForTimeZoneConversion = null;
 
         if(!isNull(steps)) {
             if(!isNull(steps.getHostOrganization()) && !steps.getHostOrganization().isEmpty()) {
@@ -1991,6 +2021,12 @@ public class NonconformanceDAO extends BaseDAO {
             if(!isNull(steps.getOpControlOsp()) && !steps.getOpControlOsp().isEmpty()) {
                 opControlOsp = steps.getOpControlOsp();
             }
+
+            mrpTypeForTimeZoneConversion = steps.getHostMrpType();
+        }
+        String timeZoneId = null;
+        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
+            timeZoneId = interfaceDAO.getTimeZoneFromInterfaceProfile(aNonconformance.getBusinessUnit(), session);
         }
 
         StringBuilder sql = new StringBuilder(2048);
@@ -2006,11 +2042,15 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP, ");
         sql.append(" HOLD_STATUS, DATE_MODIFIED)");
         sql.append(" VALUES (:MODULE_CODE, :QA_ORDER_NUMBER, :NCSN, :NC_SUMMARY, ");
-        sql.append(String.format(QtySubSelect, "QTY_ACCEPTED", "A"));
-        sql.append(String.format(QtySubSelect, "QTY_REJECTED", "R"));
-        sql.append(String.format(QtySubSelect, "QTY_SCRAP", "S"));
-        sql.append(String.format(QtySubSelect, "QTY_MRB", "M"));
-        sql.append(String.format(QtySubSelect, "QTY_DESTROYED", "D"));
+        if ("N".equals(outboundType)) {
+            sql.append("0,0,0,:QTY_MRB,0,");
+        } else {
+            sql.append(String.format(QtySubSelect, "QTY_ACCEPTED", "A"));
+            sql.append(String.format(QtySubSelect, "QTY_REJECTED", "R"));
+            sql.append(String.format(QtySubSelect, "QTY_SCRAP", "S"));
+            sql.append(String.format(QtySubSelect, "QTY_MRB", "M"));
+            sql.append(String.format(QtySubSelect, "QTY_DESTROYED", "D"));
+        }
         if(aNonconformance.getNcDateCls() != null) {
             sql.append(" :DATE_COMPLETED, ");
         }
@@ -2027,8 +2067,17 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("QA_ORDER_NUMBER", aNonconformance.getWorkOrder());
         query.setParameter("NCSN", aNonconformance.getNcsn());
         query.setParameter("NC_SUMMARY", aNonconformance.getNcSummary());
+        if ("N".equals(outboundType)) {
+            query.setParameter("QTY_MRB", aNonconformance.getNcQtyNc());
+        }
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        Date ncDateCls = aNonconformance.getNcDateCls();
+        if (!StringHelper.isNullorEmpty(timeZoneId)) {
+            ncDateCls = dateUtils.convertToBuTimeZone(ncDateCls, timeZoneId);
+            currentDate = dateUtils.convertToBuTimeZone(currentDate, timeZoneId);
+        }
         if(aNonconformance.getNcDateCls() != null) {
-            query.setParameter("DATE_COMPLETED", aNonconformance.getNcDateCls());
+            query.setParameter("DATE_COMPLETED", ncDateCls);
         }
         query.setParameter("LOCATION", aNonconformance.getNcLocation() == null ? "" : aNonconformance.getNcLocation());
         query.setParameter("TRANSTAT", "R");
@@ -2093,7 +2142,6 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("OP_CONTROL_MANUFACTURING", opControlManufacturing);
         query.setParameter("OP_CONTROL_OSP", opControlOsp);
         query.setParameter("HOLD_STATUS", holdStatus);  //JPC 12/27/15
-        Date currentDate = dateUtils.getCurrentUTCDate();
         query.setParameter("DATE_MODIFIED", currentDate);  //JPC 12/27/15
 
         query.executeUpdate();
@@ -2105,10 +2153,15 @@ public class NonconformanceDAO extends BaseDAO {
     private void updateGHostTransDisp(Nonconform aNonconformance, long transId, String masterBusinessUnit) throws SQLException {
 
         Session session = sessionFactory.getCurrentSession();
-
+        GWorkOrderOperationSteps steps = getUploadSteps(session, aNonconformance);
         long recordCount;
         String TraceableSubSelect;
         String fromTable;
+
+        String timeZoneId = null;
+        if (steps != null && EnumTypes.MRP_TYPE.TIPQA.getValue().equals(steps.getHostMrpType())) {
+            timeZoneId = interfaceDAO.getTimeZoneFromInterfaceProfile(aNonconformance.getBusinessUnit(), session);
+        }
 
         //JPC Get the current status of the NC and use that to determine what table to query for serials
         if(aNonconformance.getNcStatus().equalsIgnoreCase("NEW")) {
@@ -2178,7 +2231,11 @@ public class NonconformanceDAO extends BaseDAO {
         }
         query.setParameter("QA_ORDER_NUMBER", aNonconformance.getWorkOrder());
         query.setParameter("NCNUMBER", aNonconformance.getNcnumber());
-        query.setParameter("DATE_MODIFIED", dateUtils.getCurrentSQLDate());  //JPC 12/27/15
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        if (!StringHelper.isNullorEmpty(timeZoneId)) {
+            currentDate = dateUtils.convertToBuTimeZone(currentDate, timeZoneId);
+        }
+        query.setParameter("DATE_MODIFIED", currentDate);  //JPC 12/27/15
         query.setParameter("G_HOST_TRANS_PK", gHostTransPk);  //JPC 12/27/15
 
         query.executeUpdate();
@@ -2188,13 +2245,21 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("select * ");  //HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP
-        sql.append(" from G_WORK_ORDER_OPERATION_STEPS ");
-        sql.append(" where WORK_ORDER = :WORK_ORDER ");
-        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
-        sql.append(" and OPERATION_CODE = :OPERATION_CODE ");
-        sql.append(" and STEP_ORDER = :STEP_ORDER ");
-        sql.append(" and STEP_ORDER_SUB = :STEP_ORDER_SUB ");
-        sql.append(" and ROUTE_REV = (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sql.append(" from G_WORK_ORDER_OPERATION_STEPS gwoos ");
+        sql.append(" where gwoos.WORK_ORDER = :WORK_ORDER ");
+        sql.append(" and gwoos.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" and gwoos.OPERATION_CODE = :OPERATION_CODE ");
+        sql.append(" and gwoos.STEP_ORDER = :STEP_ORDER ");
+        sql.append(" and gwoos.STEP_ORDER_SUB = :STEP_ORDER_SUB ");
+        sql.append(" and gwoos.STEP_SN in ( \n");
+        sql.append(" SELECT MAX(STEP_SN) \n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
+        sql.append(" WHERE gwoos2.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" AND gwoos2.STEP_ORDER = gwoos.STEP_ORDER \n");
+        sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
+        sql.append(" AND gwoos2.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
+        sql.append(" AND gwoos2.ROUTE_REV  <= (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+        sql.append(" GROUP BY GROUP_ID) \n");
 
         SQLQuery query = session.createSQLQuery(sql.toString());
 
@@ -6041,7 +6106,7 @@ public class NonconformanceDAO extends BaseDAO {
 
     public List<NcWorkflowHoldSerialsDTO> getNcWorkFlowHoldSerials(String operationCode, Long stepOrder, Long stepOrderSub,
                                                                    List<String> serialList, List<String> ncStatusList,
-                                                                   List<String> businessUnitList, String moduleType) {
+                                                                   List<String> businessUnitList, String moduleType, String partNumber) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT \n");
         sql.append("	nsm.SN, \n");
@@ -6059,45 +6124,55 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("FROM \n");
         sql.append("	NONCONFORM non \n");
         sql.append("LEFT JOIN NC_SERIAL_MASTER nsm ON \n");
-        sql.append("	nsm.NCSN = non.NCSN \n");
+        sql.append("	nsm.NCSN = non.NCSN AND nsm.BUSINESS_UNIT = non.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN NC_TYPE_HIST nct ON \n");
-        sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV \n");
+        sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV AND nct.BUSINESS_UNIT = non.BUSINESS_UNIT \n");
         sql.append("WHERE \n");
         if (!isNull(serialList) && serialList.size() > 0) {
-            sql.append("	nsm.SN IN :serialList \n");
+            sql.append("	nsm.SN IN ( :serialList ) \n");
         } else {
             sql.append("    1 = 0 \n");
         }
         sql.append("	AND nct.ENABLE_NC_HOLD = 'T' \n");
-        sql.append("	AND (nct.ACTIVATE_NCA = 'F' OR non.NC_STATUS <> 'WCA') \n");
-
-        if ("SFE".equals(moduleType)) {
-            sql.append("    AND ( \n");
-            sql.append("	      (non.OPERATION_CODE = :operationCode \n");
-            sql.append("	      AND non.STEP_ORDER = :stepOrder \n");
-            sql.append("	      AND non.STEP_ORDER_SUB = :stepOrderSub) \n");
-            sql.append("         OR \n");
-            sql.append("	      (non.HOLD_OPERATION_CODE = :operationCode \n");
-            sql.append("	      AND non.HOLD_STEP_ORDER <= :stepOrder \n");
-            sql.append("	      AND non.HOLD_STEP_ORDER_SUB <= :stepOrderSub) \n");
-            sql.append("        ) \n");
+        sql.append("	AND (nct.MOVE_CCA_TO_CLS = 'F' OR non.NC_STATUS <> 'WCA') \n");
+        if(!StringHelper.isNullorEmpty(partNumber)) {
+            sql.append("	AND non.NC_PN = :partNumber \n");
         }
+
+        sql.append("    AND ( \n");
+        if (isNull(stepOrder)) {
+            sql.append("	      (non.STEP_ORDER is null \n");
+        } else {
+            sql.append("	      (non.STEP_ORDER = :stepOrder \n");
+        }
+        if (isNull(stepOrderSub)) {
+            sql.append("	      AND non.STEP_ORDER_SUB is null) \n");
+        } else {
+            sql.append("	      AND non.STEP_ORDER_SUB <= :stepOrderSub) \n");
+        }
+        if (!isNull(stepOrder)) {
+            sql.append("         OR \n");
+            sql.append("	      (non.HOLD_STEP_ORDER < :stepOrder) \n");
+        }
+        sql.append("        ) \n");
+
         if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
-            sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
+            sql.append("	AND non.NC_STATUS NOT IN ( :ncStatusList ) \n");
         } else {
             sql.append("    AND 1 = 0 \n");
         }
         if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
-            sql.append("	AND nsm.BUSINESS_UNIT IN :businessUnitList \n");
+            sql.append("	AND nsm.BUSINESS_UNIT IN ( :businessUnitList ) \n");
         } else {
             sql.append("    AND 1 = 0 \n");
         }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        if ("SFE".equals(moduleType)) {
-            query.setParameter("operationCode", operationCode);
+        if (!isNull(stepOrder)) {
             query.setParameter("stepOrder", stepOrder);
+        }
+        if (!isNull(stepOrderSub)) {
             query.setParameter("stepOrderSub", stepOrderSub);
         }
         if (!isNull(serialList) && serialList.size() > 0) {
@@ -6108,6 +6183,9 @@ public class NonconformanceDAO extends BaseDAO {
         }
         if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
             query.setParameterList("businessUnitList", businessUnitList);
+        }
+        if(!StringHelper.isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
         }
 
         List<Object[]> queryResult = query.list();
@@ -6297,6 +6375,96 @@ public class NonconformanceDAO extends BaseDAO {
         List<NCLetterDTO> response = new ArrayList();
         for (Object[] queryResponse : queryResponseList) {
             response.add(new NCLetterDTO(queryResponse));
+        }
+        return response;
+    }
+    public List<NcSerialList> getNcSerialList(String busUnit, String partNumber, List<String> serialNumberList){
+        StringBuilder sql = new StringBuilder(512);
+
+
+        sql.append("SELECT \n");
+        sql.append("NONCONFORM.NCNUMBER, \n");
+        sql.append("NONCONFORM.NC_PN, \n");
+        sql.append("NONCONFORM.NC_STATUS, \n");
+        sql.append("NC_SERIAL_MASTER.SN, \n");
+        sql.append("NONCONFORM.NC_DATE_CREAT \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("INNER JOIN NC_SERIAL_MASTER ON (NONCONFORM.NCSN = NC_SERIAL_MASTER.NCSN) ");
+        sql.append("AND (NONCONFORM.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT) \n");
+
+        sql.append("WHERE NONCONFORM.BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
+        sql.append("AND (NC_SERIAL_MASTER.SN IN (:serialNumberList)) \n");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("busUnit", busUnit);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("serialNumberList", serialNumberList);
+        List<Object[]> queryResponse = query.list();
+        List<NcSerialList> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            NcSerialList dto = new NcSerialList();
+            dto.setNcnumber((String) item[0]);
+            dto.setNcPn((String) item[1]);
+            dto.setNcStatus((String) item[2]);
+            dto.setSn((String) item[3]);
+            dto.setNcDateCreat((Date) item[4]);
+
+            response.add(dto);
+        }
+        return response;
+    }
+
+    public List<Nonconform> getNonconformListByWorkorder(List<String> businessUnits, String workOrder, String partNumber, long stepOrder) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncPn", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+
+        return queryList(Nonconform.class, conditions, session);
+    }
+    public List<NcSerialList> getNcSerialList(List<String> busUnitList, String partNumber, String serialNumber){
+        StringBuilder sql = new StringBuilder(512);
+
+        sql.append("SELECT \n");
+        sql.append("NONCONFORM.NCSN, \n");
+        sql.append("NONCONFORM.NC_PN, \n");
+        sql.append("NONCONFORM.NC_STATUS, \n");
+        sql.append("NC_SERIAL_MASTER.SN, \n");
+        sql.append("NONCONFORM.NC_DATE_CREAT \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("INNER JOIN NC_SERIAL_MASTER ON (NONCONFORM.NCSN = NC_SERIAL_MASTER.NCSN) ");
+        sql.append("AND (NONCONFORM.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT) \n");
+
+        sql.append("WHERE NONCONFORM.BUSINESS_UNIT IN :busUnitList \n");
+        if (!StringHelper.isNullorEmpty(partNumber)) {
+            sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
+        }
+        sql.append("AND (NC_SERIAL_MASTER.SN = :serialNumber) \n");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("busUnitList", busUnitList);
+        if (!StringHelper.isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        query.setParameter("serialNumber", serialNumber);
+        List<Object[]> queryResponse = query.list();
+        List<NcSerialList> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            NcSerialList dto = new NcSerialList();
+            dto.setNcsn(((Number) item[0]).longValue());
+            dto.setNcPn((String) item[1]);
+            dto.setNcStatus((String) item[2]);
+            dto.setSn((String) item[3]);
+            dto.setNcDateCreat((Date) item[4]);
+            response.add(dto);
         }
         return response;
     }

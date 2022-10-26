@@ -1,4 +1,4 @@
-// LINT_TAG 86F5D63FB44725DA1B6A07F324074FC517B2361C9BE42369CA7B2BE2237CCE4E
+// LINT_TAG C85B7B1C8EA253FFE8AAAA45F70C5A507A900D881BB3A54D89CAE3698247E1DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -31,8 +33,8 @@ public class TcmInventoryMassUpdateRespObj {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     private Date shelfLifeExpirationDate;
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private Long remainingRoomMinutes;
     private Long requalificationPerformed;

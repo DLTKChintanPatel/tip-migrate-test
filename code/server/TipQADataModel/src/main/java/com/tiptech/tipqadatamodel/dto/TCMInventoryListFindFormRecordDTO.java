@@ -1,4 +1,4 @@
-// LINT_TAG 396FCF1CCE8A79AB8EF3A53804A1669A215E5CEC399C53C56E0EFCCC149AC910
+// LINT_TAG 6413B31A93C40FDE8CD07BBC2E887CE20C8E60B31BDF0606A1EF52CF56BD51CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 
 public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
@@ -19,8 +21,8 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
     private String toolNum;
     private String inventoryStatus;
     private String poNumber;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String workOrder;
     private String receiverNumber;
@@ -28,10 +30,11 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private Long remainingRoomMinutes;
+    private String status;
 
     public TCMInventoryListFindFormRecordDTO() {
     }
@@ -148,5 +151,13 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
 
     public void setRemainingRoomMinutes(Long remainingRoomMinutes) {
         this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

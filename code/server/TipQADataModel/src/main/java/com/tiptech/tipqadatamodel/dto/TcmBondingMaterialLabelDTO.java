@@ -1,12 +1,13 @@
-// LINT_TAG 35A213296E4DD65ED041962DC3B87012ECCA38C27BDADDA7E0A757E514C5FE5E
+// LINT_TAG 904DAD4B039588A40089AAFF8B7071DFC5ED7646028A5B22A2C3A3D70B185F88
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
-import java.math.BigDecimal;
-import java.util.Date;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.util.Date;
 
 @Getter
 @Setter
@@ -48,6 +49,19 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     private String concatenatedSupplierSiteCode;
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date expirationTime;
+    private String workOrder;
+    
+    private String poNumber;
+    private String receiverNumber;
+    @JsonDeserialize(using = UnixDateDeserializer.class)
+    private Date dateOfManufacture;
+    private Date dateOfReceipt;
+    private BigDecimal poLineNumber;
+    private BigDecimal roomLifeMinutes;
+    private BigDecimal materialHandlingMinutes;
+    private BigDecimal transactionSN;
+    private BigDecimal commentMtsn;
+    private String locationCode;
 
     public TcmBondingMaterialLabelDTO() {
     }
@@ -73,5 +87,16 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.roomTemperatureExpirationDate = (Date) element[i++];
         this.preReleaseNumber = (String) element[i++];
         this.remainingRoomMinutes = (BigDecimal) element[i++];
+        this.workOrder = (String) element[i++];
+        this.poNumber = (String) element[i++];
+        this.poLineNumber = (BigDecimal) element[i++];
+        this.receiverNumber = (String) element[i++];
+        this.dateOfManufacture = (Date) element[i++];
+        this.dateOfReceipt = (Date) element[i++];
+        this.roomLifeMinutes = (BigDecimal) element[i++];
+        this.materialHandlingMinutes = (BigDecimal) element[i++];
+        this.locationCode = (String) element[i++];
+        this.transactionSN = (BigDecimal) element[i++];
+        this.commentMtsn = (BigDecimal) element[i++];
     }
 }

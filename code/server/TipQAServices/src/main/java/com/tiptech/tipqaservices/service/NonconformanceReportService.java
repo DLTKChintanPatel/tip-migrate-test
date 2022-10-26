@@ -1,4 +1,4 @@
-// LINT_TAG 4507624A53417C7D724B1C94CAAF44E5006789304F70EF34F29A8C35A0C6D27
+// LINT_TAG D35E068110C07407891209CAD7DD24935DBE472E40A964FD6B03000B67C5EC5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
@@ -29,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -92,6 +94,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -105,6 +108,9 @@ import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.CSVField;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmRepository;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -248,6 +254,12 @@ public class NonconformanceReportService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGrpDao;
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -405,13 +417,15 @@ public class NonconformanceReportService {
         if("N".equals(ncProcessReport.getNcRptIntExt()) && ncRecord.getNcSupplier() != null) {
             supplierData = new ArrayList<>();
             GVendorSites siteDB = null;
-            GVendor vendor = gVendorDAO.getGVendor(session, ncRecord.getNcSupplier(), ncRecord.getBusinessUnit());
-            if(ncRecord.getSiteCode() != null) {
-                siteDB = gVendorSitesDAO.getVendorDetails(session, ncRecord.getBusinessUnit(), ncRecord.getSiteCode(), ncRecord.getNcSupplier());
-            } else {
-                List<GVendorSites> siteDBList = gVendorSitesDAO.getVendorSiteDetails(session, ncRecord.getBusinessUnit(), ncRecord.getNcSupplier(), "T");
-                if(siteDBList != null && !siteDBList.isEmpty()) {
-                    siteDB = siteDBList.get(0);
+            GVendor vendor = gVendorDAO.getGVendor(session, ncRecord.getNcSupplier(), buList);
+            if(!isNull(vendor)) {
+                if (!isNullorEmpty(ncRecord.getSiteCode())) {
+                    siteDB = gVendorSitesDAO.getVendorDetails(session, vendor.getBusinessUnit(), ncRecord.getSiteCode(), ncRecord.getNcSupplier());
+                } else {
+                    List<GVendorSites> siteDBList = gVendorSitesDAO.getVendorSiteDetails(session, vendor.getBusinessUnit(), ncRecord.getNcSupplier(), "T");
+                    if (siteDBList != null && !siteDBList.isEmpty()) {
+                        siteDB = siteDBList.get(0);
+                    }
                 }
             }
             if(siteDB != null && vendor != null) {
@@ -564,7 +578,7 @@ public class NonconformanceReportService {
         
         //NC Task Plan Data        
         ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
-        fillTaskPlanData(ncTaskPlanData, ncRecord);
+        fillTaskPlanData(ncTaskPlanData, ncRecord, "T".equals(ncProcessReport.getPrintTaskPlanEnd()) ? attachmentList : new ArrayList<>());
         JRBeanCollectionDataSource ncTaskPlanDataSource = !ncTaskPlanData.isEmpty() ? new JRBeanCollectionDataSource(ncTaskPlanData) : null;
 
         // get NcHoldRel
@@ -590,14 +604,12 @@ public class NonconformanceReportService {
         if("N".equals(ncProcessReport.getNcRptIntExt()) && !isNullorEmpty(ncRecord.getNcSupplier())){
             parameters.put("supplierName", ncRecord.getNcSupplier());
             if(!isNullorEmpty(ncRecord.getSiteCode())){
-                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, ncRecord.getBusinessUnit(), ncRecord.getNcSupplier(), ncRecord.getSiteCode());
+                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, buList, ncRecord.getNcSupplier(), ncRecord.getSiteCode(), true);
                 parameters.put("supplierAddress", site.getAdd1());
                 parameters.put("supplierState", site.getCity() + ", " + site.getState() + " " + site.getZip()); 
             } 
         }
-//        parameters.put("assignedToName", "Niraj Patel");
         parameters.put("initiatedBy", ncRecord.getNcInspector());
-//        parameters.put("initiatedByName", "Niraj Patel");
         parameters.put("status", getConvertedNcStatus(ncRecord.getNcStatus()));
         parameters.put("businessUnit", ncRecord.getBusinessUnit());
         parameters.put("ncQty", ncRecord.getNcQtyNc());
@@ -748,7 +760,7 @@ public class NonconformanceReportService {
         
         //NC Task Plan Data        
         ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
-        fillTaskPlanData(ncTaskPlanData, ncRecord);
+        fillTaskPlanData(ncTaskPlanData, ncRecord, new ArrayList<>());
         JRBeanCollectionDataSource ncTaskPlanDataSource = new JRBeanCollectionDataSource(ncTaskPlanData);
         
         Map parameters = new HashMap();
@@ -1544,7 +1556,7 @@ public class NonconformanceReportService {
         }
     }
     
-    private void fillTaskPlanData(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord) throws SQLException {  //NOPMD
+    private void fillTaskPlanData(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord, List<Long> attachmentList) throws SQLException {  //NOPMD
         List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), null, null);
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         Collections.sort(ncTaskPlansFromDb, new Comparator() {
@@ -1584,9 +1596,11 @@ public class NonconformanceReportService {
             // attachments1
             if(!isNull(ncTaskPlan.getAttachGrpResult()) && (ncTaskPlan.getAttachGrpResult() > 0)){
                 row.setResultsAttachmentsNames(reportService.getAttachmentFileNameList(ncTaskPlan.getAttachGrpResult(), ncTaskPlan.getBusinessUnit(), "A","NC"));
+                attachmentList.add(ncTaskPlan.getAttachGrpResult());
             }
             if(!isNull(ncTaskPlan.getAttachGrpTaskPlan()) && (ncTaskPlan.getAttachGrpTaskPlan() > 0)){
                 row.setInstructionAttachmentsNames(reportService.getAttachmentFileNameList(ncTaskPlan.getAttachGrpTaskPlan(), ncTaskPlan.getBusinessUnit(), "A","NC"));
+                attachmentList.add(ncTaskPlan.getAttachGrpTaskPlan());
             }
             //row.setInstructionAttachmentsNames(attachments);
             //row.setResultsAttachmentsNames(attachments);
@@ -2487,21 +2501,35 @@ public class NonconformanceReportService {
             
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
-                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
-                
-                    tempRequest.setAtSn(response.getAtSn());
-                    tempRequest.setAtRev(response.getAtRev());
-                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+                    if (response.getDmsn() != null && response.getDmsn() > 0) {
+                        populateAttachmentForDmLinkDoc(responseList, response);
+                    } else {
+                        AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
 
-                    tempRequest.setModuleType(aRequest.getModuleType());
-                    tempRequest.setrStatus(aRequest.getrStatus());
-                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                        tempRequest.setAtSn(response.getAtSn());
+                        tempRequest.setAtRev(response.getAtRev());
+                        tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+                        tempRequest.setBusinessUnit(response.getBusinessUnit());
+
+                        tempRequest.setModuleType(aRequest.getModuleType());
+                        tempRequest.setrStatus(aRequest.getrStatus());
+                        responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                    }
                 }
-                
             } 
         }        
         return responseList;
+    }
+
+    public void populateAttachmentForDmLinkDoc(List <AttachmentResponseDTO> responseList, AttachmentResponseDTO response) throws SQLException {
+        DmDocument doc = dmDocumentDAO.getDmDocument(response.getDmsnBusinessUnit(), response.getDmsn());
+        if (doc.getDmrsn() > 0) {
+            DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
+            if (rep != null && rep.getDocument() != null) {
+                response.setAttachment(rep.getDocument());
+                responseList.add(response);
+            }
+        }
     }
 
     private List<DataSegmentForReportDTO> fillDataSegmentData(List<CustomElementDTO> customElements, List<NcCustomData> customElementsData, List <Long> attachmentList) throws SQLException {
@@ -2650,7 +2678,6 @@ public class NonconformanceReportService {
 
     private NcProcessreportHeaderContentDTO getHeaderContents(Nonconform ncRecord) {//NOPMD
         NcProcessreportHeaderContentDTO headerContent = new NcProcessreportHeaderContentDTO();
-
         if(!isNullorEmpty(ncRecord.getNcnumber())){
             headerContent.setNcNumber(ncRecord.getNcnumber());
         }
@@ -2665,11 +2692,44 @@ public class NonconformanceReportService {
         }
         if(!isNullorEmpty(ncRecord.getNcWhoResp())){
             headerContent.setNcWhoResp(ncRecord.getNcWhoResp());
+            List<String> buList = new ArrayList<>(Arrays.asList(ncRecord.getBusinessUnit()));
+            headerContent.setNcWhoRespName(getFullNameOfAssignedTo(ncRecord.getNcWhoResp(), buList));
         }
         if(!isNullorEmpty(ncRecord.getNcInspector())){
             headerContent.setNcInspector(ncRecord.getNcInspector());
+            AcIds inspector = accessConterolDAO.getLoginId(ncRecord.getNcInspector());
+            String inspectorName = "";
+            if(!isNullorEmpty(inspector.getFirstname())) {
+                inspectorName += inspector.getFirstname();
+            }
+            if(!isNullorEmpty(inspector.getLastname())) {
+                inspectorName += " " + inspector.getLastname();
+            }
+            headerContent.setNcWhoInspName(inspectorName);
+        }
+        if(!isNullorEmpty(ncRecord.getBusinessUnit())) {
+            headerContent.setBusinessUnit(ncRecord.getBusinessUnit());
         }
         return headerContent;
+    }
+
+    public String getFullNameOfAssignedTo(String assignedTo, List<String> buList) {
+        String authorName = "";
+        if(TipUtils.isApprovalGroup(assignedTo)) {
+            GApprGroups gApprGrp = gApprovalGrpDao.getGApprovalGroups(buList,assignedTo,"");
+            if(gApprGrp != null) {
+                authorName = gApprGrp.getGroupName();
+            }
+        } else {
+            AcIds author = accessConterolDAO.getLoginId(assignedTo);
+            if(author != null && !isNullorEmpty(author.getFirstname())){
+                authorName += author.getFirstname();
+            }
+            if( author != null && !isNullorEmpty(author.getLastname())) {
+                authorName += " " + author.getLastname();
+            }
+        }
+        return authorName;
     }
 
     public ReportResponseDTO generateNcDfctCsv(String fileName, NcDfctCSVGenerateRequestDTO req){

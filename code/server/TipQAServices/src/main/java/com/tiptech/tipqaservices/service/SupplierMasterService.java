@@ -1,4 +1,4 @@
-// LINT_TAG 639BB815E85FBADE2050CAE7353FAF45D07B773F55BE0337BBE266D5B9E2E317
+// LINT_TAG 55556E696D3A97E19AF1B692DE2DEBD01D7CA3E23ED473EE6FE985A21232A68C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMRepositoryDAO;
@@ -37,6 +39,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ZNextIdDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
@@ -637,7 +640,6 @@ public class SupplierMasterService {
 
     public SmCreateOrUpdateResponseDTO createOrUpdate ( SmCreateOrUpdateRequestDTO request ) throws Exception {
         SmCreateOrUpdateResponseDTO response = new SmCreateOrUpdateResponseDTO();
-
         boolean isSuccess = false;
         boolean canSave = false;
 
@@ -683,22 +685,12 @@ public class SupplierMasterService {
             canSave = true;
         }
 
-        if(!request.isAcceptWarning() && !isNull(srSetup) && !(ValidationType.Off.equals(ValidationType.fromString(srSetup.getVendorTypeValidate())))) {
-            ValidationType supplierTypeValidationType = ValidationType.fromString(srSetup.getVendorTypeValidate());
-            ResultAndMessage supplierTypeResultAndMessage = validationService.validateSupplierType(request.getVType(),
-                    request.getBusinessUnit(),
-                    supplierTypeValidationType);
-            boolean isSupplierTypeValid = supplierTypeResultAndMessage.isIsSuccessful();
-            if(!isSupplierTypeValid) {
-                if(supplierTypeResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")) {
-                    response.setMessage("INVALID_SUPPLIER_TYPE");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                } else {
-                    response.setMessage("DO_YOU_WISH_TO_CONTINUE_WITH_INVALID_SUPPLIER_TYPE");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                }
-                return response;
-            }
+        String errorMsg = validateSupplierMasterRecord(request, srSetup);
+        if (!isNullorEmpty(errorMsg)) {
+            response.setMessage(errorMsg);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setValidationFailed(true);
+            return response;
         }
 
         if ( ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) ) && isNullorEmpty( response.getMessage() ) ) {
@@ -731,7 +723,7 @@ public class SupplierMasterService {
         response.setIsSuccess( isSuccess );
         return response;
     }
-    
+
     public void updateCategoryUicRanks(GVendor smRecord, GVendor originalSmRecord) throws SQLException {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -842,7 +834,7 @@ public class SupplierMasterService {
 
     public SiteDetailsResultDTO getSiteDetails ( SiteDetailsRequestDTO req ) {
 
-        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode() );
+        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), true );
         List<GVendorSites> tempList = gVendorSitesDAO.getVendorSiteList( req.getSupplierNumber(), req.getBusinessUnit(), "A", null, userInfo.getDefaultSiteCode());
         if ( tempList.size() == 1 ) {
             temp.setIsOnlySiteCode( true );
@@ -1447,23 +1439,14 @@ public class SupplierMasterService {
         // get appropriate site
         String name;
         SupplierContactDTO contact;
-        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplier(), req.getSiteCode() );
-        if ( temp == null ) {
-            // are we site code managed?
-            GBusinessUnit gbu = businessUnitDao.getGBusinessUnit( req.getBusinessUnit() );
-            String sCode = req.getSiteCode();
-            if ( gbu != null && "F".equals( gbu.getActivateSupplierBySiteCode() ) ) {
-                sCode = gbu.getDefaultSiteCode();
-                temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplier(), sCode );
-            }
-        }
+        SiteDetailsResultDTO temp = getSiteDetails( req.getBusinessUnit(), req.getSupplier(), req.getSiteCode() );
         if ( temp != null ) {
-            if ( temp.getDefaultInternalContact1() != null ) {
+            if ( !isNullorEmpty(temp.getDefaultInternalContact1()) ) {
                 name = utilService.loginOrGroup( temp.getDefaultInternalContact1(), req.getBusinessUnit() );
                 contact = new SupplierContactDTO( temp.getDefaultInternalContact1(), name );
                 response.getContactList().add( contact );
             }
-            if ( temp.getDefaultInternalContact2() != null ) {
+            if ( !isNullorEmpty(temp.getDefaultInternalContact2()) ) {
                 name = utilService.loginOrGroup( temp.getDefaultInternalContact2(), req.getBusinessUnit() );
                 contact = new SupplierContactDTO( temp.getDefaultInternalContact2(), name );
                 response.getContactList().add( contact );
@@ -1493,6 +1476,68 @@ public class SupplierMasterService {
             }
         }
 
+        return response;
+    }
+
+    public SiteDetailsResultDTO getSiteDetails(String bu, String supplier, String siteCode) {
+        GBusinessUnit gbu = businessUnitDao.getGBusinessUnit( bu );
+        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( bu, supplier, siteCode, true );
+        if (temp == null || (gbu != null && "F".equals(gbu.getActivateSupplierBySiteCode()))) {
+            // are we site code managed?
+            String sCode = siteCode;
+            sCode = gbu.getDefaultSiteCode();
+            boolean isActivateSupplierBySiteCode = !"F".equals(gbu.getActivateSupplierBySiteCode());
+            temp = supplierMasterDAO.getSiteDetails(bu, supplier, sCode, isActivateSupplierBySiteCode);
+        }
+        return temp;
+    }
+
+    public SupplierDefaultContactResponseDTO getDefaultContactsWithNames ( SupplierDefaultContactRequestDTO req ) {
+        SupplierDefaultContactResponseDTO response = new SupplierDefaultContactResponseDTO();
+        // Get Site details
+        // get appropriate site
+        AcIds name;
+        SupplierContactDTO contact;
+        SiteDetailsResultDTO temp = getSiteDetails( req.getBusinessUnit(), req.getSupplier(), req.getSiteCode() );
+        if ( temp != null ) {
+            if ( !isNullorEmpty(temp.getDefaultInternalContact1()) ) {
+                name = utilService.loginDetails( temp.getDefaultInternalContact1(), req.getBusinessUnit() );
+                contact = new SupplierContactDTO( temp.getDefaultInternalContact1(), name.getFirstname(), name.getLastname() );
+                contact.setPrimary(true);
+                response.getContactList().add( contact );
+            }
+            if ( !isNullorEmpty(temp.getDefaultInternalContact2()) ) {
+                name = utilService.loginDetails( temp.getDefaultInternalContact2(), req.getBusinessUnit() );
+                contact = new SupplierContactDTO( temp.getDefaultInternalContact2(), name.getFirstname(), name.getLastname() );
+                contact.setPrimary(false);
+                response.getContactList().add( contact );
+            }
+        }
+        if ( response.getContactList().size() == 0 ) {
+            // no contacts on the site, go for the sr_category
+            // get supplier
+            GVendor sup = gVendorDAO.getGVendor( req.getSupplier(), req.getBusinessUnit() );
+            //
+            // get SR Category
+            SrSetup sset = null;
+            if ( sup != null ) {
+                sset = srSetupDAO.getActiveCategory( sup.getSrCategory(), req.getBusinessUnit() );
+            }
+            if ( sset != null ) {
+                if ( !isNullorEmpty(sset.getDefaultInternalContact1()) ) {
+                    name = utilService.loginDetails( sset.getDefaultInternalContact1(), req.getBusinessUnit() );
+                    contact = new SupplierContactDTO( sset.getDefaultInternalContact1(), name.getFirstname(), name.getLastname() );
+                    contact.setPrimary(true);
+                    response.getContactList().add( contact );
+                }
+                if ( !isNullorEmpty(sset.getDefaultInternalContact2()) ) {
+                    name = utilService.loginDetails( sset.getDefaultInternalContact2(), req.getBusinessUnit() );
+                    contact = new SupplierContactDTO( sset.getDefaultInternalContact2(), name.getFirstname(), name.getLastname() );
+                    contact.setPrimary(false);
+                    response.getContactList().add( contact );
+                }
+            }
+        }
         return response;
     }
 
@@ -2825,5 +2870,37 @@ public class SupplierMasterService {
 
     public VendorContactDTO getVendorContactInfo(VendorContactInfoRequestDTO req) {
         return getReportEmail(req.getSupplier(), req.getSiteCode(), req.getBusinessUnit(), req.getContactType());
+    }
+
+
+    private String validateSupplierMasterRecord(SmCreateOrUpdateRequestDTO request, SrSetup srSetup) throws JsonProcessingException {
+        Map<String, String> fails = new HashMap<>();
+        String businessUnit = request.getBusinessUnit();
+        boolean userAcceptAllWarning = request.isAcceptWarning();
+        ResultAndMessage resultPair;
+        ValidationType validationType;
+
+        validationType = ValidationType.fromString(srSetup.getVendorTypeValidate());
+        resultPair = validationService.validateSupplierType(request.getVType(), request.getBusinessUnit(), validationType);
+        if (addThisFailure(resultPair, validationType, userAcceptAllWarning)) {
+            fails.put("supplierType", validationType.getText());
+        }
+
+        validationType = ValidationType.fromString(srSetup.getParentVNumberValidate());
+        resultPair = validationService.validateSupplier(request.getParentVNumber(), businessUnit, validationType);
+        if (addThisFailure(resultPair, validationType, userAcceptAllWarning)) {
+            fails.put("parentSupplierID", validationType.getText());
+        }
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        return !resultPair.isSuccessful && (validation != ValidationType.Lookup || !userAcceptedWarnings);
     }
 }

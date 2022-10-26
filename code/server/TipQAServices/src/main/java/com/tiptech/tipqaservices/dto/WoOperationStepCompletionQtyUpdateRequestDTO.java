@@ -1,4 +1,4 @@
-// LINT_TAG 738D43797676017617D0CBEDC90D7644CDF4790F2E3A64605EA733E4851B4E3F
+// LINT_TAG 4BCFA2F7159E45DD3646AFEF8D64AED5F451F51CB44EDBAF51F920D6E7A59884
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,8 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     private List<ImMaterialAllocation> allocationToCure;
     private boolean forceClose;
     private String groupNumber;
+    private long completionQty;
+    private long scrapQty;
     
     public WoOperationStepCompletionQtyUpdateRequestDTO() {
     }
@@ -138,5 +140,41 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     public void setGroupNumber(String groupNumber) {
         this.groupNumber = groupNumber;
     }
+    
+    public long getCompletionQty() {
+        return completionQty;
+    }
 
+    public void setCompletionQty(long completionQty) {
+        this.completionQty = completionQty;
+    }
+
+    public long getScrapQty() {
+        return scrapQty;
+    }
+
+    public void setScrapQty(long scrapQty) {
+        this.scrapQty = scrapQty;
+    }
+
+    @Override
+    public String toString() {
+        return "WoOperationStepCompletionQtyUpdateRequestDTO{" +
+                "currentWoOperationStep=" + currentWoOperationStep +
+                ", nextWoOperationStep=" + nextWoOperationStep +
+                ", workOrderOperationStep=" + workOrderOperationStep +
+                ", serializedWorkOrder=" + serializedWorkOrder +
+                ", serialNumbers=" + serialNumbers +
+                ", customElementsData=" + customElementsData +
+                ", routeRev=" + routeRev +
+                ", planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", batchNumber='" + batchNumber + '\'' +
+                ", allocationToCure=" + allocationToCure +
+                ", forceClose=" + forceClose +
+                ", groupNumber='" + groupNumber + '\'' +
+                ", completionQty ='" + completionQty + '\'' +
+                ", scrapQty ='" + scrapQty + '\'' +
+                '}';
+    }
 }

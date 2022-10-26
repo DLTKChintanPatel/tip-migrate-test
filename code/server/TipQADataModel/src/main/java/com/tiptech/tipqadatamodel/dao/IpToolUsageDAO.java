@@ -1,4 +1,4 @@
-// LINT_TAG 4FA883FFC1601BAABD149E9627810D244F3D1E6FF682666648324CD2EEDA4F3C
+// LINT_TAG 16E6E4CD97048790913E2656292CC1BA4A27586330165550727C8E7B4ADA8C6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,8 +91,22 @@ public class IpToolUsageDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", BusinessUnit));
         return (IpResultToolUsage) cr.uniqueResult();          
     }
-    
+
     public IpResultToolUsage saveTool(IpResultToolUsage ipResultToolUsage) throws Exception {
+        Session session = sessionFactory.openSession();
+        IpResultToolUsage response = null;
+        try {
+            response = saveTool(session, ipResultToolUsage);
+        } catch (Exception iae) {
+            Exception exception = new Exception(iae);
+            throw exception;
+        } finally {
+            session.close();
+        }
+        return response;
+    }
+    
+    public IpResultToolUsage saveTool(Session session, IpResultToolUsage ipResultToolUsage) throws Exception {
         ZNextId nextId = null;
         IpResultToolUsageHist ipResultToolUsageHist = new IpResultToolUsageHist();
         BeanUtils.copyProperties(ipResultToolUsageHist, ipResultToolUsage);
@@ -103,8 +117,7 @@ public class IpToolUsageDAO extends BaseDAO {
         }
         nextId = getNext("IP_RESULT_TOOL_USAGE_HIST", ipResultToolUsage.getBusinessUnit(), "USAGE_SN");
         ipResultToolUsageHist.setUsageSn(nextId.getNextId());
-        
-        Session session = sessionFactory.openSession();
+
         Transaction tx = session.beginTransaction();
         try {
             tx.setTimeout(1000);          
@@ -115,10 +128,8 @@ public class IpToolUsageDAO extends BaseDAO {
             
             ipResultToolUsage = getIpResultToolUsage(ipResultToolUsage.getUsageSn(), ipResultToolUsage.getBusinessUnit());  //return back record with PK.
             
-            session.close();
         } catch (Exception iae) {
             tx.rollback();
-            session.close();
             Exception exception = new Exception(iae);
             throw exception;
         }
@@ -144,5 +155,13 @@ public class IpToolUsageDAO extends BaseDAO {
                 throw exception;
             }
         }        
+    }
+
+    @Transactional
+    public List<IpResultToolUsageHist> getIpAssteRecordedHistList(Long ipsn, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(IpResultToolUsageHist.class, conditions);
     }
 }

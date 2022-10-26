@@ -1,4 +1,4 @@
-// LINT_TAG 52646825074E228E3F1AB3C47A98D96F52D6192E4A42E40F255A4DEE137477AB
+// LINT_TAG 8554C9E2B0A1EDD534C56348CB34C0050FCCEBA3A0CBF284B8249EEF2F0CCDD1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
@@ -26,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
@@ -218,6 +220,9 @@ public class AdvProductQualityService extends BaseDAO {
 
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private ProjectDAO projectDAO;
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
@@ -241,7 +246,7 @@ public class AdvProductQualityService extends BaseDAO {
 
         List<ApqListResultDTO> apqRecords = advProductQualityDAO.getApqList(null ,userInfo.getSuppliers(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, apqTypesToView, qOptions,
-                maxplus, 0, null, request.getShowTaskPlanningDetail(), request.getSupplierSiteCodeMap());
+                maxplus, 0, null, request.getShowTaskPlanningDetail(), request.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!apqRecords.isEmpty() && max > 0 && apqRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -669,6 +674,13 @@ public class AdvProductQualityService extends BaseDAO {
                     : itemDAO.getItemMaster(apqRecord.getApqPn(), businessUnitList, session);
             if (gItem != null) {
                 additionalInfoDTO.setPartDescription(gItem.getPartDesc());
+            }
+        }
+
+        if (!isNull(apqRecord.getApqProject())) {
+            GProject gProject = projectDAO.getProject(apqRecord.getApqProject(), businessUnitList);
+            if(gProject != null) {
+                additionalInfoDTO.setApqProjectDesc(gProject.getProjectDesc());
             }
         }
         return additionalInfoDTO;

@@ -1,4 +1,4 @@
-// LINT_TAG 8C7304562FE0847A31044266FF1E1DCCA5010C58E7FEEB1598C72C3F5AEB1754
+// LINT_TAG 8E39157A69EB25DC2D4EC0691907B61B9216B746190E50C74922B51D333CF607
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -79,6 +79,9 @@ public class TestInspectSaveService {
     
     @Autowired
     CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private UserInfo userInfo;
     
     public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
@@ -125,7 +128,7 @@ public class TestInspectSaveService {
             snProcDTO.setDateCode(component.getDateCode());
             snProcDTO.setLotCode(component.getLotCode());
             snProcDTO.setTraceCode(component.getTraceCode());
-            snProcDTO.setOperator(component.getOperatorResponsible());
+            snProcDTO.setOperator(userInfo.getLoginId());
 
             procResponse = snProcService.executeSnProc(snProcDTO, doOutbound, false);
             if (procResponse.isIsSuccess()) {
@@ -420,6 +423,7 @@ public class TestInspectSaveService {
              snTransSpecInstRel.setBusinessUnit(businessUnit);
              snTransSpecInstRel.setSpecInstSn(dto.getSpecInstSn());
              snTransSpecInstRel.setSpecInstRev(dto.getSpecInstRev());
+             snTransSpecInstRel.setOrgGusinessUnit(businessUnit);
              testInspectDAO.saveSnTransSpecInstRel(snTransSpecInstRel); 
         }
     }

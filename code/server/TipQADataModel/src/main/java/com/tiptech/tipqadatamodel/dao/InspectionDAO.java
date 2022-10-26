@@ -1,4 +1,4 @@
-// LINT_TAG A0994ABE6A78DFFA9432458AB95E3382F8E8818A193C8157E2FC4BC572479888
+// LINT_TAG E3D5B62753E552434F86D244FCC3B21882B9151F18A66A2983200EAFC1E5B0DD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.dto.IpTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.as9102DTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
@@ -509,20 +510,20 @@ public class InspectionDAO extends BaseDAO {
             }
         }
     }
+    
+    public long saveGHostTrans (Session session, GHostTrans gHostTrans) throws Exception {
+        saveGHostTransWithSession(session, gHostTrans);
+        return getGHostTransPk(session, gHostTrans);
+    }
+    
 
     public long saveGHostTrans ( GHostTrans gHostTrans ) throws Exception {
         Transaction tx = null;
-        ZNextId gHostTransNext = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
-            if ( gHostTrans.getTransId() == 0 ) {
-                gHostTransNext = getNext( "G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID" );
-                gHostTrans.setTransId( gHostTransNext.getNextId() );
-            }
-            gHostTrans.setDateModified( dateUtils.getCurrentUTCDate());
-            session.saveOrUpdate( gHostTrans );
+            saveGHostTransWithSession(session, gHostTrans);
             tx.commit();
         } catch ( Exception e ) {
             if ( tx != null ) {
@@ -534,6 +535,13 @@ public class InspectionDAO extends BaseDAO {
         }
         //Get gHostTransPK, from transId and businessUnit.  Used for populating child traceable records in GHostTransDisp. 
         session = sessionFactory.getCurrentSession();
+        return getGHostTransPk(session, gHostTrans);
+    }
+    
+    public long getGHostTransPk(Session session, GHostTrans gHostTrans) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria( GHostTrans.class );
         cr.add( Restrictions.eq( "transId", gHostTrans.getTransId() ) );
         cr.add( Restrictions.eq( "businessUnit", gHostTrans.getBusinessUnit() ) );
@@ -541,18 +549,22 @@ public class InspectionDAO extends BaseDAO {
         return gHostTrans.getGHostTransPk();
     }
 
+    public void saveGHostTransWithSession (Session session, GHostTrans gHostTrans ) throws Exception {
+        ZNextId gHostTransNext = null;
+        if ( gHostTrans.getTransId() == 0 ) {
+            gHostTransNext = getNext( "G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID" );
+            gHostTrans.setTransId( gHostTransNext.getNextId() );
+        }
+        session.saveOrUpdate( gHostTrans );
+    }
+
     public void saveGHostTransDisp ( GHostTransDisp gHostTransDisp ) throws Exception {
         Transaction tx = null;
-        ZNextId gHostTransDispNext = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
-            if ( gHostTransDisp.getTransId() == 0 ) {
-                gHostTransDispNext = getNext( "G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "TRANS_ID" );
-                gHostTransDisp.setTransId( gHostTransDispNext.getNextId() );
-            }
-            session.saveOrUpdate( gHostTransDisp );
+            saveGHostTransDisp(session, gHostTransDisp);
             tx.commit();
             session.close();
         } catch ( IllegalArgumentException e ) {
@@ -562,6 +574,15 @@ public class InspectionDAO extends BaseDAO {
             throw exception;
         }
 
+    }
+
+    public void saveGHostTransDisp (Session session, GHostTransDisp gHostTransDisp ) throws Exception {
+        ZNextId gHostTransDispNext = null;
+        if ( gHostTransDisp.getTransId() == 0 ) {
+            gHostTransDispNext = getNext( "G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "TRANS_ID" );
+            gHostTransDisp.setTransId( gHostTransDispNext.getNextId() );
+        }
+        session.saveOrUpdate( gHostTransDisp );
     }
     
     public void saveGHostReceiverStatus ( GHostReceiverStatus gHostReceiverStatus ) throws Exception {
@@ -996,7 +1017,8 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "IP_RECORD.SUPPLIER, \n" );
         sb.append( "IP_RECORD.ADDITIONAL_CHANGES, \n" );
         sb.append( "IP_RECORD.ORIG_LOT_QTY, \n" );
-        sb.append( "IP_RECORD.AUDIT_COMMENTS_MTSN " );
+        sb.append( "IP_RECORD.AUDIT_COMMENTS_MTSN, \n" );
+        sb.append( "G_PROJECT.PROJECT_DESC \n" );
         return;
     }
 
@@ -1103,9 +1125,10 @@ public class InspectionDAO extends BaseDAO {
         if (item[73] != null) {
             newRec.setAuditCommentsMtsn(((BigDecimal)item[73]).longValueExact());
         }
+        newRec.setProjectDesc((String) item[74]);
         List<CustomDataDTO> addFields = new ArrayList<>();
         if ( selects != null && selects.size() > 0 ) {
-            int i = 73;
+            int i = 74;
             for ( SelectDTO s : selects ) {
                 i++;
                 CustomDataDTO data = new CustomDataDTO();
@@ -1134,6 +1157,7 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( " LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( " LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( " WHERE IP_RECORD.IP_RECORD_PK = :iprecpk \n" );
         if(!isNull(customer) && !customer.isEmpty()) {
             sb.append( "   AND IP_RECORD.CUSTOMER_NUMBER = :customer \n");
@@ -1168,6 +1192,7 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
         sb.append( "AND IP_RECORD.R_STATUS = 'A' \n" );
         if ( StringUtils.isNotBlank( workOrder ) ) {
@@ -1235,6 +1260,7 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
         sb.append( "AND IP_RECORD.IPSN IN ( :ipsn ) \n" );
 
@@ -2301,26 +2327,28 @@ public class InspectionDAO extends BaseDAO {
         return ( ipTransactList.size() > 0 );
     }
 
-    public IpTransact getLastIpTransact ( List<String> buList, List<String> partList, String serialNum ) {
-        return getLastIpTransact( sessionFactory.getCurrentSession(), buList, partList, serialNum );
-    }
-
-    public IpTransact getLastIpTransact ( Session session, List<String> buList, List<String> partList, String serialNum ) {
+    public IpTransact getLastIpTransact ( Session session, List<String> buList, String partNumber, String serialNum , boolean allPartFilter) {
         StringBuilder sb = new StringBuilder( 256 );
 
-        List<String> partsWithQuote = new ArrayList<>();
-        for (String partNumber : partList) {
-            partsWithQuote.add("'" + partNumber +"'");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append("SELECT \n");
+        }else{
+            sb.append("SELECT TOP 1 \n");
         }
-
-        sb.append( "SELECT * \n" );
-        sb.append( "FROM IP_TRANSACT \n" );
-        sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) AND\n" );
-//        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
-        sb.append(getInClause("PART_NUMBER", partsWithQuote));
-        sb.append( "AND SERIAL_NUM = :serialNum \n" );
-        sb.append( "AND R_STATUS = 'A' \n" );
-        sb.append( "ORDER BY DATE_TRANSACT DESC \n" );
+        sb.append( " TRANS.* FROM IP_TRANSACT TRANS \n" );
+        if(allPartFilter) {
+            sb.append(getPartNumberInnerJoinSQL("TRANS.PART_NUMBER"));
+        }
+        sb.append( "WHERE TRANS.BUSINESS_UNIT IN ( :buList ) \n" );
+        sb.append( "AND TRANS.SERIAL_NUM = :serialNum \n" );
+        sb.append( "AND TRANS.R_STATUS = 'A' \n" );
+        if(!allPartFilter)  {
+            sb.append(" AND TRANS.PART_NUMBER = :partNumber \n");
+        }
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append(" AND ROWNUM = 1 \n");
+        }
+        sb.append( "ORDER BY TRANS.DATE_TRANSACT DESC \n" );
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( IpTransact.class );
@@ -2328,6 +2356,9 @@ public class InspectionDAO extends BaseDAO {
         query.setParameterList( "buList", buList );
 //        query.setParameterList( "partList", partList );
         query.setParameter( "serialNum", serialNum );
+        if(!allPartFilter) {
+            query.setParameter( "partNumber", partNumber );
+        }
 
         List<IpTransact> qlist = query.list();
         IpTransact response = null;
@@ -3155,7 +3186,8 @@ public class InspectionDAO extends BaseDAO {
         sql.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
         sql.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sql.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n" );
-         
+        sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
+
         for(String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append(" \n");

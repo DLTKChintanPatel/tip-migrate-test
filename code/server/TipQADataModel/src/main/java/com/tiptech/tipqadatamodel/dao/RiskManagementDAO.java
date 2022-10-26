@@ -1,4 +1,4 @@
-// LINT_TAG 94D6E1CE7850815C54666909F7F64046C0D40C00C2C7097C73C77DA6FDFEA12
+// LINT_TAG 41FB51D537AD5E5073554696217FFCC6149C8D446F553C3F8EFF5AD4F3440C2F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -52,11 +52,11 @@ public class RiskManagementDAO extends BaseDAO {
                                              List<String> buList, List<String> rskTypes, QueryOptionsDTO qOptions, int limit,
                                              long rsksn, List<Long> rsksnList) {
         return getRskList(session, suppliers, customer, businessUnit, buList, rskTypes, qOptions, limit, rsksn,
-                rsksnList, null);
+                rsksnList, null, "", false, false);
     }
     public List<RskListResultDTO> getRskList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> rskTypes, QueryOptionsDTO qOptions, int limit,
-                                             long rsksn, List<Long> rsksnList, Map<String, Set<String>> supplierSiteCodeMap) {
+                                             long rsksn, List<Long> rsksnList, Map<String, Set<String>> supplierSiteCodeMap, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
 
         List<RskListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
@@ -161,7 +161,8 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_LOW_COLOR, \n");
             sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_MED_COLOR, \n");
             sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_HIGH_COLOR, \n");
-            sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_EXTR_COLOR");
+            sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_EXTR_COLOR, \n");
+            sql.append("    G_PROJECT.PROJECT_DESC \n");
 
             // handle selection additions here
             // TODO: we are not handling custom data in query builder properly
@@ -193,6 +194,7 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (RSK_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RSK_RECORD.RSK_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
             sql.append("LEFT JOIN CORRECT ON RSK_TASK_PLAN.CANUMBER = CORRECT.CANUMBER AND RSK_TASK_PLAN.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RSK_RECORD.RSK_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
             sql.append("WHERE 1=1 \n");
             boolean getRecordWithOnlyRsksnCondition = rsksn != 0;
             if(getRecordWithOnlyRsksnCondition) {
@@ -208,9 +210,6 @@ public class RiskManagementDAO extends BaseDAO {
                 ) {
                     sql.append("AND (RSK_RECORD.RSK_STATUS <> 'VD') \n");
                 }
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    sql.append("AND (RSK_RECORD.RSK_SUPPLIER IN (:rskSupplier)) \n");
-                }
                 if (!isNull(customer) && !customer.isEmpty()) {
                     sql.append("AND (RSK_RECORD.CUSTOMER_NUMBER = :customer) \n");
                 }
@@ -223,7 +222,14 @@ public class RiskManagementDAO extends BaseDAO {
                 }
             }
             sql.append("AND (RSK_RECORD.BUSINESS_UNIT = :businessUnit) \n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RSK_RECORD", "RSK_SUPPLIER", "SITE_CODE"));
+            if(isSupplierRestricted) {
+                sql.append(" AND ( \n");
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("RSK_RECORD", "RSK_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+                sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("RSK_RECORD", "RSK_TASK_PLAN", "RSKSN",
+                        "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
+                sql.append(" )\n");
+            }
+
 
             sql.append("ORDER BY RSK_RECORD.RSKSN \n");
             logger.debug("getRSKList: " + sql.toString());
@@ -240,9 +246,6 @@ public class RiskManagementDAO extends BaseDAO {
             if(getRecordWithOnlyRsksnCondition) {
                 query.setParameter("rsksn", rsksn);
             } else {
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    query.setParameterList("rskSupplier", suppliers);
-                }
 
                 if (!isNull(customer) && !customer.isEmpty()) {
                     query.setParameter("customer", customer);

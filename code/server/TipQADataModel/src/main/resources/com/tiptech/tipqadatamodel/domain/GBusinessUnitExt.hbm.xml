@@ -67,13 +67,32 @@
                 <comment>Parameter to check if AC is activated by program code for Document Management Records.</comment>
             </column>
         </property>
-    </class>
+        <property name="enableExternalLink" type="string">
+            <column name="ENABLE_EXTERNAL_LINK" length="1" not-null="true" default="'T'">
+                <comment>Parameter to check if data is sent to External API or not.</comment>
+            </column>
+        </property>
+        <property name="agentServer" type="string">
+            <column length="64" name="AGENT_SERVER"/>
+        </property>
+        <property name="prvntNonHostStepLaborChrg" type="string">
+            <column name="PRVNT_NON_HOST_STEP_LABOR_CHRG" length="1" not-null="true" default="'F'">
+                <comment>Parameter to prevent labor charging to the step when a non-host step is actively selected in Shopfloor.</comment>
+            </column>
+        </property>
 
-    <database-object>
-        <create>
-            CREATE UNIQUE INDEX "G_BUSINESS_UNIT_EXT_PK" ON "G_BUSINESS_UNIT_EXT" ("G_BUSINESS_UNIT_PK")
-        </create>
-        <drop></drop>
-    </database-object>
+           <property name="sfeClockOnAutoPrompt" type="string">
+                    <column length="1" name="SFE_CLOCK_ON_AUTO_PROMPT" default="'T'">
+                        <comment>Allow user to disable the clock on prompt's when performing tasks within Shop Floor Execution module.</comment>
+                    </column>
+                </property>
+            </class>
 
-</hibernate-mapping>
+            <database-object>
+                <create>
+                    CREATE UNIQUE INDEX "G_BUSINESS_UNIT_EXT_PK" ON "G_BUSINESS_UNIT_EXT" ("G_BUSINESS_UNIT_PK")
+                </create>
+                <drop></drop>
+            </database-object>
+
+        </hibernate-mapping>

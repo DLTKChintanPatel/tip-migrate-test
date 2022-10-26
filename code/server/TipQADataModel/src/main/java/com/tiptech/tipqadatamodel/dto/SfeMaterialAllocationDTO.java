@@ -1,4 +1,4 @@
-// LINT_TAG AD77D30C9AF5693340E86339E4DF91D1B46536E2586224D9EC150CD67AB38B1D
+// LINT_TAG 4BC27B8614BCBF553718F004059D63A55BA4AB1A25652139974798EE6B19587D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -32,8 +32,8 @@ public class SfeMaterialAllocationDTO {
     private Date shelfLifeWipExpirationDate;
 
     //TCM_TRANSACTION
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
 
     public SfeMaterialAllocationDTO() { }

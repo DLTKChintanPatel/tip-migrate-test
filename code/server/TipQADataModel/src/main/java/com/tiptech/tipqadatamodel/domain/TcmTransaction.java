@@ -1,4 +1,4 @@
-// LINT_TAG 719301B9AAC6E4EBD572D6BD03E9E0EE2E4D8605A21B3236BE2B119C79F36F61
+// LINT_TAG 4A1FB40BD6678444487487BD379378E03727C984BC607E71DC9C040835690E89
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -20,8 +20,8 @@ public class TcmTransaction extends DomainBase {
     private String poNumber;
     private Long poReleaseNum;
     private Long poLine;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     @JsonSerialize(using = JsonDateSerializer.class)
@@ -56,6 +56,11 @@ public class TcmTransaction extends DomainBase {
     private String storageType;
     private Date lifeLimitExpDate;
     private String stockRoomLocation;
+    private String partNumber;
+    private String workOrder;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date shelfLifeWipExpirationDate;
 
     public TcmTransaction() {
     }
@@ -330,5 +335,29 @@ public class TcmTransaction extends DomainBase {
 
     public void setStockRoomLocation(String stockRoomLocation) {
         this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public Date getShelfLifeWipExpirationDate() {
+        return shelfLifeWipExpirationDate;
+    }
+
+    public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
+        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
     }
 }

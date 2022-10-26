@@ -1,4 +1,4 @@
-// LINT_TAG B002CC6E32E1544DF9F414EDCB032FFC23AC79EF5736551FCA41E5E0C5BA27EE
+// LINT_TAG 6329040BD45D69696FD3B804E679BCB844B565B81D68369A1B5184B04A8109F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,8 +32,8 @@ import com.tiptech.tipqadatamodel.dao.FmeDetectionControlDAO;
 import com.tiptech.tipqadatamodel.dao.FmeFailureModeDAO;
 import com.tiptech.tipqadatamodel.dao.FmePreventionControlDAO;
 import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GApprRejectDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
@@ -116,6 +116,7 @@ import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.TablesNameDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -125,6 +126,7 @@ import com.tiptech.tipqadatamodel.domain.AcExportClassificationRequestDTO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationResponseDTO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.CaStdLines;
@@ -767,6 +769,7 @@ import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -1191,6 +1194,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
+
+    @Autowired
+    private UserDAO userDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -3397,12 +3403,11 @@ public class CommonCodeMaintService {
 
     public LocCodeBinRelResponseDTO locCodeBinRelList(LocCodeBinRelListRequestDTO request) {
         LocCodeBinRelResponseDTO response = new LocCodeBinRelResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GLocToBinLocRel> relation = gLocationCodeDAO.getLocationCodeToBinRel(request.getLocationCode(), request.getBusinessUnit());
         for(GLocToBinLocRel temp : relation) {
             LocCodeBinRelDTO record = new LocCodeBinRelDTO();
             copyProperties(temp, record);
-            GBinLocationCodes binCode = gBinLocationCodesDAO.getBinLocationCode(temp.getBinLocationCode(), businessUnits);
+            GBinLocationCodes binCode = gBinLocationCodesDAO.getBinLocation(temp.getBinLocationCode(), temp.getOrigBusinessUnit());
             record.setDescription(binCode.getBinLocationCodeDesc());
             response.addLocToBinLocRel(record);
         }
@@ -5127,7 +5132,11 @@ public class CommonCodeMaintService {
             GtCommCrit comCrit = gtCommCritDAO.getCommonCalibration(toCrit.getCritCode(), businessUnits);
             gtCommToCritResponseDTO.setCritCode(toCrit.getCritCode());
             gtCommToCritResponseDTO.setCritCodeOrder(toCrit.getCritCodeOrder());
-            gtCommToCritResponseDTO.setCritCodeDesc(comCrit.getCritDesc());
+            gtCommToCritResponseDTO.setGtCommToCritPk(toCrit.getGtCommToCritPk());
+            if (comCrit != null)  {
+                gtCommToCritResponseDTO.setCritCodeDesc(comCrit.getCritDesc());
+                gtCommToCritResponseDTO.setOrigBusinessUnit(comCrit.getBusinessUnit());
+            }
             gtCommToCritResponseDTO.setCommRefNum(toCrit.getCommRefNum());
             gtCommToCritResponseDTO.setBusinessUnit(toCrit.getBusinessUnit());
 
@@ -5147,40 +5156,39 @@ public class CommonCodeMaintService {
         for(GtCommToCritRequestDTO gtCommToCritRequest : req.getGtCommtoCritRequest()) {
 //            List<GtCommToCritResponseDTO> gProjectList = new ArrayList<GtCommToCritResponseDTO>();
             List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(gtCommToCritRequest.getBusinessUnit());
-
-            gtCommToCrit = gtCommToCritDAO.getCommonRelation(gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCommRefNum(), businessUnits);
-            if(gtCommToCrit != null && gtCommToCritRequest.isIsNew()) {
-
-                response.setMessage("DUPLICATE_COMM_CRIT_CODE");
-            } else {
-                GtCommCrit comCrit = gtCommCritDAO.getCommonCalibration(gtCommToCritRequest.getCritCode(), businessUnits);
-                if(comCrit == null) {
-                    response.setMessage("ENTER_A_VALID_CRITERIA_CODE");
-                    return response;
-                }
-                gtCommToCritRequest.setCritCodeDesc(comCrit.getCritDesc());
-                if(gtCommToCritRequest.isIsNew()) {
-                    gtCommToCrit = new GtCommToCrit(0, commRefNum, gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCritCodeOrder(), gtCommToCritRequest.getBusinessUnit());
-                    gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommToCrit, gtCommToCritRequest.isIsNew());
-                } else if(gtCommToCritRequest.isIsDeleting()){
-                    gtCommCritDAO.deleteObject(gtCommToCrit);
-                } else {
-                    // PropertyHelper.copyProperties(gtCommToCritRequest, gtCommToCrit);
-                    gtCommToCrit.setCommRefNum(commRefNum);
-                    gtCommToCrit.setCritCode(gtCommToCritRequest.getCritCode());
-                    gtCommToCrit.setCritCodeOrder(gtCommToCritRequest.getCritCodeOrder());
-                    gtCommToCrit.setBusinessUnit(gtCommToCritRequest.getBusinessUnit());
-
-                    gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommToCrit, gtCommToCritRequest.isIsNew());
-                }
-                copyProperties(req, response);
-                /* responseDTO.setCommRefNum(commRefNum);
-                 * responseDTO.setCritCode(gtCommToCrit.getCritCode());
-                 * responseDTO.setBusinessUnit(gtCommToCrit.getBusinessUnit());
-                 *
-                 * gProjectList.add(responseDTO);
-                 * response.setGtCommToCritList(gProjectList); */
+            
+            GtCommCrit comCrit = gtCommCritDAO.getCommonCalibration(gtCommToCritRequest.getCritCode(), businessUnits);
+            if(comCrit == null) {
+                response.setMessage("ENTER_A_VALID_CRITERIA_CODE");
+                return response;
             }
+            gtCommToCritRequest.setCritCodeDesc(comCrit.getCritDesc());
+            gtCommToCritRequest.setOrigBusinessUnit(comCrit.getBusinessUnit());
+            if(gtCommToCritRequest.isIsNew()) {
+                gtCommToCrit = new GtCommToCrit(0, commRefNum, gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCritCodeOrder(), 
+                        gtCommToCritRequest.getBusinessUnit(), gtCommToCritRequest.getOrigBusinessUnit());
+                gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommToCrit, gtCommToCritRequest.isIsNew());
+            } else if(gtCommToCritRequest.isIsDeleting()){
+                gtCommToCrit = new GtCommToCrit(gtCommToCritRequest.getGtCommToCritPk(), commRefNum, gtCommToCritRequest.getCritCode(),
+                        gtCommToCritRequest.getCritCodeOrder(), gtCommToCritRequest.getBusinessUnit(), gtCommToCritRequest.getOrigBusinessUnit());
+                gtCommCritDAO.deleteObject(gtCommToCrit);
+            } else {
+                // PropertyHelper.copyProperties(gtCommToCritRequest, gtCommToCrit);
+//                    gtCommToCrit.setCommRefNum(commRefNum);
+//                    gtCommToCrit.setCritCode(gtCommToCritRequest.getCritCode());
+//                    gtCommToCrit.setCritCodeOrder(gtCommToCritRequest.getCritCodeOrder());
+//                    gtCommToCrit.setBusinessUnit(gtCommToCritRequest.getBusinessUnit());
+                gtCommToCrit = new GtCommToCrit(gtCommToCritRequest.getGtCommToCritPk(), commRefNum, gtCommToCritRequest.getCritCode(), 
+                        gtCommToCritRequest.getCritCodeOrder(), gtCommToCritRequest.getBusinessUnit(), gtCommToCritRequest.getOrigBusinessUnit());
+                gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommToCrit, gtCommToCritRequest.isIsNew());
+            }
+            copyProperties(req, response);
+            /* responseDTO.setCommRefNum(commRefNum);
+             * responseDTO.setCritCode(gtCommToCrit.getCritCode());
+             * responseDTO.setBusinessUnit(gtCommToCrit.getBusinessUnit());
+             *
+             * gProjectList.add(responseDTO);
+             * response.setGtCommToCritList(gProjectList); */
         }
 
         return response;
@@ -5381,6 +5389,7 @@ public class CommonCodeMaintService {
         List<GtMaster> gtMaster = gtMasterDAO.getGtMasterByGType(request.getGtype(), request.getBusinessUnit());
         if (gtMaster.isEmpty()){
             gtTypeDAO.deleteGtTypeRecord(request.getGtype(), request.getBusinessUnit());
+            deleteGtTypeRelations(request.getGtype(), request.getBusinessUnit());
         } else {
             response.setMessage("CANNOT_DELETE_GT_TYPE");
         }
@@ -5479,22 +5488,19 @@ public class CommonCodeMaintService {
         GtProgramToLogin gtProgramToLogin = null;
         String programCode = req.getProgramCode();
         for(GtProgramToLoginRequestDTO gtProgramToLoginRequest : req.getGtProgramToLoginRequest()) {
-            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(gtProgramToLoginRequest.getBusinessUnit());
-            gtProgramToLogin = gtProgramToLoginDAO.getProgramToLogin(gtProgramToLoginRequest.getProgramCode(), gtProgramToLoginRequest.getLoginid(), businessUnits);
-
-            if(gtProgramToLogin != null && gtProgramToLoginRequest.isIsNew()) {
+            List<String> loginIdList = userDAO.getLoginIdList(null, Collections.singletonList(gtProgramToLoginRequest.getLoginid()), gtProgramToLoginRequest.getBusinessUnit());
+            if(loginIdList.isEmpty()) {
                 response = new GtProgramToLoginResponseListDTO();
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                response.setMessage("DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST");
+                response.setMessage("INVALID_LOGINID");
+                return response;
+            }
+            if(gtProgramToLoginRequest.isIsNew()) {
+                gtProgramToLogin = new GtProgramToLogin(0, programCode, gtProgramToLoginRequest.getLoginid(), gtProgramToLoginRequest.getBusinessUnit(), gtProgramToLoginRequest.getOrigBusinessUnit());
+                gtProgramToLoginDAO.saveOrUpdateProgramToLogin(gtProgramToLogin, gtProgramToLoginRequest.isIsNew());
             } else {
-                if(gtProgramToLoginRequest.isIsNew()) {
-                    gtProgramToLogin = new GtProgramToLogin(0, programCode, gtProgramToLoginRequest.getLoginid(), gtProgramToLoginRequest.getBusinessUnit(), gtProgramToLoginRequest.getOrigBusinessUnit());
-                    gtProgramToLoginDAO.saveOrUpdateProgramToLogin(gtProgramToLogin, gtProgramToLoginRequest.isIsNew());
-                } else {
-                    gtProgramToLogin = new GtProgramToLogin(gtProgramToLoginRequest.getGtProgramToLoginPk(), programCode, gtProgramToLoginRequest.getLoginid(), gtProgramToLoginRequest.getBusinessUnit(), gtProgramToLoginRequest.getOrigBusinessUnit());
-                    gtProgramToLogin.setLoginid(gtProgramToLoginRequest.getLoginid());
-                    gtProgramToLoginDAO.saveOrUpdateProgramToLogin(gtProgramToLogin, gtProgramToLoginRequest.isIsNew());
-                }
+                gtProgramToLogin = new GtProgramToLogin(gtProgramToLoginRequest.getGtProgramToLoginPk(), programCode, gtProgramToLoginRequest.getLoginid(), gtProgramToLoginRequest.getBusinessUnit(), gtProgramToLoginRequest.getOrigBusinessUnit());
+                gtProgramToLogin.setLoginid(gtProgramToLoginRequest.getLoginid());
+                gtProgramToLoginDAO.saveOrUpdateProgramToLogin(gtProgramToLogin, gtProgramToLoginRequest.isIsNew());
             }
         }
         GtProgramToLoginRequestDTO req2 = new GtProgramToLoginRequestDTO();
@@ -6336,6 +6342,12 @@ public class CommonCodeMaintService {
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
         }
 
+        response.setToolNum(req.getToolNum());
+        response.setEscCalibLoginid(req.getEscCalibLoginid());
+        response.setEscCalibDate(req.getEscCalibDate());
+        response.setEscTransLoginid(req.getEscTransLoginid());
+        response.setEscTransDate(req.getEscTransDate());
+
         for (GtPreventMaintenance gtPreventMaintenance : gtPreventMaintenancesFromDb) {
             for (int i = 0; i < gtPreventMaintenances.size(); i++) {
                 boolean canSave = false;
@@ -6670,14 +6682,13 @@ public class CommonCodeMaintService {
 
                 GtTstStation gtTstStation = new GtTstStation();
                 if (gtMaster.getLocation() != req.getLocation()) {
-                    gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                     gtMaster.setLocation(req.getLocation());
-                    gtMaster.setWhoModified(whoModified);
-                    gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
                 }
                 if (req.isIsDeleted()) {
                     gtTstStationDAO.deleteGtTstStation(req.getBusinessUnit(), req.getToolNum(), req.getSubToolNum());
+                    gtMaster.setTestStationNum(null);
                 } else if(isValidSubToolNumber(req)) {
+                    gtMaster.setTestStationNum(toolNum);
                     if (req.isIsNew()) {
                         gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
                         gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
@@ -6697,11 +6708,19 @@ public class CommonCodeMaintService {
                 } else {
                     notSavedSubToolList.add(req.getSubToolNum());
                 }
+                
+                //update sub asset record
+                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                gtMaster.setWhoModified(whoModified);
+                gtMaster.setDateModified(dateModified);
+                gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+                
                 GtTstStationRequestDTO gtTstStationRequest = new GtTstStationRequestDTO();
                 gtTstStationRequest.setToolNum(toolNum);
                 gtTstStationRequest.setBusinessUnit(req.getBusinessUnit());
                 GtTstStationResponseListDTO gtTstStationResponseList = getGtTstStation(gtTstStationRequest);
                 responseList.setGtTstStationList(gtTstStationResponseList.getGtTstStationList());
+                
             } else {
                 responseList.setMessage("SUB_TOOL_NUM_SAME_AS_TOOLNUM_ERROR");
             }
@@ -9014,5 +9033,11 @@ public class CommonCodeMaintService {
         List <GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesList(request, businessUnits);
         response.setDefectRecord(!isNull(defectCodes) && !defectCodes.isEmpty() ? defectCodes.get(0) : null);
         return response;
+    }
+
+    public void deleteGtTypeRelations(String gtype, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        List<AcGtAccess> acGtAccesses = utilDAO.getRelationData(businessUnitList, gtype, "gtype", AcGtAccess.class);
+        gtTypeDAO.deleteObjects(acGtAccesses);
     }
 }

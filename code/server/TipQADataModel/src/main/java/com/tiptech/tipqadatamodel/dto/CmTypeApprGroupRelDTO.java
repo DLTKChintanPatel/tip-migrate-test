@@ -1,10 +1,12 @@
-// LINT_TAG A72F7124B651500FB2F5CC17090813D1270D316FAE7C589E139FAC00148CEEA8
+// LINT_TAG 8350EBCD8B86EF96EDDE9BF9690055E4DAC4257CBC0B5BF37962C020E8073E7C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.CmApprovals;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+import org.springframework.beans.BeanUtils;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -40,6 +42,11 @@ public class CmTypeApprGroupRelDTO {
         this.dateModified = (Date) element[i++];
         this.whoModified = (String) element[i++];
         this.cmApprovalsPk = (element[i] != null) ? ((BigDecimal) element[i]).longValue() : 0;
+    }
+
+    public CmTypeApprGroupRelDTO(CmApprovals cmApprovals, String groupDesc) {
+        BeanUtils.copyProperties(cmApprovals, this);
+        this.groupDesc = groupDesc;
     }
 
     public long getCmApprovalsPk() {

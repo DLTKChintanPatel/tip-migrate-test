@@ -173,18 +173,25 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Interval"]]></textFieldExpression>
 			</textField>
-			<rectangle>
-				<reportElement x="2" y="0" width="750" height="25" backcolor="#CCCCCC" uuid="30850e9b-1109-446d-b72c-e1d46eb0ac67"/>
-			</rectangle>
 			<textField isBlankWhenNull="true">
-				<reportElement x="36" y="2" width="100" height="20" uuid="d4033ba3-a046-4679-aaf5-750caffe5308"/>
+				<reportElement mode="Opaque" x="2" y="2" width="134" height="20" backcolor="#CCCCCC" uuid="d4033ba3-a046-4679-aaf5-750caffe5308"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
 				<textElement>
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{groupBy}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="140" y="2" width="100" height="20" uuid="7e6039eb-71ed-47ae-b863-75051e8b0eca"/>
+				<reportElement mode="Opaque" x="136" y="2" width="616" height="20" backcolor="#CCCCCC" uuid="7e6039eb-71ed-47ae-b863-75051e8b0eca"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
 				<textElement>
 					<font size="12"/>
 				</textElement>

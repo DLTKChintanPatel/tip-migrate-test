@@ -1,4 +1,4 @@
-// LINT_TAG E3F89DE3C43FCCAF2D115422421EFBE828A9381E3C54259E21386450E0E8E99D
+// LINT_TAG 7937B483B3093FFD6EB26E8DFA1BCE6EDA6EE4B6A19B5FE77F1B3279773D7D32
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -49,7 +48,6 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -78,9 +76,6 @@ public class PurchasingDetailService {
     private MemoService memoService;
     
     @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-    
-    @Autowired
     private ExportLicenseService exportLicenseSvc;
     
     @Autowired
@@ -91,7 +86,6 @@ public class PurchasingDetailService {
     
     public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception {
         List<PurchasingDetailListResponseDTO> purchasingDetailList;
-        HashSet<String> buList = new HashSet<>();
         List<String> businessUList = new ArrayList<>();
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
@@ -103,7 +97,8 @@ public class PurchasingDetailService {
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         if ("T".equals(this.userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
-            businessUList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+            businessUList = businessUnitService.getBuListWithEditViewAccessMenuItems(businessUnits, request.getLoginId(),
+                                                                                    "RI", "RIfrmRiPoLineItem2");
         } else {
             businessUList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
@@ -145,7 +140,7 @@ public class PurchasingDetailService {
 
     public List<PurchasingDetailClauseListResponseDTO> getPurchasingDetailClauseCodeList(PurchasingDetailClauseListRequestDTO request) throws Exception {
         List<PurchasingDetailClauseListResponseDTO> response;
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
         response = purchasingDetailDao.getClauseCodes(businessUnits);
 

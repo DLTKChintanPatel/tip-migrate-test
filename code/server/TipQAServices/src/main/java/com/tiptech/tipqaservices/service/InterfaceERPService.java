@@ -1,4 +1,4 @@
-// LINT_TAG 56CD51F5A6971E593DDEAA7CCCA8AD399337350E37C315248E835D42D988722B
+// LINT_TAG AD3A981EECA0C2A81EB8566C7D53B306376D33C3348EE5E07F6B96F341972250
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,6 +121,11 @@ public class InterfaceERPService extends BaseBackgroundService {
         try {
             agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                     request.getMrpType(), request.getAgentType(), request.getInterfaceType());
+            if(agentInfo != null && "F".equals(agentInfo.getEnableAgent())) {
+                logger.log(Level.DEBUG, " The AGENT INFORMATION is : " + agentInfo);
+                logger.log(Level.DEBUG, "Agent is disabled.");
+                return response;
+            }
             if(agentInfo != null) {
                 logger.log(Level.DEBUG, " The AGENT INFORMATION is : " + agentInfo);
                 response = processAgent(request, agentInfo);
@@ -419,20 +424,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
         } finally {
-            status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-            logger.log(Level.DEBUG, "GAGENT Status is :"+status);
-            if (status != null &&
-                    ( EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) 
-                            || EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus()))
-            ) {
-                String scheduleType = AgentUtil.getScheduleType(agentInfo);
-                String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
-                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentUTCDate()));
-                status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-                status.setLastRunTime(dateUtils.getCurrentUTCDate());
-                logger.log(Level.DEBUG, "UPDATED GAGENT Status is :"+status);
-                agentStatusDAO.update(status);
-            }
+            interfaceService.updateAgentsStatus(agentInfo,false);
         }
         return response;
     }
@@ -586,6 +578,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                     break;
                 case PO_CLAUSE:
                     response = processAgentPoClause(interfaceAgentLogDTO);
+                    break;
+                case LABOR_DATA_SYNC:
+                    response = processAgentLaborDataSync(agentInfo, logId);
                     break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -765,6 +760,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentPoClause(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentLaborDataSync(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 

@@ -1,3 +1,4 @@
+// LINT_TAG A475651551B9EB9636BEB7F110DA7C97E4109E08C8869FA7EF66A4CD848B5D4B
 package com.tiptech.cleandbtool.controllers;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
@@ -40,6 +41,7 @@ import org.ini4j.Ini;
 import org.ini4j.Profile;
 
 import java.io.File;
+import java.util.List;
 import java.util.Optional;
 
 import static java.util.Objects.isNull;
@@ -207,7 +209,7 @@ public class DataConversionToolController implements CommonTaskIF {
         detailedLogScreenText.append(logText);
     }
 
-    public void processFinished() {
+    public void processFinished(List<String> failedLogsToAppendEndOfLogFile) {
         Platform.runLater(this::conversionProcessFinishedModal);
         startProcessButton.disableProperty().bind(isStartProcessButtonDisabled());
         fileChooser.setDisable(false);
@@ -215,6 +217,7 @@ public class DataConversionToolController implements CommonTaskIF {
         uploadCSVButton.setDisable(false);
         detailedLogButton.setDisable(false);
         dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Complete Conversion");
+        addFailedLogsEndOfLogFile(failedLogsToAppendEndOfLogFile);
         LogDetailForDataConversion.appendLineBreak();
         //For making sure all the log is written in the detailed log screen.
         try {
@@ -240,7 +243,7 @@ public class DataConversionToolController implements CommonTaskIF {
                     Thread.sleep(100);
                     if (detailedLogScreenText.length() > 0) {
                         Platform.runLater(() -> {
-                            logDetailsController.populateLog(detailedLogScreenText.toString() + "\n");
+                            logDetailsController.populateLog(detailedLogScreenText.toString());
                             detailedLogScreenText.setLength(0);
                         });
                     }
@@ -271,5 +274,14 @@ public class DataConversionToolController implements CommonTaskIF {
         alert.initModality(Modality.APPLICATION_MODAL);
         alert.initOwner(stage);
         alert.show();
+    }
+
+    private void addFailedLogsEndOfLogFile(List<String> failedLogsToAppendEndOfLogFile) {
+        if (failedLogsToAppendEndOfLogFile != null && !failedLogsToAppendEndOfLogFile.isEmpty()) {
+            LogDetailForDataConversion.appendLog("Fails:");
+            for (String failedLog : failedLogsToAppendEndOfLogFile) {
+                LogDetailForDataConversion.appendLog(failedLog);
+            }
+        }
     }
 }

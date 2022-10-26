@@ -1,4 +1,4 @@
-// LINT_TAG C776DE3A643BF827239FBEB30B40C41ACF768AF9EEAD5C12DE7D52D26A5EED4E
+// LINT_TAG B94924C667978DE6EDC79E4EE1FC4101D9C664C8F8E87DDFA8F2240341F2FB5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,46 +25,7 @@ import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
-import com.tiptech.tipqadatamodel.domain.AmCustomData;
-import com.tiptech.tipqadatamodel.domain.ApqCustomData;
-import com.tiptech.tipqadatamodel.domain.CaCustomData;
-import com.tiptech.tipqadatamodel.domain.ChCustomData;
-import com.tiptech.tipqadatamodel.domain.CmCustomData;
-import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
-import com.tiptech.tipqadatamodel.domain.DmCustomData;
-import com.tiptech.tipqadatamodel.domain.FmeCustomData;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
-import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
-import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
-import com.tiptech.tipqadatamodel.domain.GUiLayout;
-import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
-import com.tiptech.tipqadatamodel.domain.GtCustomData;
-import com.tiptech.tipqadatamodel.domain.GtMaster;
-import com.tiptech.tipqadatamodel.domain.GtToolFamily;
-import com.tiptech.tipqadatamodel.domain.ImCustomData;
-import com.tiptech.tipqadatamodel.domain.IpCustomData;
-import com.tiptech.tipqadatamodel.domain.NcCustomData;
-import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
-import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
-import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
-import com.tiptech.tipqadatamodel.domain.QChoice;
-import com.tiptech.tipqadatamodel.domain.QField;
-import com.tiptech.tipqadatamodel.domain.QOpGroup;
-import com.tiptech.tipqadatamodel.domain.QOperation;
-import com.tiptech.tipqadatamodel.domain.QTypeFields;
-import com.tiptech.tipqadatamodel.domain.RiCustomData;
-import com.tiptech.tipqadatamodel.domain.RskCustomData;
-import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
-import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
-import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
-import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
-import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
-import com.tiptech.tipqadatamodel.domain.SnCustomData;
-import com.tiptech.tipqadatamodel.domain.SrCustomData;
-import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -867,7 +828,7 @@ public class CustomDataCaptureService {
         if(recordsToElementsRel != null && recordsToElementsRel.size() > 0) {
             for(GUiRecordsToElements relationRecord : recordsToElementsRel) {
                 if(relationRecord.getgUiElementsRevision() != null){
-                    GUiElements uiElement = customElementDao.getGUiElementOfSpecificRevision(relationRecord.getGUiElementsPk(), 
+                    GUiElements uiElement = customElementDao.getGUiElementOfSpecificRevision(session, relationRecord.getGUiElementsPk(), 
                             relationRecord.getgUiElementsRevision());
                     uiElementsWithRevisions.add(uiElement);
                 } else {
@@ -1393,7 +1354,7 @@ public class CustomDataCaptureService {
             batchRecord.setRevision(batchRecord.getRevision()+1);
             //For group management shop data, only custom elements will be saved, serials will be assigned from outside shop data modal
             if(isWorkOrderSerializable && !updatingBatchFromGroupManagementShopData) {
-                getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
+                relationsToSave = getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
             }
         } else {
             batchRecord.setRevision(1);
@@ -1401,6 +1362,12 @@ public class CustomDataCaptureService {
                 updateBatchToSerialRelRecordsToHaveUpdatedDateAndWhoModified(reqSerialNums, null, whoModified, now, relationsToSave);
             }
         }
+        //Check if SFE Batch Records Hist Exists for the new Revision record
+        SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
+        if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
+            batchRecord.setRevision(histRecord.getRevision()+1);
+        }
+
         OpTimeLapseBatchRel newTimeLapseBatchRel = getUpdatedTimeLapseBatchRelOnCustomElementUpdate(batchRecordDTO, batchRecord, now);
         shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, relationsToSave, newTimeLapseBatchRel);
         return batchRecord;
@@ -2066,13 +2033,19 @@ public class CustomDataCaptureService {
         return success;
     }
     
-    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber) throws IOException, SQLException {
+    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber, Session session) throws Exception {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && Objects.equals(batchNumber, elementData.getBatchNumber())) {
-                    SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), 
+                    
+                    SnCustomData snCustomDataOld = session != null ?  
+                            customElementDao.getAlreadySnSavedDataForElement(session, elementData.getElementId(), 
                             elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(), 
+                            elementData.getBatchNumber(), elementData.getPieceSequence())
+                            : customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(),
+                            elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(),
                             elementData.getBatchNumber(), elementData.getPieceSequence());
+                    
                     if(snCustomDataOld != null) {
                         //Create transaction record
                         SnCustomData snCustomDataTrans = new SnCustomData();
@@ -2082,10 +2055,17 @@ public class CustomDataCaptureService {
                         snCustomDataTrans.setSnsn(0);
                         snCustomDataTrans.setSnTransHistSnsn(snTransHistSn);
                         snCustomDataTrans.setSerialNum(serialnum);
-                        customElementDao.saveOrUpdateCustomData(snCustomDataTrans);
+                        if(session != null) {
+                            customElementDao.saveOrUpdate(session, snCustomDataTrans);
+                        } else {
+                            customElementDao.saveOrUpdateCustomData(snCustomDataTrans);
+                        }
 
                         //Create transaction record for custom data calculation element
-                        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0, snCustomDataOld.getBatchNumber()); //for the time being
+                        SnCustDataCalcHist customData = session != null ? 
+                                customElementDao.getSnCustDataCalcHist(session, elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0, snCustomDataOld.getBatchNumber())
+                                : customElementDao.getSnCustDataCalcHist(elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0, snCustomDataOld.getBatchNumber());
+                        
                         if(customData != null && customData.getCustomDataCalc() != null) {
                             try {
                                 String jsonString = customData.getCustomDataCalc().getSubString(1, (int) customData.getCustomDataCalc().length());
@@ -2099,7 +2079,11 @@ public class CustomDataCaptureService {
                                 newSnCustDataCalcRecord.setSnTransHistSnsn(snTransHistSn);
                                 newSnCustDataCalcRecord.setSerialNum(serialnum);
                                 newSnCustDataCalcRecord.setSnCustDataCalcHistPk(0);
-                                customElementDao.saveSnCustDataCalcHist(newSnCustDataCalcRecord, jsonString);
+                                if(session != null) {
+                                    customElementDao.saveSnCustDataCalcHist(session, newSnCustDataCalcRecord, jsonString);
+                                } else {
+                                    customElementDao.saveSnCustDataCalcHist(newSnCustDataCalcRecord, jsonString);
+                                }
                             } catch (SQLException ex) {
                                 java.util.logging.Logger.getLogger(CustomDataCaptureService.class.getName()).log(Level.SEVERE, null, ex);
                                 throw ex;
@@ -2107,7 +2091,7 @@ public class CustomDataCaptureService {
                         }
 
                         //Create corresponding sn_asset_custom_data record for new sn_custom_data
-                        List<SnAssetCustomData> oldAssetCustomDataList = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(snCustomDataOld.getSnCustomDataPk());
+                        List<SnAssetCustomData> oldAssetCustomDataList = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(session, snCustomDataOld.getSnCustomDataPk());
                         if(oldAssetCustomDataList != null && oldAssetCustomDataList.size() > 0) {
                             List<SnAssetCustomData> newSnAssetCustomList = new ArrayList<>();
                             for(SnAssetCustomData assetCustomData : oldAssetCustomDataList) {
@@ -2119,7 +2103,11 @@ public class CustomDataCaptureService {
                                 newAssetCustomData.setDateModified(now);
                                 newSnAssetCustomList.add(newAssetCustomData);
                             }
-                            shopFloorDAO.saveOrUpdateObjects(newSnAssetCustomList);
+                            if(session != null) {
+                                shopFloorDAO.saveOrUpdateObjects(session, newSnAssetCustomList);
+                            } else {
+                                shopFloorDAO.saveOrUpdateObjects(newSnAssetCustomList);
+                            }
                         }
 
                     }
@@ -2923,14 +2911,16 @@ public class CustomDataCaptureService {
         if(request.getRequestDtos() != null && request.getRequestDtos().size() > 0) {
             List<StepCustomElementSaveDataDTO> stepsCustomElementData = new ArrayList<>();
             for(CustomElementGetSaveDataRequestDTO reqDto : request.getRequestDtos()) {
-                if(reqDto.getElementId()!= null && !reqDto.getElementId().isEmpty()) {
-                    List<Long> elementIdList = reqDto.getElementId();
-                    List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(reqDto.getModuleSn(), reqDto.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), reqDto.getScreenName(), null);
-                    StepCustomElementSaveDataDTO stepDto = new StepCustomElementSaveDataDTO();
-                    stepDto.setStepSn(reqDto.getModuleSn());
-                    stepDto.setCustomElementData(savedData);
-                    stepsCustomElementData.add(stepDto);
+                List<Long> elementIdList = reqDto.getElementId();
+                List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataAll(reqDto.getModuleSn(), reqDto.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), null, reqDto.getrStatus());
+                List<SnAssetCustomData> availableRecordAssetData = getAssetCustomDataIfAvailable(elementIdList, savedData);
+                StepCustomElementSaveDataDTO stepDto = new StepCustomElementSaveDataDTO();
+                stepDto.setStepSn(reqDto.getModuleSn());
+                stepDto.setCustomElementData(savedData);
+                if(availableRecordAssetData != null && !availableRecordAssetData.isEmpty()) {
+                    stepDto.setAssetCustomData(availableRecordAssetData);
                 }
+                stepsCustomElementData.add(stepDto);
             }
             response.setStepsCustomElementsData(stepsCustomElementData);
         }
@@ -3606,9 +3596,11 @@ public class CustomDataCaptureService {
         response.setCustomElementsData(upperLevelCustomData);
 
         // Lower level Custom Data
-        TcGetResponseDTO tcGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(new TcGetLowerRequestDTO(request.getUlsn()));
+        TcGetResponseDTO tcGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(new TcGetLowerRequestDTO(request.getUlsn(), request.getrStatus()));
         List<LowerLevelResponseDTO> lowerLevelList = tcGetResponseDTO.getLowerConfigurationList();
-        setCustomElementDataInLowerLevelList(request.getUlsn(), request.getUlRev(), request.getBusinessUnit(), request.getLowerLevelElementIdList(), lowerLevelList);
+        if (lowerLevelList != null) {
+            setCustomElementDataInLowerLevelList(request.getUlsn(), request.getUlRev(), request.getBusinessUnit(), request.getLowerLevelElementIdList(), lowerLevelList);
+        }
         response.setLowerLevelList(lowerLevelList);
 
         return response;

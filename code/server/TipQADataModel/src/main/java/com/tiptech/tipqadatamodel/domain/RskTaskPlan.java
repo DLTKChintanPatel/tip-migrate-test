@@ -1,4 +1,4 @@
-// LINT_TAG B89A58CE992F1D4F0772E901C79F7DA1C35A56C55D041230F5FAEBE4FA69DDFD
+// LINT_TAG AA528607AA665057F961408FE962D264731038AF688AA7B4B1237C87374B73F3
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -40,6 +40,9 @@ public class RskTaskPlan extends DomainBase {
     private Long taskSequence;
     private Long escsn;
     private String owner;
+    private Long taskPlanMtsn;
+    private String isTaskPlanTextRevised;
+    private String reEvalRequired;
 
     public String getOwner() {
         return owner;
@@ -311,5 +314,29 @@ public class RskTaskPlan extends DomainBase {
 
     public void setEscsn(Long escsn) {
         this.escsn = escsn;
+    }
+
+    public Long getTaskPlanMtsn() {
+        return taskPlanMtsn;
+    }
+
+    public void setTaskPlanMtsn(Long taskPlanMtsn) {
+        this.taskPlanMtsn = taskPlanMtsn;
+    }
+
+    public String getIsTaskPlanTextRevised() {
+        return isTaskPlanTextRevised;
+    }
+
+    public void setIsTaskPlanTextRevised(String isTaskPlanTextRevised) {
+        this.isTaskPlanTextRevised = isTaskPlanTextRevised;
+    }
+
+    public String getReEvalRequired() {
+        return reEvalRequired;
+    }
+
+    public void setReEvalRequired(String reEvalRequired) {
+        this.reEvalRequired = reEvalRequired;
     }
 }

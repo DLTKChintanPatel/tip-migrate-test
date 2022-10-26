@@ -1,9 +1,9 @@
 #C:/TipGit/server/TipQABase/TipQAWeb/src/main/webapp/WEB-INF/lang/language.properties.en_US.bad
-#Thu Mar 17 07:45:29 CDT 2022
-Export_Report=Export Report
+#Tue Sep 27 10:14:59 CDT 2022
 ChCcaAudit=Cause Corrective Action
-IpResultAudit=IP Result Audit
+Export_Report=Export Report
 IpFirstReceiptAudit=IP First Receipt Audit
-SAP_ALLOWABLE_PlANTS=Allowable Plants\:(WERKS)
 IpRecordAudit=IP Record Audit
+IpResultAudit=IP Result Audit
 RiTransactHist=RI Transact
+SAP_ALLOWABLE_PlANTS=Allowable Plants\:(WERKS)

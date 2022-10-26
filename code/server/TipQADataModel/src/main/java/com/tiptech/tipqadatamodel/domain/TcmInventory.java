@@ -1,4 +1,4 @@
-// LINT_TAG 95B67BAB875689580A4C341C9E10F2A8C7634A6F5B1EB3C2607724D3E612B195
+// LINT_TAG 20B32F1F6F78E3991C88B5C891B235B3A77626160051602BDB98B7AD2A1632A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -30,8 +31,8 @@ public class TcmInventory extends DomainBase {
     private String inventoryStatus;
     private String toolNum;
     private String poNumber;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     private String receiverNumber;
@@ -50,7 +51,7 @@ public class TcmInventory extends DomainBase {
     @JsonProperty("rStatus")
     private String rStatus;
     private String businessUnit;
-    private long tcmInventoryPk;    
+    private long tcmInventoryPk;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
@@ -65,9 +66,9 @@ public class TcmInventory extends DomainBase {
     private String containerOpened;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
-    private Date dateContainerOpened;    
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateContainerOpened;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private String partNumber;
     private String partBuyer;
@@ -93,11 +94,18 @@ public class TcmInventory extends DomainBase {
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date lifeLimitExpDate;
     private String stockRoomLocation;
+    private BigDecimal initialContainerQty;
+    private String parentInventoryItemNumber;
 
 //    non db fields
     private String partDesc;
     private String supplierName;
-    
+    private String locationCode;
+    private BigDecimal receiverQuantity;
+    private String itemMasterUom;
+    private String purchasingUom;
+    private Long risn;
+
     public TcmInventory() {
     }
 
@@ -560,5 +568,61 @@ public class TcmInventory extends DomainBase {
 
     public void setStockRoomLocation(String stockRoomLocation) {
         this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public BigDecimal getInitialContainerQty() {
+        return initialContainerQty;
+    }
+
+    public void setInitialContainerQty(BigDecimal initialContainerQty) {
+        this.initialContainerQty = initialContainerQty;
+    }
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
+    }
+
+    public BigDecimal getReceiverQuantity() {
+        return receiverQuantity;
+    }
+
+    public void setReceiverQuantity(BigDecimal receiverQuantity) {
+        this.receiverQuantity = receiverQuantity;
+    }
+
+    public String getItemMasterUom() {
+        return itemMasterUom;
+    }
+
+    public void setItemMasterUom(String itemMasterUom) {
+        this.itemMasterUom = itemMasterUom;
+    }
+
+    public String getPurchasingUom() {
+        return purchasingUom;
+    }
+
+    public void setPurchasingUom(String purchasingUom) {
+        this.purchasingUom = purchasingUom;
+    }
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
+    }
+
+    public String getParentInventoryItemNumber() {
+        return parentInventoryItemNumber;
+    }
+
+    public void setParentInventoryItemNumber(String parentInventoryItemNumber) {
+        this.parentInventoryItemNumber = parentInventoryItemNumber;
     }
 }

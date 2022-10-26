@@ -1,4 +1,4 @@
-// LINT_TAG 6B84D463D33BDA538A8591F184443272EFCF750AA1D402E7513F48D5DBAF6FF7
+// LINT_TAG 8076888DBF01D54A844B3CD711659AEC7741DE3CA4D1DD2A9089F146694520CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
+import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
 import java.util.ArrayList;
 import java.util.List;

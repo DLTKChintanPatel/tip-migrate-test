@@ -1,4 +1,4 @@
-// LINT_TAG 1BDB21436F2CC0C1C6DB76583E54E1BF4574AFF4FC60F96E97939B3C2F631BE6
+// LINT_TAG CC47DBE4EA4874260B6C99FAE2F7797EC2B666AA557D80DAA082D604C0EBA6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +79,7 @@ public class AuditListResultDTO {
     private BigDecimal totalPossible;
     private BigDecimal totalWeighted;
     private BigDecimal totalPosWeighted;
+    private String projectDesc;
 
 
     public AuditListResultDTO() {
@@ -450,6 +451,14 @@ public class AuditListResultDTO {
 
     public void setTotalPosWeighted(BigDecimal totalPosWeighted) {
         this.totalPosWeighted = totalPosWeighted;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
     }
 
     @Override

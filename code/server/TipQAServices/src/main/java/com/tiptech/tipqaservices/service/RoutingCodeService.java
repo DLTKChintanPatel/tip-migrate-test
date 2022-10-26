@@ -1,4 +1,4 @@
-// LINT_TAG 1B82EF1A9C70EF884C859956913F1B5A9AA983FBDE67D69640B54AA8FCD838CB
+// LINT_TAG DBA8662A91D4B8F08987EEF2C3C64FDE3E0B2BDC42EA2DB1E8D70A20BE148271
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,6 @@ import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.RoutingAuditListResponseDTO;
@@ -364,8 +363,7 @@ public class RoutingCodeService {
        }else {
            operationList = operationList.stream().filter(item -> (item.getPlanNumber() == 0)).collect(Collectors.toList());
        }
-
-       operationList = operationList.stream().filter(ListUtils.distinctByKey(GOperation::getOperationCode)).collect(Collectors.toList());
+       
 
        for(GOperation gOp : operationList){
 //           GOperationExt ext = operationDAO.getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getRevision());

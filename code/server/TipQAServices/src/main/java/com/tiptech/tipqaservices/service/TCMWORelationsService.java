@@ -1,9 +1,10 @@
-// LINT_TAG 9407D458C2490E47FB5F1915D67055CABC0BD76F936CF1350F4542A022012881
+// LINT_TAG 2FC9144C181A911B67E0B078CA8F0A4DE01596FB058AE2ACD1A684671D452FB8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.dao.TCMWORelationDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoQueryResultDTO;
@@ -15,7 +16,8 @@ import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWOValidateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WOMaterialInfoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ViewAllocationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ViewAllocationsChildResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.TCMWORelationChildResponseDTO;
@@ -23,14 +25,6 @@ import com.tiptech.tipqaservices.dto.TCMWORelationsResponseDTO;
 import com.tiptech.tipqaservices.dto.TCMWOValidateResponseDTO;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import java.util.StringJoiner;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.util.Strings;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -38,8 +32,19 @@ import org.hibernate.Transaction;
 import org.hibernate.exception.ConstraintViolationException;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+import java.util.StringJoiner;
+import java.util.stream.Collectors;
 
 @Service(value = "TCMWORelationsService")
 @Scope("singleton")
@@ -49,7 +54,7 @@ public class TCMWORelationsService {
     private TCMWORelationDAO tCMWORelationDAO;
     
     @Autowired
-    private GWorkOrderDAO workOrderDAO;
+    private GWorkOrderDAO gWorkOrderDAO;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -62,6 +67,9 @@ public class TCMWORelationsService {
     
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
 
     List<String> getBusinessUnits() {
         return businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -100,7 +108,7 @@ public class TCMWORelationsService {
                 transaction = session.beginTransaction();
                 transaction.setTimeout(1000);
 
-                final GWorkOrders parentWorkOrder = workOrderDAO.getByWorkOrder(request.getParent(), true, businessUnitList);
+                final GWorkOrders parentWorkOrder = gWorkOrderDAO.getByWorkOrder(request.getParent(), true, businessUnitList);
                 if (Objects.isNull(parentWorkOrder)) {
                     throw new Exception("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
                 }
@@ -241,7 +249,7 @@ public class TCMWORelationsService {
     
     // WO Material Info
     
-    public WOMaterialInfoResponseDTO getMaterialInfo(String parentWorkOrder, boolean active) {
+    public ViewAllocationResponseDTO getMaterialInfo(String parentWorkOrder, boolean active) {
         StringJoiner sql = new StringJoiner(" ");
         sql.add("SELECT DISTINCT")
                 .add("TCM_WO_RELATION.P_NAME,")
@@ -254,8 +262,10 @@ public class TCMWORelationsService {
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
                 .add("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
-                .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
-                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE");
+                .add("IM_MATERIAL_ALLOCATION.WHO_MODIFIED,")
+                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ")
+                .add("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ")
+                .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES");
 
         sql.add("FROM TCM_WO_RELATION");
 
@@ -286,37 +296,62 @@ public class TCMWORelationsService {
                 .add("TCM_WO_RELATION.R_STATUS = :rStatus")
                 .add("AND")
                 .add("TCM_WO_RELATION.BUSINESS_UNIT IN (:businessUnits)");
-        WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO();
+        ViewAllocationResponseDTO result = new ViewAllocationResponseDTO();
         Session session = factory.openSession();
         try {
-            Date currentDate = dateUtils.getCurrentUTCDate();
             NativeQuery query = session.createNativeQuery(sql.toString());
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameter("rStatus", active ? "A" : "I");
-            query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+            query.setParameterList("businessUnits", businessUnitList);
 
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                results.add(new MaterialInfoQueryResultDTO(raw));
+                MaterialInfoQueryResultDTO record = new MaterialInfoQueryResultDTO(raw);
+                if (!Objects.isNull(raw[13])) {
+                    BigDecimal remainingTime = (BigDecimal) raw[13];
+                    String remainingRoomMinutes = remainingTime.toString() + "Min. (" +
+                            (remainingTime.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " HRS)";
+                    record.setRemainingRoomMinutes(remainingRoomMinutes);
+                }
+                
+                if (record.getMaterialHandlingExpirationDate() != null) {
+                    record.setMaterialHandlingExpirationDate(
+                            dateUtils.convertToBuTimeZone(record.getMaterialHandlingExpirationDate(), userInfo.getTimeZoneInfo().getTimeZone())
+                    );
+                }
+                results.add(record);
             }
 
-            result = new WOMaterialInfoResponseDTO(parentWorkOrder, currentDate);
+            result = new ViewAllocationResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
 
             if ((long) results.size() < 1) {
+                GWorkOrders workOrderRecord = workOrderDAO.getGWorkOrder(session, parentWorkOrder, businessUnitList);
+                if (workOrderRecord != null) {
+                    result.setPartNumber(workOrderRecord.getPartNumber());
+                }
                 return result;
             }
 
             MaterialInfoQueryResultDTO first = results.get(0);
             result.setPartNumber(first.getParentPartNumber());
-            results.forEach(result::appendChild);
-
-            if (results.stream().filter(k -> !Objects.isNull(k.getAuthor())).noneMatch(k -> k.getAuthor().isEmpty())) {
-                result.setCured(true);
-                return result;
+            for (MaterialInfoQueryResultDTO record : results) {
+                DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+                String shelfLifeExpirationDate = new String();
+                if(record.getShelfExpiresAt() != null){
+                    shelfLifeExpirationDate = df.format(record.getShelfExpiresAt());
+                }
+                result.getChildrenWO().add(new ViewAllocationsChildResponseDTO(record, shelfLifeExpirationDate));
             }
-
-            result.setCured(false);
+            
+            boolean isCured = true;
+            for(MaterialInfoQueryResultDTO record : results) {
+                if(StringHelper.isNullorEmpty(record.getAuthor())) {
+                    isCured = false;
+                }
+            }
+            result.setCured(isCured);
             result.setEarliestNonCuredAt(results.stream()
                     .filter(k -> !Objects.isNull(k.getAuthor()))
                     .filter(k -> k.getAuthor().isEmpty())
@@ -333,7 +368,8 @@ public class TCMWORelationsService {
         return result;
     }
     
-    public WOMaterialInfoResponseDTO getMaterialInfoForMaterialAllocation(String parentWorkOrder, boolean active) {
+
+    public ViewAllocationResponseDTO getMaterialInfoForMaterialAllocationReport(String parentWorkOrder, boolean active) {
         StringJoiner sql = new StringJoiner(" ");
         sql.add("SELECT DISTINCT")
                 .add("IM_MATERIAL_ALLOCATION.WORK_ORDER PARENT_WORK_ORDER,")
@@ -346,20 +382,30 @@ public class TCMWORelationsService {
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
                 .add("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
-                .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
-                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE ");
+                .add("IM_MATERIAL_ALLOCATION.WHO_MODIFIED,")
+                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ")
+                .add("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ")
+                .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES");
+        
 
         sql.add("FROM IM_MATERIAL_ALLOCATION");
+
+        sql.add(" LEFT JOIN SN_LOWER_LEVEL ")
+                .add(" ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
 
         sql.add("LEFT JOIN TCM_INVENTORY ON (")
                 .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER")
                 .add("AND")
-                .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
+                .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT")
+                .add("AND")
+                .add("TCM_INVENTORY.PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER")
+                .add("AND")
+                .add("TCM_INVENTORY.R_STATUS = 'A')");
 
         sql.add("LEFT JOIN TCM_TRANSACTION ON (")
-                .add("TCM_TRANSACTION.TRANSACTION_SN  = TCM_INVENTORY.TRANSACTION_SN")
+                .add("TCM_TRANSACTION.TRANSACTION_SN  = IM_MATERIAL_ALLOCATION.TRANSACTION_SN")
                 .add("AND")
-                .add("TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
+                .add("TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
 
         sql.add("LEFT JOIN RI_PO_LINE_ITEM ON (")
                 .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
@@ -367,36 +413,53 @@ public class TCMWORelationsService {
                 .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE")
                 .add("AND")
                 .add("RI_PO_LINE_ITEM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
-        
+
         sql.add("LEFT JOIN G_WORK_ORDERS ON (")
                 .add("G_WORK_ORDERS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER")
                 .add("AND")
                 .add("G_WORK_ORDERS.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
-        
+
         sql.add("LEFT JOIN G_ITEM_MASTER ON (")
                 .add("TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER")
                 .add("AND")
-                .add("G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT)");
-                
+                .add("G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
+
 
         sql.add("WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder")
                 .add("AND")
                 .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN (:businessUnits)");
-        WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO();
+
+        sql.add(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) ")
+                .add("FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
+        ViewAllocationResponseDTO result = new ViewAllocationResponseDTO();
         Session session = factory.openSession();
         try {
             NativeQuery query = session.createNativeQuery(sql.toString());
-
+             List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+            query.setParameterList("businessUnitList", businessUnitList);
 
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                results.add(new MaterialInfoQueryResultDTO(raw));
+                MaterialInfoQueryResultDTO record = new MaterialInfoQueryResultDTO(raw);
+                if (!Objects.isNull(raw[13])) {
+                    BigDecimal remainingTime = (BigDecimal) raw[13]; 
+                    String remainingRoomMinutes = remainingTime.toString() + "Min. (" + 
+                            (remainingTime.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " HRS)";
+                    record.setRemainingRoomMinutes(remainingRoomMinutes);
+                }
+
+                if (record.getMaterialHandlingExpirationDate() != null) {
+                    record.setMaterialHandlingExpirationDate(
+                            dateUtils.convertToBuTimeZone(record.getMaterialHandlingExpirationDate(), userInfo.getTimeZoneInfo().getTimeZone())
+                    );
+                }
+                results.add(record);
             }
 
-            result = new WOMaterialInfoResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
+            result = new ViewAllocationResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
 
             if ((long) results.size() < 1) {
                 return result;
@@ -404,22 +467,24 @@ public class TCMWORelationsService {
 
             MaterialInfoQueryResultDTO first = results.get(0);
             result.setPartNumber(first.getParentPartNumber());
-            results.forEach(result::appendChild);
+            for (MaterialInfoQueryResultDTO record : results) {
+                DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+                String shelfLifeExpirationDate = new String();
+                if(record.getShelfExpiresAt() != null){
+                    shelfLifeExpirationDate = df.format(record.getShelfExpiresAt());
+                }
+                result.getChildrenWO().add(new ViewAllocationsChildResponseDTO(record, shelfLifeExpirationDate));
+            }
             
+
             boolean isCured = true;
             for(MaterialInfoQueryResultDTO record : results) {
                 if(StringHelper.isNullorEmpty(record.getAuthor())) {
-                   isCured = false;
+                    isCured = false;
                 }
             }
-            if(isCured) {
-                result.setCured(isCured);
-                return result;
-            }
-
-            result.setCured(false);
+            result.setCured(isCured);
             result.setEarliestNonCuredAt(results.stream()
-                    .filter(k -> Objects.isNull(k.getAuthor()) || k.getAuthor().isEmpty())
                     .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
                     .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
                     .map(k -> k.getRoomExpiresAt().getTime())

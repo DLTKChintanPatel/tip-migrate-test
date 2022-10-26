@@ -1,4 +1,4 @@
-// LINT_TAG B52FB50F02F689CCFE947E72FB2D2786CB8DB7B75D71A035270CBE13F4F947A9
+// LINT_TAG B77DB4EA5935C1FF9BD529D8845CA13B8674A257A6A7C5BC994A0BB119D131EA
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -24,6 +24,7 @@ public class GSecToCmType extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
+    private String origBusinessUnit;
 
     public long getGSecToCmTypePk() {
         return GSecToCmTypePk;
@@ -119,5 +120,13 @@ public class GSecToCmType extends DomainBase {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
 }

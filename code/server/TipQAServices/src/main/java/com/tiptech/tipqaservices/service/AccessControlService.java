@@ -1,4 +1,4 @@
-// LINT_TAG 9BF6BAC291508A0B025BEB0273B3F523551E39EBBFD06C9DC4EA60CA23B5B9D3
+// LINT_TAG 86F952575CF2B982027DAF4361761AD60F087AE105B6B037506F22697870DF26
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -642,55 +642,62 @@ public class AccessControlService {
                 }
 
                 if(isValid) {
-                    if(!isNull(acIdsDTO)) {
-                        PropertyHelper.copyProperties(request.getAcIds(), acIdsToSave, PropertyHelper.getNullPropertyNames(acIdsDTO));
-
-                        if(acIdsToSave.getAcIdsPk() == 0) {
-                            acIdsToSave.setShowStatus("T");
-                            acIdsToSave.setRStatus("A");
-                            // acIdsToSave.setDmLimitedUser("F");
-                            acIdsToSave.setRevision(1);
-                            createNew = true;
-
-                            for (AcIdSecgrpRel securityGroup: request.getSecurityGroups()) {
-                                securityGroup.setLoginid(request.getLoginid());
-                                securityGroup.setDateModified(dateUtils.getCurrentUTCDate());
-                                securityGroup.setWhoModified(userInfo.getLoginId());
-                            }
-                        } else {
-                            existingAcIds = accessControlDAO.getLoginId(session, acIdsToSave.getLoginid());
-                            acIdsToSave.setRevision(existingAcIds.getRevision() + 1);
-                            acIdsToSave.setPasswd(existingAcIds.getPasswd());
-                            acIdsToSave.setPasswordSalt(existingAcIds.getPasswordSalt());
-                            acIdsToSave.setPasswdExpireDate(existingAcIds.getPasswdExpireDate());
-                            acIdsToSave.setPasswordChgDate(existingAcIds.getPasswordChgDate());
-                            acIdsToSave.setPasswordChged(existingAcIds.getPasswordChged());
-                            session.evict(existingAcIds);
-                            createNew = false;
-                        }
-
-                        if(acIdsDTO.isAcIdsCommentTextUpdated()) {
-                            acIdsToSave.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), acIdsDTO.getAcIdsCommentText(), acIdsToSave.getCommentsMtsn()));
-                        }
-
-                        acIdsToSave.setDateModified(dateUtils.getCurrentUTCDate());
-                        acIdsToSave.setWhoModified(userInfo.getLoginId());
-                        if(!isNull(request.getIsPersonnelIdRecordModified()) && request.getIsPersonnelIdRecordModified() && !isNull(personnelListWithLoginId) && !isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0){
-                            acIdsToSave.setPersonnelId(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId());
-                            personnelListWithLoginId.getPersonnelIdList().get(0).setLoginId(acIdsToSave.getLoginid());
-                            this.saveTmPersonnelRelatedData(personnelListWithLoginId, session);
-                        }
-
-                        if(createNew) {
-                            accessControlDAO.saveLoginIdWithSecurityGroups(acIdsToSave, request.getSecurityGroups(), session);
-                        } else {
-                            accessControlDAO.saveOrUpdateLoginId(acIdsToSave, createNew, session);
-                        }
-
-                        acIdsDTO = new AcIdsDTO();
-                        PropertyHelper.copyProperties(acIdsToSave, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToSave));
-                        response.setAcIds(acIdsDTO);
+                    PersonnelIdFindFormResponseListDTO personnelList = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, null, request.getLoginid(), null,
+                            null, null, null, null, null, null, null, null, null);
+                    if(!isNull(personnelList.getPersonnelIdList()) && personnelList.getPersonnelIdList().size() > 0  &&
+                            !isNull(request.getCurrentBusinessUnit()) && !isNullorEmpty(request.getCurrentBusinessUnit().getDeptNum()) &&
+                            !request.getCurrentBusinessUnit().getDeptNum().equals(personnelList.getPersonnelIdList().get(0).getDeptNum()) ) {
+                        this.saveTmPersonnelRelatedData(personnelList, session, request.getCurrentBusinessUnit().getDeptNum());
                     }
+                    if(!isNull(acIdsDTO)) {
+                    PropertyHelper.copyProperties(request.getAcIds(), acIdsToSave, PropertyHelper.getNullPropertyNames(acIdsDTO));
+
+                    if(acIdsToSave.getAcIdsPk() == 0) {
+                        acIdsToSave.setShowStatus("T");
+                        acIdsToSave.setRStatus("A");
+                        // acIdsToSave.setDmLimitedUser("F");
+                        acIdsToSave.setRevision(1);
+                        createNew = true;
+
+                        for (AcIdSecgrpRel securityGroup: request.getSecurityGroups()) {
+                            securityGroup.setLoginid(request.getLoginid());
+                            securityGroup.setDateModified(dateUtils.getCurrentUTCDate());
+                            securityGroup.setWhoModified(userInfo.getLoginId());
+                        }
+                    } else {
+                        existingAcIds = accessControlDAO.getLoginId(session, acIdsToSave.getLoginid());
+                        acIdsToSave.setRevision(existingAcIds.getRevision() + 1);
+                        acIdsToSave.setPasswd(existingAcIds.getPasswd());
+                        acIdsToSave.setPasswordSalt(existingAcIds.getPasswordSalt());
+                        acIdsToSave.setPasswdExpireDate(existingAcIds.getPasswdExpireDate());
+                        acIdsToSave.setPasswordChgDate(existingAcIds.getPasswordChgDate());
+                        acIdsToSave.setPasswordChged(existingAcIds.getPasswordChged());
+                        session.evict(existingAcIds);
+                        createNew = false;
+                    }
+
+                    if(acIdsDTO.isAcIdsCommentTextUpdated()) {
+                        acIdsToSave.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), acIdsDTO.getAcIdsCommentText(), acIdsToSave.getCommentsMtsn()));
+                    }
+
+                    acIdsToSave.setDateModified(dateUtils.getCurrentUTCDate());
+                    acIdsToSave.setWhoModified(userInfo.getLoginId());
+                    if(!isNull(request.getIsPersonnelIdRecordModified()) && request.getIsPersonnelIdRecordModified() && !isNull(personnelListWithLoginId) && !isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0){
+                        acIdsToSave.setPersonnelId(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId());
+                        personnelListWithLoginId.getPersonnelIdList().get(0).setLoginId(acIdsToSave.getLoginid());
+                        this.saveTmPersonnelRelatedData(personnelListWithLoginId, session, null);
+                    }
+
+                    if(createNew) {
+                        accessControlDAO.saveLoginIdWithSecurityGroups(acIdsToSave, request.getSecurityGroups(), session);
+                    } else {
+                        accessControlDAO.saveOrUpdateLoginId(acIdsToSave, createNew, session);
+                    }
+
+                    acIdsDTO = new AcIdsDTO();
+                    PropertyHelper.copyProperties(acIdsToSave, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToSave));
+                    response.setAcIds(acIdsDTO);
+                }
 
                     if(request.getAddedCountryCodeList() != null && request.getAddedCountryCodeList().size() > 0) {
                         for(GCountryCode countryCode: request.getAddedCountryCodeList()) {
@@ -926,7 +933,7 @@ public class AccessControlService {
         return response;
     }
     
-    private void saveTmPersonnelRelatedData(PersonnelIdFindFormResponseListDTO personnelListWithLoginId, Session session) throws SQLException, Exception{
+    private void saveTmPersonnelRelatedData(PersonnelIdFindFormResponseListDTO personnelListWithLoginId, Session session, String deptNum) throws SQLException, Exception{
         TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelRecordByPk(personnelListWithLoginId.getPersonnelIdList().get(0).getTmPersonnelPk());
         tmPersonnel.setLoginid(personnelListWithLoginId.getPersonnelIdList().get(0).getLoginId());
         tmPersonnel.setRevision(tmPersonnel.getRevision() + 1);
@@ -937,6 +944,9 @@ public class AccessControlService {
         tmPersonnelBum.setRevision(tmPersonnelBum.getRevision() + 1);
         tmPersonnelBum.setWhoModified(userInfo.getLoginId());
         tmPersonnelBum.setDateModified(dateUtils.getCurrentUTCDate());
+        if (!isNullorEmpty(deptNum)) {
+            tmPersonnelBum.setDeptNum(deptNum);
+        }
 
         if (session == null) {
             tmPersonnelDAO.saveOrUpdateObject(tmPersonnel);
@@ -1071,7 +1081,8 @@ public class AccessControlService {
             amRecord.setLastEscLoginid("");
             // escalation values
             List<String> buList = new ArrayList<>();
-            buList.add(amRecord.getBusinessUnit());
+//            buList.add(amRecord.getBusinessUnit());
+            buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
             if ( "T".equals(amType.getResetEscIfReassign()) && amType.getEscNotify() != null ) {
                 Date dateToday = dateUtils.getCurrentUTCDate();

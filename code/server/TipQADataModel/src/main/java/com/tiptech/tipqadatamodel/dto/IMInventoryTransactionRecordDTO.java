@@ -1,4 +1,4 @@
-// LINT_TAG DA6F8DF4E4D1CFFD8159067751D9F32D952467829ACF54D6789341D2BF8BE2D4
+// LINT_TAG 1F4BD9C31E9CB1ADA01BE3FA0AC453379C20673CFD37C725C9339F896B863A06
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -31,8 +31,8 @@ public class IMInventoryTransactionRecordDTO {
     private String preReleaseNumber;
     private String businessUnit;
     private Long shelfLifeWarningDays;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private Long coolerLifeWarningMinutes;
     @JsonSerialize(using = JsonDateSerializer.class)
@@ -40,8 +40,8 @@ public class IMInventoryTransactionRecordDTO {
     private Date lifeLimitExpDate;
     private String toolNum;
     private String poNumber;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     private String receiverNumber;
@@ -78,9 +78,17 @@ public class IMInventoryTransactionRecordDTO {
     private Long roomLifeWarningMinutes;
     private Long coolerLifeMinutes;
     private TcmTransaction tcmTransaction;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date shelfLifeWipExpDate;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
-    private Date shelfLifeWipExpDate;
+    private Date manufactureDate;
+    private Boolean transactionIn;
+    private String stockRoomLocation;
+    private String locationCode;
+    private String parentInventoryItemNumber;
+    private Long remainingCoolerMinutes;
 
     public IMInventoryTransactionRecordDTO() {
     }
@@ -156,6 +164,8 @@ public class IMInventoryTransactionRecordDTO {
               this.parentWorkOrder = this.workOrder;
               this.workOrder = null;
           }
+          this.remainingCoolerMinutes = (element[i] == null) ? 0L : ((BigDecimal) element[i]).longValue();
+          i++;
         }
     }
 
@@ -557,5 +567,53 @@ public class IMInventoryTransactionRecordDTO {
 
     public void setShelfLifeWipExpDate(Date shelfLifeWipExpDate) {
         this.shelfLifeWipExpDate = shelfLifeWipExpDate;
+    }
+
+    public Date getManufactureDate() {
+        return manufactureDate;
+    }
+
+    public void setManufactureDate(Date manufactureDate) {
+        this.manufactureDate = manufactureDate;
+    }
+
+    public Boolean getTransactionIn() {
+        return transactionIn;
+    }
+
+    public void setTransactionIn(Boolean transactionIn) {
+        this.transactionIn = transactionIn;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
+    }
+
+    public String getParentInventoryItemNumber() {
+        return parentInventoryItemNumber;
+    }
+
+    public void setParentInventoryItemNumber(String parentInventoryItemNumber) {
+        this.parentInventoryItemNumber = parentInventoryItemNumber;
+    }
+
+    public Long getRemainingCoolerMinutes() {
+        return remainingCoolerMinutes;
+    }
+
+    public void setRemainingCoolerMinutes(Long remainingCoolerMinutes) {
+        this.remainingCoolerMinutes = remainingCoolerMinutes;
     }
 }

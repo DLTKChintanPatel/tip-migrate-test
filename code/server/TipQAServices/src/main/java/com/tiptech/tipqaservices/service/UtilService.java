@@ -1,4 +1,4 @@
-// LINT_TAG EBC8AD71BF6C15016A8A4C9A39C13CA91BA41C88F024935A832476697C7D7E24
+// LINT_TAG 754B2CA7B01C76D66EAF0FD7F14F5FE7332BC2737F31B4AEB73F6D66E98710DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,14 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.CurrentDateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
@@ -31,6 +36,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
+import java.net.InetAddress;
 import java.net.URL;
 import java.sql.SQLException;
 import java.text.ParseException;
@@ -73,6 +79,12 @@ public class UtilService {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private UtilDAO utilDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
     static Set<String> selfClosingHtmlElements = new HashSet<>(Arrays.asList("area", "base", "br", "col", "embed", "hr",
             "img", "input", "link", "meta", "param", "source", "track", "wbr"));
        
@@ -104,6 +116,14 @@ public class UtilService {
             fName.append(name);
         }
         return fName.toString();
+    }
+
+    public AcIds loginDetails(String name, String bu) {
+        if ( name == null ) {
+            return null;
+        }
+        AcIds acIds = userDAO.getAcIds(name);
+        return acIds;
     }
     
     public boolean hasSupplierSiteCodeAccess(String supplier, String siteCode) {
@@ -453,6 +473,68 @@ public class UtilService {
             }
         }
         return result;
+    }
+
+    public String prepareLoginPayloadJsonString(String username, String password) {
+        ObjectMapper mapper = new ObjectMapper();
+        ObjectNode payloadJson = mapper.createObjectNode();
+        ObjectNode authentication = mapper.createObjectNode();
+        authentication.put("username", username);
+        authentication.put("password", password);
+        payloadJson.set("authentication", authentication);
+        return payloadJson.toString();
+    }
+    
+    public String getBasicAuthenticationHeader(String username, String password) {
+        String valueToEncode = username + ":" + password;
+        return "Basic " + Base64.getEncoder().encodeToString(valueToEncode.getBytes());
+    }
+
+    public String getServerName() throws Exception {
+        return InetAddress.getLocalHost().getHostName();
+    }
+
+    public boolean canRunScheduler(List<String> businessUnitList) {
+        String serverName = "";
+        try {
+            serverName = getServerName();
+        } catch (Exception ex) {
+            logger.error("Could not parse server Name", ex);
+            return false;
+        }
+        return canRunScheduler(businessUnitList, serverName);
+    }
+    public boolean canRunScheduler(List<String> businessUnitList, String serverName) {
+        if(businessUnitList.isEmpty()) {
+            return false;
+        }
+        return utilDAO.canRunSchedulerServices(serverName, businessUnitList);
+    }
+
+    public boolean checkWhetherAllowedToRunSchedulerForConFormat(List<ConditionalFormat> conditionalFormatList)  throws Exception{
+        Set<String> businessUnitList = new HashSet<>();
+        for (ConditionalFormat conditionalFormat : conditionalFormatList) {
+            businessUnitList.addAll(getBusinessUnitList(conditionalFormat.getOwnerId()));
+        }
+        if (canRunScheduler(new ArrayList<>(businessUnitList))) {
+            return true;
+        }
+        return false;
+    }
+
+    public List<String> getBusinessUnitList(String ownerId) throws Exception {
+        List<String> businessUnitList;
+        businessUnitList = businessUnitDAO.getUserAllowedBU(ownerId).stream().distinct().collect(Collectors.toList());
+        return businessUnitList;
+    }
+
+    public boolean isDuplicateBasedOnPk(long existingRecordPk, long newRecordPk) {
+        //When user tries to update code of a relation with a code which is already available in another relation,
+        // then application should show duplicate warning message. 
+        //For this reason, when updating code of an existing relation
+        // we need to check if there is another relation with the same code but different primary key. 
+        //Otherwise application will throw ConstraintViolationException.
+        return existingRecordPk != newRecordPk;
     }
 
 }

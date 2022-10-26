@@ -1,4 +1,4 @@
-// LINT_TAG 18C4A49468809C7FF2FC476DF08539EE8F362ACF8F4BF46BE574447400E438FC
+// LINT_TAG 7A135C51267039FE69F9A1BF5F86A2E4A254926BE432BFF7E65A426D2531B41B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -329,7 +329,7 @@ public class LoginController {
             requestDTO.setLoginId(authentication.getName());
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
                 applicationId = userLoginRequestDTO.getModuleId();
-            } else {
+            } else if (!isNull(userInfo) && userInfo.getApplicationId() != null){
                 applicationId = userInfo.getApplicationId().toString();
             }
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())){
@@ -365,15 +365,17 @@ public class LoginController {
                 requestDTO.setBusinessUnit(userParamsResp.get("businessUnit"));
             }
 
+            if(samlAuthEnabled || userLoginRequestDTO.isSamlUser()) {
+                response.setSamlUser(true);
+                requestDTO.setSamlUser(true);
+            }
+
             //If module id doesn't work in request then default it to SQM for now
             if(applicationId != null && "SFE".equals(applicationId)) {
                 response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
 
             } else {
                 response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
-            }
-            if(samlAuthEnabled) {
-                response.setSamlUser(true);
             }
 
             System.out.println("userParams: " + userParams);

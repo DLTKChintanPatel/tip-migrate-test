@@ -1,4 +1,4 @@
-// LINT_TAG 2160EAC4A64DF288C9BA6C21F7114CF70D1152A07DB9E2505F724907DB23B6D6
+// LINT_TAG 9B9D5FAC05717F43215EFF0D761277D2167B8772C08C72706F5A2B94C20ED922
 package com.tiptech.tipqadatamodel.dto;
 
 public class TcmLabelDTO extends BaseRequestDTO{
@@ -12,6 +12,12 @@ public class TcmLabelDTO extends BaseRequestDTO{
     private String container;
     private String materialExpirationDate;
     private String remainingRoomMinutes;
+    private String workOrder;
+    private String poNumber;
+    private String poLineNumber;
+    private String receiverNumber;
+    private String dateOfReceiptCompletion;
+    private String storageLocation;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -91,5 +97,52 @@ public class TcmLabelDTO extends BaseRequestDTO{
 
     public void setRemainingRoomMinutes(String remainingRoomMinutes) {
         this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public String getPoLineNumber() {
+        return poLineNumber;
+    }
+
+    public void setPoLineNumber(String poLineNumber) {
+        this.poLineNumber = poLineNumber;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+
+    public String getDateOfReceiptCompletion() {
+        return dateOfReceiptCompletion;
+    }
+
+    public void setDateOfReceiptCompletion(String dateOfReceiptCompletion) {
+        this.dateOfReceiptCompletion = dateOfReceiptCompletion;
+    }
+
+    public String getStorageLocation() {
+        return storageLocation;
+    }
+
+    public void setStorageLocation(String storageLocation) {
+        this.storageLocation = storageLocation;
     }
 }

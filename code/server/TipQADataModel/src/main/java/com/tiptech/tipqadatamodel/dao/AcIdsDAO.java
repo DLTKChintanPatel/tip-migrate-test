@@ -1,4 +1,4 @@
-// LINT_TAG E753E43BDAC4094E5C9CB55A4520324F751324FEEF2A715F65E2FD7B7B9D5B78
+// LINT_TAG A962A7E4B016B6E7A24EBF22520D6D88A6D60C12CCD37E6705848AEC37E86797
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -225,5 +225,21 @@ public class AcIdsDAO extends BaseDAO {
 
         list = session.createQuery(criteria).getResultList();
         return list;
+    }
+
+    @Transactional
+    public List<String> getLoginIdsAssociatedToPersonnelId(String personnelId, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(" SELECT LOGINID FROM AC_IDS \n");
+        sb.append(" WHERE PERSONNEL_ID = :personnelId \n");
+        sb.append(" AND DFLT_BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("personnelId", personnelId);
+        query.setParameter("businessUnit", businessUnit);
+        List<String> loginIdList = query.getResultList();
+        return loginIdList;
     }
 }

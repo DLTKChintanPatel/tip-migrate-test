@@ -1,4 +1,4 @@
-// LINT_TAG 2AF802F2392320A0072737F00466707DA84819355EC2A5A3592177F366862CA9
+// LINT_TAG FCB8323149D5A8724247F6FB4A0E92183282E7D9746E7F7EDEAC526CDB5D77B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -17,6 +17,7 @@ public class DmTypeToAprovals  extends DomainBase {
      private String approvals;
      private String notification;
      private String businessUnit;
+     private String origBusinessUnit;
 
     public DmTypeToAprovals() {
     }
@@ -90,9 +91,13 @@ public class DmTypeToAprovals  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
 
-
-
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 }
 
 

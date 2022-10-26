@@ -1,4 +1,4 @@
-// LINT_TAG 7932A89F64127428B0DF26E3A4D3ECBF7D09B0137BEDDC411D0C1586154A4104
+// LINT_TAG D2F119BA45BF199B0ADF339053A5512D55C68AA7D78C220200D6EE0406ED9731
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -193,6 +194,28 @@ public class RiTransactDAO extends BaseDAO {
         return query.list();
     }
 
+    @Transactional
+    public List<RiTransact> getRiTransactRec(Session session, String busUnit, String lotCode, String receiverNum) {
+        StringBuilder sb = new StringBuilder(1048);
+        sb.append("Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :busUnit \n"
+                + " AND RI_TRANSACT.R_STATUS = 'A' \n"
+                + " AND RI_TRANSACT.LOT_CODE = :lotCode \n"
+                + " AND RI_TRANSACT.RECEIVER_NUM = :receiverNum \n"
+                + " ORDER BY RI_TRANSACT.RI_TRANSACT_SN \n");
+
+        // Session session = sessionFactory.openSession();
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.addEntity(RiTransact.class);
+        query.setParameter("busUnit", busUnit);
+        query.setParameter("lotCode", lotCode);
+        query.setParameter("receiverNum", receiverNum);
+
+        return query.list();
+    }
 
     @Transactional
     public boolean isRIHasDestroyedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn) {
@@ -268,27 +291,29 @@ public class RiTransactDAO extends BaseDAO {
         return tlist.get(0);
     }
 
-    @Transactional
-    public RiTransact getLastRiTransact(List<String> buList, List<String> partList, String serialNum) {
-        return getLastRiTransact(sessionFactory.getCurrentSession(), buList, partList, serialNum);
-    }
 
-    public RiTransact getLastRiTransact(Session session, List<String> buList, List<String> partList, String serialNum) {
+    public RiTransact getLastRiTransact(Session session, List<String> buList, String partNumber, String serialNum, boolean allPartFilter) {
         StringBuilder sb = new StringBuilder(256);
-
-        List<String> partsWithQuote = new ArrayList<>();
-        for (String partNumber : partList) {
-            partsWithQuote.add("'" + partNumber +"'");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append("SELECT \n");
+        }else{
+            sb.append("SELECT TOP 1 \n");
         }
-
-        sb.append("SELECT * \n");
-        sb.append("FROM RI_TRANSACT \n");
-        sb.append("WHERE BUSINESS_UNIT IN ( :buList ) AND \n");
-//        sb.append("AND PART_NUMBER IN ( :partList ) \n");
-        sb.append(getInClause("PART_NUMBER", partsWithQuote));
-        sb.append("AND BEGINNING_SN = :serialNum \n");
-        sb.append("AND R_STATUS = 'A' \n");
-        sb.append("ORDER BY DATE_TRANSACT DESC \n");
+        sb.append(" RI_TRANS.* \n");
+        sb.append("FROM RI_TRANSACT RI_TRANS\n");
+        if(allPartFilter) {
+            sb.append(getPartNumberInnerJoinSQL("RI_TRANS.PART_NUMBER"));
+        }
+        sb.append("WHERE RI_TRANS.BUSINESS_UNIT IN ( :buList ) \n");
+        sb.append("AND RI_TRANS.BEGINNING_SN = :serialNum \n");
+        sb.append("AND RI_TRANS.R_STATUS = 'A' \n");
+         if(!allPartFilter) {
+            sb.append(" AND RI_TRANS.PART_NUMBER = :partNumber \n");
+        }
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append(" AND ROWNUM = 1 \n");
+        }
+        sb.append("ORDER BY RI_TRANS.DATE_TRANSACT DESC \n");
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(RiTransact.class);
@@ -296,6 +321,9 @@ public class RiTransactDAO extends BaseDAO {
         query.setParameterList("buList", buList);
 //        query.setParameterList("partList", partList);
         query.setParameter("serialNum", serialNum);
+        if(!allPartFilter) {
+            query.setParameter( "partNumber", partNumber );
+        }
 
         List<RiTransact> qlist = query.list();
         RiTransact response = null;

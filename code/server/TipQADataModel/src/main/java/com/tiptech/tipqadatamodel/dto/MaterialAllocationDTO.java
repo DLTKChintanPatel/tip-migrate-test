@@ -1,4 +1,4 @@
-// LINT_TAG 816FFF31F3CA4D631A1F0DC2175F07E478A08C403396735DBCFC41A4B6E6A86D
+// LINT_TAG 177FEFCB417C919F26229A8384516AF988EE7BAB1AEB489F2F92661FD5C3E2A8
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -7,6 +7,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -26,6 +28,7 @@ public class MaterialAllocationDTO {
     private Date coolerExpirationDate;
     private Long remainingCoolerMinutes;
     private String suppressMatAllocToHost;
+    private Long remRoomMinAtCure;
     
     //TCM_INVENTORY
     private String inventoryStatus;
@@ -35,8 +38,8 @@ public class MaterialAllocationDTO {
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date shelfLifeExpirationDate;
     private Long remainingRoomMinutes;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private Date lifeLimitExpDate;
     
@@ -53,6 +56,8 @@ public class MaterialAllocationDTO {
     
     //TCM_TRANSACTION
     private String preReleaseNumber;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
     
     //TCM_INV_STAT
@@ -80,7 +85,8 @@ public class MaterialAllocationDTO {
         this.lotCode = (String)element[i++];
         this.container = (String)element[i++];
         this.shelfLifeExpirationDate = (Date)element[i++];
-        this.remainingRoomMinutes = ((Number)element[i++]).longValue();
+        Number remainingRoomMinsNumber = ((Number)element[i++]);
+        this.remainingRoomMinutes = ((remainingRoomMinsNumber != null) ? remainingRoomMinsNumber.longValue() : 0L);
         this.partNumber = (String)element[i++];
         this.partDesc = (String)element[i++];
         this.shelfLifeWarningDays = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
@@ -94,5 +100,6 @@ public class MaterialAllocationDTO {
         i++;
         this.llQuantity = (BigDecimal)element[i++];
         this.lifeLimitExpDate = (Date) element[i++];
+        this.remRoomMinAtCure =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
     }
 }

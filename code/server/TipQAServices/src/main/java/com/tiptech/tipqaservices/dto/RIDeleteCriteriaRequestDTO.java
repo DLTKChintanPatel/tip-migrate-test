@@ -1,4 +1,4 @@
-// LINT_TAG B44F31E9DDC172AEED21E8664DF11711CF52A5CB5297252F59E3DCA6DDF9C284
+// LINT_TAG D5AAA39CBF299765CBACA9DF142980E2BB750DD013D3BFD19F18F41B9A38444E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
@@ -15,6 +15,7 @@ public class RIDeleteCriteriaRequestDTO extends RequestDTO {
     private boolean deleteCriteria;
     private long riResultPk;
     private long riNumResultPk;
+    private String inspOrigin;
 
     public RIDeleteCriteriaRequestDTO() {
     }
@@ -57,6 +58,14 @@ public class RIDeleteCriteriaRequestDTO extends RequestDTO {
 
     public void setRiNumResultPk(long riNumResultPk) {
         this.riNumResultPk = riNumResultPk;
+    }
+
+    public String getInspOrigin() {
+        return inspOrigin;
+    }
+
+    public void setInspOrigin(String inspOrigin) {
+        this.inspOrigin = inspOrigin;
     }
 
     @Override

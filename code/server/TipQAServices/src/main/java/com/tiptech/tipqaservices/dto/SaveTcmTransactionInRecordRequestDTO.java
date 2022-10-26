@@ -1,4 +1,4 @@
-// LINT_TAG 97C016460CF3E130AC0498B46589100A7BC243D1DE4FD6971ED312B3891C6C43
+// LINT_TAG 473749837E3EB8D0A271F082D230F81A14B7AC9430CE643855F59364EE458C8D
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
@@ -25,7 +25,9 @@ public class SaveTcmTransactionInRecordRequestDTO extends BaseRequestDTO {
     private boolean validateAssetNumber;
     private String stockRoomLocation;
     private boolean fromAPI;
-    
+    private GetInventoryRecordForTransactionOutResponseDTO transactionOutDTO;
+    private Boolean isCreatingInventory;
+
     public SaveTcmTransactionInRecordRequestDTO() {
     }
 
@@ -108,7 +110,7 @@ public class SaveTcmTransactionInRecordRequestDTO extends BaseRequestDTO {
     public void setContainerTransacCB(String containerTransacCB) {
         this.containerTransacCB = containerTransacCB;
     }
-    
+
     public String getTransactionType() {
         return transactionType;
     }
@@ -164,4 +166,15 @@ public class SaveTcmTransactionInRecordRequestDTO extends BaseRequestDTO {
     public void setFromAPI(boolean fromAPI) {
         this.fromAPI = fromAPI;
     }
+
+    public GetInventoryRecordForTransactionOutResponseDTO getTransactionOutDTO() {
+        return transactionOutDTO;
+    }
+
+    public void setTransactionOutDTO(GetInventoryRecordForTransactionOutResponseDTO transactionOutDTO) {
+        this.transactionOutDTO = transactionOutDTO;
+    }
+    public Boolean getCreatingInventory() { return isCreatingInventory; }
+
+    public void setCreatingInventory(Boolean creatingInventory) { isCreatingInventory = creatingInventory; }
 }

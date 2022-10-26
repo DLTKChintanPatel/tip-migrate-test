@@ -1,4 +1,4 @@
-// LINT_TAG 6ED85FAA7ACB07D5F08E1791B351C073AD2D6B7EB8B411CA4281F6F5DD0C8622
+// LINT_TAG 4977F5DAA7D98C0A00A29E79EAE34C483DD151BEA7738C92BE4CE9584A830A16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -294,18 +294,22 @@ public class GtMasterDAO extends BaseDAO {
         return list;
     }
 
-    public GtMaster getGtMaster(String businessUnit, String toolNum) {
-        Session session = sessionFactory.getCurrentSession();
+    public GtMaster getGtMaster(Session session, String businessUnit, String toolNum) {
         Criteria cr = session.createCriteria(GtMaster.class);
 
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
         cr.add(Restrictions.eq("RStatus", "A"));
-        
+
         logger.log(Level.INFO, "01. About to check GTMaster uniqueness");
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
         logger.log(Level.INFO, "02. Finished checking GTMaster uniqueness :\n"+gtMaster);
         return gtMaster;
+    }
+
+    public GtMaster getGtMaster(String businessUnit, String toolNum) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGtMaster(session, businessUnit, toolNum);
     }
      
     public GtMaster getGtMaster(String businessUnit, String toolNum, String rStatus) {
@@ -1032,7 +1036,6 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("        GT_VEND_USE.OUT_STOCK_ROOM, ");
             sql.append("        GT_MASTER.CONTRACT_AUTH_DOC, ");
             sql.append("        GT_MASTER.GT_STATUS_CODE, ");
-            sql.append("        GT_MASTER.CALIBRATION_COST, ");
             sql.append("        GT_MASTER.CERTIFICATE_NUM, ");
             sql.append("        GT_VEND_USE.SUPPLIER_AUTH_DOC, ");
             sql.append("        GT_VEND_USE.SUPPLIER_AUTH_DATE, ");
@@ -1580,9 +1583,16 @@ public class GtMasterDAO extends BaseDAO {
         List<GtMaster> gtMaster = cr.list();
         return gtMaster;
      }
-     
-     public List<GtMaster> getGtMasterByToolNumList(List<String> toolNumbers, String businessUnit){
+
+    public List<GtMaster> getGtMasterByToolNumList(List<String> toolNumbers, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getGtMasterByToolNumList(session, toolNumbers, businessUnit);
+    }
+     
+     public List<GtMaster> getGtMasterByToolNumList(Session session, List<String> toolNumbers, String businessUnit){
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(GtMaster.class);
         cr.add(Restrictions.in("toolNum", toolNumbers));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
