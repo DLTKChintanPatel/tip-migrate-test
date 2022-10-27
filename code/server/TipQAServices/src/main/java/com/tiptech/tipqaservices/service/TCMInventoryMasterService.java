@@ -1,4 +1,4 @@
-// LINT_TAG FD7F4EC0EB5139952BA20CCCBD1FD4700F9B8CFF21F2ADD815B28877F8C7E600
+// LINT_TAG A045A4EC475CDBCA94DF78957EB235DF36D0155C9EFAF6C20ADF4CC65692FA29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -543,7 +543,11 @@ public class TCMInventoryMasterService {
         inventoryTransactionRequestDTO.setInventoryStatus(inventoryRecord.getInventoryStatus());
         inventoryTransactionRequestDTO.setBusinessUnit(inventoryRecord.getBusinessUnit());
         inventoryTransactionRequestDTO.setCreatingInventory(true);
-        inventoryTransactionRequestDTO.setLoginId(userInfo.getLoginId());
+        if (isNull(userInfo)) {
+            inventoryTransactionRequestDTO.setLoginId("System");
+        } else {
+            inventoryTransactionRequestDTO.setLoginId(userInfo.getLoginId());
+        }
         inventoryTransactionRequestDTO.setToolNum(inventoryRecord.getToolNum());
         inventoryTransactionRequestDTO.setStockRoomLocation(inventoryRecord.getStockRoomLocation());
 
