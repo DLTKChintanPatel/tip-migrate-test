@@ -1,4 +1,4 @@
-// LINT_TAG FCB4F2B6AE620B46827A6A8ECFD6AE6BB5C876A7866E7B5FA3F3D26C3D246F8D
+// LINT_TAG 6B546C3625818AD5BD6FF36DFB41A0B4DBA19CCB7FE052D0898EA2C43DEED32F
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -23,15 +23,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "StgSpecificCriteriaDAO")
 @Transactional
 public class StgSpecificCriteriaDAO extends BaseDAO{
-    
+
     final static Logger logger = LogManager.getLogger(StgSpecificCriteriaDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
-    
+
     public List<StgSpecificCriteria> getStgSpecificCriteriaList(String businessUnit, String rStatus) {
         List<String> transType = new ArrayList();
         transType.add("A");
@@ -44,7 +44,7 @@ public class StgSpecificCriteriaDAO extends BaseDAO{
         List<StgSpecificCriteria> recordList = queryList(StgSpecificCriteria.class, conditions);
         return recordList;
     }
-    
+
     public Boolean saveStgSpecificCriteria(StgSpecificCriteria stgSpecificCriteria, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Transaction tx = null;
@@ -54,25 +54,25 @@ public class StgSpecificCriteriaDAO extends BaseDAO{
             if(stgSpecificCriteria.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
-                
+
                 if(isNewRecord) {
                     session.save(stgSpecificCriteria);
                 } else {
                     session.update(stgSpecificCriteria);
                 }
-                
+
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Specific Criteria: " +  stgSpecificCriteria.getCritCode(), logs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Specific Criteria: " +  stgSpecificCriteria.getCritCode(), logs);
             }
-            
-            response = true;           
+
+            response = true;
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,"Saved Specific Criteria: " + stgSpecificCriteria.getCritCode() + "; Exception: " + e.getMessage());
-            
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,"Saved Specific Criteria: " + stgSpecificCriteria.getCritCode() + "; Exception: " + e.getMessage());
+
             if (tx != null) {
                 tx.rollback();
             }
-            
+
             throw e;
         } finally {
             if(session != null) {
@@ -81,7 +81,7 @@ public class StgSpecificCriteriaDAO extends BaseDAO{
         }
         return  response;
     }
-    
+
     private void validateStgSpecificCriteria(StgSpecificCriteria stgSpecificCriteria, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
         stgSpecificCriteria.setBusinessUnit(stgSpecificCriteria.validate("BUSINESS_UNIT", stgSpecificCriteria.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
         stgSpecificCriteria.setCritCode(stgSpecificCriteria.validate("CRIT_CODE", stgSpecificCriteria.getCritCode(), 20, true, logId, agentInfo, agentLog));

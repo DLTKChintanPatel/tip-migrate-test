@@ -1,4 +1,4 @@
-// LINT_TAG 15FDA1456524DF8F08F0F7D18725E89011548413583146BDDB7D90A0E88728E1
+// LINT_TAG 40EC8AF13D33B53E281B9A9CBC19D719DD4C11A6A43B1AED944432816CEB4961
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,13 +60,13 @@ public class InterfaceReportsService extends InterfaceERPService {
 
     @Autowired
     private AgentLog agentLog;
-    
+
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
+
     @Autowired
     private DateUtils dateUtils;
-    
+
     @Autowired
     private ServletContext context;
 
@@ -75,13 +75,13 @@ public class InterfaceReportsService extends InterfaceERPService {
 
     @Autowired
     private UserDAO userDAO;
-    
+
     @Autowired
     private SessionFactory sessionFactory;
 
     @Autowired
     private EmailMsgWebDAO emailMsgWebDAO;
-    
+
     @Autowired
     private ThreadExecutorService executorService;
 
@@ -90,7 +90,7 @@ public class InterfaceReportsService extends InterfaceERPService {
 
     @Autowired
     NotificationTemplateService notificationTemplateService;
-    
+
 
     @Override
     Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -108,12 +108,12 @@ public class InterfaceReportsService extends InterfaceERPService {
             interfaceReportsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
         } finally {
             agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RI Warning");
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RI Warning");
         }
 
         return response;
     }
-    
+
     public Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String agentName) throws Exception {
 
         boolean response = false;
@@ -236,8 +236,8 @@ public class InterfaceReportsService extends InterfaceERPService {
             String emailToAddress = getEmailToStringFromListOfRecipients(emailRecipients);
             String emailFromAddress = !isNullorEmpty(emailOptions.smtpUserName) ? emailOptions.smtpUserName : InterfaceReportsMailDAO.getDefaultFrom();
             SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(
-                    emailOptions, dateUtils.getCurrentUTCDate(), InterfaceReportsMailDAO.exportReportToByteArray(jasperPrint), true, 
-                    "RI Warning Report.pdf", emailToAddress, emailFromAddress, null, "Supplier Parts Without Planning", 
+                    emailOptions, dateUtils.getCurrentUTCDate(), InterfaceReportsMailDAO.exportReportToByteArray(jasperPrint), true,
+                    "RI Warning Report.pdf", emailToAddress, emailFromAddress, null, "Supplier Parts Without Planning",
                     agentDetail.getAgentOptions().tRIWarningOptions.pageContent, false,""
             );
             EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
@@ -257,7 +257,7 @@ public class InterfaceReportsService extends InterfaceERPService {
 
         return response;
     }
-    
+
     public String getEmailToStringFromListOfRecipients(List<String> recipients) {
         String toList = String.join(";", recipients);
         return toList;

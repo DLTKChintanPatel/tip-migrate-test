@@ -9,15 +9,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
-import com.tiptech.tipqadatamodel.domain.RiWarningReportDTO;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import java.io.File;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -26,12 +23,6 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
-import javax.servlet.ServletContext;
-import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 
 import java.util.*;
 
@@ -51,17 +42,17 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private AgentLog agentLog;
-    
+
     @Autowired
     private InterfaceDAO interfaceDao;
 
     public void addInitializationLog(String agentName, long logId, AgentInfoDTO agentInfo) throws Exception {
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentName);
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentName);
     }
 
     public void pushExceptionLog(AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId, String agentName, Exception e) {
         String stackTrace =  AgentUtil.getStackTraceMessage(e);
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceReportsDAO.processAgent" + agentName + " Exception: " + e.getMessage(), logs, stackTrace);
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceReportsDAO.processAgent" + agentName + " Exception: " + e.getMessage(), logs, stackTrace);
     }
 
     public GEmailMsgWeb createEmailMsgWeb(String messageType, String businessUnit, String recipient, String rtype,
@@ -97,12 +88,12 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         emailMsg.setSubject(subject);
         return emailMsg;
     }
-    
+
     public boolean isValidEmail(String email) {
         String regex = "^[\\w-_\\.+]*[\\w-_\\.]\\@([\\w]+\\.)+[\\w]+[\\w]$";
         return email.matches(regex);
     }
-    
+
     private boolean hasSpecificCriteriaForRiWarning(RiPoLineItem poItem, GBusinessUnit businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT 1 from ri_criteria c ");
@@ -126,13 +117,13 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         sql.append(" or c.po_line = :po_po_line) ");
         sql.append(" and c.r_status = 'A' ");
         sql.append(" and c.date_approved is not null;");
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("BU", businessUnit.getBusinessUnit());
         query.setParameter("MB", businessUnit.getParentBu());
-        
+
         if (poItem.getPartNumber() != null) {
             query.setParameter("po_part_number", poItem.getPartNumber());
         }
@@ -148,14 +139,14 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         if (poItem.getPoNumber() != null) {
             query.setParameter("po_po_number", poItem.getPoNumber());
         }
-        
+
         query.setParameter("po_po_line", poItem.getPoLine());
 
         List<Object[]> specificCriteriaList = query.list();
-        
+
         return specificCriteriaList.isEmpty() == false;
     }
-    
+
     private boolean hasCommonCriteriaByClauseForRiWarning(String poNumber, GBusinessUnit businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT 1 from ri_po_line_item_clause plc, ri_clause_to_crit ctc, ri_comm_crit cc ");
@@ -169,22 +160,22 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         sql.append(" and  ctc.crit_code = cc.crit_code ");
         sql.append(" and  ctc.business_unit = cc.business_unit ");
         sql.append(" and  cc.date_approved is not null;");
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("BU", businessUnit.getBusinessUnit());
         query.setParameter("MB", businessUnit.getParentBu());
-        
+
         if (poNumber != null) {
             query.setParameter("po_number", poNumber);
         }
 
         List<Object[]> commonCriteriaList = query.list();
-        
+
         return commonCriteriaList.isEmpty() == false;
     }
-    
+
     private boolean hasCommonCriteriaByCommodityCodeForRiWarning(String comm_ref_num, GBusinessUnit businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT 1 from ri_comm_to_crit comtc, ri_comm_crit cc ");
@@ -196,22 +187,22 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
             sql.append(" and  comtc.comm_ref_num = :comm_ref_num ");
         }
         sql.append(" and  cc.date_approved is not null;");
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("BU", businessUnit.getBusinessUnit());
         query.setParameter("MB", businessUnit.getParentBu());
-        
+
         if (comm_ref_num != null) {
             query.setParameter("comm_ref_num", comm_ref_num);
         }
 
         List<Object[]> commonCriteriaList = query.list();
-        
+
         return commonCriteriaList.isEmpty() == false;
     }
-    
+
     private boolean hasCommonCriteriaByPartGroupForRiWarning(String part_group, GBusinessUnit businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT 1 from ri_pgrp_to_crit pgrptc, ri_comm_crit cc ");
@@ -223,19 +214,19 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
             sql.append(" and  pgrptc.part_group = :part_group ");
         }
         sql.append(" and  cc.date_approved is not null;");
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("BU", businessUnit.getBusinessUnit());
         query.setParameter("MB", businessUnit.getParentBu());
-        
+
         if (part_group != null) {
             query.setParameter("part_group", part_group);
         }
 
         List<Object[]> commonCriteriaList = query.list();
-        
+
         return commonCriteriaList.isEmpty() == false;
     }
 

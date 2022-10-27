@@ -1,4 +1,4 @@
-// LINT_TAG 1AF06D77FC43475F6CEEC3D04E36DA6575DC54E5E79111E1805A81E470C3813E
+// LINT_TAG 1F4BD9C31E9CB1ADA01BE3FA0AC453379C20673CFD37C725C9339F896B863A06
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -164,7 +164,8 @@ public class IMInventoryTransactionRecordDTO {
               this.parentWorkOrder = this.workOrder;
               this.workOrder = null;
           }
-          this.remainingCoolerMinutes = ((BigDecimal) element[i++]).longValue();
+          this.remainingCoolerMinutes = (element[i] == null) ? 0L : ((BigDecimal) element[i]).longValue();
+          i++;
         }
     }
 

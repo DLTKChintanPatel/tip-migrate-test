@@ -688,8 +688,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgCommCode.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgItemMaster.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTableDates.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentLogHeader.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentLogDetail.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/IpCritRequiredTools.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiCritRequiredTools.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtCritRequiredTools.hbm.xml"/>
@@ -1001,5 +999,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/TcmExcludedLocationCode.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GApprGrpSuppRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GApprGrpSuppRelAudit.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentLog.hbm.xml" />
 	</session-factory>
 </hibernate-configuration>

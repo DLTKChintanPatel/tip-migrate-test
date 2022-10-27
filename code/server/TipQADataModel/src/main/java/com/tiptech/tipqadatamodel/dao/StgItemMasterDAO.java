@@ -1,4 +1,4 @@
-// LINT_TAG 2D07567B32E67866E7E8C962E2552E519B7A1581234AA4B9020C07CF34678BCD
+// LINT_TAG 4FA11E8BE682DF542BFF7DFE05E00C7DFAE8B97A15186E795CC4CACDC5149E33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,18 +39,18 @@ import java.util.Objects;
 @Repository(value = "StgItemMasterDAO")
 @Transactional
 public class StgItemMasterDAO {
-    
+
     final static Logger logger = LogManager.getLogger(StgItemMasterDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private AgentLog agentLog;
 
     @Autowired
     private DateUtils dateUtils;
-    
+
     public List<StgItemMaster> getItemMasters(String businessUnit){
 
         Session session = sessionFactory.getCurrentSession();
@@ -66,8 +66,8 @@ public class StgItemMasterDAO {
     public Boolean saveItemMaster(StgItemMaster itemMaster, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
-        
-        
+
+
         Session session = sessionFactory.openSession();
         try {
             validateItemMaster(itemMaster, logId, agentInfo, logs);
@@ -83,16 +83,16 @@ public class StgItemMasterDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved itemMaster: " + itemMaster.getPartNumber() + "; Warehouse: " + itemMaster.getWarehouse() , logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + itemMaster , logs);
             }
             response = true;
-        } 
+        }
         catch (Exception e) {
             itemMaster.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved itemMaster: " + itemMaster.getPartNumber() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -103,7 +103,7 @@ public class StgItemMasterDAO {
         } finally {
             session.close();
         }
-        
+
         return response;
     }
     private List<String> getPropertiesToSkip(){
@@ -133,14 +133,14 @@ public class StgItemMasterDAO {
         }
         return itemMaster;
     }
-    
+
     public List<GItemMaster> getItemMasterListFromAllCBUByPn(List<String> businessUnitList, String partNumber) {
         Session session = sessionFactory.getCurrentSession();
-        
+
         Criteria cr = session.createCriteria(GItemMaster.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("partNumber", partNumber));
-        
+
         return (List<GItemMaster>)  cr.list();
     }
 }

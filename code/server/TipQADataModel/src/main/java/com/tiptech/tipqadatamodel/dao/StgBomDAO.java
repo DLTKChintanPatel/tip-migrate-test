@@ -1,4 +1,4 @@
-// LINT_TAG DF9BB6617F6D82DBA174D3EC95D7A6D3D74D0935709DF2BDE03CCC8950E669CD
+// LINT_TAG C5BD355D75FB700F060A7258A53D7D6A27EA97081C6309D2E4734D85DF3D7280
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -56,9 +56,9 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 @Repository(value = "StgBomDAO")
 @Transactional
 public class StgBomDAO {
-    
+
     final static Logger logger = LogManager.getLogger(StgBomDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -106,9 +106,9 @@ public class StgBomDAO {
                 } else {
                     session.update(bomUpper);
                 }
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved bomUpper: " + bomUpper.getUlPartNumber(), logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail:" + bomUpper, logs);
 
                 tx.commit();
@@ -116,7 +116,7 @@ public class StgBomDAO {
             response = true;
         } catch (Exception e) {
             bomUpper.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved bomUpper: " + bomUpper.getUlPartNumber() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -165,9 +165,9 @@ public class StgBomDAO {
                     session.update(bomLower);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved bomLower: " + bomLower.getLlPartNumber(), logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail:"  + bomLower, logs);
             }
             response = true;
@@ -177,9 +177,9 @@ public class StgBomDAO {
                 tx.rollback();
             }
             bomLower.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Error Saving bomLower: " + bomLower.getLlPartNumber() + "; Exception: " + e.getMessage(), logs);
-           
+
             throw e;
         } finally {
             session.close();
@@ -222,7 +222,7 @@ public class StgBomDAO {
 
         return stgBomUpper;
     }
-    
+
     public StgBomUpper getStgWoBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap, SnSetup snSetup) throws SQLException {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
@@ -247,7 +247,7 @@ public class StgBomDAO {
 
         return stgBomUpper;
     }
-    
+
     public StgBomLower getStgWoBomLower(Object[] queryResult, AgentInfoDTO agentInfo) {
         StgBomLower stgBomLower = new StgBomLower();
         BigDecimal componentConfigId = (BigDecimal) queryResult[15];
@@ -309,7 +309,7 @@ public class StgBomDAO {
 
         return stgBomLower;
     }
-    
+
     public StgBomLower getStgBomLower(Object[] queryResult, AgentInfoDTO agentInfo) {
         StgBomLower stgBomLower = new StgBomLower();
         BigDecimal componentConfigId = (BigDecimal) queryResult[11];
@@ -359,7 +359,7 @@ public class StgBomDAO {
             Long value = ((BigDecimal)queryResult[17]).longValue();
             stgBomLower.setStepOrder(value);
         }
-        
+
         if (llComments != null) {
             ZNextId zNextIdForMemoText = memosDAO.getNext("SN_MEMO_TEXT", agentInfo.getBusinessUnit(), "MTSN");
             long mtsn = zNextIdForMemoText.getNextId();
@@ -459,7 +459,7 @@ public class StgBomDAO {
                 llPartNumber + llOrder + (needNullRefDeg ? null : llRefDesignator) + hostItemId + llPartRev;
         return key;
     }
-    
+
     public String getKeyForCountingLowerBomMap(SnBomUpper snBomUpper, StgBomLower stgBomLower, SnBomLower snBomLower, Long hostItemId) {
         String llPartNumber = null;
         String llOrder = null;

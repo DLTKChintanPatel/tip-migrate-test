@@ -1,4 +1,4 @@
-// LINT_TAG BE1282A92A4D087E731313200754D79DA8A806EC619FB78EC6143F1AB897342F
+// LINT_TAG 1E3C8CF9EE355AF38C45CA591028EABF6D81CE4CB506B8D19580533B92B5E82A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceCronDAO;
 import com.tiptech.tipqadatamodel.domain.SupplierMonthlyResultOptions;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -118,8 +119,8 @@ public class SupplierPerformanceCronService {
           //  }
           //  if (!EPOQUE.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.dateGreater)){
           //  }
-            
-            spResponse = supplierPerformanceService.calculateSupplierRating(request, false);
+            AgentInfoDTO agentInfo = null;
+            spResponse = supplierPerformanceService.calculateSupplierRating(request, false, agentInfo);
         }
      
         return spResponse;

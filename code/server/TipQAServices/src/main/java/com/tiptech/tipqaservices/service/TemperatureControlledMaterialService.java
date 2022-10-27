@@ -1,4 +1,4 @@
-// LINT_TAG D40E957BF0A42A1F3DE2213CB9C71B584C7DC5CA86D65EE1B8FD81E4BBFCD264
+// LINT_TAG 86A703FF31779C80D2B10FE3167E8D63C019A08C1CBFAE920965AEF7E9DF961E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -910,14 +910,10 @@ public class TemperatureControlledMaterialService {
                         transactionRecord.setLocationCode("");
                         inventoryRecord.setLocationCode("");
                     }
-                    TcmInventoryHist inventoryHist = new TcmInventoryHist();
-
+                    
                     List<Object> saveObjectList = new ArrayList<>();
-                    if (!"WorkOrder".equals(req.getTransactionType())) {
-                        BeanUtils.copyProperties(inventoryRecord, inventoryHist);
-                       saveObjectList.add(inventoryRecord);
-                       saveObjectList.add(inventoryHist);
-                    } else {
+
+                    if ("WorkOrder".equals(req.getTransactionType())) {
                         transactionRecord.setWorkOrder(record.getParentWorkOrder());
                     }
 
@@ -925,11 +921,20 @@ public class TemperatureControlledMaterialService {
                     if(isNull(req.getCreatingInventory()) || !req.getCreatingInventory()) {
                         saveObjectList.add(transactionOutRecord);
                     }
-                    if(session != null) {
-                        temperatureControlledMaterialDAO.saveOrUpdateObjects(session,saveObjectList);
+                    if ("WorkOrder".equals(req.getTransactionType())) {
+                        if (session != null) {
+                            temperatureControlledMaterialDAO.saveOrUpdateObjects(session, saveObjectList);
+                        } else {
+                            temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+                        }
                     } else {
-                        temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+                        if(session != null) {
+                            temperatureControlledMaterialDAO.saveOrUpdateInvMastAuditAndTransaction(saveObjectList, inventoryRecord, session);
+                        } else {
+                            temperatureControlledMaterialDAO.saveOrUpdateInvMastAuditAndTransaction(saveObjectList, inventoryRecord);
+                        }
                     }
+
                     completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber() + (isNullorEmpty(inventoryRecord.getPartNumber()) ? "": inventoryRecord.getPartNumber()) );
 
                     TcmInventoryHist inventoryHistRecord = tcmInventoryDAO.getTCMInvetoryHistoryRecord(inventoryRecord.getInventoryItemNumber(), inventoryRecord.getBusinessUnit());
