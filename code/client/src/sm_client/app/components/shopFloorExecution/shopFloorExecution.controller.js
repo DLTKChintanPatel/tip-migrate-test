@@ -1,4 +1,4 @@
-// LINT_TAG FA6E77600725A46AD22394B7600ED7FEEFBBCF3E55A8D84CDF6BDD834147B8EC
+// LINT_TAG F2145B3D1A35AE6C8E62E5084E663D2AA4A4DC0BBF7600A4009B8F7EA2278398
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,7 +24,7 @@ import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reass
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, shopfloorexecutiondomain);
         $log.info("shopFloorExecution");
         this.$compile = $compile;
         this.scope = $scope;
@@ -217,6 +217,10 @@ class ShopFloorExecutionController extends ComponentController {
 
         $scope.$on('UPDATE_STEP_NC_STATUS', function () {
             self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+        });
+
+        $scope.$on('REFRESH_CURRENT_DATA', function () {
+            self.refreshCurrentData();
         });
 
         $scope.$on('UPDATE_OP_STATUS', function () {
@@ -1481,25 +1485,35 @@ class ShopFloorExecutionController extends ComponentController {
 
     //get SFE PwAdmin Data
     getPwadmin() {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.dataService.getSFEPwAdmin(params)
-            .then(data => {
-                $log.info('get sfepwadmin: ', data.data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#warningModalParent").modal("show");
+        if (this.objectIsEmpty(this.domain.sfePwAdmin)) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getSFEPwAdmin(params)
+                .then(data => {
+                    $log.info('get sfepwadmin: ', data.data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element("#warningModalParent").modal("show");
                     // deferred.resolve();
-                } else {
-                    this.domain.setSfePwadmin(data.data.sfePwAdmin);
-                    this.sfePwadmin = data.data.sfePwAdmin;
-                    if (this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T") {
-                        this.completionsVisible = true;
+                    } else {
+                        this.domain.setSfePwadmin(data.data.sfePwAdmin);
+                        this.sfePwadmin = data.data.sfePwAdmin;
+                        if (this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T") {
+                            this.completionsVisible = true;
+                        }
                     }
-                }
-            });
+                });
+        } else {
+            var deferred = this.$q.defer();
+            this.sfePwadmin = this.domain.sfePwAdmin;
+            if (this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T") {
+                this.completionsVisible = true;
+            }
+            deferred.resolve();
+            return deferred.promise;
+        }
     }
 
     refreshCurrentData(fromNotification) {
@@ -1577,19 +1591,19 @@ class ShopFloorExecutionController extends ComponentController {
             }
         } else if (currPath.includes('sfenonconformance')) {
             if (opMethod != 'N') {
-                newPath = 'app.shopfloorexecution.sfeoperations';
+                newPath = 'app.shopfloorexecution.sfeinstructions';
             } else if (!currPath.includes('sfenclist')) {
                 newPath = 'app.shopfloorexecution.sfenonconformance.sfenclist';
             }
         } else if (currPath.includes('sfeipinspect')) {
             if (opMethod != 'I') {
-                newPath = 'app.shopfloorexecution.sfeoperations';
+                newPath = 'app.shopfloorexecution.sfeinstructions';
             } else if (!currPath.includes('sfeipinspectlist')) {
                 newPath = 'app.shopfloorexecution.sfeipinspect.sfeipinspectlist';
             }
         } else if (currPath.includes('sfetestinspect')) {
             if (opMethod != 'S') {
-                newPath = 'app.shopfloorexecution.sfeoperations';
+                newPath = 'app.shopfloorexecution.sfeinstructions';
             } else if (!currPath.includes('sfetestinspectlist')) {
                 newPath = 'app.shopfloorexecution.sfetestinspect.sfetestinspectlist';
             }
@@ -1606,17 +1620,21 @@ class ShopFloorExecutionController extends ComponentController {
 
     //get SnSetup Data
     getSnSetup() {
-        return this.dataService.getSnSetup()
-            .then(data => {
-                $log.info('get snSetup: ', data.data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#warningModalParent").modal("show");
-                } else {
-                    this.domain.setSnSetup(data.data.snSetup);
-                    this.snSetup = data.data.snSetup;
-                }
-            });
+        if (this.objectIsEmpty(this.domain.snSetup)) {
+            return this.dataService.getSnSetup()
+                .then(data => {
+                    $log.info('get snSetup: ', data.data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element("#warningModalParent").modal("show");
+                    } else {
+                        this.domain.setSnSetup(data.data.snSetup);
+                        this.snSetup = data.data.snSetup;
+                    }
+                });
+        } else {
+            this.snSetup = this.domain.snSetup;
+        }
     }
 
     //Set the header information
@@ -5667,7 +5685,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.setWorkOrderToWIPIfStatusIsREL(groupManagementInfo);
                 }
                 if (!this.objectIsEmpty(groupManagementInfo)) {
-                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, "completed");
+                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED);
                     return;
                 }
                 let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -5761,7 +5779,7 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
             this.warningMessage = this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO;
             if (!this.objectIsEmpty(groupManagementInfo)) {
-                this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
+                this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, this.warningMessage, true);
             } else {
                 angular.element("#warningModalParent").modal("show");
             }
@@ -5771,7 +5789,7 @@ class ShopFloorExecutionController extends ComponentController {
             let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace("%1%", completionQty);
             this.warningMessage = warningMessage.replace("%2%", workOrderQty - qtyMfg);
             if (!this.objectIsEmpty(groupManagementInfo)) {
-                this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
+                this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, this.warningMessage, true);
             } else {
                 angular.element("#warningModalParent").modal("show");
             }
@@ -5794,7 +5812,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
                     //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, false);
+                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, this.warningMessage, false);
                         this.fromGroupManagement = true;
                         this.completeGroupRow = groupManagementInfo;
                     } else {
@@ -5805,7 +5823,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_PREV;
                     //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
+                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, this.warningMessage, true);
                     } else {
                         angular.element("#notWitnessedQuantityPrev").modal("show");
                     }
@@ -5883,7 +5901,7 @@ class ShopFloorExecutionController extends ComponentController {
                         });
                         warningMessage = warningMessage.replace('%1%', replaceMessage);
                         if (!this.objectIsEmpty(groupManagementInfo)) {
-                            this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", warningMessage, true);
+                            this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, warningMessage, true);
                         } else {
                             this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
@@ -5974,7 +5992,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 }
                             });
                             if (!this.objectIsEmpty(groupManagementInfo)) {
-                                self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.domain.warningMessage, true);
+                                self.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, self.domain.warningMessage, true);
                             } else {
                                 angular.element('#sfeWarningMessWithGrid').modal('show');
                             }
@@ -5983,7 +6001,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 self.warningMessage = self.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", data.data.openNcList.toString());
                                 this.serialsForExtendCheck = serialNumberList;
                                 if (!this.objectIsEmpty(groupManagementInfo)) {
-                                    self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMessage, false);
+                                    self.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, self.warningMessage, false);
                                     this.fromGroupManagement = true;
                                     this.completeGroupRow = groupManagementInfo;
                                 } else {
@@ -5992,7 +6010,7 @@ class ShopFloorExecutionController extends ComponentController {
                             } else if (allowProWOpennc == "F" && (data.data.openNcList.length > 0)) {
                                 self.warningMessage = self.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%1%", data.data.openNcList.toString());
                                 if (!this.objectIsEmpty(groupManagementInfo)) {
-                                    self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMsg, true);
+                                    self.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, self.warningMsg, true);
                                 } else {
                                     angular.element("#warningModalParent").modal("show");
                                 }
@@ -6019,7 +6037,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     serialValidateNoClick() {
         if (this.fromGroupManagement && this.completeGroupRow) {
-            this.checkForGroupCompletionDeferResolve(this.completeGroupRow, "failed");
+            this.checkForGroupCompletionDeferResolve(this.completeGroupRow, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED);
         }
     }
 
@@ -6040,7 +6058,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (this.shopToolsGridData && this.shopToolsGridData.length < minToolsRequired) {
                     this.warningMessage = this.vari[0].MINIMUM_TOOLS_PREVENT;
                     if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
+                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, this.warningMessage, true);
                     } else {
                         angular.element("#notWitnessedQuantityPrev").modal("show");
                     }
@@ -6057,7 +6075,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     notWitnessedQuantityWarnModalClickCancel() {
         if (this.fromGroupManagement && this.completeGroupRow) {
-            this.checkForGroupCompletionDeferResolve(this.completeGroupRow, "failed");
+            this.checkForGroupCompletionDeferResolve(this.completeGroupRow, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED);
         }
     }
 
@@ -7720,12 +7738,14 @@ class ShopFloorExecutionController extends ComponentController {
                                             }
                                         });
                                         if (!allSubElementsHaveVal) {
-                                            this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureView[i].label + " in batch " + batchRecord.batchNumber);
+                                            this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureView[i].label);
+                                            this.warningMessage = this.appendBatchNumberToDataSegmentValidationFailMessage(this.warningMessage, batchRecord.batchNumber, groupManagementInfo);
                                             isValid = false;
                                         }
                                     }
                                 } else {
-                                    this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureView[i].label + " in batch " + batchRecord.batchNumber);
+                                    this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureView[i].label);
+                                    this.warningMessage = this.appendBatchNumberToDataSegmentValidationFailMessage(this.warningMessage, batchRecord.batchNumber, groupManagementInfo);
                                     isValid = false;
                                 }
                             }
@@ -7742,14 +7762,18 @@ class ShopFloorExecutionController extends ComponentController {
                             //Validation for serialized work order
                             this.pieceLevelElementsGridData.forEach((rowData) => {
                                 if (serialNumberList.includes(rowData.serialNum) && this.elementMap[elementId].isRequired && (this.isNullOrEmpty(rowData[elementId]) && rowData[elementId] != 0) && this.enableCustomDataCapture) {
-                                    this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + rowData.serialNum + " in batch" + batchRecord.batchNumber + ")");
+                                    this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + rowData.serialNum);
+                                    this.warningMessage = this.appendBatchNumberToDataSegmentValidationFailMessage(this.warningMessage, batchRecord.batchNumber, groupManagementInfo);
+                                    this.warningMessage = this.warningMessage.concat(" )");
                                     isValid = false;
                                 }
                             });
                         } else {
                             for (let i = 0; i < this.pieceLevelElementsGridData.length; i++) {
                                 if (this.elementMap[elementId].isRequired && (this.isNullOrEmpty(this.pieceLevelElementsGridData[i][elementId]) && this.pieceLevelElementsGridData[i][elementId] != 0) && this.enableCustomDataCapture) {
-                                    this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + this.pieceLevelElementsGridData[i].serialNum + " in batch" + batchRecord.batchNumber + ")");
+                                    this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + this.pieceLevelElementsGridData[i].serialNum );
+                                    this.warningMessage = this.appendBatchNumberToDataSegmentValidationFailMessage(this.warningMessage, batchRecord.batchNumber, groupManagementInfo);
+                                    this.warningMessage = this.warningMessage.concat(" )");
                                     isValid = false;
                                 }
                             }
@@ -7773,12 +7797,14 @@ class ShopFloorExecutionController extends ComponentController {
                                         }
                                     });
                                     if (!allSubElementsHaveVal) {
-                                        this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureInstView[i].label + " in batch " + batchRecord.batchNumber);
+                                        this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureInstView[i].label);
+                                        this.warningMessage = this.appendBatchNumberToDataSegmentValidationFailMessage(this.warningMessage, batchRecord.batchNumber, groupManagementInfo);
                                         isValid = false;
                                     }
                                 }
                             } else {
-                                this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureInstView[i].label + " in batch " + batchRecord.batchNumber);
+                                this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureInstView[i].label);
+                                this.warningMessage = this.appendBatchNumberToDataSegmentValidationFailMessage(this.warningMessage, batchRecord.batchNumber, groupManagementInfo);
                                 isValid = false;
                             }
                         }
@@ -7790,7 +7816,7 @@ class ShopFloorExecutionController extends ComponentController {
                 deferred.resolve();
             } else {
                 if (!this.objectIsEmpty(groupManagementInfo)) {
-                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true, true);
+                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_DATA_SEGMENT_VALIDATION_FAILED, this.warningMessage, true, true);
                 } else {
                     if (this.domain.fromSfeInstruction) {
                         this.scope.$broadcast('OPERATION_CHANGED');
@@ -7804,6 +7830,15 @@ class ShopFloorExecutionController extends ComponentController {
             deferred.resolve();
         }
         return deferred.promise;
+    }
+
+    appendBatchNumberToDataSegmentValidationFailMessage(failMessage, batchNumber, groupManagementInfo) {
+        let batchInfoText = this.getVariMessage("IN_BATCH");
+        batchInfoText = batchInfoText.replace("%1%", batchNumber);
+        if (this.objectIsEmpty(groupManagementInfo)) {
+            failMessage = failMessage.concat(" " + batchInfoText);
+        }
+        return failMessage;
     }
 
     getMinStepSn(groupManagementInfo) {
@@ -9253,7 +9288,7 @@ class ShopFloorExecutionController extends ComponentController {
                 } else if (spcDataEntries && spcDataEntries.length > 0) {
                     this.warningMessage = this.getVariMessage("NO_SPC_SETUP_AVAILABLE");
                     if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
+                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, this.warningMessage, true);
                     } else {
                         this.openWarningModel();
                     }
@@ -10636,7 +10671,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
             if (!this.objectIsEmpty(groupManagementInfo)) {
-                this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
+                this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, this.warningMessage, true);
             } else {
                 angular.element("#sfeWarningMessWithGrid").modal('show');
             }
@@ -10842,20 +10877,25 @@ class ShopFloorExecutionController extends ComponentController {
     //get SN PwAdmin Data
     getSnPwadmin () {
         let self = this;
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.dataService.getSnPwAdmin( params )
-            .then( data => {
-                $log.info( 'getSnPwAdmin: ', data.data );
-                if ( data.data.message ) {
-                    self.warningMessage = data.data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
-                } else {
-                    self.snPwadmin = data.data.snPwadmin;
-                }
-            } );
+        if (this.objectIsEmpty(this.domain.snPwadmin)) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getSnPwAdmin( params )
+                .then( data => {
+                    $log.info( 'getSnPwAdmin: ', data.data );
+                    if ( data.data.message ) {
+                        self.warningMessage = data.data.message;
+                        angular.element( "#warningMess" ).modal( "show" );
+                    } else {
+                        self.snPwadmin = data.data.snPwadmin;
+                        self.domain.snPwadmin = data.data.snPwadmin;
+                    }
+                } );
+        } else {
+            this.snPwadmin = this.domain.snPwadmin;
+        }
     }
 
     initGrids () {
@@ -11713,7 +11753,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (index > -1) {
                     self.warningMessage = self.vari[0].NO_TIME_LAPSE_END_TIME;
                     if (!self.objectIsEmpty(groupManagementInfo)) {
-                        self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMessage, true);
+                        self.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, self.warningMessage, true);
                     } else {
                         angular.element('#sfeWarningMess').modal('show');
                     }
@@ -17237,11 +17277,15 @@ class ShopFloorExecutionController extends ComponentController {
         return deferred.promise;
     }
 
-    formCompletionFailMsg(message, rec) {
+    formCompletionFailMsg(message, rec, skipWorderSpecificInfo) {
         let msg = this.getVariMessage("COMPLETE_GROUP_FAILURE_MESSAGE");
-        msg = msg.replace("%1%", rec.workOrder);
-        msg = msg.replace("%2%", rec.stepOrder);
-        msg = msg.replace("%3%", rec.stepOrderSub);
+        if (skipWorderSpecificInfo) {
+            return message;
+        } else {
+            msg = msg.replace("%1%", rec.workOrder);
+            msg = msg.replace("%2%", rec.stepOrder);
+            msg = msg.replace("%3%", rec.stepOrderSub);
+        }
         msg = msg.replace("%4%", message);
         return msg;
     }
@@ -17290,8 +17334,9 @@ class ShopFloorExecutionController extends ComponentController {
                 this.domain.groupManagementCompletionStatusAndMsg = [];
                 this.domain.groupManagementWoGridData.forEach(row => {
                     let statusObj = {
-                        "stepSn":               row.minStepSn,
-                        "status":               row.groupStatus == "O" && row.operationStatus != "C" ? "not started" : "completed",
+                        "stepSn": row.minStepSn,
+                        "status": row.groupStatus == "O" && row.operationStatus != "C" ? this.enums.GROUP_MANAGEMENT_VALIDATION_NOT_STARTED
+                            : this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED,
                         "warningMsg":           "",
                         "failureMsg":           "",
                         "sfeWorkOrderGroupsPk": row.sfeWorkOrderGroupsPk
@@ -17299,7 +17344,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.groupManagementCompletionStatusAndMsg.push(statusObj);
                 });
                 this.domain.preventCompletionInGroup = false;
-                this.performCompleteGroups().then(() => {
+                this.performCompleteGroups().then(groupManagementCompletionResolveObj => {
                     let completeGroupEndTime = new Date();
                     $log.info("Complete group ends at " + completeGroupEndTime);
                     let timeTakenForCompleteGroup = (completeGroupEndTime - completeGroupStartTime) / 1000;
@@ -17308,12 +17353,12 @@ class ShopFloorExecutionController extends ComponentController {
                     this.completeGroupRow = null;
                     let failedMsg = "";
                     this.domain.groupManagementCompletionStatusAndMsg.forEach(obj => {
-                        if (obj.status == "failed") {
+                        if (this.doesValidationFailForGroupCompletion(obj.status)) {
                             let rec = this.domain.groupManagementWoGridData.find(record => record.sfeWorkOrderGroupsPk == obj.sfeWorkOrderGroupsPk);
                             if (this.domain.preventCompletionInGroup && !this.isNullOrEmpty(obj.failureMsg)) {
-                                failedMsg += this.formCompletionFailMsg(obj.failureMsg, rec);
+                                failedMsg += this.formCompletionFailMsg(obj.failureMsg, rec, groupManagementCompletionResolveObj.skipWorkOrderSpecificInfoFromFailMsg);
                             } else if (!this.domain.preventCompletionInGroup && !this.isNullOrEmpty(obj.warningMsg)) {
-                                failedMsg += this.formCompletionFailMsg(obj.warningMsg, rec);
+                                failedMsg += this.formCompletionFailMsg(obj.warningMsg, rec, groupManagementCompletionResolveObj.skipWorkOrderSpecificInfoFromFailMsg);
                             }
                         }
                     });
@@ -17336,6 +17381,10 @@ class ShopFloorExecutionController extends ComponentController {
                 });
             }
         });
+    }
+
+    doesValidationFailForGroupCompletion(status) {
+        return status == this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED || status == this.enums.GROUP_MANAGEMENT_DATA_SEGMENT_VALIDATION_FAILED;
     }
 
     actionAfterGroupCompletionProcessDone() {
@@ -17362,7 +17411,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.objectIsEmpty(groupManagementInfo)) {
             let statusObj = this.domain.groupManagementCompletionStatusAndMsg.find(record => record.sfeWorkOrderGroupsPk == groupManagementInfo.sfeWorkOrderGroupsPk);
             statusObj.status = status;
-            if (status == "completed") {
+            if (status == this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED) {
                 groupManagementInfo.groupStatus = 'C';
             }
             if (warningMsg) {
@@ -17377,7 +17426,7 @@ class ShopFloorExecutionController extends ComponentController {
 
             if (!skipFurtherCompletion) {
                 for (let i = 0; i < this.domain.groupManagementCompletionStatusAndMsg.length; i++) {
-                    if (this.domain.groupManagementCompletionStatusAndMsg[i].status == "not started") {
+                    if (this.domain.groupManagementCompletionStatusAndMsg[i].status == this.enums.GROUP_MANAGEMENT_VALIDATION_NOT_STARTED) {
                         allDone = false;
                         break;
                     }
@@ -17385,7 +17434,11 @@ class ShopFloorExecutionController extends ComponentController {
             }
 
             if (allDone) {
-                this.domain.groupManagementCompleteBatchDeferred.resolve();
+                let groupCompleteValidationResolveObj = {};
+                if (status == this.enums.GROUP_MANAGEMENT_DATA_SEGMENT_VALIDATION_FAILED) {
+                    groupCompleteValidationResolveObj.skipWorkOrderSpecificInfoFromFailMsg = true;
+                }
+                this.domain.groupManagementCompleteBatchDeferred.resolve(groupCompleteValidationResolveObj);
             } else {
                 let idx = groupManagementInfo.woGridIdx;
                 for (let i = idx + 1; i < this.domain.groupManagementWoGridData.length; i++) {
@@ -21683,12 +21736,17 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getTcmSetup() {
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getTcmImSetup(params).then(data => {
-            this.tcmSetup = data.data.imSetup || {};
-        });
+        if (this.objectIsEmpty(this.domain.tcmSetup)) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getTcmImSetup(params).then(data => {
+                this.tcmSetup = data.data.imSetup || {};
+                this.domain.tcmSetup = data.data.imSetup || {};
+            });
+        } else {
+            this.tcmSetup = this.domain.tcmSetup;
+        }
     }
 
     nonSerializedWorkingQuantityModalClickOK() {
