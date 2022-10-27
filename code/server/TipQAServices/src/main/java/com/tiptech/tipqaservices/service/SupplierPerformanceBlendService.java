@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -640,7 +641,8 @@ public class SupplierPerformanceBlendService {
                 for (int i = 0; i < supplierBlendRecords.size() && (ratingMonthsFound < blendMonth.getValue()); i++) {
                     vendorBlend = supplierBlendRecords.get(i);
                     
-                    if ("C".equals(calcByActiveOrCalendar) || isBlendSupplierMonthActive(vendorBlend)) {
+                    if ("C".equals(calcByActiveOrCalendar) || isBlendSupplierMonthActive(vendorBlend) ||
+                            (!StringHelper.isNullorEmpty(vendorBlend.getLegacyActivity()) && "R".equals(vendorBlend.getLegacyActivity()))) {
                         ratingMonthsFound++;
                         setBlendRate(blendRate, vendorBlend);
                     }
