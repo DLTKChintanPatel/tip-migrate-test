@@ -1,4 +1,4 @@
-// LINT_TAG B54CA8C46D189C2BDCCB3D4590CC33B35C5FFC7396069E39F8C17F8C12F0AE41
+// LINT_TAG C740DDA27B7AD78865F62638367F027CA3AA48F4D8C4BE277BD1CFC3BF3898A6
 /**
  * Base controller class
  */
@@ -3170,7 +3170,7 @@ class ComponentController {
         }
         if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
             document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
-            this.$state.go('app.shopfloorexecution.sfelist');
+            this.$state.go('app.shopfloorexecution.sfelist',  {}, { "reload": true });
             return;
         }
         if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.AMfrmAMAudit384 ) {

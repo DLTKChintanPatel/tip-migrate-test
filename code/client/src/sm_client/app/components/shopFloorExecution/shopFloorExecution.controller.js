@@ -1,4 +1,4 @@
-// LINT_TAG FA6E77600725A46AD22394B7600ED7FEEFBBCF3E55A8D84CDF6BDD834147B8EC
+// LINT_TAG 936B748FF6CE3B33D560CD15911EE90AA4D04A58E9DE6267764C46AD66944920
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,7 +24,7 @@ import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reass
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, shopfloorexecutiondomain);
         $log.info("shopFloorExecution");
         this.$compile = $compile;
         this.scope = $scope;
@@ -1485,25 +1485,35 @@ class ShopFloorExecutionController extends ComponentController {
 
     //get SFE PwAdmin Data
     getPwadmin() {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.dataService.getSFEPwAdmin(params)
-            .then(data => {
-                $log.info('get sfepwadmin: ', data.data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#warningModalParent").modal("show");
+        if (this.objectIsEmpty(this.domain.sfePwAdmin)) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getSFEPwAdmin(params)
+                .then(data => {
+                    $log.info('get sfepwadmin: ', data.data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element("#warningModalParent").modal("show");
                     // deferred.resolve();
-                } else {
-                    this.domain.setSfePwadmin(data.data.sfePwAdmin);
-                    this.sfePwadmin = data.data.sfePwAdmin;
-                    if (this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T") {
-                        this.completionsVisible = true;
+                    } else {
+                        this.domain.setSfePwadmin(data.data.sfePwAdmin);
+                        this.sfePwadmin = data.data.sfePwAdmin;
+                        if (this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T") {
+                            this.completionsVisible = true;
+                        }
                     }
-                }
-            });
+                });
+        } else {
+            var deferred = this.$q.defer();
+            this.sfePwadmin = this.domain.sfePwAdmin;
+            if (this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T") {
+                this.completionsVisible = true;
+            }
+            deferred.resolve();
+            return deferred.promise;
+        }
     }
 
     refreshCurrentData(fromNotification) {
@@ -1610,17 +1620,21 @@ class ShopFloorExecutionController extends ComponentController {
 
     //get SnSetup Data
     getSnSetup() {
-        return this.dataService.getSnSetup()
-            .then(data => {
-                $log.info('get snSetup: ', data.data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#warningModalParent").modal("show");
-                } else {
-                    this.domain.setSnSetup(data.data.snSetup);
-                    this.snSetup = data.data.snSetup;
-                }
-            });
+        if (this.objectIsEmpty(this.domain.snSetup)) {
+            return this.dataService.getSnSetup()
+                .then(data => {
+                    $log.info('get snSetup: ', data.data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element("#warningModalParent").modal("show");
+                    } else {
+                        this.domain.setSnSetup(data.data.snSetup);
+                        this.snSetup = data.data.snSetup;
+                    }
+                });
+        } else {
+            this.snSetup = this.domain.snSetup;
+        }
     }
 
     //Set the header information
@@ -10846,20 +10860,25 @@ class ShopFloorExecutionController extends ComponentController {
     //get SN PwAdmin Data
     getSnPwadmin () {
         let self = this;
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.dataService.getSnPwAdmin( params )
-            .then( data => {
-                $log.info( 'getSnPwAdmin: ', data.data );
-                if ( data.data.message ) {
-                    self.warningMessage = data.data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
-                } else {
-                    self.snPwadmin = data.data.snPwadmin;
-                }
-            } );
+        if (this.objectIsEmpty(this.domain.snPwadmin)) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getSnPwAdmin( params )
+                .then( data => {
+                    $log.info( 'getSnPwAdmin: ', data.data );
+                    if ( data.data.message ) {
+                        self.warningMessage = data.data.message;
+                        angular.element( "#warningMess" ).modal( "show" );
+                    } else {
+                        self.snPwadmin = data.data.snPwadmin;
+                        self.domain.snPwadmin = data.data.snPwadmin;
+                    }
+                } );
+        } else {
+            this.snPwadmin = this.domain.snPwadmin;
+        }
     }
 
     initGrids () {
@@ -21687,12 +21706,17 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getTcmSetup() {
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getTcmImSetup(params).then(data => {
-            this.tcmSetup = data.data.imSetup || {};
-        });
+        if (this.objectIsEmpty(this.domain.tcmSetup)) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getTcmImSetup(params).then(data => {
+                this.tcmSetup = data.data.imSetup || {};
+                this.domain.tcmSetup = data.data.imSetup || {};
+            });
+        } else {
+            this.tcmSetup = this.domain.tcmSetup;
+        }
     }
 
     nonSerializedWorkingQuantityModalClickOK() {
