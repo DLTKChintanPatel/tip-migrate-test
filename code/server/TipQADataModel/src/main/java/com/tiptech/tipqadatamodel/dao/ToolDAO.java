@@ -196,11 +196,6 @@ public class ToolDAO extends BaseDAO {
     
     public void saveGtMasterUsage(Session session, GtMasterUsage gtMasterUsage) throws Exception {
         ZNextId zNextId = null;
-
-        if (session == null) {
-            session = sessionFactory.openSession();
-        }
-
         if (gtMasterUsage.getGtUsageSn()== 0) {
             zNextId = getNext("GT_MASTER_USAGE", gtMasterUsage.getBusinessUnit(), "GT_USAGE_SN");
             gtMasterUsage.setGtUsageSn(zNextId.getNextId());
