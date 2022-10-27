@@ -1,4 +1,4 @@
-// LINT_TAG E29007D35FC12ABDF43EF9C220E7DC856644053F2F1E42B67690AEBFFB82455D
+// LINT_TAG E4A4DD113613DB0EAF6DCE986CF13D686C2F3EA2C7E7EC21F874839BA6208799
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1825,7 +1825,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
 
     public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision, List<String> businessUnitList, String operationCode, String partNumber, boolean withNoRouteCode, Long stepOrder, Long stepOrderSub, boolean includeInstructionsWithNoSteps){
-        return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, operationCode, partNumber, withNoRouteCode, stepOrder, stepOrderSub, includeInstructionsWithNoSteps, false);
+        return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, operationCode, partNumber, withNoRouteCode, stepOrder, stepOrderSub, includeInstructionsWithNoSteps, true);
     }
 
     public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision,
