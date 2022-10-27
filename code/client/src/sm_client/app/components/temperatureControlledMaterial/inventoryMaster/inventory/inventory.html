@@ -584,6 +584,7 @@
             </div>
             <div class="row">
                 <input id="initContainerQty" 
+                    ng-change="vm.dataChanged()"
                     onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
                     class="form-control" type="number"
                     ng-model="vm.record.initialContainerQty" validate-number min=0 max=9999999999
