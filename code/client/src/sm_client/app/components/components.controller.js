@@ -1,4 +1,4 @@
-// LINT_TAG B54CA8C46D189C2BDCCB3D4590CC33B35C5FFC7396069E39F8C17F8C12F0AE41
+// LINT_TAG E41E06806FD597B15D898F427263B1F396177368426593262814635E82BDEAD1
 /**
  * Base controller class
  */
@@ -3170,7 +3170,7 @@ class ComponentController {
         }
         if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
             document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
-            this.$state.go('app.shopfloorexecution.sfelist');
+            this.$state.go('app.shopfloorexecution.sfelist',  {}, { "reload": true });
             return;
         }
         if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.AMfrmAMAudit384 ) {
@@ -3393,7 +3393,7 @@ class ComponentController {
              To Avoid this type of problem this function will shape the Decimal value.
          */
         if (this.isNullOrEmptyZeroAsNotNull(value)) {
-            return;
+            return 0;
         }
         value = Number(value);
         return Number(value.toFixed(precision));

@@ -583,9 +583,12 @@
                 <label>{{vm.vari[0].INITIAL_CONTAINER_QTY}}</label>
             </div>
             <div class="row">
-                <input id="initContainerQty" ng-change="vm.dataChanged()" class="form-control" type="number"
-                       ng-model="vm.record.initialContainerQty" validate-number min=0 max=9999999999
-                       style="width:80%" name="none" autocomplete="off">
+                <input id="initContainerQty" 
+                    ng-change="vm.dataChanged()"
+                    onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
+                    class="form-control" type="number"
+                    ng-model="vm.record.initialContainerQty" validate-number min=0 max=9999999999
+                    style="width:80%" name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -681,7 +684,10 @@
                             <label >{{vm.vari[0].INITIAL_CONTAINER_QTY}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input id="initContainerQtyInModal" validate-number min=0 max=9999999999 type="number" class="form-control" ng-model="vm.initContainerQtyFromModal"  name="none" autocomplete="off"/>
+                            <input id="initContainerQtyInModal" validate-number min=0 max=9999999999 
+                            type="number" class="form-control" ng-model="vm.initContainerQtyFromModal"  
+                            onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
+                            name="none" autocomplete="off"/>
                         </div>
                     </div>                  
                     </br>

@@ -1,4 +1,4 @@
-// LINT_TAG D0890F983DE9C5AEA8227D655990303D09F1262A70713D57DE8121C00322B4BC
+// LINT_TAG C1D11ECEFE99D26A146DF2C13B0490C205C324016F9C957851D7B8A0198B7CE7
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -11,6 +11,8 @@ import GridController from '../../grid/grid.controller';
 import {
     getGridInstance
 } from '../../grid/grid.controller';
+
+const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;
 
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
@@ -35,7 +37,6 @@ class InventoryMasterController extends ComponentController {
         this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
         this.copyRecordGeneratorGridContainer = this.enums.COPY_RECORD_GENERATOR_GRID_CONTAINER;
         this.copyRecordGeneratorGridConfig = this.getCopyRecordGeneratorGridConfig();
-        this.precisionForContainerCal = 8;
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }
@@ -1218,7 +1219,9 @@ class InventoryMasterController extends ComponentController {
             if (e.parentType == 'dataRow') {
                 if (e.dataField == 'initialContainerQty') {
                     e.editorOptions.onValueChanged = (args) => {
-                        let value = args.value ? this.getToFixedOrIntegerValue(args.value, 3) : null;
+                        let value = args.value ?
+                            this.convertToProperDecimalValueForQty(args.value)
+                            : null;
                         this.updateCopyModalCalculation(args.previousValue, value);
                         e.row.data.initialContainerQty = value;
                     };
@@ -1259,12 +1262,16 @@ class InventoryMasterController extends ComponentController {
     }
 
     updateCopyModalCalculation(previousValue, newValue) {
-        this.domain.gridListTotal = this.convertToProperDecimalValue(this.domain.gridListTotal, this.precisionForContainerCal) - this.convertToProperDecimalValue(previousValue, this.precisionForContainerCal);
-        this.domain.gridListTotal = this.convertToProperDecimalValue(this.convertToProperDecimalValue(this.domain.gridListTotal, this.precisionForContainerCal)
-            + this.convertToProperDecimalValue( newValue, this.precisionForContainerCal ), this.precisionForContainerCal);
-        this.domain.grandTotal = this.convertToProperDecimalValue(this.domain.gridListTotal, this.precisionForContainerCal)
-            + this.convertToProperDecimalValue(this.domain.associatedContainerQty, this.precisionForContainerCal)
-            + this.convertToProperDecimalValue(this.domain.currentSelectedIM.initialContainerQty, this.precisionForContainerCal);
+        this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.domain.gridListTotal) - this.convertToProperDecimalValueForQty(previousValue);
+        this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
+            + this.convertToProperDecimalValueForQty(newValue));
+        this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
+            + this.convertToProperDecimalValueForQty(this.domain.associatedContainerQty)
+            + this.convertToProperDecimalValueForQty(this.domain.currentSelectedIM.initialContainerQty);
+    }
+
+    convertToProperDecimalValueForQty(value) {
+        return this.convertToProperDecimalValue(value, DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY);
     }
 }
 
