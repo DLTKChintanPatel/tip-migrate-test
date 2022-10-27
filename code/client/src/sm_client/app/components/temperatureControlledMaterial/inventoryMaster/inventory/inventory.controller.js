@@ -1,4 +1,4 @@
-// LINT_TAG C74C9DF1A9A3F179A7BCADAD340A9ABBFF713B54E7520D7475945E3F0C9EC9BE
+// LINT_TAG FF891D06312E8DCCCF25ED5CA5C36D06CAED4CCCCBC0875208BB87FE74700E38
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -1531,6 +1531,12 @@ class inventoryController extends InventoryMasterController {
             return true;
         }
         return false;
+    }
+
+    getNextContainerVal() {
+        super.getNextContainerVal(this.record.lotCode, this.record.partNumber).then(container => {
+            this.record.container = container;
+        });
     }
 }
 

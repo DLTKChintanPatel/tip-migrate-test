@@ -1,4 +1,4 @@
-// LINT_TAG C740DDA27B7AD78865F62638367F027CA3AA48F4D8C4BE277BD1CFC3BF3898A6
+// LINT_TAG E41E06806FD597B15D898F427263B1F396177368426593262814635E82BDEAD1
 /**
  * Base controller class
  */
@@ -3393,7 +3393,7 @@ class ComponentController {
              To Avoid this type of problem this function will shape the Decimal value.
          */
         if (this.isNullOrEmptyZeroAsNotNull(value)) {
-            return;
+            return 0;
         }
         value = Number(value);
         return Number(value.toFixed(precision));
