@@ -954,9 +954,11 @@ class SFEClockController extends ComponentController {
     }
 
     showUpdatedOperationStatusInGrid(gridData, selectedStep) {
-        let correspondingOperationGridRecord = this.findCorrespondingGridRecord(gridData, selectedStep);
-        if (correspondingOperationGridRecord) {
-            correspondingOperationGridRecord.operationStatus = selectedStep.operationStatus;
+        if (gridData != null) {
+            let correspondingOperationGridRecord = this.findCorrespondingGridRecord(gridData, selectedStep);
+            if (correspondingOperationGridRecord) {
+                correspondingOperationGridRecord.operationStatus = selectedStep.operationStatus;
+            }
         }
     }
 
