@@ -538,12 +538,12 @@ public class SupplierPerformanceService {
                     SrVendorRateQm priorSrVendorRateQm = supplierPerformanceDAO.getSupplierRatingQm(priorBaseVendorRate, spSupplierSearch);
 
                     /* Prior month's RI Quality Rating */
-                    if (spRatingResult.getRiQuality().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE) && "T".equals(srSetup.getIncludeDpmoCalc())) {
+                    if (spRatingResult.getRiQuality().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
 //                        spRatingResult.setRiQuality(supplierPerformanceRIQualityService.getPriorMonthQualityRating(
 //                                priorBaseVendorRate, priorSrVendorRateQm));
                         spRatingResult.getRiQuality().setResult(supplierPerformanceRIQualityService.getPriorMonthQualityRating(
                                 priorBaseVendorRate, priorSrVendorRateQm).getResult());
-                        if (!isNull(priorSrVendorRateQm)) {
+                        if (!isNull(priorSrVendorRateQm) && "T".equals(srSetup.getIncludeDpmoCalc())) {
                             spRatingResult.getRiQuality().setDpmo(priorSrVendorRateQm.getDpmo());
                             spRatingResult.getRiQuality().setTotalDefects(priorSrVendorRateQm.getTotalDefectQty());
                             spRatingResult.getRiQuality().setTotalOpportunityCount(priorSrVendorRateQm.getTotalOpportunityCount());
