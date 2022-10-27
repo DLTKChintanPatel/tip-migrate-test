@@ -1,4 +1,4 @@
-// LINT_TAG C7D7A990AE5376E3FD623DAFD2E2D3C102F04BAF19CC4B6A19529A3B2514CA4
+// LINT_TAG 3417F6DF189C58F886BC72E4B9AC097ED006CD653819EC7E15C24294D67D0435
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -290,6 +290,7 @@ class loginIdListController extends LoginIdController {
         this.massUpdateDepartmentNumber = null;
         this.massUpdateWhenViewingScreen = null;
         this.massUpdateWhenPrintingReport = null;
+        this.selectedLoginids = null;
     }
 
     massUpdateClickOk() {
