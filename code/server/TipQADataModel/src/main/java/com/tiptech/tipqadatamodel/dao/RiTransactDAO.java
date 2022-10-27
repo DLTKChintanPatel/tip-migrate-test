@@ -1,4 +1,4 @@
-// LINT_TAG 2A9BF1E92E42F2E3195A6AF14DAC3F82130EC4D726A08245DCB02C8A6117BF2C
+// LINT_TAG 124362E896C255565A770CE81A7F2A72A42938A3FB5AD15B2B0EF3D73215CD2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -606,9 +606,13 @@ public class RiTransactDAO extends BaseDAO {
         sb.append("AND rt.ACTION = 'A' \n");
         if(!isNullorEmpty(siteCode)) {
             sb.append("AND rt.SITE_CODE = :siteCode \n");
+        } else {
+            sb.append("AND (rt.SITE_CODE IS NULL OR rt.SITE_CODE = '') \n");
         }
         if(!isNullorEmpty(supplierSn)) {
             sb.append("AND rt.SUPPLIER_SN = :supplierSn \n");
+        } else {
+            sb.append("AND (rt.SUPPLIER_SN IS NULL OR rt.SUPPLIER_SN = '') \n");
         }
         sb.append("AND rr.INSP_STATUS = 'C' ");
 

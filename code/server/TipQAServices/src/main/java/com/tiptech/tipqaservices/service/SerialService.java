@@ -1,4 +1,4 @@
-// LINT_TAG 738017ADE6AEAD1A8E00CF1F9BD81594FE9736B1F0D0CA7E557FBDE2D339A560
+// LINT_TAG C1A40BD2EE914ED6034C8992905B18561E14120CC8978819D83FA7F47B7D182D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -33,7 +33,7 @@ import com.tiptech.tipqaservices.dto.GSerialAssignListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
-import com.tiptech.tipqaservices.dto.riTransactInfoWhenRDTO;
+import com.tiptech.tipqaservices.dto.RiTransactInfoForActionRDTO;
 import com.tiptech.tipqaservices.dto.updateGSerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.updateGSerialAssignResponse;
 import org.apache.logging.log4j.LogManager;
@@ -163,7 +163,7 @@ public class SerialService {
         }
 
         boolean allPartFilter =  "S".equals( master.getSerialNumberUniqueness());
-        List<riTransactInfoWhenRDTO> infoListOfR = new ArrayList<>();
+        List<RiTransactInfoForActionRDTO> infoListOfR = new ArrayList<>();
         // get disposition codes
         List<String> mrpList = new ArrayList<>();
         mrpList.add( "S" );
@@ -225,7 +225,7 @@ public class SerialService {
                     response.add( serialNum );
                     continue;
                 } else if("R".equals( rtAction ) ) {
-                    riTransactInfoWhenRDTO info = new riTransactInfoWhenRDTO();
+                    RiTransactInfoForActionRDTO info = new RiTransactInfoForActionRDTO();
                     info.setSerialNum(serialNum);
                     info.setSiteCode(rt.getSiteCode());
                     info.setSupplierSn(rt.getSupplierSn());
@@ -235,7 +235,7 @@ public class SerialService {
 
         }
 
-        for ( riTransactInfoWhenRDTO item : infoListOfR ) {
+        for ( RiTransactInfoForActionRDTO item : infoListOfR ) {
             String serialNum = item.getSerialNum();
             String siteCode = item.getSiteCode();
             String supplierSn = item.getSupplierSn();
