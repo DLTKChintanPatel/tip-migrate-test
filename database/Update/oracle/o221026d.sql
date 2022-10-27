@@ -37,8 +37,10 @@ BEGIN
 		 
 		DECLARE max_id number := 0;
 		    BEGIN
-                SELECT NEXT_ID + 1 INTO zNextId FROM Z_NEXT_ID zni 
+            SELECT MAX(LOG_ID_FOR_EACH_RUN) INTO max_id FROM G_AGENT_LOG;
+            SELECT NEXT_ID + 1 INTO zNextId FROM Z_NEXT_ID zni 
                 WHERE zni.TABLE_NAME = 'G_AGENT_LOG' AND zni.BUSINESS_UNIT = BusinessUnit AND zni.FIELD_NAME = 'LOG_ID_FOR_EACH_RUN';
+            UPDATE Z_NEXT_ID SET NEXT_ID = max_id WHERE TABLE_NAME = 'G_AGENT_LOG' AND BUSINESS_UNIT = BusinessUnit AND FIELD_NAME = 'LOG_ID_FOR_EACH_RUN';
             EXCEPTION
                 WHEN NO_DATA_FOUND THEN
                 BEGIN 

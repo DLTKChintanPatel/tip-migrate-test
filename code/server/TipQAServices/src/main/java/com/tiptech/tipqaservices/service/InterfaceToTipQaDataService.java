@@ -1,4 +1,4 @@
-// LINT_TAG 2856EC3BE27795F43B3D61C109175CA6F984C3B93FA8E874CF0C8D6C361CC970
+// LINT_TAG 389838B77EDB99740AEFB991A3F33495936D392BA0ED51E518B2D30BC555F098
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1242,10 +1242,14 @@ public class InterfaceToTipQaDataService {
             if(!isWOSubAgent) {
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentRecordType);
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  agentRecordProcessCount + " Records have been processed by the " + agentRecordType);
+                if (agentRecordProcessCount > 0L) {
+                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  agentRecordProcessCount + " Records have been processed by the " + agentRecordType);
+                }
             } else {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentRecordType, logs);
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentRecordType, logs);
+                if (agentRecordProcessCount > 0L) {
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentRecordType, logs);
+                }
             }
         }
         return response;
@@ -3027,8 +3031,9 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true)) ||
                     EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "0 Records have been processed by the Work Order SN Agent");
+                // Commented out this log as per discussion that we need to remove excessive logging
+//                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+//                        "0 Records have been processed by the Work Order SN Agent");
             }
 
             // WO Pick List
@@ -3181,8 +3186,10 @@ public class InterfaceToTipQaDataService {
         } finally {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Work Orders Routing", logs);
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Work Orders Routing Agent", logs);
+            if (agentRecordProcessCount > 0L) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentRecordProcessCount + " Records have been processed by the Work Orders Routing Agent", logs);
+            }
         }
 
         return response;
@@ -3599,8 +3606,11 @@ public class InterfaceToTipQaDataService {
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentPickList", uniqueIdentifier, interfaceAgentLogDTO);
         }
-        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                agentRecordProcessCount + " Records have been processed by the Work Order Picklist Agent", logs);
+
+        if (agentRecordProcessCount > 0L) {
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Work Order Picklist Agent", logs);
+        }
         return response;
     }
 
@@ -4616,8 +4626,10 @@ public class InterfaceToTipQaDataService {
             logExceptionForAgent(e, "processSubAgentWoProcessSn", null, interfaceAgentLogDTO);
             return false;
         }
-        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                agentRecordProcessCount + " Records have been processed by the Work Order SN Agent");
+        if (agentRecordProcessCount > 0L) {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Work Order SN Agent");
+        }
         return response;
     }
 
@@ -6125,8 +6137,10 @@ public class InterfaceToTipQaDataService {
         } finally {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Operation " + agentString, logs);
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the" + parentAgentString + "Operation Agent", logs);
+            if (agentRecordProcessCount > 0L) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentRecordProcessCount + " Records have been processed by the" + parentAgentString + "Operation Agent", logs);
+            }
         }
         return response;
     }
@@ -6217,8 +6231,10 @@ public class InterfaceToTipQaDataService {
         } finally {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Work Order Customer", logs);
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Work Order Customer Agent", logs);
+            if (agentRecordProcessCount > 0L) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentRecordProcessCount + " Records have been processed by the Work Order Customer Agent", logs);
+            }
         }
     }
 
@@ -10878,7 +10894,10 @@ stgSpecificCriteria.getSiteCode() : null,
     public void completeAgentLogForAgent(String agentName, Integer agentRecordProcessCount, InterfaceAgentLogDTO logDTO) throws Exception {
         agentLog.pushAgentLog(logDTO.getLogs(), true);
         agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
-        agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentName + " Agent");
+
+        if (agentRecordProcessCount > 0L) {
+            agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentName + " Agent");
+        }
     }
 
     public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {

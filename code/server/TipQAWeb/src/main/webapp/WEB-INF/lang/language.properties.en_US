@@ -11548,3 +11548,4 @@ PARENT_INVENTORY_ITEM_NUMBER=Parent Inventory Item Number
 YOU_HAVE_SELECTED_A_RECORD_WHERE_THE_OPERATION_STATUS_IS_ALREADY_STARTED = You have selected a record where the Operation Status is already started and cannot be added to the group
 YOU_HAVE_SELECTED_A_RECORD_WHERE_THERE_IS_NO_OPEN_AVAILABLE_QUANTITY = You have selected a record where there is no open available quantity
 COSTPOINT_VIEWS_VERSION= Costpoint Views Version
+IN_BATCH = In Batch %1%
