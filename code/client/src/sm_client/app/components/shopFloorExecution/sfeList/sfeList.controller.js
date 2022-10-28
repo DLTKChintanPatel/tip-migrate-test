@@ -1,4 +1,4 @@
-// LINT_TAG 329902023D358007D81707F895B88EFAA5DBE90B0650DEFEE75D87A739467921
+// LINT_TAG BCDE6B1E9689B0A61A2B6B6E80BC5B53EC6FF9A9D96648FAEC245590E134092E
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -603,7 +603,7 @@ class SfeListController extends ShopFloorExecutionController {
             this.domain.infoWORoute.lastQuery = params;
         }
         this.domain.current.recordIndex = 0;
-        this.domain.originalOperationGridData = [];
+        this.setOriginalOperationGridData();
 
         super.subMenuDisableAll(this.parentScope);
         $log.info("executeQuery: " + queryType);

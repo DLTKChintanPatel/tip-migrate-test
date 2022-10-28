@@ -1,4 +1,4 @@
-// LINT_TAG 9CE2BD067EC4BB57D7B3A4856198658F1BA12245A74F8B4AE7EC5327741CB007
+// LINT_TAG B70C4B134DECB3B4C75264A1DFD4B146F68D06619A825946DBCF9572244B4018
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -610,8 +610,10 @@ class SFEClockController extends ComponentController {
     sfeClockMultiOK() {
         $log.info("sfeClockMultiOK");
         angular.element("#sfeClockOnModal").modal("hide");
-        let priorOpCompleted = this.priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
-        if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
+        let priorOpCompleted = this.priorStepOrdersIncomplete(lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord", null), lodash.get(this, "sfeDomain.originalOperationGridData", []));
+        if (this.sfeDomain.currentOperationInfo &&
+            this.sfeDomain.currentOperationInfo.operation &&
+            this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
             this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
             this.getOpCodeFailiedDataGridConfig("incompOpGridContainerSfeClock");
             $("#incompOpGridContainerSfeClock").dxDataGrid({
