@@ -1,4 +1,4 @@
-// LINT_TAG A045A4EC475CDBCA94DF78957EB235DF36D0155C9EFAF6C20ADF4CC65692FA29
+// LINT_TAG ECE5160E56EA824ADC10D5CA7B18A1C5CDC2B76C01C20904E8CB18694A3BD578
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -595,12 +595,14 @@ public class TCMInventoryMasterService {
 
         Date now = utilDAO.getCurrentUTCDate();
         RiRecord riRecord = null;
+
+        if (StringUtils.isNotEmpty(inventory.getReceiverNumber())) {
+            riRecord = riRecordDAO.getRiRecordByReceiverNum(session, inventory.getReceiverNumber(), inventory.getBusinessUnit(), null);
+        }
+
         if ( req.isIsNew() && inventory.getDateOfInventory() == null ) {
-            if ( StringUtils.isNotEmpty(inventory.getReceiverNumber()) ) {
-                riRecord = riRecordDAO.getRiRecordByReceiverNum(session, inventory.getReceiverNumber(), inventory.getBusinessUnit(), null);
-                if (riRecord != null) {
-                    inventory.setDateOfInventory(riRecord.getDateRec());
-                }
+            if ( StringUtils.isNotEmpty(inventory.getReceiverNumber()) && !isNull(riRecord)) {
+                inventory.setDateOfInventory(riRecord.getDateRec());
             }
             if (inventory.getDateOfInventory() == null) {
                 inventory.setDateOfInventory(now);
@@ -656,13 +658,14 @@ public class TCMInventoryMasterService {
         inventory.setRevisedBy(currentLoggedInUser);
 
         tcmInventoryDAO.saveOrUpdateInventory(session, inventory, req.isIsNew());
-        response.setInventory(inventory);
-
+        // Populate Non-DB referential fields
         inventory.setItemMasterUom(partObj.getUnitOfMeasure());
         if (!isNull(riRecord)) {
             inventory.setRisn(riRecord.getRisn());
             inventory.setPurchasingUom(riRecord.getPurchasingUom());
         }
+
+        response.setInventory(inventory);
 
         return response;
     }
