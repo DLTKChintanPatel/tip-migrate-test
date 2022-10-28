@@ -1323,6 +1323,10 @@ public class InterfaceToTipQaDataService {
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
 
+            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                shouldExplodeBom = "T".equalsIgnoreCase(itemMasterForBom.getTraceBySerialNumber());
+            }
+
             boolean setInactive = stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentUTCDate()) < 1;
             if(setInactive){
                 stgBomlower.setTransType("D");
@@ -1405,9 +1409,14 @@ public class InterfaceToTipQaDataService {
                     snBomLower.setLlMakeBuy(stgBomDAO.getMakeBuyValue(itemMasterForBom));
                 }
 
-                boolean explodeCurrentBom = shouldExplodeBom &&
-                        (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
-                        "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
+                boolean explodeCurrentBom =  false;
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                    explodeCurrentBom = shouldExplodeBom && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber());
+                } else {
+                    explodeCurrentBom = shouldExplodeBom &&
+                            (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
+                                    "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
+                }
                 if(!newLowerRecord && !"D".equals(stgBomlower.getTransType())) {
                     explodeCurrentBom = explodeCurrentBom || stgBomDAO.hasRefDegLowers(snBomUpper.getUlsn(), previousUlRev, businessUnit,
                             stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), hostItemId, stgBomlower.getLlPartRev());
