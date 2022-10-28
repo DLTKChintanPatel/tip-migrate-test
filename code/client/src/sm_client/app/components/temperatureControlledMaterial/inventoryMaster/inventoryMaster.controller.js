@@ -1,4 +1,4 @@
-// LINT_TAG C1D11ECEFE99D26A146DF2C13B0490C205C324016F9C957851D7B8A0198B7CE7
+// LINT_TAG 41E49FF5D8997B52481BE32EE59C06FEF8B34381C25AFDBADBED6EF7D00CDC98
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -927,7 +927,8 @@ class InventoryMasterController extends ComponentController {
                         let transactionList = data.transactList;
                         result.associatedRecordQty = data.riRecord.lotQty;
                         transactionList.forEach(item => {
-                            if (!this.isNullOrEmpty(item.inventoryItemNumber)) {
+                            if (!this.isNullOrEmpty(item.inventoryItemNumber)
+                                 && item.inventoryItemNumber != this.domain.currentSelectedIM.inventoryItemNumber) {
                                 result.associatedContainerQty += item.qtySn;
                             }
                         });
