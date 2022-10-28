@@ -1,4 +1,4 @@
-// LINT_TAG FA7B55E969E4F3FD866F05B31DC2C07F7CBDFD47CBEA7E7F109A65D93DF6FEB1
+// LINT_TAG BF3379233508243DB0BB77F341B86776989F558C853F92569D8725934071A57F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.ArrayList;
@@ -14,6 +14,7 @@ public class InterfaceAgentLogDTO {
 
     public InterfaceAgentLogDTO() {
         logs = new ArrayList<>();
+        processedStgRecordCountList = new ArrayList<>();
     }
 
     public InterfaceAgentLogDTO(AgentInfoDTO agentInfo, long logId) {

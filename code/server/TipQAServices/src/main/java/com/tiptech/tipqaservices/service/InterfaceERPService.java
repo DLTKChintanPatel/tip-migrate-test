@@ -1,4 +1,4 @@
-// LINT_TAG 843535A8A73560575FB495CE9110C539E1111C5E6D004B3CF163458F3451D33A
+// LINT_TAG BF57D7C8C09615246C72AD9B8A9EA676BF9515E609B440493F824ACCD5DC7BD1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -588,7 +588,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
             }
-            agentCompletionLogAndSummaryLog(agentInfo, interfaceAgentLogDTO, logId);
+            addAgentCompletionLogAndSummaryLog(agentInfo, interfaceAgentLogDTO, logId);
         } catch (Exception e) {
             String exceptionMessage = AgentUtil.getErrorLog(agentInfo) ;
             String stackTraceMessage = "";
@@ -599,7 +599,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         return response;
     }
 
-    private void agentCompletionLogAndSummaryLog(AgentInfoDTO agentInfo, InterfaceAgentLogDTO agentLogDto, long logId) throws Exception {
+    private void addAgentCompletionLogAndSummaryLog(AgentInfoDTO agentInfo, InterfaceAgentLogDTO agentLogDto, long logId) throws Exception {
         String completionLog = AgentUtil.getCompletionLog (agentInfo);
         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, completionLog, true);
         List<AgentLogDTO> logs = new ArrayList<>();

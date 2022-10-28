@@ -1,4 +1,4 @@
-// LINT_TAG 865C2A285CB25856323938D840B451FD9F39BF57B57C7B26D41F5167D10E7F50
+// LINT_TAG 77B892CF03AE1CBDD8EBDD49D63EAB83D084C085611F0B03D8C8571DC5CF2281
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -969,7 +969,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder, logs)) {
                             totalProcessedSn++;
                         }
-                        totalProcessedSn += processSubAgentWoSNAssign(snSetup, stgWorkOrder, orgIds, interfaceAgentLogDTO);
+                        processSubAgentWoSNAssign(snSetup, stgWorkOrder, orgIds, interfaceAgentLogDTO);
                         processedWorkOrder.add(stgWorkOrder.getWorkOrder());
 
                         if (hostRecordDate.after(currentDate)) {
@@ -1485,7 +1485,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return map;
     }
 
-    public int processSubAgentWoSNAssign(SnSetup snSetup, StgWorkOrder workOrder, List<String> orgIds, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    public Boolean processSubAgentWoSNAssign(SnSetup snSetup, StgWorkOrder workOrder, List<String> orgIds, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
 
         int totalProcessedSn = 0;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
@@ -1497,7 +1497,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.addNextAgentLog(agentInfo,logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The PartNumber %s from Work Order Part not found in the Item Master",
                             workOrder.getWorkOrder(), workOrder.getPartNumber()), logs);
-            return 0;
+            return false;
         }
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         List<String> buList = new ArrayList<>();
@@ -1545,7 +1545,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "WOSnAssign subagent Error: " + mainViewName + " not found", logs);
 
-                    return 0;
+                    return false;
                 }
                 NativeQuery query = session.createNativeQuery(sql.toString());
                 query.setParameter("workOrder", workOrder.getWorkOrder());
@@ -1567,9 +1567,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 finalSnList.add(serialSn);
                             }
                         }
-                        totalProcessedSn += saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList, logs);
+                        saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList, logs, interfaceAgentLogDTO);
                     } else if (autoAssignActivate == true) {
-                        totalProcessedSn += autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType, interfaceAgentLogDTO);
+                        autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType, interfaceAgentLogDTO);
                     }
                 } else if ("1".equals(workOrder.getWorkOrderType())) {
                     if (viewSnList != null && !viewSnList.isEmpty()) {
@@ -1588,9 +1588,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 finalSnList.add(serialSn);
                             }
                         }
-                        totalProcessedSn += saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList, logs);
+                        saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList, logs, interfaceAgentLogDTO);
                     } else if (autoAssignActivate == true) {
-                        totalProcessedSn += autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType, interfaceAgentLogDTO);
+                        autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType, interfaceAgentLogDTO);
                     }
                 }
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
@@ -1600,9 +1600,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 if (session != null) {
                     session.close();
                 }
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_SNASSIGN.getValue(), totalProcessedSn);
             }
         }
-        return totalProcessedSn;
+        return true;
     }
 
     public boolean processSerialNumberForWorkOrderWipOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
@@ -1733,7 +1734,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 newSn.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                 List<StgSerialAssign> finalList = new ArrayList<>();
                 finalList.add(newSn);
-                totalProcessedSn += saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalList, logs);
+                saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalList, logs, interfaceAgentLogDTO);
             }
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
@@ -1750,8 +1751,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return true;
     }
 
-    public int saveOracleSnToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject,
-                                           long logId, List<StgSerialAssign> finalList, List<AgentLogDTO> logs) throws Exception {
+    public boolean saveOracleSnToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject,
+                                           long logId, List<StgSerialAssign> finalList, List<AgentLogDTO> logs, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
 
         List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         List<StgSerialAssign> existingStgSerialList = stgWorkOrderDAO.getStgSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
@@ -1772,7 +1773,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if (itemMaster != null) {
             businessUnitDAO.saveOrUpdateObject(itemMaster);
         }
-        return totalProcessedSn;
+        utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_SNASSIGN.getValue(), totalProcessedSn);
+        return true;
     }
 
     private void oracleSnViewToIntDomainList(List<Object[]> viewSnList,
@@ -5688,16 +5690,16 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         agentNotifications.add(agentNotificationDTO);
     }
 
-    private int autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup, GItemMaster itemMaster,
+    private void autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup, GItemMaster itemMaster,
                                              GBusinessUnit buObject, long logId, List<AgentLogDTO> logs, GWorkOrderType workOrderType,
                                              InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         AutoGeneratedSerialNumberResponseDTO autoGeneratedSerialNumberResponseDTO = new AutoGeneratedSerialNumberResponseDTO();
-        int totalProcessedSn = serialDAO.autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs,
-                workOrderType, autoGeneratedSerialNumberResponseDTO);
+        serialDAO.autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs,
+                workOrderType, autoGeneratedSerialNumberResponseDTO, interfaceAgentLogDTO);
         if (autoGeneratedSerialNumberResponseDTO.isNeededToSendWarningEmail()) {
             handleForAutoAssignSerialWarningNotification(workOrder, interfaceAgentLogDTO);
         }
-        return totalProcessedSn;
+        return;
     }
 
     private void autoAssignSerialToWorkOrderForSingleQty(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup, GItemMaster itemMaster,

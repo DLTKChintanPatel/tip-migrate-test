@@ -1,4 +1,4 @@
-// LINT_TAG 23A16E25FFAA5DBBCE7C1D33F84B407ED00460482B2CF0094476B48861BF316E
+// LINT_TAG 1CDCFF049F1C957ABB148C0BA88F1E4BC34E773D47ED337697AA4BABB3108AC8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.ProcessedStgRecordCountDTO;
@@ -436,6 +436,9 @@ public class UtilDAO extends BaseDAO {
     }
 
     public void addCountInStgProcessedRecord(List<ProcessedStgRecordCountDTO> processedRecordCountList, String agentName, int totalNewCount) {
+        if(isNull(processedRecordCountList)) {
+            processedRecordCountList = new ArrayList<>();
+        }
         ProcessedStgRecordCountDTO processedStgRecordCount = processedRecordCountList.stream().filter(processedAgent -> agentName.equals( processedAgent.getAgentName()))
                 .findAny().orElse(null);
         if(isNull(processedStgRecordCount)) {
