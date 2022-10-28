@@ -1,4 +1,4 @@
-// LINT_TAG 389838B77EDB99740AEFB991A3F33495936D392BA0ED51E518B2D30BC555F098
+// LINT_TAG 73E840EADE8AAD34C7B32C6C8D25EF37E71F060EBF383C14F77D4D2A00199BCD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2989,7 +2989,15 @@ public class InterfaceToTipQaDataService {
                     if (responseStgWorkOrder && hasSavedWorkOrder) {
                         stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
                     }
-            }
+                } else {
+                    stgWorkOrder.setrStatus("E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(false), "(Work Order: "
+                            + stgWorkOrder.getWorkOrder() + ") Unable to update record due to " +
+                            "it no longer being active in the system.", stgWorkOrder);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrder, uniqueIdentifier,
+                            interfaceAgentLogDTO.getAgentNotifications());
+                    stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
+                }
             }
             response = true;
 

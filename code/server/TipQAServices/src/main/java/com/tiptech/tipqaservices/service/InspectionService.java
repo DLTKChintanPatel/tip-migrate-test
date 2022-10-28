@@ -3318,6 +3318,12 @@ public class InspectionService {
         Date currentDBDate = dateUtils.getCurrentUTCDate();
 
         IpRecord ipRecord = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn() );
+
+        if ( ipRecord == null ) {
+            logger.debug( "saveInspectionRow, Did not find IP Record." );
+            throw new Exception("saveInspectionRow, Did not find IP Record.");
+        }
+
         IpRecord origIpRecord = ipRecord.clone();
 
         IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
@@ -3328,10 +3334,6 @@ public class InspectionService {
         boolean writeWoUpdates = false;
         boolean updateOnlyNcrQtyInOpStep = false;
 
-        if ( ipRecord == null ) {
-            logger.debug( "saveInspectionRow, Did not find IP Record." );
-            throw new Exception("saveInspectionRow, Did not find IP Record.");
-        }
         logger.log(Level.DEBUG, "saveInspectionRow IsCompleting=" + req.isIsCompleting() + " IsSaving=" + req.isIsSaving() );
         if ( req.isIsCompleting() || req.isIsSaving() ) {
             logger.debug( "saveInspectionRow Updating IP Record. IP Revision =>" + ipRecord.getRevision() );
@@ -3566,7 +3568,6 @@ public class InspectionService {
 
                 }
             }
-
             if("C".equals(ipRecord.getInspStatus())) {
                 nonconformanceService.processIPRecordTraceableConfigurationUpdate(ipRecord);
             }
@@ -3925,8 +3926,8 @@ public class InspectionService {
                         && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
                     if(isCurrentRecordMrbAccepted) {
                         acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
-                        writeWoUpdates = true;
                     }
+                    writeWoUpdates = true;
                 }
             }
         } else {
