@@ -1,4 +1,4 @@
-// LINT_TAG B60CCD887A91AA81A5779ED24099CC5141BB8B1FC3F659D4934D42ED91178370
+// LINT_TAG 65FAC4CE7F168219C8DDB9396CBC09552F31D1D5A2384AD51DA0F1BD227D694C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1293,7 +1293,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         numberOfRecordInsertedOnStgTbl++;
                     }
                 } finally {
-                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), "WO Picklist", numberOfRecordInsertedOnStgTbl);
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_PICKLIST.getValue(), numberOfRecordInsertedOnStgTbl);
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                 }
             }
@@ -1501,7 +1501,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         numberOfRecordInsertedOnStgTbl++;
                     }
                 } finally {
-                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), "WO Routing", numberOfRecordInsertedOnStgTbl);
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_ROUTING.getValue(), numberOfRecordInsertedOnStgTbl);
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                 }
             }

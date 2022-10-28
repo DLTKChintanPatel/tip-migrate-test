@@ -1,4 +1,4 @@
-// LINT_TAG EA5452F7C8E1040A5C70892A734B76D7B70D493906C0D8213F92B14A400AB594
+// LINT_TAG A72408466172265627B0FBD7F22361CDB6B125DEF1EBB17642B68CB0CA5905B2
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -1164,7 +1164,8 @@ public final class EnumTypes {
         WO_SNASSIGN("WO SnAssign"),
         WO_PICKLIST("WO PickList"),
         BOM_UPPER("BOM Upper"),
-        BOM_LOWER("BOM Lower");
+        BOM_LOWER("BOM Lower"),
+        WO_CUSTOMER("WO Customer");
 
         private final String value;
         private BACKGROUND_AGENT_SUBAGENT_NAME(String value) {
