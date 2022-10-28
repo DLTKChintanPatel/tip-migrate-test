@@ -1,4 +1,4 @@
-// LINT_TAG F4013091265D60F0F144AE026C51FE9E1D0321C97A6C32F7D763B7DB77C95A40
+// LINT_TAG B60CCD887A91AA81A5779ED24099CC5141BB8B1FC3F659D4934D42ED91178370
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -268,6 +268,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
+        int totalBomLowerRecCount = 0;
+        int totalBomUpperRecCount = 0;
         try {
 
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
@@ -330,7 +332,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
 
                         response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
-
+                        totalBomUpperRecCount++;
 
                         StgBomLower stgBomLower = new StgBomLower();
                         stgBomLower.generateDefaultValues(agentInfo);
@@ -379,7 +381,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgBomLower.setItemType("F");
 
                         response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
-
+                        totalBomLowerRecCount++;
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
                         }
@@ -394,6 +396,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processAgentBom", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Bom", interfaceAgentLogDTO);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_UPPER.getValue(), totalBomUpperRecCount);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_LOWER.getValue(), totalBomLowerRecCount);
         }
         return response;
     }

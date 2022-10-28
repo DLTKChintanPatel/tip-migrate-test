@@ -1,4 +1,4 @@
-// LINT_TAG 203C4DEB930C82D0B007FCCE8A0A84AC0909059F5DACADB3B13740E0DCD203CD
+// LINT_TAG 843535A8A73560575FB495CE9110C539E1111C5E6D004B3CF163458F3451D33A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -606,7 +606,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         for(ProcessedStgRecordCountDTO stgRecordCount: agentLogDto.getProcessedStgRecordCountList()) {
             if(stgRecordCount.getTotalProcessedRecord() > 0) {
                 String summaryLogForAgent = generateSummaryLog(stgRecordCount.getAgentName(), stgRecordCount.getTotalProcessedRecord());
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, summaryLogForAgent);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, summaryLogForAgent, logs);
             }
         }
         if(logs.size() > 0) {

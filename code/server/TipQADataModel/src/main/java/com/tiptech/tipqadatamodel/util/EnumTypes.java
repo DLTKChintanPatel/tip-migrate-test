@@ -1,4 +1,4 @@
-// LINT_TAG 4EFF4F5D03ABDE1547FA33BFC751E9A55839C598827D866B88FD429374D0C67C
+// LINT_TAG EA5452F7C8E1040A5C70892A734B76D7B70D493906C0D8213F92B14A400AB594
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -1151,6 +1151,28 @@ public final class EnumTypes {
                     .filter(r -> r.getValue().equals(value))
                     .findFirst()
                     .orElse(null);
+        }
+    };
+
+    public static enum BACKGROUND_AGENT_SUBAGENT_NAME {
+        WORK_ORDER ("Work Order"),
+        WO_BOM_UPPER("WOBOM Upper"),
+        WO_BOM_LOWER("WOBOM Lower"),
+        WO_ROUTING("WO Routing"),
+        WO_ROUTING_OPERATION("WORouting Operation"),
+        WO_OPERATION("WO Operation"),
+        WO_SNASSIGN("WO SnAssign"),
+        WO_PICKLIST("WO PickList"),
+        BOM_UPPER("BOM Upper"),
+        BOM_LOWER("BOM Lower");
+
+        private final String value;
+        private BACKGROUND_AGENT_SUBAGENT_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
         }
     };
 }

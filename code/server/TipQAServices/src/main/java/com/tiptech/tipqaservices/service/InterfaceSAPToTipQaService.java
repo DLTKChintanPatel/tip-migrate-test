@@ -1,4 +1,4 @@
-// LINT_TAG 7E1CABC99C4D1E6F4E85D70C507641BA2917DB14A8A739B29C1C79C637D6F9FB
+// LINT_TAG C221CD6B24A41A6C1B734C5B01ABC43E00B2424C014C62554278A2AE396DA342
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1700,6 +1700,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
+        int totalBomUpperRecCount = 0;
+        int totalBomLowerRecCount = 0;
         try {
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -1743,9 +1745,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Bom record: " + stgBomUpper.getBomUpperId());
                         response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logDTO.getLogs());
-
+                        totalBomUpperRecCount++;
                         JsonNode bomLowerNode = bomUpper.get("BOMHearderToItem");
                         saveStgBomLower(bomLowerNode, logDTO, stgBomUpper.getBomUpperId());
+                        totalBomLowerRecCount++;
                         Date hostRecordDate = stgBomUpper.getHostLastModifiedDate();
                         if (hostRecordDate != null) {
                             maxDateForCurrentPlantCode = hostRecordDate;
@@ -1761,6 +1764,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
         } finally {
             completeAgentLogForAgent("Bom", logDTO);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_UPPER.getValue(), totalBomUpperRecCount);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_LOWER.getValue(), totalBomLowerRecCount);
         }
         return response;
     }

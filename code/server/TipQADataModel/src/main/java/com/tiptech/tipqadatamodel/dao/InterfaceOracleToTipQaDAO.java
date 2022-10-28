@@ -1,4 +1,4 @@
-// LINT_TAG 6CE45F0AD2D7DB93068216B8D1984969669635A092BE0E077AF3B24BA25E7BC4
+// LINT_TAG D2488BB4E29F2350DDD53CEC6783F609692EC662EC1FC336742DF33445E366DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -225,7 +225,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
-
+        int totalBomUpperRecCount = 0;
+        int totalBomLowerRecCount = 0;
         try {
 
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
@@ -377,6 +378,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 //                                continue;
 //                            }
                             lastStgUpperProcessed = stgBomUpper;
+                            totalBomUpperRecCount++;
                         }
 
 
@@ -395,6 +397,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 //                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
 //                                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
 //                            }
+                            totalBomLowerRecCount++;
                         }
 
                         if (hostRecordDate.after(currentDate)) {
@@ -414,6 +417,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentBom", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Bom", interfaceAgentLogDTO);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_UPPER.getValue(), totalBomUpperRecCount);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_LOWER.getValue(), totalBomLowerRecCount);
         }
         return response;
     }
@@ -978,7 +983,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                     }
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order", logs);
-                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), "Work_Order", stgWoRecordProcessed);
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WORK_ORDER.getValue(), stgWoRecordProcessed);
                 }
 
                 // WO Pick List
