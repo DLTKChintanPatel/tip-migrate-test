@@ -1,4 +1,4 @@
-// LINT_TAG 3E7C80F409756D066295C08D13518A918234F8AA30E08D864A4D8D37BB56CD00
+// LINT_TAG C52A71B5C8A4DDFA627F709189B36FAF581A643C4E7DCC6251575067AA568414
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -845,6 +845,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 //            StringBuilder contractSql = new StringBuilder(1024);
 //            contractSql.append("select CONTRACT from G_PROJECT ");
 //            contractSql.append("where PROJECT = :project and (BUSINESS_UNIT in (:businessUnit)) ");
+            int stgWoRecordProcessed = 0;
             if (!isNull(sessionFactoryORA)) {
                 Session session = null;
                 try {
@@ -962,6 +963,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
+                        stgWoRecordProcessed++;
                     }
                 } catch (Exception ex) {
                     logExceptionForAgent(ex, "nterfaceOracleToTipQaDAO.processAgentWorkOrder", interfaceAgentLogDTO);
@@ -973,6 +975,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                     }
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order", logs);
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), "Work_Order", stgWoRecordProcessed);
                 }
 
                 // WO Pick List
