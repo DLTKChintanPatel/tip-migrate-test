@@ -2,14 +2,14 @@
 package com.tiptech.tipqadatamodel.dto;
 
 public class ProcessedStgRecordCountDTO {
-    String agentName;
-    int totalProcessedRecord;
+    private String agentName;
+    private int totalProcessedRecord;
 
-    ProcessedStgRecordCountDTO() {
+    public ProcessedStgRecordCountDTO() {
         totalProcessedRecord = 0;
     }
 
-    ProcessedStgRecordCountDTO( String agentName, int totalProcessedRecord) {
+    public ProcessedStgRecordCountDTO( String agentName, int totalProcessedRecord) {
         this.agentName = agentName;
         this.totalProcessedRecord = totalProcessedRecord;
     }
