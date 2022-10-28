@@ -1,4 +1,4 @@
-// LINT_TAG C52A71B5C8A4DDFA627F709189B36FAF581A643C4E7DCC6251575067AA568414
+// LINT_TAG 6CE45F0AD2D7DB93068216B8D1984969669635A092BE0E077AF3B24BA25E7BC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.SNAssignTransTypeList;
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
@@ -38,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
@@ -205,6 +205,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private SerialDAO serialDAO;
+
+    @Autowired
+    UtilDAO utilDAO;
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
@@ -980,7 +983,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 // WO Pick List
                 if (agentOptions.activateWorkOrderPickList != null && agentOptions.activateWorkOrderPickList == true && isNull(subAgentWorkOrder)) {
-                    processSubAgentWoPicklist(agentInfo, logId, logs);
+                    processSubAgentWoPicklist(agentInfo, logId, logs, interfaceAgentLogDTO);
                 }
 
                 //WO Customer
@@ -990,7 +993,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 // WO Routing
                 if (agentOptions.activateWORouting != null && agentOptions.activateWORouting && isNull(subAgentWorkOrder)) {
-                    processAgentWorkOrderRouting(sessionFactoryORA, agentInfo, logId, agentOptions, logs);
+                    processAgentWorkOrderRouting(sessionFactoryORA, agentInfo, logId, agentOptions, logs, interfaceAgentLogDTO);
                 }
 
                 // WO Operations
@@ -1068,7 +1071,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private Boolean processAgentWorkOrderRouting(SessionFactory sessionFactoryORA, AgentInfoDTO agentInfo,
-                                                 long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception{
+                                                 long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
         Boolean response = false;
         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
         Date lastRan = null;
@@ -1088,6 +1091,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         if (!isNull(sessionFactoryORA)) {
             Session session = null;
+            int numberOfRecordInsertedOnStgTbl = 0;
             try {
                 session = sessionFactoryORA.openSession();
                 boolean routeViewPresent = isViewPresent(sessionFactoryORA, routeViewName, agentInfo);
@@ -1216,11 +1220,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
+                    numberOfRecordInsertedOnStgTbl++;
                 }
             } finally {
                 if (session != null) {
                     session.close();
                 }
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), "WO Routing", numberOfRecordInsertedOnStgTbl);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Routing", logs);
             }
@@ -1767,7 +1773,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
     }
 
-    public Boolean processSubAgentWoPicklist(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processSubAgentWoPicklist(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
 
         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
@@ -1822,6 +1828,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         if (!isNull(sessionFactoryORA)) {
             Session session = null;
+            int numberOfRecordInsertedOnStgTbl = 0;
             try {
 
                 session = sessionFactoryORA.openSession();
@@ -1918,11 +1925,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
+                    numberOfRecordInsertedOnStgTbl++;
                 }
             } finally {
                 if (session != null) {
                     session.close();
                 }
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), "WO Picklist", numberOfRecordInsertedOnStgTbl);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
             }
@@ -4002,7 +4011,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             if (!isNull(sessionFactoryORA)) {
                 Session session = null;
-
+                int numberOfRecordInsertedOnStgTbl = 0;
                 try {
                     session = sessionFactoryORA.openSession();
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
@@ -4045,8 +4054,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
+                        numberOfRecordInsertedOnStgTbl++;
                     }
                 } finally {
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), "WO Customer", numberOfRecordInsertedOnStgTbl);
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                     if (session != null) {
                         session.close();

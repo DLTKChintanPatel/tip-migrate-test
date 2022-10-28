@@ -1,4 +1,4 @@
-// LINT_TAG 614736BC63D4547B85A0858260A009AA9C57A0AD46EA912BE894DF3AD9B36A8
+// LINT_TAG F4013091265D60F0F144AE026C51FE9E1D0321C97A6C32F7D763B7DB77C95A40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
@@ -223,6 +224,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     private InterfaceAgentNotificationService interfaceAgentNotificationService;
+
+    @Autowired
+    UtilDAO utilDAO;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
@@ -1234,6 +1238,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date hostRecordDate = null;
             Date currentDate = null;
             String tableName = "WO_PICK_LIST";
+            int numberOfRecordInsertedOnStgTbl = 0;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
@@ -1281,8 +1286,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         if (!isNull(currentDate) && !isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
                         }
+                        numberOfRecordInsertedOnStgTbl++;
                     }
                 } finally {
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), "WO Picklist", numberOfRecordInsertedOnStgTbl);
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                 }
             }
@@ -1417,6 +1424,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date hostRecordDate = null;
             Date currentDate = null;
             String tableName = "WO_ROUTING";
+            int numberOfRecordInsertedOnStgTbl = 0;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
@@ -1486,8 +1494,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                          if (!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
                         }
+                        numberOfRecordInsertedOnStgTbl++;
                     }
                 } finally {
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), "WO Routing", numberOfRecordInsertedOnStgTbl);
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
                 }
             }

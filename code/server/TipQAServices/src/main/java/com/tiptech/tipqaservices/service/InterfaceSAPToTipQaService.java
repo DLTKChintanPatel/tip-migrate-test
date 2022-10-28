@@ -1,4 +1,4 @@
-// LINT_TAG 528DEFE44E48B4B559C55B1341A15F4CC959672CED432A629DC09D64FBD7F446
+// LINT_TAG 7E1CABC99C4D1E6F4E85D70C507641BA2917DB14A8A739B29C1C79C637D6F9FB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -213,6 +214,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     @Autowired
     private InterfaceAgentNotificationService interfaceAgentNotificationService;
+
+    @Autowired
+    UtilDAO utilDAO;
 
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
@@ -2181,6 +2185,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_ROUTING, sapOptions.sapAgentServiceNames, lastRan, logDTO.getAgentInfo());
             originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
+            int numberOfRecordInsertedOnStgTbl = 0;
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode : plantCodes) {
@@ -2221,11 +2226,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                             if (hostRecordDate != null) {
                                 maxDateForCurrentPlantCode = hostRecordDate;
                             }
+                            numberOfRecordInsertedOnStgTbl++;
                         }
                         currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
                     }
                 }
             } finally {
+                utilDAO.addCountInStgProcessedRecord(logDTO.getProcessedStgRecordCountList(), "WO Routing", numberOfRecordInsertedOnStgTbl);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception ex) {
@@ -2355,6 +2362,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_PICKLIST, sapOptions.sapAgentServiceNames, lastRan, logDTO.getAgentInfo());
             originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
+            int numberOfRecordInsertedOnStgTbl = 0;
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode : plantCodes) {
@@ -2381,10 +2389,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         if (hostRecordDate != null) {
                             maxDateForCurrentPlantCode = hostRecordDate;
                         }
+                        numberOfRecordInsertedOnStgTbl++;
                     }
                     currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
                 }
             } finally {
+                utilDAO.addCountInStgProcessedRecord(logDTO.getProcessedStgRecordCountList(), "WO Picklist", numberOfRecordInsertedOnStgTbl);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception ex) {
